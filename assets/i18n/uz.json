@@ -99,6 +99,9 @@
         "*[data-translation-webhook-title]": "Xabarlar", "*[data-translation-webhook-subtitle]": "Discord webhook xabarlarini sozlash", "*[data-translation-webhook-available-variables]": "Mavjud o‘zgaruvchilar", "*[data-translation-ffs-videostream]": "Video oqimi",
         "#des-no-result-text": "Ba’zi sozlamalar dvijokning UCI chiqishidan dinamik ravishda olinadi. Dvijokni ishga tushirish va dinamik sozlamalarni yuklash uchun shaxmat taxtasini oching.",
         "[data-translation-mix-prefer-book-hint]": "Umumiy hovuzda bu barcha ishtirokchi kitoblarga ustunlik beradi",
+        "[data-translation-mix-personality]": "Shaxsiyat odatlariga amal qilish",
+        "[data-translation-mix-personality-hint]": "Bu foizlar o‘rniga shaxsiyatning o‘rganilgan xato darajalaridan foydalanadi",
+        "[data-translation-mix-habits-note]": "Kitob yurishlari o‘z vaznini saqlaydi. O‘rganilgan odatlar faqat dvigatel yurishlarini aralashtiradi.",
         "[data-translation-mix-shared]": "Hovuzni profillar o‘rtasida ulashish",
         "[data-translation-mix-shared-hint]": "Hovuzni ulashgan va mavjud yurishi bor profillar teng imkoniyatga ega",
         "[data-translation-mix-off]": "O‘chirilgan",
@@ -509,6 +512,16 @@
             "shoot": "keyin {square} katagiga o‘q oting",
             "names": { "pawn": "Piyoda", "lance": "Nayza", "silver": "Kumush general", "gold": "Oltin general", "cannon": "Zambarak", "horse": "Ot", "elephant": "Fil", "advisor": "Maslahatchi", "general": "Sarkarda", "chariot": "Jang aravasi", "soldier": "Askar", "dragonHorse": "Ajdarho oti", "dragonKing": "Ajdarho shohi", "archbishop": "Arxiyepiskop", "chancellor": "Kansler", "amazon": "Amazon", "hawk": "Lochin", "ferz": "Ferz", "wazir": "Vazir", "centaur": "Kentavr", "commoner": "Oddiy shoh", "banner": "Bayroq", "drunkElephant": "Mast fil", "crownPrince": "Valiahd", "dragon": "Ajdarho", "met": "Met", "khon": "Xon", "aiwok": "Ay vok" },
             "drop": "Joylashtirish: {piece}, katak {square}", "promoted": "Almashtirilgan {piece}", "promotionOnly": "almashish", "unknownPiece": "Dona {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Eski sozlamalar taxminan o‘zgartirildi. Eski formulalar hamda soat, rang va debyut uchun maxsus sozlamalar qayta tiklanmaydi.",
+            "title": "Shaxsiyat",
+            "choose": "Shaxsiyatni yuklash",
+            "invalid": "Noto‘g‘ri shaxsiyat",
+            "remove": "Shaxsiyatni olib tashlash",
+            "loadFailed": "Shaxsiyat yuklanmadi.",
+            "removeFailed": "Shaxsiyat olib tashlanmadi.",
+            "build": "Shaxsiyatlarni yaratish yoki sinash (.pbin)"
         },
         "appearance": {
             "colors": "Ranglar",

@@ -1,5 +1,45 @@
 # Regression tests
 
+## BookSmith personalities
+
+`node --test tests\personality.test.mjs tests\booksmith.test.mjs tests\suggestion-mix.test.mjs`
+checks PBIN validation, bounded style choices, PGN held-out estimates, profile
+isolation, workspace persistence, mobile controls and real WASM analysis/batch
+workers, default snapping, consistent controls, estimation ETA and the
+lazy board gallery with independent game/reference replay. It also checks
+attack-matrix and move/FEN parity, analytic neural
+gradients, nonlinear generalization, training budgets and learned-model controls.
+Browser checks use local bundled assets and block external HTTPS.
+See [personality behavior and format](../app/assets/js/personality/README.md).
+The same suite covers selective BinProp parity, exact versus budgeted search,
+joint depth/style fitting, phase reports and validation-only Maia rating
+selection. [The fitting study](personality-fit-study.mjs) runs local real-engine
+measurements on supplied PGNs, with optional `--binprop` and `--compare-maia`.
+Its results are development measurements, not an accuracy guarantee.
+
+`node --test tests\personality-maia.test.mjs` checks real CPU batching,
+policy/value caching, opponent Elo keys, cache isolation and candidate scores.
+Set `$env:MAIA3_RUNTIME_GPU='1'` to include headed Chromium WebGPU inference.
+It checks each move probability and total variation against the CPU model,
+allowing the documented float32 versus float16 rounding difference.
+The same variable enables GPU native-Fusion candidate-order parity in
+the personality suite. That suite also checks Max loss ceilings, learned
+bad-habit playback, stage ETA and actual recommended-engine preview/batch routing.
+
+`node tests\personality-preset-study.mjs games.pgn report.json` checks every
+preset on real Stockfish candidates, including intended weighted bias,
+PBIN round-trip and app-ranking agreement. Historical presets are handcrafted
+inspirations, not claims of historical-player copying.
+`node tests\personality-preset-games-study.mjs --output=report.json` plays
+each PBIN round-tripped preset with the editor's Engine priority of 25 in Test
+personality games against a neutral A on the same positions. It records Style fit
+and fails if a preset's weighted rules do not lean its way.
+`node tests\personality-speed-study.mjs games.pgn Player --output=report.json`
+times Test personality batches and a full Auto-fit, stage by stage.
+The fitting study also accepts `--loss=100`, `--compare-fusion`,
+`--maia-provider=webgpu` and `--maia-batch=32`. Fusion uses exact-depth
+Stockfish 18 lite and validation-selected native blending settings.
+
 ## Production domain
 
 `node --test tests\domain-migration.test.mjs tests\server-platform.test.mjs`

@@ -36,6 +36,10 @@ export default class Neural {
                     return;
                 } catch(error) {
                     this.destroySession(error);
+                    if(this.provider === 'webgpu') {
+                        this.provider = 'wasm';
+                        this.report(`Maia GPU initialization failed, retrying on CPU: ${error.message}`);
+                    }
                     if(this.closed) throw error;
                     if(this.generations >= MAX_ATTEMPTS) {
                         this.unavailable = error;
@@ -49,8 +53,13 @@ export default class Neural {
         return this.initializing;
     }
 
-    openSession() {
-        if(this.closed) return Promise.reject(new Error('Fusion closed'));
+    async openSession() {
+        if(this.closed) throw new Error('Fusion closed');
+        if(!this.provider) {
+            const adapter = await globalThis.navigator?.gpu?.requestAdapter();
+            this.provider = adapter ? 'webgpu' : 'wasm';
+            this.report(`Maia 3 inference backend: ${this.provider}`);
+        }
         this.sessionError = null;
         this.generations++;
 
@@ -59,6 +68,7 @@ export default class Neural {
             const timer = setTimeout(() => reject(new Error('Maia 3 loading timed out')), LOAD_TIMEOUT);
             this.loadTimer = timer;
             this.engine = new MaiaEngine({
+                provider:this.provider,
                 onMessage: () => {},
                 onStatus: status => {
                     if(this.closed) return;

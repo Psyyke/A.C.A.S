@@ -132,6 +132,9 @@
         "*[data-translation-ffs-videostream]": "Video akışı",
         "#des-no-result-text": "Bazı ayarlar motorun UCI çıktısından dinamik olarak ayrıştırılır. Motorunuzu başlatmak ve dinamik ayarları yüklemek için lütfen bir satranç tahtası açın.",
         "[data-translation-mix-prefer-book-hint]": "Paylaşılan havuzda bu seçenek, katılan tüm kitaplara öncelik verir",
+        "[data-translation-mix-personality]": "Kişilik alışkanlıklarını izle",
+        "[data-translation-mix-personality-hint]": "Bu yüzdeler yerine kişiliğin öğrendiği hata oranlarını kullanır",
+        "[data-translation-mix-habits-note]": "Kitap hamleleri kendi ağırlıklarını korur. Öğrenilen alışkanlıklar yalnızca motor hamlelerini karıştırır.",
         "[data-translation-mix-shared]": "Profiller arasında havuzu paylaş",
         "[data-translation-mix-shared-hint]": "Havuzu paylaşan ve kullanılabilir hamlesi olan profiller eşit şansa sahip olur",
         "[data-translation-mix-off]": "Kapalı",
@@ -579,6 +582,16 @@
             "shoot": "sonra {square} karesine ok at",
             "names": { "pawn": "Piyon", "lance": "Mızrak", "silver": "Gümüş general", "gold": "Altın general", "cannon": "Top", "horse": "At", "elephant": "Fil", "advisor": "Danışman", "general": "General", "chariot": "Savaş arabası", "soldier": "Asker", "dragonHorse": "Ejderha atı", "dragonKing": "Ejderha kralı", "archbishop": "Başpiskopos", "chancellor": "Şansölye", "amazon": "Amazon", "hawk": "Şahin", "ferz": "Ferz", "wazir": "Vezir", "centaur": "Sentor", "commoner": "Halktan biri", "banner": "Sancak", "drunkElephant": "Sarhoş fil", "crownPrince": "Veliaht", "dragon": "Ejderha", "met": "Met", "khon": "Kon", "aiwok": "Ay vok" },
             "drop": "Yerleştir: {piece}, hedef {square}", "promoted": "Terfi etmiş {piece}", "promotionOnly": "terfi eder", "unknownPiece": "Taş {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Eski tercihler yaklaşık olarak dönüştürüldü. Eski formüller ve saat, renk ve açılış için geçersiz kılma ayarları yeniden oluşturulmaz.",
+            "title": "Kişilik",
+            "choose": "Kişilik yükle",
+            "invalid": "Geçersiz kişilik",
+            "remove": "Kişiliği kaldır",
+            "loadFailed": "Kişilik yüklenemedi.",
+            "removeFailed": "Kişilik kaldırılamadı.",
+            "build": "Kişilik oluştur veya test et (.pbin)"
         },
         "appearance": {
             "colors": "Renkler",

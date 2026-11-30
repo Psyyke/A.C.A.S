@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Strumień wideo",
         "#des-no-result-text": "Niektóre ustawienia są analizowane dynamicznie z wyjścia UCI silnika. Proszę otworzyć szachownicę, aby uruchomić silnik i załadować dynamiczne ustawienia.",
         "[data-translation-mix-prefer-book-hint]": "We współdzielonej puli ta opcja priorytetowo traktuje wszystkie uczestniczące książki",
+        "[data-translation-mix-personality]": "Podążaj za nawykami osobowości",
+        "[data-translation-mix-personality-hint]": "Używa wyuczonych częstotliwości błędów osobowości zamiast tych procentów",
+        "[data-translation-mix-habits-note]": "Ruchy z książki zachowują własne wagi. Wyuczone nawyki mieszają tylko ruchy silnika.",
         "[data-translation-mix-shared]": "Współdziel pulę między profilami",
         "[data-translation-mix-shared-hint]": "Współdzielone profile z dostępnymi ruchami mają równą szansę",
         "[data-translation-mix-off]": "Wyłączone",
@@ -581,6 +584,16 @@
             "shoot": "następnie wystrzel strzałę na {square}",
             "names": { "pawn": "Pion", "lance": "Lanca", "silver": "Srebrny generał", "gold": "Złoty generał", "cannon": "Armata", "horse": "Koń", "elephant": "Słoń", "advisor": "Doradca", "general": "Generał", "chariot": "Rydwan", "soldier": "Żołnierz", "dragonHorse": "Smoczy koń", "dragonKing": "Smoczy król", "archbishop": "Arcybiskup", "chancellor": "Kanclerz", "amazon": "Amazonka", "hawk": "Jastrząb", "ferz": "Ferz", "wazir": "Wezyr", "centaur": "Centaur", "commoner": "Zwykły król", "banner": "Sztandar", "drunkElephant": "Pijany słoń", "crownPrince": "Książę koronny", "dragon": "Smok", "met": "Met", "khon": "Khon", "aiwok": "Aj wok" },
             "drop": "Wstaw: {piece}, pole {square}", "promoted": "Promowana figura: {piece}", "promotionOnly": "promocja", "unknownPiece": "Figura {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Dawne preferencje zostały przekształcone w przybliżeniu. Dawne formuły oraz nadpisania zegara, koloru i otwarcia nie są odtwarzane.",
+            "title": "Osobowość",
+            "choose": "Wczytaj osobowość",
+            "invalid": "Nieprawidłowa osobowość",
+            "remove": "Usuń osobowość",
+            "loadFailed": "Nie udało się wczytać osobowości.",
+            "removeFailed": "Nie udało się usunąć osobowości.",
+            "build": "Twórz lub testuj osobowości (.pbin)"
         },
         "appearance": {
             "colors": "Kolory",

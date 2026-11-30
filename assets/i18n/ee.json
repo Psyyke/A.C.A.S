@@ -132,6 +132,9 @@
         "*[data-translation-ffs-videostream]": "Videovoog",
         "#des-no-result-text": "Mõned seaded analüüsitakse dünaamiliselt mootori UCI väljundist. Avage malelaud, et käivitada oma mootor ja laadida dünaamilised seaded.",
         "[data-translation-mix-prefer-book-hint]": "Jagatud kogumis eelistatakse kõiki osalevaid raamatuid",
+        "[data-translation-mix-personality]": "Järgi isiksuse harjumusi",
+        "[data-translation-mix-personality-hint]": "Kasutab nende protsentide asemel isiksuse õpitud vigade määrasid",
+        "[data-translation-mix-habits-note]": "Raamatu käigud säilitavad oma kaalud. Õpitud harjumused segavad ainult mootori käike.",
         "[data-translation-mix-shared]": "Jaga profiilide vahel kogum",
         "[data-translation-mix-shared-hint]": "Jagavad profiilid, millel on saadaval käike, saavad võrdsed võimalused",
         "[data-translation-mix-off]": "Väljas",
@@ -580,6 +583,16 @@
             "shoot": "seejärel lase nool ruudule {square}",
             "names": { "pawn": "Ettur", "lance": "Oda", "silver": "Hõbekindral", "gold": "Kuldkindral", "cannon": "Kahur", "horse": "Hobune", "elephant": "Elevant", "advisor": "Nõuandja", "general": "Kindral", "chariot": "Sõjavanker", "soldier": "Sõdur", "dragonHorse": "Draakonhobune", "dragonKing": "Draakonikuningas", "archbishop": "Peapiiskop", "chancellor": "Kantsler", "amazon": "Amatsoon", "hawk": "Kull", "ferz": "Fers", "wazir": "Visiir", "centaur": "Kentaur", "commoner": "Tavaline kuningas", "banner": "Lipp", "drunkElephant": "Purjus elevant", "crownPrince": "Kroonprints", "dragon": "Draakon", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
             "drop": "Aseta {piece} ruudule {square}", "promoted": "Edutatud {piece}", "promotionOnly": "edutamine", "unknownPiece": "Malend {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Vanad eelistused teisendati ligikaudselt. Vanu valemeid ning kella, värvi ja avangu üle kirjutavaid seadeid ei taastata.",
+            "title": "Isiksus",
+            "choose": "Laadi isiksus",
+            "invalid": "Sobimatu isiksus",
+            "remove": "Eemalda isiksus",
+            "loadFailed": "Isiksust ei saanud laadida.",
+            "removeFailed": "Isiksust ei saanud eemaldada.",
+            "build": "Loo või testi isiksusi (.pbin)"
         },
         "appearance": {
             "colors": "Värvid",

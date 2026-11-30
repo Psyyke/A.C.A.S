@@ -47,6 +47,9 @@
         "*[data-translation-external-engine-2]": "Տեղադրեք A.C.A.S սերվերը", "*[data-translation-external-engine-3]": "արտաքին շարժիչներից օգտվելու համար", "*[data-translation-stat-ec]": "Շարժիչի հաշվարկներ", "*[data-translation-stat-ci]": "Ստեղծված աշխատաշրջաններ", "*[data-translation-stat-am]": "Ակտիվ րոպեներ", ".stable-engine-tag": "Կայուն", ".variants-engine-tag": "Տարբերակներ", ".realistic-engine-tag": "Մարդանման", ".unstable-engine-tag": "Անկայուն", ".multithread-tag": "Բազմահոսք",
         "*[data-translation-ffs-title]": "Լողացող վահանակի կարգավորումներ", "*[data-translation-ffs-subtitle]": "Հիմնականում Firefox-ի օգտատերերի համար", "*[data-translation-ffs-instructions]": "Լողացող վահանակը բաց պահեք, այլապես A.C.A.S-ը չի աշխատի։ Այս գործառույթն անջատելիս ինքնաբերաբար կիրառվում է ձայնային հնարք, որը որոշ դիտարկիչներում կարող է A.C.A.S-ն ակտիվ պահել առանց վահանակի։ Եթե ինչ-որ բան չի աշխատում, փորձեք Chrome-ը և A.C.A.S-ը տեսանելի պահեք բաժանված էկրանին։", "*[data-translation-webhook-title]": "Հաղորդագրություններ", "*[data-translation-webhook-subtitle]": "Կարգավորել Discord webhook հաղորդագրությունները", "*[data-translation-webhook-available-variables]": "Հասանելի փոփոխականներ", "*[data-translation-ffs-videostream]": "Տեսահոսք", "#des-no-result-text": "Որոշ կարգավորումներ դինամիկ կերպով ստացվում են շարժիչի UCI ելքից։ Շարժիչը գործարկելու և դինամիկ կարգավորումները բեռնելու համար բացեք շախմատային խաղատախտակ։",
         "[data-translation-mix-prefer-book-hint]": "Համօգտագործվող խմբում առաջնություն է տրվում բոլոր մասնակցող գրքերին",
+        "[data-translation-mix-personality]": "የባህሪ ልማዶችን ተከተል",
+        "[data-translation-mix-personality-hint]": "ከእነዚህ መቶኛዎች ይልቅ የባህሪውን የተማሩ የስህተት መጠኖች ይጠቀማል",
+        "[data-translation-mix-habits-note]": "Գրքի քայլերը պահպանում են իրենց սեփական կշիռները։ Սովորած սովորությունները խառնում են միայն շարժիչի քայլերը։",
         "[data-translation-mix-shared]": "Կիսել խմբերը պրոֆիլների միջև",
         "[data-translation-mix-shared-hint]": "Կիսվող պրոֆիլներում հասանելի քայլերն ունեն հավասար հնարավորություններ",
         "[data-translation-mix-off]": "Անջատված",
@@ -425,6 +428,16 @@
             "shoot": "ապա նետ արձակեք դեպի {square}",
             "names": { "pawn": "Զինվոր", "lance": "Նիզակ", "silver": "Արծաթե զորավար", "gold": "Ոսկե զորավար", "cannon": "Թնդանոթ", "horse": "Ձի", "elephant": "Փիղ", "advisor": "Խորհրդական", "general": "Զորավար", "chariot": "Մարտակառք", "soldier": "Զինվոր", "dragonHorse": "Վիշապաձի", "dragonKing": "Վիշապարքա", "archbishop": "Արքեպիսկոպոս", "chancellor": "Կանցլեր", "amazon": "Ամազոնուհի", "hawk": "Բազե", "ferz": "Ֆերզ", "wazir": "Վեզիր", "centaur": "Կենտավրոս", "commoner": "Սովորական արքա", "banner": "Դրոշ", "drunkElephant": "Հարբած փիղ", "crownPrince": "Թագաժառանգ", "dragon": "Վիշապ", "met": "Մետ", "khon": "Խոն", "aiwok": "Այ վոկ" },
             "drop": "Տեղադրել՝ {piece}, դաշտ՝ {square}", "promoted": "Փոխակերպված {piece}", "promotionOnly": "փոխակերպում", "unknownPiece": "Խաղաքար {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Հին նախապատվությունները փոխակերպվել են մոտավոր կերպով։ Հին բանաձևերը, ինչպես նաև ժամացույցի, գույնի և բացման վերագրումները չեն վերարտադրվում։",
+            "title": "Անհատականություն",
+            "choose": "Բեռնել անհատականությունը",
+            "invalid": "Անվավեր անհատականություն",
+            "remove": "Հեռացնել անհատականությունը",
+            "loadFailed": "Անհատականությունը չհաջողվեց բեռնել։",
+            "removeFailed": "Անհատականությունը չհաջողվեց հեռացնել։",
+            "build": "Ստեղծել կամ փորձարկել անհատականություններ (.pbin)"
         },
         "appearance": {
             "colors": "Գույներ",

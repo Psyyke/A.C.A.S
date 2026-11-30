@@ -84,6 +84,24 @@ test('external calculation sends recorded history and engine time without depth 
     assert.equal(vars.currentMovetimeTimeout, undefined);
 });
 
+test('personality depth applies to ordinary chess depth searches without overriding other modes', async () => {
+    for(const [settings, configure, expected] of [
+        [{ advancedSearchMode:'standard' }, vars => { vars.engineNodes = 0; }, 'go depth 3'],
+        [{ advancedSearchMode:'standard' }, vars => { vars.engineNodes = 0; vars.personality.depth = 1; }, 'go depth 1'],
+        [{ advancedSearchMode:'standard' }, vars => { vars.engineNodes = 100; }, 'go nodes 100'],
+        [{ advancedSearchMode:'movetime' }, () => {}, 'go movetime 5000'],
+        [{ advancedSearchMode:'infinite' }, () => {}, 'go infinite'],
+        [{ advancedSearchMode:'standard' }, vars => { vars.engineNodes = 0; vars.personality.strength = 0; }, 'go depth 12'],
+        [{ advancedSearchMode:'standard' }, vars => { vars.engineNodes = 0; vars.useChess960 = true; }, 'go depth 12']
+    ]) {
+        const { instance, vars, commands } = fixture(settings);
+        vars.personality = { strength:100, depth:3 };
+        configure(vars);
+        await instance.calculateBestMoves(instance.currentFen);
+        assert.equal(commands[1], expected);
+    }
+});
+
 test('a stale calculation never enters or leaves the Funneling preparation barrier', async () => {
     const { instance } = fixture();
     const currentFen = instance.currentFen;

@@ -1,3 +1,5 @@
+import { validatePersonality } from '../../app/assets/js/personality/personality.js';
+
 const modes = ['priority', 'blend', 'equal'];
 const orientations = ['white', 'black'];
 const positionKey = /^[0-9a-f]{16}$/;
@@ -23,13 +25,15 @@ export function validateWorkspace(stack) {
         }
     }
     if(!ids.has(stack.active)) throw new Error('Invalid selected book');
+    if(stack.personality) validatePersonality(stack.personality);
     return stack;
 }
 
 export function writeWorkspace(stack) {
     validateWorkspace(stack);
     return JSON.stringify({
-        format: 'acas-booksmith', version: 1,
+        format: 'acas-booksmith', version: stack.personality ? 2 : 1,
+        ...(stack.personality ? { personality: stack.personality } : {}),
         mode: stack.mode, orientation: stack.orientation, active: stack.active,
         layers: stack.layers.map(({ id, name, color, enabled, book }) => ({
             id, name, color, enabled,
@@ -40,7 +44,7 @@ export function writeWorkspace(stack) {
 
 export function readWorkspace(text) {
     const data = JSON.parse(text);
-    if(data?.format !== 'acas-booksmith' || data.version !== 1 || !Array.isArray(data.layers))
+    if(data?.format !== 'acas-booksmith' || !(data.version === 1 || data.version === 2 && data.personality) || !Array.isArray(data.layers))
         throw new Error('Not a supported BookSmith workspace');
     const layers = data.layers.map(layer => {
         if(!layer || !Array.isArray(layer.positions)) throw new Error('Invalid workspace book');
@@ -58,5 +62,6 @@ export function readWorkspace(text) {
         }
         return { id: layer.id, name: layer.name, color: layer.color, enabled: layer.enabled, book };
     });
-    return validateWorkspace({ mode: data.mode, orientation: data.orientation, active: data.active, layers });
+    return validateWorkspace({ mode: data.mode, orientation: data.orientation, active: data.active, layers,
+        ...(data.personality ? { personality: data.personality } : {}) });
 }

@@ -15,6 +15,7 @@
 
 import * as wasmOrt from '../libraries/onnxruntime-web/ort.wasm.bundle.min.js';
 import { getPersonalModel } from './personal-models.js';
+import { float32Maia3 } from './float32.js';
 let ort = wasmOrt;
 let provider = 'wasm';
 
@@ -94,8 +95,10 @@ let modelUrl = null;
 let modelVersion = null;
 let tokenChannels;
 
-async function initSession(buffer) {
+async function initSession(buffer, bundled = true) {
 	ort.env.wasm.numThreads = 1;
+	// Preserve the bundled weights, but avoid half-precision GPU accumulation.
+	if(provider === 'webgpu' && bundled) buffer = float32Maia3(new Uint8Array(buffer));
 	session = await ort.InferenceSession.create(buffer, {
 		executionProviders: [provider]
 	});
@@ -116,13 +119,15 @@ self.onmessage = async (e) => {
 				modelUrl = msg.modelUrl;
 				modelVersion = msg.modelVersion;
 				postMessage({ type: 'status', status: 'loading' });
-				if(msg.modelId) {
-					if(!['wasm', 'webgpu'].includes(msg.provider || 'wasm')) throw new Error('Invalid Maia 3 inference provider.');
-					provider = msg.provider || 'wasm';
+				if(!['wasm', 'webgpu'].includes(msg.provider || 'wasm')) throw new Error('Invalid Maia 3 inference provider.');
+				provider = msg.provider || 'wasm';
+				if(msg.modelId || provider === 'webgpu') {
 					ort = await import('../lc0/dist/ort.webgpu.bundle.min.mjs');
 					ort.env.wasm.wasmPaths = new URL('../lc0/dist/', import.meta.url).href;
+				}
+				if(msg.modelId) {
 					const model = await getPersonalModel(msg.modelId);
-					await initSession(await model.file.arrayBuffer());
+					await initSession(await model.file.arrayBuffer(), false);
 					if(!session.inputNames.includes('tokens') || !session.outputNames.includes('logits_move')
 						|| !session.outputNames.includes('logits_value')) throw new Error('The uploaded ONNX file is not a compatible Maia 3 network.');
 					postMessage({ type: 'status', status: 'ready', tokenChannels });

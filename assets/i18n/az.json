@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Video axını",
         "#des-no-result-text": "Bəzi parametrlər mühərrikin UCI çıxışından dinamik olaraq təhlil olunur. Mühərrikinizi başlatmaq və dinamik parametrləri yükləmək üçün şahmat lövhəsini açın.",
         "[data-translation-mix-prefer-book-hint]": "Paylaşılan hovuzda bütün iştirakçı kitablar üstün tutulur",
+        "[data-translation-mix-personality]": "Şəxsiyyət vərdişlərini izlə",
+        "[data-translation-mix-personality-hint]": "Bu faizlər əvəzinə şəxsiyyətin öyrənilmiş səhv nisbətlərindən istifadə edir",
+        "[data-translation-mix-habits-note]": "Kitab gedişləri öz çəkisini saxlayır. Öyrənilmiş vərdişlər yalnız mühərrik gedişlərini qarışdırır.",
         "[data-translation-mix-shared]": "Hovuzu profillər arasında paylaş",
         "[data-translation-mix-shared-hint]": "İstifadə olunan gedişi olan paylaşım profilləri eyni şans əldə edir",
         "[data-translation-mix-off]": "Söndürülüb",
@@ -581,6 +584,16 @@
             "shoot": "sonra {square} xanasına ox at",
             "names": { "pawn": "Piyada", "lance": "Nizə", "silver": "Gümüş general", "gold": "Qızıl general", "cannon": "Top", "horse": "At", "elephant": "Fil", "advisor": "Məsləhətçi", "general": "General", "chariot": "Döyüş arabası", "soldier": "Əsgər", "dragonHorse": "Əjdaha atı", "dragonKing": "Əjdaha şahı", "archbishop": "Arxiyepiskop", "chancellor": "Kansler", "amazon": "Amazon", "hawk": "Şahin", "ferz": "Fərz", "wazir": "Vəzir", "centaur": "Kentavr", "commoner": "Adi şah", "banner": "Bayraq", "drunkElephant": "Sərxoş fil", "crownPrince": "Vəliəhd", "dragon": "Əjdaha", "met": "Met", "khon": "Xon", "aiwok": "Ay vok" },
             "drop": "Yerləşdir: {piece}, xana {square}", "promoted": "Çevrilmiş {piece}", "promotionOnly": "çevrilmə", "unknownPiece": "Fiqur {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Köhnə seçimlər təxmini olaraq çevrilib. Köhnə düsturlar və saat, rəng və açılış üçün xüsusi əvəzetmələr bərpa edilmir.",
+            "title": "Şəxsiyyət",
+            "choose": "Şəxsiyyəti yüklə",
+            "invalid": "Yanlış şəxsiyyət",
+            "remove": "Şəxsiyyəti sil",
+            "loadFailed": "Şəxsiyyət yüklənmədi.",
+            "removeFailed": "Şəxsiyyət silinmədi.",
+            "build": "Şəxsiyyət yarat və ya sınayın (.pbin)"
         },
         "appearance": {
             "colors": "Rənglər",

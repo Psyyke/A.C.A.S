@@ -132,6 +132,9 @@
         "*[data-translation-ffs-videostream]": "Video tok",
         "#des-no-result-text": "Neka podešavanja se dinamički analiziraju iz UCI izlaza motora. Otvorite šahovsku tablu da biste pokrenuli svoj motor i učitali dinamička podešavanja.",
         "[data-translation-mix-prefer-book-hint]": "У заједничком базену ово даје предност свим укљученим књигама",
+        "[data-translation-mix-personality]": "Прати навике личности",
+        "[data-translation-mix-personality-hint]": "Користи научене стопе грешака личности уместо ових процената",
+        "[data-translation-mix-habits-note]": "Потези из књиге задржавају сопствене тежине. Научене навике мешају само потезе мотора.",
         "[data-translation-mix-shared]": "Дели базен међу профилима",
         "[data-translation-mix-shared-hint]": "Профили који деле базен и имају доступне потезе добијају једнаке шансе",
         "[data-translation-mix-off]": "Искључено",
@@ -579,6 +582,16 @@
             "shoot": "затим испали стрелу на {square}",
             "names": { "pawn": "Пешак", "lance": "Копље", "silver": "Сребрни генерал", "gold": "Златни генерал", "cannon": "Топовско оруђе", "horse": "Коњ", "elephant": "Слон", "advisor": "Саветник", "general": "Генерал", "chariot": "Бојна кола", "soldier": "Војник", "dragonHorse": "Змајски коњ", "dragonKing": "Краљ змајева", "archbishop": "Надбискуп", "chancellor": "Канцелар", "amazon": "Амазонка", "hawk": "Јастреб", "ferz": "Ферз", "wazir": "Везир", "centaur": "Кентаур", "commoner": "Обични краљ", "banner": "Застава", "drunkElephant": "Пијани слон", "crownPrince": "Престолонаследник", "dragon": "Змај", "met": "Мет", "khon": "Кхон", "aiwok": "Ај вок" },
             "drop": "Постави: {piece}, поље {square}", "promoted": "Промовисана фигура: {piece}", "promotionOnly": "промоција", "unknownPiece": "Фигура {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Стара подешавања су приближно претворена. Старе формуле и надјачавања за сат, боју и отварање се не пресликавају.",
+            "title": "Личност",
+            "choose": "Учитај личност",
+            "invalid": "Неважећа личност",
+            "remove": "Уклони личност",
+            "loadFailed": "Личност није могла да се учита.",
+            "removeFailed": "Личност није могла да се уклони.",
+            "build": "Направи или тестирај личности (.pbin)"
         },
         "appearance": {
             "colors": "Боје",

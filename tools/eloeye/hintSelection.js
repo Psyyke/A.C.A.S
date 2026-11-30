@@ -41,7 +41,7 @@ const categoryOf = candidate => priority.includes(candidate.category) ? candidat
     : candidate.best === true && candidate.safe === true ? 'best'
     : candidate.safe === true ? 'secondary' : 'other';
 
-export function selectHintMove(moves, candidates = [], random = Math.random, weights = defaultSelectionWeights) {
+export function selectHintMove(moves, candidates = [], random = Math.random, weights = defaultSelectionWeights, pickFromGroup = null) {
     weights = validateSelectionWeights(weights);
     const available = new Map(moves.map(move => [key(move), move]));
     const ranked = candidates.filter(candidate => candidate && available.has(candidateKey(candidate))
@@ -65,5 +65,6 @@ export function selectHintMove(moves, candidates = [], random = Math.random, wei
     if(!total) return { move: null, legacy: false };
     let draw = random() * total;
     const group = groups.find(group => (draw -= group.weight) < 0) || groups.at(-1);
-    return { move: group.moves[Math.floor(random() * group.moves.length)], category: group.category, legacy: false, fallback };
+    return { move: pickFromGroup ? pickFromGroup(group.moves) : group.moves[Math.floor(random() * group.moves.length)],
+        category: group.category, legacy: false, fallback };
 }

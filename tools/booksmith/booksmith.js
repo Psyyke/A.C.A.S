@@ -8,6 +8,8 @@ import {
 } from './book.js';
 import { bookPresets, buildPreset } from './presets.js';
 import { readWorkspace, validateWorkspace, writeWorkspace } from './workspace.js';
+import { settingHelp } from './help.js';
+import { bookArrow, fitBookArrows } from './bookArrow.js';
 
 const palette = ['#60aaa5', '#de8a82', '#cbb8ee', '#97c79b', '#fcb2c7', '#68b4dc', '#7890c8', '#be84ae'];
 const legacyColors = new Map([
@@ -72,7 +74,8 @@ const history = { undo: [], redo: [], open: null };
 function snapshot() {
     return {
         layers: state.layers.map(layer => ({ layer, name: layer.name, color: layer.color, enabled: layer.enabled })),
-        mode: state.mode, active: state.active, positions: new Map()
+        mode: state.mode, active: state.active, positions: new Map(),
+        personality: state.personality ? structuredClone(state.personality) : null
     };
 }
 
@@ -130,6 +133,8 @@ function restore(from, to) {
     to.push(inverse);
     state.layers = step.layers.map(({ layer, name, color, enabled }) => Object.assign(layer, { name, color, enabled }));
     state.mode = step.mode;
+    state.personality = step.personality;
+    document.dispatchEvent(new Event('booksmith-personality-restored'));
     state.active = state.layers.some(layer => layer.id === step.active) ? step.active : state.layers[0]?.id;
     document.querySelector(`input[name="mode"][value="${state.mode}"]`).checked = true;
     refresh();
@@ -188,6 +193,24 @@ function save() {
     save.timer = setTimeout(write, 400);
 }
 
+let layoutStorageWarning = false;
+function saveLoadingLayout(invalidate = false) {
+    if($('books-panel').inert || storageBlocked || save.timer || document.fonts.status !== 'loaded') return;
+    try {
+        if(state.path.length !== 1 || !$('games').hidden || !$('import-warning').hidden) {
+            if(invalidate) localStorage.removeItem('acas-booksmith-layout-v1');
+            return;
+        }
+        localStorage.setItem('acas-booksmith-layout-v1', JSON.stringify({
+            width:innerWidth, stack:$('stack').getBoundingClientRect().height,
+            studio:$('books-panel').querySelector('.book-studio').getBoundingClientRect().height
+        }));
+    } catch(error) {
+        if(!layoutStorageWarning) console.warn('BookSmith could not save the loading layout:', error);
+        layoutStorageWarning = true;
+    }
+}
+
 function write() {
     save.timer = null;
     if(storageBlocked || !db) return void ($('saved-status').textContent = 'Not saved in this browser');
@@ -196,12 +219,16 @@ function write() {
         const transaction = db.transaction('state', 'readwrite');
         transaction.objectStore('state').put({
             mode: state.mode, active: state.active, orientation: state.orientation,
+            ...(state.personality ? { personality: state.personality } : {}),
             layers: state.layers.map(({ id, name, color, enabled, book }) => ({ id, name, color, enabled, book }))
         }, 'stack');
         transaction.oncomplete = () => {
             if(storageBlocked) return;
             $('storage-warning').hidden = true;
-            if(!save.timer) $('saved-status').textContent = 'Saved in this browser';
+            if(!save.timer) {
+                $('saved-status').textContent = 'Saved in this browser';
+                saveLoadingLayout(true);
+            }
         };
         transaction.onabort = () => failed(transaction.error);
         transaction.onerror = () => failed(transaction.error);
@@ -237,28 +264,12 @@ function openingName() {
 
 // Chessground snaps its board to whole pixels per square, so the arrow layer follows it rather than the wrapper.
 function fitArrows() {
-    const arrows = $('board').querySelector('.book-arrows');
-    const container = $('board').querySelector('cg-container');
-    if(!container) return;
-    const outer = $('board').getBoundingClientRect();
-    const inner = container.getBoundingClientRect();
-    if(!inner.width) return;
-    Object.assign(arrows.style, {
-        left: `${inner.left - outer.left - $('board').clientLeft}px`, top: `${inner.top - outer.top - $('board').clientTop}px`,
-        width: `${inner.width}px`, height: `${inner.height}px`
-    });
+    fitBookArrows($('board'));
 }
 
 function drawArrows(moves, chess) {
     fitArrows();
     const arrows = $('board').querySelector('.book-arrows');
-    const squareCenter = square => {
-        const file = square.charCodeAt(0) - 97;
-        const rank = Number(square[1]) - 1;
-        return state.orientation === 'white'
-            ? [(file + 0.5) * 100, (7.5 - rank) * 100]
-            : [(7.5 - file) * 100, (rank + 0.5) * 100];
-    };
     const polygons = moves.flatMap(item => {
         if(item.share <= 0) return [];
         const legal = findMove(chess, item.code);
@@ -268,19 +279,8 @@ function drawArrows(moves, chess) {
         const scale = 0.26 + 0.74 * Math.sqrt(share);
         const config = moveArrowConfig('book', share > 0 ? bookColor(lead.layer.color) : '#8a9aa0',
             0.3 + 0.45 * Math.sqrt(share), scale);
-        const [x, y] = squareCenter(legal.from);
-        const [tx, ty] = squareCenter(legal.to);
-        const distance = Math.hypot(tx - x, ty - y);
-        const dx = (tx - x) / distance, dy = (ty - y) / distance;
-        const point = (along, across) => `${x + dx * along - dy * across},${y + dy * along + dx * across}`;
-        const halfLine = config.lineWidth / 2, halfHead = config.arrowheadWidth / 2;
-        const base = distance - config.arrowheadHeight;
-        const polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-        polygon.setAttribute('points', [
-            point(config.startOffset, -halfLine), point(base, -halfLine), point(base, -halfHead),
-            point(distance, 0), point(base, halfHead), point(base, halfLine), point(config.startOffset, halfLine)
-        ].join(' '));
-        polygon.setAttribute('style', `${config.style}\nstroke-width: ${0.5 * scale}%;`);
+        const polygon = bookArrow(item.code, state.orientation, config);
+        polygon.style.strokeWidth = `${0.5 * scale}%`;
         return [polygon];
     });
     arrows.replaceChildren(...polygons);
@@ -502,6 +502,7 @@ function refresh({ keepOrder = false } = {}) {
 function workspaceActions() {
     $('backup-workspace').disabled = !state.layers.length;
     $('restore-workspace').disabled = restoringWorkspace || $('import').disabled || $('presets').getAttribute('aria-busy') === 'true';
+    $('clear-all').disabled = false;
 }
 
 function go(move) {
@@ -967,6 +968,7 @@ $('nav-flip').addEventListener('click', () => {
 const typing = target => target.closest?.('textarea, [contenteditable="true"], input:not([type="range"], [type="radio"], [type="checkbox"], [type="file"])');
 
 document.addEventListener('keydown', event => {
+    if(event.defaultPrevented) return;
     if($('add-book-dialog').open) return;
     if((event.ctrlKey || event.metaKey) && !event.altKey && !typing(event.target) && !$('promotion')) {
         const key = event.key.toLowerCase();
@@ -974,8 +976,9 @@ document.addEventListener('keydown', event => {
             event.preventDefault();
             return key === 'y' || event.shiftKey ? redo() : undo();
         }
+        if($('books-panel').hidden) return;
     }
-    if(editable(event.target) || event.altKey || event.ctrlKey || event.metaKey || $('promotion')) return;
+    if($('books-panel').hidden || editable(event.target) || event.altKey || event.ctrlKey || event.metaKey || $('promotion')) return;
     const actions = { ArrowLeft: back, ArrowRight: forward, Home: toStart, End: toEnd };
     if(!actions[event.key]) return;
     event.preventDefault();
@@ -1043,40 +1046,6 @@ function askGames(name, games) {
 }
 
 const gamesAnswer = () => new Promise(resolve => { gamesChoice = resolve; });
-
-function settingHelp(heading, input, text) {
-    const help = document.createElement('span');
-    help.className = 'maia-field-help';
-    const trigger = document.createElement('button');
-    trigger.type = 'button';
-    trigger.className = 'bi bi-info-circle';
-    trigger.setAttribute('aria-label', `Help for ${heading.textContent.trim()}`);
-    const tip = document.createElement('span');
-    tip.id = `${input.id}-help`;
-    tip.className = 'maia-field-tip';
-    tip.setAttribute('role', 'tooltip');
-    tip.textContent = text;
-    trigger.setAttribute('aria-describedby', tip.id);
-    input.setAttribute('aria-describedby', tip.id);
-    help.append(trigger, tip);
-    heading.append(help);
-    const show = () => {
-        tip.style.visibility = '';
-        const rect = trigger.getBoundingClientRect();
-        const width = Math.min(300, innerWidth - 24);
-        tip.style.width = `${width}px`;
-        tip.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - width - 12))}px`;
-        tip.style.top = `${Math.max(12, Math.min(rect.bottom + 6, innerHeight - tip.offsetHeight - 12))}px`;
-    };
-    help.addEventListener('mouseenter', show);
-    help.addEventListener('focusin', show);
-    trigger.addEventListener('keydown', event => {
-        if(event.key === 'Escape') {
-            tip.style.visibility = 'hidden';
-            trigger.blur();
-        }
-    });
-}
 
 for(const [id, text] of Object.entries({
     'games-player': "Only count this player's moves. All players counts both players in every game.",
@@ -1294,7 +1263,9 @@ $('restore-workspace').addEventListener('change', async () => {
         if(!confirm('Replace the current workspace with this backup? You can undo this.')) return;
         const step = remember();
         step.orientation = state.orientation;
+        state.personality = null;
         Object.assign(state, restored);
+        document.dispatchEvent(new Event('booksmith-personality-restored'));
         state.path = [{ fen: startFen, key: positionKey(startFen) }];
         state.future = [];
         document.querySelector(`input[name="mode"][value="${state.mode}"]`).checked = true;
@@ -1314,8 +1285,10 @@ $('restore-workspace').addEventListener('change', async () => {
 });
 
 $('clear-all').addEventListener('click', () => {
-    if(state.layers.some(layer => layer.book.size) && !confirm('Remove all books?')) return;
+    if((state.personality || state.layers.some(layer => layer.book.size)) && !confirm('Remove all books and personality?')) return;
     remember();
+    state.personality = null;
+    document.dispatchEvent(new Event('booksmith-personality-restored'));
     state.layers = [newLayer('My book')];
     state.active = state.layers[0].id;
     state.path = [state.path[0]];
@@ -1329,11 +1302,15 @@ new ResizeObserver(() => {
     fitArrows();
 }).observe($('board'));
 
+const layoutObserver = new ResizeObserver(() => saveLoadingLayout());
+layoutObserver.observe($('stack'));
+layoutObserver.observe($('books-panel').querySelector('.book-studio'));
+
 try {
     const saved = await load();
     if(saved !== null) {
-        const { layers, mode, orientation, active } = validateWorkspace(saved);
-        Object.assign(state, { layers, mode, orientation, active });
+        const { layers, mode, orientation, active, personality } = validateWorkspace(saved);
+        Object.assign(state, { layers, mode, orientation, active, personality });
     }
     storageBlocked = false;
     $('saved-status').textContent = saved ? 'Saved in this browser' : 'Saves in this browser';
@@ -1348,6 +1325,8 @@ if(!state.layers.length) {
 }
 document.querySelector(`input[name="mode"][value="${state.mode}"]`).checked = true;
 $('clear-all').disabled = false;
+await document.fonts.ready;
 document.querySelector('.book-workbench').inert = false;
 refresh();
+$('books-panel').querySelector('.book-stack-ghost').replaceChildren();
 loadOpenings();

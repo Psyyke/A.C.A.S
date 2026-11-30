@@ -56,6 +56,7 @@ import { packGroundedMessages } from '../grounded-packing.js';
 import { englishCoachingInput } from '../pcf-input.js';
 import { findPlayedMove } from '../questions.js';
 import { moveEvent, positionEvent } from '../chat.js';
+import MoveGrader from '../../../js/misc/moveGrade.js';
 import * as formatting from '../formatting.js';
 import * as style from '../coach-style.js';
 import { cleanEvidenceTalk } from '../thought-injection.js';
@@ -238,12 +239,7 @@ async function engineAdapter() {
         }
         return [...best.entries()].sort((a, b) => a[0] - b[0]).map(([, line]) => line);
     };
-    // MoveEvaluator needs a DOM, so its grading methods are lifted out of the source as they are.
-    const source = readFileSync(new URL('../../../js/MoveEvaluator.js', import.meta.url), 'utf8');
-    const constructorBody = source.slice(source.indexOf('this.resultLabels'), source.indexOf('winningChances(score)'));
-    const methods = source.slice(source.indexOf('winningChances(score)'), source.indexOf('async evaluateJob'));
-    const Grader = new Function(`return class { constructor() { ${constructorBody.replace(/\}\s*$/, '')} } ${methods} }`)();
-    const grader = new Grader();
+    const grader = new MoveGrader();
     return {
         lines: (fen, options) => (queue = queue.then(() => search(fen, options))),
         compare: (...values) => grader.compare(...values),

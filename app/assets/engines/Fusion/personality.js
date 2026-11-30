@@ -1,4 +1,4 @@
-import { Chess } from '../libraries/chessjs/chess.js';
+import { matrixBoard, matrixMove, attackMatrix } from '../../js/personality/boardFeatures.js';
 
 const pieceValues = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const clamp = value => Math.max(-1, Math.min(1, value));
@@ -6,80 +6,43 @@ const file = square => square.charCodeAt(0) - 97;
 const rank = square => Number(square[1]) - 1;
 const distance = (a, b) => Math.max(Math.abs(file(a) - file(b)), Math.abs(rank(a) - rank(b)));
 
-// Geometric attacks, not legal moves: pawn pushes are not attacks, and pinned
-// pieces still exert pressure. This is a style feature, never a tactical proof.
-function attacks(piece, target, board) {
-    const dx = file(target) - file(piece.square);
-    const dy = rank(target) - rank(piece.square);
-    if(dx === 0 && dy === 0) return false;
-
-    if(piece.type === 'p') return Math.abs(dx) === 1 && dy === (piece.color === 'w' ? 1 : -1);
-    if(piece.type === 'n') return Math.abs(dx) * Math.abs(dy) === 2;
-    if(piece.type === 'k') return Math.max(Math.abs(dx), Math.abs(dy)) === 1;
-
-    const diagonal = Math.abs(dx) === Math.abs(dy);
-    const straight = dx === 0 || dy === 0;
-    if((piece.type === 'b' && !diagonal) || (piece.type === 'r' && !straight)
-        || (piece.type === 'q' && !diagonal && !straight)) return false;
-
-    const stepX = Math.sign(dx);
-    const stepY = Math.sign(dy);
-    for(let x = file(piece.square) + stepX, y = rank(piece.square) + stepY;
-        x !== file(target) || y !== rank(target); x += stepX, y += stepY) {
-        if(board.get(String.fromCharCode(97 + x) + (y + 1))) return false;
-    }
-    return true;
-}
+const squareName = square => 'abcdefgh'[square % 8] + ((square >> 3) + 1);
+const values = [0, 1, 3, 3, 5, 9, 0];
 
 function defensiveState(board, color) {
-    const pieces = board.board().flat().filter(Boolean);
-    const own = pieces.filter(piece => piece.color === color);
-    const enemy = pieces.filter(piece => piece.color !== color);
-    const king = own.find(piece => piece.type === 'k');
-    const enemyKing = enemy.find(piece => piece.type === 'k');
-    const attacked = square => enemy.some(piece => attacks(piece, square, board));
-    const ring = [];
-
-    for(let x = Math.max(0, file(king.square) - 1); x <= Math.min(7, file(king.square) + 1); x++) {
-        for(let y = Math.max(0, rank(king.square) - 1); y <= Math.min(7, rank(king.square) + 1); y++) {
-            ring.push(String.fromCharCode(97 + x) + (y + 1));
-        }
-    }
-
-    const direction = color === 'w' ? 1 : -1;
-    let shelter = 0;
-    for(let x = Math.max(0, file(king.square) - 1); x <= Math.min(7, file(king.square) + 1); x++) {
+    const pieces = board.pieces, graph = attackMatrix(pieces);
+    const king = pieces.indexOf(color * 6), enemyKing = pieces.indexOf(-color * 6);
+    if(king < 0 || enemyKing < 0) throw new Error('Fusion personality requires both kings.');
+    const ownOffset = color > 0 ? 0 : 64, enemyOffset = color > 0 ? 64 : 0;
+    let shelter = 0, pressure = 0, exposure = 0, material = 0;
+    for(let x = Math.max(0, king % 8 - 1); x <= Math.min(7, king % 8 + 1); x++) {
+        for(let y = Math.max(0, (king >> 3) - 1); y <= Math.min(7, (king >> 3) + 1); y++)
+            if(graph.counts[enemyOffset + y * 8 + x]) pressure++;
         for(let step = 1; step <= 2; step++) {
-            const pawn = board.get(String.fromCharCode(97 + x) + (rank(king.square) + direction * step + 1));
-            if(pawn?.type === 'p' && pawn.color === color) shelter += step === 1 ? 1 : 0.5;
+            const y = (king >> 3) + color * step;
+            if(y >= 0 && y < 8 && pieces[y * 8 + x] === color) shelter += step === 1 ? 1 : 0.5;
         }
     }
-
-    const exposure = own.filter(piece => piece.type !== 'k' && attacked(piece.square))
-        .reduce((sum, piece) => {
-            const defended = own.some(defender => attacks(defender, piece.square, board));
-            return sum + pieceValues[piece.type] * (defended ? 0.25 : 1);
-        }, 0);
-    const phase = Math.min(1, pieces.filter(piece => 'nbrq'.includes(piece.type))
-        .reduce((sum, piece) => sum + pieceValues[piece.type], 0) / 62);
-
-    return { king: king.square, enemyKing: enemyKing.square, shelter,
-        pressure: ring.filter(attacked).length, exposure, phase };
+    for(let square = 0; square < 64; square++) {
+        const piece = pieces[square], type = Math.abs(piece);
+        if(type >= 2 && type <= 5) material += values[type];
+        if(Math.sign(piece) === color && type !== 6 && graph.counts[enemyOffset + square])
+            exposure += values[type] * (graph.counts[ownOffset + square] ? 0.25 : 1);
+    }
+    return { king:squareName(king), enemyKing:squareName(enemyKing), shelter, pressure, exposure,
+        phase:Math.min(1, material / 62) };
 }
 
 export function moveFeatures(fen, legal) {
-    const board = new Chess(fen);
-    const color = board.turn();
+    const board = matrixBoard(fen), color = board.color;
     const before = defensiveState(board, color);
     const fullmove = Number(fen.split(' ')[5]);
     const features = new Map();
 
     for(const [uci, move] of legal) {
-        board.move({ from: move.from, to: move.to, promotion: move.promotion });
-        const after = defensiveState(board, color);
-        board.undo();
+        const after = defensiveState(matrixMove(board, move), color);
 
-        const advance = (rank(move.to) - rank(move.from)) * (color === 'w' ? 1 : -1);
+        const advance = (rank(move.to) - rank(move.from)) * color;
         const exchange = move.captured ? Math.min(pieceValues[move.piece], pieceValues[move.captured]) / 9 : 0;
         features.set(uci, {
             check: Number(/[+#]/.test(move.san)),
@@ -87,7 +50,7 @@ export function moveFeatures(fen, legal) {
             advance: clamp(advance / 2),
             retreat: Number(move.piece !== 'p' && advance < 0),
             central: Number(/^[c-f][3-6]$/.test(move.to)),
-            development: Number('nb'.includes(move.piece) && move.from[1] === (color === 'w' ? '1' : '8') && advance > 0),
+            development: Number('nb'.includes(move.piece) && move.from[1] === (color > 0 ? '1' : '8') && advance > 0),
             earlyQueen: Number(move.piece === 'q' && fullmove <= 10),
             castle: Number(/[kq]/.test(move.flags)),
             exchange,

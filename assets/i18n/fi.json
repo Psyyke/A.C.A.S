@@ -132,6 +132,9 @@
         "*[data-translation-ffs-videostream]": "Videovirta",
         "#des-no-result-text": "Jotkin asetukset analysoidaan dynaamisesti moottorin UCI-tulosteesta. Avaa shakkilauta aloittaaksesi moottorisi ja ladataksesi dynaamiset asetukset.",
         "[data-translation-mix-prefer-book-hint]": "Jaetussa poolissa tämä suosii kaikkia osallistuvia kirjoja",
+        "[data-translation-mix-personality]": "Seuraa persoonallisuuden tapoja",
+        "[data-translation-mix-personality-hint]": "Käyttää persoonallisuuden opittuja virhetiheyksiä näiden prosenttien sijaan",
+        "[data-translation-mix-habits-note]": "Kirjasiirrot säilyttävät oman painotuksensa. Opitut tavat sekoittavat vain moottorin siirtoja.",
         "[data-translation-mix-shared]": "Jaa pooli profiilien kesken",
         "[data-translation-mix-shared-hint]": "Jaetussa poolissa mahdollisia siirtoja sisältävät profiilit saavat yhtä suuret mahdollisuudet",
         "[data-translation-mix-off]": "Pois",
@@ -579,6 +582,16 @@
             "shoot": "ammu sitten nuoli ruutuun {square}",
             "names": { "pawn": "Sotilas", "lance": "Peitsi", "silver": "Hopeakenraali", "gold": "Kultakenraali", "cannon": "Tykki", "horse": "Hevonen", "elephant": "Norsu", "advisor": "Neuvonantaja", "general": "Kenraali", "chariot": "Sotavaunu", "soldier": "Sotilas", "dragonHorse": "Lohikäärmehevonen", "dragonKing": "Lohikäärmekuningas", "archbishop": "Arkkipiispa", "chancellor": "Kansleri", "amazon": "Amatsoni", "hawk": "Haukka", "ferz": "Ferssi", "wazir": "Visiiri", "centaur": "Kentauri", "commoner": "Tavallinen kuningas", "banner": "Lippu", "drunkElephant": "Juopunut norsu", "crownPrince": "Kruununprinssi", "dragon": "Lohikäärme", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
             "drop": "Pudota {piece} ruutuun {square}", "promoted": "Korotettu {piece}", "promotionOnly": "korotus", "unknownPiece": "Nappula {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Vanhat asetukset on muunnettu likimääräisesti. Vanhoja kaavoja eikä kellon, värin ja avauksen ohitusasetuksia palauteta.",
+            "title": "Persoonallisuus",
+            "choose": "Lataa persoonallisuus",
+            "invalid": "Virheellinen persoonallisuus",
+            "remove": "Poista persoonallisuus",
+            "loadFailed": "Persoonallisuutta ei voitu ladata.",
+            "removeFailed": "Persoonallisuutta ei voitu poistaa.",
+            "build": "Luo tai testaa persoonallisuuksia (.pbin)"
         },
         "appearance": {
             "colors": "Värit",

@@ -163,11 +163,16 @@ export default async function calculateBestMoves(currentFen, config = {}) {
             return;
         }
 
+        const personalityDepth = !learning && !specificMovesObj && variant === 'chess'
+            && !profileVariables.useChess960 && !profileVariables.onlyShowWarningMoves
+            && !isLc0Engine(engineName) && profileVariables.personality?.strength > 0
+            ? profileVariables.personality.depth : undefined;
+        const effectiveDepth = personalityDepth ?? profileVariables.searchDepth;
         let search;
         try {
             search = searchCommand({
                 advanced: profileVariables.usingAdvancedMode, mode: searchMode, movetime: engineMovetime,
-                depth: profileVariables.searchDepth, nodes: profileVariables.engineNodes,
+                depth: effectiveDepth, nodes: profileVariables.engineNodes,
                 specificMoves: specificMovesObj?.moves ? ' searchmoves ' + specificMovesObj.moves.join(' ') : ''
             });
         } catch(error) {
@@ -181,7 +186,7 @@ export default async function calculateBestMoves(currentFen, config = {}) {
             return;
         }
 
-        let isSearchInfinite = !profileVariables.searchDepth;
+        let isSearchInfinite = !effectiveDepth;
         if(isLc0Engine(engineName) || profileVariables.engineNodes > 0) {
             isSearchInfinite = profileVariables.engineNodes > 9e6;
         }

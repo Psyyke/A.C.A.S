@@ -3,8 +3,12 @@ import {
 } from '../../../../tools/eloeye/hintSelection.js';
 import { filterHintMoves, getHintSettings } from '../misc/learningHints.js';
 import { moveSelection } from '../misc/moveSelection.js';
+import { rankProfileMoves } from '../personality/profile.js';
+import { hasPersonalityBias } from '../personality/personality.js';
+import { mistakeSelectionWeights } from '../personality/mistakes.js';
 
-export const suggestionMixKeys = ['suggestionMixMode', 'suggestionMixShared', 'suggestionMixWeights', 'suggestionMixPreferBook'];
+export const suggestionMixKeys = ['suggestionMixMode', 'suggestionMixShared', 'suggestionMixWeights', 'suggestionMixPreferBook',
+    'suggestionMixPersonality'];
 
 export function readMixWeights(value) {
     return value == null || value === ''
@@ -60,7 +64,7 @@ export default class SuggestionMix {
             const mode = values[0] ?? 'off';
             if(!['off', 'books', 'all'].includes(mode)) throw new Error(`Invalid Funneling mode: ${mode}`);
             return [profile, { mode, shared: Boolean(values[1]),
-                weights: readMixWeights(values[2]), preferBook: Boolean(values[3]) }];
+                weights: readMixWeights(values[2]), preferBook: Boolean(values[3]), learned: Boolean(values[4]) }];
         }));
         if(revision !== this.configureRevision || this.instance.instanceClosed) return;
         for(const [profile, setting] of settings) {
@@ -220,11 +224,29 @@ export default class SuggestionMix {
         const available = pool.candidates.map(candidate => ({
             from: candidate.move[0], to: candidate.move[1], promotion: candidate.move[2]
         }));
-        const selection = selectHintMove(available, pool.candidates, random, pool.settings.weights);
+        const personality = pool.variables.personality?.strength;
+        const habits = pool.settings.learned && pool.variables.personality?.mistakes;
+        const mergeSafe = Boolean(habits) && hasPersonalityBias(pool.variables.personality);
+        // With a style, safe moves join the best group so the personality picks between them.
+        const candidates = mergeSafe ? pool.candidates.map(candidate => candidate.category === 'secondary'
+            ? { ...candidate, category: 'best' } : candidate) : pool.candidates;
+        const weights = habits ? mistakeSelectionWeights(habits, this.instance.currentFen, { mergeSafe }) : pool.settings.weights;
+        let personalitySource = null;
+        const selection = selectHintMove(available, candidates, random, weights, personality ? group => {
+            const sources = pool.candidates.filter(candidate => group.some(move =>
+                move.from === candidate.move[0] && move.to === candidate.move[1] && move.promotion === candidate.move[2]))
+                .map(candidate => candidate.source);
+            const ranked = rankProfileMoves(this.instance, pool.profile, this.instance.currentFen, sources);
+            if(!ranked.some(move => move.personality)) return group[Math.floor(random() * group.length)];
+            const selected = ranked[0];
+            personalitySource = selected;
+            return group.find(move => move.from === selected.player[0] && move.to === selected.player[1]
+                && move.promotion === (selected.playerPromotion || null));
+        } : null);
         const pick = selection.move && pool.candidates.find(candidate =>
             candidate.move[0] === selection.move.from && candidate.move[1] === selection.move.to
             && candidate.move[2] === selection.move.promotion);
-        return { pick, fallback: selection.fallback };
+        return { pick: personalitySource && pick ? { ...pick, source: personalitySource } : pick, fallback: selection.fallback };
     }
 
     async render(silent = false) {

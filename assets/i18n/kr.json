@@ -133,6 +133,9 @@
         "*[data-translation-ffs-videostream]": "비디오 스트림",
         "#des-no-result-text": "일부 설정은 엔진의 UCI 출력에서 동적으로 분석됩니다. 엔진을 시작하고 동적 설정을 로드하려면 체스 보드를 열어주세요.",
         "[data-translation-mix-prefer-book-hint]": "공유 풀에서는 참여하는 모든 책을 우선합니다",
+        "[data-translation-mix-personality]": "개성 습관 따르기",
+        "[data-translation-mix-personality-hint]": "이 비율 대신 개성이 학습한 실수 비율을 사용합니다",
+        "[data-translation-mix-habits-note]": "책 수는 자체 가중치를 유지합니다. 학습된 습관은 엔진 수만 혼합합니다.",
         "[data-translation-mix-shared]": "프로필 간 풀 공유",
         "[data-translation-mix-shared-hint]": "공유 풀에서 사용 가능한 수가 있는 프로필은 동일한 확률을 얻습니다",
         "[data-translation-mix-off]": "끄기",
@@ -581,6 +584,16 @@
             "names": { "pawn": "폰", "lance": "향차", "silver": "은장", "gold": "금장", "cannon": "포", "horse": "마", "elephant": "상", "advisor": "사", "general": "궁", "chariot": "차", "soldier": "졸", "dragonHorse": "용마", "dragonKing": "용왕", "archbishop": "대주교", "chancellor": "재상", "amazon": "아마존", "hawk": "매", "ferz": "페르즈", "wazir": "와지르", "centaur": "켄타우로스", "commoner": "평민", "banner": "깃발", "drunkElephant": "취상", "crownPrince": "태자", "dragon": "드래곤", "met": "멧", "khon": "콘", "aiwok": "아이워크" },
             "shogi": { "K": "왕장", "R": "비차", "B": "각행", "N": "계마", "P": "보병", "+P": "토금", "+L": "성향", "+N": "성계", "+S": "성은" },
             "drop": "기물 놓기: {piece}, 위치: {square}", "promoted": "승격한 {piece}", "promotionOnly": "승격", "unknownPiece": "기물 {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "이전 설정이 대략적으로 변환되었습니다. 이전 수식과 시계, 색상 및 오프닝 재정의 설정은 재현되지 않습니다.",
+            "title": "성격",
+            "choose": "성격 불러오기",
+            "invalid": "잘못된 성격",
+            "remove": "성격 제거",
+            "loadFailed": "성격을 불러오지 못했습니다.",
+            "removeFailed": "성격을 제거하지 못했습니다.",
+            "build": "성격 만들기 또는 테스트 (.pbin)"
         },
         "appearance": {
             "colors": "색상",

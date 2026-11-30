@@ -12,6 +12,14 @@ ONNX Runtime distribution and the explicitly selected WASM or WebGPU provider.
 Missing or incompatible files produce errors, never default-model fallback.
 No custom selection leaves the existing default engine behavior unchanged.
 
+An explicit `provider:'webgpu'` also works with the bundled model. BookSmith
+and native Fusion use it when an adapter is available. The worker expands the
+bundled float16 model to float32 in memory using the converter shared with
+DoppelMaia, avoiding larger half-precision GPU drift without another download.
+This costs more GPU memory. The existing WASM default is unchanged.
+Sampled CPU/GPU checks bound per-move probability and total variation
+differences, rather than assuming exact floating-point parity.
+
 Choose Maia 3, then open the cog beside Maia 3 Weights to upload an ONNX network
 and choose its runtime. Each profile saves its network and runtime choice in
 the app config. The ONNX file itself stays in this browser's storage and is not

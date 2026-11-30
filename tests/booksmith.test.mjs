@@ -17,6 +17,447 @@ const castleFen = 'r3k2r/pppqbppp/2np1n2/4p3/2B1P1b1/2NP1N2/PPPQBPPP/R3K2R w KQk
 const promoteFen = '8/P6k/8/8/8/8/6K1/8 w - - 0 1';
 const startKey = positionKey(startFen);
 
+test('tools page and personality page share the PBookSmith icon', { timeout:30000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        const page = await browser.newPage({ viewport:{ width:375, height:800 } });
+        await page.route('https://**', route => route.abort());
+        await page.goto(`${url}/tools/`);
+        const card = page.locator('a.tool-card[href="booksmith/personality/"]');
+        assert.equal(await card.locator('h2 div').textContent(), 'PBookSmith');
+        assert.equal(await card.locator('.personality-card-name > span').evaluate(word => getComputedStyle(word).fontWeight), '800');
+        assert.deepEqual(await card.locator('.personality-card-prefix').evaluate(prefix => ({
+            font:getComputedStyle(prefix).fontFamily, size:getComputedStyle(prefix).fontSize,
+            weight:getComputedStyle(prefix).fontWeight, stroke:getComputedStyle(prefix).webkitTextStrokeWidth
+        })), { font:'"PBookSmith Whisper", cursive', size:'36px', weight:'700', stroke:'0.5px' });
+        const icon = await card.locator('svg').evaluate(svg => svg.innerHTML);
+        const openingIcon = await page.locator('a.tool-card[href="booksmith/"] svg').evaluate(svg => svg.innerHTML);
+        assert.notDeepEqual(icon, openingIcon);
+        const pages = await card.locator('svg > path').evaluateAll(paths => paths.map(path => path.getAttribute('d')));
+        const openingPages = await page.locator('a.tool-card[href="booksmith/"] svg > path').evaluateAll(paths => paths.map(path => path.getAttribute('d')));
+        assert.ok(openingPages[0].startsWith(pages[0]));
+        assert.equal(pages[1], openingPages[1]);
+        assert.ok(await card.locator('h2').evaluate(heading => heading.scrollWidth <= heading.clientWidth));
+        await card.click();
+        assert.equal(await page.locator('h1 svg').evaluate(svg => svg.innerHTML), icon);
+        assert.equal(await page.locator('h1 svg').getAttribute('aria-label'), 'Fingerprint and book');
+    } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('PBookSmith titles stay in place while Whisper loads or fails', { timeout:30000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        for(const path of ['/tools/', '/tools/booksmith/personality/']) {
+            for(const fail of [false, true]) {
+                const page = await browser.newPage({ viewport:{ width:375, height:800 } });
+                let releaseFont, fontRequested;
+                const gate = new Promise(resolve => { releaseFont = resolve; });
+                const requested = new Promise(resolve => { fontRequested = resolve; });
+                try {
+                    await page.route('https://**', route => route.abort());
+                    await page.route('**/assets/fonts/Whisper-Regular.ttf', async route => {
+                        fontRequested();
+                        await gate;
+                        if(fail) await route.abort();
+                        else await route.continue();
+                    });
+                    await page.goto(`${url}${path}`, { waitUntil:'domcontentloaded' });
+                    await requested;
+                    assert.equal(await page.locator('link[rel="preload"][href$="Whisper-Regular.ttf"]').count(), 1);
+                    assert.equal(await page.evaluate(() => [...document.fonts].find(face => face.family === 'PBookSmith Whisper').display), 'block');
+                    await page.evaluate(() => Promise.all([
+                        document.fonts.load('16px "Rubik"'), document.fonts.load('16px "IBM Plex Sans"'),
+                        document.fonts.load('16px "Mona Sans"')
+                    ]));
+                    const measure = () => page.evaluate(() => {
+                        const prefix = document.querySelector('.personality-card-prefix, .personality-title-prefix');
+                        const heading = prefix.closest('h1, h2');
+                        const book = document.createRange();
+                        book.setStart(prefix.nextSibling.firstChild, 0);
+                        book.setEnd(book.startContainer, 4);
+                        const smith = document.createRange();
+                        smith.selectNodeContents(prefix.classList.contains('personality-card-prefix')
+                            ? prefix.nextSibling.querySelector('.elo-eye-word') : prefix.nextSibling.nextSibling);
+                        const rects = [prefix, heading.querySelector('svg')].map(node => node.getBoundingClientRect());
+                        rects.push(book.getBoundingClientRect(), smith.getBoundingClientRect());
+                        return rects.map(rect => [rect.x, rect.y, rect.width, rect.height]);
+                    });
+                    const before = await measure();
+                    assert.equal(before[2][1], before[3][1], `${path} BookSmith baseline`);
+                    assert.ok(Math.abs(before[2][0] + before[2][2] - before[3][0]) < 0.1, `${path} BookSmith spacing`);
+                    if(!fail) {
+                        await page.waitForTimeout(3500);
+                        assert.deepEqual(await measure(), before, `${path} slow font`);
+                    }
+                    releaseFont();
+                    await page.evaluate(() => document.fonts.ready);
+                    assert.deepEqual(await measure(), before, `${path} font ${fail ? 'failure' : 'load'}`);
+                    assert.equal(await page.evaluate(() => document.fonts.check('700 36px "PBookSmith Whisper"', 'P')), !fail);
+                } finally { releaseFont(); await page.close(); }
+            }
+        }
+    } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('personality heading aligns with the opening-book heading', { timeout:30000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        const page = await browser.newPage();
+        await page.route('https://**', route => route.abort());
+        for(const width of [375, 768, 1200]) {
+            await page.setViewportSize({ width, height:900 });
+            const positions = [];
+            for(const path of ['/tools/booksmith/', '/tools/booksmith/personality/']) {
+                await page.goto(`${url}${path}`);
+                await page.evaluate(() => document.fonts.ready);
+                positions.push(await page.evaluate(() => ['h1.doppelmaia-title', '.maia-intro'].map(selector => {
+                    const { x, y } = document.querySelector(selector).getBoundingClientRect();
+                    return { x, y };
+                })));
+            }
+            assert.deepEqual(positions[1], positions[0], `heading positions at ${width}px`);
+        }
+    } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('opening-book and personality pages show a responsive loading ghost until initialized', { timeout:60000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        const pages = [
+            { path:'/tools/booksmith/', script:'booksmith.js', panel:'#books-panel', board:'#board', width:1200, reducedMotion:false },
+            { path:'/tools/booksmith/personality/', script:'personalityPage.js', panel:'#personality-panel', board:'#personality-board', width:375, reducedMotion:true }
+        ];
+        for(const item of pages) {
+            const { path, script, panel, board, width, reducedMotion } = item;
+            const page = await browser.newPage({ viewport:{ width, height:800 }, reducedMotion:reducedMotion ? 'reduce' : 'no-preference' });
+            let releaseScript;
+            const gate = new Promise(resolve => { releaseScript = resolve; });
+            try {
+                await page.route(`**/tools/booksmith/${script}`, async route => { await gate; await route.continue(); });
+                await page.goto(`${url}${path}`, { waitUntil:'commit' });
+                const panelElement = page.locator(panel), boardElement = page.locator(board);
+                await boardElement.waitFor({ state:'visible' });
+                assert.deepEqual(await page.locator('.book-tabs a').evaluateAll(links => links.map(link => new URL(link.href).pathname)),
+                    ['/tools/booksmith/', '/tools/booksmith/personality/']);
+                assert.equal((await page.locator('.book-tabs a[aria-current="page"]').innerText()).trim(),
+                    path.includes('/personality/') ? 'Personality Books' : 'Opening Books');
+                assert.equal(await panelElement.evaluate(node => node.inert), true);
+                const loading = await boardElement.locator('..').evaluate(surface => {
+                    const rect = surface.getBoundingClientRect();
+                    const ghost = getComputedStyle(surface, '::before'), shine = getComputedStyle(surface, '::after');
+                    return { width:rect.width, height:rect.height, content:ghost.content,
+                        background:ghost.backgroundImage, animation:shine.animationName };
+                });
+                assert.ok(loading.width > 0 && Math.abs(loading.width - loading.height) < 1, JSON.stringify(loading));
+                assert.equal(loading.content, '""');
+                assert.match(loading.background, /repeating-conic-gradient/);
+                assert.equal(loading.animation, reducedMotion ? 'none' : 'book-board-loading');
+                releaseScript();
+                await boardElement.locator('cg-board').waitFor();
+                await page.waitForFunction(selector => !document.querySelector(selector).inert, panel);
+                assert.equal(await boardElement.locator('..').evaluate(surface => getComputedStyle(surface, '::before').content), 'none');
+                assert.equal(new URL(page.url()).search, '');
+                const nextPath = path.includes('/personality/') ? '/tools/booksmith/' : '/tools/booksmith/personality/';
+                const nextTab = nextPath.includes('/personality/') ? 'Personality Books' : 'Opening Books';
+                await Promise.all([
+                    page.waitForURL(address => new URL(address).pathname === nextPath),
+                    page.getByRole('link', { name:nextTab, exact:true }).click()
+                ]);
+                assert.equal((await page.locator('.book-tabs a[aria-current="page"]').innerText()).trim(), nextTab);
+                assert.equal(new URL(page.url()).search, '');
+            } finally { releaseScript(); await page.close(); }
+        }
+    } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('opening-book workspace shows ghosts until saved books are ready', { timeout:60000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        const page = await browser.newPage();
+        await page.route('https://**', route => route.abort());
+        for(const [width, height] of [[1280, 900], [375, 800], [320, 800]]) {
+            await page.setViewportSize({ width, height });
+            await page.emulateMedia({ reducedMotion:width === 375 ? 'reduce' : 'no-preference' });
+            let releaseScript;
+            const gate = new Promise(resolve => { releaseScript = resolve; });
+            const handler = async route => { await gate; await route.continue(); };
+            await page.route('**/tools/booksmith/booksmith.js', handler);
+            try {
+                await page.goto(`${url}/tools/booksmith/`, { waitUntil:'commit' });
+                await page.locator('#board').waitFor();
+                await page.evaluate(() => document.fonts.ready);
+                assert.equal(await page.locator('#books-panel').evaluate(panel => panel.inert), true);
+                assert.equal(await page.locator('.book-stack-ghost').isVisible(), true);
+                assert.equal(await page.locator('#stack').isVisible(), false);
+                assert.equal(await page.locator('#moves-empty').isVisible(), false);
+                assert.equal(await page.locator('#opening-name').isVisible(), false);
+                assert.equal(await page.locator('.book-mode-info').isVisible(), false);
+                for(const selector of ['.book-position-heading', '.book-stack-head', '#moves-scroll', '.book-stack-ghost']) {
+                    const styles = await page.locator(selector).evaluate(node => ({
+                        content:getComputedStyle(node, '::after').content,
+                        animation:getComputedStyle(node, '::after').animationName
+                    }));
+                    assert.equal(styles.content, '""');
+                    assert.equal(styles.animation, width === 375 ? 'none' : 'book-board-loading');
+                }
+                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+                releaseScript();
+                await page.waitForFunction(() => !document.querySelector('#books-panel').inert);
+                assert.equal(await page.locator('.book-stack-ghost').isVisible(), false);
+                assert.equal(await page.locator('#stack').isVisible(), true);
+                assert.equal(await page.locator('#opening-name').isVisible(), true);
+                if(width === 1280) {
+                    await page.locator('#add-book').click();
+                    await page.locator('#new-book').click();
+                    await page.locator('label:has(#mode-blend)').click();
+                    await page.waitForFunction(() => document.querySelector('#saved-status').textContent === 'Saved in this browser');
+                } else {
+                    assert.equal(await page.locator('.book-layer').count(), 2);
+                    assert.equal(await page.locator('#mode-blend').isChecked(), true);
+                }
+            } finally { releaseScript(); await page.unroute('**/tools/booksmith/booksmith.js', handler); }
+        }
+    } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('opening-book loading keeps the workspace height for new and saved stacks', { timeout:60000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        for(const width of [320, 375, 590, 900, 1280]) {
+            const page = await browser.newPage({ viewport:{ width, height:900 } });
+            await page.context().addCookies([{ name:'klaro', value:encodeURIComponent(JSON.stringify({ adsense:false })), url }]);
+            await page.route('https://**', route => route.abort());
+            const load = async () => {
+                let release;
+                const gate = new Promise(resolve => { release = resolve; });
+                const handler = async route => { await gate; await route.continue(); };
+                await page.route('**/tools/booksmith/booksmith.js', handler);
+                try {
+                    await page.goto(`${url}/tools/booksmith/`, { waitUntil:'commit' });
+                    await page.locator('#board').waitFor();
+                    await page.evaluate(() => document.fonts.ready);
+                    const measure = () => page.locator('#books-panel > .book-studio').evaluate(node => node.getBoundingClientRect().height);
+                    const loadingHeight = await measure();
+                    release();
+                    await page.waitForFunction(() => !document.querySelector('#books-panel').inert);
+                    const readyHeight = await measure();
+                    assert.ok(Math.abs(loadingHeight - readyHeight) < 1, JSON.stringify({ width, loadingHeight, readyHeight }));
+                } finally { release(); await page.unroute('**/tools/booksmith/booksmith.js', handler); }
+            };
+            try {
+                await load();
+                for(let index = 0; index < 3; index++) {
+                    await page.locator('#add-book').click();
+                    await page.locator('#new-book').click();
+                }
+                await page.locator('label:has(#mode-blend)').click();
+                await page.waitForFunction(() => document.querySelector('#saved-status').textContent === 'Saved in this browser');
+                await page.waitForFunction(() => {
+                    const saved = JSON.parse(localStorage.getItem('acas-booksmith-layout-v1') || 'null');
+                    return saved?.width === innerWidth && saved.stack === document.querySelector('#stack').getBoundingClientRect().height
+                        && saved.studio === document.querySelector('#books-panel > .book-studio').getBoundingClientRect().height;
+                });
+                await load();
+                assert.equal(await page.locator('#stack .book-layer').count(), 4);
+                assert.equal(await page.locator('#mode-blend').isChecked(), true);
+                const height = await page.locator('#books-panel > .book-studio').evaluate(node => node.getBoundingClientRect().height);
+                await page.locator('#add-book').click();
+                await page.locator('#new-book').click();
+                assert.ok(await page.locator('#books-panel > .book-studio').evaluate(node => node.getBoundingClientRect().height) > height);
+            } finally { await page.close(); }
+        }
+    } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('opening-book saved layout stays fixed while fonts and openings load', { timeout:30000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    let releaseFonts, releaseOpenings;
+    try {
+        const page = await browser.newPage({ viewport:{ width:900, height:800 } });
+        await page.context().addCookies([{ name:'klaro', value:encodeURIComponent(JSON.stringify({ adsense:false })), url }]);
+        await page.route('https://**', route => route.abort());
+        await page.goto(`${url}/tools/booksmith/`);
+        await page.locator('#clear-all:not([disabled])').waitFor();
+        await page.locator('#add-book').click();
+        await page.locator('#new-book').click();
+        await page.waitForFunction(() => document.querySelector('#saved-status').textContent === 'Saved in this browser');
+        await page.waitForFunction(() => {
+            const layout = JSON.parse(localStorage.getItem('acas-booksmith-layout-v1') || 'null');
+            return layout?.stack === document.querySelector('#stack').getBoundingClientRect().height;
+        });
+        const gate = new Promise(resolve => { releaseFonts = resolve; });
+        const openingGate = new Promise(resolve => { releaseOpenings = resolve; });
+        await page.route('**/assets/fonts/*', async route => { await gate; await route.continue(); });
+        await page.route('**/app/assets/openings/pgn.json', async route => { await openingGate; await route.continue(); });
+        await page.reload({ waitUntil:'commit' });
+        await page.waitForFunction(() => document.fonts.status === 'loading' && document.querySelector('#board cg-board'));
+        const studio = page.locator('#books-panel > .book-studio');
+        const loadingHeight = await studio.evaluate(node => node.getBoundingClientRect().height);
+        assert.equal(await page.locator('#books-panel').evaluate(node => node.inert), true);
+        releaseFonts();
+        await page.waitForFunction(() => !document.querySelector('#books-panel').inert);
+        assert.ok(Math.abs((await studio.evaluate(node => node.getBoundingClientRect().height)) - loadingHeight) < 1);
+        assert.equal(await page.locator('#stack .book-layer').count(), 2);
+        assert.deepEqual(await studio.evaluate(node => {
+            const style = getComputedStyle(node);
+            return [style.borderLeftWidth, style.borderRightWidth, style.borderLeftColor];
+        }), ['3px', '3px', 'rgb(220, 229, 230)']);
+        releaseOpenings();
+        await page.waitForFunction(() => !document.querySelector('#preset').disabled);
+        assert.ok(Math.abs((await studio.evaluate(node => node.getBoundingClientRect().height)) - loadingHeight) < 1);
+    } finally { releaseFonts?.(); releaseOpenings?.(); await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('opening-book ghosts remain while browser storage loads', { timeout:30000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        const page = await browser.newPage();
+        await page.addInitScript(() => {
+            const open = IDBFactory.prototype.open;
+            IDBFactory.prototype.open = function(name, ...args) {
+                const request = open.call(this, name, ...args);
+                if(name !== 'A.C.A.S-BookSmith') return request;
+                return new Proxy(request, {
+                    get(target, key) { return Reflect.get(target, key, target); },
+                    set(target, key, value) {
+                        if(key === 'onsuccess') target.onsuccess = event => { window.releaseBookStorage = () => value(event); };
+                        else Reflect.set(target, key, value, target);
+                        return true;
+                    }
+                });
+            };
+        });
+        await page.route('https://**', route => route.abort());
+        await page.goto(`${url}/tools/booksmith/`, { waitUntil:'domcontentloaded' });
+        await page.waitForFunction(() => window.releaseBookStorage && document.querySelector('#board cg-board'));
+        assert.equal(await page.locator('#books-panel').evaluate(panel => panel.inert), true);
+        assert.equal(await page.locator('#board').locator('..').evaluate(surface => getComputedStyle(surface, '::before').content), '""');
+        assert.equal(await page.locator('.book-stack-ghost').isVisible(), true);
+        await page.evaluate(() => window.releaseBookStorage());
+        await page.waitForFunction(() => !document.querySelector('#books-panel').inert);
+        assert.equal(await page.locator('#board').locator('..').evaluate(surface => getComputedStyle(surface, '::before').content), 'none');
+        assert.equal(await page.locator('.book-stack-ghost').isVisible(), false);
+    } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('personality rule ghosts reserve responsive space until the studio is ready', { timeout:60000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        for(const [width, height] of [[320, 800], [375, 800], [590, 800], [592, 800], [815, 800], [816, 800], [960, 399], [960, 800], [1280, 900]]) {
+            const page = await browser.newPage({ viewport:{ width, height }, reducedMotion:width === 960 ? 'reduce' : 'no-preference' });
+            let releaseScript;
+            const gate = new Promise(resolve => { releaseScript = resolve; });
+            try {
+                await page.route('https://**', route => route.abort());
+                await page.route('**/tools/booksmith/personalityPage.js', async route => { await gate; await route.continue(); });
+                await page.goto(`${url}/tools/booksmith/personality/`, { waitUntil:'commit' });
+                await page.locator('#personality-board').waitFor();
+                await page.evaluate(() => document.fonts.ready);
+                const wide = width >= 960 && height >= 400;
+                const border = await page.locator('.personality-container').evaluate(node => {
+                    const style = getComputedStyle(node);
+                    return [style.borderLeftWidth, style.borderBottomWidth, style.borderLeftColor];
+                });
+                if(width >= 960) assert.deepEqual(border, ['2px', '5px', 'rgb(33, 58, 67)']);
+                else assert.equal(border[0], '0px');
+                const desktopGhosts = page.locator('.personality-rule-ghost');
+                const mobileGhost = page.locator('.personality-rule-ghost-mobile');
+                const box = locator => locator.evaluate(element => {
+                    const rect = element.getBoundingClientRect();
+                    return { x:rect.x, y:rect.y, width:rect.width, height:rect.height };
+                });
+                const mainBefore = await box(page.locator('#personality-main-controls'));
+                assert.equal(mainBefore.height, 268);
+                let ghosts;
+                if(wide) {
+                    assert.equal(await desktopGhosts.filter({ visible:true }).count(), 2);
+                    assert.equal(await mobileGhost.isVisible(), false);
+                    ghosts = await Promise.all([box(desktopGhosts.nth(0)), box(desktopGhosts.nth(1))]);
+                    const animation = await desktopGhosts.first().evaluate(element => getComputedStyle(element, '::after').animationName);
+                    assert.equal(animation, width === 960 ? 'none' : 'book-board-loading');
+                } else {
+                    assert.equal(await mobileGhost.isVisible(), true);
+                    assert.equal(await desktopGhosts.filter({ visible:true }).count(), 0);
+                    ghosts = [await box(mobileGhost)];
+                    const animation = await mobileGhost.evaluate(element => getComputedStyle(element, '::after').animationName);
+                    assert.equal(animation, width === 960 ? 'none' : 'book-board-loading');
+                }
+                releaseScript();
+                await page.waitForFunction(() => !document.querySelector('#personality-panel').inert);
+                assert.equal(await desktopGhosts.filter({ visible:true }).count(), 0);
+                assert.equal(await mobileGhost.isVisible(), false);
+                const controls = wide
+                    ? [page.locator('.personality-rule-rail-basic .personality-rule-frame'), page.locator('.personality-rule-rail-advanced .personality-rule-frame')]
+                    : [page.locator('#personality-rule-controls')];
+                for(let index = 0; index < controls.length; index++) {
+                    const actual = await box(controls[index]), ghost = ghosts[index];
+                    for(const key of ['x', 'y', 'width', 'height'])
+                        assert.ok(Math.abs(actual[key] - ghost[key]) < 3, `${width}x${height} ${key}: ${JSON.stringify({ ghost, actual })}`);
+                }
+                assert.equal((await box(page.locator('#personality-main-controls'))).height, mainBefore.height);
+                assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+                const slider = page.locator('#personality-rule-knight');
+                await slider.evaluate(input => {
+                    input.value = '40';
+                    input.dispatchEvent(new Event('input', { bubbles:true }));
+                });
+                assert.equal(await slider.locator('xpath=../..').locator('output').textContent(), '40');
+            } finally { releaseScript(); await page.close(); }
+        }
+    } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test('personality FEN indicates truncation without changing the editable value', { timeout:30000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        const page = await browser.newPage({ viewport:{ width:375, height:800 } });
+        await page.context().addCookies([{ name:'klaro', value:encodeURIComponent(JSON.stringify({ adsense:false })), url }]);
+        await page.route('https://**', route => route.abort());
+        await page.goto(`${url}/tools/booksmith/personality/`);
+        await page.waitForFunction(() => !document.querySelector('#personality-panel').inert);
+        await page.evaluate(() => document.fonts.ready);
+        const input = page.locator('#personality-fen');
+        const screenshots = async () => {
+            const ellipsis = await input.screenshot();
+            await input.evaluate(node => { node.style.textOverflow = 'clip'; });
+            const clipped = await input.screenshot();
+            await input.evaluate(node => { node.style.removeProperty('text-overflow'); });
+            return [ellipsis, clipped];
+        };
+        for(const width of [320, 375, 1280]) {
+            await page.setViewportSize({ width, height:800 });
+            assert.equal(await input.inputValue(), startFen);
+            assert.ok(await input.evaluate(node => node.scrollWidth > node.clientWidth));
+            const [ellipsis, clipped] = await screenshots();
+            assert.notDeepEqual(ellipsis, clipped, `overflow is visible at ${width}px`);
+            await input.focus();
+            assert.equal(await input.evaluate(node => getComputedStyle(node).textOverflow), 'clip');
+            await page.keyboard.press('End');
+            assert.equal(await input.evaluate(node => node.selectionStart), startFen.length);
+            await input.blur();
+            assert.equal(await input.inputValue(), startFen);
+            assert.equal(await input.evaluate(node => node.scrollLeft), 0);
+        }
+        const shortFen = '7k/8/8/8/8/8/8/K7 w - - 0 1';
+        await input.fill(shortFen);
+        await input.blur();
+        assert.equal(await input.inputValue(), shortFen);
+        assert.ok(await input.evaluate(node => node.scrollWidth <= node.clientWidth));
+        const [ellipsis, clipped] = await screenshots();
+        assert.deepEqual(ellipsis, clipped, 'a fitting FEN is not truncated');
+    } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
 test('position keys match the Polyglot standard', () => {
     assert.equal(startKey, '463b96181691fc9c');
     assert.equal(positionKey('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1'), '823c9b50fd114196');
@@ -298,7 +739,7 @@ test('merge choices fit and remain keyboard accessible on desktop and mobile', a
             blend: 'Combine visible books. Books higher in the stack have more influence.',
             equal: 'Combine visible books with equal influence, regardless of their order.'
         };
-        assert.equal(await page.locator('.book-mode').getAttribute('aria-describedby'), 'book-mode-description');
+        assert.equal(await page.locator('#books-panel .book-mode').getAttribute('aria-describedby'), 'book-mode-description');
         assert.equal(await page.getByRole('button', { name: 'Help for Merge', exact: true }).count(), 0);
         assert.equal(await page.locator('.book-stack-head h2').count(), 0);
         for(const width of [320, 375, 768, 1200]) {
@@ -337,9 +778,13 @@ test('merge choices fit and remain keyboard accessible on desktop and mobile', a
                 assert.equal(await page.locator('.book-layer').first().evaluate(element => {
                     const name = element.querySelector('.book-layer-name');
                     const size = element.querySelector('.book-layer-size');
+                    const nameBox = name.getBoundingClientRect();
+                    const sizeBox = size.getBoundingClientRect();
                     const track = element.querySelector('.book-layer-track').getBoundingClientRect();
                     const meta = element.querySelector('.book-layer-meta').getBoundingClientRect();
                     return name.nextElementSibling === size && name.parentElement.classList.contains('book-layer-heading')
+                        && getComputedStyle(size).fontWeight === '500'
+                        && (sizeBox.top >= nameBox.bottom || Math.abs(nameBox.top + nameBox.bottom - sizeBox.top - sizeBox.bottom) < 1)
                         && Math.abs(track.width - meta.width) < 1;
                 }), true);
                 const layout = await page.locator('.book-stack-head').evaluate(head => {
@@ -407,8 +852,8 @@ test('opening search follows the selected book with an indented connector and re
         assert.equal(await page.locator('#opening-search').getAttribute('placeholder'), 'Search openings to add');
         assert.deepEqual(await page.locator('#opening-search').evaluate(element => {
             const style = getComputedStyle(element);
-            return { weight: style.fontWeight, family: style.fontFamily };
-        }), { weight: '400', family: 'Rubik, sans-serif' });
+            return { weight: style.fontWeight, family: style.fontFamily, size: style.fontSize };
+        }), { weight: '500', family: 'Rubik, sans-serif', size: '14px' });
         assert.equal(await page.getByRole('combobox', { name: 'Add Opening', exact: true }).count(), 1);
         assert.match(await page.locator('#path .book-path-intro').textContent(), /Play a move on the board/);
         for(const width of [320, 375, 768, 1200]) {
@@ -419,7 +864,7 @@ test('opening search follows the selected book with an indented connector and re
                 return Math.abs(search.left - input.left) < 1 && Math.abs(search.right - input.right) < 1
                     && search.height === input.height;
             }), true, `${width}px search row`);
-            const footer = await page.locator('.book-export').evaluate(element => {
+            const footer = await page.locator('#books-panel .book-export').evaluate(element => {
                 const box = element.getBoundingClientRect();
                 const summary = element.querySelector('#export-summary').getBoundingClientRect();
                 const button = element.querySelector('#export').getBoundingClientRect();
@@ -1239,7 +1684,7 @@ test('board promotions and weighted arrows work in both orientations', { timeout
         assert.deepEqual(await tip(), [350, 350]);
         await page.click('#nav-flip');
         assert.deepEqual(await tip(), [450, 450]);
-        const weight = page.locator('.book-move-weight');
+        const weight = page.locator('#books-panel .book-move-weight');
         await weight.fill('0');
         assert.equal(await arrow.count(), 0);
         await weight.fill('100');

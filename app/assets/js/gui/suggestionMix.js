@@ -2,6 +2,7 @@ import {
     defaultSelectionWeights, moveCategories, rebalanceSelectionWeights
 } from '../../../../tools/eloeye/hintSelection.js';
 import { readMixWeights } from '../instance/suggestionMix.js';
+import { parsePersonalitySetting } from '../personality/profile.js';
 import { loopThroughAndUpdateSettingsValues, saveSetting } from './settings.js';
 
 export function initializeSuggestionMix() {
@@ -10,16 +11,20 @@ export function initializeSuggestionMix() {
     const detailed = container.querySelector('#suggestion-mix-detailed');
     const mode = document.querySelector('input[data-key="suggestionMixMode"]');
     const preferBook = container.querySelector('input[data-key="suggestionMixPreferBook"]');
+    const followHabits = container.querySelector('input[data-key="suggestionMixPersonality"]');
+    const personality = document.querySelector('input[data-key="personality"]');
     const booksNote = container.querySelector('#suggestion-mix-books-note');
     const offNote = container.querySelector('#suggestion-mix-off-note');
     const engineSettings = container.querySelector('#suggestion-mix-engine-settings');
     const sharedSetting = container.querySelector('#suggestion-mix-shared-setting');
     const sourceNote = container.querySelector('#suggestion-mix-source-note');
     const fallbackNote = container.querySelector('#suggestion-mix-fallback-note');
+    const habitsNote = container.querySelector('#suggestion-mix-habits-note');
     const modeLabels = document.querySelectorAll('#suggestion-mix-state [data-mix-mode]');
     const inputs = new Map(moveCategories.map(category =>
         [category, container.querySelector(`[data-mix-category="${category}"]`)]));
     let weights = { ...defaultSelectionWeights };
+    let hasHabits = false;
     let saving = Promise.resolve();
 
     function showError(error) {
@@ -30,14 +35,19 @@ export function initializeSuggestionMix() {
     function refresh() {
         const booksOnly = mode.value === 'books';
         const engineMix = mode.value === 'all';
+        const usingHabits = engineMix && followHabits.checked && hasHabits;
         booksNote.hidden = !booksOnly;
         offNote.hidden = mode.value !== 'off';
         sharedSetting.hidden = mode.value === 'off';
         engineSettings.hidden = !engineMix;
         engineSettings.inert = !engineMix;
-        detailed.disabled = !engineMix;
-        sourceNote.hidden = preferBook.checked;
-        fallbackNote.hidden = !preferBook.checked;
+        followHabits.disabled = !engineMix || !hasHabits;
+        followHabits.closest('.custom-input').setAttribute('aria-disabled', String(!hasHabits));
+        detailed.disabled = !engineMix || usingHabits;
+        detailed.closest('.custom-input').setAttribute('aria-disabled', String(usingHabits));
+        sourceNote.hidden = preferBook.checked || usingHabits;
+        fallbackNote.hidden = !preferBook.checked || usingHabits;
+        habitsNote.hidden = !usingHabits;
         modeLabels.forEach(label => { label.hidden = label.dataset.mixMode !== mode.value; });
         preferBook.disabled = !engineMix;
         const bookSetting = preferBook.closest('.custom-input');
@@ -50,9 +60,20 @@ export function initializeSuggestionMix() {
             const setting = input.closest('.custom-input');
 
             input.value = weights[category];
-            input.disabled = !engineMix || inactiveType;
+            input.disabled = !engineMix || inactiveType || usingHabits;
+            setting.setAttribute('aria-disabled', String(usingHabits));
             setting.hidden = inactiveType;
         });
+    }
+
+    function refreshPersonality() {
+        try {
+            hasHabits = Boolean(parsePersonalitySetting(personality.value)?.mistakes);
+        } catch(error) {
+            console.error('[Suggestion mix] Invalid personality:', error);
+            hasHabits = false;
+        }
+        refresh();
     }
 
     function restore() {
@@ -109,5 +130,9 @@ export function initializeSuggestionMix() {
     mode.addEventListener('change', refresh);
     preferBook.addEventListener('acas-value-set', refresh);
     preferBook.addEventListener('change', refresh);
+    followHabits.addEventListener('acas-value-set', refresh);
+    followHabits.addEventListener('change', refresh);
+    personality.addEventListener('acas-value-set', refreshPersonality);
     restore();
+    refreshPersonality();
 }

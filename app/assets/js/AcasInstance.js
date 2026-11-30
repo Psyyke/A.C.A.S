@@ -19,6 +19,7 @@ import { isActivityLoggingEnabled, logActivity } from './misc/activityLog.js';
 import { hintSettingKeys, getHintSettings, filterHintMoves, presentHintMove } from './misc/learningHints.js';
 import SuggestionMix, { suggestionMixKeys } from './instance/suggestionMix.js';
 import { removeMetricShapes } from './instance/metricShapes.js';
+import { hasPersonalityBias, parsePersonalitySetting, rankProfileMoves } from './personality/profile.js';
 
 const logEngineMessages = false,
       debugLogsEnabled = false;
@@ -30,7 +31,7 @@ const configKeys = Object.freeze([
     'displayMovesOnExternalSite', 'showMoveGhost', 'showOpponentMoveGuess',
     'showOpponentMoveGuessConstantly', 'onlyShowTopMoves', 'maxMovetime',
     'chessVariant', 'chessEngine', 'useExternalChessEngine', 'lc0Weight', 'modernLc0Weight', 'maia3Model', 'maia3Provider',
-    'engineNodes', 'chessFont', 'useChess960', 'alwaysMyTurn', 'openingBookName',
+    'engineNodes', 'chessFont', 'useChess960', 'alwaysMyTurn', 'openingBookName', 'personality',
     'onlyCalculateOwnTurn', 'ttsVoiceEnabled', 'ttsVoiceName',
     'ttsVoiceSpeed', 'ttsTranslateAudio', 'ttsAnnounceEnemyMoves', 'ttsAnnounceEvaluation', 'chessEngineProfile', 'primaryArrowColorHex',
     'secondaryArrowColorHex', 'opponentArrowColorHex', 'bookMoveColorHex',
@@ -200,6 +201,12 @@ export default class AcasInstance {
                 instance.requestedEngine = await t.getConfigValue(t.configKeys.chessEngine, profileName);
                 instance.externalChessEngine = await t.getConfigValue(t.configKeys.externalChessEngine, profileName);
                 instance.learningMode = Boolean(await t.getConfigValue(t.configKeys.learningMode, profileName));
+                try {
+                    instance.personality = parsePersonalitySetting(await t.getConfigValue(t.configKeys.personality, profileName));
+                } catch(error) {
+                    console.error('Invalid personality:', error);
+                    toast.error(`Invalid personality for "${profileName}". Re-import it.`, 8000);
+                }
                 instance.learningPvAnimation = Boolean(await t.getConfigValue(t.configKeys.learningPvAnimation, profileName));
                 instance.learningPvAnimationStopOnEnemyMove = await t.getConfigValue(t.configKeys.learningPvAnimationStopOnEnemyMove, profileName) !== false;
 
@@ -642,7 +649,9 @@ export default class AcasInstance {
         const variables = this.pV[profile];
         // Bad moves rank last, so warning-only mode asks for every legal move.
         // Engines clamp MultiPV to the number of legal moves.
-        const searchAmount = variables.onlyShowWarningMoves && amount > 0 ? Math.max(amount, ALL_MOVES_MULTIPV) : amount;
+        const searchAmount = variables.onlyShowWarningMoves && amount > 0 ? Math.max(amount, ALL_MOVES_MULTIPV)
+            : hasPersonalityBias(variables.personality) && !variables.learningMode && amount > 0
+                ? Math.max(amount, variables.personality.repertoire?.length ? 16 : 8) : amount;
 
         variables.suggestionAmount = amount;
         variables.multiPV = searchAmount;
@@ -1331,7 +1340,12 @@ export default class AcasInstance {
 
         const suggestionAmount = Math.max(0, variables.multiPV ?? 0);
         const candidates = moveObjects.filter(move => !move.isFuture).slice(0, suggestionAmount);
-        const normalMoves = filterHintMoves(candidates, hints, fen, true);
+        let normalMoves = filterHintMoves(candidates, hints, fen, true);
+        if(!review && !mixCurrent) {
+            normalMoves = rankProfileMoves(this, profile, fen, normalMoves);
+            if(variables.personality && !variables.onlyShowWarningMoves)
+                normalMoves = normalMoves.slice(0, variables.suggestionAmount ?? suggestionAmount);
+        }
         moveObjects = normalMoves;
 
         const validFutureMoves = (!review && !mixCurrent && hints.detail === 'full' ? this.pV[profile].futureMoves : [])

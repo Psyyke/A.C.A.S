@@ -147,7 +147,7 @@
 				};
 			})();
 		</script>
-		<link rel="stylesheet" type="text/css" href="gui.css?v=settings-fade-restored-5"/>
+		<link rel="stylesheet" type="text/css" href="gui.css?v=personality-input-width"/>
         <link rel="stylesheet" href="./assets/engines/pena-v2/pena.css?v=translucent-surface-3">
 		<meta name="description" content="Use A.C.A.S to analyze positions and review your moves while playing chess">
 		<meta name="keywords" content="chess gui, chess assistant dashboard, stockfish settings, lichess helper, chess.com helper, board overlays, chess variants, engine elo">
@@ -851,21 +851,28 @@
 								<div class="input-subtitle">How many arrows will show up</div></div>
 								<input type="textfield" data-key="moveSuggestionAmount" data-default-value="2" data-between="0-500">
 							</div>
-                            <div class="textfield-input custom-input"><div><div class="input-title">Move Delay (ms)</div>
-								<div class="input-subtitle">Show the move suggestions after this time</div></div>
-								<input type="textfield" data-key="moveDisplayDelay" data-default-value="0" data-between="0-99999">
-							</div>
 							<div class="textfield-input custom-input"><div><div class="input-title">Max Movetime (ms)</div>
 								<div class="input-subtitle" title="Ms means millisecond. 1000 milliseconds is 1 second.">1000ms is 1 second</div></div>
 								<input type="textfield" data-key="maxMovetime" data-default-value="0" data-between="0-100000">
 							</div>
                             <div id="polyglot-book-input" class="file-input custom-input"><div><div class="input-title">Opening Book</div>
-								<div class="input-subtitle">Load a Polyglot (.bin) or (.epd) opening book<a class="input-subtitle-link" href="../tools/booksmith/" target="_blank" rel="noopener">Build or merge books</a></div></div>
+								<div class="input-subtitle">Load a Polyglot (.bin) or (.epd) opening book</div></div>
 								<div class="book-upload-row">
 									<input type="textfield" data-key="openingBookName" data-dynamic-value-type="text" data-default-value="" id="book-file-name" class="book-file-name" placeholder="No book loaded" aria-label="Choose an opening book" readonly>
 									<button id="book-file-remove" class="book-file-remove" type="button" title="Remove opening book" aria-label="Remove opening book" disabled>×</button>
 									<input type="file" id="book-file" accept=".bin,.bin.gz,.epd" hidden>
 								</div>
+                            <div class="file-input custom-input" id="personality-setting">
+                                <div><div class="input-title" data-personality-text="title">Personality</div>
+                                    <div class="input-subtitle"><a class="personality-build-link" href="../tools/booksmith/personality/" target="_blank" rel="noopener" data-personality-text="build">Build or test personalities (.pbin)</a></div>
+                                </div>
+                                <div class="book-upload-row">
+                                    <button id="personality-name" class="book-file-name is-empty" type="button">Load personality</button>
+                                    <button id="personality-remove" class="book-file-remove" type="button" aria-label="Remove personality" disabled>×</button>
+                                    <input id="personality-file" type="file" accept=".pbin" hidden>
+                                    <input type="text" data-key="personality" data-dynamic-value-type="text" data-default-value="" hidden>
+                                </div>
+                            </div>
 							</div>
 						</div>
 						<div class="setting-panel">
@@ -944,6 +951,16 @@
                                                 </div>
                                                 <section id="suggestion-mix-engine-settings" hidden>
                                                     <div class="checkbox-input custom-input">
+                                                        <div>
+                                                            <div class="input-title" data-translation-mix-personality>Follow personality habits</div>
+                                                            <div class="input-subtitle" data-translation-mix-personality-hint>Uses the personality's learned mistake rates instead of these percentages</div>
+                                                        </div>
+                                                        <div class="checkbox-container">
+                                                            <input type="checkbox" data-key="suggestionMixPersonality" data-default-value="false">
+                                                            <div class="checkbox-fill">✔</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="checkbox-input custom-input">
                                                         <span class="input-title" id="mix-detailed-title" data-translation-mix-detailed>Choose alternative types</span>
                                                         <span class="checkbox-container">
                                                             <input id="suggestion-mix-detailed" type="checkbox" aria-labelledby="mix-detailed-title">
@@ -983,6 +1000,7 @@
                                                     </div>
                                                     <p class="floaty-note" id="suggestion-mix-source-note" data-translation-mix-source-note>Book moves keep their own weights. These percentages only mix engine moves.</p>
                                                     <p class="floaty-note" id="suggestion-mix-fallback-note" data-translation-mix-fallback-note hidden>Uses these percentages when no book move is available.</p>
+                                                    <p class="floaty-note" id="suggestion-mix-habits-note" data-translation-mix-habits-note hidden>Book moves keep their own weights. Learned habits only mix engine moves.</p>
                                                 </section>
                                                 <p class="floaty-note" id="suggestion-mix-books-note" data-translation-mix-books-note hidden>Picks one book move using the book's own weights. Engine suggestions stay separate.</p>
                                                 <a target="_blank" href="../usage/#funneling" data-translation-learn-more-here>Learn more about these features here.</a>
@@ -1470,6 +1488,10 @@
                                     <div class="input-subtitle">Calculates the opponent's best moves</div></div><div class="checkbox-container">
                                     <input type="checkbox" data-key="reverseSide" data-default-value="false"><div class="checkbox-fill">✔</div></div>
                                 </div>
+							</div>
+                            <div class="textfield-input custom-input"><div><div class="input-title">Move Delay (ms)</div>
+								<div class="input-subtitle">Show the move suggestions after this time</div></div>
+								<input type="textfield" data-key="moveDisplayDelay" data-default-value="0" data-between="0-99999">
 							</div>
 						</div>
 						<div class="setting-panel">

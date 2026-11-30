@@ -35,6 +35,7 @@
     text-align: center;
 }
 .exporter-actions .install-button { border-color: transparent; }
+.markdown-section .exporter-actions .install-button:active:not(:disabled) { min-height: 51px; }
 .exporter-panel .tool-steps { margin-bottom: 0; }
 .exporter-panel .tool-steps > li:last-child { padding-bottom: 0; margin-bottom: 0; }
 @media (max-width: 600px) {

@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Flux vidéo",
         "#des-no-result-text": "Certains paramètres sont analysés dynamiquement à partir de la sortie UCI du moteur. Veuillez ouvrir un échiquier pour démarrer votre moteur et charger les paramètres dynamiques.",
         "[data-translation-mix-prefer-book-hint]": "Dans un pool partagé, cette option privilégie tous les livres participants",
+        "[data-translation-mix-personality]": "Suivre les habitudes de la personnalité",
+        "[data-translation-mix-personality-hint]": "Utilise les taux d’erreurs appris de la personnalité au lieu de ces pourcentages",
+        "[data-translation-mix-habits-note]": "Les coups du livre conservent leur propre poids. Les habitudes apprises ne mélangent que les coups du moteur.",
         "[data-translation-mix-shared]": "Partager le pool entre les profils",
         "[data-translation-mix-shared-hint]": "Les profils partagés disposant de coups disponibles ont des chances égales",
         "[data-translation-mix-off]": "Désactivé",
@@ -581,6 +584,16 @@
             "shoot": "puis tirer une flèche en {square}",
             "names": { "pawn": "Pion", "lance": "Lance", "silver": "Général d'argent", "gold": "Général d'or", "cannon": "Canon", "horse": "Cheval", "elephant": "Éléphant", "advisor": "Conseiller", "general": "Général", "chariot": "Chariot", "soldier": "Soldat", "dragonHorse": "Cheval dragon", "dragonKing": "Roi dragon", "archbishop": "Archevêque", "chancellor": "Chancelier", "amazon": "Amazone", "hawk": "Faucon", "ferz": "Fers", "wazir": "Vizir", "centaur": "Centaure", "commoner": "Roturier", "banner": "Bannière", "drunkElephant": "Éléphant ivre", "crownPrince": "Prince héritier", "dragon": "Dragon", "met": "Met", "khon": "Khon", "aiwok": "Aï wok" },
             "drop": "Parachuter {piece} en {square}", "promoted": "{piece} promu", "promotionOnly": "promotion", "unknownPiece": "Pièce {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Les préférences anciennes ont été converties approximativement. Les anciennes formules et les dérogations liées à la pendule, à la couleur et à l’ouverture ne sont pas reproduites.",
+            "title": "Personnalité",
+            "choose": "Charger une personnalité",
+            "invalid": "Personnalité invalide",
+            "remove": "Supprimer la personnalité",
+            "loadFailed": "Impossible de charger la personnalité.",
+            "removeFailed": "Impossible de supprimer la personnalité.",
+            "build": "Créer ou tester des personnalités (.pbin)"
         },
         "appearance": {
             "colors": "Couleurs",

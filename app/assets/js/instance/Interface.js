@@ -331,7 +331,8 @@ export default class Interface {
 
         const markedSquares = [[], []]; // [primary, secondary]
 
-        const bestMove = moveObjArr.find(move => !move.isFuture);
+        const firstMove = moveObjArr.find(move => !move.isFuture);
+        const bestMove = firstMove?.engineBest || firstMove;
         const hiddenMoves = new Set();
         // The engine searches every move in warning-only mode, but only the worst few are shown.
         const warningLimit = this.AcasInstance.pV[profile]?.suggestionAmount ?? Infinity;

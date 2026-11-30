@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Videostroom",
         "#des-no-result-text": "Sommige instellingen worden dynamisch geparseerd uit de UCI-uitvoer van de engine. Open een schaakbord om uw engine te starten en de dynamische instellingen te laden.",
         "[data-translation-mix-prefer-book-hint]": "In een gedeelde pool krijgt dit alle deelnemende boeken voorrang",
+        "[data-translation-mix-personality]": "Persoonlijkheidsgewoonten volgen",
+        "[data-translation-mix-personality-hint]": "Gebruikt de geleerde foutpercentages van de persoonlijkheid in plaats van deze percentages",
+        "[data-translation-mix-habits-note]": "Boekzetten behouden hun eigen gewicht. Aangeleerde gewoonten mengen alleen enginezetten.",
         "[data-translation-mix-shared]": "Pool delen tussen profielen",
         "[data-translation-mix-shared-hint]": "Profielen die delen en beschikbare zetten hebben, krijgen gelijke kansen",
         "[data-translation-mix-off]": "Uit",
@@ -581,6 +584,16 @@
             "shoot": "schiet daarna een pijl naar {square}",
             "names": { "pawn": "Pion", "lance": "Lans", "silver": "Zilveren generaal", "gold": "Gouden generaal", "cannon": "Kanon", "horse": "Paard", "elephant": "Olifant", "advisor": "Adviseur", "general": "Generaal", "chariot": "Strijdwagen", "soldier": "Soldaat", "dragonHorse": "Drakenpaard", "dragonKing": "Drakenkoning", "archbishop": "Aartsbisschop", "chancellor": "Kanselier", "amazon": "Amazone", "hawk": "Havik", "ferz": "Ferz", "wazir": "Vizier", "centaur": "Centaur", "commoner": "Burger", "banner": "Vaandel", "drunkElephant": "Dronken olifant", "crownPrince": "Kroonprins", "dragon": "Draak", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
             "drop": "Plaats {piece} op {square}", "promoted": "Gepromoveerde {piece}", "promotionOnly": "promoveert", "unknownPiece": "Stuk {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Oude voorkeuren zijn bij benadering omgezet. Oude formules en afwijkende instellingen voor klok, kleur en opening worden niet overgenomen.",
+            "title": "Persoonlijkheid",
+            "choose": "Persoonlijkheid laden",
+            "invalid": "Ongeldige persoonlijkheid",
+            "remove": "Persoonlijkheid verwijderen",
+            "loadFailed": "Persoonlijkheid kon niet worden geladen.",
+            "removeFailed": "Persoonlijkheid kon niet worden verwijderd.",
+            "build": "Persoonlijkheden bouwen of testen (.pbin)"
         },
         "appearance": {
             "colors": "Kleuren",

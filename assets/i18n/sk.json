@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Video stream",
         "#des-no-result-text": "Niektoré nastavenia sú dynamicky analyzované z výstupu UCI motora. Otvorte šachovnicu, aby ste spustili svoj motor a načítali dynamické nastavenia.",
         "[data-translation-mix-prefer-book-hint]": "V zdieľanej skupine táto možnosť uprednostní všetky zúčastnené knihy",
+        "[data-translation-mix-personality]": "Riadiť sa zvykmi osobnosti",
+        "[data-translation-mix-personality-hint]": "Namiesto týchto percent použije naučené miery chýb osobnosti",
+        "[data-translation-mix-habits-note]": "Ťahy z knihy zachovávajú vlastné váhy. Naučené návyky miešajú iba ťahy enginu.",
         "[data-translation-mix-shared]": "Zdieľať skupinu medzi profilmi",
         "[data-translation-mix-shared-hint]": "Zdieľané profily s dostupnými ťahmi majú rovnakú šancu",
         "[data-translation-mix-off]": "Vypnuté",
@@ -581,6 +584,16 @@
             "shoot": "potom vystreliť šíp na {square}",
             "names": { "pawn": "Pešiak", "lance": "Kopija", "silver": "Strieborný generál", "gold": "Zlatý generál", "cannon": "Delo", "horse": "Kôň", "elephant": "Slon", "advisor": "Radca", "general": "Generál", "chariot": "Bojový voz", "soldier": "Vojak", "dragonHorse": "Dračí kôň", "dragonKing": "Dračí kráľ", "archbishop": "Arcibiskup", "chancellor": "Kancelár", "amazon": "Amazonka", "hawk": "Jastrab", "ferz": "Ferz", "wazir": "Vezír", "centaur": "Kentaur", "commoner": "Obyčajný kráľ", "banner": "Zástava", "drunkElephant": "Opitý slon", "crownPrince": "Korunný princ", "dragon": "Drak", "met": "Met", "khon": "Khon", "aiwok": "Aj wok" },
             "drop": "Nasadiť: {piece}, pole {square}", "promoted": "Premenená figúra: {piece}", "promotionOnly": "premena", "unknownPiece": "Figúra {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Staršie preferencie boli prevedené približne. Staršie vzorce ani prepísania nastavení hodín, farby a otvorenia sa neobnovujú.",
+            "title": "Osobnosť",
+            "choose": "Načítať osobnosť",
+            "invalid": "Neplatná osobnosť",
+            "remove": "Odstrániť osobnosť",
+            "loadFailed": "Osobnosť sa nepodarilo načítať.",
+            "removeFailed": "Osobnosť sa nepodarilo odstrániť.",
+            "build": "Vytvoriť alebo otestovať osobnosti (.pbin)"
         },
         "appearance": {
             "colors": "Farby",

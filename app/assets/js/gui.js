@@ -19,6 +19,7 @@ import { initializeBackgroundGrain } from './gui/backgroundGrain.js';
 import { initializeStarfield } from './gui/starfield.js';
 import { initializeAppearanceTranslations } from './gui/appearanceTranslations.js';
 import { initializePolyglotBookLoader } from './gui/openingBook.js';
+import { initializePersonalityLoader } from './gui/personality.js';
 import { migrateHintSettings } from './misc/learningHints.js';
 import { initializeHintPieceFilters } from './gui/hintPieceFilters.js';
 import { initializeSuggestionMix } from './gui/suggestionMix.js';
@@ -399,6 +400,7 @@ export async function initGUI() {
     await initializeBackgroundAppearance();
     initializeWebhookTemplateEditor();
     initializePolyglotBookLoader();
+    initializePersonalityLoader();
     initializeDropdowns();
 
     monitorInstances();

@@ -43,15 +43,42 @@ if(pcfBinPropMotifs.length !== binpropMotifs.length || new Set(pcfBinPropMotifs.
     throw new Error('Incomplete or duplicate pinned BinProp predicate catalog.');
 
 const cache = new Map();
-export function binPropValues(fen, color) {
+const completeVectors = new WeakSet();
+const allIndices = pcfBinPropMotifs.map((_, index) => index);
+const motifIndices = new Map(pcfBinPropMotifs.flatMap((motif, index) => [[motif.id, index], [motif.code, index]]));
+export function binPropValues(fen, color, ids) {
+    let indices = allIndices;
+    if(ids !== undefined) {
+        if(!Array.isArray(ids)) throw new TypeError('BinProp motif selection must be an array of codes or IDs.');
+        indices = [...new Set(Array.from(ids, id => {
+            if(!motifIndices.has(id)) throw new Error(`Unknown BinProp predicate ${String(id)}.`);
+            return motifIndices.get(id);
+        }))];
+    }
     const perspective = binPropPerspective(fen, color);
-    if(cache.has(perspective)) return cache.get(perspective);
-    const values = Object.freeze(pcfBinPropMotifs.map(motif => {
+    const known = cache.get(perspective);
+    if(known && indices.length === pcfBinPropMotifs.length && completeVectors.has(known)) return known;
+    let values = known;
+    for(const index of indices) {
+        if(known?.[index] !== undefined) continue;
+        if(values === known) values = known ? [...known] : Array(pcfBinPropMotifs.length).fill(undefined);
+        const motif = pcfBinPropMotifs[index];
         const value = motif.evaluate(perspective);
         if(typeof value !== 'boolean') throw new Error(`BinProp predicate ${motif.id} returned a non-boolean value.`);
-        return value;
-    }));
-    cache.set(perspective, values);
-    if(cache.size > 256) cache.delete(cache.keys().next().value);
-    return values;
+        values[index] = value;
+    }
+    if(values !== known) {
+        Object.freeze(values);
+        cache.set(perspective, values);
+        if(cache.size > 256) cache.delete(cache.keys().next().value);
+    }
+    if(indices.length === pcfBinPropMotifs.length) {
+        completeVectors.add(values);
+        return values;
+    }
+    // Unrequested slots remain explicitly unknown, even if another caller filled
+    // those cache entries. Partial snapshots never masquerade as full vectors.
+    const selected = Array(pcfBinPropMotifs.length).fill(undefined);
+    for(const index of indices) selected[index] = values[index];
+    return Object.freeze(selected);
 }

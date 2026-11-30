@@ -132,6 +132,9 @@
         "*[data-translation-ffs-videostream]": "视频流",
         "#des-no-result-text": "某些设置是从引擎的 UCI 输出动态解析的。请打开棋盘来启动您的引擎并加载动态设置。",
         "[data-translation-mix-prefer-book-hint]": "在共享棋池中，此选项会优先考虑所有参与的开局库",
+        "[data-translation-mix-personality]": "遵循个性习惯",
+        "[data-translation-mix-personality-hint]": "使用个性学到的失误率代替这些百分比",
+        "[data-translation-mix-habits-note]": "开局库着法保留自身权重。学习习惯只混合引擎着法。",
         "[data-translation-mix-shared]": "在多个配置间共享棋池",
         "[data-translation-mix-shared-hint]": "共享配置中有可用着法时，各配置获得相同机会",
         "[data-translation-mix-off]": "关闭",
@@ -580,6 +583,16 @@
             "names": { "pawn": "兵", "lance": "香车", "silver": "银将", "gold": "金将", "cannon": "炮", "horse": "马", "elephant": "象", "advisor": "士", "general": "将", "chariot": "车", "soldier": "兵", "dragonHorse": "龙马", "dragonKing": "龙王", "archbishop": "大主教", "chancellor": "大臣", "amazon": "亚马逊", "hawk": "鹰", "ferz": "菲尔兹", "wazir": "维齐尔", "centaur": "半人马", "commoner": "平民", "banner": "旗", "drunkElephant": "醉象", "crownPrince": "太子", "dragon": "龙", "met": "梅特", "khon": "孔", "aiwok": "艾沃克" },
             "shogi": { "K": "王将", "R": "飞车", "B": "角行", "N": "桂马", "P": "步兵", "+P": "成步", "+L": "成香", "+N": "成桂", "+S": "成银" },
             "drop": "将{piece}打入{square}", "promoted": "升变后的{piece}", "promotionOnly": "升变", "unknownPiece": "棋子{symbol}"
+        },
+        "personality": {
+            "legacyNotice": "旧版偏好设置已近似转换。旧版公式、时钟、颜色和开局覆盖设置不会被还原。",
+            "title": "个性",
+            "choose": "加载个性",
+            "invalid": "无效个性",
+            "remove": "移除个性",
+            "loadFailed": "无法加载个性。",
+            "removeFailed": "无法移除个性。",
+            "build": "创建或测试个性 (.pbin)"
         },
         "appearance": {
             "colors": "颜色",

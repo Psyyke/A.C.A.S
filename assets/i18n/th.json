@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "สตรีมวิดีโอ",
         "#des-no-result-text": "การตั้งค่าบางอย่างจะถูกวิเคราะห์แบบไดนามิกจากเอาต์พุต UCI ของเครื่องยนต์ โปรดเปิดกระดานหมากรุกเพื่อเริ่มเครื่องยนต์ของคุณและโหลดการตั้งค่าแบบไดนามิก",
         "[data-translation-mix-prefer-book-hint]": "ในพูลที่แชร์กัน ตัวเลือกนี้ให้ความสำคัญกับหนังสือที่เข้าร่วมทั้งหมด",
+        "[data-translation-mix-personality]": "ทำตามนิสัยของบุคลิก",
+        "[data-translation-mix-personality-hint]": "ใช้อัตราความผิดพลาดที่บุคลิกเรียนรู้มาแทนเปอร์เซ็นต์เหล่านี้",
+        "[data-translation-mix-habits-note]": "ตาจากหนังสือคงน้ำหนักเดิมไว้ นิสัยที่เรียนรู้จะผสมเฉพาะตาของเอนจิน",
         "[data-translation-mix-shared]": "แบ่งพูลระหว่างโปรไฟล์",
         "[data-translation-mix-shared-hint]": "โปรไฟล์ที่แชร์พูลและมีตาเดินจะมีโอกาสเท่ากัน",
         "[data-translation-mix-off]": "ปิด",
@@ -581,6 +584,16 @@
             "shoot": "จากนั้นยิงธนูไปที่{square}",
             "names": { "pawn": "เบี้ย", "lance": "หอก", "silver": "ขุนพลเงิน", "gold": "ขุนพลทอง", "cannon": "ปืนใหญ่", "horse": "ม้า", "elephant": "ช้าง", "advisor": "องครักษ์", "general": "แม่ทัพ", "chariot": "รถศึก", "soldier": "ทหาร", "dragonHorse": "ม้ามังกร", "dragonKing": "ราชามังกร", "archbishop": "อาร์ชบิชอป", "chancellor": "ชานเซลเลอร์", "amazon": "แอมะซอน", "hawk": "เหยี่ยว", "ferz": "เฟิร์ซ", "wazir": "วาซีร์", "centaur": "เซนทอร์", "commoner": "สามัญชน", "banner": "ธง", "drunkElephant": "ช้างเมา", "crownPrince": "มกุฎราชกุมาร", "dragon": "มังกร", "met": "เม็ด", "khon": "โคน", "aiwok": "ไอวอก" },
             "drop": "วาง{piece}ที่{square}", "promoted": "{piece}ที่เลื่อนขั้นแล้ว", "promotionOnly": "เลื่อนขั้น", "unknownPiece": "หมาก{symbol}"
+        },
+        "personality": {
+            "legacyNotice": "แปลงค่ากำหนดเดิมโดยประมาณแล้ว สูตรเดิมและการตั้งค่าที่แทนที่ค่านาฬิกา สี และการเปิดเกมจะไม่ถูกสร้างขึ้นใหม่",
+            "title": "บุคลิก",
+            "choose": "โหลดบุคลิก",
+            "invalid": "บุคลิกไม่ถูกต้อง",
+            "remove": "ลบบุคลิก",
+            "loadFailed": "ไม่สามารถโหลดบุคลิก",
+            "removeFailed": "ไม่สามารถลบบุคลิก",
+            "build": "สร้างหรือทดสอบบุคลิก (.pbin)"
         },
         "appearance": {
             "colors": "สี",

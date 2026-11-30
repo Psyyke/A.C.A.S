@@ -99,6 +99,8 @@ export default async function engineMessageProcessor(msg, profile) {
             });
 
             Object.assign(parsedMove, movePosition, { playerUci: playerMove.uci });
+            // Policy engines such as Maia 3 report move probability as a percentage.
+            if(typeof data.prob === 'number' && data.prob >= 0 && data.prob <= 100) parsedMove.policy = data.prob / 100;
             recordEngineAnalysis.call(this, data, oldestUnfinishedCalcRequestObj, profile, parsedMove);
 
             // Streaming redraws consume pastMoveObjects; retain each final rank for EloEye's completion barrier.
@@ -487,7 +489,8 @@ export default async function engineMessageProcessor(msg, profile) {
             if(parsedMove && topMoveObjects[0]?.playerUci !== parsedMove.playerUci) {
                 const index = topMoveObjects.findIndex(move => move.playerUci === parsedMove.playerUci);
                 const primary = index >= 0 ? topMoveObjects.splice(index, 1)[0] : parsedMove;
-                topMoveObjects = [primary, ...topMoveObjects.filter(move => move.ranking !== 1)].slice(0, markingLimit);
+                const remaining = index >= 0 ? topMoveObjects : topMoveObjects.filter(move => move.ranking !== 1);
+                topMoveObjects = [primary, ...remaining].slice(0, markingLimit);
             }
 
             // Replace stale secondary/future arrows without repeating speech or

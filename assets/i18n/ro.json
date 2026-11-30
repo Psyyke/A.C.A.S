@@ -132,6 +132,9 @@
         "*[data-translation-ffs-videostream]": "Flux video",
         "#des-no-result-text": "Unele setări sunt analizate dinamic din ieșirea UCI a motorului. Deschideți o tablă de șah pentru a porni motorul și a încărca setările dinamice.",
         "[data-translation-mix-prefer-book-hint]": "Într-un grup partajat, această opțiune prioritizează toate cărțile participante",
+        "[data-translation-mix-personality]": "Urmează obiceiurile personalității",
+        "[data-translation-mix-personality-hint]": "Folosește ratele de greșeli învățate ale personalității în locul acestor procente",
+        "[data-translation-mix-habits-note]": "Mutările din carte păstrează propriile ponderi. Obiceiurile învățate amestecă numai mutările motorului.",
         "[data-translation-mix-shared]": "Partajează grupul între profiluri",
         "[data-translation-mix-shared-hint]": "Profilurile care partajează și au mutări disponibile au șanse egale",
         "[data-translation-mix-off]": "Oprit",
@@ -579,6 +582,16 @@
             "shoot": "apoi trage o săgeată spre {square}",
             "names": { "pawn": "Pion", "lance": "Lance", "silver": "General de argint", "gold": "General de aur", "cannon": "Tun", "horse": "Cal", "elephant": "Elefant", "advisor": "Consilier", "general": "General", "chariot": "Car de luptă", "soldier": "Soldat", "dragonHorse": "Cal dragon", "dragonKing": "Rege dragon", "archbishop": "Arhiepiscop", "chancellor": "Cancelar", "amazon": "Amazoană", "hawk": "Șoim", "ferz": "Ferz", "wazir": "Vizir", "centaur": "Centaur", "commoner": "Om de rând", "banner": "Stindard", "drunkElephant": "Elefant beat", "crownPrince": "Prinț moștenitor", "dragon": "Dragon", "met": "Met", "khon": "Khon", "aiwok": "Ai uoc" },
             "drop": "Plasează {piece} pe {square}", "promoted": "{piece} promovat", "promotionOnly": "promovare", "unknownPiece": "Piesă {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Preferințele vechi au fost convertite aproximativ. Formulele vechi și suprascrierile pentru ceas, culoare și deschidere nu sunt reproduse.",
+            "title": "Personalitate",
+            "choose": "Încarcă personalitatea",
+            "invalid": "Personalitate nevalidă",
+            "remove": "Elimină personalitatea",
+            "loadFailed": "Personalitatea nu a putut fi încărcată.",
+            "removeFailed": "Personalitatea nu a putut fi eliminată.",
+            "build": "Construiește sau testează personalități (.pbin)"
         },
         "appearance": {
             "colors": "Culori",

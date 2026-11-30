@@ -125,6 +125,16 @@
     display: inline;
     font-weight: 500;
 }
+@font-face {
+    font-family: "PBookSmith Whisper";
+    src: url("../assets/fonts/Whisper-Regular.ttf") format("truetype");
+    font-display: block;
+}
+/* Reserve the Whisper P's advance so font loading cannot move the title. */
+.tool-card h2 .personality-card-name { display: inline-flex; align-items: center; white-space: nowrap; }
+.tool-card h2 .personality-card-prefix { flex: 0 0 0.565em; min-width: 0; align-self: center; line-height: 46px; font-family: "PBookSmith Whisper", cursive; font-size: 36px; font-weight: 700; -webkit-text-stroke: 0.5px currentcolor; }
+.tool-card h2 .personality-card-name > span { display: block; margin: 0; font-weight: inherit; }
+.tool-card[href="booksmith/personality/"] h2 svg { flex: 0 0 auto; }
 .tool-card[href="doppelmaia/"] h2 .doppelmaia-name {
     display: inline-flex;
     align-items: baseline;

@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "پخش ویدیو",
         "#des-no-result-text": "برخی تنظیمات به صورت پویا از خروجی UCI موتور تحلیل می‌شوند. یک صفحه شطرنج باز کنید تا موتور خود را راه‌اندازی کرده و تنظیمات پویا را بارگذاری کنید.",
         "[data-translation-mix-prefer-book-hint]": "در استخر مشترک، این گزینه همه کتاب‌های حاضر را در اولویت قرار می‌دهد",
+        "[data-translation-mix-personality]": "پیروی از عادت‌های شخصیت",
+        "[data-translation-mix-personality-hint]": "به‌جای این درصدها از نرخ‌های اشتباه آموخته‌شدهٔ شخصیت استفاده می‌کند",
+        "[data-translation-mix-habits-note]": "حرکت‌های کتاب وزن خود را حفظ می‌کنند. عادت‌های یادگرفته‌شده فقط حرکات موتور را ترکیب می‌کنند.",
         "[data-translation-mix-shared]": "اشتراک استخر میان پروفایل‌ها",
         "[data-translation-mix-shared-hint]": "پروفایل‌های اشتراک‌دار با حرکت‌های در دسترس شانس یکسان دارند",
         "[data-translation-mix-off]": "خاموش",
@@ -581,6 +584,16 @@
             "shoot": "سپس به {square} تیر بزنید",
             "names": { "pawn": "پیاده", "lance": "نیزه", "silver": "ژنرال نقره‌ای", "gold": "ژنرال طلایی", "cannon": "توپ جنگی", "horse": "اسب", "elephant": "فیل", "advisor": "مشاور", "general": "سردار", "chariot": "ارابه", "soldier": "سرباز", "dragonHorse": "اسب اژدها", "dragonKing": "شاه اژدها", "archbishop": "اسقف اعظم", "chancellor": "صدراعظم", "amazon": "آمازون", "hawk": "شاهین", "ferz": "فرز", "wazir": "وزیر", "centaur": "قنطورس", "commoner": "شاه معمولی", "banner": "پرچم", "drunkElephant": "فیل مست", "crownPrince": "ولیعهد", "dragon": "اژدها", "met": "مت", "khon": "خون", "aiwok": "آی ووک" },
             "drop": "قرار دادن {piece} در {square}", "promoted": "{piece} ارتقایافته", "promotionOnly": "ارتقا", "unknownPiece": "مهرهٔ {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "ترجیحات قدیمی به‌صورت تقریبی تبدیل شدند. فرمول‌های قدیمی و تنظیمات جایگزین ساعت، رنگ و گشایش بازتولید نمی‌شوند.",
+            "title": "شخصیت",
+            "choose": "بارگذاری شخصیت",
+            "invalid": "شخصیت نامعتبر",
+            "remove": "حذف شخصیت",
+            "loadFailed": "شخصیت بارگذاری نشد.",
+            "removeFailed": "شخصیت حذف نشد.",
+            "build": "ساخت یا آزمایش شخصیت‌ها (.pbin)"
         },
         "appearance": {
             "colors": "رنگ‌ها",

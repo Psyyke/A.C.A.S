@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Videófolyam",
         "#des-no-result-text": "Egyes beállítások dinamikusan kerülnek elemzésre a motor UCI kimenetéből. Nyisson meg egy sakk táblát a motor elindításához és a dinamikus beállítások betöltéséhez.",
         "[data-translation-mix-prefer-book-hint]": "Megosztott készletben ez minden résztvevő könyvet előnyben részesít",
+        "[data-translation-mix-personality]": "Személyiség szokásainak követése",
+        "[data-translation-mix-personality-hint]": "Ezek helyett a százalékok helyett a személyiség tanult hibaarányait használja",
+        "[data-translation-mix-habits-note]": "A könyvből származó lépések megtartják saját súlyukat. A tanult szokások csak a motor lépéseit keverik.",
         "[data-translation-mix-shared]": "Készlet megosztása profilok között",
         "[data-translation-mix-shared-hint]": "A rendelkezésre álló lépésekkel rendelkező megosztó profilok egyenlő eséllyel indulnak",
         "[data-translation-mix-off]": "Ki",
@@ -581,6 +584,16 @@
             "shoot": "majd lőj egy nyilat a {square} mezőre",
             "names": { "pawn": "Gyalog", "lance": "Lándzsa", "silver": "Ezüst tábornok", "gold": "Arany tábornok", "cannon": "Ágyú", "horse": "Ló", "elephant": "Elefánt", "advisor": "Tanácsadó", "general": "Tábornok", "chariot": "Harci szekér", "soldier": "Katona", "dragonHorse": "Sárkányló", "dragonKing": "Sárkánykirály", "archbishop": "Érsek", "chancellor": "Kancellár", "amazon": "Amazon", "hawk": "Sólyom", "ferz": "Ferz", "wazir": "Vezír", "centaur": "Kentaur", "commoner": "Közember", "banner": "Zászló", "drunkElephant": "Részeg elefánt", "crownPrince": "Trónörökös", "dragon": "Sárkány", "met": "Met", "khon": "Khon", "aiwok": "Ajvok" },
             "drop": "Letétel: {piece}, mező: {square}", "promoted": "Előléptetett {piece}", "promotionOnly": "előléptetés", "unknownPiece": "Bábu {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "A régi beállításokat közelítőleg alakítottuk át. A régi képleteket, valamint az órára, színre és megnyitásra vonatkozó felülírásokat nem állítjuk helyre.",
+            "title": "Személyiség",
+            "choose": "Személyiség betöltése",
+            "invalid": "Érvénytelen személyiség",
+            "remove": "Személyiség eltávolítása",
+            "loadFailed": "A személyiséget nem sikerült betölteni.",
+            "removeFailed": "A személyiséget nem sikerült eltávolítani.",
+            "build": "Személyiségek készítése vagy tesztelése (.pbin)"
         },
         "appearance": {
             "colors": "Színek",

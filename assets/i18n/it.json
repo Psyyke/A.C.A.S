@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Flusso video",
         "#des-no-result-text": "Alcune impostazioni vengono analizzate dinamicamente dall'output UCI del motore. Apri una scacchiera per avviare il motore e caricare le impostazioni dinamiche.",
         "[data-translation-mix-prefer-book-hint]": "Nel pool condiviso, questa opzione dà priorità a tutti i libri partecipanti",
+        "[data-translation-mix-personality]": "Segui le abitudini della personalità",
+        "[data-translation-mix-personality-hint]": "Usa i tassi di errore appresi della personalità al posto di queste percentuali",
+        "[data-translation-mix-habits-note]": "Le mosse del libro mantengono i propri pesi. Le abitudini apprese mescolano solo le mosse del motore.",
         "[data-translation-mix-shared]": "Condividi il pool tra i profili",
         "[data-translation-mix-shared-hint]": "I profili condivisi con mosse disponibili hanno le stesse probabilità",
         "[data-translation-mix-off]": "Disattivato",
@@ -581,6 +584,16 @@
             "shoot": "poi scocca una freccia in {square}",
             "names": { "pawn": "Pedone", "lance": "Lancia", "silver": "Generale d'argento", "gold": "Generale d'oro", "cannon": "Cannone", "horse": "Cavallo", "elephant": "Elefante", "advisor": "Consigliere", "general": "Generale", "chariot": "Carro", "soldier": "Soldato", "dragonHorse": "Cavallo drago", "dragonKing": "Re drago", "archbishop": "Arcivescovo", "chancellor": "Cancelliere", "amazon": "Amazzone", "hawk": "Falco", "ferz": "Ferz", "wazir": "Visir", "centaur": "Centauro", "commoner": "Popolano", "banner": "Stendardo", "drunkElephant": "Elefante ubriaco", "crownPrince": "Principe ereditario", "dragon": "Drago", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
             "drop": "Posiziona {piece} in {square}", "promoted": "{piece} promosso", "promotionOnly": "promozione", "unknownPiece": "Pezzo {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Le preferenze precedenti sono state convertite in modo approssimativo. Le vecchie formule e le impostazioni sostitutive per orologio, colore e apertura non vengono riprodotte.",
+            "title": "Personalità",
+            "choose": "Carica personalità",
+            "invalid": "Personalità non valida",
+            "remove": "Rimuovi personalità",
+            "loadFailed": "Impossibile caricare la personalità.",
+            "removeFailed": "Impossibile rimuovere la personalità.",
+            "build": "Crea o prova personalità (.pbin)"
         },
         "appearance": {
             "colors": "Colori",

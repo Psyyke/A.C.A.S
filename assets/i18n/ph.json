@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Daloy ng video",
         "#des-no-result-text": "Ang ilang mga setting ay dinamikong sinusuri mula sa output ng UCI ng engine. Magbukas ng chess board upang simulan ang iyong engine at i-load ang mga dynamic na setting.",
         "[data-translation-mix-prefer-book-hint]": "Sa shared pool, inuuna nito ang lahat ng kalahok na aklat",
+        "[data-translation-mix-personality]": "Sundan ang mga gawi ng personalidad",
+        "[data-translation-mix-personality-hint]": "Ginagamit ang natutunang dalas ng pagkakamali ng personalidad sa halip na mga porsiyentong ito",
+        "[data-translation-mix-habits-note]": "Pinananatili ng mga galaw mula sa aklat ang sarili nilang timbang. Pinaghahalo lang ng natutunang gawi ang mga galaw ng engine.",
         "[data-translation-mix-shared]": "Ibahagi ang pool sa mga profile",
         "[data-translation-mix-shared-hint]": "Ang mga profile na may available na galaw at nakabahagi sa pool ay may pantay na tsansa",
         "[data-translation-mix-off]": "Naka-off",
@@ -581,6 +584,16 @@
             "shoot": "pagkatapos ay magpana sa {square}",
             "names": { "pawn": "Sundalo", "lance": "Sibat", "silver": "Heneral na pilak", "gold": "Heneral na ginto", "cannon": "Kanyon", "horse": "Kabayo", "elephant": "Elepante", "advisor": "Tagapayo", "general": "Heneral", "chariot": "Karwahe", "soldier": "Sundalo", "dragonHorse": "Kabayong dragon", "dragonKing": "Haring dragon", "archbishop": "Arsobispo", "chancellor": "Kansilyer", "amazon": "Amazona", "hawk": "Lawin", "ferz": "Fers", "wazir": "Wasir", "centaur": "Sentauro", "commoner": "Karaniwang tao", "banner": "Bandila", "drunkElephant": "Lasing na elepante", "crownPrince": "Prinsipeng tagapagmana", "dragon": "Dragon", "met": "Met", "khon": "Kon", "aiwok": "Ay wok" },
             "drop": "Ilagay ang {piece} sa {square}", "promoted": "Naitaas na {piece}", "promotionOnly": "pagtaas ng ranggo", "unknownPiece": "Piyesa {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Tinatayang na-convert ang mga dating kagustuhan. Hindi muling inilalapat ang mga dating formula at override para sa orasan, kulay at opening.",
+            "title": "Pagkatao",
+            "choose": "Mag-load ng personalidad",
+            "invalid": "Hindi wastong personalidad",
+            "remove": "Alisin ang personalidad",
+            "loadFailed": "Hindi ma-load ang personalidad.",
+            "removeFailed": "Hindi maalis ang personalidad.",
+            "build": "Gumawa o subukan ang mga personalidad (.pbin)"
         },
         "appearance": {
             "colors": "Mga kulay",

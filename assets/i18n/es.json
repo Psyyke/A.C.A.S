@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Transmisión de vídeo",
         "#des-no-result-text": "Algunas configuraciones se analizan dinámicamente desde la salida UCI del motor. Por favor, abre un tablero de ajedrez para iniciar tu motor y cargar las configuraciones dinámicas.",
         "[data-translation-mix-prefer-book-hint]": "En un grupo compartido, esta opción prioriza todos los libros participantes",
+        "[data-translation-mix-personality]": "Seguir los hábitos de la personalidad",
+        "[data-translation-mix-personality-hint]": "Usa las tasas de errores aprendidas de la personalidad en lugar de estos porcentajes",
+        "[data-translation-mix-habits-note]": "Las jugadas del libro conservan su propio peso. Los hábitos aprendidos solo mezclan jugadas del motor.",
         "[data-translation-mix-shared]": "Compartir el grupo entre perfiles",
         "[data-translation-mix-shared-hint]": "Los perfiles compartidos con movimientos disponibles tienen la misma probabilidad",
         "[data-translation-mix-off]": "Desactivado",
@@ -582,6 +585,16 @@
             "shoot": "después dispara una flecha a {square}",
             "names": { "pawn": "Peón", "lance": "Lanza", "silver": "General de plata", "gold": "General de oro", "cannon": "Cañón", "horse": "Caballo", "elephant": "Elefante", "advisor": "Consejero", "general": "General", "chariot": "Carro", "soldier": "Soldado", "dragonHorse": "Caballo dragón", "dragonKing": "Rey dragón", "archbishop": "Arzobispo", "chancellor": "Canciller", "amazon": "Amazona", "hawk": "Halcón", "ferz": "Ferz", "wazir": "Visir", "centaur": "Centauro", "commoner": "Plebeyo", "banner": "Estandarte", "drunkElephant": "Elefante borracho", "crownPrince": "Príncipe heredero", "dragon": "Dragón", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
             "drop": "Colocar {piece} en {square}", "promoted": "{piece} promocionado", "promotionOnly": "promociona", "unknownPiece": "Pieza {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Las preferencias antiguas se han convertido de forma aproximada. No se reproducen las fórmulas antiguas ni las sustituciones de reloj, color y apertura.",
+            "title": "Personalidad",
+            "choose": "Cargar personalidad",
+            "invalid": "Personalidad no válida",
+            "remove": "Eliminar personalidad",
+            "loadFailed": "No se pudo cargar la personalidad.",
+            "removeFailed": "No se pudo eliminar la personalidad.",
+            "build": "Crear o probar personalidades (.pbin)"
         },
         "appearance": {
             "colors": "Colores",

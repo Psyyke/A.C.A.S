@@ -3,6 +3,7 @@ import { clearFeedback } from './renderFeedback.js';
 import { isBuiltInFairyEngine, isFairyVariantSetting } from './fairyVariant.js';
 import { suggestionMixKeys } from './suggestionMix.js';
 import { isLc0Engine, isUpstreamLc0 } from './lc0Engines.js';
+import { parsePersonalitySetting } from '../personality/profile.js';
 
 export default async function updateSettings(updateObj) {
     const settingKey = updateObj?.data?.key,
@@ -10,6 +11,29 @@ export default async function updateSettings(updateObj) {
     const profileName = updateObj.data.profile?.name || settingValue;
     const isDirectlyCausedByUser = updateObj.data.isDirectlyCausedByUser;
     const isDynamicUciSetting = settingKey.startsWith('DYNAMIC_');
+
+    if(settingKey === 'personality') {
+        const revision = this.personalityUpdateRevision = (this.personalityUpdateRevision || 0) + 1;
+        // A broken value in one profile must not block the others.
+        const parse = (value, profile) => {
+            try { return parsePersonalitySetting(value); }
+            catch(error) { console.error(`Invalid personality for "${profile}":`, error); return null; }
+        };
+        const parsed = parse(settingValue, updateObj.data.profile?.name);
+        const read = async profile => parse(await this.getConfigValue('personality', profile), profile);
+        const updates = await Promise.all(Object.entries(this.pV).map(async ([profile, variables]) =>
+            ({ profile, variables, personality: await read(profile) })));
+        if(revision !== this.personalityUpdateRevision || this.instanceClosed) return;
+        for(const { profile, variables, personality } of updates) {
+            if(this.pV[profile] !== variables) continue;
+            variables.personality = personality;
+            this.setEngineMultiPV(variables.suggestionAmount ?? variables.multiPV, profile, true);
+        }
+        this.suggestionMix.selections.clear();
+        await Promise.all(Object.keys(this.pV).map(profile => this.refreshHints(profile)));
+        if(this.currentFen) this.calculateBestMoves(this.currentFen, { skipValidityChecks: true }).catch(console.error);
+        return { appliedValue: parsed ? settingValue : '' };
+    }
 
     if(suggestionMixKeys.includes(settingKey)) {
         await this.suggestionMix.configure();

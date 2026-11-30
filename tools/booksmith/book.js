@@ -192,7 +192,7 @@ export function readGames(text) {
         const link = [tags.Link, tags.Site].find(url => /^https?:\/\/[^/]+\/\w/.test(url || ''));
         if(link && seen.has(link)) continue;
         if(link) seen.add(link);
-        games.push({ white: playerName(tags.White), black: playerName(tags.Black), fen: tags.FEN || startFen, moves });
+        games.push({ white: playerName(tags.White), black: playerName(tags.Black), fen: tags.FEN || startFen, moves, tags });
     }
     return games;
 }

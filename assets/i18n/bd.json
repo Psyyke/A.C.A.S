@@ -82,6 +82,9 @@
         "*[data-translation-webhook-title]": "বার্তা", "*[data-translation-webhook-subtitle]": "Discord webhook বার্তা সাজান", "*[data-translation-webhook-available-variables]": "ব্যবহারযোগ্য চলক", "*[data-translation-ffs-videostream]": "ভিডিও স্ট্রিম",
         "#des-no-result-text": "কিছু সেটিংস ইঞ্জিনের UCI আউটপুট থেকে গতিশীলভাবে নেওয়া হয়। ইঞ্জিন চালু করে গতিশীল সেটিংস লোড করতে একটি দাবার বোর্ড খুলুন।",
         "[data-translation-mix-prefer-book-hint]": "শেয়ারড পুলে অংশ নেওয়া সব বইকে অগ্রাধিকার দেওয়া হয়",
+        "[data-translation-mix-personality]": "ব্যক্তিত্বের অভ্যাস অনুসরণ করুন",
+        "[data-translation-mix-personality-hint]": "এই শতাংশের বদলে ব্যক্তিত্বের শেখা ভুলের হার ব্যবহার করে",
+        "[data-translation-mix-habits-note]": "বইয়ের চালগুলো নিজের ওজন বজায় রাখে। শেখা অভ্যাস কেবল ইঞ্জিনের চাল মিশ্রিত করে।",
         "[data-translation-mix-shared]": "প্রোফাইলগুলোতে পুল ভাগ করুন",
         "[data-translation-mix-shared-hint]": "উপলব্ধ চালসহ শেয়ার করা প্রোফাইলগুলো সমান সুযোগ পায়",
         "[data-translation-mix-off]": "বন্ধ",
@@ -473,6 +476,16 @@
             "shoot": "তারপর {square} ঘরে তীর ছুড়ুন",
             "names": { "pawn": "সৈন্য", "lance": "বর্শা", "silver": "রুপালি সেনাপতি", "gold": "সোনালি সেনাপতি", "cannon": "কামান", "horse": "ঘোড়া", "elephant": "হাতি", "advisor": "উপদেষ্টা", "general": "সেনাপতি", "chariot": "রথ", "soldier": "সৈনিক", "dragonHorse": "ড্রাগন ঘোড়া", "dragonKing": "ড্রাগন রাজা", "archbishop": "আর্চবিশপ", "chancellor": "চ্যান্সেলর", "amazon": "অ্যামাজন", "hawk": "বাজপাখি", "ferz": "ফেরজ", "wazir": "উজির", "centaur": "সেন্টর", "commoner": "সাধারণ রাজা", "banner": "পতাকা", "drunkElephant": "মাতাল হাতি", "crownPrince": "যুবরাজ", "dragon": "ড্রাগন", "met": "মেট", "khon": "খন", "aiwok": "আই ওক" },
             "drop": "{piece} {square} ঘরে বসান", "promoted": "পদোন্নত {piece}", "promotionOnly": "পদোন্নতি", "unknownPiece": "ঘুঁটি {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "পুরোনো পছন্দগুলো আনুমানিকভাবে রূপান্তর করা হয়েছে। পুরোনো সূত্র এবং ঘড়ি, রং ও ওপেনিংয়ের বিশেষ পরিবর্তনগুলো পুনরায় তৈরি করা হয়নি।",
+            "title": "ব্যক্তিত্ব",
+            "choose": "ব্যক্তিত্ব লোড করুন",
+            "invalid": "অবৈধ ব্যক্তিত্ব",
+            "remove": "ব্যক্তিত্ব সরান",
+            "loadFailed": "ব্যক্তিত্ব লোড করা যায়নি।",
+            "removeFailed": "ব্যক্তিত্ব সরানো যায়নি।",
+            "build": "ব্যক্তিত্ব তৈরি বা পরীক্ষা করুন (.pbin)"
         },
         "appearance": {
             "colors": "রং",

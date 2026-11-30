@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "वीडियो स्ट्रीम",
         "#des-no-result-text": "कुछ सेटिंग्स को इंजन के UCI आउटपुट से गतिशील रूप से विश्लेषित किया जाता है। अपनी इंजन शुरू करने और गतिशील सेटिंग्स लोड करने के लिए एक शतरंज बोर्ड खोलें।",
         "[data-translation-mix-prefer-book-hint]": "साझा समूह में, यह सभी भाग लेने वाली किताबों को प्राथमिकता देता है",
+        "[data-translation-mix-personality]": "व्यक्तित्व की आदतों का पालन करें",
+        "[data-translation-mix-personality-hint]": "इन प्रतिशतों के बजाय व्यक्तित्व की सीखी गई गलती दरों का उपयोग करता है",
+        "[data-translation-mix-habits-note]": "पुस्तक चालें अपना वज़न बनाए रखती हैं। सीखे गए पैटर्न केवल इंजन चालों को मिलाते हैं।",
         "[data-translation-mix-shared]": "प्रोफ़ाइलों के बीच साझा समूह बनाएं",
         "[data-translation-mix-shared-hint]": "उपलब्ध चाल वाली साझा प्रोफ़ाइलों को समान मौका मिलता है",
         "[data-translation-mix-off]": "बंद",
@@ -581,6 +584,16 @@
             "shoot": "फिर {square} पर तीर चलाएँ",
             "names": { "pawn": "प्यादा", "lance": "भाला", "silver": "रजत सेनापति", "gold": "स्वर्ण सेनापति", "cannon": "तोप", "horse": "घोड़ा", "elephant": "हाथी", "advisor": "सलाहकार", "general": "सेनापति", "chariot": "रथ", "soldier": "सैनिक", "dragonHorse": "ड्रैगन घोड़ा", "dragonKing": "ड्रैगन राजा", "archbishop": "महाधर्माध्यक्ष", "chancellor": "कुलाधिपति", "amazon": "अमेज़न", "hawk": "बाज़", "ferz": "फ़र्ज़", "wazir": "वज़ीर", "centaur": "केंटौर", "commoner": "साधारण राजा", "banner": "ध्वज", "drunkElephant": "मदहोश हाथी", "crownPrince": "युवराज", "dragon": "ड्रैगन", "met": "मेट", "khon": "खोन", "aiwok": "ऐ वोक" },
             "drop": "{piece} को {square} पर रखें", "promoted": "पदोन्नत {piece}", "promotionOnly": "पदोन्नति", "unknownPiece": "मोहरा {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "पुरानी प्राथमिकताओं को अनुमानित रूप से बदला गया है। पुराने सूत्र और घड़ी, रंग तथा ओपनिंग के अपवाद लागू नहीं किए गए हैं।",
+            "title": "व्यक्तित्व",
+            "choose": "व्यक्तित्व लोड करें",
+            "invalid": "अमान्य व्यक्तित्व",
+            "remove": "व्यक्तित्व हटाएँ",
+            "loadFailed": "व्यक्तित्व लोड नहीं हो सका।",
+            "removeFailed": "व्यक्तित्व हटाया नहीं जा सका।",
+            "build": "व्यक्तित्व बनाएँ या जाँचें (.pbin)"
         },
         "appearance": {
             "colors": "रंग",

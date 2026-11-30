@@ -132,6 +132,9 @@
         "*[data-translation-ffs-videostream]": "ビデオストリーム",
         "#des-no-result-text": "一部の設定はエンジンのUCI出力から動的に解析されます。エンジンを起動し、動的な設定をロードするにはチェスボードを開いてください。",
         "[data-translation-mix-prefer-book-hint]": "共有プールでは、参加しているすべてのブックが優先されます",
+        "[data-translation-mix-personality]": "パーソナリティの癖に従う",
+        "[data-translation-mix-personality-hint]": "これらの割合の代わりに、パーソナリティが学習したミス率を使います",
+        "[data-translation-mix-habits-note]": "定跡の手はそれぞれの重みを保ちます。学習した習性はエンジンの手だけをミックスします。",
         "[data-translation-mix-shared]": "プロファイル間でプールを共有",
         "[data-translation-mix-shared-hint]": "共有プール内で利用可能な手を持つプロファイルには同じ確率が与えられます",
         "[data-translation-mix-off]": "オフ",
@@ -580,6 +583,16 @@
             "names": { "pawn": "ポーン", "lance": "きょうしゃ", "silver": "ぎんしょう", "gold": "きんしょう", "cannon": "パオ", "horse": "マー", "elephant": "シャン", "advisor": "シー", "general": "しょう", "chariot": "チュー", "soldier": "ピン", "dragonHorse": "りゅうま", "dragonKing": "りゅうおう", "archbishop": "アーチビショップ", "chancellor": "チャンセラー", "amazon": "アマゾン", "hawk": "ホーク", "ferz": "フェルズ", "wazir": "ワジール", "centaur": "ケンタウロス", "commoner": "コモナー", "banner": "バナー", "drunkElephant": "すいぞう", "crownPrince": "たいし", "dragon": "ドラゴン", "met": "メット", "khon": "コーン", "aiwok": "アイウォック" },
             "shogi": { "K": "おうしょう", "R": "ひしゃ", "B": "かくぎょう", "N": "けいま", "P": "ふひょう", "+P": "ときん", "+L": "なりきょう", "+N": "なりけい", "+S": "なりぎん" },
             "drop": "{piece}を{square}に打つ", "promoted": "成った{piece}", "promotionOnly": "成る", "unknownPiece": "駒{symbol}"
+        },
+        "personality": {
+            "legacyNotice": "旧形式の設定は近似的に変換されました。旧形式の計算式や、時計・色・オープニングに関する上書き設定は再現されません。",
+            "title": "個性",
+            "choose": "個性を読み込む",
+            "invalid": "無効な個性",
+            "remove": "個性を削除",
+            "loadFailed": "個性を読み込めませんでした。",
+            "removeFailed": "個性を削除できませんでした。",
+            "build": "個性を作成またはテスト (.pbin)"
         },
         "appearance": {
             "colors": "色",

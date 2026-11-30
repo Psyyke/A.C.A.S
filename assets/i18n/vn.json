@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Luồng video",
         "#des-no-result-text": "Một số cài đặt được phân tích động từ đầu ra UCI của engine. Vui lòng mở một bàn cờ để khởi động engine và tải các cài đặt động.",
         "[data-translation-mix-prefer-book-hint]": "Trong nhóm dùng chung, tùy chọn này ưu tiên tất cả các sách tham gia",
+        "[data-translation-mix-personality]": "Theo thói quen của tính cách",
+        "[data-translation-mix-personality-hint]": "Dùng tỷ lệ sai lầm đã học của tính cách thay cho các phần trăm này",
+        "[data-translation-mix-habits-note]": "Các nước đi trong sách giữ nguyên trọng số riêng. Thói quen đã học chỉ trộn các nước của máy phân tích.",
         "[data-translation-mix-shared]": "Chia sẻ nhóm giữa các hồ sơ",
         "[data-translation-mix-shared-hint]": "Các hồ sơ chia sẻ có nước đi khả dụng sẽ có cơ hội bằng nhau",
         "[data-translation-mix-off]": "Tắt",
@@ -581,6 +584,16 @@
             "shoot": "sau đó bắn tên đến {square}",
             "names": { "pawn": "Tốt", "lance": "Hương xa", "silver": "Ngân tướng", "gold": "Kim tướng", "cannon": "Pháo", "horse": "Mã", "elephant": "Tượng", "advisor": "Sĩ", "general": "Tướng", "chariot": "Xe", "soldier": "Tốt", "dragonHorse": "Long mã", "dragonKing": "Long vương", "archbishop": "Tổng giám mục", "chancellor": "Tể tướng", "amazon": "Amazon", "hawk": "Diều hâu", "ferz": "Phéc", "wazir": "Vazir", "centaur": "Nhân mã", "commoner": "Thường dân", "banner": "Cờ", "drunkElephant": "Túy tượng", "crownPrince": "Thái tử", "dragon": "Rồng", "met": "Mét", "khon": "Khôn", "aiwok": "Ai uốc" },
             "drop": "Thả {piece} vào {square}", "promoted": "{piece} đã phong cấp", "promotionOnly": "phong cấp", "unknownPiece": "Quân {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Các tùy chọn cũ đã được chuyển đổi gần đúng. Các công thức cũ và thiết lập ghi đè cho đồng hồ, màu quân và khai cuộc không được tái tạo.",
+            "title": "Tính cách",
+            "choose": "Tải tính cách",
+            "invalid": "Tính cách không hợp lệ",
+            "remove": "Xóa tính cách",
+            "loadFailed": "Không thể tải tính cách.",
+            "removeFailed": "Không thể xóa tính cách.",
+            "build": "Tạo hoặc thử tính cách (.pbin)"
         },
         "appearance": {
             "colors": "Màu sắc",

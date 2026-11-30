@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Aliran Video",
         "#des-no-result-text": "Beberapa pengaturan dianalisis secara dinamis dari output UCI mesin. Buka papan catur untuk memulai mesin Anda dan memuat pengaturan dinamis.",
         "[data-translation-mix-prefer-book-hint]": "Dalam pool bersama, ini memprioritaskan semua buku yang berpartisipasi",
+        "[data-translation-mix-personality]": "Ikuti kebiasaan kepribadian",
+        "[data-translation-mix-personality-hint]": "Memakai tingkat kesalahan kepribadian yang dipelajari, bukan persentase ini",
+        "[data-translation-mix-habits-note]": "Langkah buku mempertahankan bobotnya sendiri. Kebiasaan yang dipelajari hanya mencampur langkah mesin.",
         "[data-translation-mix-shared]": "Bagikan pool antarprofil",
         "[data-translation-mix-shared-hint]": "Profil yang berbagi dan memiliki langkah tersedia mendapat peluang yang sama",
         "[data-translation-mix-off]": "Nonaktif",
@@ -581,6 +584,16 @@
             "shoot": "lalu tembakkan panah ke {square}",
             "names": { "pawn": "Pion", "lance": "Tombak", "silver": "Jenderal perak", "gold": "Jenderal emas", "cannon": "Meriam", "horse": "Kuda", "elephant": "Gajah", "advisor": "Penasihat", "general": "Jenderal", "chariot": "Kereta perang", "soldier": "Prajurit", "dragonHorse": "Kuda naga", "dragonKing": "Raja naga", "archbishop": "Uskup agung", "chancellor": "Kanselir", "amazon": "Amazon", "hawk": "Elang", "ferz": "Ferz", "wazir": "Wazir", "centaur": "Sentaurus", "commoner": "Rakyat biasa", "banner": "Panji", "drunkElephant": "Gajah mabuk", "crownPrince": "Putra mahkota", "dragon": "Naga", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
             "drop": "Letakkan {piece} di {square}", "promoted": "{piece} yang dipromosikan", "promotionOnly": "promosi", "unknownPiece": "Buah {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Preferensi lama dikonversi secara perkiraan. Rumus lama serta pengaturan khusus jam, warna, dan pembukaan tidak diterapkan kembali.",
+            "title": "Kepribadian",
+            "choose": "Muat kepribadian",
+            "invalid": "Kepribadian tidak valid",
+            "remove": "Hapus kepribadian",
+            "loadFailed": "Tidak dapat memuat kepribadian.",
+            "removeFailed": "Tidak dapat menghapus kepribadian.",
+            "build": "Bangun atau uji kepribadian (.pbin)"
         },
         "appearance": {
             "colors": "Warna",

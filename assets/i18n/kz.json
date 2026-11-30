@@ -134,6 +134,9 @@
         "*[data-translation-ffs-videostream]": "Видеотрансляция",
         "#des-no-result-text": "Кейбір параметрлер қозғалтқыштың UCI шығысынан динамикалық түрде талданады. Қозғалтқышты іске қосу және динамикалық параметрлерді жүктеу үшін шахмат тақтасын ашыңыз.",
         "[data-translation-mix-prefer-book-hint]": "Ортақ пулда бұл барлық қатысатын кітаптарды басым етеді",
+        "[data-translation-mix-personality]": "Тұлға әдеттерін ұстану",
+        "[data-translation-mix-personality-hint]": "Осы пайыздардың орнына тұлғаның үйренген қателік жиіліктерін қолданады",
+        "[data-translation-mix-habits-note]": "Кітап жүрістері өз салмақтарын сақтайды. Үйренген әдеттер тек движок жүрістерін араластырады.",
         "[data-translation-mix-shared]": "Пулды профильдер арасында бөлісу",
         "[data-translation-mix-shared-hint]": "Қол жетімді жүрістері бар ортақ профильдер тең мүмкіндік алады",
         "[data-translation-mix-off]": "Өшірулі",
@@ -581,6 +584,16 @@
             "shoot": "содан кейін {square} шаршысына жебе атыңыз",
             "names": { "pawn": "Пешка", "lance": "Найза", "silver": "Күміс қолбасшы", "gold": "Алтын қолбасшы", "cannon": "Зеңбірек", "horse": "Ат", "elephant": "Піл", "advisor": "Кеңесші", "general": "Қолбасшы", "chariot": "Соғыс арбасы", "soldier": "Сарбаз", "dragonHorse": "Айдаһар ат", "dragonKing": "Айдаһар патша", "archbishop": "Архиепископ", "chancellor": "Канцлер", "amazon": "Амазонка", "hawk": "Қаршыға", "ferz": "Ферз", "wazir": "Уәзір", "centaur": "Кентавр", "commoner": "Қарапайым патша", "banner": "Ту", "drunkElephant": "Мас піл", "crownPrince": "Тақ мұрагері", "dragon": "Айдаһар", "met": "Мет", "khon": "Кхон", "aiwok": "Айвок" },
             "drop": "Орналастыру: {piece}, шаршы {square}", "promoted": "Өзгерген {piece}", "promotionOnly": "өзгеру", "unknownPiece": "Фигура {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Бұрынғы таңдаулар шамамен түрлендірілді. Ескі формулалар және сағат, түс пен дебютке арналған қайта анықтаулар қалпына келтірілмейді.",
+            "title": "Тұлға",
+            "choose": "Тұлғаны жүктеу",
+            "invalid": "Жарамсыз тұлға",
+            "remove": "Тұлғаны өшіру",
+            "loadFailed": "Тұлға жүктелмеді.",
+            "removeFailed": "Тұлға өшірілмеді.",
+            "build": "Тұлғаларды құру немесе сынау (.pbin)"
         },
         "appearance": {
             "colors": "Түстер",

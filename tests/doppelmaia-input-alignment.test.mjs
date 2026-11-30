@@ -42,7 +42,7 @@ test('tool buttons and file controls press down without moving their bottom edge
             const request = new URL(route.request().url());
             return request.protocol === 'file:' || request.origin === new URL(url).origin ? route.continue() : route.abort();
         });
-        const checkPress = async (target, visible = target) => {
+        const checkPress = async (target, visible = target, container = null) => {
             const hit = page.locator(target);
             const shown = page.locator(visible);
             await hit.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
@@ -52,10 +52,12 @@ test('tool buttons and file controls press down without moving their bottom edge
                 border: parseFloat(getComputedStyle(element).borderBottomWidth)
             }));
             const before = await snapshot();
+            const containerBefore = container ? await page.locator(container).boundingBox() : null;
             const box = await hit.boundingBox();
             await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
             await page.mouse.down();
             const pressed = await snapshot();
+            const containerPressed = container ? await page.locator(container).boundingBox() : null;
             const delta = before.border - pressed.border;
             const point = await page.evaluate(({ x, y }) => {
                 const element = document.elementFromPoint(x, y);
@@ -65,6 +67,9 @@ test('tool buttons and file controls press down without moving their bottom edge
             assert.ok(delta > 0, message);
             assert.ok(Math.abs(pressed.top - before.top - delta) < 1, message);
             assert.ok(Math.abs(pressed.bottom - before.bottom) < 1, message);
+            if(containerBefore) for(const key of ['x', 'y', 'width', 'height'])
+                assert.ok(Math.abs(containerBefore[key] - containerPressed[key]) < 0.1,
+                    `${message} ${JSON.stringify({ containerBefore, containerPressed })}`);
             await page.mouse.move(0, 0);
             await page.mouse.up();
         };
@@ -102,7 +107,12 @@ test('tool buttons and file controls press down without moving their bottom edge
             await page.locator('#convert').evaluate(element => { element.disabled = false; });
             await checkPress('#convert');
             await page.goto(`${url}/tools/game-exporter/`);
-            await checkPress('#download-collector');
+            await checkPress('#download-collector', '#download-collector', '.exporter-panel');
+            if(width === 375) {
+                await page.setViewportSize({ width:256, height:900 });
+                await checkPress('#download-collector', '#download-collector', '.exporter-panel');
+                await page.setViewportSize({ width, height:900 });
+            }
             await page.goto(`${url}/tools/doppelmaia/research.html`);
             await checkPress('.maia-research .install-button');
             await page.goto(new URL('../tools/doppelmaia/export-matches.html', import.meta.url).href);

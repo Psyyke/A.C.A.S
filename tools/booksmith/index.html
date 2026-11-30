@@ -5,10 +5,10 @@
     <title>BookSmith / A.C.A.S</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-    <meta name="description" content="Build, edit, stack and merge Polyglot opening books on a chessboard. Free, runs in your browser.">
+    <meta name="description" content="Build, edit, stack and merge Polyglot chess opening books in your browser.">
     <meta name="keywords" content="polyglot book, opening book editor, merge chess opening books, chess opening book, bin book, chess tools">
     <meta property="og:title" content="BookSmith / A.C.A.S">
-    <meta property="og:description" content="Build, edit, stack and merge Polyglot opening books on a chessboard. Free, runs in your browser.">
+    <meta property="og:description" content="Build, edit, stack and merge Polyglot chess opening books in your browser.">
     <meta property="og:url" content="https://acaschess.com/tools/booksmith/">
     <meta property="og:site_name" content="A.C.A.S">
     <meta property="og:image" content="https://acaschess.com/assets/images/main.png">
@@ -18,7 +18,7 @@
     <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="BookSmith / A.C.A.S">
-    <meta name="twitter:description" content="Build, edit, stack and merge Polyglot opening books on a chessboard. Free, runs in your browser.">
+    <meta name="twitter:description" content="Build, edit, stack and merge Polyglot chess opening books in your browser.">
     <meta name="twitter:image" content="https://acaschess.com/assets/images/main.png">
     <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="robots" content="max-image-preview:large">
@@ -26,6 +26,15 @@
     <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
     <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
     <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <script>
+        try {
+            const layout = JSON.parse(localStorage.getItem('acas-booksmith-layout-v1') || 'null');
+            if(layout && layout.width === innerWidth && [layout.stack, layout.studio].every(value => Number.isFinite(value) && value > 0 && value < 100000)) {
+                document.documentElement.style.setProperty('--book-stack-loading-height', `${layout.stack}px`);
+                document.documentElement.style.setProperty('--book-studio-loading-height', `${layout.studio}px`);
+            }
+        } catch(error) { console.warn('BookSmith could not read the loading layout:', error); }
+    </script>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://pagead2.googlesyndication.com">
     <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
@@ -79,11 +88,11 @@
                 <section class="elo-heading">
                     <div class="elo-heading-main">
                         <h1 class="doppelmaia-title"><span><strong>Book</strong><span>Smith</span></span><svg class="doppelmaia-profiles" width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="BookSmith hammer and book"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M24 12C18 7 12 6 5 7v28c7-1 13 1 19 6ZM11.55 10.97l2.6 1.5-.5.86 5.2 3 2.1 2.37-1.5 2.6-3.1-.63-1.21-.7-4.45 7.7q-.8 1.39-2.19.59t-.59-2.19l4.45-7.7-1.21-.7-.5.86-2.6-1.5q-.69-.4-.29-1.09l2.7-4.68q.4-.69 1.09-.29Z"/><path d="M24 12c6-5 12-6 19-5v28c-7-1-13 1-19 6Zm6 5c3-1.5 5.5-2.1 8-2m-8 8c3-1.5 5.5-2.1 8-2m-8 8c3-1.5 5.5-2.1 8-2"/></svg></h1>
-                        <p class="maia-intro">Build, stack and merge chess opening books. All processed locally in your browser.</p>
+                        <p class="maia-intro">Build and merge Polyglot opening books in your browser.</p>
                     </div>
                     <div class="elo-checkpoint maia-saved-games">
                         <div class="book-workspace-actions">
-                            <button class="tool-button book-small-button" id="backup-workspace" type="button" disabled title="Download all books and stack settings"><i class="bi bi-download" aria-hidden="true"></i>Backup</button>
+                            <button class="tool-button book-small-button" id="backup-workspace" type="button" disabled title="Download books, personality and stack settings"><i class="bi bi-download" aria-hidden="true"></i>Backup</button>
                             <span class="tool-file-control"><input id="restore-workspace" type="file" accept=".json" aria-label="Restore workspace" disabled><span class="tool-button book-small-button" aria-hidden="true"><i class="bi bi-upload" aria-hidden="true"></i>Restore</span></span>
                             <button class="tool-button book-small-button" id="clear-all" type="button" disabled><i class="bi bi-trash3" aria-hidden="true"></i>Clear all</button>
                         </div>
@@ -91,11 +100,15 @@
                     </div>
                 </section>
                 <p class="book-notice" id="storage-warning" role="alert" hidden></p>
-                <section class="maia-workbench book-workbench" aria-label="BookSmith editor" inert>
+                <nav class="book-mode book-tabs" aria-label="BookSmith tools">
+                    <a href="./" aria-current="page">Opening Books</a>
+                    <a href="personality/">Personality Books</a>
+                </nav>
+                <section class="maia-workbench book-workbench" id="books-panel" inert>
                     <div class="book-studio">
                         <div class="book-position-heading">
                             <div class="tool-board-heading book-opening"><span id="opening-name">Starting position</span></div>
-                            <ol class="book-path" id="path" aria-label="Line"></ol>
+                            <ol class="book-path" id="path" aria-label="Line"><li class="book-path-intro">Play a move on the board, or add an opening below to start your line.</li></ol>
                         </div>
                         <div class="book-board-column">
                             <div class="tool-board-surface book-board-surface">
@@ -130,6 +143,14 @@
                                 </div>
                             </div>
                             <p class="book-notice" id="import-warning" role="status" aria-live="polite" hidden></p>
+                            <ol class="book-stack-ghost" aria-hidden="true">
+                                <li class="book-layer book-layer-active">
+                                    <span class="book-layer-color"></span><span class="book-layer-share" hidden></span>
+                                    <span class="book-layer-body"><span class="book-layer-heading"><input class="book-layer-name" value="My book" size="7" tabindex="-1"><span class="book-layer-size">(0 positions)</span></span><span class="book-layer-meta"><span class="book-layer-track"></span></span></span>
+                                    <span class="book-layer-actions"><button class="book-layer-button" type="button" tabindex="-1"></button><button class="book-layer-button" type="button" tabindex="-1"></button><button class="book-layer-button" type="button" tabindex="-1"></button></span>
+                                </li>
+                                <li class="tool-field book-search"><input type="search" tabindex="-1"></li>
+                            </ol>
                             <ol class="book-stack" id="stack" aria-label="Book stack">
                                 <li class="tool-field book-search" role="none">
                                     <input id="opening-search" type="search" placeholder="Search openings to add" aria-label="Add Opening" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="opening-results" aria-autocomplete="list">
@@ -175,10 +196,10 @@
                         </div>
                     </div>
                 </section>
-                <section class="elo-guide" aria-labelledby="guide-title">
+                <section class="elo-guide" id="books-guide" aria-labelledby="guide-title">
                     <h2 id="guide-title">How to use</h2>
                     <ol class="tool-steps">
-                        <li><strong>Add a book.</strong> Click <strong>Add a book</strong> below the stack.</li>
+                        <li><strong>Start your stack.</strong> Click <strong>Add a book</strong> to create an empty book, import one, or pick a preset.</li>
                         <li><strong>Arrange your books.</strong> Drag them into the order you want, then choose <strong>Priority</strong>, <strong>Blend</strong> or <strong>Equal</strong>. On touchscreens, drag the colored strip or the share directly, or hold briefly before dragging elsewhere on the row. You can also focus a book and use the up and down arrow keys.</li>
                         <li><strong>Edit a line.</strong> Select a book, shown with a dark outline. Play moves on the board or use the opening search beneath that book to add its line.</li>
                         <li><strong>Adjust move weights.</strong> Use the sliders to change how often moves are chosen. If Priority names another book above the moves, select that book to edit its weights.</li>
@@ -186,7 +207,7 @@
                         <li><strong>Use it in A.C.A.S.</strong> Load the file in the <a target="_blank" href="../../app/?shl=openingBookName">Opening Book</a> setting in the <a target="_blank" href="../../app/">A.C.A.S GUI</a>. For one book arrow, set that profile's <a target="_blank" href="../../app/?shl=suggestionMixMode">Funneling</a> to <strong>Books only</strong>.</li>
                     </ol>
                 </section>
-                <section class="elo-guide" aria-labelledby="details-guide-title">
+                <section class="elo-guide" id="books-details-guide" aria-labelledby="details-guide-title">
                     <h2 id="details-guide-title">More details</h2>
                     <details id="merge-guide-title">
                         <summary>Merging books</summary>
@@ -227,7 +248,7 @@
                     </details>
                     <details>
                         <summary>Back up and restore your workspace</summary>
-                        <p>Click <strong>Backup</strong> to download a workspace <strong>.json</strong> containing all books, names, colors, order, visibility, the selected book, merge mode and board orientation.</p>
+                        <p>Click <strong>Backup</strong> to download a workspace <strong>.json</strong> containing all books, personality, names, colors, order, visibility, the selected book, merge mode and board orientation.</p>
                         <p>Click <strong>Restore</strong> and choose a backup to replace the current workspace after confirmation. You can undo the restore. Backups do not include the board's current line or undo history.</p>
                         <p>Use <strong>Export .bin</strong> instead when you want an opening book for a chess engine.</p>
                     </details>

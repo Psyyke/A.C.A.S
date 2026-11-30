@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { penaStrings } from '../app/assets/engines/pena-v2/i18n.js';
+import { createPersonality } from '../app/assets/js/personality/personality.js';
 import { startServer } from './maia-elo/serve.mjs';
 
 const locale = async code => JSON.parse(await readFile(new URL(`../assets/i18n/${code}.json`, import.meta.url), 'utf8'));
@@ -22,6 +23,21 @@ test('every supported Pena locale has all strings and preserves placeholders', a
     }
 });
 
+test('every supported locale has personality and learned-habit translations', async () => {
+    const meta = JSON.parse(await readFile(new URL('../assets/i18n/meta.json', import.meta.url), 'utf8'));
+    for(const [code] of meta.availableLanguages) {
+        const catalog = await locale(code);
+        for(const key of ['title', 'choose', 'invalid', 'remove', 'loadFailed', 'removeFailed', 'build', 'legacyNotice']) {
+            assert.ok(catalog.translations?.personality?.[key]?.trim(), `${code}: missing personality.${key}`);
+        }
+        assert.ok(catalog.translations.personality.build.includes('(.pbin)'), `${code}: missing personality format`);
+        for(const selector of ['[data-translation-mix-personality]', '[data-translation-mix-personality-hint]',
+            '[data-translation-mix-habits-note]']) {
+            assert.ok(catalog.domTranslations?.[selector]?.trim(), `${code}: missing ${selector}`);
+        }
+    }
+});
+
 let server, url, browser;
 before(async () => {
     ({ server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' }));
@@ -32,7 +48,7 @@ after(async () => {
     if(server) await new Promise(resolve => server.close(resolve));
 });
 
-test('Pena settings, opening-book links and progress messages update in every supported language', { timeout: 120000 }, async t => {
+test('Pena settings, book labels and progress messages update in every supported language', { timeout: 120000 }, async t => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     t.after(() => context.close());
     await context.routeWebSocket('ws://localhost:2800/', socket => socket.onMessage(() => {}));
@@ -100,18 +116,36 @@ test('Pena settings, opening-book links and progress messages update in every su
         });
         assert.ok(size.width >= size.longest + 38 && size.width <= size.longest + 50,
             `${code}: dropdown should fit its longest translated option: ${JSON.stringify(size)}`);
-        const book = {
-            subtitle: catalog.configTranslations.openingBookName[1],
-            link: catalog.domTranslations['#polyglot-book-input .input-subtitle-link']
-        };
-        assert.ok(book.link, `${code}: missing opening-book tool link`);
-        assert.ok(book.subtitle.includes('(.bin)') && book.subtitle.includes('(.epd)'), `${code}: missing book format`);
+        const subtitle = catalog.configTranslations.openingBookName[1];
+        assert.ok(subtitle.includes('(.bin)') && subtitle.includes('(.epd)'), `${code}: missing book format`);
         await page.waitForFunction(expected => {
             const subtitle = document.querySelector('#polyglot-book-input .input-subtitle');
-            return subtitle.firstChild.textContent.trim() === expected.subtitle
-                && subtitle.querySelector('a')?.textContent === expected.link;
-        }, book);
-        assert.equal(await page.locator('#polyglot-book-input .input-subtitle-link').getAttribute('href'), '../tools/booksmith/');
+            return subtitle.textContent.trim() === expected && !subtitle.querySelector('a');
+        }, subtitle);
+        const personalityLink = page.locator('#personality-setting [data-personality-text="build"]');
+        assert.equal(await personalityLink.getAttribute('href'), '../tools/booksmith/personality/');
+        assert.equal(await personalityLink.textContent(), catalog.translations.personality.build);
+        assert.equal(await page.locator('#personality-setting [data-personality-text="title"]').textContent(),
+            catalog.translations.personality.title);
+        assert.equal(await page.locator('#personality-name').textContent(), catalog.translations.personality.choose);
+        assert.equal(await page.locator('#personality-remove').getAttribute('aria-label'), catalog.translations.personality.remove);
+        for(const selector of ['[data-translation-mix-personality]', '[data-translation-mix-personality-hint]',
+            '[data-translation-mix-habits-note]']) {
+            assert.equal(await page.locator(selector).textContent(), catalog.domTranslations[selector], `${code}: ${selector}`);
+        }
+        const legacy = createPersonality('Legacy');
+        legacy.legacy = { notice:'Legacy preferences converted approximately.' };
+        await page.evaluate(profile => {
+            const input = document.querySelector('input[data-key="personality"]');
+            input.value = JSON.stringify(profile);
+            input.dispatchEvent(new Event('acas-value-set'));
+        }, legacy);
+        assert.equal(await page.locator('#personality-name').getAttribute('title'), catalog.translations.personality.legacyNotice);
+        await page.evaluate(() => {
+            const input = document.querySelector('input[data-key="personality"]');
+            input.value = '';
+            input.dispatchEvent(new Event('acas-value-set'));
+        });
     };
     await check('cn');
     const meta = JSON.parse(await readFile(new URL('../assets/i18n/meta.json', import.meta.url), 'utf8'));

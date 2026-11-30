@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import SuggestionMix, { pickBookCandidate, readMixWeights } from '../app/assets/js/instance/suggestionMix.js';
 import { defaultSelectionWeights } from '../tools/eloeye/hintSelection.js';
+import { createPersonality, encodePersonality, decodePersonality } from '../app/assets/js/personality/personality.js';
+import { personalityRules } from '../app/assets/js/personality/rules.js';
+import { Chess } from '../app/assets/engines/libraries/chessjs/chess.js';
 
 const fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const weightsFor = category => Object.fromEntries(
@@ -63,6 +66,94 @@ function harness(configs = { main: {} }) {
 
 const picks = calls => calls.flatMap(call => call.moves.filter(item => item.suggestionMix));
 const setMixOptions = (mix, options) => mix.settings.forEach(settings => Object.assign(settings, options));
+
+test('personality stays inside the chosen engine category and preserves the original warning best', async () => {
+    const { mix, instance } = harness({ main:{ suggestionMixShared:false } });
+    const variables = instance.pV.main;
+    variables.personality = createPersonality('Knights', { knight:100, pawn:-100 });
+    variables.hintCandidates.moves = [move('e2e4', 0), move('d2d4', -45), move('g1f3', -50)];
+    await mix.configure();
+    setMixOptions(mix, { weights:weightsFor('alternative') });
+    const pool = await mix.collect('main', variables, fen);
+    const selection = mix.pickFromPools([pool], false, () => 0);
+    assert.equal(selection.pick.source.playerUci, 'g1f3');
+    assert.equal(selection.pick.source.engineBest, variables.hintCandidates.moves[0]);
+    assert.equal(selection.pick.source.cp, -50);
+    assert.ok(selection.pick.source.personality);
+    setMixOptions(mix, { weights:weightsFor('best') });
+    const bestPool = await mix.collect('main', variables, fen);
+    assert.equal(mix.pickFromPools([bestPool], false, () => 0).pick.source.playerUci, 'e2e4');
+});
+
+test('learned personality habits replace the percentages only when enabled', async () => {
+    const { mix, instance, calls } = harness({ main:{ suggestionMixShared:false, suggestionMixPersonality:true } });
+    const variables = instance.pV.main;
+    const habits = row => ({ moves:[10], officers:[4], weights:Array.from({ length:4 }, () => row) });
+    variables.personality = createPersonality('Sloppy');
+    variables.personality.mistakes = habits([0, 0, 0, 100, 0, 0]);
+    await mix.configure();
+    assert.equal(mix.settings.get('main').learned, true);
+    const pool = await mix.collect('main', variables, fen);
+    assert.equal(mix.pickFromPools([pool], false, () => 0).pick.source.playerUci, 'a2a3');
+    setMixOptions(mix, { learned:false });
+    assert.equal(mix.pickFromPools([pool], false, () => 0).pick.source.playerUci, 'e2e4');
+    delete variables.personality.mistakes;
+    setMixOptions(mix, { learned:true });
+    assert.equal(mix.pickFromPools([pool], false, () => 0).pick.source.playerUci, 'e2e4');
+
+    // A styled personality chooses among best and safe moves together.
+    variables.personality = createPersonality('Knights', { knight:100, pawn:-100 });
+    variables.personality.mistakes = habits([50, 50, 0, 0, 0, 0]);
+    variables.hintCandidates.moves = [move('e2e4', 0), move('d2d4', -5), move('g1f3', -10)];
+    const styled = await mix.collect('main', variables, fen);
+    assert.equal(mix.pickFromPools([styled], false, () => 0).pick.source.playerUci, 'g1f3');
+    assert.equal(calls.length, 0);
+});
+
+test('a PBIN with learned habits can funnel the sixteenth engine suggestion', async () => {
+    const { mix, instance, calls } = harness({ main:{ suggestionMixShared:false, suggestionMixPersonality:true } });
+    const variables = instance.pV.main;
+    const profile = createPersonality('Learned');
+    profile.mistakes = { moves:[10], officers:[4], weights:Array.from({ length:4 }, () => [0, 0, 0, 100, 0, 0]) };
+    variables.personality = decodePersonality(encodePersonality(profile));
+    variables.multiPV = variables.suggestionAmount = 16;
+    variables.hintCandidates.moves = new Chess(fen).moves({ verbose:true }).slice(0, 16)
+        .map((candidate, index) => move(candidate.from + candidate.to, index === 15 ? -600 : -index * 5));
+    await mix.configure();
+    const pool = await mix.collect('main', variables, fen);
+    assert.equal(pool.candidates.length, 16);
+    assert.equal(pool.candidates[15].category, 'blunder');
+    assert.equal(mix.pickFromPools([pool], false, () => 0).pick.source.playerUci,
+        variables.hintCandidates.moves[15].playerUci);
+    setMixOptions(mix, { learned:false });
+    assert.equal(mix.pickFromPools([pool], false, () => 0).pick.source.playerUci,
+        variables.hintCandidates.moves[0].playerUci);
+    setMixOptions(mix, { learned:true });
+    const random = Math.random;
+    try {
+        Math.random = () => 0;
+        await mix.end(mix.begin(fen));
+        assert.deepEqual(picks(calls).map(item => item.playerUci), [variables.hintCandidates.moves[15].playerUci]);
+    } finally { Math.random = random; }
+});
+
+test('Funneling applies PBIN BinProp preferences inside learned habit groups', async () => {
+    const { mix, instance } = harness({ main:{ suggestionMixShared:false, suggestionMixPersonality:true } });
+    const position = '4k3/8/8/8/8/8/q7/R3K3 w Q - 0 1';
+    const variables = instance.pV.main;
+    instance.currentFen = position;
+    variables.hintCandidates = { fen:position, moves:[move('a1b1'), move('a1a2')] };
+    const material = personalityRules.find(rule => rule.motif?.code === 'MAT');
+    const profile = createPersonality('Material', { [material.id]:100 });
+    profile.mistakes = { moves:[10], officers:[4], weights:Array.from({ length:4 }, () => [100, 0, 0, 0, 0, 0]) };
+    variables.personality = decodePersonality(encodePersonality(profile));
+    await mix.configure();
+    const pool = await mix.collect('main', variables, position);
+    assert.equal(mix.pickFromPools([pool], false, () => 0).pick.source.playerUci, 'a1a2');
+    profile.weights[material.id] = -100;
+    variables.personality = decodePersonality(encodePersonality(profile));
+    assert.equal(mix.pickFromPools([pool], false, () => 0).pick.source.playerUci, 'a1b1');
+});
 
 test('mix weights use the shared defaults and reject invalid saved values', () => {
     assert.deepEqual(readMixWeights(null), defaultSelectionWeights);

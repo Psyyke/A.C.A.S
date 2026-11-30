@@ -3,6 +3,390 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { startServer } from './maia-elo/serve.mjs';
 import { buildUserscript } from './elo-tool/userscriptHarness.mjs';
+import { createPersonality, encodePersonality, decodePersonality } from '../app/assets/js/personality/personality.js';
+import { personalityRules } from '../app/assets/js/personality/rules.js';
+import { contextModelInputs } from '../app/assets/js/personality/contextModel.js';
+
+test('Funneling disables percentages only while learned habits are available', { timeout: 60000 }, async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext();
+    try {
+        await context.routeWebSocket('ws://localhost:2800/', socket => socket.onMessage(() => {}));
+        await context.route('http://localhost/A.C.A.S/**', async route => {
+            const request = new URL(route.request().url());
+            const response = await route.fetch({ url: `${url}${request.pathname.slice('/A.C.A.S'.length)}${request.search}` });
+            await route.fulfill({ response });
+        });
+        await context.addInitScript(() => {
+            if(localStorage.getItem('gm:isTosAccepted')) return;
+            localStorage.setItem('gm:isTosAccepted', 'true');
+            localStorage.setItem('gm:AcasConfig', JSON.stringify({ global: {
+                chessEngineProfile:'default', profiles:{ default:{ engineEnabled:false, suggestionMixMode:'all' } }
+            } }));
+        });
+        const page = await context.newPage();
+        await page.addInitScript(await buildUserscript());
+        await page.goto('http://localhost/A.C.A.S/app/');
+        await page.waitForFunction(() => window.USERSCRIPT
+            && document.querySelector('input[data-key="suggestionMixMode"]').value === 'all');
+        assert.equal(await page.locator('#personality-setting .input-title').textContent(), 'Personality');
+        assert.equal(await page.locator('#personality-setting [data-personality-text="subtitle"]').count(), 0);
+        assert.equal(await page.locator('#personality-setting a').getAttribute('href'), '../tools/booksmith/personality/');
+        assert.equal(await page.locator('#polyglot-book-input > div > .input-subtitle a').count(), 0);
+        for(const width of [1280, 375, 320]) {
+            await page.setViewportSize({ width, height:800 });
+            for(const profile of [null, createPersonality('A'), createPersonality('A long personality name that should not resize the field')]) {
+                await page.evaluate(profile => {
+                    const input = document.querySelector('input[data-key="personality"]');
+                    input.value = profile ? JSON.stringify(profile) : '';
+                    input.dispatchEvent(new Event('acas-value-set'));
+                }, profile);
+                const bounds = await page.evaluate(() => {
+                    const book = document.querySelector('#polyglot-book-input > .book-upload-row').getBoundingClientRect();
+                    const personality = document.querySelector('#personality-setting .book-upload-row').getBoundingClientRect();
+                    const bookInput = document.querySelector('#book-file-name').getBoundingClientRect();
+                    const personalityInput = document.querySelector('#personality-name').getBoundingClientRect();
+                    return { book:book.toJSON(), personality:personality.toJSON(),
+                        bookInput:bookInput.toJSON(), personalityInput:personalityInput.toJSON() };
+                });
+                assert.ok(Math.abs(bounds.book.width - bounds.personality.width) < 1
+                    && Math.abs(bounds.bookInput.width - bounds.personalityInput.width) < 1,
+                JSON.stringify({ width, name:profile?.name, bounds }));
+            }
+        }
+        await page.evaluate(() => {
+            const input = document.querySelector('input[data-key="personality"]');
+            input.value = ''; input.dispatchEvent(new Event('acas-value-set'));
+        });
+        await page.setViewportSize({ width:1280, height:720 });
+        const dialog = page.locator('#suggestion-mix-floaty');
+        await page.locator('[aria-controls="suggestion-mix-floaty"]').click();
+        const follow = dialog.locator('input[data-key="suggestionMixPersonality"]');
+        const best = dialog.locator('[data-mix-category="best"]');
+        const detailed = dialog.locator('#suggestion-mix-detailed');
+        await best.fill('73');
+        await best.press('Tab');
+        assert.equal(await follow.isDisabled(), true);
+        assert.equal(await best.isEnabled(), true);
+        assert.deepEqual(await follow.locator('xpath=../..').evaluate(row => ({
+            aria:row.getAttribute('aria-disabled'), opacity:getComputedStyle(row).opacity, filter:getComputedStyle(row).filter
+        })), { aria:'true', opacity:'0.5', filter:'blur(0.5px)' });
+
+        const plain = createPersonality('No rates');
+        await page.locator('#personality-file').setInputFiles({
+            name:'plain.pbin', mimeType:'application/octet-stream', buffer:Buffer.from(encodePersonality(plain))
+        });
+        await page.waitForFunction(() => document.querySelector('input[data-key="personality"]').value.includes('No rates'));
+        assert.equal(await follow.isDisabled(), true);
+        assert.equal(await best.isEnabled(), true);
+
+        const profile = createPersonality('Learned');
+        profile.mistakes = { moves:[10], officers:[4], weights:Array.from({ length:4 }, () => [0, 0, 0, 100, 0, 0]) };
+        await page.locator('#personality-file').setInputFiles({
+            name:'learned.pbin', mimeType:'application/octet-stream', buffer:Buffer.from(encodePersonality(profile))
+        });
+        await page.waitForFunction(() => document.querySelector('input[data-key="personality"]').value.includes('Learned'));
+        assert.equal(await follow.isEnabled(), true);
+        await follow.check();
+        for(const width of [1280, 375]) {
+            await page.setViewportSize({ width, height:800 });
+            assert.equal(await best.isDisabled(), true);
+            assert.equal(await detailed.isDisabled(), true);
+            const disabled = await best.locator('..').evaluate(row => ({
+                aria:row.getAttribute('aria-disabled'), opacity:getComputedStyle(row).opacity, filter:getComputedStyle(row).filter
+            }));
+            assert.deepEqual(disabled, { aria:'true', opacity:'0.5', filter:'blur(0.5px)' });
+            assert.equal(await dialog.locator('#suggestion-mix-habits-note').isVisible(), true);
+        }
+        await follow.uncheck();
+        assert.equal(await best.isEnabled(), true);
+        assert.equal(await best.inputValue(), '73');
+        await detailed.check();
+        assert.equal(await dialog.locator('[data-mix-category="secondary"]').isEnabled(), true);
+        await follow.check();
+        assert.equal(await dialog.locator('[data-mix-category="secondary"]').isDisabled(), true);
+        assert.equal(await detailed.isChecked(), true);
+        assert.deepEqual(await detailed.locator('xpath=../..').evaluate(row => ({
+            aria:row.getAttribute('aria-disabled'), opacity:getComputedStyle(row).opacity, filter:getComputedStyle(row).filter
+        })), { aria:'true', opacity:'0.5', filter:'blur(0.5px)' });
+        await follow.uncheck();
+        assert.equal(await detailed.isEnabled(), true);
+        assert.equal(await dialog.locator('[data-mix-category="secondary"]').isEnabled(), true);
+        await follow.check();
+        await page.waitForFunction(() => {
+            const profile = JSON.parse(localStorage.getItem('gm:AcasConfig')).global.profiles.default;
+            return profile.suggestionMixPersonality === true && JSON.parse(profile.personality).name === 'Learned';
+        });
+        await page.reload();
+        await page.waitForFunction(() => document.querySelector('input[data-key="suggestionMixMode"]').value === 'all'
+            && document.querySelector('input[data-key="personality"]').value.includes('Learned')
+            && document.querySelector('input[data-key="suggestionMixPersonality"]').checked);
+        await page.locator('[aria-controls="suggestion-mix-floaty"]').click();
+        assert.equal(await best.isDisabled(), true);
+        assert.equal(await detailed.isDisabled(), true);
+        assert.equal(await detailed.isChecked(), true);
+        await dialog.locator('.floaty-close-btn').click();
+        await page.locator('#personality-remove').click();
+        await page.locator('[aria-controls="suggestion-mix-floaty"]').click();
+        assert.equal(await follow.isChecked(), true);
+        assert.equal(await follow.isDisabled(), true);
+        assert.equal(await best.isEnabled(), true);
+        assert.equal(await detailed.isEnabled(), true);
+        assert.equal(await best.inputValue(), '73');
+        await page.locator('#personality-file').setInputFiles({
+            name:'learned.pbin', mimeType:'application/octet-stream', buffer:Buffer.from(encodePersonality(profile))
+        });
+        await page.waitForFunction(() => document.querySelector('input[data-key="personality"]').value.includes('Learned'));
+        assert.equal(await follow.isEnabled(), true);
+        assert.equal(await follow.isChecked(), true);
+        assert.equal(await best.isDisabled(), true);
+    } finally {
+        await context.close();
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
+
+test('Move Delay is the last Visual #2 setting and retains its saved value', { timeout: 60000 }, async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless:true });
+    const context = await browser.newContext();
+    try {
+        await context.routeWebSocket('ws://localhost:2800/', socket => socket.onMessage(() => {}));
+        await context.route('http://localhost/A.C.A.S/**', async route => {
+            const request = new URL(route.request().url());
+            const response = await route.fetch({ url:`${url}${request.pathname.slice('/A.C.A.S'.length)}${request.search}` });
+            await route.fulfill({ response });
+        });
+        await context.addInitScript(() => {
+            if(localStorage.getItem('gm:isTosAccepted')) return;
+            localStorage.setItem('gm:isTosAccepted', 'true');
+            localStorage.setItem('gm:AcasConfig', JSON.stringify({ global:{
+                chessEngineProfile:'default', profiles:{ default:{ engineEnabled:false, moveDisplayDelay:500 } }
+            } }));
+        });
+        const page = await context.newPage();
+        await page.addInitScript(await buildUserscript());
+        await page.goto('http://localhost/A.C.A.S/app/');
+        const delay = page.locator('input[data-key="moveDisplayDelay"]');
+        await page.waitForFunction(() => document.querySelector('input[data-key="moveDisplayDelay"]').value === '500');
+        assert.equal(await delay.count(), 1);
+        assert.deepEqual(await delay.evaluate(input => {
+            const row = input.closest('.custom-input'), panel = row.parentElement;
+            return { last:panel.lastElementChild === row, title:panel.querySelector(':scope > .setting-panel-title').textContent.trim() };
+        }), { last:true, title:'Visual #2 👀' });
+        await delay.fill('750');
+        await delay.press('Tab');
+        await page.waitForFunction(() => JSON.parse(localStorage.getItem('gm:AcasConfig')).global.profiles.default.moveDisplayDelay === 750);
+        await page.reload();
+        await page.waitForFunction(() => document.querySelector('input[data-key="moveDisplayDelay"]').value === '750');
+    } finally {
+        await context.close();
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
+
+test('imported PBIN habits funnel 16 real engine suggestions in the app', { timeout: 90000 }, async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless:true });
+    const context = await browser.newContext();
+    try {
+        await context.routeWebSocket('ws://localhost:2800/', socket => socket.onMessage(() => {}));
+        await context.route('http://localhost/A.C.A.S/**', async route => {
+            const request = new URL(route.request().url());
+            const response = await route.fetch({ url:`${url}${request.pathname.slice('/A.C.A.S'.length)}${request.search}` });
+            await route.fulfill({ response });
+        });
+        await context.addInitScript(() => {
+            if(localStorage.getItem('gm:isTosAccepted')) return;
+            localStorage.setItem('gm:isTosAccepted', 'true');
+            localStorage.setItem('gm:AcasConfig', JSON.stringify({ global:{
+                chessEngineProfile:'default', profiles:{ default:{
+                    engineEnabled:true, chessEngine:'stockfish-18-lite-single', maxMovetime:0,
+                    moveSuggestionAmount:16, hintDetail:'full', arrowOpacity:90,
+                    displayMovesOnExternalSite:true, onlyCalculateOwnTurn:true, onlyShowTopMoves:true,
+                    suggestionMixMode:'all', suggestionMixShared:false, suggestionMixPersonality:true
+                } }
+            } }));
+        });
+        const gui = await context.newPage();
+        await gui.addInitScript(await buildUserscript());
+        await gui.goto('http://localhost/A.C.A.S/app/');
+        await gui.waitForFunction(() => window.USERSCRIPT
+            && document.querySelector('input[data-key="moveSuggestionAmount"]').value === '16');
+        const profile = createPersonality('Sixteen');
+        profile.depth = 3;
+        profile.mistakes = { moves:[10], officers:[4], weights:Array.from({ length:4 }, () => [100, 0, 0, 0, 0, 0]) };
+        await gui.locator('#personality-file').setInputFiles({
+            name:'sixteen.pbin', mimeType:'application/octet-stream', buffer:Buffer.from(encodePersonality(profile))
+        });
+        await gui.waitForFunction(() => document.querySelector('input[data-key="personality"]').value.includes('Sixteen'));
+        await gui.waitForFunction(() => JSON.parse(localStorage.getItem('gm:AcasConfig')).global.profiles.default.personality?.includes('Sixteen'));
+        const page = await context.newPage();
+        await page.route('**/personality-mix-fixture', route => route.fulfill({
+            contentType:'text/html', body:`<div id="mount" style="width:400px;height:400px"></div>
+                <script type="module">
+                import { BoardSession } from '/A.C.A.S/tools/eloeye/boardSession.js';
+                import { Chess } from '/A.C.A.S/app/assets/engines/libraries/chessjs/chess.js';
+                window.board = new BoardSession(document.getElementById('mount'));
+                window.board.setPosition({ fen:new Chess().fen(), turn:'w' });
+                </script>`
+        }));
+        await page.goto('http://localhost/A.C.A.S/personality-mix-fixture');
+        await gui.waitForFunction(() => {
+            const instance = window.AcasInstances?.[0]?.instance;
+            const vars = instance?.pV?.default;
+            return vars?.personality?.name === 'Sixteen' && vars.hintCandidates?.moves.length === 16
+                && instance.suggestionMix.selections.get('profile:default')?.delivered;
+        }, null, { timeout:45000 }).catch(async error => {
+            const state = await gui.evaluate(() => {
+                const instance = window.AcasInstances?.[0]?.instance, vars = instance?.pV?.default;
+                return { instance:!!instance, fen:instance?.currentFen, profile:vars?.personality?.name,
+                    count:vars?.hintCandidates?.moves?.length, requested:vars?.suggestionAmount,
+                    searched:vars?.multiPV, depth:vars?.personality?.depth,
+                    moves:vars?.hintCandidates?.moves.map(move => [move.ranking, move.playerUci]),
+                    pending:vars?.pendingCalculations?.map(calc => ({ finished:calc.finished,
+                        moves:[...(calc.eloeyeMoves?.values() ?? [])].map(move => [move.ranking, move.playerUci]) })),
+                    selection:instance?.suggestionMix?.selections.get('profile:default'),
+                    settings:instance?.suggestionMix?.settings.get('default') };
+            });
+            throw new Error(`16-move funneling did not finish: ${JSON.stringify(state)}`, { cause:error });
+        });
+        const actual = await gui.evaluate(async () => {
+            const instance = window.AcasInstances[0].instance, vars = instance.pV.default;
+            const pool = await instance.suggestionMix.collect('default', vars, instance.currentFen);
+            const selected = instance.suggestionMix.selections.get('profile:default');
+            return { requested:vars.suggestionAmount, searched:vars.multiPV, learned:pool.settings.learned,
+                candidates:pool.candidates.length, best:pool.candidates[0].source.playerUci,
+                selected:selected.key, delivered:selected.delivered };
+        });
+        assert.deepEqual(actual, { requested:16, searched:16, learned:true, candidates:16,
+            best:actual.best, selected:`default|${actual.best}`, delivered:true });
+        assert.equal((await page.evaluate(() => window.board.hints.moves)).length, 1);
+    } finally {
+        await context.close();
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
+
+test('all edited BookSmith sliders survive PBIN export and affect live app suggestions', { timeout:90000 }, async () => {
+    const { server, url } = await startServer({ outFile:process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless:true });
+    const context = await browser.newContext();
+    try {
+        await context.routeWebSocket('ws://localhost:2800/', socket => socket.onMessage(() => {}));
+        await context.route('http://localhost/A.C.A.S/**', async route => {
+            const request = new URL(route.request().url());
+            const response = await route.fetch({ url:`${url}${request.pathname.slice('/A.C.A.S'.length)}${request.search}` });
+            await route.fulfill({ response });
+        });
+        await context.addInitScript(() => {
+            if(localStorage.getItem('gm:isTosAccepted')) return;
+            localStorage.setItem('gm:isTosAccepted', 'true');
+            localStorage.setItem('gm:AcasConfig', JSON.stringify({ global:{
+                chessEngineProfile:'default', profiles:{ default:{
+                    engineEnabled:true, chessEngine:'stockfish-18-lite-single', maxMovetime:0,
+                    moveSuggestionAmount:1, hintDetail:'full', arrowOpacity:90,
+                    displayMovesOnExternalSite:true, onlyCalculateOwnTurn:true, onlyShowTopMoves:true,
+                    suggestionMixMode:'off'
+                } }
+            } }));
+        });
+        const builder = await context.newPage();
+        await builder.goto('http://localhost/A.C.A.S/tools/booksmith/personality/');
+        const profile = createPersonality('All sliders');
+        const inputs = contextModelInputs(3, [], false);
+        const weights = Array(inputs * 4 + 8).fill(0);
+        weights[0] = 1;
+        weights[(inputs + 1) * 4] = 1;
+        profile.model = { version:3, extras:[], board:false, inputs, hidden:4, weights };
+        await builder.locator('#personality-import').setInputFiles({
+            name:'sliders.pbin', mimeType:'application/octet-stream', buffer:Buffer.from(encodePersonality(profile))
+        });
+        await builder.locator('#personality-rule-modelWeight').waitFor();
+        const values = Object.fromEntries(personalityRules.map((rule, index) => [rule.id, index % 2 ? -25 : 25]));
+        Object.assign(values, { pawn:-100, knight:100, depth:3, strength:85, tolerance:1000, engineWeight:0,
+            modelWeight:70, 'phase-0':90, 'phase-1':80, 'phase-2':70 });
+        await builder.evaluate(values => {
+            for(const [id, value] of Object.entries(values)) {
+                const input = document.getElementById(`personality-rule-${id}`);
+                if(!input) throw new Error(`Missing slider ${id}`);
+                input.value = String(value);
+                input.dispatchEvent(new Event('input', { bubbles:true }));
+                input.dispatchEvent(new Event('change', { bubbles:true }));
+            }
+        }, values);
+        const [download] = await Promise.all([builder.waitForEvent('download'), builder.locator('#personality-export').click()]);
+        const chunks = [];
+        for await(const chunk of await download.createReadStream()) chunks.push(chunk);
+        const pbin = Buffer.concat(chunks), exported = decodePersonality(pbin);
+        assert.deepEqual(exported.weights, Object.fromEntries(personalityRules.map(rule => [rule.id, values[rule.id]])));
+        assert.deepEqual([exported.depth, exported.strength, exported.tolerance, exported.engineWeight,
+            exported.modelWeight, ...exported.phases], [3, 85, 1000, 0, 70, 90, 80, 70]);
+
+        const gui = await context.newPage();
+        await gui.addInitScript(await buildUserscript());
+        await gui.goto('http://localhost/A.C.A.S/app/');
+        await gui.waitForFunction(() => window.USERSCRIPT
+            && document.querySelector('input[data-key="moveSuggestionAmount"]').value === '1');
+        await gui.locator('#personality-file').setInputFiles({
+            name:'all-sliders.pbin', mimeType:'application/octet-stream', buffer:pbin
+        });
+        await gui.waitForFunction(() => JSON.parse(localStorage.getItem('gm:AcasConfig')).global.profiles.default.personality?.includes('All sliders'));
+        const page = await context.newPage();
+        await page.route('**/personality-sliders-fixture', route => route.fulfill({
+            contentType:'text/html', body:`<div id="mount" style="width:400px;height:400px"></div>
+                <script type="module">
+                import { BoardSession } from '/A.C.A.S/tools/eloeye/boardSession.js';
+                import { Chess } from '/A.C.A.S/app/assets/engines/libraries/chessjs/chess.js';
+                window.game = new Chess();
+                window.board = new BoardSession(document.getElementById('mount'));
+                window.board.setPosition({ fen:window.game.fen(), turn:'w' });
+                </script>`
+        }));
+        await page.goto('http://localhost/A.C.A.S/personality-sliders-fixture');
+        const verifyPosition = async () => {
+            await page.waitForFunction(() => window.board?.profilesReady && window.board.hints?.moves.length === 1,
+                null, { timeout:30000 });
+            const result = await gui.evaluate(async () => {
+                const instance = window.AcasInstances[0].instance, vars = instance.pV.default;
+                const { rankProfileMoves } = await import('./assets/js/personality/profile.js');
+                const ranked = rankProfileMoves(instance, 'default', instance.currentFen, vars.hintCandidates.moves);
+                return { profile:vars.personality, fen:instance.currentFen, count:vars.hintCandidates.moves.length,
+                    engine:vars.hintCandidates.moves[0].playerUci, selected:ranked[0].playerUci,
+                    bias:ranked[0].personality?.bias, history:instance.gameStateHistory.length,
+                    depth:vars.pendingCalculations.find(calculation => calculation.fen === instance.currentFen)?.lastData?.depth };
+            });
+            assert.deepEqual(result.profile, exported);
+            assert.ok(result.count >= 2 && Number.isFinite(result.bias), JSON.stringify(result));
+            assert.equal(result.depth, 3, 'the engine should use the exported depth');
+            const displayed = await page.evaluate(() => window.board.hints.moves[0]);
+            assert.equal(displayed[0] + displayed[1] + (displayed[2] || ''), result.selected);
+            return result;
+        };
+        const first = await verifyPosition();
+        await page.evaluate(() => {
+            for(const san of ['e4', 'e5']) {
+                window.game.move(san);
+                window.board.setPosition({ fen:window.game.fen(), turn:window.game.turn() });
+            }
+        });
+        const nextFen = await page.evaluate(() => window.game.fen());
+        await gui.waitForFunction(fen => window.AcasInstances[0].instance.currentFen === fen, nextFen);
+        const second = await verifyPosition();
+        assert.notEqual(first.fen, second.fen);
+        assert.ok(second.history >= 3, 'the app should retain the played game history');
+        assert.ok(first.engine !== first.selected || second.engine !== second.selected,
+            'edited personality must change a real engine suggestion');
+    } finally {
+        await context.close();
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
 
 test('GUI migrates global funneling and supports profile scopes and shared engine arrows', { timeout: 90000 }, async () => {
     const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });

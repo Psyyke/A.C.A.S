@@ -531,14 +531,15 @@ cg-container {
 .instance-opening-container:has(+ .instance-feedback-container:empty) {
     border-radius: 0 0 6px 6px;
 }
-#polyglot-book-input {
+#polyglot-book-input, #personality-setting {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
-#polyglot-book-input > :first-child {
+#polyglot-book-input > :first-child, #personality-setting > :first-child {
     flex: 0 0 auto !important;
 }
+#personality-setting { align-self: stretch; min-width: 0; }
 .assistance-concealment-active {
     opacity: 0.8 !important;
     filter: blur(2px);
@@ -2579,7 +2580,7 @@ input[type="number"]::-webkit-outer-spin-button {
     max-width: 400px;
     margin: 0;
 }
-#suggestion-mix-floaty :is(#suggestion-mix-source-note, [data-translation-mix-fallback-note], [data-translation-mix-books-note], [data-translation-mix-off-note]) {
+#suggestion-mix-floaty :is(#suggestion-mix-source-note, [data-translation-mix-fallback-note], [data-translation-mix-habits-note], [data-translation-mix-books-note], [data-translation-mix-off-note]) {
     margin-inline: auto;
     text-align: center;
 }
@@ -2613,6 +2614,16 @@ input[type="number"]::-webkit-outer-spin-button {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+#personality-name { text-align: left; }
+#personality-name.is-empty {
+    color: rgb(255 255 255 / 45%);
+}
+.personality-build-link {
+    display: block;
+    width: fit-content;
+    margin-top: 2px;
 }
 
 #dynamic-setting-panel .textfield-input input:not([data-between]) {

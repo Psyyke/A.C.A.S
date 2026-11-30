@@ -6,6 +6,9 @@
         "[data-translation-search-infinite]": "Infinite",
         "[data-translation-mix-prefer-book]": "Prefer book moves",
         "[data-translation-mix-prefer-book-hint]": "In a shared pool, this prioritizes all participating books",
+        "[data-translation-mix-personality]": "Follow personality habits",
+        "[data-translation-mix-personality-hint]": "Uses the personality’s learned mistake rates instead of these percentages",
+        "[data-translation-mix-habits-note]": "Book moves keep their own weights. Learned habits only mix engine moves.",
         "[data-translation-suggestion-mix-profile-hint]": "Choose what this profile funnels",
         "[data-translation-mix-shared]": "Share pool across profiles",
         "[data-translation-mix-shared-hint]": "Sharing profiles with available moves get equal chances",
@@ -499,6 +502,16 @@
             "shoot": "then shoot an arrow to {square}",
             "names": { "pawn": "Pawn", "lance": "Lance", "silver": "Silver general", "gold": "Gold general", "cannon": "Cannon", "horse": "Horse", "elephant": "Elephant", "advisor": "Advisor", "general": "General", "chariot": "Chariot", "soldier": "Soldier", "dragonHorse": "Dragon horse", "dragonKing": "Dragon king", "archbishop": "Archbishop", "chancellor": "Chancellor", "amazon": "Amazon", "hawk": "Hawk", "ferz": "Ferz", "wazir": "Wazir", "centaur": "Centaur", "commoner": "Commoner", "banner": "Banner", "drunkElephant": "Drunk elephant", "crownPrince": "Crown prince", "dragon": "Dragon", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
             "drop": "Drop {piece} on {square}", "promoted": "Promoted {piece}", "promotionOnly": "promotes", "unknownPiece": "Piece {symbol}"
+        },
+        "personality": {
+            "legacyNotice": "Legacy preferences converted approximately. Legacy formulas, clock, color and opening overrides are not reproduced.",
+            "title": "Personality",
+            "choose": "Load personality",
+            "invalid": "Invalid personality",
+            "remove": "Remove personality",
+            "loadFailed": "Could not load personality.",
+            "removeFailed": "Could not remove personality.",
+            "build": "Build or test personalities (.pbin)"
         },
         "appearance": {
             "colors": "Colors",

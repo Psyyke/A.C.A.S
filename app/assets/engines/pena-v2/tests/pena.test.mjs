@@ -35,7 +35,7 @@ const start = new Chess().fen();
 function settle() { return new Promise(resolve => setImmediate(resolve)); }
 
 test('cancelled engine line searches are aborts, but unavailable analysis remains an error', async () => {
-    const sources = await Promise.all(['../../../js/FairyAnalysis.js', '../../../js/MoveEvaluator.js'].map(async path =>
+    const sources = await Promise.all(['../../../js/misc/moveGrade.js', '../../../js/FairyAnalysis.js', '../../../js/MoveEvaluator.js'].map(async path =>
         (await readFile(new URL(path, import.meta.url), 'utf8')).replace(/^import .*;\r?\n/gm, '')
             .replace('export default ', '').replaceAll('import.meta.url', JSON.stringify('https://pena.test/engine.js'))));
     const context = vm.createContext({ DOMException, console, getEngineWorkerConfig: () => ({}),

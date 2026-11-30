@@ -92,6 +92,17 @@ test('different MultiPV moves remain distinct and final bestmove is primary', as
     assert.deepEqual(displays.at(-1).moves.map(move => move.opponentUci), ['c7c5', 'g8f6']);
 });
 
+test('a bestmove matching a secondary PV keeps the original primary as a candidate', async () => {
+    const { instance, displays } = harness({ amount:3, onlyTop:true, funneling:'all' });
+    for(const line of [
+        'info depth 3 multipv 1 score cp 50 pv e2e4 e7e5',
+        'info depth 3 multipv 2 score cp 30 pv d2d4 d7d5',
+        'info depth 3 multipv 3 score cp 10 pv g1f3 g8f6',
+        'bestmove d2d4'
+    ]) await engineMessageProcessor.call(instance, line, 'main');
+    assert.deepEqual(displays.at(-1).moves.map(move => move.playerUci), ['d2d4', 'e2e4', 'g1f3']);
+});
+
 test('Rodent reports its actual node limit before PVs, overriding unrestricted search classification', async () => {
     const { instance, profile, displays } = harness({ amount: 1, onlyTop: true });
     profile.searchDepth = null;
