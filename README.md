@@ -17,7 +17,8 @@ A.C.A.S (Advanced Chess Assistance System) is an open-source chess assistant (**
 
 * Many built in WebAssembly engines (faster than JS)
 * External engines (via an installable localhost server)
-* Supports top chess sites (chess.com, lichess.org, etc.)
+* Supports all chess sites (chess.com, lichess.org, etc.)
+* Reads any chess board on your screen (screenshare feature)
 * Multiple suggestions, arrows, variants, fonts
 * Multi-engine support, each with own settings
 * Ability to modify any engine UCI options (e.g. ELO, depth, multiPV, skill)
@@ -64,17 +65,20 @@ There might be more, please let us know if anything is missing, thank you!
 
 </details>
 
-<table width="100%">
+<table style="width: 100%; table-layout: fixed;">
   <tr>
-    <td valign="middle">
-      <img width="2572" height="1388" alt="clipboard-image-1794223615 (6) (1)" src="https://github.com/user-attachments/assets/29d5b0b0-d7b8-4975-a74c-8a854b51c2fc" />
-    </td>
-    <td width="179" valign="middle">
+    <td style="width: 50%; padding: 5px;">
       <img
-        src="https://github.com/user-attachments/assets/c9d35e23-9ce3-4c3f-93a9-e38dbd357aa0"
-        alt="Mobile app preview"
-        width="179"
-        height="400"
+        src="https://github.com/user-attachments/assets/a1ad752d-ce67-460e-a839-4ec06605f64b"
+        alt="example"
+        style="width: 100%; max-width: 520px; height: auto;"
+      />
+    </td>
+    <td style="width: 50%; padding: 5px;">
+      <img
+        src="https://github.com/user-attachments/assets/ed56e059-042a-4630-a8f9-c3c432ca474b"
+        alt="example2"
+        style="width: 100%; max-width: 520px; height: auto;"
       />
     </td>
   </tr>
