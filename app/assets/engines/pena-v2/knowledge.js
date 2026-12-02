@@ -454,7 +454,7 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Colors, Custom Background",
   "part": 1,
-  "text": "Choose Custom Image under Bg Texture, then click the filename box to upload an image. PNG, JPEG, WebP, GIF and AVIF work, up to 10 MB. Use Image Blur to soften it or × to remove it. The image stays in this browser and isn't included in settings exports."
+  "text": "Choose Custom Image under Bg Texture, then click the filename box to upload an image. PNG, JPEG, WebP, GIF and AVIF work, up to 10 MB. Use Image Blur to soften it, Image Dimming to darken it, or × to remove it. The image stays in this browser and isn't included in settings exports."
  },
  {
   "page": "usage guide",

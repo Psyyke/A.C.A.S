@@ -840,6 +840,62 @@ test('merge choices fit and remain keyboard accessible on desktop and mobile', a
     }
 });
 
+test('position heading reserves two title and path lines without moving the board', { timeout: 30000 }, async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch();
+    try {
+        const page = await browser.newPage();
+        await page.goto(`${url}/tools/booksmith/`);
+        await page.waitForFunction(() => !document.querySelector('#preset').disabled);
+        await page.evaluate(() => document.fonts.ready);
+        for(const width of [320, 375, 768, 1200]) {
+            await page.setViewportSize({ width, height: 800 });
+            const measure = () => page.locator('.book-position-heading, .book-opening, .book-path, .book-board-surface, .book-nav, .book-side')
+                .evaluateAll(elements => elements.map(element => {
+                    const { x, y, width, height } = element.getBoundingClientRect();
+                    return { x, y, width, height };
+                }));
+            await page.evaluate(() => {
+                document.querySelector('#opening-name').textContent = 'Starting position';
+                document.querySelector('#path').replaceChildren();
+            });
+            const before = await measure();
+            for(const lines of [2, 6]) {
+                await page.evaluate(count => {
+                    const title = document.querySelector('#opening-name');
+                    title.replaceChildren();
+                    for(let i = 0; i < count; i++) {
+                        if(i) title.append(document.createElement('br'));
+                        title.append(`Opening line ${i + 1}`);
+                    }
+                    const path = document.querySelector('#path');
+                    path.replaceChildren();
+                    for(let i = 0; i < count; i++) {
+                        const move = document.createElement('li');
+                        move.style.flexBasis = '100%';
+                        const button = document.createElement('button');
+                        button.textContent = `${i + 1}. Nf3`;
+                        move.append(button);
+                        path.append(move);
+                    }
+                }, lines);
+                assert.deepEqual(await measure(), before, `${width}px with ${lines} lines`);
+                if(lines === 6) {
+                    for(const selector of ['#opening-name', '#path']) {
+                        assert.equal(await page.locator(selector).evaluate(element => {
+                            element.scrollTop = element.scrollHeight;
+                            return element.scrollHeight > element.clientHeight && element.scrollTop > 0;
+                        }), true, `${width}px ${selector} overflow remains scrollable`);
+                    }
+                }
+            }
+        }
+    } finally {
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
+
 test('opening search follows the selected book with an indented connector and remains usable', { timeout: 60000 }, async () => {
     const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
     const browser = await chromium.launch();
@@ -1008,26 +1064,46 @@ test('continuations sit below moves and raised buttons press into place', { time
         const checkPress = async (target, visible = target) => {
             const hit = page.locator(target);
             const shown = page.locator(visible);
+            const navigation = target.startsWith('#nav-');
             await hit.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }));
             const snapshot = () => shown.evaluate(element => ({
                 top: element.getBoundingClientRect().top,
                 bottom: element.getBoundingClientRect().bottom,
                 border: parseFloat(getComputedStyle(element).borderBottomWidth)
             }));
+            const layout = () => page.locator('.book-board-surface, .book-nav, .book-side, .book-stack-box, .book-export')
+                .evaluateAll(elements => elements.map(element => {
+                    const { x, y, width, height } = element.getBoundingClientRect();
+                    return { x, y, width, height };
+                }));
             const before = await snapshot();
+            const beforeLayout = navigation ? await layout() : null;
             const box = await hit.boundingBox();
             await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
             await page.mouse.down();
             const pressed = await snapshot();
-            assert.equal(before.border - pressed.border, 3, `${target} bottom border: ${JSON.stringify({ before, pressed, box })}`);
-            assert.ok(Math.abs(pressed.top - before.top - 3) < 1, `${target} pressed top: ${JSON.stringify({ before, pressed })}`);
-            assert.ok(Math.abs(pressed.bottom - before.bottom) < 1, `${target} bottom stays in place: ${JSON.stringify({ before, pressed })}`);
+            if(navigation) {
+                assert.equal(pressed.bottom - pressed.top, before.bottom - before.top, `${target} height`);
+                assert.deepEqual(await layout(), beforeLayout, `${target} must not move surrounding content`);
+                assert.ok(Math.abs(pressed.top - before.top - 1) < 0.1, `${target} still has a visible press effect`);
+            } else {
+                assert.equal(before.border - pressed.border, 3, `${target} bottom border: ${JSON.stringify({ before, pressed, box })}`);
+                assert.ok(Math.abs(pressed.top - before.top - 3) < 1, `${target} pressed top: ${JSON.stringify({ before, pressed })}`);
+                assert.ok(Math.abs(pressed.bottom - before.bottom) < 1, `${target} bottom stays in place: ${JSON.stringify({ before, pressed })}`);
+            }
             await page.mouse.move(0, 0);
             await page.mouse.up();
         };
+        const checkNavigation = async () => {
+            await page.locator('#moves .book-move-san').first().click();
+            await page.locator('#moves .book-move-san').first().click();
+            await page.locator('#nav-back').click();
+            for(const target of ['#nav-start', '#nav-back', '#nav-forward', '#nav-flip']) await checkPress(target);
+            await page.locator('#nav-start').click();
+        };
         await checkPress('#backup-workspace');
         await checkPress('#restore-workspace', '#restore-workspace + .tool-button');
-        await checkPress('#nav-flip');
+        await checkNavigation();
         await checkPress('#export');
         await page.click('#add-book');
         await checkPress('#new-book');
@@ -1045,7 +1121,7 @@ test('continuations sit below moves and raised buttons press into place', { time
         await checkLayout();
         await checkPress('#backup-workspace');
         await checkPress('#restore-workspace', '#restore-workspace + .tool-button');
-        await checkPress('#nav-flip');
+        await checkNavigation();
         await checkPress('#export');
         await page.click('#add-book');
         await checkPress('#new-book');

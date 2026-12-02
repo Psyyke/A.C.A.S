@@ -44,7 +44,7 @@ test('a same-position profile refresh does not interrupt or clear other profiles
         engineStopCalculating() { throw new Error('Current search must not be stopped'); },
         calculateBestMoves: async (...args) => { calls.push(args); }
     };
-    const iface = { AcasInstance: instance, lastAcceptedBasicFen: fen.split(' ')[0],
+    const iface = { AcasInstance: instance, lastAcceptedBasicFen: fen.split(' ')[0], boardUpdateFen: fen,
         removeMarkings() { throw new Error('Other profiles must not be cleared'); } };
     const update = createUpdate(() => [8, 8], () => {}, () => {}, () => {}, async () => {});
     await update.call(iface, config);

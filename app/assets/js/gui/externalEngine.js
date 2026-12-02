@@ -1,11 +1,13 @@
-import { externalChessEngineDropdown, externalChessEngineInput, externalEngineDropdownListElem,
+import { chessEngineDropdown, externalChessEngineDropdown, externalChessEngineInput, externalEngineDropdownListElem,
     installAcasServerTextElem } from './elementDeclarations.js';
 import { setInputValue, initializeSettingInputElem } from './domInputs.js';
 import { saveSetting } from './settings.js';
 
-function updateExternalEngineDropdownState() {
+export function updateExternalEngineDropdownState() {
     const hasEngines = !!externalChessEngineDropdown.querySelector('.dropdown-list-container .dropdown-item');
-    const isEnabled = IS_EXTERNAL_ENGINE_SETTING_ACTIVE[SETTING_FILTER_OBJ.profileID];
+    const isEnabled = !!IS_EXTERNAL_ENGINE_SETTING_ACTIVE[SETTING_FILTER_OBJ.profileID];
+
+    chessEngineDropdown.classList.toggle('blurred', isEnabled);
 
     // Keep the empty-state installation instructions readable and clickable.
     externalChessEngineDropdown.classList.toggle('blurred', hasEngines && !isEnabled);
@@ -53,26 +55,18 @@ export async function updateEnginesList(engines) {
         const existingDbValue = await GET_GM_CFG_VALUE(dbKey, SETTING_FILTER_OBJ.instanceID, SETTING_FILTER_OBJ.profileID);
 
         const container = document.createElement('div');
-        const textContainer = document.createElement('div');
-        const title = document.createElement('div');
         const input = document.createElement('input');
 
         container.classList.add('textfield-input');
         container.classList.add('custom-input');
         container.classList.add('dynamic-param-input');
-        container.appendChild(textContainer);
-
-        textContainer.appendChild(title);
-
-        title.classList.add('input-title');
-        title.innerText = titleText;
-
         if(existingDbValue) setInputValue(input, existingDbValue);
 
         input.dataset.key = dbKey;
         input.dataset.defaultValue = '';
-        input.placeholder = '--name=value';
-        input.type = 'textfield';
+        input.placeholder = `--name=value (${titleText})`;
+        input.setAttribute('aria-label', titleText);
+        input.type = 'text';
         input.classList.add('direct-ees-input');
         
         container.appendChild(input);

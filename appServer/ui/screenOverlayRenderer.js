@@ -1,6 +1,50 @@
 (() => {
     const board = document.getElementById('board');
     const drawer = new UniversalBoardDrawer(board, { prepend: true });
+    function installCoverageFilter() {
+        const defs = document.getElementById('dither-definitions').content.cloneNode(true);
+        const tile = document.createElement('canvas');
+        tile.width = tile.height = 8;
+        const ctx = tile.getContext('2d');
+        // Ordered coverage stays still, including during idle frames. Threshold the
+        // finished SVG so overlapping arrows, fills, and text keep their paint order.
+        for(let y = 0; y < 8; y++) for(let x = 0; x < 8; x++) {
+            let rank = 0;
+            for(let bit = 0; bit < 3; bit++)
+                rank = 4 * rank + 2 * (((x ^ y) >> bit) & 1) + ((y >> bit) & 1);
+            ctx.globalAlpha = (rank + 0.5) / 64;
+            ctx.fillRect(x, y, 1, 1);
+        }
+        const image = defs.querySelector('feImage');
+        image.setAttribute('href', tile.toDataURL());
+        // Interpolating threshold values changes coverage on scaled displays.
+        let tileScale, resolution;
+        function fitTile() {
+            const scale = window.devicePixelRatio;
+            if(tileScale === scale) return;
+            tileScale = scale;
+            image.setAttribute('width', 8 / scale);
+            image.setAttribute('height', 8 / scale);
+            resolution?.removeEventListener('change', fitTile);
+            resolution = matchMedia(`(resolution: ${scale}dppx)`);
+            resolution.addEventListener('change', fitTile);
+        }
+        fitTile();
+        document.body.appendChild(defs);
+        return fitTile;
+    }
+    let fitTile = null, dithered = false;
+    // Solid pixels can be toggled live, so the filter is installed once and then switched.
+    function setDither(enabled) {
+        if(enabled) {
+            fitTile ||= installCoverageFilter();
+            fitTile();
+        }
+        if(dithered === enabled) return;
+        dithered = enabled;
+        drawer.boardContainerElem.style.filter = enabled ? 'url(#overlay-dither)' : '';
+    }
+    const corners = document.getElementById('board-corners').content.firstElementChild.cloneNode(true);
     const shapes = new Map();
     const updateShapes = drawer.updateShapes.bind(drawer);
     drawer.updateShapes = () => {
@@ -13,6 +57,7 @@
     let orientation = 'w';
 
     window.screenOverlay.onSnapshot(snapshot => {
+        setDither(snapshot.dither === true);
         const nextDimensions = snapshot.dimensions.join(',');
         if(dimensions !== nextDimensions) {
             // Existing positions may no longer be valid on the new board.
@@ -34,7 +79,8 @@
                 drawer.addedShapes = drawer.addedShapes.filter(shape => shape.element !== item.element);
             }
         }
-        const orderedElements = [];
+        if(!snapshot.boardCorners && corners.parentNode) corners.remove();
+        const orderedElements = snapshot.boardCorners ? [corners] : [];
         for(const shape of snapshot.shapes) {
             const geometry = JSON.stringify([shape.type, shape.positions, shape.config]);
             let item = shapes.get(shape.id);

@@ -28,14 +28,15 @@ async function prepareLicenses(appDir = path.resolve(__dirname, '..')) {
     await append('Third-party components and download terms', path.join(appDir, 'licenses', 'README.txt'));
     await append('Font copyright notices and SIL OFL 1.1', path.join(appDir, 'ui', 'fonts', 'OFL.txt'));
     for(const name of (await readdir(path.join(appDir, 'licenses'))).sort()) {
-        if(name.endsWith('-LICENSE.txt')) {
+        if(name.endsWith('-LICENSE.txt') || name.endsWith('-NOTICE.txt')) {
             const file = path.join(appDir, 'licenses', name);
             await append(name, file);
             licenseTexts[name] = await readFile(file, 'utf8');
         }
     }
     for(const name of ['Bootstrap-Icons-LICENSE.txt', 'Inkling-LICENSE.txt', 'llama.cpp-LICENSE.txt',
-        'llama-b12633-win-cpu-dependencies-LICENSE.txt']) {
+        'llama-b12633-win-cpu-dependencies-LICENSE.txt', 'libuiohook-LICENSE.txt', 'chess.js-LICENSE.txt',
+        'Fairy-Stockfish-NOTICE.txt']) {
         if(!licenseTexts[name]) throw new Error(`Missing component licence: ${name}`);
     }
     for(const [location, dependency] of Object.entries(lock.packages).sort(([a], [b]) => a.localeCompare(b))) {
@@ -71,6 +72,18 @@ async function prepareLicenses(appDir = path.resolve(__dirname, '..')) {
     sections.push('Electron dependency notices are provided in the accompanying LICENSES.chromium.html.\n');
     const pkg = JSON.parse(await readFile(path.join(appDir, 'package.json'), 'utf8'));
     const gpl = await readFile(path.join(appDir, 'LICENSE'), 'utf8');
+    libraries.push({ name: 'chess.js', license: 'BSD-2-Clause',
+        description: 'Legal move tracking for the local desktop board reader.',
+        source: 'https://github.com/jhlywa/chess.js',
+        licenseText: licenseTexts['chess.js-LICENSE.txt'] });
+    libraries.push({ name: 'Fairy-Stockfish WebAssembly', version: '1.1.11', license: 'GPL-3.0',
+        description: 'Bundled evaluation worker for optional independent piece contributions.',
+        source: 'https://github.com/fairy-stockfish/fairy-stockfish.wasm',
+        licenseText: `${licenseTexts['Fairy-Stockfish-NOTICE.txt']}\n\n${gpl}` });
+    libraries.push({ name: 'libuiohook', license: 'LGPL-3.0-or-later',
+        description: 'Native mouse input used by uiohook-napi for Screenshare drawing cleanup.',
+        source: 'https://github.com/kwhat/libuiohook',
+        licenseText: `${licenseTexts['libuiohook-LICENSE.txt']}\n\n${gpl}` });
     const electron = JSON.parse(await readFile(path.join(appDir, 'node_modules', 'electron', 'package.json'), 'utf8'));
     libraries.unshift(
         { name: 'A.C.A.S', version: pkg.version, license: 'GPL-3.0', description: pkg.description,

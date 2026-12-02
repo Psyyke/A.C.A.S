@@ -3,9 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const source = readFileSync(new URL('../app/assets/js/AcasWebSocketClient.js', import.meta.url), 'utf8')
+const source = [
+    '../app/assets/js/misc/featureTranslations.js',
+    '../app/assets/js/screenBoard/translations.js',
+    '../app/assets/js/AcasWebSocketClient.js',
+    '../app/assets/js/screenBoard/overlay.js'
+].map(path => readFileSync(new URL(path, import.meta.url), 'utf8')
     .replace(/^import .*;\r?\n/gm, '')
-    .replace(/^export /gm, '');
+    .replace(/^export /gm, '')).join('\n');
 
 function harness(external = {}, timers = { setTimeout, clearTimeout }, navigator = {}) {
     function input() {
@@ -21,7 +26,7 @@ function harness(external = {}, timers = { setTimeout, clearTimeout }, navigator
             emit(name) { listeners.get(name)?.(); }
         };
     }
-    const ghost = input(), overlay = input(), offsetX = input(), offsetY = input(),
+    const ghost = input(), overlay = input(), capture = input(), offsetX = input(), offsetY = input(),
         status = { textContent: '' }, title = { textContent: '' },
         subtitle = { textContent: '' }, sockets = [], logs = [], versions = [], documentListeners = new Map();
     class Socket {
@@ -41,6 +46,7 @@ function harness(external = {}, timers = { setTimeout, clearTimeout }, navigator
         document: { querySelector(selector) {
             if(selector.includes('isUserscriptGhost')) return ghost;
             if(selector.includes('ghostScreenOverlay')) return overlay;
+            if(selector.includes('ghostScreenCapture')) return capture;
             if(selector.includes('ghostScreenOffsetX')) return offsetX;
             if(selector.includes('ghostScreenOffsetY')) return offsetY;
             if(selector.includes('ghost-screen-overlay-status')) return status;
@@ -51,15 +57,15 @@ function harness(external = {}, timers = { setTimeout, clearTimeout }, navigator
         serverPortInput: null, WebSocket: Socket, navigator: { userAgent: '', ...navigator },
         reportServerVersion: version => versions.push(version),
         localStorage: { getItem: () => null, setItem() {} },
-        window: {}, IS_EXTERNAL_ENGINE_SETTING_ACTIVE: external,
+        window: {}, IS_EXTERNAL_ENGINE_SETTING_ACTIVE: external, SERVER_INPUT_ACTIONS: new Set(),
         BroadcastChannel: class { postMessage() {} },
         EXTERNAL_UCI_BROADCAST_NAME: 'uci', EXTERNAL_STATUS_BROADCAST_NAME: 'status',
         TRANS_OBJ: null, FULL_TRANS_OBJ: null, toast: { success() {}, message() {} },
         console: { warn: (...args) => logs.push(args), error: (...args) => logs.push(args) }, TextEncoder,
-        setTimeout: timers.setTimeout, clearTimeout: timers.clearTimeout, queueMicrotask
+        setTimeout: timers.setTimeout, clearTimeout: timers.clearTimeout, setInterval, clearInterval, queueMicrotask
     };
-    vm.runInNewContext(`${source}\nglobalThis.api = { AcasWebSocketClient, sendScreenOverlay, clearScreenOverlay, connectAcasToServer, disconnectAcasFromServer };`, context);
-    return { ghost, overlay, offsetX, offsetY, status, title, subtitle, sockets, logs, versions, api: context.api,
+    vm.runInNewContext(`${source}\nglobalThis.api = { AcasWebSocketClient, sendScreenOverlay, clearScreenOverlay, connectAcasToServer, disconnectAcasFromServer, CaptureOverlay };`, context);
+    return { ghost, overlay, capture, offsetX, offsetY, status, title, subtitle, sockets, logs, versions, api: context.api,
         translate(translations, configTranslations) {
             context.TRANS_OBJ = translations;
             context.FULL_TRANS_OBJ = { configTranslations };
@@ -137,8 +143,11 @@ test('mobile devices force Draw on screen off even when a saved value is restore
         const h = harness({}, { setTimeout, clearTimeout }, navigator);
         h.ghost.checked = true;
         h.overlay.checked = true;
+        h.capture.checked = true;
         h.overlay.emit('acas-value-set');
         assert.equal(h.overlay.checked, false);
+        assert.equal(h.capture.checked, false);
+        assert.equal(h.capture.disabled, true);
         assert.equal(h.overlay.disabled, true);
         assert.equal(h.overlay.setting.inert, true);
         assert.equal(h.overlay.setting.attributes['aria-disabled'], 'true');
@@ -146,6 +155,20 @@ test('mobile devices force Draw on screen off even when a saved value is restore
         assert.equal(h.offsetY.disabled, true);
         assert.equal(h.sockets.length, 0);
     }
+});
+
+test('server screen reading negotiates support before issuing any capture command to an older server', () => {
+    const h = harness();
+    h.ghost.checked = true;
+    h.capture.checked = true;
+    h.capture.emit('change');
+    const socket = h.sockets[0];
+    socket.open();
+    assert.ok(socket.messages.some(message => message.type === 'screenOverlayCapabilities'));
+    socket.status(true);
+    assert.equal(socket.messages.some(message => message.type === 'screenBoardControl'), false);
+    h.capture.checked = false;
+    h.capture.emit('change');
 });
 
 test('overlay-only connection failures appear in status without console output', () => {
@@ -187,6 +210,43 @@ test('screen overlay connects without an external engine and clears before disco
     assert.equal(h.sockets[0].messages.at(-1).msg.visible, false);
     assert.equal(h.sockets[0].readyState, 3);
     assert.equal(h.api.sendScreenOverlay({ instanceId: 'one', visible: true }), false);
+});
+
+test('captured arrow IDs remain stable and old-position hints cannot flash back after a move', async () => {
+    const h = harness();
+    h.ghost.checked = h.overlay.checked = true;
+    h.overlay.emit('change');
+    const socket = h.sockets[0];
+    socket.open();
+    socket.onmessage({ data: JSON.stringify({ type: 'screenOverlayStatus', msg: { supported: true, capture: true } }) });
+    const session = { id: 'capture', state: [1, 1, 'w', 'w', 'w', 'old-fen'], dims: '8x8' };
+    const overlay = new h.api.CaptureOverlay(session);
+    overlay.update({ browser: 'capture' });
+    const entry = { profileID: 'default', category: 'move', shapeType: 'arrow',
+        shapeSquare: ['e2', 'e4'], shapeConfig: {}, positionFen: 'old-fen' };
+    overlay.render([entry]);
+    await Promise.resolve();
+    const id = socket.messages.at(-1).msg.shapes[0].id;
+    overlay.render([{ ...entry }]);
+    await Promise.resolve();
+    assert.equal(socket.messages.at(-1).msg.shapes[0].id, id, 'unchanged analysis does not recreate arrows');
+    session.state[5] = 'new-fen';
+    overlay.reset();
+    overlay.render([entry]);
+    await Promise.resolve();
+    assert.equal(socket.messages.at(-1).msg.visible, false);
+    overlay.render([{ ...entry, positionFen: 'new-fen', shapeSquare: ['d2', 'd4'] }]);
+    await Promise.resolve();
+    assert.equal(socket.messages.at(-1).msg.visible, true);
+    assert.deepEqual(socket.messages.at(-1).msg.shapes[0].positions, ['d2', 'd4']);
+    const book = { ...entry, category: 'book', positionFen: 'new-fen', shapeSquare: ['c2', 'c4'] };
+    overlay.render([book]);
+    overlay.render([{ ...book, positionFen: undefined, shapeSquare: ['e4', 'e3'] }]);
+    overlay.render([{ category: 'book', profileID: 'default', positionFen: 'old-fen' }]);
+    await Promise.resolve();
+    assert.deepEqual(socket.messages.at(-1).msg.shapes.map(shape => shape.positions), [['c2', 'c4'], ['d2', 'd4']]);
+    h.overlay.checked = false;
+    h.overlay.emit('change');
 });
 
 test('overlay disable clears its board without disconnecting an external engine', () => {
@@ -323,6 +383,49 @@ test('pixel offsets update the active overlay without changing its source snapsh
     assert.equal(h.sockets[0].messages.at(-1).msg.visible, true);
     h.overlay.checked = false;
     h.overlay.emit('change');
+});
+
+test('Screenshare overlay diagnostics translate live without leaking stale errors into inactive status', () => {
+    const h = harness();
+    h.ghost.checked = true;
+    h.overlay.checked = true;
+    h.overlay.emit('change');
+    const socket = h.sockets[0];
+    socket.open();
+    socket.onmessage({ data: JSON.stringify({ type: 'screenOverlayStatus', msg: {
+        supported: true, errorCode: 'overlayNoMatch', error: 'Screenshare board is hidden or has no unique screen match.'
+    } }) });
+    h.translate({ ghostScreen: { unavailable: 'Ei käytettävissä.' }, screenBoard: { overlayNoMatch: 'Lauta on piilossa.' } });
+    assert.equal(h.status.textContent, 'Ei käytettävissä. Lauta on piilossa.');
+    h.translate({ ghostScreen: { unavailable: 'Unavailable.' }, screenBoard: { overlayNoMatch: 'Board is hidden.' } });
+    assert.equal(h.status.textContent, 'Unavailable. Board is hidden.');
+    socket.onmessage({ data: JSON.stringify({ type: 'screenOverlayStatus', msg: {
+        supported: true, errorCode: 'overlayFailed', errorDetail: 'EACCES', error: 'Cannot match Screenshare board: EACCES'
+    } }) });
+    h.translate({ screenBoard: { overlayFailed: 'Virhe: {error}' } });
+    assert.match(h.status.textContent, /Virhe: EACCES$/);
+    h.overlay.checked = false;
+    h.overlay.emit('change');
+    assert.doesNotMatch(h.status.textContent, /EACCES|Virhe/);
+});
+
+test('Screenshare drawings require capture matching support rather than guessing coordinates on old servers', () => {
+    const h = harness();
+    h.ghost.checked = true;
+    h.overlay.checked = true;
+    h.overlay.emit('change');
+    const socket = h.sockets[0];
+    socket.open();
+    socket.status(true);
+    const snapshot = { instanceId: 'capture', visible: true, geometry: { browser: 'capture' } };
+    assert.equal(h.api.sendScreenOverlay(snapshot), false);
+    assert.match(h.status.textContent, /Update the local server/);
+    assert.equal(socket.messages.some(packet => packet.type === 'screenOverlay'), false);
+    socket.onmessage({ data: JSON.stringify({ type: 'screenOverlayStatus', msg: { supported: true, capture: true } }) });
+    assert.equal(h.api.sendScreenOverlay(snapshot), true);
+    h.overlay.checked = false;
+    h.overlay.emit('change');
+    assert.equal(socket.messages.at(-1).msg.visible, false);
 });
 
 test('older servers still draw at zero offset but require an update for offsets', () => {

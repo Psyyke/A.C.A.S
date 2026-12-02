@@ -1,12 +1,15 @@
 import { updateEnginesList } from './gui/externalEngine.js';
 import { externalEngineServerPortInput as serverPortInput } from './gui/elementDeclarations.js';
 import { reportServerVersion } from './gui/serverVersion.js';
+import { screenBoardText, screenBoardStrings } from './screenBoard/translations.js';
 
 const SERVER_PORT_STORAGE_KEY = 'acasExternalEngineServerPort';
 const DEFAULT_SERVER_PORT = 2800;
 const screenOverlaySnapshots = new Map();
 const ghostInput = document.querySelector('input[data-key="isUserscriptGhost"]');
 const screenOverlayInput = document.querySelector('input[data-key="ghostScreenOverlay"]');
+const desktopCaptureInput = document.querySelector('input[data-key="ghostScreenCapture"]');
+const desktopCaptureStatus = document.querySelector('#ghost-screen-reader-status');
 const screenOffsetXInput = document.querySelector('input[data-key="ghostScreenOffsetX"]');
 const screenOffsetYInput = document.querySelector('input[data-key="ghostScreenOffsetY"]');
 const screenOverlayStatus = document.querySelector('#ghost-screen-overlay-status');
@@ -15,11 +18,149 @@ const mobileDevice = navigator.userAgentData?.mobile === true
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let screenOverlaySupported = null;
 let screenOverlayOffsetsSupported = false;
+let screenOverlayCaptureSupported = false;
 let screenOverlayStatusMessage = '';
+let screenOverlayStatusCode = null;
+let screenOverlayStatusDetail = '';
 let screenOverlayStatusTimer = null;
 let screenOverlayCapabilitiesRequested = false;
 let screenOverlayStatusText = { key: 'inactive', fallback: 'Turn on Ghost Script and the local server.' };
 const screenOverlayDeliveryErrors = new Set();
+let desktopCaptureSupported = null;
+let desktopCaptureUnsupportedReason = '';
+let desktopCaptureRequested = false;
+let desktopCaptureTimer;
+let desktopCaptureExclusionTimer;
+let desktopCaptureExclusionKey;
+let desktopCaptureGeneration = 0;
+let desktopCaptureSession = null;
+let desktopCaptureState = { key: 'serverSearching' };
+let nativeShortcutsSupported = false;
+let nativeShortcutKey = null;
+let nativeShortcutSyncTimer;
+let nativeShortcutLeaseTimer;
+let nativeShortcutError = '';
+let screenBoardSessionCount = 0;
+
+// A global hook cannot see text fields in other apps, so it only runs while a screen
+// session needs it. Userscript pages keep their own page-aware listeners.
+function isNativeShortcutsWanted() {
+    return !mobileDevice && screenBoardSessionCount > 0;
+}
+
+function publishNativeShortcutOwnership() {
+    const actions = [...SERVER_INPUT_ACTIONS];
+    for(const { instance } of window.AcasInstances || []) {
+        if(instance?.instanceClosed || instance?.CommLink?.session) continue;
+        const send = instance?.CommLink?.commands?.updateServerInputActions;
+        if(send) Promise.resolve(send(actions)).catch(error => console.warn('[Native shortcuts] Ownership update failed:', error));
+    }
+}
+
+function setNativeShortcutActions(actions) {
+    SERVER_INPUT_ACTIONS.clear();
+    for(const action of actions)
+        if(['instanceRestart', 'concealAssistance'].includes(action)) SERVER_INPUT_ACTIONS.add(action);
+    publishNativeShortcutOwnership();
+    clearInterval(nativeShortcutLeaseTimer);
+    if(SERVER_INPUT_ACTIONS.size)
+        nativeShortcutLeaseTimer = setInterval(publishNativeShortcutOwnership, 1000);
+}
+
+function resetNativeShortcuts() {
+    clearTimeout(nativeShortcutSyncTimer);
+    nativeShortcutsSupported = false;
+    nativeShortcutKey = null;
+    nativeShortcutError = '';
+    setNativeShortcutActions([]);
+}
+
+function syncNativeShortcuts() {
+    if(ws.socket?.readyState !== WebSocket.OPEN) return;
+    const bindings = {};
+    if(isNativeShortcutsWanted() && nativeShortcutsSupported) {
+        for(const listener of ACTIVE_INPUT_LISTENERS) {
+            if(['instanceRestart', 'concealAssistance'].includes(listener.listenerType)
+                && !listener.targetValue.startsWith('Interact'))
+                bindings[listener.listenerType] = listener.targetValue;
+        }
+    }
+    const key = JSON.stringify(bindings);
+    if(key === nativeShortcutKey || !nativeShortcutsSupported) return;
+    nativeShortcutKey = key;
+    ws.socket.send(JSON.stringify({ type: 'screenShortcutControl', msg: bindings }));
+}
+
+function isDesktopCaptureEnabled() {
+    return Boolean(ghostInput?.checked && desktopCaptureInput?.checked);
+}
+
+function stopDesktopCaptureSession() {
+    clearInterval(desktopCaptureExclusionTimer);
+    desktopCaptureGeneration++;
+    desktopCaptureSession?.then(session => session?.close());
+    desktopCaptureSession = null;
+}
+
+function updateDesktopCaptureExclusion(force = false) {
+    if(!isDesktopCaptureEnabled() || !desktopCaptureRequested || ws.socket?.readyState !== WebSocket.OPEN) return;
+    const exclusion = document.hidden ? null : {
+        browser: /Firefox\//.test(navigator.userAgent) ? 'firefox' : 'chromium',
+        screenX: window.screenX, screenY: window.screenY,
+        outerWidth: window.outerWidth, outerHeight: window.outerHeight,
+        innerWidth: window.innerWidth, innerHeight: window.innerHeight, dpr: window.devicePixelRatio,
+        mozInnerScreenX: window.mozInnerScreenX, mozInnerScreenY: window.mozInnerScreenY,
+        rect: { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }
+    };
+    const exclusionSoft = Boolean(exclusion) && !document.hasFocus();
+    const key = JSON.stringify([exclusion, exclusionSoft]);
+    if(!force && desktopCaptureExclusionKey === key) return;
+    desktopCaptureExclusionKey = key;
+    ws.socket.send(JSON.stringify({ type: 'screenBoardControl', msg: { enabled: true, exclusion, exclusionSoft } }));
+}
+
+for(const event of ['focus', 'blur']) window.addEventListener?.(event, () => updateDesktopCaptureExclusion());
+
+function ensureDesktopCaptureSession() {
+    if(desktopCaptureSession) return desktopCaptureSession;
+    const generation = desktopCaptureGeneration;
+    desktopCaptureSession = import('./screenBoard/session.js').then(({ ScreenBoardSession }) => {
+        if(generation !== desktopCaptureGeneration || !isDesktopCaptureEnabled()) return null;
+        return new ScreenBoardSession(reason => {
+            if(reason === 'instanceFailed') toast.error(screenBoardText(reason));
+            if(desktopCaptureInput.checked) desktopCaptureInput.click();
+        });
+    }).catch(error => {
+        console.error('[Screen board] Server session failed:', error);
+        desktopCaptureState = { key: 'serverFailed', error: error.message };
+        if(ws.socket?.readyState === WebSocket.OPEN)
+            ws.socket.send(JSON.stringify({ type: 'screenBoardControl', msg: { enabled: false } }));
+        renderScreenOverlayTranslations();
+        return null;
+    });
+    return desktopCaptureSession;
+}
+
+function syncDesktopCapture() {
+    if(!isDesktopCaptureEnabled()) {
+        clearTimeout(desktopCaptureTimer);
+        if(desktopCaptureRequested && ws.socket?.readyState === WebSocket.OPEN)
+            ws.socket.send(JSON.stringify({ type: 'screenBoardControl', msg: { enabled: false } }));
+        desktopCaptureRequested = false;
+        stopDesktopCaptureSession();
+    } else if(ws.socket?.readyState === WebSocket.OPEN) {
+        if(desktopCaptureSupported === false) desktopCaptureState = desktopCaptureUnsupportedReason
+            ? { key: 'serverFailed', error: desktopCaptureUnsupportedReason } : { key: 'serverUpdate' };
+        else if(desktopCaptureSupported && !desktopCaptureRequested) {
+            desktopCaptureRequested = true;
+            desktopCaptureState = { key: 'serverSearching' };
+            ensureDesktopCaptureSession();
+            updateDesktopCaptureExclusion(true);
+            desktopCaptureExclusionTimer = setInterval(updateDesktopCaptureExclusion, 500);
+        }
+    }
+    renderScreenOverlayTranslations();
+}
 
 function isScreenOverlayEnabled() {
     return Boolean(ghostInput?.checked && screenOverlayInput?.checked);
@@ -56,8 +197,19 @@ function renderScreenOverlayTranslations() {
         const { key, fallback, detail } = screenOverlayStatusText;
         const text = translations?.[key] ?? fallback;
         screenOverlayStatus.dir = direction;
-        const displayText = detail ? `${text} ${detail}` : text;
+        const translatedDetail = detail && screenOverlayStatusCode && Object.hasOwn(screenBoardStrings, screenOverlayStatusCode)
+            ? screenBoardText(screenOverlayStatusCode, { error: screenOverlayStatusDetail }) : detail;
+        const displayText = translatedDetail ? `${text} ${translatedDetail}` : text;
         if(screenOverlayStatus.textContent !== displayText) screenOverlayStatus.textContent = displayText;
+    }
+    if(desktopCaptureStatus) {
+        desktopCaptureStatus.classList.toggle('hidden', !isDesktopCaptureEnabled());
+        desktopCaptureStatus.dir = direction;
+        desktopCaptureStatus.textContent = ws.socket?.readyState !== WebSocket.OPEN
+            ? translations?.connecting ?? 'Connecting to the local server...'
+            : screenBoardText(desktopCaptureState.key, { error: desktopCaptureState.errorCode
+                && Object.hasOwn(screenBoardStrings, desktopCaptureState.errorCode)
+                ? screenBoardText(desktopCaptureState.errorCode) : desktopCaptureState.error });
     }
 }
 
@@ -67,13 +219,16 @@ function setScreenOverlayStatus(key, fallback, detail = '') {
 }
 
 document.addEventListener('acas-translations-updated', renderScreenOverlayTranslations);
+document.addEventListener('visibilitychange', () => updateDesktopCaptureExclusion());
 
 function externalServerNeeded() {
-    return isScreenOverlayEnabled() || Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean);
+    return isScreenOverlayEnabled() || isDesktopCaptureEnabled() || isNativeShortcutsWanted()
+        || Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean);
 }
 
 function isOverlayOnlyConnection() {
-    return isScreenOverlayEnabled() && !Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean);
+    return (isScreenOverlayEnabled() || isDesktopCaptureEnabled() || isNativeShortcutsWanted())
+        && !Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean);
 }
 
 function updateScreenOverlayStatus() {
@@ -158,7 +313,7 @@ class AcasWebSocketClient {
             window.wsConnectionOpen = true;
 
             this.askEngines();
-            if(isScreenOverlayEnabled()) requestScreenOverlayCapabilities();
+            if(isScreenOverlayEnabled() || isDesktopCaptureEnabled() || isNativeShortcutsWanted()) requestScreenOverlayCapabilities();
         };
 
         this.socket.onmessage = (event) => {
@@ -182,6 +337,7 @@ class AcasWebSocketClient {
         this.socket.onclose = (event) => {
             if(this.socket !== socket) return;
             window.wsConnectionOpen = false;
+            if(this === ws) resetNativeShortcuts();
 
             const shouldReconnect = externalServerNeeded()
                 && ws === this // global var set at the bottom of this file
@@ -262,6 +418,7 @@ class AcasWebSocketClient {
     }
 
     disconnect() {
+        if(this === ws) { stopDesktopCaptureSession(); resetNativeShortcuts(); }
         clearTimeout(this.reconnectTimer);
         externalLaunchParams.clear();
         window.wsConnectionOpen = false;
@@ -285,21 +442,36 @@ const ws = new AcasWebSocketClient((type, data) => {
 
     switch(type) {
         case 'open':
+            resetNativeShortcuts();
+            desktopCaptureSupported = null;
+            desktopCaptureUnsupportedReason = '';
+            desktopCaptureRequested = false;
+            desktopCaptureState = { key: 'serverSearching' };
             externalLaunchParams.clear();
             screenOverlaySupported = null;
             screenOverlayOffsetsSupported = false;
+            screenOverlayCaptureSupported = false;
             screenOverlayStatusMessage = '';
+            screenOverlayStatusCode = null;
+            screenOverlayStatusDetail = '';
             screenOverlayCapabilitiesRequested = false;
             updateScreenOverlayStatus();
             toast.success(`${openText}\n\n(${data.url})`, 2000);
             break;
         case 'close':
+            clearTimeout(desktopCaptureTimer);
+            desktopCaptureSupported = null;
+            desktopCaptureRequested = false;
+            stopDesktopCaptureSession();
+            renderScreenOverlayTranslations();
             screenOverlaySupported = null;
             screenOverlayOffsetsSupported = false;
+            screenOverlayCaptureSupported = false;
             screenOverlayCapabilitiesRequested = false;
             clearTimeout(screenOverlayStatusTimer);
             if(isScreenOverlayEnabled()) setScreenOverlayStatus('connecting', 'Connecting to the local server...');
-            toast.message(closeText, 10000);
+            if(isScreenOverlayEnabled() || isDesktopCaptureEnabled()
+                || Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean)) toast.message(closeText, 10000);
             break;
         case 'error':
             if(isOverlayOnlyConnection())
@@ -323,9 +495,54 @@ const ws = new AcasWebSocketClient((type, data) => {
                 case 'screenOverlayStatus':
                     if(typeof msg?.supported === 'boolean') screenOverlaySupported = msg.supported;
                     if(typeof msg?.offsets === 'boolean') screenOverlayOffsetsSupported = msg.offsets;
+                    if(typeof msg?.capture === 'boolean') screenOverlayCaptureSupported = msg.capture;
+                    if(typeof msg?.offsets === 'boolean') {
+                        nativeShortcutsSupported = msg.shortcuts === true;
+                        syncNativeShortcuts();
+                        clearTimeout(desktopCaptureTimer);
+                        desktopCaptureSupported = msg.desktopCapture === true;
+                        desktopCaptureUnsupportedReason = typeof msg.error === 'string' ? msg.error : '';
+                        syncDesktopCapture();
+                    }
                     screenOverlayStatusMessage = typeof msg?.error === 'string' ? msg.error
                         : msg?.supported === false && typeof msg?.message === 'string' ? msg.message : '';
+                    screenOverlayStatusCode = typeof msg?.errorCode === 'string' ? msg.errorCode : null;
+                    screenOverlayStatusDetail = typeof msg?.errorDetail === 'string' ? msg.errorDetail : '';
                     updateScreenOverlayStatus();
+                    break;
+                case 'screenBoardStatus':
+                    if(!isDesktopCaptureEnabled() || !desktopCaptureRequested) break;
+                    desktopCaptureState = msg?.error
+                        ? { key: 'serverFailed', error: msg.error, errorCode: msg.errorCode }
+                        : { key: msg?.locked ? 'serverReading' : 'serverSearching' };
+                    if(!msg?.active) stopDesktopCaptureSession();
+                    renderScreenOverlayTranslations();
+                    break;
+                case 'screenBoardEvent':
+                    if(isDesktopCaptureEnabled() && desktopCaptureRequested) {
+                        const generation = desktopCaptureGeneration;
+                        ensureDesktopCaptureSession().then(session => {
+                            if(generation === desktopCaptureGeneration) session?.receive(msg);
+                        });
+                    }
+                    break;
+                case 'screenShortcutStatus':
+                    setNativeShortcutActions(msg?.active && Array.isArray(msg.actions) ? msg.actions.slice(0, 2) : []);
+                    if(msg?.error && msg.retryAfter > 0) {
+                        nativeShortcutKey = null;
+                        clearTimeout(nativeShortcutSyncTimer);
+                        nativeShortcutSyncTimer = setTimeout(syncNativeShortcuts, Math.min(2000, msg.retryAfter) + 50);
+                    } else if(msg?.error && nativeShortcutError !== msg.error) {
+                        nativeShortcutError = msg.error;
+                        console.warn('[Native shortcuts]', msg.error);
+                        toast.warning(msg.error, 6000);
+                    }
+                    break;
+                case 'screenShortcut':
+                    if(!Number.isFinite(msg?.date) || Math.abs(Date.now() - msg.date) > 2000) break;
+                    if(document.hasFocus() && (document.activeElement?.isContentEditable
+                        || document.activeElement?.matches?.('input, textarea, select'))) break;
+                    HANDLE_INPUT_ACTION(msg.action, 'server');
                     break;
             }
 
@@ -354,15 +571,27 @@ if(serverPortInput) {
 }
 
 function requestScreenOverlayCapabilities() {
-    if(ws.socket?.readyState !== WebSocket.OPEN || screenOverlayCapabilitiesRequested || screenOverlaySupported !== null) return;
+    if(ws.socket?.readyState !== WebSocket.OPEN || screenOverlayCapabilitiesRequested
+        || screenOverlaySupported !== null && (!isDesktopCaptureEnabled() || desktopCaptureSupported !== null)) return;
     screenOverlayCapabilitiesRequested = true;
     ws.socket.send(JSON.stringify({ type: 'screenOverlayCapabilities' }));
+    if(isDesktopCaptureEnabled()) {
+        clearTimeout(desktopCaptureTimer);
+        desktopCaptureTimer = setTimeout(() => {
+            if(isDesktopCaptureEnabled() && desktopCaptureSupported === null) {
+                desktopCaptureState = { key: 'serverUpdate' };
+                renderScreenOverlayTranslations();
+            }
+        }, 4000);
+    }
 }
 
 function updateScreenOverlayControls() {
     if(screenOverlayInput && mobileDevice) screenOverlayInput.checked = false;
+    if(desktopCaptureInput && mobileDevice) desktopCaptureInput.checked = false;
     for(const [input, disabled] of [
         [screenOverlayInput, mobileDevice],
+        [desktopCaptureInput, mobileDevice],
         [screenOffsetXInput, !screenOverlayInput?.checked],
         [screenOffsetYInput, !screenOverlayInput?.checked]
     ]) {
@@ -392,10 +621,28 @@ function updateScreenOverlayConnection() {
         updateScreenOverlayStatus();
         if(!externalServerNeeded()) ws.disconnect();
     }
+    if(isDesktopCaptureEnabled()) {
+        if(ws.socket?.readyState === WebSocket.OPEN) requestScreenOverlayCapabilities();
+        else ws.connect();
+    }
+    if(isNativeShortcutsWanted()) {
+        if(ws.socket?.readyState === WebSocket.OPEN) requestScreenOverlayCapabilities();
+        else ws.connect();
+    }
+    syncNativeShortcuts();
+    syncDesktopCapture();
 }
 
 updateScreenOverlayControls();
-for(const input of [ghostInput, screenOverlayInput]) {
+document.addEventListener('acas-input-listeners-changed', () => {
+    clearTimeout(nativeShortcutSyncTimer);
+    nativeShortcutSyncTimer = setTimeout(syncNativeShortcuts, 1100);
+});
+document.addEventListener('acas-screen-sessions-changed', event => {
+    screenBoardSessionCount = event.detail;
+    updateScreenOverlayConnection();
+});
+for(const input of [ghostInput, screenOverlayInput, desktopCaptureInput]) {
     input?.addEventListener('change', updateScreenOverlayConnection);
     input?.addEventListener('acas-value-set', updateScreenOverlayConnection);
 }
@@ -413,6 +660,10 @@ for(const input of [screenOffsetXInput, screenOffsetYInput]) {
 
 export function sendScreenOverlay(snapshot) {
     if(!isScreenOverlayEnabled() || screenOverlaySupported !== true || ws.socket?.readyState !== WebSocket.OPEN) return false;
+    if(snapshot.geometry?.browser === 'capture' && !screenOverlayCaptureSupported) {
+        setScreenOverlayStatus('update', 'Update the local server and reconnect.');
+        return false;
+    }
     const offset = getScreenOverlayOffset();
     if(!offset || !screenOverlayOffsetsSupported && (offset.x || offset.y)) {
         if(screenOverlaySnapshots.has(snapshot.instanceId))
@@ -453,7 +704,7 @@ export function connectAcasToServer() {
 }
 
 export function disconnectAcasFromServer() {
-    if(!isScreenOverlayEnabled()) ws.disconnect();
+    if(!isScreenOverlayEnabled() && !isDesktopCaptureEnabled() && !isNativeShortcutsWanted()) ws.disconnect();
 }
 
 export function sendUciToExternalEngine(command, engineId, profileName, instanceId, isCurrent = () => true,

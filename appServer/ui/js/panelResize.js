@@ -14,19 +14,34 @@
     // Sizes are read with every resize state removed so they always describe the full layout.
     function measure() {
         const classes = ['library-sized', 'library-hidden', 'brand-hidden'].filter(name => body.classList.contains(name));
+        const empty = grid.querySelector('.engine-empty-state');
+        const compact = empty?.classList.contains('compact');
+        if(compact) empty.classList.remove('compact');
         body.classList.remove(...classes);
         const sizes = { grid: grid.offsetHeight, heading: heading.offsetHeight, brand: brand.offsetHeight, minGrid: MIN_GRID_HEIGHT };
         const card = grid.querySelector('.engine-card');
+        const px = (style, ...names) => names.reduce((sum, name) => sum + (parseFloat(style[name]) || 0), 0);
         if(card?.firstElementChild) {
-            const px = (style, ...names) => names.reduce((sum, name) => sum + (parseFloat(style[name]) || 0), 0);
             const cardStyle = getComputedStyle(card);
             // Smallest size that still shows each card's full title row.
             sizes.minGrid = Math.ceil(card.firstElementChild.offsetHeight
                 + px(cardStyle, 'paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth')
                 + px(getComputedStyle(grid), 'paddingTop', 'paddingBottom'));
+        } else if(empty) {
+            sizes.minGrid = Math.max(MIN_GRID_HEIGHT, Math.ceil(empty.querySelector('b').offsetHeight
+                + px(getComputedStyle(empty), 'borderTopWidth', 'borderBottomWidth')
+                + px(getComputedStyle(grid), 'paddingTop', 'paddingBottom')));
         }
         body.classList.add(...classes);
+        if(compact) empty.classList.add('compact');
         return { ...sizes, library: sizes.grid + sizes.heading, max: sizes.grid + sizes.heading + sizes.brand };
+    }
+
+    function fitEmptyState() {
+        const empty = grid.querySelector('.engine-empty-state');
+        if(!empty || !grid.getClientRects().length) return;
+        empty.classList.remove('compact');
+        empty.classList.toggle('compact', empty.scrollHeight > empty.clientHeight);
     }
 
     function apply(save = false) {
@@ -38,6 +53,7 @@
         body.classList.toggle('library-sized', !libraryHidden && shrink > 0);
         body.style.setProperty('--library-height', `${sizes.grid - Math.min(shrink, gridLimit)}px`);
         body.classList.toggle('brand-hidden', shrink >= sizes.library + sizes.brand / 2);
+        fitEmptyState();
         resizer.setAttribute('aria-valuemin', '0');
         resizer.setAttribute('aria-valuemax', '100');
         resizer.setAttribute('aria-valuenow', String(Math.round(sizes.max ? shrink / sizes.max * 100 : 0)));
@@ -87,6 +103,8 @@
     });
 
     window.addEventListener('resize', () => apply());
+    new ResizeObserver(fitEmptyState).observe(grid);
+    document.fonts.addEventListener('loadingdone', fitEmptyState);
     new MutationObserver(() => apply()).observe(grid, { childList: true });
     new MutationObserver(() => apply()).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'lang', 'dir'] });
     apply();

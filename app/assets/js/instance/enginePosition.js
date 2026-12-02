@@ -2,6 +2,28 @@ import { Chess } from '../../engines/libraries/chessjs/chess.js';
 
 const positionKey = fen => fen.split(' ').slice(0, 4).join(' ');
 
+export function legalRootMoves(fen) {
+    const board = new Chess();
+    if(!board.load(fen)) throw new Error('Invalid screen board position.');
+    return new Set(board.moves({ verbose: true }).map(move => move.from + move.to + (move.promotion || '')));
+}
+
+// Polyglot represents castling as king-to-rook. Only translate it when
+// the corresponding castle is legal in this position.
+export function legalBookMoves(moves, legal, standardChess) {
+    return moves.flatMap(move => {
+        const { from, to } = move;
+        const promotion = String(move.promotion || '').toLowerCase();
+        if(legal.has(move.uci || from + to + promotion)) return [move];
+        if(standardChess && !promotion && /^e[18]$/.test(from) && /^[ah][18]$/.test(to) && to[1] === from[1]
+            && move.piece?.toLowerCase() === 'k') {
+            const dest = (to[0] === 'a' ? 'c' : 'g') + to[1];
+            if(legal.has(from + dest)) return [{ ...move, to: dest }];
+        }
+        return [];
+    });
+}
+
 export function enginePosition(fen, history = [], maxLength = Infinity) {
     if(history.some(state => state?.historyIncomplete)) throw new Error('Move history contains an unresolved observation gap');
     if(history.length < 2) return `position fen ${fen}`;

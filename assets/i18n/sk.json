@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Vyberte, čo tento profil zúži"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Čítať obrazovku pomocou servera", "Umožniť miestnemu serveru nájsť a prečítať šachovnicu bez zdieľania obrazovky v prehliadači"],
         "advancedSearchMode": ["Režim vyhľadávania","Vyberte limit vyhľadávania"],
         "advancedSearchMovetime": ["Čas enginu na ťah (ms)","Čas na každý ťah"],
         "pipSharedBoard": ["Zdieľať šachovnicu", "Zdieľajte jednu šachovnicu s ďalšími profilmi"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Automatické skrytie (ms)", "Automaticky skry funkcie pomoci po tomto čase"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Miestny server hľadá šachovnicu...",
+            "serverReading": "Miestny server číta šachovnicu.",
+            "serverUpdate": "Ak chcete čítať obrazovku, aktualizujte miestny server.",
+            "serverFailed": "Miestna čítačka obrazovky: {error}",
+            "name": "Zdieľanie obrazovky",
+            "title": "Zdieľajte obrazovku, okno alebo kartu a A.C.A.S z nej prečíta šachovnicu",
+            "active": "Zdieľanie obrazovky je aktívne",
+            "stop": "Zastaviť",
+            "captureFailed": "Zdieľanie obrazovky sa nepodarilo spustiť.",
+            "waitingEngine": "Pred zobrazením zdieľanej šachovnice sa čaká na engine.",
+            "instanceFailed": "A.C.A.S nemohol otvoriť inštanciu pre zdieľanú obrazovku.",
+            "ended": "Zdieľanie obrazovky sa skončilo.",
+            "crashed": "Čítanie obrazovky sa neočakávane zastavilo.",
+            "stopped": "Čítanie zdieľanej obrazovky bolo zastavené.",
+            "setupFailed": "Čítanie obrazovky sa nepodarilo spustiť.",
+            "started": "Čítam vašu obrazovku. Otvorte šachovnicu a objaví sa tu.",
+            "overlayUpdate": "Aktualizujte miestny server na umiestňovanie kresieb na zdieľanej obrazovke.",
+            "overlayLimit": "Bol dosiahnutý limit porovnávania snímok obrazovky.",
+            "overlayNoMatch": "Zdieľaná šachovnica je skrytá alebo pre ňu na obrazovke nie je jednoznačná zhoda.",
+            "overlayFailed": "Zdieľanú šachovnicu nemožno nájsť: {error}",
+            "screenPermission": "V nastaveniach macOS povoľte výpočtovému serveru nahrávanie obrazovky.",
+            "noDisplays": "Nie sú dostupné obrazy monitorov. Skontrolujte oprávnenia na nahrávanie obrazovky."
+        },
         "serverUpdate": {
             "title": "Server potrebuje aktualizáciu",
             "message": "Aktualizujte lokálny server A.C.A.S na verziu {version} alebo novšiu a potom ho reštartujte. Staršie verzie nemusia s touto aplikáciou fungovať správne.",
@@ -599,14 +624,14 @@
             "colors": "Farby",
             "colorsHint": "Motív a šachovnica",
             "closeColors": "Zavrieť nastavenia farieb",
-            "customImage": "Vlastný obrázok pozadia", "blur": "Rozmazanie obrázka",
+            "customImage": "Vlastný obrázok pozadia", "blur": "Rozmazanie obrázka", "dim": "Stmavenie obrázka",
             "imageHint": "PNG, JPEG, WebP, GIF alebo AVIF, do 10 MB. Uložené iba v tomto prehliadači, nie v exporte nastavení.",
             "noImage": "Nie je vybraný obrázok", "chooseImage": "Vybrať obrázok pozadia", "removeImage": "Odstrániť obrázok",
             "noBook": "Kniha nie je načítaná", "chooseBook": "Vybrať knihu otvorení", "removeBook": "Odstrániť knihu otvorení",
             "loadingImage": "Načítava sa uložený obrázok…", "imageUnavailable": "Uložený obrázok nie je dostupný. Vyberte obrázok znova.",
             "invalidImage": "Tento obrázok sa nedá prečítať.", "imageType": "Vyberte obrázok PNG, JPEG, WebP, GIF alebo AVIF.", "imageSize": "Obrázok nesmie byť väčší ako 10 MB.",
             "imageSaveFailed": "Obrázok pozadia sa nepodarilo uložiť. Úložisko je nedostupné alebo plné.", "imageRemoveFailed": "Uložený obrázok pozadia sa nepodarilo odstrániť.",
-            "bookRemoveFailed": "Knihu otvorení sa nepodarilo odstrániť.", "blurValue": "{value} pixelov",
+            "bookRemoveFailed": "Knihu otvorení sa nepodarilo odstrániť.", "blurValue": "{value} pixelov", "dimValue": "{value} percent",
             "textures": {
                 "eclipse": "Zatmenie", "pulsar": "Pulzar", "supernova": "Supernova",
                 "black-hole": "Čierna diera",

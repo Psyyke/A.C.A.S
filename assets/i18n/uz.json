@@ -115,6 +115,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Bu profil nimani birlashtirishini tanlang"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Ekranni server orqali o‘qish", "Brauzerda ekran ulashmasdan mahalliy serverga taxtani topish va o‘qishga ruxsat bering"],
         "advancedSearchMode": ["Qidiruv rejimi","Qidiruv chegarasini tanlang"],
         "advancedSearchMovetime": ["Dvigatel yurish vaqti (ms)","Har bir yurish uchun vaqt"],
         "pipSharedBoard": ["Umumiy taxta", "Boshqa profillar bilan bitta taxtadan foydalanish"],
@@ -187,6 +188,30 @@
         "concealAssistanceAutoDelayMs": ["Avtomatik yashirish (ms)", "Shu vaqtdan keyin avtomatik yashirish"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Mahalliy server taxtani qidirmoqda...",
+            "serverReading": "Mahalliy server taxtani o‘qimoqda.",
+            "serverUpdate": "Ekranni o‘qish uchun mahalliy serverni yangilang.",
+            "serverFailed": "Mahalliy ekran o‘quvchisi: {error}",
+            "name": "Ekranni ulashish",
+            "title": "Ekran, oyna yoki varaqni ulashing, A.C.A.S undagi shaxmat taxtasini o‘qiydi",
+            "active": "Ekranni ulashish faol",
+            "stop": "To‘xtatish",
+            "captureFailed": "Ekranni ulashishni boshlab bo‘lmadi.",
+            "waitingEngine": "Ulashilgan taxtani ko‘rsatishdan oldin dvijok kutilmoqda.",
+            "instanceFailed": "A.C.A.S ulashilgan ekran uchun nusxa ocha olmadi.",
+            "ended": "Ekranni ulashish tugadi.",
+            "crashed": "Ekranni o‘qish kutilmaganda to‘xtadi.",
+            "stopped": "Ulashilgan ekranni o‘qish to‘xtatildi.",
+            "setupFailed": "Ekranni o‘qishni boshlab bo‘lmadi.",
+            "started": "Ekraningiz o‘qilmoqda. Shaxmat taxtasini oching, u shu yerda ko‘rinadi.",
+            "overlayUpdate": "Ulashilgan ekrandagi chizmalarni joylashtirish uchun mahalliy serverni yangilang.",
+            "overlayLimit": "Ekran tasvirlarini moslashtirish chegarasiga yetildi.",
+            "overlayNoMatch": "Ulashilgan taxta yashiringan yoki ekranda uning yagona mosligi topilmadi.",
+            "overlayFailed": "Ulashilgan taxtani moslashtirib bo‘lmadi: {error}",
+            "screenPermission": "macOS sozlamalarida hisoblash serveriga ekranni yozib olishga ruxsat bering.",
+            "noDisplays": "Displey tasvirlari mavjud emas. Ekranni yozib olish ruxsatlarini tekshiring."
+        },
         "serverUpdate": {
             "title": "Serverni yangilash kerak",
             "message": "Mahalliy A.C.A.S serveringizni {version} yoki yangiroq versiyaga yangilang, so‘ng qayta ishga tushiring. Eski versiyalar bu ilova bilan to‘g‘ri ishlamasligi mumkin.",
@@ -527,14 +552,14 @@
             "colors": "Ranglar",
             "colorsHint": "Mavzu va taxta",
             "closeColors": "Rang sozlamalarini yopish",
-            "customImage": "Shaxsiy fon rasmi", "blur": "Rasmni xiralashtirish",
+            "customImage": "Shaxsiy fon rasmi", "blur": "Rasmni xiralashtirish", "dim": "Rasmni qoraytirish",
             "imageHint": "PNG, JPEG, WebP, GIF yoki AVIF, ko‘pi bilan 10 MB. Faqat shu brauzerda saqlanadi, eksport qilingan sozlamalarga kirmaydi.",
             "noImage": "Rasm tanlanmagan", "chooseImage": "Fon rasmini tanlash", "removeImage": "Rasmni olib tashlash",
             "noBook": "Kitob yuklanmagan", "chooseBook": "Debyut kitobini tanlash", "removeBook": "Debyut kitobini olib tashlash",
             "loadingImage": "Saqlangan rasm yuklanmoqda…", "imageUnavailable": "Saqlangan rasm mavjud emas. Qayta urinish uchun rasm tanlang.",
             "invalidImage": "Bu rasmni o‘qib bo‘lmadi.", "imageType": "PNG, JPEG, WebP, GIF yoki AVIF rasmini tanlang.", "imageSize": "Rasm hajmi 10 MB dan oshmasligi kerak.",
             "imageSaveFailed": "Fon rasmini saqlab bo‘lmadi. Xotira mavjud emas yoki to‘lgan bo‘lishi mumkin.", "imageRemoveFailed": "Saqlangan fon rasmini olib tashlab bo‘lmadi.",
-            "bookRemoveFailed": "Debyut kitobini olib tashlab bo‘lmadi.", "blurValue": "{value} piksel",
+            "bookRemoveFailed": "Debyut kitobini olib tashlab bo‘lmadi.", "blurValue": "{value} piksel", "dimValue": "{value} foiz",
             "textures": {
                 "eclipse": "Tutilish", "pulsar": "Pulsar", "supernova": "O‘ta yangi yulduz", "black-hole": "Qora tuynuk",
                 "none": "Yo‘q", "chess": "Shaxmat", "paper": "Qog‘oz", "tartan": "Katakli mato", "boxes": "Qutichalar", "dotted": "Nuqtali", "striped": "Yo‘l-yo‘l", "circles": "Doiralar",

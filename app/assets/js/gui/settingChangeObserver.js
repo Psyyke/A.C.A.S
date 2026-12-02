@@ -1,6 +1,6 @@
 import { acasInstanceContainer, ttsNameDropdownElem, ttsSpeedRangeElem, chessVariantDropdown, enemyEloInputContainer,
   engineEloInput, lc0WeightDropdown, chess960Checkbox, advancedEloEnableInput, normalEloInput, basicAdvancedSettingsPanel,
-  chessEngineInput, engineNodesInput, advancedEloDepthInput, chessEngineDropdown, dynamicSettingsContainer,
+  chessEngineInput, engineNodesInput, advancedEloDepthInput, dynamicSettingsContainer,
   learningPvAnimationInput, pipBoardInput, stopAnimationSettingElem, learningModeInput, learningHintsContainerElem,
   reverseSideInput } from './elementDeclarations.js';
 import { connectAcasToServer, disconnectAcasFromServer } from '../AcasWebSocketClient.js';
@@ -11,7 +11,7 @@ import { syncPictureInPicture } from './pip.js';
 import { getInputValue } from './domInputs.js';
 import { setThemeColorHex } from '../gui.js';
 import { isLc0Engine } from '../instance/lc0Engines.js';
-import { updateCustomBackgroundControls, setCustomBackgroundBlur } from './customBackground.js';
+import { updateCustomBackgroundControls, setCustomBackgroundBlur, setCustomBackgroundDim } from './customBackground.js';
 import { maiaLearningWarning } from '../misc/feedbackText.js';
 
 const processedValues = new WeakMap();
@@ -54,7 +54,13 @@ function setAdvancedEloCheckboxChecked(isChecked) {
     }
 }
 
-export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpdateLoop) { setTimeout(async () => {
+export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpdateLoop) {
+    const scheduledProfileID = SETTING_FILTER_OBJ.profileID;
+
+    setTimeout(async () => {
+    // The update loop for the newly selected profile runs its own observers.
+    if(wasCalledByUpdateLoop && scheduledProfileID !== SETTING_FILTER_OBJ.profileID) return;
+
     const value = getInputValue(inputElem);
     const valueExists = typeof value === 'boolean' || value;
     const alreadyProcessed = processedValues.get(inputElem) === value;
@@ -69,6 +75,16 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
     }
 
     switch(inputElem.dataset.key) {
+        case 'isUserscriptGhost': {
+            const input = document.querySelector('input[data-key="displayMovesOnExternalSite"]');
+            const setting = input?.closest('.custom-input');
+            if(setting) {
+                input.disabled = Boolean(value);
+                setting.inert = Boolean(value);
+                setting.setAttribute('aria-disabled', String(Boolean(value)));
+            }
+            break;
+        }
         case 'pipBoard':
         case 'learningPvAnimation':
         case 'learningPvAnimationStopOnEnemyMove':
@@ -165,6 +181,10 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
             setCustomBackgroundBlur(value);
 
             break;
+        case 'customBackgroundDim':
+            setCustomBackgroundDim(value);
+
+            break;
         case 'ttsVoiceEnabled':
         case 'ttsAnnounceEnemyMoves':
         case 'ttsAnnounceEvaluation':
@@ -242,12 +262,7 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
             setIsExternalEngineSettingActive(value);
             ensureOneDynamicEngineSettingVisible();
 
-            if(IS_EXTERNAL_ENGINE_SETTING_ACTIVE[SETTING_FILTER_OBJ.profileID]) {
-                chessEngineDropdown.classList.add('blurred');
-                advancedEloEnableInput.removeAttribute('disabled');
-            } else {
-                chessEngineDropdown.classList.remove('blurred');
-            }
+            if(value) advancedEloEnableInput.removeAttribute('disabled');
 
             const isAnyProfileUsingExternal = Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE)
                 .find(v => v) ? true : false;

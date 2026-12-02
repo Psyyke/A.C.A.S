@@ -302,21 +302,37 @@ test('unexpected archive hosts are rejected before any foreign request', async (
     });
 });
 
-test('hosted exporter cannot contact APIs and offers only local use', async () => {
+test('HTTP and HTTPS exporters can collect and save games without a local-file restriction', async () => {
     const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
     try {
-        await localPage(async page => {
-            const requests = [];
-            page.on('request', request => requests.push(request.url()));
-            await page.goto(`${url}/tools/doppelmaia/export-matches.html`);
-            assert.equal(await page.locator('#collect').isDisabled(), true);
-            assert.equal(await page.locator('#local-notice').isVisible(), true);
-            await page.locator('#username').fill('Example');
-            await page.locator('#export-form').dispatchEvent('submit');
-            assert.match(await page.locator('#status').textContent(), /open it locally/);
-            assert.ok(requests.every(address => address.startsWith(url)));
-        });
-
+        for(const origin of [url, 'https://exporter.example']) {
+            await localPage(async page => {
+                if(origin.startsWith('https:')) {
+                    await page.route(`${origin}/tools/doppelmaia/export-matches.html`, async route =>
+                        route.fulfill({ contentType: 'text/html', body: await readFile(source, 'utf8') }));
+                }
+                let requests = 0;
+                await page.route('https://lichess.org/api/games/user/**', async route => {
+                    requests++;
+                    const headers = await route.request().allHeaders();
+                    assert.equal(headers.cookie, undefined);
+                    assert.equal(headers.referer, undefined);
+                    await route.fulfill({ contentType: 'application/x-ndjson', headers: { 'Access-Control-Allow-Origin': '*' },
+                        body: JSON.stringify(lichessGame('game0001', pgnA)) });
+                });
+                await page.goto(`${origin}/tools/doppelmaia/export-matches.html`);
+                assert.equal(await page.locator('#collect').isEnabled(), true);
+                assert.match(await page.locator('#status').textContent(), /Ready/);
+                await page.locator('#username').fill('Example');
+                await page.locator('#collect').click();
+                await page.waitForFunction(() => !document.querySelector('#save').hidden);
+                assert.equal(requests, 1);
+                assert.equal(await page.locator('#collect').isEnabled(), true);
+                const saved = await savedText(page);
+                assert.equal(saved.name, 'lichess-Example.pgn');
+                assert.equal(parseGameFiles([{ name: saved.name, text: saved.text }]).games.length, 1);
+            });
+        }
     } finally { await new Promise(resolve => server.close(resolve)); }
 });
 

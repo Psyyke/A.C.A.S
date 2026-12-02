@@ -82,3 +82,23 @@ test('does not replay LC0 values that only duplicate advertised defaults', async
 
     assert.deepEqual(replay, []);
 });
+
+test('preserves string paths and literal value tokens including spaces and option keywords', () => {
+    const option = parseUciOption('  option\tname  Weights Path type string default C:\\Models\\My  min var File');
+    assert.equal(option.defaultValue, 'C:\\Models\\My  min var File');
+    const defs = new Map([[option.name, option]]);
+    for(const text of ['value', 'value new weights', 'C:\\My  Models\\weights.nnue', '00042', '']) {
+        assert.deepEqual(parseSetOption(formatSetOption('weights path', text), defs), { name: 'Weights Path', value: text });
+    }
+    assert.equal(isDefaultUciOptionValue('00042', parseUciOption('option name File type string default 42')), false);
+    assert.equal(isDefaultUciOptionValue(0.33, parseUciOption('option name Contempt type string default 0.330000')), true);
+});
+
+test('a replacement engine never receives values outside its current range or combo choices', async () => {
+    const { getSavedUciOptionsToReplay } = await import('../appServer/backend/engineOptions.js');
+    const options = ['option name Threads type spin default 2 min 1 max 8',
+        'option name Style type combo default Fast var Fast var More Careful'].map(parseUciOption);
+    const defs = new Map(options.map(o => [o.name, o]));
+    assert.deepEqual(getSavedUciOptionsToReplay({ Threads: 256, Style: 'Retired' }, defs), []);
+    assert.deepEqual(getSavedUciOptionsToReplay({ Threads: 0, style: 'More Careful' }, defs), [['Style', 'More Careful']]);
+});

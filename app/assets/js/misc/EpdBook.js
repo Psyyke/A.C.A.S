@@ -113,7 +113,8 @@ export default class EpdBook {
                 && at(to)?.toLowerCase() === 'r' && (at(to) === at(to).toUpperCase()) === (root.fields[1] === 'w'))
                 to = `${to.charCodeAt(0) > move.from.charCodeAt(0) ? 'g' : 'c'}${move.from.slice(1)}`;
             result.set(`${move.from}|${to}|${move.promotion}`, {
-                from: move.from, to, piece, promotion: move.promotion || null, weight: 1, learn: 0
+                from: move.from, to, piece, promotion: move.promotion || null, weight: 1, learn: 0,
+                ...(to !== move.to ? { uci: move.uci } : {})
             });
         }
         return [...result.values()];

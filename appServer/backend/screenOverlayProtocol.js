@@ -116,7 +116,8 @@ export function normalizeOverlay(input) {
             || !['arrow', 'rectangle', 'text'].includes(shape.type) || !object(shape.config)
             || !['', 'none', 'block', 'inherit', 'inline'].includes(shape.display)
             || !Array.isArray(shape.animations) || shape.animations.length > 8) throw new Error('Invalid shape');
-        rejectUnsupportedFields(shape, ['id', 'type', 'positions', 'config', 'display', 'animations', 'ariaLabel', 'title'], 'shape');
+        rejectUnsupportedFields(shape, ['id', 'type', 'positions', 'config', 'display', 'animations', 'ariaLabel', 'title', 'persist'], 'shape');
+        if(shape.persist !== undefined && typeof shape.persist !== 'boolean') throw new Error('Invalid shape persistence');
         rejectUnsupportedFields(shape.config,
             ['style', 'lineWidth', 'arrowheadWidth', 'arrowheadHeight', 'startOffset', 'size', 'text', 'position'], 'shape config');
         ids.add(shape.id);
@@ -148,10 +149,35 @@ export function normalizeOverlay(input) {
             }
         }
         return { id: shape.id, type: shape.type, positions: shape.positions, config,
-            display: shape.display, animations: shape.animations.map(normalizeAnimation), ...descriptors };
+            display: shape.display, animations: shape.animations.map(normalizeAnimation), ...descriptors,
+            ...(shape.persist ? { persist: true } : {}) };
     });
     const geometryError = message => Object.assign(new Error(message), { overlayGeometry: true });
     const g = input.geometry;
+    if(object(g) && g.browser === 'capture') {
+        if(g.readerId !== undefined && (typeof g.readerId !== 'string' || !g.readerId.length || g.readerId.length > 128))
+            throw geometryError('Invalid desktop reader identity');
+        if(g.readerId !== undefined && g.reference !== undefined)
+            throw geometryError('Desktop reader geometry must not contain a reference image');
+        if(input.positionId !== undefined && (typeof input.positionId !== 'string'
+            || !input.positionId.length || input.positionId.length > 16384))
+            throw new Error('Invalid capture position identity');
+        const r = g.rect;
+        if(!number(g.innerWidth, 1, 20000) || !number(g.innerHeight, 1, 20000)
+            || !object(r) || !number(r.left, 0, 20000) || !number(r.top, 0, 20000)
+            || !number(r.width, 1, 20000) || !number(r.height, 1, 20000)
+            || r.left + r.width > g.innerWidth + 1 || r.top + r.height > g.innerHeight + 1
+            || g.readerId === undefined && (!Array.isArray(g.reference) || g.reference.length !== 64 * 64 * 3
+                || !g.reference.every(value => Number.isInteger(value) && number(value, 0, 255))))
+            throw geometryError('Invalid capture geometry or reference image');
+        return { instanceId: input.instanceId, visible: input.visible, geometry: {
+            browser: 'capture', ...(g.readerId === undefined ? {} : { readerId: g.readerId }),
+            innerWidth: g.innerWidth, innerHeight: g.innerHeight,
+            rect: { left: r.left, top: r.top, width: r.width, height: r.height },
+            ...(g.readerId === undefined ? { reference: g.reference.slice() } : {})
+        }, ...(input.positionId === undefined ? {} : { positionId: input.positionId }),
+        offset: { x: offset.x, y: offset.y }, orientation: input.orientation, dimensions: input.dimensions.slice(), shapes };
+    }
     if(!object(g) || !object(g.rect) || !['chromium', 'firefox'].includes(g.browser)
         || !number(g.screenX, -100000, 100000) || !number(g.screenY, -100000, 100000)
         || !number(g.dpr, 0.25, 8)) throw geometryError('Invalid overlay geometry');

@@ -19,7 +19,7 @@ test('engine probe checks UCI, rejects unsuitable files and stops on timeout', a
                 if (!data.toString().includes('uci')) return;
                 if (process.env.ACAS_TEST_PROBE === 'success') {
                     process.stdout.write('id name test engine\\nuc');
-                    setTimeout(() => process.stdout.write('iok\\n'), 20);
+                    setTimeout(() => process.stdout.write('iok\\r'), 20);
                 } else if (process.env.ACAS_TEST_PROBE === 'exit') {
                     process.exit(0);
                 } else if (process.env.ACAS_TEST_PROBE === 'output') {

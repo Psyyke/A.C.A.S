@@ -76,7 +76,7 @@
 // @grant       GM_notification
 // @grant       unsafeWindow
 // @run-at      document-start
-// @version     2.6.0
+// @version     2.6.1
 // @namespace   HKR
 // @author      HKR
 // @license     GPL-3.0
@@ -171,6 +171,8 @@ function recordDevTaskError(error) {
 }
 
 const activeInputListeners = [];
+let serverInputActions = new Set();
+let serverInputActionsUntil = 0;
 
 // KEEP THESE AS FALSE ON PRODUCTION
 const debugModeActivated = false;
@@ -675,6 +677,12 @@ CommLink.registerListener(`backend_${commLinkInstanceID}`, packet => {
             case 'applyAssistanceConcealment':
                 applyAssistanceConcealment(packet.data);
                 return true;
+            case 'updateServerInputActions':
+                if(!Array.isArray(packet.data) || packet.data.length > 2
+                    || packet.data.some(action => !['instanceRestart', 'concealAssistance'].includes(action))) return false;
+                serverInputActions = new Set(packet.data);
+                serverInputActionsUntil = Date.now() + 2500;
+                return true;
         }
     } catch(e) {
         return null;
@@ -752,7 +760,8 @@ function createInputListener(listenerType, targetValue, callback) {
     };
 
     addListener('keydown', (e) => {
-        if(!targetValue.startsWith("Interact") && e.code === targetValue
+        if(serverInputActions.has(listenerType) && Date.now() < serverInputActionsUntil) return;
+        if(!e.repeat && !targetValue.startsWith("Interact") && e.code === targetValue
             && !e.composedPath().some(node => node?.isContentEditable || node?.matches?.('input, textarea, select')))
             runUserscriptTask(() => callback(e));
     });
@@ -943,6 +952,7 @@ class ScreenBoardDrawer {
         this.isInputDown = false;
         this.hidden = false;
         this.inFlight = false;
+        this.publishPending = false;
         this.finalPublishPending = false;
         this.lastSnapshot = '';
         this.lastSentAt = 0;
@@ -1163,25 +1173,24 @@ class ScreenBoardDrawer {
 
     publish(final = false) {
         if(this.terminated && !final) return;
-        if(this.inFlight) {
-            if(final) this.finalPublishPending = true;
-            return;
-        }
-        const snapshot = this.snapshot();
-        const serialized = JSON.stringify(snapshot);
-        if(serialized === this.lastSnapshot && Date.now() - this.lastSentAt < 1000) return;
+        this.publishPending = true;
+        if(final) this.finalPublishPending = true;
+        if(this.inFlight) return;
         this.inFlight = true;
-        Promise.resolve().then(() => CommLink.commands.screenOverlay(snapshot)).then(result => {
-            if(result) {
+        Promise.resolve().then(async () => {
+            const isFinal = this.finalPublishPending;
+            this.finalPublishPending = this.publishPending = false;
+            if(this.terminated && !isFinal) return;
+            const snapshot = this.snapshot();
+            const serialized = JSON.stringify(snapshot);
+            if(serialized === this.lastSnapshot && Date.now() - this.lastSentAt < 1000) return;
+            if(await CommLink.commands.screenOverlay(snapshot)) {
                 this.lastSnapshot = serialized;
                 this.lastSentAt = Date.now();
             }
         }).catch(recordDevTaskError).finally(() => {
             this.inFlight = false;
-            if(this.finalPublishPending) {
-                this.finalPublishPending = false;
-                this.publish(true);
-            }
+            if(this.publishPending || this.finalPublishPending) this.publish(this.finalPublishPending);
         });
     }
 
@@ -2528,13 +2537,13 @@ async function determineBoardPositionValidity() {
     clearRejectedFenStreak();
 }
 
-async function restartInstanceWithCurrentFen() {
+async function restartInstanceWithCurrentFen(event) {
     try {
         clearRejectedFenStreak();
         resetStoredMatchVariables();
         lastAllowedFen = gameState.fen.basic || getFen(true);
         setBoardState({ fen: gameState.fen.full, ...(gameState.turn && { turn: gameState.turn }) });
-        await CommLink.commands.forceInstanceRestart();
+        await CommLink.commands.forceInstanceRestart(event?.type ? { input: true } : null);
     } catch(error) {
         recordDevTaskError(error);
     }

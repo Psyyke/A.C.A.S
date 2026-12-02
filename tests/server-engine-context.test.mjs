@@ -17,6 +17,21 @@ const identifier = { engineId: 'engine-hash', profileName: 'Aggressive', instanc
     identifierKey: 'process-key', siteDomain: 'lichess.org' };
 const savedEngines = [{ engineId: identifier.engineId, title: 'AggroChess', name: 'aggro.exe' }];
 
+test('server version display omits the patch without changing the reported version', async () => {
+    const code = uiSource.slice(uiSource.indexOf('const serverVersionReady ='),
+        uiSource.indexOf('document.querySelectorAll(\'a.external\')'));
+    for(const version of ['1.3.0', '12.34.56']) {
+        const tag = {}, document = {};
+        await runInNewContext(`${code}\nserverVersionReady`, {
+            serverVersionTagElem: tag, document, console,
+            window: { electronAPI: { getVersion: async () => version } }
+        });
+        const display = version.split('.').slice(0, 2).join('.');
+        assert.equal(tag.textContent, `v${display}`);
+        assert.equal(document.title, `Advanced Chess Assistance Server v${display}`);
+    }
+});
+
 test('Pena and engine sockets from one GUI do not announce duplicate connections or multiple tabs', () => {
     const notices = [], warnings = [], clients = new Set(), guiClients = new Set();
     class SocketServer extends EventEmitter {}
@@ -32,6 +47,7 @@ test('Pena and engine sockets from one GUI do not announce duplicate connections
         WebSocketServer: SocketServer, WebSocket: { OPEN: 1 }, http: { createServer: () => httpServer },
         getServerPort: () => 2800, mainWindow: null, ALLOWED_ORIGIN: [],
         setInterval: () => ({ unref() {} }), screenOverlays: { disconnect() {}, sweep() {} },
+        desktopBoardReader: { disconnect() {} }, screenOverlayInput: { disconnectShortcuts() {} },
         attachAIClient: () => async () => {}, localAIHost: {}, localAISetup: {},
         CommandQueue: class {}, parseClientMessage: JSON.parse,
         onCommandReceived: async () => {}, reportCommandFailure: error => { throw error; },
@@ -77,15 +93,23 @@ test('server update floaty checks the exact minimum, translates all languages an
     t.after(() => browser.close());
     const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
     await page.goto(`${url}/app/index.html`);
-    const versions = ['1.1.99', '1.2.0', '1.2.1-rc.1', '1.2.1', 'v1.2.1+build.2', '1.2.2-rc.1',
-        '1.2.10', '1.10.0', '2.0.0', null, 'invalid'];
+    const packageInfo = JSON.parse(read('../appServer/package.json'));
+    const lock = JSON.parse(read('../appServer/package-lock.json'));
+    assert.equal(packageInfo.version, '1.3.0');
+    assert.equal(lock.version, packageInfo.version);
+    assert.equal(lock.packages[''].version, packageInfo.version);
+    assert.match(read('../appServer/ui/index.html'), /id="acas-version-tag">v1\.3</);
+    const versions = ['1.2.1', '1.2.2', '1.3.0-rc.1', '1.3.0', 'v1.3.0+build.2', '1.3.1-rc.1',
+        '1.3.10', '1.10.0', '2.0.0', null, 'invalid'];
     const results = await page.evaluate(async versions => {
         const api = await import('./assets/js/gui/serverVersion.js');
-        api.reportServerVersion('1.2.1');
-        return { checks: versions.map(api.serverNeedsUpdate), open: document.getElementById('server-update-floaty').open };
+        api.reportServerVersion('1.3.0');
+        return { minimum: api.MINIMUM_SERVER_VERSION, checks: versions.map(api.serverNeedsUpdate),
+            open: document.getElementById('server-update-floaty').open };
     }, versions);
-    assert.deepEqual(results, { checks: [true, true, true, false, false, false, false, false, false, true, true], open: false });
-    await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion('1.2.0'));
+    assert.deepEqual(results, { minimum: packageInfo.version,
+        checks: [true, true, true, false, false, false, false, false, false, true, true], open: false });
+    await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion('1.2.2'));
     const dialog = page.locator('#server-update-floaty');
     assert.equal(await dialog.isVisible(), true);
     assert.equal(await dialog.locator('.floaty-header, h1').count(), 0);
@@ -103,7 +127,7 @@ test('server update floaty checks the exact minimum, translates all languages an
         }, data);
         for(const key of ['message', 'download', 'close'])
             assert.equal(await dialog.locator(`[data-server-update="${key}"]`).textContent(),
-                strings[key].replace('{version}', '1.2.1'), `${language}: ${key}`);
+                strings[key].replace('{version}', '1.3'), `${language}: ${key}`);
         const layout = await dialog.evaluate(element => {
             const bounds = element.getBoundingClientRect();
             const close = element.querySelector('[data-server-update="close"]').getBoundingClientRect();
@@ -132,7 +156,7 @@ test('server update floaty checks the exact minimum, translates all languages an
     await page.reload();
     await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion(null));
     assert.equal(await dialog.isVisible(), true, 'Legacy servers without a version warn');
-    await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion('1.2.1'));
+    await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion('1.3.0'));
     assert.equal(await dialog.isVisible(), false, 'Connecting an updated server closes the warning');
 });
 
@@ -187,7 +211,7 @@ test('console and library labels use domains but retain internal IDs for kill ac
     const browser = await chromium.launch({ headless: true });
     try {
         const page = await browser.newPage();
-        await page.setContent('<select id="server-language"></select><span id="engineSummary"></span><div id="engineGrid"><div class="engine-card" data-engine-id="engine-hash"><span class="engine-card-title">AggroChess</span><span class="engine-status"></span><div class="engine-process-list"></div></div></div><div id="consoles-container"></div>');
+        await page.setContent('<select id="server-language"></select><span id="engineSummary"></span><div id="engineGrid"><div class="engine-card" data-engine-id="engine-hash"><span class="engine-card-title">AggroChess</span><span class="engine-status"></span><div class="engine-card-actions"></div></div></div><div id="consoles-container"></div>');
         await page.addScriptTag({ content: i18nSource });
         const refresh = uiSource.slice(uiSource.indexOf('function refreshEngineCards('), uiSource.indexOf('async function renderEngineGrid('));
         await page.addScriptTag({ content: `
@@ -205,14 +229,14 @@ test('console and library labels use domains but retain internal IDs for kill ac
             refreshEngineCards([{ identifierObj: identifier }]);
         ` });
         assert.equal(await page.locator('.console-engine-name').textContent(), 'AggroChess');
-        assert.equal(await page.locator('.console-engine-context').textContent(), 'lichess.org · Aggressive');
-        assert.equal(await page.locator('.engine-process-context').textContent(), 'lichess.org · Aggressive');
+        assert.equal(await page.locator('.console-engine-context').count(), 0);
+        assert.equal(await page.locator('.engine-card-actions .kill-engine-btn').count(), 1);
         for(const button of await page.locator('.kill-engine-btn').all())
             assert.match(await button.getAttribute('aria-label'), /AggroChess.*lichess\.org.*Aggressive/);
         await page.locator('.console-section .kill-engine-btn').click();
         assert.deepEqual(await page.evaluate(() => window.killed), identifier);
         const fallback = await page.evaluate(() => getEngineDisplayContext({ engineId: 'engine-hash', profileName: 'Legacy', instanceId: 'hidden-hash' }));
-        assert.equal(fallback.context, 'Unknown site · Legacy');
+        assert.equal(fallback.label, 'AggroChess (Unknown site, Legacy)');
     } finally {
         await browser.close();
     }

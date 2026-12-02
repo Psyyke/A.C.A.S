@@ -6,6 +6,7 @@ import { isActivityLoggingEnabled, logActivity } from '../misc/activityLog.js';
 import { evaluationForPlayer } from '../misc/evaluation.js';
 import { annotateEvaluation } from './annotate.js';
 import { parseVariantMove } from '../misc/variantPosition.js';
+import { replayPv, replayPvAsync } from '../misc/moveNotation.js';
 import { isBuiltInFairyEngine } from './fairyVariant.js';
 import { recordEngineAnalysis } from './renderFeedback.js';
 import { isLc0Engine, isUpstreamLc0 } from './lc0Engines.js';
@@ -57,10 +58,10 @@ export default async function engineMessageProcessor(msg, profile) {
         if(!data.pv && !isBestmove) recordEngineAnalysis.call(this, data, oldestUnfinishedCalcRequestObj, profile);
     }
 
-    if(!isBestmove && msg.startsWith('info ') && oldestUnfinishedCalcRequestObj) oldestUnfinishedCalcRequestObj.lastData = data;
+    if(!isBestmove && !data.pv && msg.startsWith('info ') && oldestUnfinishedCalcRequestObj) oldestUnfinishedCalcRequestObj.lastData = data;
 
     const isMessageForCurrentFen = Boolean(oldestUnfinishedCalcRequestObj?.fen)
-        && oldestUnfinishedCalcRequestObj.fen === this.currentFen;
+        && oldestUnfinishedCalcRequestObj.fen === this.currentFen && !this.screenTurnUnknown;
 
     // Keep notation tied to the search root, including turn overrides. The PIP
     // can show another instance/profile than the currently selected settings.
@@ -82,16 +83,43 @@ export default async function engineMessageProcessor(msg, profile) {
         }, this, profile);
     }
 
-    let parsedMove;
+    let parsedMove, pvMoves, illegalRoot = false;
 
-    if(data.pv || isBestmove) {
+    if((data.pv || isBestmove) && (!oldestUnfinishedCalcRequestObj?.legalRootMoves || isMessageForCurrentFen)) {
         const line = data.pv?.trim().split(/\s+/) || [data.bestmove];
         const playerMove = parseVariantMove(line[0]);
 
-        if(playerMove) {
+        if(isMessageForCurrentFen && oldestUnfinishedCalcRequestObj.legalRootMoves) {
+            const terminal = isBestmove && ['', '0000', '0', '(none)', 'none'].includes(String(data.bestmove ?? '').trim());
+            illegalRoot = !terminal && !oldestUnfinishedCalcRequestObj.legalRootMoves.has(playerMove?.uci);
+            if(illegalRoot && !isBestmove) return;
+            if(data.pv) {
+                let prefix;
+                if((movePosition.chessVariant || 'chess') === 'chess' && !movePosition.useChess960) {
+                    if(line.length > 1) prefix = replayPv(line, movePosition);
+                } else {
+                    const calc = oldestUnfinishedCalcRequestObj, rank = Number(data.multipv) || 1;
+                    calc.pvRequests ??= new Map();
+                    calc.pvRequests.set(rank, data);
+                    const current = () => !this.instanceClosed && this.pV[profile] === profileObj && this.currentFen === calc.fen
+                        && !calc.finished && !calc.stopRequested && calc.pvRequests.get(rank) === data;
+                    if(line.length > 1) prefix = await replayPvAsync(line, movePosition, null, current);
+                    if(!current()) return;
+                }
+                // Root legality was checked independently. A bad continuation
+                // must not take away the valid primary suggestion.
+                if(prefix) {
+                    if(prefix.length < Math.min(line.length, 3)) data.pv = line.slice(0, Math.max(1, prefix.length)).join(' ');
+                    line.length = Math.max(1, prefix.length);
+                }
+            }
+        }
+        pvMoves = line.map(parseVariantMove);
+        if(playerMove && !illegalRoot) {
+            if(data.pv && oldestUnfinishedCalcRequestObj) oldestUnfinishedCalcRequestObj.lastData = data;
             parsedMove = CREATE_MOVE_OBJ({
                 playerMove,
-                opponentMove: parseVariantMove(line[1]),
+                opponentMove: pvMoves[1],
                 cp: data.cp ?? (isFusionEngine ? null : undefined),
                 mate: data.mate,
                 profile,
@@ -99,6 +127,7 @@ export default async function engineMessageProcessor(msg, profile) {
             });
 
             Object.assign(parsedMove, movePosition, { playerUci: playerMove.uci });
+            if(oldestUnfinishedCalcRequestObj?.legalRootMoves) parsedMove.positionFen = oldestUnfinishedCalcRequestObj.fen;
             // Policy engines such as Maia 3 report move probability as a percentage.
             if(typeof data.prob === 'number' && data.prob >= 0 && data.prob <= 100) parsedMove.policy = data.prob / 100;
             recordEngineAnalysis.call(this, data, oldestUnfinishedCalcRequestObj, profile, parsedMove);
@@ -122,7 +151,7 @@ export default async function engineMessageProcessor(msg, profile) {
             } else if(data.pv && isMessageForCurrentFen) {
                 profileObj.pastMoveObjects.push(parsedMove);
             }
-        } else {
+        } else if(!illegalRoot) {
             recordEngineAnalysis.call(this, data, oldestUnfinishedCalcRequestObj, profile);
         }
     }
@@ -132,12 +161,12 @@ export default async function engineMessageProcessor(msg, profile) {
     // Only its explicit final failure plus bestmove completes that search.
     const isMsgFailure = msg.includes('Failed') && !msg.includes('MIME type')
         && !msg.startsWith('info string Fusion:');
-    const isMsgOption = msg.startsWith('option name ');
+    const isMsgOption = /^option\s+name\s/i.test(msg);
 
     if(isMsgOption) {
         if(!profileObj.useExternalChessEngine && isUpstreamLc0(profileObj.requestedEngine)
-            && /^option name (?:WeightsFile|Backend) type /i.test(msg)) return;
-        if(msg.startsWith('option name UCI_Variant type combo')) {
+            && /^option\s+name\s+(?:WeightsFile|Backend)\s+type\s/i.test(msg)) return;
+        if(/^option\s+name\s+UCI_Variant\s+type\s+combo\b/i.test(msg)) {
             const chessVariants = PARSE_UCI_OPTION(msg)?.vars ?? [];
 
             profileObj.chessVariants = chessVariants;
@@ -274,7 +303,7 @@ export default async function engineMessageProcessor(msg, profile) {
 
     if(data?.pv && isMessageForCurrentFen) {
         const fusionMoves = oldestUnfinishedCalcRequestObj?.fusionMoves;
-        let moves = data.pv.trim().split(/\s+/).map(parseVariantMove);
+        let moves = pvMoves;
 
         if(!moves[0]) return;
 
@@ -289,6 +318,8 @@ export default async function engineMessageProcessor(msg, profile) {
 
         if(this.pV[profile] !== profileObj || this.instanceClosed
             || this.currentFen !== oldestUnfinishedCalcRequestObj.fen || oldestUnfinishedCalcRequestObj.finished) return;
+        if(oldestUnfinishedCalcRequestObj.legalRootMoves
+            && oldestUnfinishedCalcRequestObj.eloeyeMoves.get(parsedMove.ranking) !== parsedMove) return;
         // A newer Fusion set can arrive while settings are being read. Do not
         // restore an obsolete continuation or suggestion after that replacement.
         if(isFusionEngine && (this.pV[profile] !== profileObj || this.currentFen !== oldestUnfinishedCalcRequestObj.fen
@@ -304,6 +335,8 @@ export default async function engineMessageProcessor(msg, profile) {
         const [topMoveObjects] = GET_UNIQUE_MOVES(reportedMoves);
         const ownFutureMove = moves?.[2];
 
+        if(oldestUnfinishedCalcRequestObj.legalRootMoves)
+            profileObj.futureMoves = profileObj.futureMoves.filter(move => move.parentMove?.uci !== moves[0].uci);
         if(ownFutureMove) {
             const futureMoveObj = CREATE_MOVE_OBJ({
                 playerMove: ownFutureMove,
@@ -315,6 +348,10 @@ export default async function engineMessageProcessor(msg, profile) {
             Object.assign(futureMoveObj, movePosition);
             futureMoveObj.isFuture = true;
             futureMoveObj.parentMove = moves?.[0];
+            if(parsedMove.positionFen) {
+                futureMoveObj.positionFen = parsedMove.positionFen;
+                futureMoveObj.afterReply = parsedMove.opponentUci;
+            }
 
             const futureMoves = this.pV[profile].futureMoves;
 
@@ -359,10 +396,22 @@ export default async function engineMessageProcessor(msg, profile) {
     }
 
     if(isBestmove) {
+        const retry = illegalRoot && !profileObj.pendingCalculationRequest && !oldestUnfinishedCalcRequestObj.stopRequested
+            && oldestUnfinishedCalcRequestObj.legalRootMoves.size && oldestUnfinishedCalcRequestObj.screenRetry;
         finishOldestUnfinishedCalculation();
 
         if(!oldestUnfinishedCalcRequestObj || !isMessageForCurrentFen) return;
 
+        if(illegalRoot) {
+            console.warn('[Screenshare] Discarded illegal bestmove:', data.bestmove);
+            setProfileBubbleStatus('warning', profile, 'Engine returned an illegal move.');
+            await this.suggestionMix?.failed(profile, oldestUnfinishedCalcRequestObj);
+            this.CommLink.analysisFailed?.(profile, oldestUnfinishedCalcRequestObj, 'engine returned an illegal move');
+            if(retry && !this.instanceClosed && this.pV[profile] === profileObj && this.currentFen === oldestUnfinishedCalcRequestObj.fen
+                && profileObj.pendingCalculations.at(-1) === oldestUnfinishedCalcRequestObj)
+                await this.calculateBestMoves(this.currentFen, retry);
+            return;
+        }
         const bestmove = String(data.bestmove ?? '').trim();
 
         if(!bestmove || ['0000', '0', '(none)', 'none'].includes(bestmove)) {
@@ -474,9 +523,10 @@ export default async function engineMessageProcessor(msg, profile) {
 
             let topMoveObjects = isFusionEngine
                 ? oldestUnfinishedCalcRequestObj.fusionMoves?.slice(0, markingLimit) ?? []
-                : profileObj.onlyShowWarningMoves ? GET_LATEST_RANKED_MOVES(profileObj.pastMoveObjects ?? [])
-                : oldestUnfinishedCalcRequestObj.eloeyeMoves?.size
-                ? [...oldestUnfinishedCalcRequestObj.eloeyeMoves.values()].sort((a, b) => a.ranking - b.ranking).slice(0, markingLimit)
+                : profileObj.onlyShowWarningMoves ? GET_LATEST_RANKED_MOVES((profileObj.pastMoveObjects ?? [])
+                    .filter(move => !oldestUnfinishedCalcRequestObj.legalRootMoves || move.positionFen === fen))
+                : oldestUnfinishedCalcRequestObj.legalRootMoves || oldestUnfinishedCalcRequestObj.eloeyeMoves?.size
+                ? [...(oldestUnfinishedCalcRequestObj.eloeyeMoves?.values() || [])].sort((a, b) => a.ranking - b.ranking).slice(0, markingLimit)
                 : profileObj.pastMoveObjects?.slice(markingLimit * -1);
 
             if(topMoveObjects?.length === 0) {
@@ -500,7 +550,8 @@ export default async function engineMessageProcessor(msg, profile) {
                 && profileObj.hintCandidates.moves[0]?.playerUci === topMoveObjects[0]?.playerUci;
             const engineName = await this.getEngineName(profile);
 
-            if(this.pV[profile] !== profileObj || this.currentFen !== fen || this.instanceClosed) return;
+            if(this.pV[profile] !== profileObj || this.currentFen !== fen || this.instanceClosed
+                || oldestUnfinishedCalcRequestObj.legalRootMoves && profileObj.pendingCalculations.at(-1) !== oldestUnfinishedCalcRequestObj) return;
 
             if(isLc0Engine(engineName) || profileObj.engineNodes > 0) {
                 updatePipData({ nodes: this.isLearningProfile(profile) ? oldestUnfinishedCalcRequestObj.lastData?.nodes ?? 0 : profileObj.engineNodes,
@@ -518,7 +569,8 @@ export default async function engineMessageProcessor(msg, profile) {
 
                 setTimeout(async () => {
                     if(!this.instanceClosed && this.pV[profile] === profileObj
-                        && fen === this.currentFen && !this.isEngineCalculating(profile)) {
+                        && fen === this.currentFen && !this.isEngineCalculating(profile)
+                        && (!oldestUnfinishedCalcRequestObj.legalRootMoves || profileObj.pendingCalculations.at(-1) === oldestUnfinishedCalcRequestObj)) {
                         try {
                             await this.displayMoves(topMoveObjects, profile, false, silent);
                             await this.suggestionMix?.finished(profile, oldestUnfinishedCalcRequestObj);

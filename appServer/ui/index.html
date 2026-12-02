@@ -17,11 +17,29 @@
 </head>
 
 <body>
+<dialog id="server-terms" class="prompt-dialog server-settings" aria-labelledby="server-terms-title" aria-describedby="server-terms-description">
+    <h2 id="server-terms-title" data-i18n="termsWelcome">Welcome, my friend!</h2>
+    <p id="server-terms-description" data-i18n="termsDescription">By using A.C.A.S, you confirm that you have read, understood, and agree to abide by the TOS.</p>
+    <div class="server-terms-language">
+        <label for="server-terms-language" data-i18n="language">Language</label>
+        <select id="server-terms-language"></select>
+    </div>
+    <label class="server-terms-agreement">
+        <input type="checkbox" id="server-terms-checkbox">
+        <a href="https://acaschess.com/tos/" id="server-terms-link" data-i18n="termsAgreement">I have read and agree to the Terms of Service.</a>
+    </label>
+    <p id="server-terms-error" role="alert" hidden></p>
+    <div class="server-terms-actions">
+        <button id="server-terms-continue" class="acas-fancy-button" type="button" data-i18n="termsContinue" disabled>Kickstart A.C.A.S</button>
+        <button id="server-terms-decline" class="acas-fancy-button" type="button" data-i18n="close">Close</button>
+    </div>
+</dialog>
+<div id="serverBackground" aria-hidden="true"></div>
 <div id="acas-header">
     <a id="acas-logo" class="external" href="https://acaschess.com/" target="_blank">
         <img id="acas-logo-img" src="./images/logo.png">
         <div id="acas-logo-text-container">
-            <div id="acas-logo-main">A.C.A.S<div id="acas-version-tag">v1.2.1</div></div>
+            <div id="acas-logo-main">A.C.A.S<div id="acas-version-tag">v1.3</div></div>
             <div id="acas-logo-secondary" data-i18n="calculationServer">Calculation Server</div>
         </div>
     </a>
@@ -61,7 +79,7 @@
             aria-controls="local-ai"><i class="bi bi-stars" aria-hidden="true"></i> AI</button>
         <button id="portSettingsBtn" class="acas-fancy-button" type="button"
             aria-haspopup="dialog" aria-controls="portSettingsDialog" data-i18n-label="settings" data-i18n-title="settings">
-            <i class="bi bi-gear-fill" aria-hidden="true"></i>
+            <i class="bi bi-gear-fill" aria-hidden="true"></i><span data-i18n="settings">Settings</span>
         </button>
     </div>
 </header>
@@ -89,11 +107,12 @@
     </button>
 </div>
 <div id="consoles-container"></div>
-<dialog id="portSettingsDialog" class="prompt-dialog server-settings" aria-labelledby="serverSettingsTitle">
+<dialog id="portSettingsDialog" class="prompt-dialog server-settings settings-panel" aria-labelledby="serverSettingsTitle">
     <div class="server-settings-header">
         <h2 id="serverSettingsTitle" data-i18n="settings">Settings</h2>
-        <button id="portSettingsCancel" class="acas-fancy-button" type="button" data-i18n-label="close" title="Close" data-i18n-title="close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <button id="portSettingsCancel" class="settings-close" type="button" data-i18n-label="close" title="Close" data-i18n-title="close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
     </div>
+<div class="settings-scroll">
     <div class="server-settings-row">
             <label for="server-language" data-i18n="language">Language</label>
             <select id="server-language">
@@ -161,6 +180,36 @@
         </div>
         <input id="server-gpu-acceleration" type="checkbox" aria-describedby="server-gpu-hint" disabled>
     </div>
+    <div class="server-settings-row server-gpu-row">
+        <div class="server-gpu-copy">
+            <label for="server-overlay-dither" data-i18n="overlayDither">Solid drawing pixels</label>
+            <p id="server-overlay-dither-hint" class="port-settings-hint server-gpu-hint" data-i18n="overlayDitherHint">Try this if desktop arrows look dim. Drawings use tiny solid dots instead of see-through pixels. Applies right away.</p>
+        </div>
+        <input id="server-overlay-dither" type="checkbox" aria-describedby="server-overlay-dither-hint" disabled>
+    </div>
+    <div class="server-settings-row server-gpu-row">
+        <div class="server-gpu-copy">
+            <label for="server-independence" data-i18n="independenceMode">Independence mode</label>
+            <p id="server-independence-hint" class="port-settings-hint server-gpu-hint" data-i18n="independenceHint">Reads the board from your screen and draws engine moves by itself. The GUI connection is turned off.</p>
+        </div>
+        <input id="server-independence" type="checkbox" aria-describedby="server-independence-hint" disabled>
+    </div>
+    <div class="server-settings-row">
+        <label for="serverBackgroundPick" data-i18n="backgroundImage">Custom Background Image</label>
+        <div class="file-control">
+            <button id="serverBackgroundPick" class="acas-fancy-button" type="button"></button>
+            <button id="serverBackgroundClear" class="acas-fancy-button" type="button" data-i18n-label="remove" data-i18n-title="remove" hidden><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <input id="serverBackgroundFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+    </div>
+    <div class="server-settings-row" data-background-setting>
+        <label for="serverBackgroundBlur" data-i18n="backgroundBlur">Image Blur</label>
+        <input id="serverBackgroundBlur" type="range" min="0" max="40" step="1">
+    </div>
+    <div class="server-settings-row" data-background-setting>
+        <label for="serverBackgroundDim" data-i18n="backgroundDim">Image Dimness</label>
+        <input id="serverBackgroundDim" type="range" min="0" max="100" step="1">
+    </div>
     <form id="portSettingsForm" class="server-port-settings">
         <div class="server-settings-row server-port-row">
             <label for="serverPortInput" data-i18n="localPort">Local server port</label>
@@ -172,6 +221,7 @@
         <button id="openCredits" class="acas-fancy-button" type="button" aria-haspopup="dialog" aria-controls="serverCredits"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="credits">Credits &amp; licences</span></button>
         <button id="clearBtn" class="acas-fancy-button" type="button"><i class="bi bi-x-lg" aria-hidden="true"></i> <span data-i18n="clearCache">Clear cache</span></button>
     </div>
+</div>
 </dialog>
 <dialog id="serverCredits" class="prompt-dialog server-settings server-credits" aria-labelledby="creditsTitle">
     <div class="server-settings-header">
@@ -182,6 +232,224 @@
     <p id="creditsStatus" class="port-settings-hint" role="status" aria-live="polite" hidden></p>
     <button id="creditsRetry" class="acas-fancy-button" type="button" data-i18n="retry" hidden>Try again</button>
     <div id="creditsList" class="credits-list"></div>
+</dialog>
+<dialog id="engineSettingsDialog" class="prompt-dialog server-settings settings-panel engine-settings" aria-labelledby="engineSettingsTitle">
+    <div class="server-settings-header">
+        <h2 id="engineSettingsTitle" data-i18n="engineSettings">Engine settings</h2>
+        <button id="engineSettingsClose" class="settings-close" type="button" data-i18n-label="close" title="Close" data-i18n-title="close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+<div class="settings-scroll">
+    <div class="server-settings-row">
+        <label for="engineSettingsUse" data-i18n="useEngine">Use for suggestions</label>
+        <input id="engineSettingsUse" type="checkbox">
+    </div>
+    <div class="server-settings-row" data-requires="onlyTop">
+        <label for="engineSettingsOnlyTop" data-i18n="onlyTopMoves">Only top moves</label>
+        <input id="engineSettingsOnlyTop" type="checkbox" data-flag="onlyTopMoves">
+    </div>
+    <div class="server-settings-row" data-requires="preferBook">
+        <label for="engineSettingsPreferBook" data-i18n="preferBook">Prefer book</label>
+        <input id="engineSettingsPreferBook" type="checkbox" data-flag="preferBook">
+    </div>
+    <div class="server-settings-row" data-requires="habits">
+        <label for="engineSettingsHabits" data-i18n="followHabits">Follow personality habits</label>
+        <input id="engineSettingsHabits" type="checkbox" data-flag="habits">
+    </div>
+    <div class="server-settings-row" data-requires="weights">
+        <label for="engineSettingsDetailed" data-i18n="alternativeTypes">Choose alternative types</label>
+        <input id="engineSettingsDetailed" type="checkbox">
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsColor-best" data-i18n="colorBest">Primary Move Color</label>
+        <input id="engineSettingsColor-best" type="color" data-color="best">
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsColor-secondary" data-i18n="colorSecondary">Secondary Move Color</label>
+        <input id="engineSettingsColor-secondary" type="color" data-color="secondary">
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsColor-mistake" data-i18n="colorMistake">Mistake Color</label>
+        <input id="engineSettingsColor-mistake" type="color" data-color="mistake">
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsColor-blunder" data-i18n="colorBlunder">Blunder Color</label>
+        <input id="engineSettingsColor-blunder" type="color" data-color="blunder">
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsColor-miss" data-i18n="colorMiss">Miss Color</label>
+        <input id="engineSettingsColor-miss" type="color" data-color="miss">
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsColor-opponent" data-i18n="colorOpponent">Opponent Arrow Color</label>
+        <input id="engineSettingsColor-opponent" type="color" data-color="opponent">
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsColor-book" data-i18n="colorBook">Book Move Color</label>
+        <input id="engineSettingsColor-book" type="color" data-color="book">
+    </div>
+    <div class="server-settings-row">
+        <span data-i18n="openingBook">Opening book</span>
+        <div class="file-control">
+            <button class="acas-fancy-button" type="button" data-file="book"></button>
+            <button class="acas-fancy-button" type="button" data-clear-file="book" data-i18n-label="remove" data-i18n-title="remove"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+    </div>
+    <div class="server-settings-row" data-requires="personality">
+        <span data-i18n="personalityBook">Personality</span>
+        <div class="file-control">
+            <button class="acas-fancy-button" type="button" data-file="personality"></button>
+            <button class="acas-fancy-button" type="button" data-clear-file="personality" data-i18n-label="remove" data-i18n-title="remove"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+    </div>
+    <p class="port-settings-hint personality-build-hint"><a class="external" href="https://acaschess.com/tools/booksmith/personality/" target="_blank" rel="noopener" data-i18n="buildPersonality">Build or test personalities (.pbin)</a></p>
+    <div class="server-settings-row">
+        <label for="engineSettingsMode" data-i18n="searchMode">Search mode</label>
+        <select id="engineSettingsMode">
+            <option value="standard" data-i18n="searchStandard">Depth or nodes</option>
+            <option value="movetime" data-i18n="searchMovetime">Move time</option>
+            <option value="infinite" data-i18n="searchInfinite">Infinite</option>
+        </select>
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsFunnel" data-i18n="funneling">Funneling</label>
+        <select id="engineSettingsFunnel">
+            <option value="off" data-i18n="funnelOff">Off</option>
+            <option value="books" data-i18n="funnelBooks">Books</option>
+            <option value="all" data-i18n="funnelAll">All</option>
+        </select>
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsDetail" data-i18n="moveDetail">Move detail</label>
+        <select id="engineSettingsDetail">
+            <option value="full" data-i18n="hintFull">Full move</option>
+            <option value="piece" data-i18n="hintPiece">Piece only</option>
+            <option value="destination" data-i18n="hintDestination">Destination only</option>
+            <option value="captures" data-i18n="hintCaptures">Captures only</option>
+            <option value="movement" data-i18n="hintMovement">Non-captures only</option>
+            <option value="captures-destination" data-i18n="hintCapturesDestination">Captures only, destination only</option>
+            <option value="movement-destination" data-i18n="hintMovementDestination">Non-captures only, destination only</option>
+            <option value="captures-piece" data-i18n="hintCapturesPiece">Captures only, piece only</option>
+            <option value="movement-piece" data-i18n="hintMovementPiece">Non-captures only, piece only</option>
+        </select>
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsOpacity" data-i18n="arrowOpacity">Arrow opacity</label>
+        <input id="engineSettingsOpacity" type="range" min="1" max="100" step="1" data-setting="opacity">
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsSuggestions" data-i18n="suggestionCount">Suggested moves</label>
+        <input id="engineSettingsSuggestions" type="number" min="1" max="10" step="1" data-setting="suggestions">
+    </div>
+    <div class="server-settings-row" data-requires="depth">
+        <label for="engineSettingsDepth" data-i18n="searchDepth">Depth</label>
+        <input id="engineSettingsDepth" type="number" min="1" max="500" step="1" data-setting="depth">
+    </div>
+    <div class="server-settings-row" data-requires="nodes">
+        <label for="engineSettingsNodes" data-i18n="searchNodes">Nodes (0 uses depth)</label>
+        <input id="engineSettingsNodes" type="number" min="0" max="99999999" step="1" data-setting="nodes">
+    </div>
+    <div class="server-settings-row" data-requires="movetime">
+        <label for="engineSettingsMovetime" data-i18n="searchMovetimeMs">Move time (ms)</label>
+        <input id="engineSettingsMovetime" type="number" min="1" max="100000" step="1" data-setting="movetime">
+    </div>
+    <div class="engine-weights" data-requires="weights">
+            <label><span data-i18n="weightBest">Best</span><input type="number" min="0" max="100" step="1" data-weight="best"></label>
+            <label data-weight-mode="simple"><span data-i18n="weightAlternative">Alternative</span><input type="number" min="0" max="100" step="1" data-weight="alternative"></label>
+            <label data-weight-mode="detailed"><span data-i18n="weightSecondary">Secondary</span><input type="number" min="0" max="100" step="1" data-weight="secondary"></label>
+            <label data-weight-mode="detailed"><span data-i18n="weightMistake">Mistake</span><input type="number" min="0" max="100" step="1" data-weight="mistake"></label>
+            <label data-weight-mode="detailed"><span data-i18n="weightBlunder">Blunder</span><input type="number" min="0" max="100" step="1" data-weight="blunder"></label>
+            <label data-weight-mode="detailed"><span data-i18n="weightMiss">Miss</span><input type="number" min="0" max="100" step="1" data-weight="miss"></label>
+            <label data-weight-mode="detailed"><span data-i18n="weightOther">Other</span><input type="number" min="0" max="100" step="1" data-weight="other"></label>
+    </div>
+    <details class="engine-settings-section">
+        <summary data-i18n="visionSettings">Board vision</summary>
+        <div class="server-settings-row"><label for="ind-renderOnExternalSite" data-i18n="renderOnExternalSite">Render on external site</label><input id="ind-renderOnExternalSite" type="checkbox" data-flag="renderOnExternalSite"></div>
+        <div class="server-settings-row"><label for="ind-renderSquareAsDots" data-i18n="renderSquareAsDots">Use centered dots</label><input id="ind-renderSquareAsDots" type="checkbox" data-flag="renderSquareAsDots"></div>
+        <div class="server-settings-row"><label for="ind-renderSquarePlayer" data-i18n="renderSquarePlayer">Own piece vision</label><input id="ind-renderSquarePlayer" type="checkbox" data-flag="renderSquarePlayer"></div>
+        <div class="server-settings-row"><label for="ind-renderSquareEnemy" data-i18n="renderSquareEnemy">Enemy piece vision</label><input id="ind-renderSquareEnemy" type="checkbox" data-flag="renderSquareEnemy"></div>
+        <div class="server-settings-row"><label for="ind-renderSquareContested" data-i18n="renderSquareContested">Contested squares</label><input id="ind-renderSquareContested" type="checkbox" data-flag="renderSquareContested"></div>
+        <div class="server-settings-row"><label for="ind-renderSquareSafe" data-i18n="renderSquareSafe">Unwatched squares</label><input id="ind-renderSquareSafe" type="checkbox" data-flag="renderSquareSafe"></div>
+        <div class="server-settings-row"><label for="ind-enableEveryPieceEvals" data-i18n="enableEveryPieceEvals">Evaluate every piece</label><input id="ind-enableEveryPieceEvals" type="checkbox" data-flag="enableEveryPieceEvals"></div>
+        <div class="server-settings-row"><label for="ind-renderPiecePlayerCapture" data-i18n="renderPiecePlayerCapture">Own piece capture</label><input id="ind-renderPiecePlayerCapture" type="checkbox" data-flag="renderPiecePlayerCapture"></div>
+        <div class="server-settings-row"><label for="ind-renderPieceEnemyCapture" data-i18n="renderPieceEnemyCapture">Enemy piece capture</label><input id="ind-renderPieceEnemyCapture" type="checkbox" data-flag="renderPieceEnemyCapture"></div>
+        <div class="server-settings-row"><label for="ind-renderPieceLongRange" data-i18n="renderPieceLongRange">Diagonal vision</label><input id="ind-renderPieceLongRange" type="checkbox" data-flag="renderPieceLongRange"></div>
+        <div class="server-settings-row"><label for="ind-renderPieceLongRangeStraight" data-i18n="renderPieceLongRangeStraight">File and rank vision</label><input id="ind-renderPieceLongRangeStraight" type="checkbox" data-flag="renderPieceLongRangeStraight"></div>
+        <div class="server-settings-row"><label for="ind-renderKnightVision" data-i18n="renderKnightVision">Knight vision</label><input id="ind-renderKnightVision" type="checkbox" data-flag="renderKnightVision"></div>
+        <div class="server-settings-row">
+            <label for="ind-renderVisionSide" data-i18n="renderVisionSide">Vision overlay side</label>
+            <select id="ind-renderVisionSide" data-text-setting="renderVisionSide" data-default="both" required>
+                <option value="both" data-i18n="visionBoth">Both</option>
+                <option value="own" data-i18n="ownPieces">Own pieces</option>
+                <option value="enemy" data-i18n="enemyPieces">Opponent pieces</option>
+            </select>
+        </div>
+    </details>
+    <details class="engine-settings-section">
+        <summary data-i18n="filterPieces">Filter shown pieces</summary>
+        <div class="engine-piece-filters">
+            <fieldset>
+                <legend data-i18n="ownPieces">Own pieces</legend>
+                <label><span data-i18n="suggestPawn">Pawn</span><input type="checkbox" data-flag="suggestPawn"></label>
+                <label><span data-i18n="suggestKnight">Knight</span><input type="checkbox" data-flag="suggestKnight"></label>
+                <label><span data-i18n="suggestBishop">Bishop</span><input type="checkbox" data-flag="suggestBishop"></label>
+                <label><span data-i18n="suggestRook">Rook</span><input type="checkbox" data-flag="suggestRook"></label>
+                <label><span data-i18n="suggestQueen">Queen</span><input type="checkbox" data-flag="suggestQueen"></label>
+                <label><span data-i18n="suggestKing">King</span><input type="checkbox" data-flag="suggestKing"></label>
+                <label><span data-i18n="suggestOtherPieces">Other pieces</span><input type="checkbox" data-flag="suggestOtherPieces"></label>
+            </fieldset>
+            <fieldset>
+                <legend data-i18n="enemyPieces">Opponent pieces</legend>
+                <label><span data-i18n="suggestEnemyPawn">Pawn</span><input type="checkbox" data-flag="suggestEnemyPawn"></label>
+                <label><span data-i18n="suggestEnemyKnight">Knight</span><input type="checkbox" data-flag="suggestEnemyKnight"></label>
+                <label><span data-i18n="suggestEnemyBishop">Bishop</span><input type="checkbox" data-flag="suggestEnemyBishop"></label>
+                <label><span data-i18n="suggestEnemyRook">Rook</span><input type="checkbox" data-flag="suggestEnemyRook"></label>
+                <label><span data-i18n="suggestEnemyQueen">Queen</span><input type="checkbox" data-flag="suggestEnemyQueen"></label>
+                <label><span data-i18n="suggestEnemyKing">King</span><input type="checkbox" data-flag="suggestEnemyKing"></label>
+                <label><span data-i18n="suggestEnemyOtherPieces">Other pieces</span><input type="checkbox" data-flag="suggestEnemyOtherPieces"></label>
+            </fieldset>
+        </div>
+    </details>
+    <details class="engine-settings-section">
+        <summary data-i18n="moveSettings">Move suggestions</summary>
+        <div class="server-settings-row"><label for="ind-alwaysMyTurn" data-i18n="alwaysMyTurn">Always my turn</label><input id="ind-alwaysMyTurn" type="checkbox" data-flag="alwaysMyTurn"></div>
+        <div class="server-settings-row"><label for="ind-onlyCalculateOwnTurn" data-i18n="onlyCalculateOwnTurn">Only own turn</label><input id="ind-onlyCalculateOwnTurn" type="checkbox" data-flag="onlyCalculateOwnTurn"></div>
+        <div class="server-settings-row"><label for="ind-reverseSide" data-i18n="reverseSide">Reverse side</label><input id="ind-reverseSide" type="checkbox" data-flag="reverseSide"></div>
+        <div class="server-settings-row"><label for="ind-autoConceal" data-i18n="autoConceal">Auto conceal (ms)</label><input id="ind-autoConceal" type="number" min="0" max="3600000" step="1" data-setting="autoConceal"></div>
+        <div class="server-settings-row"><label for="ind-onlyShowWarningMoves" data-i18n="onlyShowWarningMoves">Only warning moves</label><input id="ind-onlyShowWarningMoves" type="checkbox" data-flag="onlyShowWarningMoves"></div>
+        <div class="server-settings-row"><label for="ind-markMistakeMoves" data-i18n="markMistakeMoves">Mistakes</label><input id="ind-markMistakeMoves" type="checkbox" data-flag="markMistakeMoves"></div>
+        <div class="server-settings-row"><label for="ind-markBlunderMoves" data-i18n="markBlunderMoves">Blunders</label><input id="ind-markBlunderMoves" type="checkbox" data-flag="markBlunderMoves"></div>
+        <div class="server-settings-row"><label for="ind-markMissMoves" data-i18n="markMissMoves">Misses</label><input id="ind-markMissMoves" type="checkbox" data-flag="markMissMoves"></div>
+        <div class="server-settings-row"><label for="ind-moveAsFilledSquares" data-i18n="moveAsFilledSquares">Use colored squares</label><input id="ind-moveAsFilledSquares" type="checkbox" data-flag="moveAsFilledSquares"></div>
+    </details>
+    <details class="engine-settings-section" id="engineSettingsWebhook">
+        <summary>Discord <span data-i18n="webhookMessages">Messages</span></summary>
+        <div class="server-settings-row"><label for="ind-webhookEnabled" data-i18n="webhookEnabled">Enabled</label><input id="ind-webhookEnabled" type="checkbox" data-flag="webhookEnabled"></div>
+        <div class="server-settings-row engine-settings-text"><label for="ind-webhookUrl" data-i18n="webhookUrl">Discord webhook URL</label><input id="ind-webhookUrl" type="url" autocomplete="off" spellcheck="false" data-text-setting="webhookUrl"></div>
+        <div class="server-settings-row engine-settings-text"><label for="ind-webhookMessageTemplate" data-i18n="webhookMessageTemplate">Message template</label><textarea id="ind-webhookMessageTemplate" rows="3" maxlength="2000" spellcheck="false" data-text-setting="webhookMessageTemplate" data-default="{engine}: {bestMove}&#10;{fen}" aria-describedby="engineSettingsWebhookVariables"></textarea></div>
+        <p id="engineSettingsWebhookVariables" class="port-settings-hint webhook-variables"><span data-i18n="webhookVariables">Available variables</span>: <code>{engine} {bestMove} {fen} {observedFen} {turn} {playerColor} {variant} {depth} {nodes} {nps} {time} {cp} {mate} {pv} {event} {concealed} {turnAssumed} {timestamp} {rawUci} {source}</code><br><code>source = appServer</code></p>
+        <div class="server-settings-row"><label for="ind-webhookIncludeBoard" data-i18n="webhookIncludeBoardText">Include board</label><input id="ind-webhookIncludeBoard" type="checkbox" data-flag="webhookIncludeBoard"></div>
+        <p class="port-settings-hint" data-i18n="webhookBoardPrivacy">FEN → text only. No screen pixels.</p>
+        <div class="server-settings-row engine-settings-text"><label for="ind-webhookAvatar" data-i18n="webhookAvatar">Avatar URL</label><input id="ind-webhookAvatar" type="url" autocomplete="off" spellcheck="false" data-text-setting="webhookAvatar"></div>
+        <div class="server-settings-row"><label for="ind-webhookInterval" data-i18n="webhookInterval">Interval (ms)</label><input id="ind-webhookInterval" type="number" min="1000" max="3600000" step="1" data-setting="webhookInterval"></div>
+        <div class="server-settings-actions"><button id="engineSettingsTestWebhook" class="acas-fancy-button" type="button" data-i18n="webhookTest">Test message</button></div>
+        <p id="engineSettingsWebhookStatus" class="port-settings-hint" role="status" aria-live="polite"></p>
+    </details>
+    <h3 class="engine-settings-subtitle" data-i18n="shortcuts">Shortcuts</h3>
+    <div class="server-settings-row">
+        <span data-i18n="hideShortcut">Hide</span>
+        <button class="acas-fancy-button shortcut-key" type="button" data-shortcut="concealAssistance"></button>
+    </div>
+    <div class="server-settings-row">
+        <span data-i18n="restartShortcut">Restart</span>
+        <button class="acas-fancy-button shortcut-key" type="button" data-shortcut="instanceRestart"></button>
+    </div>
+    <h3 class="engine-settings-subtitle" data-i18n="engineOptions">Engine options</h3>
+    <p id="engineOptionsStatus" class="port-settings-hint" role="status" aria-live="polite"></p>
+    <div id="engineOptionsList" class="engine-options-list"></div>
+    <div class="server-settings-actions">
+        <button id="engineSettingsReset" class="acas-fancy-button" type="button" disabled><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> <span data-i18n="resetEngineSettings">Reset settings</span></button>
+    </div>
+</div>
 </dialog>
 <dialog id="local-ai" class="prompt-dialog local-ai" aria-labelledby="ai-title">
     <div class="ai-dialog-header">
@@ -215,15 +483,21 @@
     </details>
 </dialog>
 
+<div id="independent-hidden-notice" popover="manual" role="status" aria-live="polite">
+    <p><span></span></p>
+</div>
 <div id="acas-toast-container"></div>
 <script src="./libs/acasToast.js"></script>
 <script src="./libs/acasPrompt.js"></script>
 
 <script src="./js/i18n.js"></script>
+<script src="./js/terms.js"></script>
 <script src="./js/utils.js"></script>
 <script src="./js/console.js"></script>
 <script src="./elementDeclarations.js"></script>
 <script src="./index.js"></script>
+<script src="./js/independence.js"></script>
+<script src="./js/background.js"></script>
 <script src="./js/panelResize.js"></script>
 <script src="./js/localAI.js"></script>
 <script src="./js/credits.js"></script>

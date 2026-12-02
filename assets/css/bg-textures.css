@@ -641,8 +641,15 @@
     filter: blur(var(--custom-background-blur, 0px));
 }
 
+.custom-background-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / var(--custom-background-dim, 0));
+}
+
 .background-texture-preview > .custom-image-texture {
-    filter: blur(var(--custom-background-blur, 0px));
+    filter: blur(var(--custom-background-blur, 0px)) brightness(calc(1 - var(--custom-background-dim, 0)));
 }
 
 .background-texture-setting > .floaty-wrapper {

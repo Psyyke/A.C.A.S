@@ -35,7 +35,30 @@ contextBridge.exposeInMainWorld('serverAPI', {
 	getPort: () => ipcRenderer.invoke('getServerPort'),
 	setPort: port => ipcRenderer.invoke('setServerPort', port),
 	getHardwareAcceleration: () => ipcRenderer.invoke('getHardwareAcceleration'),
-	setHardwareAcceleration: enabled => ipcRenderer.invoke('setHardwareAcceleration', enabled)
+	setHardwareAcceleration: enabled => ipcRenderer.invoke('setHardwareAcceleration', enabled),
+	getOverlayDither: () => ipcRenderer.invoke('getOverlayDither'),
+	setOverlayDither: enabled => ipcRenderer.invoke('setOverlayDither', enabled)
+});
+
+contextBridge.exposeInMainWorld('independentAPI', {
+	getMode: () => ipcRenderer.invoke('getIndependenceMode'),
+	setMode: enabled => ipcRenderer.invoke('setIndependenceMode', enabled),
+	getEngine: () => ipcRenderer.invoke('getIndependentEngine'),
+	selectEngine: engineId => ipcRenderer.invoke('selectIndependentEngine', engineId),
+	getSettings: engineId => ipcRenderer.invoke('getIndependentSettings', engineId),
+	setSettings: (engineId, settings) => ipcRenderer.invoke('setIndependentSettings', engineId, settings),
+	resetSettings: engineId => ipcRenderer.invoke('resetIndependentSettings', engineId),
+	testWebhook: engineId => ipcRenderer.invoke('testIndependentWebhook', engineId),
+	getTranslations: language => ipcRenderer.invoke('getIndependentTranslations', language),
+	getOptions: engineId => ipcRenderer.invoke('getIndependentOptions', engineId),
+	setOption: (engineId, name, value) => ipcRenderer.invoke('setIndependentOption', engineId, name, value),
+	release: engineId => ipcRenderer.invoke('releaseIndependentEngine', engineId),
+	pickFile: (engineId, kind) => ipcRenderer.invoke('pickIndependentFile', engineId, kind),
+	clearFile: (engineId, kind) => ipcRenderer.invoke('clearIndependentFile', engineId, kind),
+	getShortcuts: () => ipcRenderer.invoke('getIndependentShortcuts'),
+	getHidden: () => ipcRenderer.invoke('getIndependentHidden'),
+	onVisibility: callback => ipcRenderer.on('independentVisibility', (_event, state) => callback(state)),
+	setShortcuts: shortcuts => ipcRenderer.invoke('setIndependentShortcuts', shortcuts)
 });
 
 contextBridge.exposeInMainWorld('fileAPI', {
@@ -51,6 +74,10 @@ contextBridge.exposeInMainWorld('toastAPI', {
 });
 
 contextBridge.exposeInMainWorld('electronAPI', {
+	ready: () => ipcRenderer.invoke('serverUIReady'),
+	getTermsAccepted: () => ipcRenderer.invoke('getTermsAccepted'),
+	acceptTerms: () => ipcRenderer.invoke('acceptTerms'),
+	declineTerms: () => ipcRenderer.invoke('declineTerms'),
 	getVersion: () => ipcRenderer.invoke('getAppVersion'),
 	getCredits: () => ipcRenderer.invoke('getCredits'),
 	openChromiumNotices: () => ipcRenderer.invoke('openChromiumNotices'),

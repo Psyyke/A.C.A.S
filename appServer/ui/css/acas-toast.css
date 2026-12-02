@@ -8,24 +8,67 @@
     inset: 16px 0 auto 0;
     margin: 0;
     padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
     color: inherit;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    justify-items: center;
+    align-items: start;
     z-index: 9999999999;
     pointer-events: none;
+    perspective: var(--stack-perspective, 600px);
+    perspective-origin: 50% 0;
 }
+/* Every toast shares one grid cell and is moved with translate, so the fade keyframes keep using transform. */
+.acas-toast {
+    grid-area: 1 / 1;
+    transform-origin: top center;
+    translate: 0 var(--stack-y, 0) var(--stack-z, 0);
+    scale: var(--stack-scale, 1);
+    rotate: x calc(min(var(--stack-depth, 0), 1) * -14deg);
+    transition: translate 0.22s ease 0.15s, scale 0.22s ease 0.15s, rotate 0.22s ease 0.15s, opacity 0.22s ease 0.15s,
+        box-shadow 0.22s ease 0.15s;
+}
+/* Collapsed cards behind the newest one fade under a plain surface, each a little darker the deeper it sits.
+   Only this overlay's opacity changes, so cards never flash while moving in or out of the stack. */
+.acas-toast::after {
+    --stack-shade: calc(40 - var(--stack-depth, 0) * 9);
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgb(var(--stack-shade) var(--stack-shade) var(--stack-shade));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(16% - var(--stack-depth, 0) * 4%));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease 0.15s;
+}
+#acas-toast-container:not(:hover) .acas-toast.stacked::after { opacity: 1; }
+#acas-toast-container:not(:hover) .acas-toast.stacked { box-shadow: 0 4px 8px rgb(0 0 0 / 45%); }
+.acas-toast.buried { opacity: 0; pointer-events: none; }
+/* Cards behind the newest one just fade from their current opacity. The normal fadeout restarts at full
+   opacity and slides up, which flashed hidden cards and pushed them out above the front toast. */
+.acas-toast.stacked.leaving { animation: stackfadeout 0.3s ease forwards !important; pointer-events: none; }
+#acas-toast-container:hover .acas-toast {
+    translate: 0 var(--stack-expanded-y, 0) 0;
+    scale: 1;
+    rotate: x 0deg;
+    transition-delay: 0s;
+}
+#acas-toast-container:hover .acas-toast:not(.leaving) { opacity: 1; pointer-events: all; }
+#acas-toast-container:hover .acas-toast::after { transition-delay: 0s; }
 .acas-toast {
     min-width: min(250px, 90vw);
     max-width: 90vw;
     color: #000;
     z-index: 9999999999;
     width: fit-content;
-    margin-bottom: 5px;
     display: flex;
     flex-direction: column;
     position: relative;
     overflow: hidden;
+    border-radius: 6px;
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
     pointer-events: all;
@@ -38,6 +81,7 @@
     padding: 10px 10px 10px 0;
     background: linear-gradient(to bottom right, rgb(20 20 20), rgb(0 0 0));
     border: 1px solid #2f2f2f;
+    border-radius: 6px;
 }
 .acas-toast-bottom-container {
     height: 6px;
@@ -64,6 +108,7 @@
     position: absolute;
     top: 0;
     bottom: 6px;
+    border-radius: 6px 0 0 6px;
     font-size: var(--server-body-text);
     font-stretch: semi-expanded;
     font-weight: 800;
@@ -114,43 +159,20 @@
 .acas-toast-instance {
     background-color: #a3a3a3;
 }
+/* Entry only defines where it starts and exit only where it ends, so both blend with the card's real
+   state. A hidden card behind the stack stays hidden instead of flashing to full opacity. */
 @-webkit-keyframes fadein {
-    from {
-        transform: translateY(-20px);
-        opacity: 0;
-   }
-    to {
-        transform: translateY(0);
-        opacity: 1;
-   }
+    from { transform: translateY(-20px); opacity: 0; }
 }
 @keyframes fadein {
-    from {
-        transform: translateY(-20px);
-        opacity: 0;
-   }
-    to {
-        transform: translateY(0);
-        opacity: 1;
-   }
+    from { transform: translateY(-20px); opacity: 0; }
+}
+@keyframes stackfadeout {
+    to { opacity: 0; }
 }
 @-webkit-keyframes fadeout {
-    from {
-        transform: translateY(0);
-        opacity: 1;
-   }
-    to {
-        transform: translateY(-20px);
-        opacity: 0;
-   }
+    to { transform: translateY(-20px); opacity: 0; }
 }
 @keyframes fadeout {
-    from {
-        transform: translateY(0);
-        opacity: 1;
-   }
-    to {
-        transform: translateY(-20px);
-        opacity: 0;
-   }
+    to { transform: translateY(-20px); opacity: 0; }
 }

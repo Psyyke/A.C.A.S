@@ -51,10 +51,12 @@ const IS_EXTERNAL_ENGINE_SETTING_ACTIVE = (() => {
 
 const FI_NUMBER_FORMATTER = new Intl.NumberFormat('fi-FI');
 const ACTIVE_INPUT_LISTENERS = [];
+const SERVER_INPUT_ACTIONS = new Set();
+const INPUT_ACTION_TIMES = new Map();
 
 const POLY_OPENING_BOOKS = new Map();
 
-const USERSCRIPT_MIN_VERSION = '2.6.0';
+const USERSCRIPT_MIN_VERSION = '2.6.1';
 
 let TRANS_OBJ = null; // set by translationProcessor.js
 let FULL_TRANS_OBJ = null; // set by translationProcessor.js
@@ -80,7 +82,9 @@ function FORCE_CLOSE_ALL_INSTANCES() {
     LAST_FORCE_CLOSE_TIME = now;
 
     window.AcasInstances.forEach(iObj => {
-        if(iObj.instance && typeof iObj.instance.close === "function") {
+        if(iObj.instance?.CommLink?.session?.restart) {
+            iObj.instance.CommLink.session.restart();
+        } else if(iObj.instance && typeof iObj.instance.close === "function") {
             iObj.instance.close();
         }
     });
@@ -209,6 +213,20 @@ async function TOGGLE_CONCEAL_ASSISTANCE() {
     return SET_CONCEAL_ASSISTANCE(!currentState);
 }
 
+function HANDLE_INPUT_ACTION(listenerType, source = 'local', event = null) {
+    if(source !== 'server' && SERVER_INPUT_ACTIONS.has(listenerType)) return;
+    if(source === 'server' && !SERVER_INPUT_ACTIONS.has(listenerType)) return;
+    const callback = ACTIVE_INPUT_LISTENERS.find(listener => listener.listenerType === listenerType)?.callback
+        || (listenerType === 'instanceRestart' ? FORCE_CLOSE_ALL_INSTANCES
+            : listenerType === 'concealAssistance' ? TOGGLE_CONCEAL_ASSISTANCE : null);
+    if(!callback) return;
+    const now = performance.now();
+    if(now - (INPUT_ACTION_TIMES.get(listenerType) ?? -Infinity) < 500) return;
+    INPUT_ACTION_TIMES.set(listenerType, now);
+    try { Promise.resolve(callback(event)).catch(error => console.error('[Input action]', error)); }
+    catch(error) { console.error('[Input action]', error); }
+}
+
 function CREATE_INPUT_LISTENER(listenerType, targetValue, callback) {
     if(typeof listenerType !== 'string' || typeof targetValue !== 'string' || !callback) return;
     
@@ -234,9 +252,9 @@ function CREATE_INPUT_LISTENER(listenerType, targetValue, callback) {
     };
 
     addListener('keydown', (e) => {
-        if(!targetValue.startsWith("Interact") && e.code === targetValue
+        if(!e.repeat && !targetValue.startsWith("Interact") && e.code === targetValue
             && !e.composedPath().some(node => node?.isContentEditable || node?.matches?.('input, textarea, select')))
-            callback(e);
+            HANDLE_INPUT_ACTION(listenerType, 'local', e);
     });
 
     const startPress = (e) => {
@@ -245,14 +263,14 @@ function CREATE_INPUT_LISTENER(listenerType, targetValue, callback) {
         const match = targetValue.match(/^InteractLongPress(\d+)$/);
 
         if(match) holdTimer = setTimeout(() => {
-            callback(e);
+            HANDLE_INPUT_ACTION(listenerType, 'local', e);
             holdTimer = null;
         }, parseInt(match[1], 10) * 1000);
 
         if(targetValue === "InteractDoubleClick" && e.type.startsWith("touch")) {
             const now = performance.now();
             if(now - lastTapTime < dblTapThreshold) {
-                callback(e);
+                HANDLE_INPUT_ACTION(listenerType, 'local', e);
                 lastTapTime = 0;
             }
             else lastTapTime = now;
@@ -269,7 +287,7 @@ function CREATE_INPUT_LISTENER(listenerType, targetValue, callback) {
     addListener('touchstart', startPress);
     addListener('touchend', endPress);
     addListener('dblclick', (e) => {
-        if(targetValue === "InteractDoubleClick") callback(e);
+        if(targetValue === "InteractDoubleClick") HANDLE_INPUT_ACTION(listenerType, 'local', e);
     });
 
     ACTIVE_INPUT_LISTENERS.push({
@@ -278,6 +296,7 @@ function CREATE_INPUT_LISTENER(listenerType, targetValue, callback) {
         callback,
         listeners
     });
+    document.dispatchEvent(new Event('acas-input-listeners-changed'));
 }
 
 function GET_EXTERNAL_PARAM_DB_KEY(engineId) {
@@ -619,7 +638,12 @@ function GET_BOARD_DIMENSIONS_FROM_FEN(fenStr) {
 
 // Starts from the first recorded position, because A.C.A.S often joins a game after it has begun.
 // Returns null when the recorded moves cannot be legally replayed.
-function GET_PGN_FROM_STATE_HISTORY(gameStateHistory) {
+function GET_PGN_FROM_STATE_HISTORY(gameStateHistory, { allowPartial = false } = {}) {
+    if(allowPartial) {
+        const gap = gameStateHistory.findLastIndex(state => state?.historyIncomplete);
+        if(gap >= 0) gameStateHistory = gameStateHistory.slice(gap).map((state, index) =>
+            index === 0 ? { ...state, historyIncomplete: false } : state);
+    }
     if(gameStateHistory.some(state => state?.historyIncomplete)) return null;
     const chess = new Chess();
     const initialFen = gameStateHistory[0]?.fen?.full;
@@ -1092,16 +1116,11 @@ function REVERSE_FEN_TURN(fen) {
 function PARSE_UCI_OPTION(line) {
     if(typeof line !== 'string') return null;
 
-    const prefix = 'option name ';
-
-    if(line.startsWith(prefix)) {
-        line = line.slice(prefix.length);
-    }
-
     if(line.length > 10000) {
         throw new Error("UCI option line too long");
     }
 
+    line = line.trim().replace(/^option\s+name\s+/i, '');
     const tokens = line.trim().split(/\s+/);
 
     if(tokens.length === 0) return null;
@@ -1162,6 +1181,7 @@ function PARSE_UCI_OPTION(line) {
         }
     }
 
+    if(type === 'string') def = /^.+?\s+type\s+string\s+default(?:\s+(.*))?$/i.exec(line)?.[1];
     if(type === 'check' && def === '<empty>') def = false;
     if(type === 'string' && def === '<empty>') def = '';
     if(type !== 'check' && (def === undefined || def === null)) def = '';

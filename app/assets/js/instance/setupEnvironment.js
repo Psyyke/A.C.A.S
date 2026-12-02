@@ -1,5 +1,6 @@
 import { acasInstanceContainer, settingsContainerElem } from '../gui/elementDeclarations.js';
 import { incrementUserUsageStat } from '../gui/stats.js';
+import { screenBoardText } from '../screenBoard/translations.js';
 
 export default async function setupEnvironment(startpos, dimensions, selectedProfile = null) {
     const profileVariables = selectedProfile ? this.pV[selectedProfile] : null;
@@ -163,7 +164,6 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
         const showFenBtn = acasInstanceElem.querySelector('.instance-fen-btn');
         const showPgnBtn = acasInstanceElem.querySelector('.instance-pgn-btn');
         const chessboardComponentsElem = acasInstanceElem.querySelector('.chessboard-components');
-
         showFenBtn.onclick = function() {
             instanceFenElem.classList.toggle('hidden');
 
@@ -191,7 +191,9 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
 
         this.activeVariant = FORMAT_VARIANT(variantText);
         instanceChessVariantElem.innerText = variantText;
-        instanceDomainElem.innerText = this.domain;
+        const displayDomain = this.domain === 'Screenshare' ? screenBoardText('name') : this.domain;
+        instanceDomainElem.innerText = displayDomain;
+        if(this.domain === 'Screenshare') instanceDomainElem.dir = typeof FULL_TRANS_OBJ === 'undefined' ? 'auto' : FULL_TRANS_OBJ?.textDirection ?? 'auto';
         instanceFenElem.innerText = fen;
 
         this.instanceElem = acasInstanceElem;
@@ -276,7 +278,10 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
 
             acasInstanceContainer.replaceChild(this.instanceElem, oldInstanceElem);
 
-            if(itemTitle) itemTitle.textContent = `${variant} (${this.domain})`;
+            if(itemTitle) {
+                itemTitle.textContent = `${variant} (${displayDomain})`;
+                if(this.domain === 'Screenshare') itemTitle.dir = instanceDomainElem.dir;
+            }
 
             if(instanceItem) {
                 instanceItem.ontouchstart = () => highlight.classList.remove('hidden');

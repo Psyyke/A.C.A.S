@@ -56,7 +56,6 @@
         .more-options { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgb(33 58 67 / 18%); }
         #status { overflow-wrap: anywhere; font-size: 16px; font-weight: 700; }
         #status[data-error="true"] { color: #9c2525; }
-        #local-notice { padding: 14px; background: #fff3cc; border: 1px solid #d9a830; border-radius: 5px; }
         @media (max-width: 768px) {
             .tool-panel { padding: 18px; }
         }
@@ -65,7 +64,6 @@
 </head>
 <body>
     <main class="tool-panel" aria-label="Game collection">
-            <p id="local-notice" hidden>Download this HTML file and open it from your device. Collection is disabled while this page is on a website.</p>
             <noscript><p>JavaScript is needed to collect games. The downloaded file runs everything locally.</p></noscript>
                 <form id="export-form">
                     <div class="fields">
@@ -90,13 +88,12 @@
                         <a id="save" class="tool-button install-button" hidden>Save games</a>
                     </div>
                 </form>
-                <p id="status" role="status" aria-live="polite">Open this downloaded file in your browser to begin.</p>
+                <p id="status" role="status" aria-live="polite">Choose a site and a public player username to begin.</p>
                 <p class="tool-note" id="export-help">Import the PGN into <a href="https://acaschess.com/tools/doppelmaia/" target="_blank" rel="noopener noreferrer">DoppelMaia</a> or <a href="https://acaschess.com/tools/booksmith/" target="_blank" rel="noopener noreferrer">BookSmith</a>. Public, completed games only. You can stop early and save what you have. The 100 MiB import limit covers all selected files. <a href="https://github.com/Psyyke/A.C.A.S" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     </main>
     <script>
     'use strict';
     const $ = selector => document.querySelector(selector);
-    const local = location.protocol === 'file:';
     const outputLimit = 100 * 1024 * 1024;
     let active, downloadUrl;
     const status = (message, error = false) => {
@@ -107,7 +104,7 @@
     const setBusy = busy => {
         $('#collect').classList.toggle('install-button', $('#save').hidden);
         for(const input of $('#export-form').querySelectorAll('input, select')) input.disabled = busy;
-        $('#collect').disabled = busy || !local;
+        $('#collect').disabled = busy;
         $('#cancel').hidden = !busy;
         $('#export-form').setAttribute('aria-busy', String(busy));
     };
@@ -288,7 +285,6 @@
     $('#export-form').addEventListener('submit', async event => {
         event.preventDefault();
         if(active) return;
-        if(!local) { status('Download this HTML file and open it locally before collecting games.', true); return; }
         if(!$('#export-form').reportValidity()) return;
         let run;
         try {
@@ -329,9 +325,8 @@
     $('#cancel').addEventListener('click', () => {
         if(active) { active.canceled = true; active.controller.abort(); }
     });
-    $('#local-notice').hidden = local;
     setBusy(false);
-    if(local) status('Ready. Choose a site and a public player username.');
+    status('Ready. Choose a site and a public player username.');
     </script>
 </body>
 </html>

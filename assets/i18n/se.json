@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Välj vad den här profilen samlar"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Läs skärmen med servern", "Låt den lokala servern hitta och läsa brädet utan skärmdelning i webbläsaren"],
         "advancedSearchMode": ["Sökläge","Välj sökgräns"],
         "advancedSearchMovetime": ["Motorns betänketid (ms)","Tid per drag"],
         "pipSharedBoard": ["Dela bräde", "Dela ett bräde med andra profiler"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Dölj automatiskt (ms)", "Dölj hjälpfunktionerna automatiskt efter denna tid"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Den lokala servern söker efter ett bräde...",
+            "serverReading": "Den lokala servern läser brädet.",
+            "serverUpdate": "Uppdatera den lokala servern för att läsa skärmen.",
+            "serverFailed": "Lokal skärmläsare: {error}",
+            "name": "Skärmdelning",
+            "title": "Dela en skärm, ett fönster eller en flik så läser A.C.A.S schackbrädet där",
+            "active": "Skärmdelning aktiv",
+            "stop": "Stoppa",
+            "captureFailed": "Det gick inte att starta skärmdelningen.",
+            "waitingEngine": "Väntar på motorn innan det delade brädet visas.",
+            "instanceFailed": "A.C.A.S kunde inte öppna en instans för den delade skärmen.",
+            "ended": "Skärmdelningen avslutades.",
+            "crashed": "Avläsningen av skärmen stoppades oväntat.",
+            "stopped": "Avläsningen av den delade skärmen stoppades.",
+            "setupFailed": "Det gick inte att börja läsa av skärmen.",
+            "started": "Läser av din skärm. Öppna ett schackbräde så visas det här.",
+            "overlayUpdate": "Uppdatera den lokala servern för att placera ritningar på den delade skärmen.",
+            "overlayLimit": "Gränsen för matchning av skärmbilder har nåtts.",
+            "overlayNoMatch": "Det delade brädet är dolt eller har ingen entydig matchning på skärmen.",
+            "overlayFailed": "Det går inte att matcha det delade brädet: {error}",
+            "screenPermission": "Tillåt skärminspelning för beräkningsservern i macOS-inställningarna.",
+            "noDisplays": "Inga bilder från bildskärmar är tillgängliga. Kontrollera behörigheterna för skärminspelning."
+        },
         "serverUpdate": {
             "title": "Servern behöver uppdateras",
             "message": "Uppdatera din lokala A.C.A.S-server till version {version} eller senare och starta sedan om den. Äldre versioner kanske inte fungerar rätt med den här appen.",
@@ -599,14 +624,14 @@
             "colors": "Färger",
             "colorsHint": "Tema och bräde",
             "closeColors": "Stäng färginställningar",
-            "customImage": "Egen bakgrundsbild", "blur": "Bildoskärpa",
+            "customImage": "Egen bakgrundsbild", "blur": "Bildoskärpa", "dim": "Bildmörkning",
             "imageHint": "PNG, JPEG, WebP, GIF eller AVIF, högst 10 MB. Sparas bara i den här webbläsaren, inte i exporterade inställningar.",
             "noImage": "Ingen bild vald", "chooseImage": "Välj bakgrundsbild", "removeImage": "Ta bort bild",
             "noBook": "Ingen bok inläst", "chooseBook": "Välj öppningsbok", "removeBook": "Ta bort öppningsbok",
             "loadingImage": "Läser in sparad bild…", "imageUnavailable": "Den sparade bilden är inte tillgänglig. Välj en bild igen.",
             "invalidImage": "Bilden kunde inte läsas.", "imageType": "Välj en PNG-, JPEG-, WebP-, GIF- eller AVIF-bild.", "imageSize": "Bilden får vara högst 10 MB.",
             "imageSaveFailed": "Bakgrundsbilden kunde inte sparas. Lagringen kan vara otillgänglig eller full.", "imageRemoveFailed": "Den sparade bakgrundsbilden kunde inte tas bort.",
-            "bookRemoveFailed": "Öppningsboken kunde inte tas bort.", "blurValue": "{value} pixlar",
+            "bookRemoveFailed": "Öppningsboken kunde inte tas bort.", "blurValue": "{value} pixlar", "dimValue": "{value} procent",
             "textures": {
                 "eclipse": "Solförmörkelse", "pulsar": "Pulsar", "supernova": "Supernova",
                 "black-hole": "Svart hål",

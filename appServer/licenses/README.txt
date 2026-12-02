@@ -10,6 +10,18 @@ UniversalBoardDrawer copy used by the screen overlay.
 
 Bundled components
 ------------------
+chess.js: BSD-2-Clause. Used for local desktop board recognition and legal
+move tracking. Its source header and complete licence notice are retained.
+https://github.com/jhlywa/chess.js
+
+Fairy-Stockfish WebAssembly 1.1.11: GPLv3. Bundled for optional independent
+piece-contribution evaluations. The distribution keeps its AUTHORS and
+Copying.txt files, with local wrapper changes identified in
+Fairy-Stockfish-NOTICE.txt. Before distributing an installer, provide the
+complete corresponding source and build instructions matching its exact WASM.
+The server's source folder alone does not establish that requirement.
+https://github.com/fairy-stockfish/fairy-stockfish.wasm
+
 Electron: MIT, with Chromium, Node.js, FFmpeg and other components under
 their own terms. Keep both Electron's licence and its complete generated
 Chromium notices. Consult those notices for component-specific terms,
@@ -19,6 +31,17 @@ https://github.com/electron/electron
 electron-store, ws and their production npm dependencies: the generated
 THIRD-PARTY-NOTICES.txt includes the installed versions and full upstream
 copyright, licence and NOTICE files, including nested dependencies.
+
+uiohook-napi: MIT, with libuiohook under LGPL-3.0-or-later.
+The libuiohook licence and copyright notice are included separately.
+Its exact source and native build files ship in
+source/appServer/node_modules/uiohook-napi/. To rebuild a modified copy,
+restore the server dependencies with npm ci, copy the modified native source
+into node_modules/uiohook-napi and run npm rebuild uiohook-napi --build-from-source.
+This needs node-gyp's native compiler prerequisites for the target platform.
+Then run npm start or rebuild the installer using the included build scripts.
+https://github.com/SnosMe/uiohook-napi
+https://github.com/kwhat/libuiohook
 
 Bootstrap Icons 1.10.5 (CSS and icon fonts): MIT.
 https://github.com/twbs/icons/tree/v1.10.5
@@ -76,8 +99,9 @@ terms for each exact CUDA release before redistribution or mirroring.
 https://docs.nvidia.com/cuda/eula/index.html
 
 User-selected chess engines, models, adapters and native runtimes are
-separate files with their own licences. No third-party engine binary or
-Pena LoRA is bundled here. Managed setup downloads the pinned public
+separate files with their own licences. Apart from the Fairy-Stockfish WASM
+evaluation worker, no third-party engine binary or Pena LoRA is bundled here.
+Managed setup downloads the pinned public
 base, adapter and runtime into the current user's app data.
 
 See LICENSING.md for the audit scope and remaining release checks.

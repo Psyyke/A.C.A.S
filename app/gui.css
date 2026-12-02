@@ -681,7 +681,8 @@ cg-container {
 #feedback-floaty:not(:has(input[data-key="learningMode"]:checked)) .move-feedback-settings > .custom-input[aria-disabled="true"],
 #feedback-floaty .feedback-display-settings .custom-input[aria-disabled="true"],
 #suggestion-mix-floaty .custom-input[aria-disabled="true"],
-#ghost-floaty .custom-input[aria-disabled="true"] {
+#ghost-floaty .custom-input[aria-disabled="true"],
+#acas-settings-container .custom-input[aria-disabled="true"]:has(input[data-key="displayMovesOnExternalSite"]) {
     filter: blur(2px);
     opacity: 0.5;
     pointer-events: none;
@@ -692,6 +693,7 @@ cg-container {
 }
 .instance-buttons {
     display: flex;
+    align-items: center;
     gap: 5px;
     margin-top: 3px;
 }
@@ -711,8 +713,9 @@ cg-container {
 .instance-buttons .acas-fancy-button:hover {
 	background-color: rgb(255 255 255 / 10%);
 }
-.instance-buttons .acas-fancy-button:active {
-	margin-top: 3px;
+.instance-header .acas-fancy-button:active {
+    border-bottom-width: 5px !important;
+    margin-top: 0 !important;
 }
 .instance-variant {
 	font-stretch: semi-expanded;
@@ -1636,7 +1639,15 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	grid-gap: 5px;
 	margin-bottom: 10px;
 }
-#see-supported-sites-btn {
+#no-instances-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+	margin-bottom: 30px;
+	max-width: 100%;
+}
+#see-supported-sites-btn, #screen-board-btn {
 	width: fit-content;
 	height: fit-content;
 	padding: 10px;
@@ -1647,25 +1658,72 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	background-color: rgb(255 255 255 / 10%);
 	cursor: pointer;
 	user-select: none;
-	margin-bottom: 30px;
 	border: 2px solid rgb(255 255 255 / 15%);
     font-weight: 500;
     max-width: 100%;
     box-sizing: border-box;
     text-align: center;
 }
+#screen-board-btn.hidden {
+	display: none;
+}
+#screen-board-btn.busy {
+	opacity: 0.6;
+	cursor: progress;
+}
 @media (max-width: 280px) {
-	#see-supported-sites-btn {
+	#see-supported-sites-btn, #screen-board-btn {
 		font-size: 13px;
 		padding: 8px;
 	}
 }
-#see-supported-sites-btn:hover {
+#see-supported-sites-btn:hover, #screen-board-btn:hover {
 	background-color: rgb(255 255 255 / 20%);
 	color: white;
 }
-#see-supported-sites-btn:active {
+#see-supported-sites-btn:active, #screen-board-btn:active {
 	margin-top: 3px;
+}
+#screen-board-status {
+	position: fixed;
+	left: 50%;
+	bottom: 16px;
+	transform: translateX(-50%);
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px 8px 14px;
+	border-radius: 999px;
+	font-size: 14px;
+	color: white;
+	background-color: rgb(20 20 24 / 85%);
+	border: 2px solid rgb(255 255 255 / 15%);
+	backdrop-filter: blur(6px);
+	user-select: none;
+    border-bottom-width: 5px;
+}
+#screen-board-status.hidden {
+	display: none;
+}
+#screen-board-status .screen-board-dot {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background-color: rgb(255 80 80);
+	animation: screen-board-pulse 1.6s ease-in-out infinite;
+}
+@keyframes screen-board-pulse {
+	50% { opacity: 0.35; }
+}
+#screen-board-status .screen-board-stop {
+	padding: 4px 10px;
+	border-radius: 999px;
+	cursor: pointer;
+	background-color: rgb(255 255 255 / 12%);
+}
+#screen-board-status .screen-board-stop:hover {
+	background-color: rgb(255 255 255 / 24%);
 }
 .chess-site-link {
 	width: fit-content;
@@ -2546,6 +2604,16 @@ input[disabled] {
 }
 .direct-ees-input {
 	text-transform: none !important;
+}
+#main-setting-panel #external-engine-dropdown .dynamic-param-input {
+    margin-inline: 10px;
+}
+#main-setting-panel #external-engine-dropdown .dynamic-param-input input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    field-sizing: fixed;
 }
 #external-engine-server-port {
     box-sizing: border-box;
@@ -4510,13 +4578,16 @@ input[type="number"]::-webkit-outer-spin-button {
 	font-weight: 400;
 	font-style: italic;
 }
+.floaty-note {
+    margin-inline: auto;
+    text-align: center;
+}
 #ghost-floaty {
     box-sizing: border-box;
     width: min(440px, calc(100vw - 32px));
 }
 #ghost-floaty .floaty-note {
-    margin: 0 5px 5px;
-    text-align: center;
+    margin: 0 auto 5px;
 }
 p[data-translation-experimental-warning],
 p[data-translation-remember-perfection],

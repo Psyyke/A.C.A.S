@@ -77,7 +77,7 @@ export async function probeEngine(filePath, { timeoutMs = 15000, signal } = {}) 
                 return;
             }
             buffer += chunk.toString('utf8');
-            const lines = buffer.split(/\r?\n/);
+            const lines = buffer.split(/\r\n|[\r\n]/);
             buffer = lines.pop();
             if(lines.some(line => line.trim() === 'uciok')) finish(true);
         });

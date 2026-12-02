@@ -1,6 +1,6 @@
 import { featureText } from '../misc/featureTranslations.js';
 
-export const MINIMUM_SERVER_VERSION = '1.2.1';
+export const MINIMUM_SERVER_VERSION = '1.3.0';
 let warned = false;
 
 export function serverNeedsUpdate(version) {
@@ -27,7 +27,7 @@ function translateWarning() {
     };
     for(const [key, fallback] of Object.entries(strings))
         dialog.querySelector(`[data-server-update="${key}"]`).textContent =
-            featureText('serverUpdate', key, fallback, { version: MINIMUM_SERVER_VERSION });
+            featureText('serverUpdate', key, fallback, { version: MINIMUM_SERVER_VERSION.split('.').slice(0, 2).join('.') });
 }
 
 document.addEventListener('acas-translations-updated', translateWarning);

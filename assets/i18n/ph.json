@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Piliin kung ano ang ibubunot ng profile na ito"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Basahin ang screen gamit ang server", "Hayaan ang lokal na server na hanapin at basahin ang board nang hindi nagbabahagi ng screen sa browser"],
         "advancedSearchMode": ["Mode ng paghahanap","Piliin ang limitasyon ng paghahanap"],
         "advancedSearchMovetime": ["Oras ng engine (ms)","Oras bawat tira"],
         "pipSharedBoard": ["Ibahagi ang board", "Gumamit ng iisang board kasama ang ibang profile"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Awtomatikong Itago (ms)", "Awtomatikong itago ang mga feature ng tulong pagkatapos ng oras na ito"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Naghahanap ng board ang lokal na server...",
+            "serverReading": "Binabasa ng lokal na server ang board.",
+            "serverUpdate": "I-update ang lokal na server para basahin ang screen.",
+            "serverFailed": "Lokal na screen reader: {error}",
+            "name": "Pagbabahagi ng screen",
+            "title": "Magbahagi ng screen, window o tab at babasahin ng A.C.A.S ang chessboard dito",
+            "active": "Aktibo ang pagbabahagi ng screen",
+            "stop": "Ihinto",
+            "captureFailed": "Hindi masimulan ang pagbabahagi ng screen.",
+            "waitingEngine": "Hinihintay ang makina bago ipakita ang ibinahaging chessboard.",
+            "instanceFailed": "Hindi makapagbukas ang A.C.A.S ng instance para sa ibinahaging screen.",
+            "ended": "Natapos ang pagbabahagi ng screen.",
+            "crashed": "Hindi inaasahang huminto ang pagbabasa ng screen.",
+            "stopped": "Itinigil ang pagbabasa ng ibinahaging screen.",
+            "setupFailed": "Hindi masimulan ang pagbabasa ng screen.",
+            "started": "Binabasa ang iyong screen. Magbukas ng chessboard at lalabas ito rito.",
+            "overlayUpdate": "I-update ang lokal na server upang maipuwesto ang mga guhit sa ibinahaging screen.",
+            "overlayLimit": "Naabot ang limitasyon sa pagtutugma ng mga kuha ng screen.",
+            "overlayNoMatch": "Nakatago ang ibinahaging chessboard o wala itong natatanging katugma sa screen.",
+            "overlayFailed": "Hindi maitugma ang ibinahaging chessboard: {error}",
+            "screenPermission": "Payagan ang pagrekord ng screen para sa server ng pagkalkula sa mga setting ng macOS.",
+            "noDisplays": "Walang makuhang larawan ng mga display. Tingnan ang mga pahintulot sa pagrekord ng screen."
+        },
         "serverUpdate": {
             "title": "Kailangang i-update ang server",
             "message": "I-update ang lokal mong A.C.A.S server sa bersyon {version} o mas bago, saka i-restart ito. Maaaring hindi gumana nang maayos ang mga lumang bersyon sa app na ito.",
@@ -599,14 +624,14 @@
             "colors": "Mga kulay",
             "colorsHint": "Tema at board",
             "closeColors": "Isara ang mga setting ng kulay",
-            "customImage": "Pasadyang larawan sa background", "blur": "Pagkalabo ng larawan",
+            "customImage": "Pasadyang larawan sa background", "blur": "Pagkalabo ng larawan", "dim": "Pagdilim ng larawan",
             "imageHint": "PNG, JPEG, WebP, GIF o AVIF, hanggang 10 MB. Sa browser na ito lang naka-save, hindi kasama sa na-export na mga setting.",
             "noImage": "Walang napiling larawan", "chooseImage": "Pumili ng larawan sa background", "removeImage": "Alisin ang larawan",
             "noBook": "Walang na-load na aklat", "chooseBook": "Pumili ng aklat ng mga pambungad", "removeBook": "Alisin ang aklat ng mga pambungad",
             "loadingImage": "Nilo-load ang naka-save na larawan…", "imageUnavailable": "Hindi magamit ang naka-save na larawan. Pumili ng larawan upang subukang muli.",
             "invalidImage": "Hindi mabasa ang larawang ito.", "imageType": "Pumili ng PNG, JPEG, WebP, GIF o AVIF na larawan.", "imageSize": "Dapat 10 MB o mas maliit ang larawan.",
             "imageSaveFailed": "Hindi ma-save ang larawan sa background. Maaaring puno o hindi magamit ang storage.", "imageRemoveFailed": "Hindi maalis ang naka-save na larawan sa background.",
-            "bookRemoveFailed": "Hindi maalis ang aklat ng mga pambungad.", "blurValue": "{value} pixel",
+            "bookRemoveFailed": "Hindi maalis ang aklat ng mga pambungad.", "blurValue": "{value} pixel", "dimValue": "{value} porsiyento",
             "textures": {
                 "eclipse": "Eklipse", "pulsar": "Pulsar", "supernova": "Supernova",
                 "black-hole": "Black Hole",

@@ -148,6 +148,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Valitse, mitä tämä profiili kerää"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Lue näyttö palvelimella", "Anna paikallisen palvelimen löytää ja lukea pelilauta ilman näytön jakamista selaimessa"],
         "advancedSearchMode": ["Hakutila","Valitse haun raja"],
         "advancedSearchMovetime": ["Moottorin miettimisaika (ms)","Aika siirtoa kohden"],
         "pipSharedBoard": ["Jaa lauta", "Käytä samaa lautaa muiden profiilien kanssa"],
@@ -257,6 +258,30 @@
         "concealAssistanceAutoDelayMs": ["Automaattinen piilotus (ms)", "Piilota avustajatoiminnot automaattisesti tämän ajan jälkeen"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Paikallinen palvelin etsii pelilautaa...",
+            "serverReading": "Paikallinen palvelin lukee pelilautaa.",
+            "serverUpdate": "Päivitä paikallinen palvelin näytön lukemista varten.",
+            "serverFailed": "Paikallinen näytönlukija: {error}",
+            "name": "Näytönjako",
+            "title": "Jaa näyttö, ikkuna tai välilehti, niin A.C.A.S lukee siitä shakkilaudan",
+            "active": "Näytönjako käynnissä",
+            "stop": "Lopeta",
+            "captureFailed": "Näytönjaon aloittaminen epäonnistui.",
+            "waitingEngine": "Odotetaan moottoria ennen jaetun laudan näyttämistä.",
+            "instanceFailed": "A.C.A.S ei voinut avata instanssia jaetulle näytölle.",
+            "ended": "Näytönjako päättyi.",
+            "crashed": "Näytön lukeminen pysähtyi odottamatta.",
+            "stopped": "Jaetun näytön lukeminen lopetettiin.",
+            "setupFailed": "Näytön lukemista ei voitu aloittaa.",
+            "started": "Luetaan näyttöäsi. Avaa shakkilauta, niin se ilmestyy tänne.",
+            "overlayUpdate": "Päivitä paikallinen palvelin näytönjaon piirrosten kohdistamista varten.",
+            "overlayLimit": "Näyttökuvien kohdistusten enimmäismäärä saavutettu.",
+            "overlayNoMatch": "Jaettu lauta on piilossa tai sille ei löydy yksiselitteistä vastinetta näytöltä.",
+            "overlayFailed": "Jaettua lautaa ei voitu kohdistaa: {error}",
+            "screenPermission": "Salli laskentapalvelimelle näytön tallennus macOS:n asetuksista.",
+            "noDisplays": "Näyttökuvia ei ole saatavilla. Tarkista näytön tallennuksen käyttöoikeudet."
+        },
         "serverUpdate": {
             "title": "Palvelin kaipaa päivitystä",
             "message": "Päivitä paikallinen A.C.A.S-palvelimesi versioon {version} tai uudempaan ja käynnistä se sitten uudelleen. Vanhemmat versiot eivät välttämättä toimi tämän sovelluksen kanssa oikein.",
@@ -597,14 +622,14 @@
             "colors": "Värit",
             "colorsHint": "Teema ja lauta",
             "closeColors": "Sulje väriasetukset",
-            "customImage": "Oma taustakuva", "blur": "Kuvan sumennus",
+            "customImage": "Oma taustakuva", "blur": "Kuvan sumennus", "dim": "Kuvan tummennus",
             "imageHint": "PNG, JPEG, WebP, GIF tai AVIF, enintään 10 Mt. Tallennetaan vain tähän selaimeen, ei vietyihin asetuksiin.",
             "noImage": "Kuvaa ei ole valittu", "chooseImage": "Valitse taustakuva", "removeImage": "Poista kuva",
             "noBook": "Kirjaa ei ole ladattu", "chooseBook": "Valitse avauskirja", "removeBook": "Poista avauskirja",
             "loadingImage": "Ladataan tallennettua kuvaa…", "imageUnavailable": "Tallennettu kuva ei ole käytettävissä. Valitse kuva uudelleen.",
             "invalidImage": "Tätä kuvaa ei voitu lukea.", "imageType": "Valitse PNG-, JPEG-, WebP-, GIF- tai AVIF-kuva.", "imageSize": "Kuvan koko saa olla enintään 10 Mt.",
             "imageSaveFailed": "Taustakuvaa ei voitu tallentaa. Tallennustila ei ehkä ole käytettävissä tai se on täynnä.", "imageRemoveFailed": "Tallennettua taustakuvaa ei voitu poistaa.",
-            "bookRemoveFailed": "Avauskirjaa ei voitu poistaa.", "blurValue": "{value} pikseliä",
+            "bookRemoveFailed": "Avauskirjaa ei voitu poistaa.", "blurValue": "{value} pikseliä", "dimValue": "{value} prosenttia",
             "textures": {
                 "eclipse": "Auringonpimennys", "pulsar": "Pulsari", "supernova": "Supernova",
                 "black-hole": "Musta aukko",

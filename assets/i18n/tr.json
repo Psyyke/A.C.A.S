@@ -148,6 +148,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Bu profilin neleri bir araya getireceğini seçin"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Ekranı sunucuyla oku", "Tarayıcıda ekran paylaşmadan yerel sunucunun tahtayı bulup okumasına izin ver"],
         "advancedSearchMode": ["Arama modu","Arama sınırını seçin"],
         "advancedSearchMovetime": ["Motor hamle süresi (ms)","Hamle başına süre"],
         "pipSharedBoard": ["Tahtayı paylaş", "Diğer profillerle aynı tahtayı kullan"],
@@ -257,6 +258,30 @@
         "concealAssistanceAutoDelayMs": ["Otomatik Gizle (ms)", "Yardım özelliklerini bu süreden sonra otomatik olarak gizle"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Yerel sunucu bir tahta arıyor...",
+            "serverReading": "Yerel sunucu tahtayı okuyor.",
+            "serverUpdate": "Ekranı okumak için yerel sunucuyu güncelleyin.",
+            "serverFailed": "Yerel ekran okuyucu: {error}",
+            "name": "Ekran paylaşımı",
+            "title": "Bir ekran, pencere veya sekme paylaşın, A.C.A.S içindeki satranç tahtasını okusun",
+            "active": "Ekran paylaşımı etkin",
+            "stop": "Durdur",
+            "captureFailed": "Ekran paylaşımı başlatılamadı.",
+            "waitingEngine": "Paylaşılan tahtayı göstermeden önce motor bekleniyor.",
+            "instanceFailed": "A.C.A.S paylaşılan ekran için bir örnek açamadı.",
+            "ended": "Ekran paylaşımı sona erdi.",
+            "crashed": "Ekran okuma beklenmedik şekilde durdu.",
+            "stopped": "Paylaşılan ekranın okunması durduruldu.",
+            "setupFailed": "Ekran okuma başlatılamadı.",
+            "started": "Ekranınız okunuyor. Bir satranç tahtası açın, burada görünecektir.",
+            "overlayUpdate": "Ekran paylaşımı çizimlerini konumlandırmak için yerel sunucuyu güncelleyin.",
+            "overlayLimit": "Ekran görüntüsü eşleştirme sınırına ulaşıldı.",
+            "overlayNoMatch": "Paylaşılan tahta gizli veya ekranda benzersiz bir eşleşmesi yok.",
+            "overlayFailed": "Paylaşılan tahta eşleştirilemiyor: {error}",
+            "screenPermission": "macOS ayarlarında hesaplama sunucusu için Ekran Kaydı izni verin.",
+            "noDisplays": "Ekran görüntüleri alınamıyor. Ekran kaydı izinlerini kontrol edin."
+        },
         "serverUpdate": {
             "title": "Sunucunun güncellenmesi gerekiyor",
             "message": "Yerel A.C.A.S sunucunuzu {version} veya daha yeni bir sürüme güncelleyin, ardından yeniden başlatın. Eski sürümler bu uygulamayla düzgün çalışmayabilir.",
@@ -597,14 +622,14 @@
             "colors": "Renkler",
             "colorsHint": "Tema ve tahta",
             "closeColors": "Renk ayarlarını kapat",
-            "customImage": "Özel arka plan resmi", "blur": "Resim bulanıklığı",
+            "customImage": "Özel arka plan resmi", "blur": "Resim bulanıklığı", "dim": "Resim karartması",
             "imageHint": "PNG, JPEG, WebP, GIF veya AVIF, en fazla 10 MB. Yalnızca bu tarayıcıda saklanır, dışa aktarılan ayarlara eklenmez.",
             "noImage": "Resim seçilmedi", "chooseImage": "Arka plan resmi seç", "removeImage": "Resmi kaldır",
             "noBook": "Kitap yüklenmedi", "chooseBook": "Açılış kitabı seç", "removeBook": "Açılış kitabını kaldır",
             "loadingImage": "Kayıtlı resim yükleniyor…", "imageUnavailable": "Kayıtlı resim kullanılamıyor. Yeniden denemek için bir resim seçin.",
             "invalidImage": "Bu resim okunamadı.", "imageType": "PNG, JPEG, WebP, GIF veya AVIF resmi seçin.", "imageSize": "Resim en fazla 10 MB olmalıdır.",
             "imageSaveFailed": "Arka plan resmi kaydedilemedi. Depolama kullanılamıyor veya dolu olabilir.", "imageRemoveFailed": "Kayıtlı arka plan resmi kaldırılamadı.",
-            "bookRemoveFailed": "Açılış kitabı kaldırılamadı.", "blurValue": "{value} piksel",
+            "bookRemoveFailed": "Açılış kitabı kaldırılamadı.", "blurValue": "{value} piksel", "dimValue": "yüzde {value}",
             "textures": {
                 "eclipse": "Güneş tutulması", "pulsar": "Pulsar", "supernova": "Süpernova",
                 "black-hole": "Kara delik",

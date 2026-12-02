@@ -329,7 +329,10 @@
 			<div id="no-instances-container">
 				<div id="no-instances-title">Waiting for instances...</div>
 				<div id="no-instances-subtitle">Heya, how you doin'? Hopefully splendid. Aaanyhow... let's crack on with the games already! Open up a chess game site and let's make some moves together! I'm here for you buddy.</div>
-				<div id="see-supported-sites-btn" class="acas-fancy-button">See all supported sites</div>
+				<div id="no-instances-actions">
+					<div id="see-supported-sites-btn" class="acas-fancy-button">See all supported sites</div>
+					<div id="screen-board-btn" class="acas-fancy-button hidden" title="Share a screen, window or tab and A.C.A.S reads the chess board from it">Screenshare</div>
+				</div>
 				<a id="update-your-userscript-notification" class="hidden" href="https://greasyfork.org/en/scripts/459137" target="_blank">You are using an outdated or incompatible version of A.C.A.S. Please update the userscript.</a>
 				<div id="no-instances-sites" class="hidden">
 					<div class="battletested-sites">
@@ -392,7 +395,7 @@
 		<dialog id="server-update-floaty" aria-labelledby="server-update-message">
 			<div class="floaty-container">
 				<section class="floaty-body">
-					<p id="server-update-message" data-server-update="message">Update your local A.C.A.S server to version 1.2.1 or newer, then restart it. Older versions may not work correctly with this app.</p>
+					<p id="server-update-message" data-server-update="message">Update your local A.C.A.S server to version 1.2.2 or newer, then restart it. Older versions may not work correctly with this app.</p>
 				</section>
 				<div class="server-update-actions">
 					<button class="acas-fancy-button" data-server-update="close" type="button" dir="auto">Not now</button>
@@ -1583,6 +1586,16 @@
                                     <section class="floaty-body">
                                         <div class="checkbox-input custom-input">
                                             <div>
+                                                <div class="input-title">Read screen with server</div>
+                                                <div class="input-subtitle">Let the local server find and read the board, without browser screen sharing</div>
+                                            </div>
+                                            <div class="checkbox-container">
+                                                <input type="checkbox" data-key="ghostScreenCapture" data-no-profile="true" data-global-only="true" data-default-value="false"><div class="checkbox-fill">✔</div>
+                                            </div>
+                                        </div>
+                                        <p id="ghost-screen-reader-status" class="floaty-note hidden" role="status"></p>
+                                        <div class="checkbox-input custom-input">
+                                            <div>
                                                 <div class="input-title">Draw on screen</div>
                                                 <div class="input-subtitle">Use the local server to draw outside the chess page</div>
                                             </div>
@@ -1687,6 +1700,13 @@
                                                 <output id="custom-background-blur-value" for="custom-background-blur">0 px</output>
                                             </div>
                                         </div>
+                                        <div class="range-input custom-input custom-background-dim">
+                                            <label class="input-title" for="custom-background-dim" data-appearance-text="dim">Image Dimming</label>
+                                            <div class="range-control custom-background-range">
+                                                <input id="custom-background-dim" type="range" min="0" max="90" step="1" value="0" data-range-unit="%" data-no-profile="true" data-key="customBackgroundDim" data-default-value="0">
+                                                <output id="custom-background-dim-value" for="custom-background-dim">0 %</output>
+                                            </div>
+                                        </div>
                                     </section>
                                 </div>
                             </dialog>
@@ -1781,6 +1801,11 @@
 		</div>
 
 		<div id="board-drawings"></div>
+		<div id="screen-board-status" class="hidden">
+			<span class="screen-board-dot"></span>
+			<span data-screen-board-active>Screenshare active</span>
+			<span class="screen-board-stop" role="button" tabindex="0">Stop</span>
+		</div>
 
 		<script src="./assets/js/misc/toastMessage.js"></script>
 		<script src="./assets/js/misc/userSecuritySystem.js"></script>

@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { readFile } from 'node:fs/promises';
 import { startServer } from './maia-elo/serve.mjs';
 
-test('GPU setting saves, reloads and reports failures, and the Japanese header stays compact', { timeout: 60000 }, async () => {
+test('GPU and solid pixel settings save, reload and report failures, and the Japanese header stays compact', { timeout: 60000 }, async () => {
     const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
     const browser = await chromium.launch();
     try {
@@ -23,6 +23,15 @@ test('GPU setting saves, reloads and reports failures, and the Japanese header s
                     sessionStorage.setItem('test-gpu', String(enabled));
                     return enabled;
                 },
+                getOverlayDither: async () => {
+                    if(window.fixture.failRead) throw new Error('test load failure');
+                    return sessionStorage.getItem('test-dither') === 'true';
+                },
+                setOverlayDither: async enabled => {
+                    if(window.fixture.failSave) throw new Error('test save failure');
+                    sessionStorage.setItem('test-dither', String(enabled));
+                    return enabled;
+                },
                 onListening: cb => callbacks.listening = cb, onClientChange: cb => callbacks.client = cb,
                 onUnauthorized: cb => callbacks.unauthorized = cb
             };
@@ -30,7 +39,7 @@ test('GPU setting saves, reloads and reports failures, and the Japanese header s
                 getSavedEngines: async () => [], onRefreshEngineCards() {}, onAddConsoleView() {},
                 onRemoveConsoleView() {}, onRenderEngineGrid() {}, onLog() {}
             };
-            window.electronAPI = { getAlwaysOnTop: async () => false, getVersion: async () => '1' };
+            window.electronAPI = { getTermsAccepted: async () => true, getAlwaysOnTop: async () => false, getVersion: async () => '1' };
             window.toastAPI = { onMessage() {} };
             window.aiAPI = {
                 onStatus() {}, getSettings: async () => ({}),
@@ -40,31 +49,47 @@ test('GPU setting saves, reloads and reports failures, and the Japanese header s
         await page.goto(`${url}/appServer/ui/index.html`);
         const open = async () => {
             await page.locator('#portSettingsBtn').click();
-            await page.waitForFunction(() => !document.querySelector('#server-gpu-acceleration').disabled);
+            await page.waitForFunction(() => !document.querySelector('#server-gpu-acceleration').disabled
+                && !document.querySelector('#server-overlay-dither').disabled);
         };
         const gpu = page.locator('#server-gpu-acceleration');
+        const dither = page.locator('#server-overlay-dither');
+        const toastShows = text => page.waitForFunction(message =>
+            document.querySelector('#acas-toast-container').textContent.includes(message), text);
         await open();
         assert.equal(await gpu.isChecked(), false);
+        assert.equal(await dither.isChecked(), false);
         await gpu.check();
-        await page.waitForFunction(() => sessionStorage.getItem('test-gpu') === 'true'
-            && !document.querySelector('#server-gpu-acceleration').disabled);
+        await dither.check();
+        await page.waitForFunction(() => sessionStorage.getItem('test-gpu') === 'true' && sessionStorage.getItem('test-dither') === 'true'
+            && !document.querySelector('#server-gpu-acceleration').disabled && !document.querySelector('#server-overlay-dither').disabled);
         await page.evaluate(() => { window.fixture.failSave = true; });
         await gpu.click();
-        await page.waitForFunction(() => document.querySelector('#acas-toast-container').textContent.includes('Could not load or save GPU acceleration.'));
+        await toastShows('Could not load or save GPU acceleration.');
         assert.equal(await gpu.isChecked(), true);
+        await dither.click();
+        await toastShows('Could not load or save solid drawing pixels.');
+        assert.equal(await dither.isChecked(), true);
+        await page.evaluate(() => { window.fixture.failSave = false; });
         await page.locator('#portSettingsCancel').click();
         await page.reload();
         await open();
         assert.equal(await gpu.isChecked(), true);
+        assert.equal(await dither.isChecked(), true);
+        await dither.uncheck();
+        await page.waitForFunction(() => sessionStorage.getItem('test-dither') === 'false');
         await page.locator('#portSettingsCancel').click();
         await page.evaluate(() => { window.fixture.failRead = true; });
         await page.locator('#portSettingsBtn').click();
-        await page.waitForFunction(() => document.querySelector('#acas-toast-container').textContent.includes('Could not load or save GPU acceleration.'));
+        await toastShows('Could not load or save GPU acceleration.');
+        await toastShows('Could not load or save solid drawing pixels.');
         assert.equal(await gpu.isDisabled(), true);
+        assert.equal(await dither.isDisabled(), true);
         await page.locator('#portSettingsCancel').click();
         await page.evaluate(() => { window.fixture.failRead = false; });
         await open();
         assert.equal(await gpu.isChecked(), true);
+        assert.equal(await dither.isChecked(), false);
         const englishHeight = await page.locator('#acas-header').evaluate(element => element.getBoundingClientRect().height);
         await page.selectOption('#server-language', 'jp');
         assert.notEqual(await page.locator('label[for="server-gpu-acceleration"]').textContent(), 'GPU acceleration');
@@ -98,15 +123,20 @@ test('GPU setting saves, reloads and reports failures, and the Japanese header s
                     assert.ok(subtitle.fitted <= subtitle.natural + 0.01,
                         `${code} at ${size}%: subtitle must not grow beyond its natural size: ${JSON.stringify(subtitle)}`);
                 const layout = await page.locator('#portSettingsDialog').evaluate(dialog => {
-                    const row = dialog.querySelector('#server-gpu-acceleration').parentElement;
-                    const label = row.querySelector('label').getBoundingClientRect();
-                    const hint = row.querySelector('#server-gpu-hint').getBoundingClientRect();
-                    const input = row.querySelector('input').getBoundingClientRect();
-                    return { fits: dialog.scrollWidth <= dialog.clientWidth,
-                        separated: label.right + 12 <= input.left || input.right + 12 <= label.left,
-                        hintSeparated: hint.right + 12 <= input.left || input.right + 12 <= hint.left };
+                    const scroller = dialog.querySelector('.settings-scroll');
+                    dialog.scrollLeft = 50;
+                    const rows = ['#server-gpu-acceleration', '#server-overlay-dither'].map(id => {
+                        const input = dialog.querySelector(id);
+                        const row = input.parentElement;
+                        const label = row.querySelector('label').getBoundingClientRect();
+                        const hint = document.getElementById(input.getAttribute('aria-describedby')).getBoundingClientRect();
+                        const box = input.getBoundingClientRect();
+                        return { id, separated: label.right + 12 <= box.left || box.right + 12 <= label.left,
+                            hintSeparated: hint.right + 12 <= box.left || box.right + 12 <= hint.left };
+                    });
+                    return { fits: scroller.scrollWidth <= scroller.clientWidth && dialog.scrollLeft === 0, rows };
                 });
-                assert.ok(layout.fits && layout.separated && layout.hintSeparated, `${code}: ${JSON.stringify(layout)}`);
+                assert.ok(layout.fits && layout.rows.every(row => row.separated && row.hintSeparated), `${code} at ${size}%: ${JSON.stringify(layout)}`);
             }
         }
     } finally {

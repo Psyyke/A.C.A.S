@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Chọn nội dung hồ sơ này muốn gộp lại"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Đọc màn hình bằng máy chủ", "Cho phép máy chủ cục bộ tìm và đọc bàn cờ mà không cần chia sẻ màn hình qua trình duyệt"],
         "advancedSearchMode": ["Chế độ tìm kiếm","Chọn giới hạn tìm kiếm"],
         "advancedSearchMovetime": ["Thời gian động cơ (ms)","Thời gian mỗi nước đi"],
         "pipSharedBoard": ["Chia sẻ bàn cờ", "Dùng chung một bàn cờ với các hồ sơ khác"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Tự động ẩn (ms)", "Tự động ẩn các tính năng trợ giúp sau khoảng thời gian này"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Máy chủ cục bộ đang tìm bàn cờ...",
+            "serverReading": "Máy chủ cục bộ đang đọc bàn cờ.",
+            "serverUpdate": "Cập nhật máy chủ cục bộ để đọc màn hình.",
+            "serverFailed": "Trình đọc màn hình cục bộ: {error}",
+            "name": "Chia sẻ màn hình",
+            "title": "Chia sẻ màn hình, cửa sổ hoặc thẻ để A.C.A.S đọc bàn cờ trong đó",
+            "active": "Đang chia sẻ màn hình",
+            "stop": "Dừng",
+            "captureFailed": "Không thể bắt đầu chia sẻ màn hình.",
+            "waitingEngine": "Đang chờ động cơ trước khi hiển thị bàn cờ được chia sẻ.",
+            "instanceFailed": "A.C.A.S không thể mở phiên cho màn hình được chia sẻ.",
+            "ended": "Đã kết thúc chia sẻ màn hình.",
+            "crashed": "Việc đọc màn hình đã dừng đột ngột.",
+            "stopped": "Đã dừng đọc màn hình được chia sẻ.",
+            "setupFailed": "Không thể bắt đầu đọc màn hình.",
+            "started": "Đang đọc màn hình của bạn. Mở bàn cờ và bàn cờ sẽ xuất hiện ở đây.",
+            "overlayUpdate": "Cập nhật máy chủ cục bộ để định vị hình vẽ trên màn hình được chia sẻ.",
+            "overlayLimit": "Đã đạt giới hạn đối chiếu ảnh chụp màn hình.",
+            "overlayNoMatch": "Bàn cờ được chia sẻ đang bị ẩn hoặc không có vị trí khớp duy nhất trên màn hình.",
+            "overlayFailed": "Không thể đối chiếu bàn cờ được chia sẻ: {error}",
+            "screenPermission": "Cho phép máy chủ tính toán ghi màn hình trong phần cài đặt macOS.",
+            "noDisplays": "Không có hình ảnh màn hình. Hãy kiểm tra quyền ghi màn hình."
+        },
         "serverUpdate": {
             "title": "Máy chủ cần được cập nhật",
             "message": "Hãy cập nhật máy chủ A.C.A.S cục bộ lên phiên bản {version} hoặc mới hơn, rồi khởi động lại. Các phiên bản cũ có thể không hoạt động đúng với ứng dụng này.",
@@ -599,14 +624,14 @@
             "colors": "Màu sắc",
             "colorsHint": "Giao diện và bàn cờ",
             "closeColors": "Đóng cài đặt màu",
-            "customImage": "Ảnh nền tùy chỉnh", "blur": "Độ mờ ảnh",
+            "customImage": "Ảnh nền tùy chỉnh", "blur": "Độ mờ ảnh", "dim": "Độ tối ảnh",
             "imageHint": "PNG, JPEG, WebP, GIF hoặc AVIF, tối đa 10 MB. Chỉ lưu trong trình duyệt này, không có trong tệp cài đặt xuất ra.",
             "noImage": "Chưa chọn ảnh", "chooseImage": "Chọn ảnh nền", "removeImage": "Xóa ảnh",
             "noBook": "Chưa tải sổ khai cuộc", "chooseBook": "Chọn sổ khai cuộc", "removeBook": "Xóa sổ khai cuộc",
             "loadingImage": "Đang tải ảnh đã lưu…", "imageUnavailable": "Ảnh đã lưu không khả dụng. Hãy chọn lại ảnh để thử lại.",
             "invalidImage": "Không thể đọc ảnh này.", "imageType": "Chọn ảnh PNG, JPEG, WebP, GIF hoặc AVIF.", "imageSize": "Ảnh phải có dung lượng không quá 10 MB.",
             "imageSaveFailed": "Không thể lưu ảnh nền. Bộ nhớ có thể không khả dụng hoặc đã đầy.", "imageRemoveFailed": "Không thể xóa ảnh nền đã lưu.",
-            "bookRemoveFailed": "Không thể xóa sổ khai cuộc.", "blurValue": "{value} điểm ảnh",
+            "bookRemoveFailed": "Không thể xóa sổ khai cuộc.", "blurValue": "{value} điểm ảnh", "dimValue": "{value} phần trăm",
             "textures": {
                 "eclipse": "Nhật thực", "pulsar": "Sao xung", "supernova": "Siêu tân tinh",
                 "black-hole": "Hố đen",

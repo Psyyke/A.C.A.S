@@ -1,0 +1,19 @@
+Fairy-Stockfish WebAssembly
+
+The piece-contribution renderer uses the repository's existing
+fairy-stockfish-nnue.wasm distribution, version 1.1.11.
+Main Fairy-Stockfish author: Fabian Fichter (ianfab).
+Stockfish founders: Tord Romstad, Marco Costalba, Joona Kiiski and Gary Linscott.
+The complete upstream AUTHORS and Copying.txt files accompany the engine in
+resources/acas/app/assets/engines/fairy-stockfish-nnue.wasm/ and source/.
+
+Licence: GNU General Public License version 3.
+Upstream: https://github.com/fairy-stockfish/fairy-stockfish.wasm
+
+The A.C.A.S stockfishWorker.js wrapper and JavaScript loader have local changes
+for variant text files, explicit errors and worker loading. No WebAssembly
+binary is rebuilt by the appServer packaging step.
+
+Release requirement: provide the complete corresponding source and build
+instructions for the exact distributed WebAssembly binary. Bundling only
+the JavaScript wrapper, GPL text and a link to upstream is not a substitute.

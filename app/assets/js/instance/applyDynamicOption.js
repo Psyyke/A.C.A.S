@@ -23,7 +23,7 @@ export default async function applyDynamicOption(userscriptDbKey, optionValue, p
         return true;
     }
     const isInvalidText = typeof optionValue === 'string'
-        && (/[<>\r\n\u0000]/.test(optionValue) || optionValue === 'value');
+        && (/[<>\r\n\u0000]/.test(optionValue) || optionValue === 'value' && type !== 'string' && type !== 'combo');
 
     if(!isCurrentProfile || !isKnownOption || optionValue == null || isInvalidText) return false;
 
@@ -40,6 +40,7 @@ export default async function applyDynamicOption(userscriptDbKey, optionValue, p
         optionValue = Math.max(minimum, Math.min(maximum, Math.round(numeric)));
     }
 
+    const storedNumber = typeof optionValue === 'number';
     if(type === 'string') {
         // Old clients stored blank strings as true. Do not send those corrupted
         // overrides back as paths, backend options or Lc0's numeric Contempt.
@@ -58,21 +59,21 @@ export default async function applyDynamicOption(userscriptDbKey, optionValue, p
     if(type === 'combo' && Array.isArray(vars) && !vars.includes(optionValue)) return false;
 
     const updateCache = () => {
-        switch(name) {
-            case 'MultiPV':
+        switch(name.toLowerCase()) {
+            case 'multipv':
                 profileVariables.multiPV = optionValue;
                 break;
-            case 'UCI_Chess960':
+            case 'uci_chess960':
                 profileVariables.useChess960 = optionValue;
                 break;
-            case 'UCI_Variant':
+            case 'uci_variant':
                 profileVariables.chessVariant = FORMAT_VARIANT(optionValue);
                 break;
         }
     };
 
     // A saved default still updates the cache, but startup need not resend it.
-    const numericStringDefault = type === 'string' && String(defaultValue).trim() !== ''
+    const numericStringDefault = storedNumber && type === 'string' && String(defaultValue).trim() !== ''
         && Number.isFinite(Number(defaultValue));
     const isTextOption = type === 'string' || type === 'combo';
     const matchesNumericDefault = numericStringDefault && optionValue.trim() !== ''

@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src data:;">
     <style>
         @font-face { font-family: Rubik; src: url('./fonts/Rubik.ttf') format('truetype'); font-weight: 200 900; }
         html, body, #board { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; pointer-events: none; font-family: Rubik, Arial, sans-serif; }
@@ -10,6 +10,30 @@
 </head>
 <body>
     <div id="board"></div>
+    <template id="board-corners">
+        <svg width="100%" height="100%" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M28 5H5V28 M972 5H995V28 M995 972V995H972 M28 995H5V972"
+                fill="none" stroke="#142016" stroke-width="4" vector-effect="non-scaling-stroke"
+                stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+            <path d="M28 5H5V28 M972 5H995V28 M995 972V995H972 M28 995H5V972"
+                fill="none" stroke="#ade9ab" stroke-width="2" vector-effect="non-scaling-stroke"
+                stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>
+        </svg>
+    </template>
+    <template id="dither-definitions">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+            <defs>
+                <filter id="overlay-dither" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                    <feImage x="0" y="0" width="8" height="8" image-rendering="pixelated" result="tile"/>
+                    <feTile in="tile" result="threshold"/>
+                    <feComposite in="SourceAlpha" in2="threshold" operator="arithmetic" k2="1" k3="-1" k4="0.498"/>
+                    <feComponentTransfer result="coverage"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+                    <feComponentTransfer in="SourceGraphic" result="ink"><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+                    <feComposite in="ink" in2="coverage" operator="in"/>
+                </filter>
+            </defs>
+        </svg>
+    </template>
     <script src="../../userscript-components/UniversalBoardDrawer.js"></script>
     <script src="screenOverlayRenderer.js"></script>
 </body>

@@ -149,6 +149,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "이 프로필이 모을 내용을 선택하세요"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["서버로 화면 읽기", "브라우저 화면 공유 없이 로컬 서버가 체스판을 찾아 읽도록 허용합니다"],
         "advancedSearchMode": ["탐색 모드","탐색 제한 선택"],
         "advancedSearchMovetime": ["엔진 수당 시간 (밀리초)","한 수당 시간"],
         "pipSharedBoard": ["보드 공유", "다른 프로필과 하나의 보드를 공유합니다"],
@@ -258,6 +259,30 @@
         "concealAssistanceAutoDelayMs": ["자동 숨김 (ms)", "이 시간 이후 자동으로 지원 기능을 숨김"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "로컬 서버가 체스판을 찾고 있습니다...",
+            "serverReading": "로컬 서버가 체스판을 읽고 있습니다.",
+            "serverUpdate": "화면을 읽으려면 로컬 서버를 업데이트하세요.",
+            "serverFailed": "로컬 화면 판독기: {error}",
+            "name": "화면 공유",
+            "title": "화면, 창 또는 탭을 공유하면 A.C.A.S가 그 안의 체스판을 읽습니다",
+            "active": "화면 공유 중",
+            "stop": "중지",
+            "captureFailed": "화면 공유를 시작하지 못했습니다.",
+            "waitingEngine": "공유된 체스판을 표시하기 전에 엔진을 기다리는 중입니다.",
+            "instanceFailed": "공유 화면의 인스턴스를 A.C.A.S에서 열지 못했습니다.",
+            "ended": "화면 공유가 종료되었습니다.",
+            "crashed": "화면 읽기가 예기치 않게 중지되었습니다.",
+            "stopped": "공유 화면 읽기를 중지했습니다.",
+            "setupFailed": "화면 읽기를 시작하지 못했습니다.",
+            "started": "화면을 읽는 중입니다. 체스판을 열면 여기에 표시됩니다.",
+            "overlayUpdate": "공유 화면의 그림 위치를 맞추려면 로컬 서버를 업데이트하세요.",
+            "overlayLimit": "화면 캡처 일치 검색 한도에 도달했습니다.",
+            "overlayNoMatch": "공유된 체스판이 가려져 있거나 화면에서 유일한 일치 항목을 찾을 수 없습니다.",
+            "overlayFailed": "공유된 체스판을 찾을 수 없습니다: {error}",
+            "screenPermission": "macOS 설정에서 계산 서버의 화면 기록을 허용하세요.",
+            "noDisplays": "디스플레이 이미지를 가져올 수 없습니다. 화면 기록 권한을 확인하세요."
+        },
         "serverUpdate": {
             "title": "서버 업데이트가 필요합니다",
             "message": "로컬 A.C.A.S 서버를 {version} 버전 이상으로 업데이트한 다음 다시 시작하세요. 이전 버전은 이 앱과 제대로 작동하지 않을 수 있습니다.",
@@ -599,14 +624,14 @@
             "colors": "색상",
             "colorsHint": "테마와 보드",
             "closeColors": "색상 설정 닫기",
-            "customImage": "사용자 지정 배경 이미지", "blur": "이미지 흐림",
+            "customImage": "사용자 지정 배경 이미지", "blur": "이미지 흐림", "dim": "이미지 어둡게",
             "imageHint": "PNG, JPEG, WebP, GIF 또는 AVIF, 최대 10 MB. 이 브라우저에만 저장되며 내보낸 설정에는 포함되지 않습니다.",
             "noImage": "선택된 이미지 없음", "chooseImage": "배경 이미지 선택", "removeImage": "이미지 제거",
             "noBook": "불러온 오프닝 북 없음", "chooseBook": "오프닝 북 선택", "removeBook": "오프닝 북 제거",
             "loadingImage": "저장된 이미지 불러오는 중…", "imageUnavailable": "저장된 이미지를 사용할 수 없습니다. 이미지를 다시 선택하세요.",
             "invalidImage": "이 이미지를 읽을 수 없습니다.", "imageType": "PNG, JPEG, WebP, GIF 또는 AVIF 이미지를 선택하세요.", "imageSize": "이미지는 10 MB 이하여야 합니다.",
             "imageSaveFailed": "배경 이미지를 저장할 수 없습니다. 저장 공간을 사용할 수 없거나 가득 찼을 수 있습니다.", "imageRemoveFailed": "저장된 배경 이미지를 제거할 수 없습니다.",
-            "bookRemoveFailed": "오프닝 북을 제거할 수 없습니다.", "blurValue": "{value} 픽셀",
+            "bookRemoveFailed": "오프닝 북을 제거할 수 없습니다.", "blurValue": "{value} 픽셀", "dimValue": "{value} 퍼센트",
             "textures": {
                 "eclipse": "일식", "pulsar": "펄서", "supernova": "초신성",
                 "black-hole": "블랙홀",

@@ -33,6 +33,8 @@ export const boardColorInput = document.querySelector('input[data-key="boardColo
 
 export const noInstancesSitesElem = document.querySelector('#no-instances-sites');
 export const seeSupportedSitesBtn = document.querySelector('#see-supported-sites-btn');
+export const screenBoardBtn = document.querySelector('#screen-board-btn');
+export const screenBoardStatusElem = document.querySelector('#screen-board-status');
 
 export const ttsNameDropdownElem = document.querySelector('#tts-name-dropdown');
 export const ttsSpeedRangeElem = document.querySelector('#tts-speed-range');
@@ -100,6 +102,7 @@ export const customBackgroundNameInput = document.querySelector('#custom-backgro
 export const customBackgroundFileInput = document.querySelector('#custom-background-file');
 export const customBackgroundRemoveBtn = document.querySelector('#custom-background-remove');
 export const customBackgroundBlurInput = document.querySelector('#custom-background-blur');
+export const customBackgroundDimInput = document.querySelector('#custom-background-dim');
 
 export const bookFileInput = document.querySelector('#book-file');
 export const bookFileNameInput = document.querySelector('#book-file-name');

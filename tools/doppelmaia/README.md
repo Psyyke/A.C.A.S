@@ -13,21 +13,20 @@ download [the standalone game exporter](export-matches.html).
 The [Export Matches tool page](../game-exporter/) provides the site styled entry
 point, instructions and request privacy explanation. It never calls chess APIs.
 It uses the site's ad and consent setup and omits referrers. The downloaded
-collector has no ads or analytics. Collection stays in that file because hiding a referrer
-alone does not remove a hosted page's Origin header.
+collector has no ads or analytics. It also works when served over HTTP or HTTPS,
+including on a local server. There is no local-file-only access check.
 Download the HTML and open it from the device. It contains its own styles and
 script and makes no requests when opened. It uses system monospace fonts without embedded
 font data or a font server. There is no website header or footer, just the
 single tool panel and a short note beneath the plain status message.
 The status shows the current operation, collected and skipped counts, and any
 error details without a separate log.
-Collection is deliberately disabled
-when the file is served by a website.
 
 The local file contacts the chosen public Chess.com or Lichess API directly.
 It omits login credentials and the referrer, uses no proxy and saves PGN files
 that the normal importer accepts. A local file does not send an A.C.A.S website
-origin. The provider can still see the IP address, browser information and
+origin. When served by a website, requests may include that website's Origin
+header even though the referrer is omitted. The provider can still see the IP address, browser information and
 requested username. This is not an anonymity guarantee.
 
 Requests are serial. Rate limits cause a visible wait and at most two retries.

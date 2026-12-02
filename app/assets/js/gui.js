@@ -3,7 +3,7 @@ import { acasInstanceContainer, settingsNavbarGlobalElem, importSettingsBtn, exp
     decreaseInstanceSizeBtn, increaseInstanceSizeBtn, addNewProfileBtn, beggingFloaty, profileListContainerElem,
     settingsContainerElem, settingsHeaderElem, settingsPanelsElem, settingContainerElem,
     webhookMessageTemplateInput, webhookTemplateHighlightElem, themeColorInput,
-    backgroundTextureInput, customBackgroundBlurInput, getActivityLogElements } from './gui/elementDeclarations.js';
+    backgroundTextureInput, customBackgroundBlurInput, customBackgroundDimInput, getActivityLogElements } from './gui/elementDeclarations.js';
 import { importSettings, exportSettings, resetSettings, migrateFeedbackSettings, migratePipSettings, migrateSuggestionMixSettings } from './gui/settings.js';
 import { initializeDropdowns, addDropdownItem } from './gui/domDropdown.js';
 import { monitorInstances, monitorInstanceTabs, toggleSelectedNavbarItem } from './gui/instances.js';
@@ -13,7 +13,7 @@ import { fillProfileTabs, createNewProfile } from './gui/profiles.js';
 import { updatePipData } from './gui/pip.js';
 import { initializeDynamicSettings } from './gui/dynamicSettings.js';
 import { initializeActivityLog } from './gui/activityLog.js';
-import { initializeCustomBackground, setCustomBackgroundBlur, updateCustomBackgroundControls } from './gui/customBackground.js';
+import { initializeCustomBackground, setCustomBackgroundBlur, setCustomBackgroundDim, updateCustomBackgroundControls } from './gui/customBackground.js';
 import { waitForBackgroundImages } from './gui/backgroundReady.js';
 import { initializeBackgroundGrain } from './gui/backgroundGrain.js';
 import { initializeStarfield } from './gui/starfield.js';
@@ -27,6 +27,7 @@ import { initializeLc0Weights } from './gui/lc0Weights.js';
 import { initializeMaia3Models } from './gui/maia3Models.js';
 import { initializePenaSettings } from '../engines/pena-v2/app-settings.js';
 import { initializePena } from '../engines/pena-v2/service.js';
+import { initializeScreenBoard } from './gui/screenBoard.js';
 import { migrateLegacyPenaSettings, migrateLegacyPenaStorage } from '../engines/pena-v2/migrate.js';
 
 export const guiBroadcastChannel = new BroadcastChannel(GUI_BROADCAST_NAME);
@@ -302,8 +303,8 @@ async function updateUserscriptInfoText() {
 
 async function initializeBackgroundAppearance() {
     // Restore these before revealing the page, not in the later profile/settings loop.
-    const keys = ['themeColorHex', 'backgroundTextureClass', 'customBackgroundBlur'];
-    const inputs = [themeColorInput, backgroundTextureInput, customBackgroundBlurInput];
+    const keys = ['themeColorHex', 'backgroundTextureClass', 'customBackgroundBlur', 'customBackgroundDim'];
+    const inputs = [themeColorInput, backgroundTextureInput, customBackgroundBlurInput, customBackgroundDimInput];
     const values = await Promise.all(keys.map(key => GET_GM_CFG_BASE_VALUE(key, false, false)));
 
     inputs.forEach((input, index) => {
@@ -317,6 +318,7 @@ async function initializeBackgroundAppearance() {
         updateCustomBackgroundControls(texture);
     }
     if(inputs[2]) setCustomBackgroundBlur(getInputValue(inputs[2]));
+    if(inputs[3]) setCustomBackgroundDim(getInputValue(inputs[3]));
 }
 
 function updateSabRequiringElems() {
@@ -359,6 +361,7 @@ export async function initGUI() {
     decreaseInstanceSizeBtn.onclick = () => { changeBoardSizeModifier(-0.1); }
     increaseInstanceSizeBtn.onclick = () => { changeBoardSizeModifier(0.1); }
     seeSupportedSitesBtn.onclick = () => { noInstancesSitesElem.classList.toggle('hidden'); }
+    initializeScreenBoard();
     addNewProfileBtn.onclick = () => { createNewProfile(); }
     beggingFloaty.onclick = e => {
         if(e.target === beggingFloaty) beggingFloaty.close();

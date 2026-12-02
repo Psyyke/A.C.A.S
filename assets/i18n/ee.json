@@ -148,6 +148,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Vali, mida see profiil filtreerib"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Loe ekraani serveriga", "Luba kohalikul serveril mängulaud leida ja seda lugeda ilma brauseris ekraani jagamata"],
         "advancedSearchMode": ["Otsingurežiim","Vali otsingu piirang"],
         "advancedSearchMovetime": ["Mootori mõtlemisaeg (ms)","Aeg käigu kohta"],
         "pipSharedBoard": ["Jaga lauda", "Kasuta üht lauda koos teiste profiilidega"],
@@ -258,6 +259,30 @@
 
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Kohalik server otsib mängulauda...",
+            "serverReading": "Kohalik server loeb mängulauda.",
+            "serverUpdate": "Ekraani lugemiseks uuenda kohalikku serverit.",
+            "serverFailed": "Kohalik ekraanilugeja: {error}",
+            "name": "Ekraanijagamine",
+            "title": "Jaga ekraani, akent või vahelehte ja A.C.A.S loeb sellelt malelaua",
+            "active": "Ekraanijagamine on aktiivne",
+            "stop": "Peata",
+            "captureFailed": "Ekraanijagamist ei õnnestunud käivitada.",
+            "waitingEngine": "Enne jagatud laua kuvamist oodatakse mootorit.",
+            "instanceFailed": "A.C.A.S ei saanud jagatud ekraani jaoks eksemplari avada.",
+            "ended": "Ekraanijagamine lõppes.",
+            "crashed": "Ekraani lugemine peatus ootamatult.",
+            "stopped": "Jagatud ekraani lugemine peatati.",
+            "setupFailed": "Ekraani lugemist ei õnnestunud käivitada.",
+            "started": "Sinu ekraani loetakse. Ava malelaud ja see ilmub siia.",
+            "overlayUpdate": "Jagatud ekraani joonistuste paigutamiseks uuenda kohalikku serverit.",
+            "overlayLimit": "Ekraanipiltide vastendamise piirang on saavutatud.",
+            "overlayNoMatch": "Jagatud laud on peidetud või sellel pole ekraanil ühest vastet.",
+            "overlayFailed": "Jagatud lauda ei saa vastendada: {error}",
+            "screenPermission": "Luba arvutusserverile ekraani salvestamine macOS-i seadetes.",
+            "noDisplays": "Kuvarite pildid pole saadaval. Kontrolli ekraani salvestamise õigusi."
+        },
         "serverUpdate": {
             "title": "Server vajab uuendust",
             "message": "Uuenda oma kohalik A.C.A.S server versioonile {version} või uuemale ja käivita see uuesti. Vanemad versioonid ei pruugi selle rakendusega õigesti töötada.",
@@ -598,14 +623,14 @@
             "colors": "Värvid",
             "colorsHint": "Teema ja laud",
             "closeColors": "Sulge värviseaded",
-            "customImage": "Kohandatud taustapilt", "blur": "Pildi hägusus",
+            "customImage": "Kohandatud taustapilt", "blur": "Pildi hägusus", "dim": "Pildi tumendamine",
             "imageHint": "PNG, JPEG, WebP, GIF või AVIF, kuni 10 MB. Salvestatakse ainult sellesse brauserisse, mitte eksporditud seadetesse.",
             "noImage": "Pilti pole valitud", "chooseImage": "Vali taustapilt", "removeImage": "Eemalda pilt",
             "noBook": "Raamatut pole laaditud", "chooseBook": "Vali avanguraamat", "removeBook": "Eemalda avanguraamat",
             "loadingImage": "Salvestatud pildi laadimine…", "imageUnavailable": "Salvestatud pilt pole saadaval. Vali pilt uuesti.",
             "invalidImage": "Seda pilti ei saanud lugeda.", "imageType": "Vali PNG-, JPEG-, WebP-, GIF- või AVIF-pilt.", "imageSize": "Pildi suurus võib olla kuni 10 MB.",
             "imageSaveFailed": "Taustapilti ei saanud salvestada. Salvestusruum pole saadaval või on täis.", "imageRemoveFailed": "Salvestatud taustapilti ei saanud eemaldada.",
-            "bookRemoveFailed": "Avanguraamatut ei saanud eemaldada.", "blurValue": "{value} pikslit",
+            "bookRemoveFailed": "Avanguraamatut ei saanud eemaldada.", "blurValue": "{value} pikslit", "dimValue": "{value} protsenti",
             "textures": {
                 "eclipse": "Päikesevarjutus", "pulsar": "Pulsar", "supernova": "Supernoova",
                 "black-hole": "Must auk",

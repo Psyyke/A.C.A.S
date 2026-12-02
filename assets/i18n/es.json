@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Elige qué reúne este perfil"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Leer la pantalla con el servidor", "Permite que el servidor local encuentre y lea el tablero sin compartir pantalla en el navegador"],
         "advancedSearchMode": ["Modo de búsqueda","Elige el límite de búsqueda"],
         "advancedSearchMovetime": ["Tiempo del motor (ms)","Tiempo por jugada"],
         "pipSharedBoard": ["Compartir tablero", "Comparte un tablero con otros perfiles"],
@@ -260,6 +261,30 @@
 
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "El servidor local está buscando un tablero...",
+            "serverReading": "El servidor local está leyendo el tablero.",
+            "serverUpdate": "Actualiza el servidor local para leer la pantalla.",
+            "serverFailed": "Lector de pantalla local: {error}",
+            "name": "Compartir pantalla",
+            "title": "Comparte una pantalla, ventana o pestaña y A.C.A.S leerá el tablero",
+            "active": "Pantalla compartida activa",
+            "stop": "Detener",
+            "captureFailed": "No se pudo iniciar la pantalla compartida.",
+            "waitingEngine": "Esperando al motor antes de mostrar el tablero compartido.",
+            "instanceFailed": "A.C.A.S no pudo abrir una instancia para la pantalla compartida.",
+            "ended": "La pantalla compartida ha finalizado.",
+            "crashed": "La lectura de pantalla se detuvo inesperadamente.",
+            "stopped": "Se dejó de leer la pantalla compartida.",
+            "setupFailed": "No se pudo iniciar la lectura de pantalla.",
+            "started": "Leyendo tu pantalla. Abre un tablero y aparecerá aquí.",
+            "overlayUpdate": "Actualiza el servidor local para colocar los dibujos de la pantalla compartida.",
+            "overlayLimit": "Se alcanzó el límite de búsquedas de coincidencias de capturas.",
+            "overlayNoMatch": "El tablero compartido está oculto o no tiene una coincidencia única en pantalla.",
+            "overlayFailed": "No se pudo localizar el tablero compartido: {error}",
+            "screenPermission": "Permite la grabación de pantalla para el servidor de cálculo en los ajustes de macOS.",
+            "noDisplays": "No hay imágenes de pantallas disponibles. Revisa los permisos de grabación de pantalla."
+        },
         "serverUpdate": {
             "title": "El servidor necesita una actualización",
             "message": "Actualiza tu servidor local de A.C.A.S a la versión {version} o posterior y luego reinícialo. Las versiones anteriores pueden no funcionar correctamente con esta aplicación.",
@@ -600,14 +625,14 @@
             "colors": "Colores",
             "colorsHint": "Tema y tablero",
             "closeColors": "Cerrar ajustes de color",
-            "customImage": "Imagen de fondo personalizada", "blur": "Desenfoque de imagen",
+            "customImage": "Imagen de fondo personalizada", "blur": "Desenfoque de imagen", "dim": "Oscurecimiento de imagen",
             "imageHint": "PNG, JPEG, WebP, GIF o AVIF, hasta 10 MB. Se guarda solo en este navegador, no en los ajustes exportados.",
             "noImage": "Ninguna imagen seleccionada", "chooseImage": "Elegir imagen de fondo", "removeImage": "Quitar imagen",
             "noBook": "Ningún libro cargado", "chooseBook": "Elegir libro de aperturas", "removeBook": "Quitar libro de aperturas",
             "loadingImage": "Cargando imagen guardada…", "imageUnavailable": "La imagen guardada no está disponible. Elige una imagen para reintentar.",
             "invalidImage": "No se pudo leer esta imagen.", "imageType": "Elige una imagen PNG, JPEG, WebP, GIF o AVIF.", "imageSize": "La imagen debe ocupar 10 MB o menos.",
             "imageSaveFailed": "No se pudo guardar la imagen de fondo. El almacenamiento podría no estar disponible o estar lleno.", "imageRemoveFailed": "No se pudo quitar la imagen de fondo guardada.",
-            "bookRemoveFailed": "No se pudo quitar el libro de aperturas.", "blurValue": "{value} píxeles",
+            "bookRemoveFailed": "No se pudo quitar el libro de aperturas.", "blurValue": "{value} píxeles", "dimValue": "{value} por ciento",
             "textures": {
                 "eclipse": "Eclipse", "pulsar": "Púlsar", "supernova": "Supernova",
                 "black-hole": "Agujero negro",

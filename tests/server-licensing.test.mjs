@@ -39,8 +39,9 @@ async function fixture(t) {
     }
     await put('licenses/README.txt', 'Third-party component inventory');
     await put('licenses/Bootstrap-Icons-LICENSE.txt', 'Icon copyright and MIT permission');
-    for(const name of ['Inkling', 'llama.cpp', 'llama-b12633-win-cpu-dependencies'])
+    for(const name of ['Inkling', 'llama.cpp', 'llama-b12633-win-cpu-dependencies', 'libuiohook', 'chess.js'])
         await put(`licenses/${name}-LICENSE.txt`, `${name} licence and copyright`);
+    await put('licenses/Fairy-Stockfish-NOTICE.txt', 'Fairy-Stockfish copyright and corresponding-source requirement');
     await put('ui/fonts/OFL.txt', 'Font copyright, reserved names and OFL');
     await put('node_modules/electron/package.json', JSON.stringify({ version: '1.0.0' }));
     await put('node_modules/electron/dist/LICENSE', 'Electron copyright and MIT permission');
@@ -78,7 +79,17 @@ test('notice generation preserves nested runtime licences, NOTICE files and stan
     assert.equal(pena.source, 'https://huggingface.co/example/pena/blob/revision/pena-lora.gguf');
     assert.ok(pena.licenseText.includes(await readFile(path.join(root, 'LICENSE'), 'utf8')));
     assert.ok(pena.licenseText.includes(await readFile(path.join(root, 'licenses', 'Inkling-LICENSE.txt'), 'utf8')));
+    const hook = entries.find(entry => entry.name === 'libuiohook');
+    assert.equal(hook.license, 'LGPL-3.0-or-later');
+    assert.ok(hook.licenseText.includes(await readFile(path.join(root, 'LICENSE'), 'utf8')));
+    assert.ok(hook.licenseText.includes(await readFile(path.join(root, 'licenses', 'libuiohook-LICENSE.txt'), 'utf8')));
+    const chess = entries.find(entry => entry.name === 'chess.js');
+    assert.equal(chess.license, 'BSD-2-Clause');
+    assert.equal(chess.licenseText, await readFile(path.join(root, 'licenses', 'chess.js-LICENSE.txt'), 'utf8'));
     assert.match(pena.description, /plain Inkling base/);
+    const fairy = entries.find(entry => entry.name === 'Fairy-Stockfish WebAssembly');
+    assert.match(fairy.licenseText, /corresponding-source requirement/);
+    assert.ok(fairy.licenseText.includes(await readFile(path.join(root, 'LICENSE'), 'utf8')));
     assert.ok(credits.find(group => group.id === 'fonts').entries.every(entry => entry.licenseText));
 });
 

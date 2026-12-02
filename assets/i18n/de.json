@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Wählen Sie, was dieses Profil bündelt"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Bildschirm über den Server lesen", "Den lokalen Server das Brett ohne Bildschirmfreigabe im Browser finden und lesen lassen"],
         "advancedSearchMode": ["Suchmodus","Suchlimit wählen"],
         "advancedSearchMovetime": ["Engine-Bedenkzeit (ms)","Zeit pro Zug"],
         "pipSharedBoard": ["Brett teilen", "Ein Brett mit anderen Profilen teilen"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Automatisches Verbergen (ms)", "Hilfsfunktionen nach dieser Zeit automatisch verbergen"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Der lokale Server sucht nach einem Brett...",
+            "serverReading": "Der lokale Server liest das Brett.",
+            "serverUpdate": "Aktualisiere den lokalen Server, um den Bildschirm zu lesen.",
+            "serverFailed": "Lokale Bildschirmlesung: {error}",
+            "name": "Bildschirmfreigabe",
+            "title": "Teile einen Bildschirm, ein Fenster oder einen Tab und A.C.A.S liest das Schachbrett daraus",
+            "active": "Bildschirmfreigabe aktiv",
+            "stop": "Stoppen",
+            "captureFailed": "Die Bildschirmfreigabe konnte nicht gestartet werden.",
+            "waitingEngine": "Warte auf die Engine, bevor das geteilte Brett angezeigt wird.",
+            "instanceFailed": "A.C.A.S konnte keine Instanz für den geteilten Bildschirm öffnen.",
+            "ended": "Die Bildschirmfreigabe wurde beendet.",
+            "crashed": "Das Lesen des Bildschirms wurde unerwartet beendet.",
+            "stopped": "Das Lesen des geteilten Bildschirms wurde gestoppt.",
+            "setupFailed": "Das Lesen des Bildschirms konnte nicht gestartet werden.",
+            "started": "Dein Bildschirm wird gelesen. Öffne ein Schachbrett, dann erscheint es hier.",
+            "overlayUpdate": "Aktualisiere den lokalen Server, um Zeichnungen auf dem geteilten Bildschirm zu positionieren.",
+            "overlayLimit": "Das Limit für den Abgleich von Bildschirmaufnahmen wurde erreicht.",
+            "overlayNoMatch": "Das geteilte Brett ist verdeckt oder lässt sich keinem eindeutigen Bildschirmbereich zuordnen.",
+            "overlayFailed": "Das geteilte Brett konnte nicht zugeordnet werden: {error}",
+            "screenPermission": "Erlaube dem Berechnungsserver die Bildschirmaufnahme in den macOS-Einstellungen.",
+            "noDisplays": "Keine Bildschirmbilder verfügbar. Prüfe die Berechtigungen zur Bildschirmaufnahme."
+        },
         "serverUpdate": {
             "title": "Server-Update nötig",
             "message": "Aktualisiere deinen lokalen A.C.A.S-Server auf Version {version} oder neuer und starte ihn danach neu. Ältere Versionen funktionieren mit dieser App möglicherweise nicht richtig.",
@@ -599,14 +624,14 @@
             "colors": "Farben",
             "colorsHint": "Design und Brett",
             "closeColors": "Farbeinstellungen schließen",
-            "customImage": "Eigenes Hintergrundbild", "blur": "Bildunschärfe",
+            "customImage": "Eigenes Hintergrundbild", "blur": "Bildunschärfe", "dim": "Bildabdunklung",
             "imageHint": "PNG, JPEG, WebP, GIF oder AVIF, bis zu 10 MB. Nur in diesem Browser gespeichert, nicht in exportierten Einstellungen.",
             "noImage": "Kein Bild ausgewählt", "chooseImage": "Hintergrundbild auswählen", "removeImage": "Bild entfernen",
             "noBook": "Kein Buch geladen", "chooseBook": "Eröffnungsbuch auswählen", "removeBook": "Eröffnungsbuch entfernen",
             "loadingImage": "Gespeichertes Bild wird geladen…", "imageUnavailable": "Gespeichertes Bild nicht verfügbar. Wähle ein Bild, um es erneut zu versuchen.",
             "invalidImage": "Dieses Bild konnte nicht gelesen werden.", "imageType": "Wähle ein PNG-, JPEG-, WebP-, GIF- oder AVIF-Bild.", "imageSize": "Das Bild darf höchstens 10 MB groß sein.",
             "imageSaveFailed": "Das Hintergrundbild konnte nicht gespeichert werden. Der Speicher ist möglicherweise nicht verfügbar oder voll.", "imageRemoveFailed": "Das gespeicherte Hintergrundbild konnte nicht entfernt werden.",
-            "bookRemoveFailed": "Das Eröffnungsbuch konnte nicht entfernt werden.", "blurValue": "{value} Pixel",
+            "bookRemoveFailed": "Das Eröffnungsbuch konnte nicht entfernt werden.", "blurValue": "{value} Pixel", "dimValue": "{value} Prozent",
             "textures": {
                 "eclipse": "Sonnenfinsternis", "pulsar": "Pulsar", "supernova": "Supernova",
                 "black-hole": "Schwarzes Loch",

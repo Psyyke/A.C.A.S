@@ -52,6 +52,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "בחרו אילו הצעות הפרופיל הזה מרכז"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["קריאת המסך באמצעות השרת", "לאפשר לשרת המקומי למצוא ולקרוא את הלוח בלי לשתף את המסך בדפדפן"],
         "advancedSearchMode": ["מצב חיפוש","בחירת מגבלת החיפוש"],
         "advancedSearchMovetime": ["זמן מנוע למהלך (מילישניות)","זמן לכל מהלך"],
         "pipSharedBoard": ["לוח משותף", "שימוש בלוח אחד עם פרופילים אחרים"],
@@ -86,6 +87,30 @@
         "ghostScreenOffsetY": ["Y: היסט (px)",""], "useExternalChessEngine": ["מופעל", "האם המנוע החיצוני מופעל"], "instanceRestartTriggerCode": ["מקש להפעלה מחדש", "הפעלה מחדש של כל המופעים; שימושי במקרה של קריסה"], "concealAssistanceTriggerCode": ["מקש הסתרה", "הסתרה או הצגה של אפשרויות הסיוע (למשל חצי מסעים)"], "engineEnemyElo": ["דירוג Elo של היריב", "סיוע למנוע לשחק באופן אנושי יותר"], "concealAssistanceAutoDelayMs": ["הסתרה אוטומטית (ms)", "הסתרה אוטומטית לאחר פרק הזמן הזה"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "השרת המקומי מחפש לוח...",
+            "serverReading": "השרת המקומי קורא את הלוח.",
+            "serverUpdate": "יש לעדכן את השרת המקומי כדי לקרוא את המסך.",
+            "serverFailed": "קורא המסך המקומי: {error}",
+            "name": "שיתוף מסך",
+            "title": "שתפו מסך, חלון או לשונית ו־A.C.A.S יקרא מתוכם את לוח השחמט",
+            "active": "שיתוף המסך פעיל",
+            "stop": "עצירה",
+            "captureFailed": "לא ניתן להתחיל את שיתוף המסך.",
+            "waitingEngine": "ממתינים למנוע לפני הצגת הלוח המשותף.",
+            "instanceFailed": "A.C.A.S לא הצליח לפתוח מופע עבור המסך המשותף.",
+            "ended": "שיתוף המסך הסתיים.",
+            "crashed": "קריאת המסך נעצרה באופן בלתי צפוי.",
+            "stopped": "קריאת המסך המשותף הופסקה.",
+            "setupFailed": "לא ניתן להתחיל בקריאת המסך.",
+            "started": "קוראים את המסך שלכם. פתחו לוח שחמט והוא יופיע כאן.",
+            "overlayUpdate": "עדכנו את השרת המקומי כדי למקם את הציורים בשיתוף המסך.",
+            "overlayLimit": "הגעתם למגבלת התאמת צילומי המסך.",
+            "overlayNoMatch": "הלוח המשותף מוסתר או שלא נמצאה לו התאמה יחידה במסך.",
+            "overlayFailed": "לא ניתן להתאים את הלוח המשותף: {error}",
+            "screenPermission": "אפשרו לשרת החישוב להקליט את המסך בהגדרות macOS.",
+            "noDisplays": "אין תמונות זמינות מהצגים. בדקו את הרשאות הקלטת המסך."
+        },
         "serverUpdate": {
             "title": "צריך לעדכן את השרת",
             "message": "עדכנו את שרת A.C.A.S המקומי לגרסה {version} או חדשה יותר, ואז הפעילו אותו מחדש. גרסאות ישנות עלולות שלא לעבוד כראוי עם האפליקציה הזו.",
@@ -422,7 +447,7 @@
             "removeFailed": "לא ניתן להסיר את האישיות.",
             "build": "בניית אישיות או בדיקתה (.pbin)"
         },
-        "appearance": {"colors":"צבעים","colorsHint":"ערכת נושא ולוח","closeColors":"סגירת הגדרות צבע","customImage": "תמונת רקע מותאמת אישית", "blur": "טשטוש תמונה", "imageHint": "PNG, JPEG, WebP, GIF או AVIF, עד 10 MB. נשמרת רק בדפדפן הזה ולא נכללת בייצוא ההגדרות.", "noImage": "לא נבחרה תמונה", "chooseImage": "בחירת תמונת רקע", "removeImage": "הסרת תמונה", "noBook": "לא נטען ספר", "chooseBook": "בחירת ספר פתיחות", "removeBook": "הסרת ספר פתיחות", "loadingImage": "התמונה השמורה נטענת…", "imageUnavailable": "התמונה השמורה אינה זמינה. בחרו תמונה כדי לנסות שוב.", "invalidImage": "לא ניתן לקרוא את התמונה הזאת.", "imageType": "בחרו תמונת PNG, JPEG, WebP, GIF או AVIF.", "imageSize": "גודל התמונה חייב להיות 10 MB או פחות.", "imageSaveFailed": "לא ניתן לשמור את תמונת הרקע. ייתכן שהאחסון אינו זמין או מלא.", "imageRemoveFailed": "לא ניתן להסיר את תמונת הרקע השמורה.", "bookRemoveFailed": "לא ניתן להסיר את ספר הפתיחות.", "blurValue": "{value} פיקסלים", "textures": {"eclipse": "ליקוי", "pulsar": "פולסר", "supernova": "סופרנובה", "black-hole": "חור שחור", "none": "ללא", "chess": "שחמט", "paper": "נייר", "tartan": "בד משובץ", "boxes": "קופסאות", "dotted": "נקודות", "striped": "פסים", "circles": "עיגולים", "isometric": "איזומטרי", "abstract": "מופשט", "watercolor": "צבעי מים", "pastel-watercolor": "צבעי מים פסטליים", "frosted-glass": "זכוכית חלבית", "liquid-glass": "זכוכית נוזלית", "theme-glass": "זכוכית בצבע ערכת הנושא", "rainbow": "קשת", "linen": "פשתן", "woven": "אריג", "chevron": "זיגזג", "diamonds": "מעוינים", "blueprint": "שרטוט", "waves": "גלים", "aurora": "זוהר הקוטב", "topographic": "טופוגרפי", "starfield": "שמי כוכבים", "nebula": "ערפילית", "deep-space": "חלל עמוק", "hologram": "הולוגרמה", "orbital": "מסלולי", "synthwave": "סינת'ווייב", "cyberpunk": "סייברפאנק", "custom-image": "תמונה מותאמת אישית"}},
+        "appearance": {"colors":"צבעים","colorsHint":"ערכת נושא ולוח","closeColors":"סגירת הגדרות צבע","customImage": "תמונת רקע מותאמת אישית", "blur": "טשטוש תמונה", "dim": "החשכת תמונה", "imageHint": "PNG, JPEG, WebP, GIF או AVIF, עד 10 MB. נשמרת רק בדפדפן הזה ולא נכללת בייצוא ההגדרות.", "noImage": "לא נבחרה תמונה", "chooseImage": "בחירת תמונת רקע", "removeImage": "הסרת תמונה", "noBook": "לא נטען ספר", "chooseBook": "בחירת ספר פתיחות", "removeBook": "הסרת ספר פתיחות", "loadingImage": "התמונה השמורה נטענת…", "imageUnavailable": "התמונה השמורה אינה זמינה. בחרו תמונה כדי לנסות שוב.", "invalidImage": "לא ניתן לקרוא את התמונה הזאת.", "imageType": "בחרו תמונת PNG, JPEG, WebP, GIF או AVIF.", "imageSize": "גודל התמונה חייב להיות 10 MB או פחות.", "imageSaveFailed": "לא ניתן לשמור את תמונת הרקע. ייתכן שהאחסון אינו זמין או מלא.", "imageRemoveFailed": "לא ניתן להסיר את תמונת הרקע השמורה.", "bookRemoveFailed": "לא ניתן להסיר את ספר הפתיחות.", "blurValue": "{value} פיקסלים", "dimValue": "{value} אחוזים", "textures": {"eclipse": "ליקוי", "pulsar": "פולסר", "supernova": "סופרנובה", "black-hole": "חור שחור", "none": "ללא", "chess": "שחמט", "paper": "נייר", "tartan": "בד משובץ", "boxes": "קופסאות", "dotted": "נקודות", "striped": "פסים", "circles": "עיגולים", "isometric": "איזומטרי", "abstract": "מופשט", "watercolor": "צבעי מים", "pastel-watercolor": "צבעי מים פסטליים", "frosted-glass": "זכוכית חלבית", "liquid-glass": "זכוכית נוזלית", "theme-glass": "זכוכית בצבע ערכת הנושא", "rainbow": "קשת", "linen": "פשתן", "woven": "אריג", "chevron": "זיגזג", "diamonds": "מעוינים", "blueprint": "שרטוט", "waves": "גלים", "aurora": "זוהר הקוטב", "topographic": "טופוגרפי", "starfield": "שמי כוכבים", "nebula": "ערפילית", "deep-space": "חלל עמוק", "hologram": "הולוגרמה", "orbital": "מסלולי", "synthwave": "סינת'ווייב", "cyberpunk": "סייברפאנק", "custom-image": "תמונה מותאמת אישית"}},
         "settingsNavbarGlobalSubtitle": "ההגדרות משפיעות על כל המופעים", "settingsNavbarInstanceSubtitle": "ההגדרות משפיעות רק על המופע \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "הדירוגים של Maia 2/3 משוערים. לניתוח אמין השתמשו ב־Stockfish.",

@@ -4,21 +4,54 @@ Please visit the GitHub for more details: https://github.com/Psyyke/A.C.A.S
 
 This file includes local hosting setup, platform requirements and dependency licenses.
 
+On the first launch, accept the Terms of Service to start the server. Your
+acceptance is saved on this computer. Closing the prompt quits the app without
+saving acceptance, so the prompt returns on the next launch.
+
 Open **Settings** with the gear beside the connection status and port. Choose any
 of the main app's 42 languages, adjust the server text size, or toggle console
 line wrapping. These preferences apply right away and are saved on this computer.
-You can also clear the cache here.
+You can also clear the cache here. Until you pick a language, the server simply
+follows your system language when it knows it, and English otherwise.
+
+Pick a **Custom Background Image** to put your own picture behind the whole app,
+logs and the checkerboard floor included. It is always cropped to fill the window,
+and the blur and dimness sliders keep even busy pictures calm. The image stays on
+this computer.
 
 GPU acceleration for the server windows is off by default. You can turn it on
 in Settings and restart the server to apply the change. This does not change
 GPU use by chess engines or Pena.
+On Windows, server colors use SDR sRGB to avoid monitor-dependent color changes
+in transparent drawings. This does not change arrow opacity or your GPU setting.
+Restart the server after updating to pick up this compatibility safeguard.
+Native server-window visibility animations are disabled, so Ghost drawings
+appear at their final size and opacity without a fade or zoom. Desktop drawing
+windows stay shown once they appear and clear themselves instead of hiding, so
+old arrows never flash back and drawings keep working on PCs where Windows
+refuses hidden-window screenshots.
+If Windows hides an overlay or its renderer reloads, the next current drawing
+restores it. Renderer failures are reported and retried rather than leaving a
+cached blank window. An empty display list is also rediscovered on retry, so a
+temporary capture failure does not leave the board finder stuck.
+
+**Solid drawing pixels** is on by default, with any saved choice kept.
+You can change it in Settings and compare right away without opening a
+screenshot tool. This mode uses a fine, stationary pattern of solid
+and clear pixels instead of translucent pixels. The board stays visible through
+the gaps, but fills and thin edges can look grainier. Only desktop drawings
+change. Turn it off again to get the usual smooth drawings back. The older
+`--overlay-dither` launch flag still works too and keeps the mode on.
+This is a compatibility workaround, not a confirmed fix for intermittent dimming
+in smooth mode.
+
 **Credits & licences** opens a searchable panel for app libraries, fonts,
 icons and optional AI downloads. Expand an entry to read its licence or
 follow its source links. Chromium notices open as a separate document.
 To change the port, save it in Settings. This restarts the server app and stops
 running engines, so set the same port in the web GUI to reconnect.
 
-The web app needs server version **1.2.1** or newer. It shows a dismissible update
+The web app needs server version **1.3.0** or newer. It shows a dismissible update
 floaty when an older server connects, including legacy servers that do not report
 their version. The warning links to the latest release and appears only once per
 page visit. It closes automatically when a compatible server connects.
@@ -29,6 +62,109 @@ On macOS, closing the window keeps the app running as usual.
 
 File picker titles use the chosen language, while system-provided controls and
 backend diagnostic details may still appear in English.
+
+## Screenshare drawings
+
+For a browser-picker-free setup, open the web GUI's **Ghost Script** panel and
+enable **Read screen with server**. Keep the GUI and local server open.
+Local confirmation is currently disabled, so there is no server approval prompt.
+The server reads the largest visible checkered board across its displays using
+the same model, settled-square tracking and mid-game recovery as Screenshare.
+It shares the existing hidden capture renderer and persistent display streams.
+Once found, the board is read through a crop, with periodic full-view searches.
+Pixels and recognition stay off the server's UI thread and on your computer.
+The visible GUI viewport is excluded so its own board cannot become the source.
+When the GUI window is not focused it may be behind the chess window, so its area
+only loses to another board instead of being blocked.
+Covering the board pauses drawings but does not stop searching. The reader
+checks again every half second while lost and keeps the game history when the
+same board returns. Capture failures retry in the background instead of
+ending the session.
+
+The checkbox is off by default and applies globally, not per engine profile.
+Turn it off, turn Ghost Script off, close the detected instance or disconnect the
+GUI to stop reading. A saved enabled checkbox resumes reading when the GUI
+reconnects. Only one GUI can own the reader at a time. Errors and missing server
+support appear beside the checkbox. No external chess engine is required.
+On macOS, allow Screen Recording. Native Wayland is unsupported.
+
+**Draw on screen** remains a separate checkbox. Native readings already know
+their display coordinates, so their drawings skip the extra reference-matching
+pass. On Windows, Screenshare overlays are excluded from desktop capture,
+including browser Screenshare, so the reader does not read its own hints.
+Native reading sends only chess states and board geometry to its owning GUI,
+never image crops or screenshots. Desktop pixels stay in the capture renderer,
+even while a board is covered or disappears.
+
+The web GUI's **Screenshare** feature can use [**Draw on screen** in the Ghost Script settings](https://acaschess.com/app/?shl=ghostScreenOverlay)
+for a whole screen, a window or a browser tab. Use a server build that reports
+capture matching support. The GUI asks for an update when an older server cannot
+position these drawings.
+
+Desktop capture and board matching run in an isolated hidden renderer using
+persistent video streams. They do not block the server window or its controls.
+Known boards follow their grid lines instead of being rediscovered for every
+arrow. Ongoing monitoring reads a padded board crop, with full-frame checks
+periodically or after movement. A crop miss reuses the same video frame for the
+full-frame retry. Matching runs at most four times per second, separately from drawing
+updates, and also handles rectangular variant boards.
+
+While this mode is drawing, the server inspects local display images in memory
+to find the board reference supplied by the GUI. Nothing is uploaded or saved.
+Keep the entire board visible on one display. Hidden, covered or ambiguous boards
+pause the drawings, including identical copies on several displays. On macOS,
+allow Screen Recording for the Calculation Server. Native Wayland is unsupported.
+Display bounds and scaling come from Electron, not the web GUI window.
+The existing optional offsets still use physical pixels.
+
+For Screenshare drawings, two left clicks in different board squares or a
+left-button drag between squares clear the current hints as soon as the mouse
+is released. A single selection, repeated clicks on the same square and clicks
+outside the matched board do not clear them. The server keeps that position's
+hints hidden until Screenshare recognizes another position, so delayed analysis
+cannot bring the old arrows back. This is a gesture heuristic, not a legality
+check. With browser-only capture, an attempted illegal move can leave hints hidden until the position changes.
+
+With native screen reading, including independence mode, the same hook also
+helps the reader tell a held piece from a move. Once the pressed square changes,
+the reader waits for release and fresh pixels. A matching drop can shorten the
+wait on an already clear legal move. The mouse never supplies a position, and
+an off-board release doesn't get treated as a move. If a drop leaves the board
+unchanged, a fresh settled capture can restore the same suggestion. A timer or
+an overlay heartbeat alone can't bring it back.
+
+The listener is shared by matched Screenshare drawings, native reading and
+the optional shortcuts. It stays available through brief motion pauses. Only
+board-relative press and drop hints go to the local reader. It doesn't poll
+the pointer, record its path or send mouse events to the GUI.
+It shares its native hook with the optional keyboard triggers below. On macOS,
+allow Accessibility for the Calculation Server to enable early clearing.
+If the native listener cannot start, the server logs the error and ordinary
+vision-based clearing still works.
+
+### Keyboard triggers
+
+With Ghost Script, Screenshare or external engines active, the GUI can use the
+server for the existing restart and concealment keyboard triggers. They work
+across desktop apps without a userscript on the focused page. Mouse and touch
+trigger gestures stay page-local. Native keys ignore Ctrl, Alt and Meta chords.
+Choose your keys with global typing in mind.
+
+One GUI can register at most two keys across the whole server, one for each
+action. Binding changes are limited to once per second, actions have a 500 ms
+cooldown and holding a key does not repeat it. The server sends only an action
+name and its time, never typed text, raw keycodes or unrelated keystrokes.
+Stopping or disconnecting unregisters the bindings. macOS needs Accessibility.
+
+While native handling is active, duplicate GUI and userscript key triggers are
+ignored. Unsupported servers and unavailable native hooks keep the page-local
+fallback. Restarting a Screenshare instance reloads its engines without closing
+the capture, so the browser does not ask you to share again.
+
+Rendering layers are independent. Suggestions replace only their own profile
+and category, without clearing metrics, feedback or Pena teaching. Complete
+snapshots are coalesced before sending, unchanged shapes retain their identity,
+and timed teaching markings expire independently.
 
 ## Adding engines
 
@@ -45,6 +181,165 @@ with the file picker. Files stay in their original locations.
 On Windows, run the server as a normal user. Windows can block drops from
 Explorer if the server is running as administrator. Close an elevated server
 and start it normally before trying again.
+
+## Independence mode
+
+Want suggestions without the A.C.A.S GUI at all? Turn on **Independence mode**
+in the server settings. The server then reads the board from your screen by
+itself and draws the engine's moves right on top of it. Nothing is hosted
+while it is on. The GUI connection is closed, and the port, **AI** button and
+connection status are hidden, since they do nothing in this mode.
+
+Each engine card gets a settings button in the middle. Clicking the card itself
+picks that engine for suggestions and starts it right away, and it keeps
+running until you pick another one or turn the mode off. Clicking it again while
+it runs just tells you it's already going. To restart it, kill it first. In the settings you
+can choose how it searches (depth or nodes, move time, or infinite) and how
+many moves it suggests. Below that are the engine's own UCI options, loaded
+live from the engine and saved for next time. If you do not pick an engine,
+the first one in the library is used. Its console shows up as **Local**.
+
+Independence mode starts at depth **10** unless you've saved another depth.
+That tells the engine when to stop, not how fast to search. Native engines
+run as separate processes. The server doesn't impose a CPU or thread quota.
+If your engine offers **Threads**, you can choose how many to use in its UCI
+options. The engine keeps its own default unless you change it. Console lines
+are displayed in batches so verbose output takes less work to draw. Move
+replies don't wait for the console.
+
+The engine gets the current FEN, not a PGN. A late reply from the last position
+is discarded. If the engine returns an illegal move, the server tries once
+more without drawing it. After a second bad reply it waits for the next board.
+Four small green corner marks show where independence mode has found the board.
+Corners without an arrow mean the reader sees the board but has no move to show
+yet, for example while the engine thinks or a turn policy suppresses suggestions.
+A diagram without turn evidence is analyzed using the reader's best guess.
+Losing the board or hiding the drawings clears the corners too.
+On a confirmed position,
+restarting a search need not blink out an already verified suggestion. A legal
+line can stay visible while the engine retries a bad final move for that same FEN.
+
+If the engine exits during a search or its input pipe closes, independence
+tries one replacement for the current board. A move-time search also gets a
+retry if there is still no final reply three seconds past its requested time.
+Depth, node and infinite searches have no fixed wall-clock deadline. A second
+failure on the same board waits for a new position or a manual restart. The
+server won't make up a move to fill the gap.
+
+Changing an engine option waits for the old search to stop and for the engine
+to report ready. Only then is the change saved. The replacement restores
+compatible values, not button presses, and asks for no more variations than
+the engine advertises. For the connected GUI's **Launch parameters**, quote a
+path with spaces, for example `--weights="C:\Chess Models\net.pb"`. Paths go
+straight to the executable as arguments, not through a shell. Use a UCI
+executable built for your OS and CPU, with any model files and libraries it
+needs. A WinBoard-only engine needs its own UCI adapter.
+
+There are a few extras too, just like in the GUI:
+
+- **Arrow opacity** starts at 50%. Adjust it for each engine to make its arrows fainter or bolder.
+- **Reset settings** restores the defaults for just this engine, including its UCI options.
+  It clears the opening book and personality selections without deleting the files.
+  Your global shortcuts and choice of engine stay as they are.
+- **Only top moves** waits for the search to finish before drawing.
+- **Opening book** takes a Polyglot `.bin` (or `.bin.gz`) or an `.epd` file.
+  Book moves show up as white arrows unless you pick another color.
+- **Personality** takes a `.pbin` file and reorders the engine's moves to
+  play more like that player.
+- **Funneling** shows a single move. **Books** picks a book move whenever
+  there is one. **All** also picks from the engine's moves using the move
+  percentages, and **Prefer book** reaches for the book first.
+- **Choose alternative types** splits Alternative into Secondary, Mistake,
+  Blunder, Miss and Other, so you can say exactly how often each kind shows up.
+  Change any percentage and the others rebalance to keep the total at 100.
+- **Follow personality habits** swaps your percentages for the mistake rates
+  the personality learned from its games, so it slips up about as often as
+  that player did.
+- **Colors** let you pick the arrow color for best, secondary, mistake,
+  blunder, miss, opponent and book moves.
+- **Move detail** works like in the GUI. You can show only the piece to move
+  or only where it goes, and keep just captures or just quiet moves.
+- **Filter shown pieces** has separate choices for your pieces and the opponent's,
+  including other pieces on supported variant boards. It filters hints, not the
+  recognized position sent to the engine.
+- **Filled squares** can replace move arrows. Piece-only and destination-only
+  hints still reveal just the requested square.
+- **Only warning moves** hides good moves and books. It requests up to 200
+  legal alternatives, within the engine's MultiPV limit, and shows the enabled
+  mistake, blunder and miss categories. An engine that reports only its best
+  move cannot provide scored alternatives. The server warns instead of making
+  up warnings. This mode ignores Funneling.
+- **Always my turn** analyzes your side even when the recognized turn is the
+  other side. **Reverse side** swaps which color counts as yours without
+  rotating the board. **Only own turn** checks the recognized turn first, so
+  combining it with Always my turn still suppresses the opponent's positions.
+  With both turn restrictions off, either side can get suggestions.
+  Forcing a turn clears any en passant opportunity belonging to the other turn.
+  A diagram alone cannot prove whose turn it really is.
+- **Rendering settings** includes controlled, contested and safe squares,
+  dots, capture and long-range lines, knight vision, vision-side selection and
+  per-piece evaluations. Enable external rendering to show these layers.
+  Metrics run separately from move searches and stale results are discarded.
+  They use the same shapes in smooth and Solid drawing pixels modes. Dots,
+  text and thin lines can look grainier in the latter.
+- **Auto conceal (ms)** hides drawings after the chosen time from starting
+  or revealing them, not from the last move. Zero turns it off. A conceal key
+  must be enabled so you can bring drawings back.
+- **Move time** hands the time to the engine with `go movetime`, so the
+  engine keeps its own clock and stops by itself.
+- Settings that can't do anything with your current choices fade out until
+  they can. Personality and the move percentages need at least two suggested
+  moves, for example, and Depth rests while Nodes is above 0. Click a faded
+  setting and the one holding it back lights up in soft yellow.
+- **Shortcuts** work anywhere on your desktop. **Q** hides the drawings and
+  **R** restarts the engine and forces a fresh full-view board search.
+  This also works when no board has been found yet. Capture stays open and
+  remembered games are kept. Click a key to change it, or press Backspace to
+  turn it off. If you close the server with the drawings hidden, they stay
+  hidden next time. While drawings are hidden, the server window is lightly blurred
+  with a centered reminder showing which key brings them back. The reminder
+  stays until drawings return and updates if you change the shortcut.
+  At startup, the window waits for saved settings, fonts and the reminder
+  before appearing, so the cover does not arrive after the rest of the interface.
+
+Green arrows are your best moves and blue ones are the alternatives. Mistakes,
+blunders and misses get their own colors wherever they rank. When it is the
+other side's turn, red arrows show that side's suggestions unless your turn
+settings suppress them. Independence reads regular chess (8x8), Capablanca chess (10x8) and
+Grand Chess (10x10). For a ten-file board, pick a UCI engine that lists the
+matching variant, such as a compatible Fairy-Stockfish build. With a
+standard-only engine you'll see a warning instead of arrows for the wrong
+rules. Opening books and personality ranking are for standard chess only.
+Pena and feedback tied to a played game still need the connected setup. Turn the
+mode off to bring the server back, no restart needed.
+
+### Discord messages
+
+Each engine has an opt-in **Messages** section. Paste a Discord webhook URL,
+choose a template and save. **Test webhook** sends an explicit test using those
+saved settings. Treat the URL like a password and do not share it.
+You can enable messages before adding the URL. No messages are sent until a
+valid URL is saved.
+Only Discord HTTPS webhook endpoints are accepted, with redirects disabled.
+Mentions are disabled in sent messages.
+
+Completed analyses can include the move, recognized and analyzed FEN, engine
+statistics and whether the turn was assumed or the drawings were concealed.
+Messages are sent when the engine finishes an analysis. The template help lists
+the available variables. Engine errors are shown in the server instead.
+Add `{rawUci}` to the template to include the latest primary info line and
+bestmove. This is not a full engine log and is subject to Discord's message
+length limit. Existing `{engineOutput}` templates keep their previous raw UCI
+setting, so disabled output is not shared unexpectedly.
+The optional board is a text diagram generated from FEN, never a desktop
+screenshot. Turning this on shares the chosen chess data with Discord.
+
+Messages use a bounded latest-event queue with a configurable interval of at
+least one second between sends. For example, 5000 ms is five seconds. During
+that wait, only the latest result is kept and superseded positions are dropped.
+Discord rate limits delay later messages. Failed deliveries are reported
+without exposing the secret URL and are not automatically resent.
+Capture, searches and drawing never wait for the network.
 
 ## Pena AI (native GGUF)
 

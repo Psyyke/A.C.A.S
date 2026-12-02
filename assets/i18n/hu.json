@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Válassza ki, mit válogat össze ez a profil"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Képernyő olvasása a szerverrel", "Engedélyezze, hogy a helyi szerver megkeresse és beolvassa a táblát a böngésző képernyőmegosztása nélkül"],
         "advancedSearchMode": ["Keresési mód","Válasszon keresési korlátot"],
         "advancedSearchMovetime": ["Motor lépésideje (ms)","Lépésenkénti idő"],
         "pipSharedBoard": ["Tábla megosztása", "Egy tábla közös használata más profilokkal"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Automatikus elrejtés (ms)", "Rejtse el automatikusan a segítségfunkciókat ezen idő után"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "A helyi szerver táblát keres...",
+            "serverReading": "A helyi szerver beolvassa a táblát.",
+            "serverUpdate": "A képernyő olvasásához frissítse a helyi szervert.",
+            "serverFailed": "Helyi képernyőolvasó: {error}",
+            "name": "Képernyőmegosztás",
+            "title": "Ossz meg egy képernyőt, ablakot vagy lapot, és az A.C.A.S beolvassa róla a sakktáblát",
+            "active": "A képernyőmegosztás aktív",
+            "stop": "Leállítás",
+            "captureFailed": "Nem sikerült elindítani a képernyőmegosztást.",
+            "waitingEngine": "Várakozás a motorra a megosztott tábla megjelenítése előtt.",
+            "instanceFailed": "Az A.C.A.S nem tudott példányt nyitni a megosztott képernyőhöz.",
+            "ended": "A képernyőmegosztás véget ért.",
+            "crashed": "A képernyő beolvasása váratlanul leállt.",
+            "stopped": "A megosztott képernyő beolvasása leállt.",
+            "setupFailed": "Nem sikerült elindítani a képernyő beolvasását.",
+            "started": "A képernyőd beolvasása folyamatban. Nyiss meg egy sakktáblát, és itt megjelenik.",
+            "overlayUpdate": "Frissítsd a helyi szervert a megosztott képernyő rajzainak elhelyezéséhez.",
+            "overlayLimit": "Elérted a képernyőképek egyeztetési korlátját.",
+            "overlayNoMatch": "A megosztott tábla rejtve van, vagy nincs egyértelmű egyezése a képernyőn.",
+            "overlayFailed": "Nem sikerült azonosítani a megosztott táblát: {error}",
+            "screenPermission": "Engedélyezd a képernyőfelvételt a számítási szervernek a macOS beállításaiban.",
+            "noDisplays": "Nem érhetők el képernyőképek. Ellenőrizd a képernyőfelvétel engedélyeit."
+        },
         "serverUpdate": {
             "title": "A szervert frissíteni kell",
             "message": "Frissítsd a helyi A.C.A.S szervert a(z) {version} vagy újabb verzióra, majd indítsd újra. A régebbi verziók nem biztos, hogy megfelelően működnek ezzel az alkalmazással.",
@@ -599,14 +624,14 @@
             "colors": "Színek",
             "colorsHint": "Téma és tábla",
             "closeColors": "Színbeállítások bezárása",
-            "customImage": "Egyéni háttérkép", "blur": "Kép elmosása",
+            "customImage": "Egyéni háttérkép", "blur": "Kép elmosása", "dim": "Kép sötétítése",
             "imageHint": "PNG, JPEG, WebP, GIF vagy AVIF, legfeljebb 10 MB. Csak ebben a böngészőben tárolódik, az exportált beállításokban nem.",
             "noImage": "Nincs kiválasztott kép", "chooseImage": "Háttérkép kiválasztása", "removeImage": "Kép eltávolítása",
             "noBook": "Nincs betöltött könyv", "chooseBook": "Megnyitási könyv kiválasztása", "removeBook": "Megnyitási könyv eltávolítása",
             "loadingImage": "Mentett kép betöltése…", "imageUnavailable": "A mentett kép nem érhető el. Válasszon újra képet.",
             "invalidImage": "A kép nem olvasható.", "imageType": "Válasszon PNG, JPEG, WebP, GIF vagy AVIF képet.", "imageSize": "A kép mérete legfeljebb 10 MB lehet.",
             "imageSaveFailed": "A háttérkép nem menthető. A tárhely nem elérhető vagy megtelt.", "imageRemoveFailed": "A mentett háttérkép nem távolítható el.",
-            "bookRemoveFailed": "A megnyitási könyv nem távolítható el.", "blurValue": "{value} képpont",
+            "bookRemoveFailed": "A megnyitási könyv nem távolítható el.", "blurValue": "{value} képpont", "dimValue": "{value} százalék",
             "textures": {
                 "eclipse": "Napfogyatkozás", "pulsar": "Pulzár", "supernova": "Szupernóva",
                 "black-hole": "Fekete lyuk",

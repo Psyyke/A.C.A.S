@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Kies wat dit profiel bundelt"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Scherm lezen met server", "Laat de lokale server het bord zoeken en lezen zonder schermdeling in de browser"],
         "advancedSearchMode": ["Zoekmodus","Kies de zoeklimiet"],
         "advancedSearchMovetime": ["Engine-denktijd (ms)","Tijd per zet"],
         "pipSharedBoard": ["Bord delen", "Deel één bord met andere profielen"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Automatisch verbergen (ms)", "Hulpfuncties na deze tijd automatisch verbergen"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "De lokale server zoekt naar een bord...",
+            "serverReading": "De lokale server leest het bord.",
+            "serverUpdate": "Werk de lokale server bij om het scherm te lezen.",
+            "serverFailed": "Lokale schermlezer: {error}",
+            "name": "Schermdelen",
+            "title": "Deel een scherm, venster of tabblad en A.C.A.S leest het schaakbord eruit",
+            "active": "Schermdelen actief",
+            "stop": "Stoppen",
+            "captureFailed": "Schermdelen kon niet worden gestart.",
+            "waitingEngine": "Wachten op de engine voordat het gedeelde bord wordt getoond.",
+            "instanceFailed": "A.C.A.S kon geen instantie openen voor het gedeelde scherm.",
+            "ended": "Schermdelen is beëindigd.",
+            "crashed": "Het lezen van het scherm is onverwacht gestopt.",
+            "stopped": "Het lezen van het gedeelde scherm is gestopt.",
+            "setupFailed": "Het lezen van het scherm kon niet worden gestart.",
+            "started": "Je scherm wordt gelezen. Open een schaakbord en het verschijnt hier.",
+            "overlayUpdate": "Werk de lokale server bij om tekeningen op het gedeelde scherm te plaatsen.",
+            "overlayLimit": "De limiet voor het vergelijken van schermopnamen is bereikt.",
+            "overlayNoMatch": "Het gedeelde bord is verborgen of heeft geen unieke overeenkomst op het scherm.",
+            "overlayFailed": "Het gedeelde bord kan niet worden gevonden: {error}",
+            "screenPermission": "Sta schermopname toe voor de rekenserver in de macOS-instellingen.",
+            "noDisplays": "Geen beeldschermbeelden beschikbaar. Controleer de machtigingen voor schermopname."
+        },
         "serverUpdate": {
             "title": "De server moet worden bijgewerkt",
             "message": "Werk je lokale A.C.A.S-server bij naar versie {version} of nieuwer en start hem daarna opnieuw. Oudere versies werken mogelijk niet goed met deze app.",
@@ -599,14 +624,14 @@
             "colors": "Kleuren",
             "colorsHint": "Thema en bord",
             "closeColors": "Kleurinstellingen sluiten",
-            "customImage": "Eigen achtergrondafbeelding", "blur": "Afbeeldingsvervaging",
+            "customImage": "Eigen achtergrondafbeelding", "blur": "Afbeeldingsvervaging", "dim": "Afbeeldingsverduistering",
             "imageHint": "PNG, JPEG, WebP, GIF of AVIF, maximaal 10 MB. Alleen in deze browser opgeslagen, niet in geëxporteerde instellingen.",
             "noImage": "Geen afbeelding gekozen", "chooseImage": "Achtergrondafbeelding kiezen", "removeImage": "Afbeelding verwijderen",
             "noBook": "Geen boek geladen", "chooseBook": "Openingsboek kiezen", "removeBook": "Openingsboek verwijderen",
             "loadingImage": "Opgeslagen afbeelding laden…", "imageUnavailable": "Opgeslagen afbeelding niet beschikbaar. Kies opnieuw een afbeelding.",
             "invalidImage": "Deze afbeelding kon niet worden gelezen.", "imageType": "Kies een PNG-, JPEG-, WebP-, GIF- of AVIF-afbeelding.", "imageSize": "De afbeelding mag maximaal 10 MB zijn.",
             "imageSaveFailed": "De achtergrond kon niet worden opgeslagen. De opslag is mogelijk niet beschikbaar of vol.", "imageRemoveFailed": "De opgeslagen achtergrondafbeelding kon niet worden verwijderd.",
-            "bookRemoveFailed": "Het openingsboek kon niet worden verwijderd.", "blurValue": "{value} pixels",
+            "bookRemoveFailed": "Het openingsboek kon niet worden verwijderd.", "blurValue": "{value} pixels", "dimValue": "{value} procent",
             "textures": {
                 "eclipse": "Zonsverduistering", "pulsar": "Pulsar", "supernova": "Supernova",
                 "black-hole": "Zwart gat",

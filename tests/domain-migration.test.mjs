@@ -127,7 +127,7 @@ test('legacy public pages and deep 404 links redirect in a browser without break
     }
 });
 
-test('userscript version warning appears below 2.6.0 but not at or above it', async () => {
+test('userscript version warning appears below 2.6.1 but not at or above it', async () => {
     const [globals, gui] = await Promise.all([
         readFile(new URL('../app/assets/js/globals.js', import.meta.url), 'utf8'),
         readFile(new URL('../app/assets/js/gui.js', import.meta.url), 'utf8')
@@ -139,7 +139,7 @@ test('userscript version warning appears below 2.6.0 but not at or above it', as
     assert.ok(minimum && compare && start >= 0 && end > start);
     const warn = new Function('GM_info', 'updateYourUserscriptElem', 'toast',
         `${minimum[0]}\n${compare[0]}\nconst TRANS_OBJ = null;\n${gui.slice(start, end)}`);
-    for(const [version, expected] of [['2.5.9', true], ['2.6.0', false], ['2.6.1', false]]) {
+    for(const [version, expected] of [['2.5.9', true], ['2.6.0', true], ['2.6.1', false], ['2.6.2', false]]) {
         let shown = false, notified = false;
         warn({ script: { version } }, {
             textContent: '', classList: { remove: name => { shown = name === 'hidden'; } }

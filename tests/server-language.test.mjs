@@ -1,9 +1,226 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { chromium } from 'playwright';
 import { startServer } from './maia-elo/serve.mjs';
+
+test('engine and settings buttons share border colors in normal and hover states', async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    try {
+        const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
+        const html = readFileSync(new URL('../appServer/ui/index.html', import.meta.url), 'utf8')
+            .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+        await page.route(`${url}/appServer/ui/index.html`, route => route.fulfill({ contentType: 'text/html', body: html }));
+        await page.goto(`${url}/appServer/ui/index.html`);
+        await page.addStyleTag({ content: '#server-controls button { transition: none !important; }' });
+        const buttons = ['#addEngineBtn', '#stopBtn', '#open-local-ai', '#portSettingsBtn'];
+        for(const width of [800, 320]) {
+            await page.setViewportSize({ width, height: 800 });
+            await page.mouse.move(0, 0);
+            const normal = [];
+            const hovered = [];
+            for(const selector of buttons) {
+                const button = page.locator(selector);
+                normal.push(await button.evaluate(element => getComputedStyle(element).borderColor));
+                await button.hover();
+                hovered.push(await button.evaluate(element => getComputedStyle(element).borderColor));
+                await page.mouse.move(0, 0);
+            }
+            assert.ok(normal.every(color => color === normal[3]), `${width}px normal: ${normal}`);
+            assert.ok(hovered.every(color => color === hovered[3]), `${width}px hover: ${hovered}`);
+            assert.notEqual(normal[3], hovered[3]);
+        }
+    } finally {
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
+
+test('narrow headers stack full-width controls and keep the running count on one line', async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    try {
+        const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
+        const html = readFileSync(new URL('../appServer/ui/index.html', import.meta.url), 'utf8')
+            .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+        await page.route(`${url}/appServer/ui/index.html`, route => route.fulfill({ contentType: 'text/html', body: html }));
+        await page.goto(`${url}/appServer/ui/index.html`);
+        await page.addScriptTag({ url: `${url}/appServer/ui/js/i18n.js` });
+        await page.evaluate(() => document.fonts.ready);
+        assert.equal(await page.locator('#acas-is-free-reminder').isVisible(), true);
+        await page.setViewportSize({ width: 320, height: 800 });
+        const typography = await page.locator('#stopBtn span, #portSettingsBtn span').evaluateAll(elements =>
+            elements.map(element => {
+                const style = getComputedStyle(element);
+                return [style.fontFamily, style.fontSize, style.fontWeight];
+            }));
+        assert.deepEqual(typography[1], typography[0], 'settings text matches the engine buttons');
+        const iconRatios = await page.locator('#addEngineBtn .bi, #portSettingsBtn .bi').evaluateAll(elements =>
+            elements.map(element => parseFloat(getComputedStyle(element, '::before').fontSize)
+                / parseFloat(getComputedStyle(element.parentElement).fontSize)));
+        assert.ok(iconRatios.length === 2 && iconRatios.every(ratio => ratio > 1 && ratio < 1.25),
+            `add and settings icons should be slightly larger: ${iconRatios}`);
+        assert.ok(iconRatios[1] < iconRatios[0], 'the settings icon is slightly smaller than the add icon');
+        assert.ok(await page.locator('.server-controls-end').evaluate(element => {
+            const style = getComputedStyle(element);
+            return parseFloat(style.borderTopWidth) > 0 && parseFloat(style.paddingTop) > 0;
+        }), 'A divider separates settings from the engine buttons');
+        const languages = await page.locator('#server-language option').evaluateAll(options => options.map(option => option.value));
+        for(const width of [280, 320, 360, 420, 421, 500, 501, 800]) {
+            await page.setViewportSize({ width, height: 800 });
+            assert.equal(await page.locator('#acas-is-free-reminder').isVisible(), width > 500, `${width}px`);
+            for(const language of languages) {
+                await page.evaluate(async language => {
+                    await window.serverI18n.setLanguage(language);
+                    document.getElementById('engineSummary').textContent = window.serverI18n.text('engineRunning', { count: 1 });
+                }, language);
+                for(const [independent, scale] of [[false, 1], [true, 1], [false, 1.5], [true, 1.5]]) {
+                    await page.evaluate(scale => document.documentElement.style.setProperty('--server-font-scale', scale), scale);
+                    await page.evaluate(enabled => document.body.classList.toggle('independent', enabled), independent);
+                    const layout = await page.evaluate(() => {
+                        const header = document.querySelector('#server-controls').getBoundingClientRect();
+                        const controls = [...document.querySelectorAll('#addEngineBtn, #stopBtn, #serverConnectionInfo, #open-local-ai, #portSettingsBtn')]
+                            .filter(element => element.getClientRects().length && getComputedStyle(element).clipPath === 'none')
+                            .map(element => ({ id: element.id, ...element.getBoundingClientRect().toJSON() }));
+                        const labels = [...document.querySelectorAll('#addEngineBtn span, #stopBtn span, #portSettingsBtn span')]
+                            .filter(element => element.getClientRects().length).map(element => ({
+                            text: element.getBoundingClientRect().toJSON(), button: element.parentElement.getBoundingClientRect().toJSON()
+                        }));
+                        const summary = document.getElementById('engineSummary');
+                        const heading = document.querySelector('.engine-library-heading');
+                        return { header: header.toJSON(), controls, labels,
+                            summary: summary.getBoundingClientRect().toJSON(),
+                            summaryStyle: getComputedStyle(summary).whiteSpace,
+                            heading: heading.getBoundingClientRect().toJSON(),
+                            title: heading.querySelector('h1').getBoundingClientRect().toJSON() };
+                    });
+                    assert.equal(layout.controls.length, independent ? 3 : width <= 600 ? 4 : 5);
+                    for(const control of layout.controls) {
+                        assert.ok(control.left >= layout.header.left && control.right <= layout.header.right
+                            && control.top >= layout.header.top && control.bottom <= layout.header.bottom,
+                        `${width}px ${language} ${independent} ${scale}: ${JSON.stringify(control)}`);
+                    }
+                    for(let i = 0; i < layout.controls.length; i++) for(let j = i + 1; j < layout.controls.length; j++) {
+                        const a = layout.controls[i], b = layout.controls[j];
+                        assert.ok(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top,
+                            `${width}px ${language} ${independent} ${scale}: ${a.id} overlaps ${b.id}`);
+                    }
+                    for(const { text, button } of layout.labels) {
+                        assert.ok(text.left >= button.left && text.right <= button.right && text.top >= button.top && text.bottom <= button.bottom,
+                            `${width}px ${language} ${independent} ${scale}: button label escapes its bounds`);
+                    }
+                    assert.equal(layout.summaryStyle, 'nowrap');
+                    assert.ok(layout.summary.left >= layout.heading.left && layout.summary.right <= layout.heading.right
+                        && (layout.summary.left >= layout.title.right || layout.summary.right <= layout.title.left),
+                    `${width}px ${language} ${scale}: running count overlaps or overflows`);
+                    if(width <= 500) {
+                        const add = layout.controls.find(control => control.id === 'addEngineBtn');
+                        const stop = layout.controls.find(control => control.id === 'stopBtn');
+                        const settings = layout.controls.find(control => control.id === 'portSettingsBtn');
+                        assert.ok(Math.abs(add.left - stop.left) < 1 && Math.abs(add.right - stop.right) < 1
+                            && Math.abs(add.left - settings.left) < 1 && Math.abs(add.right - settings.right) < 1
+                            && add.bottom <= stop.top && stop.bottom <= settings.top,
+                        `${width}px ${language} ${independent} ${scale}: controls are not stacked full-width`);
+                        assert.equal(await page.locator('#portSettingsBtn span').textContent(),
+                            await page.evaluate(() => window.serverI18n.text('settings')));
+                    } else {
+                        assert.equal(await page.locator('#portSettingsBtn span').isVisible(), false);
+                    }
+                }
+            }
+        }
+    } finally {
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
+
+test('empty library keeps its title when the resizable panel is too short', async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    try {
+        const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(url);
+        await page.evaluate(() => localStorage.removeItem('acas-server-panel-shrink'));
+        await page.setContent(`<link rel="stylesheet" href="${url}/appServer/ui/css/bootstrap.css">
+            <link rel="stylesheet" href="${url}/appServer/ui/css/main.css">
+            <div id="acas-header"></div><header id="server-controls"></header>
+            <div id="engine-library-heading" class="engine-library-heading"><h1>Engine library</h1></div>
+            <div id="engineGrid" class="engine-grid"><div class="engine-empty-state">
+                <i class="bi bi-cpu"></i><b>No engines added yet</b><span>Add an engine binary, then select it in the A.C.A.S web GUI.</span>
+            </div></div><div id="console-toolbar"><div id="panelResizer" tabindex="0"></div></div>`);
+        await page.addScriptTag({ url: `${url}/appServer/ui/js/panelResize.js` });
+        await page.evaluate(() => document.fonts.ready);
+        const panel = page.locator('#engineGrid');
+        const empty = panel.locator('.engine-empty-state');
+        const resizer = page.locator('#panelResizer');
+        for(const [width, scale, language, title, hint] of [
+            [800, 1, 'en', 'No engines added yet', 'Add an engine binary, then select it in the A.C.A.S web GUI.'],
+            [320, 1.5, 'ja', 'エンジンがまだありません', 'エンジンを追加して、A.C.A.S のウェブ画面で選択してください。']
+        ]) {
+            await page.setViewportSize({ width, height: 800 });
+            await page.evaluate(({ scale, language, title, hint }) => {
+                document.documentElement.style.setProperty('--server-font-scale', scale);
+                document.documentElement.lang = language;
+                document.querySelector('.engine-empty-state b').textContent = title;
+                document.querySelector('.engine-empty-state span').textContent = hint;
+            }, { scale, language, title, hint });
+            await resizer.press('End');
+            await page.waitForFunction(() => !document.querySelector('.engine-empty-state').classList.contains('compact'));
+            const fullHeight = await panel.evaluate(element => element.offsetHeight);
+            assert.equal(await empty.locator('i').isVisible(), true);
+            assert.equal(await empty.locator('span').isVisible(), true);
+            for(let step = 0; step < 12 && !await empty.evaluate(element => element.classList.contains('compact')); step++) {
+                await resizer.press('ArrowUp');
+                const fit = await empty.evaluate(element => {
+                    if(element.classList.contains('compact')) return true;
+                    const bounds = element.getBoundingClientRect();
+                    return [...element.children].every(child => {
+                        const rect = child.getBoundingClientRect();
+                        return rect.top >= bounds.top && rect.bottom <= bounds.bottom;
+                    });
+                });
+                assert.ok(fit, `${language}: full contents must not be clipped`);
+            }
+            assert.equal(await empty.evaluate(element => element.classList.contains('compact')), true, `${language}: compact when contents no longer fit`);
+            assert.equal(await empty.locator('i').isVisible(), false);
+            assert.equal(await empty.locator('span').isVisible(), false);
+            assert.ok(await empty.evaluate(element => {
+                const bounds = element.getBoundingClientRect(), title = element.querySelector('b').getBoundingClientRect();
+                return title.top >= bounds.top && title.bottom <= bounds.bottom;
+            }), `${language}: title remains within the panel`);
+            await empty.evaluate(element => {
+                const replacement = element.cloneNode(true);
+                replacement.classList.remove('compact');
+                element.replaceWith(replacement);
+            });
+            await page.waitForFunction(() => document.querySelector('.engine-empty-state').classList.contains('compact'));
+            const compactHeight = await panel.evaluate(element => element.offsetHeight);
+            await resizer.press('ArrowDown');
+            assert.equal(await empty.locator('span').isVisible(), true, `${language}: expanding brings the hint back`);
+            await resizer.press('ArrowUp');
+            assert.equal(await empty.locator('span').isVisible(), false, `${language}: shrinking hides it again`);
+            assert.equal(await panel.evaluate(element => element.offsetHeight), compactHeight, `${language}: panel size does not jump`);
+            await resizer.press('End');
+            await page.waitForFunction(() => !document.querySelector('.engine-empty-state').classList.contains('compact'));
+            assert.equal(await panel.evaluate(element => element.offsetHeight), fullHeight, `${language}: the full panel height is restored`);
+            assert.equal(await empty.locator('i').isVisible(), true);
+            assert.equal(await empty.locator('span').isVisible(), true);
+        }
+        assert.deepEqual(errors, []);
+    } finally {
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
 
 test('server translation catalogs have matching keys and placeholders', () => {
     const source = readFileSync(new URL('../appServer/ui/js/i18n.js', import.meta.url), 'utf8')
@@ -22,9 +239,108 @@ test('server translation catalogs have matching keys and placeholders', () => {
         assert.deepEqual(Object.keys(catalog).sort(), Object.keys(en).sort(), language);
         for(const key of Object.keys(en)) {
             assert.ok(typeof catalog[key] === 'string' && catalog[key].trim(), `${language}: ${key} is empty`);
-            assert.doesNotMatch(catalog[key], /\?{2,}|\p{L}\?\p{L}|\?$/u, `${language}: ${key} has mangled characters`);
+            assert.doesNotMatch(catalog[key], en[key].endsWith('?') ? /\?{2,}|\p{L}\?\p{L}/u : /\?{2,}|\p{L}\?\p{L}|\?$/u,
+                `${language}: ${key} has mangled characters`);
             assert.deepEqual(placeholders(catalog[key]), placeholders(en[key]), `${language}: ${key}`);
         }
+    }
+});
+
+test('concealed drawings keep a centered blurred reminder until they return', async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    try {
+        const page = await browser.newPage({ viewport: { width: 735, height: 800 } });
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        const html = readFileSync(new URL('../appServer/ui/index.html', import.meta.url), 'utf8')
+            .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+        await page.route(`${url}/appServer/ui/index.html`, route => route.fulfill({ contentType: 'text/html', body: html }));
+        await page.goto(`${url}/appServer/ui/index.html`);
+        await page.addScriptTag({ url: `${url}/appServer/ui/js/i18n.js` });
+        await page.evaluate(() => {
+            window.engineUiGrid = document.getElementById('engineGrid');
+            window.savedEngines = [];
+            window.t = (...args) => window.serverI18n.text(...args);
+            window.visibilityFixture = { hidden: true, key: 'KeyQ', toasts: [] };
+            const fixture = window.visibilityFixture;
+            window.independentAPI = {
+                getMode: async () => true, getEngine: async () => null,
+                getHidden: async () => fixture.hidden,
+                getShortcuts: async () => ({ concealAssistance: fixture.key }),
+                onVisibility: cb => fixture.change = state => { Object.assign(fixture, state); cb(state); },
+                setMode: async enabled => { fixture.change({ hidden: enabled && fixture.hidden, key: fixture.key }); return enabled; }
+            };
+            window.toast = { message: text => fixture.toasts.push(text), error: text => fixture.toasts.push(text) };
+        });
+        await page.addScriptTag({ url: `${url}/appServer/ui/js/independence.js` });
+        const notice = page.locator('#independent-hidden-notice');
+        await page.waitForFunction(() => document.getElementById('independent-hidden-notice').matches(':popover-open'));
+        const appearance = await notice.locator('p').evaluate(element => {
+            const style = getComputedStyle(element), text = getComputedStyle(element.querySelector('span'));
+            return { textShadow: style.textShadow, boxShadow: style.boxShadow, background: style.backgroundColor,
+                border: style.borderWidth, weight: style.fontWeight, textFill: text.webkitTextFillColor };
+        });
+        assert.equal(appearance.textShadow, 'none');
+        assert.equal(appearance.boxShadow, 'none');
+        assert.equal(appearance.background, 'rgba(0, 0, 0, 0)');
+        assert.equal(appearance.border, '0px');
+        assert.equal(appearance.weight, '750');
+        assert.equal(appearance.textFill, 'rgba(0, 0, 0, 0)');
+        const expected = () => page.evaluate(() => window.serverI18n.text('hideShortcutHint', {
+            key: window.visibilityFixture.key.replace(/^Key/, '')
+        }));
+        assert.equal(await notice.textContent().then(text => text.trim()), await expected());
+        assert.deepEqual(await notice.evaluate(element => {
+            const rect = element.getBoundingClientRect(), text = element.querySelector('p').getBoundingClientRect();
+            return { bounds: [rect.x, rect.y, rect.width, rect.height], blur: getComputedStyle(element).backdropFilter,
+                centered: Math.abs(text.x + text.width / 2 - innerWidth / 2) < 1
+                    && Math.abs(text.y + text.height / 2 - innerHeight / 2) < 1 };
+        }), { bounds: [0, 0, 735, 800], blur: 'blur(4px)', centered: true });
+        await page.keyboard.press('Escape');
+        assert.equal(await notice.evaluate(element => element.matches(':popover-open')), true);
+        await page.waitForTimeout(5100);
+        assert.equal(await notice.isVisible(), true, 'the reminder outlasts the old temporary toast');
+        await page.evaluate(() => window.visibilityFixture.change({ hidden: false, key: 'KeyQ' }));
+        assert.equal(await notice.isVisible(), false);
+        await page.evaluate(() => {
+            document.getElementById('engineSettingsDialog').showModal();
+            window.visibilityFixture.change({ hidden: true, key: 'KeyJ' });
+        });
+        assert.equal(await notice.isVisible(), true);
+        assert.equal(await notice.textContent().then(text => text.trim()), await expected());
+        await page.selectOption('#server-language', 'fi', { force: true });
+        assert.equal(await notice.textContent().then(text => text.trim()), await expected());
+        await page.setViewportSize({ width: 360, height: 640 });
+        assert.deepEqual(await notice.boundingBox(), { x: 0, y: 0, width: 360, height: 640 });
+        await page.evaluate(() => window.visibilityFixture.change({ hidden: false, key: '' }));
+        assert.equal(await notice.isVisible(), false);
+        await page.evaluate(() => {
+            document.getElementById('engineSettingsDialog').close();
+            window.visibilityFixture.change({ hidden: true, key: 'KeyQ' });
+            document.getElementById('portSettingsDialog').showModal();
+        });
+        await page.locator('#server-independence').uncheck();
+        assert.equal(await notice.isVisible(), false);
+        assert.deepEqual(await page.evaluate(() => window.visibilityFixture.toasts), []);
+        assert.deepEqual(errors, []);
+    } finally {
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
+
+test('the Electron window waits for saved concealment and fonts before its first show', async t => {
+    const electron = path.resolve('appServer', 'node_modules', 'electron', 'dist', 'electron.exe');
+    if(process.platform !== 'win32' || !existsSync(electron)) return t.skip('Requires the Windows appServer runtime');
+    for(const flags of [[], ['--drawings-visible'], ['--linked']]) {
+        const profile = mkdtempSync(path.join(tmpdir(), 'acas-server-startup-'));
+        try {
+            const { stdout } = await promisify(execFile)(electron,
+                [path.resolve('tests', 'fixtures', 'server-startup-electron.mjs'), `--user-data-dir=${profile}`, ...flags],
+                { timeout: 20000 });
+            assert.match(stdout, /Startup ready before show/);
+        } finally { rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); }
     }
 });
 
@@ -54,10 +370,11 @@ test('server language changes preserve live UI state and persist', async () => {
                 },
                 onListening: cb => callbacks.listening = cb, onClientChange: cb => callbacks.client = cb,
                 onUnauthorized: cb => callbacks.unauthorized = cb };
-            window.electronAPI = { getAlwaysOnTop: async () => false, getVersion: async () => '1',
+            window.electronAPI = { ready: async () => {}, getTermsAccepted: async () => true, getAlwaysOnTop: async () => false, getVersion: async () => '1',
                 setAlwaysOnTop: async enabled => { (window.fixture.pins ||= []).push(enabled); return enabled; } };
             window.fileAPI = { pickFile: async (...args) => { window.fixture.enginePicker = args; return null; } };
             window.toastAPI = { onMessage: cb => callbacks.toast = cb };
+            window.independentAPI = { getMode: async () => false, getEngine: async () => null, onVisibility() {} };
             window.aiAPI = {
                 onStatus: cb => callbacks.ai = cb,
                 pickFile: async (...args) => { window.fixture.aiPicker = args; return null; },
@@ -81,11 +398,11 @@ test('server language changes preserve live UI state and persist', async () => {
         assert.ok(hiddenTitleWidth > await titleWidth() + 40, 'hidden actions should give the title their space');
         await page.mouse.move(990, 790);
         await page.locator('.usage-guide-button').hover();
-        await page.waitForFunction(() => getComputedStyle(document.querySelector('.usage-guide-button')).borderTopColor === 'rgb(255, 255, 255)');
-        assert.equal(await page.locator('.usage-guide-button').evaluate(element => getComputedStyle(element).borderTopColor), 'rgb(255, 255, 255)');
+        await page.waitForFunction(() => getComputedStyle(document.querySelector('.usage-guide-button')).borderTopColor === 'rgba(255, 255, 255, 0.4)');
+        assert.equal(await page.locator('.usage-guide-button').evaluate(element => getComputedStyle(element).borderTopColor), 'rgba(255, 255, 255, 0.4)');
         await page.locator('#open-local-ai').hover();
         assert.equal(await page.locator('#open-local-ai .bi-stars').evaluate(element => getComputedStyle(element).transform), 'none');
-        assert.match(await page.locator('#open-local-ai .bi-stars').evaluate(element => getComputedStyle(element).filter), /drop-shadow/);
+        assert.equal(await page.locator('#open-local-ai .bi-stars').evaluate(element => getComputedStyle(element).filter), 'none');
         assert.equal(await page.locator('#open-local-ai').evaluate(element => getComputedStyle(element).boxShadow), 'none');
         const controlHeights = await page.locator('#server-controls .acas-fancy-button, #console-toolbar .acas-fancy-button').evaluateAll(elements =>
             elements.map(element => element.offsetHeight));
@@ -165,7 +482,7 @@ test('server language changes preserve live UI state and persist', async () => {
             });
             assert.ok(portFits.available >= portFits.required, `five port digits fit: ${JSON.stringify(portFits)}`);
         };
-        const closeSettings = async () => page.locator('#portSettingsCancel').click();
+        const closeSettings = async () => page.locator('#portSettingsCancel').dispatchEvent('click');
         const selectLanguage = async language => {
             await openSettings();
             await page.selectOption('#server-language', language);
@@ -263,9 +580,9 @@ test('server language changes preserve live UI state and persist', async () => {
             for(const id of ['server-language', 'server-text-size', 'serverPortInput'])
                 document.getElementById(id).addEventListener('click', () => window.fixture.controlClicks++);
         });
-        for(const row of await page.locator('.server-settings-row').all()) {
+        for(const row of await page.locator('#portSettingsDialog .server-settings-row').all()) {
             const label = await row.locator('label').boundingBox();
-            const control = await row.locator('select, input').boundingBox();
+            const control = await row.locator('select, input:not([type="file"]), button').first().boundingBox();
             assert.ok(control.x > label.x + label.width, 'empty space exists between the label and control');
             await page.mouse.click((label.x + label.width + control.x) / 2, label.y + label.height / 2);
         }
@@ -301,12 +618,12 @@ test('server language changes preserve live UI state and persist', async () => {
             window.fixture.callbacks.listening({ port: 2800 });
             window.fixture.callbacks.refresh({ aliveEngineProcesses: [{ identifierObj }] });
             window.fixture.callbacks.add({ identifierObj });
-            window.fixture.callbacks.log({ identifierObj, text: 'info depth 20', type: 'info' });
+            window.fixture.callbacks.log({ identifierObj, entries: [{ text: 'info depth 20', type: 'info', timestamp: Date.now() }] });
             window.fixture.callbacks.ai({ state: 'offline', setup: { busy: true, phase: 'downloading',
                 item: 'model', progress: 0.5, received: 1e9, total: 2e9 } });
             document.querySelector('.pauseBtn').click();
             document.querySelector('.cmdInput').value = 'uci';
-            window.fixture.killButton = document.querySelector('.engine-process-row .kill-engine-btn');
+            window.fixture.killButton = document.querySelector('.engine-card-actions .kill-engine-btn');
             window.fixture.killButton.disabled = true;
         });
         assert.match(await page.locator('#serverConnectionInfo').getAttribute('aria-label'), /Waiting for the web GUI to connect/);
@@ -347,16 +664,15 @@ test('server language changes preserve live UI state and persist', async () => {
         assert.equal(await page.locator('.pauseBtn').getAttribute('aria-label'), 'Jatka');
         assert.equal(await page.locator('.pauseBtn i').evaluate(element => element.classList.contains('bi-play-fill')), true);
         assert.equal(await page.locator('.cmdInput').inputValue(), 'uci');
-        assert.equal(await page.locator('.cmdInput').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(10, 10, 10)');
+        assert.equal(await page.locator('.cmdInput').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(15, 15, 15)');
         const consoleHeader = () => page.locator('.console-header').evaluate(header => {
             const details = header.querySelector('.console-title-details');
             const rows = [...header.children].filter(child => child.offsetWidth).map(child => Math.round(child.getBoundingClientRect().top + child.offsetHeight / 2));
             return { fits: header.scrollWidth <= header.clientWidth, oneRow: Math.max(...rows) - Math.min(...rows) <= 2,
-                hidden: ['hide-site', 'hide-context', 'hide-name'].filter(name => details.classList.contains(name)),
-                before: getComputedStyle(details.querySelector('.console-engine-context'), '::before').content,
+                hidden: ['hide-name'].filter(name => details.classList.contains(name)),
                 iconOnly: [...header.querySelectorAll('button')].every(button => !button.innerText.trim() && button.getAttribute('aria-label')) };
         });
-        assert.deepEqual(await consoleHeader(), { fits: true, oneRow: true, hidden: [], before: '"("', iconOnly: true });
+        assert.deepEqual(await consoleHeader(), { fits: true, oneRow: true, hidden: [], iconOnly: true });
         const squeezeSteps = [];
         for(const width of [560, 470, 420, 360]) {
             await page.locator('.console-section').evaluate((section, width) => { section.style.cssText = `flex: 0 0 ${width}px; min-width: ${width}px`; }, width);
@@ -370,7 +686,7 @@ test('server language changes preserve live UI state and persist', async () => {
         await page.locator('.console-section').evaluate(section => { section.style.cssText = ''; });
         await page.waitForFunction(() => !document.querySelector('.console-title-details').className.includes('hide-'));
         assert.equal(await page.locator('.log-entry').count(), 1);
-        assert.equal(await page.evaluate(() => window.fixture.killButton === document.querySelector('.engine-process-row .kill-engine-btn') && window.fixture.killButton.disabled), true);
+        assert.equal(await page.evaluate(() => window.fixture.killButton === document.querySelector('.engine-card-actions .kill-engine-btn') && window.fixture.killButton.disabled), true);
         assert.equal(await page.locator('#ai-summary').textContent(), 'Ladataan 50 %');
         assert.match(await page.locator('#ai-status').textContent(), /malli.*1\.0 GB.*2\.0 GB/);
         assert.equal(await page.evaluate(() => window.fixture.sends), sends);

@@ -1,7 +1,7 @@
 import { appearanceText as text } from './appearanceTranslations.js';
 import { backgroundTextureInput, customBackgroundControlsElem, customBackgroundDialogElem,
     customBackgroundLauncherBtn, customBackgroundStatusElem, customBackgroundNameInput,
-    customBackgroundFileInput, customBackgroundRemoveBtn, customBackgroundBlurInput } from './elementDeclarations.js';
+    customBackgroundFileInput, customBackgroundRemoveBtn, customBackgroundBlurInput, customBackgroundDimInput } from './elementDeclarations.js';
 
 const DATABASE_NAME = 'A.C.A.S-backgrounds';
 const STORE_NAME = 'images';
@@ -119,6 +119,21 @@ export function setCustomBackgroundBlur(value) {
     }
 }
 
+export function setCustomBackgroundDim(value) {
+    const number = Number(value);
+    const dim = Number.isFinite(number) ? Math.max(0, Math.min(90, number)) : 0;
+
+    document.body.style.setProperty('--custom-background-dim', dim / 100);
+
+    const input = customBackgroundDimInput;
+
+    if(input) {
+        input.value = dim;
+        input.dispatchEvent(new Event('acas-value-set'));
+        input.setAttribute('aria-valuetext', text('dimValue', '{value} percent', { value: dim }));
+    }
+}
+
 export async function clearCustomBackgroundImage() {
     await accessStoredImage('delete');
     applyImageUrl(null);
@@ -151,6 +166,7 @@ export async function initializeCustomBackground() {
     document.addEventListener('acas-translations-updated', () => {
         updateStatus(statusKey);
         setCustomBackgroundBlur(customBackgroundBlurInput?.value ?? 0);
+        setCustomBackgroundDim(customBackgroundDimInput?.value ?? 0);
     });
 
     upload.addEventListener('click', () => fileInput.click());

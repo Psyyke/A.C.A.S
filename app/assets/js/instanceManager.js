@@ -2,6 +2,7 @@ import { externalChessEngineDropdown } from './gui/elementDeclarations.js';
 import AcasInstance from './AcasInstance.js';
 import { addInstanceToSettingsDropdown, removeInstanceFromSettingsDropdown } from './gui/instances.js';
 import { isBuiltInFairyEngine } from './instance/fairyVariant.js';
+import { screenBoardText } from './screenBoard/translations.js';
 
 window.AcasInstances = [];
 
@@ -68,7 +69,8 @@ async function _createInstanceSafe(domain, instanceID, chessVariant, transport) 
         });
 
         const msg = TRANS_OBJ?.newInstanceRequest ?? 'New match found!';
-        const initToast = toast.instance(`${msg} (${domain})`);
+        const displayDomain = domain === 'Screenshare' ? screenBoardText('name') : domain;
+        const initToast = toast.instance(`${msg} (${displayDomain})`);
 
         initToasts.push({ instanceID, toast: initToast });
 
@@ -147,8 +149,9 @@ setInterval(() => {
             if(instanceAgeMs > 10000) {
                 const warningMsg = TRANS_OBJ?.instanceConnectionTermination ?? 'Terminated instance due to lost connection.\n\nUnexpected? Visit the tab to reactivate A.C.A.S.';
                 const mainMsg = warningMsg.split('\n\n')[0];
+                const displayDomain = instanceObj.domain === 'Screenshare' ? screenBoardText('name') : instanceObj.domain;
                 // Toasts also spend 500ms fading in and 500ms fading out.
-                toast.warning(`${mainMsg} (${instanceObj.domain})`, 500);
+                toast.warning(`${mainMsg} (${displayDomain})`, 500);
 
                 instanceObj.instance.close();
             } else {

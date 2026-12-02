@@ -2,12 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseVariantMove } from '../app/assets/js/misc/variantPosition.js';
+import { legalRootMoves } from '../app/assets/js/instance/enginePosition.js';
+import { replayPv, replayPvAsync } from '../app/assets/js/misc/moveNotation.js';
 import { isLc0Engine, isUpstreamLc0 } from '../app/assets/js/instance/lc0Engines.js';
 
 const globals = readFileSync(new URL('../app/assets/js/globals.js', import.meta.url), 'utf8');
 const processorSource = readFileSync(new URL('../app/assets/js/instance/engineMessageProcessor.js', import.meta.url), 'utf8');
 const section = (start, end) => globals.slice(globals.indexOf(start), globals.indexOf(end, globals.indexOf(start)));
-const factory = new Function('parseVariantMove', 'isLc0Engine', 'isUpstreamLc0', `
+const factory = new Function('parseVariantMove', 'isLc0Engine', 'isUpstreamLc0', 'replayPv', 'replayPvAsync', `
     ${section('function GET_LATEST_RANKED_MOVES(', 'const CREATE_MOVE_OBJ')}
     ${section('const CREATE_MOVE_OBJ', 'function ',).replace(/\s*$/, '')}
     ${section('function PARSE_UCI_RESPONSE(', 'function EXTRACT_VARIANT_NAMES(')}
@@ -19,7 +21,7 @@ const factory = new Function('parseVariantMove', 'isLc0Engine', 'isUpstreamLc0',
     ${processorSource.replace(/^import .*;\r?\n/gm, '').replace('export default async function engineMessageProcessor', 'async function engineMessageProcessor')}
     return { engineMessageProcessor, GET_UNIQUE_MOVES, CREATE_MOVE_OBJ };
 `);
-const { engineMessageProcessor, GET_UNIQUE_MOVES, CREATE_MOVE_OBJ } = factory(parseVariantMove, isLc0Engine, isUpstreamLc0);
+const { engineMessageProcessor, GET_UNIQUE_MOVES, CREATE_MOVE_OBJ } = factory(parseVariantMove, isLc0Engine, isUpstreamLc0, replayPv, replayPvAsync);
 
 function harness({ amount = 2, onlyTop = false, mix = false, funneling = 'off' } = {}) {
     const fen = '8/8/8/8/8/8/8/8 w - - 0 1';
@@ -50,6 +52,57 @@ function harness({ amount = 2, onlyTop = false, mix = false, funneling = 'off' }
     globalThis.SEND_WEBHOOK = async () => {};
     return { instance, profile, displays };
 }
+
+test('Screenshare rejects backwards pawn replies and retires the failed search before the next one', async () => {
+    const { instance, profile, displays } = harness();
+    const calc = profile.pendingCalculations[0];
+    instance.currentFen = calc.fen = calc.analyzedFen = '4k3/8/8/8/4P3/8/8/4K3 w - - 0 1';
+    calc.legalRootMoves = legalRootMoves(calc.analyzedFen);
+    calc.screenRetry = { specificProfileName: 'main', retriedIllegalMove: true };
+    const retries = [];
+    instance.calculateBestMoves = async (fen, config) => {
+        assert.ok(calc.finished);
+        retries.push([fen, config]);
+        profile.pendingCalculations.push({ ...calc, finished: false, screenRetry: null });
+    };
+    let failed;
+    instance.suggestionMix.failed = async (_, search) => { failed = search; };
+    await engineMessageProcessor.call(instance, 'info depth 1 score cp 15 pv e4e3', 'main');
+    await engineMessageProcessor.call(instance, 'bestmove e4e3', 'main');
+    assert.equal(calc.finished, true);
+    assert.equal(failed, calc);
+    assert.deepEqual(displays, []);
+    assert.deepEqual(retries, [[calc.fen, calc.screenRetry]]);
+    await engineMessageProcessor.call(instance, 'bestmove e4e5', 'main');
+    assert.deepEqual(displays.at(-1).moves.map(move => move.playerUci), ['e4e5']);
+});
+
+test('Screenshare only draws the legal prefix of the latest line, including on a seek', async () => {
+    const { instance, profile, displays } = harness({ amount: 1 });
+    const calc = profile.pendingCalculations[0];
+    instance.currentFen = calc.fen = calc.analyzedFen = '4k3/p7/8/8/4P3/8/8/4K3 w - - 0 1';
+    calc.legalRootMoves = legalRootMoves(calc.fen);
+    const info = pv => engineMessageProcessor.call(instance, `info depth 2 score cp 5 pv ${pv}`, 'main');
+    await info('e4e5 a7a6 e5e6');
+    assert.equal(displays.at(-1).moves[0].opponentUci, 'a7a6');
+    assert.equal(profile.futureMoves[0].playerUci, 'e5e6');
+    await info('e4e5 a7a6 e5e4');
+    assert.deepEqual(profile.futureMoves, []);
+    await info('e4e5 a7a8 e5e6');
+    assert.equal(displays.at(-1).moves[0].opponentUci, null);
+    assert.deepEqual(profile.futureMoves, []);
+    instance.currentFen = calc.fen.replace('p7', '1p6');
+    instance.calculateBestMoves = async () => {};
+    const count = displays.length;
+    await engineMessageProcessor.call(instance, 'bestmove e4e5', 'main');
+    assert.equal(displays.length, count, 'a still-legal reply belongs to the old search');
+    profile.pendingCalculations.push({ fen: instance.currentFen, legalRootMoves: legalRootMoves(instance.currentFen) });
+    profile.multiPV = 2;
+    profile.pastMoveObjects.push({ ranking: 2, positionFen: calc.fen, playerUci: 'a7a5' });
+    await engineMessageProcessor.call(instance, 'bestmove e4e5', 'main');
+    assert.equal(displays.at(-1).moves[0].positionFen, instance.currentFen);
+    assert.deepEqual(displays.at(-1).moves.map(move => move.playerUci), ['e4e5']);
+});
 
 test('root moves are unique irrespective of predicted replies, retaining the newest line', () => {
     const create = (root, reply, rank = 1) => CREATE_MOVE_OBJ({

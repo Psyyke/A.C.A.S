@@ -108,7 +108,7 @@ export function replayPv(pv, config = {}, allowMove) {
                 playerUci: uci, playerPromotion: move.promotion };
             if(allowMove && !allowMove(notationMove)) break;
             const played = board.move({ from: move.from, to: move.to, promotion: move.promotion.toLowerCase() });
-            if(!played) break;
+            if(!played || uci !== played.from + played.to + (played.promotion || '')) break;
             cacheMoveSan(notationMove, played.san);
             line.push({ san: played.san, fen: board.fen(), lastMove: [move.from, move.to] });
         }
@@ -201,6 +201,18 @@ async function withNotationEngine(callback) {
             }, 30000);
         }
     }
+}
+
+export function variantLegalRootMoves(fen, config, isCurrent) {
+    const context = variantConfig(config);
+    return withNotationEngine(async analyzer => {
+        const request = analyzer.enqueue(JSON.stringify(['legal', context, fen]), { ...context, fen, isCurrent },
+            job => analyzer.legalMoves(job));
+        analyzer.cancelStaleRequests();
+        const legal = await request;
+        if(!legal && isCurrent()) throw new Error(`Could not verify moves for ${context.variant}.`);
+        return new Set(legal);
+    });
 }
 
 export async function replayPvAsync(pv, config = {}, allowMove, isCurrent = () => true) {

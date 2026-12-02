@@ -13,7 +13,9 @@ import { setDynamicSettingsContext, removeDynamicSettingsContext } from './gui/d
 import { sendUciToExternalEngine, closeAllExternalEnginesWithId, sendScreenOverlay, clearScreenOverlay } from './AcasWebSocketClient.js';
 import { removeInstance } from './instanceManager.js';
 import { updatePipData, updatePipHints, syncPictureInPicture, pipSettingKeys } from './gui/pip.js';
-import { formatMoveNotationAsync, getMoveSpeechConfig } from './misc/moveNotation.js';
+import { formatMoveNotationAsync, getMoveSpeechConfig, variantLegalRootMoves } from './misc/moveNotation.js';
+import { variantConfig } from './misc/variantPosition.js';
+import { legalBookMoves, legalRootMoves } from './instance/enginePosition.js';
 import { feedbackQualityText } from './misc/feedbackText.js';
 import { isActivityLoggingEnabled, logActivity } from './misc/activityLog.js';
 import { hintSettingKeys, getHintSettings, filterHintMoves, presentHintMove } from './misc/learningHints.js';
@@ -245,7 +247,7 @@ export default class AcasInstance {
         this.CommLink.commands.renderVisualsToSite = entries => renderVisualsToSite(entries?.map(entry =>
             this.isLearningProfile(entry.profileID) && ['move', 'book', 'feedback'].includes(entry.category) ? {
                 profileID: entry.profileID, category: entry.category, isFuture: true,
-                positionFen: entry.positionFen ?? this.currentFen,
+                positionFen: this.currentFen,
                 feedbackFen: this.currentFen, feedbackRevision: entry.feedbackRevision
             } : entry
         ));
@@ -253,6 +255,7 @@ export default class AcasInstance {
         this.CommLink.registerSendCommand('updateRestartListener');
         this.CommLink.registerSendCommand('updateConcealAssistanceListener');
         this.CommLink.registerSendCommand('applyAssistanceConcealment');
+        this.CommLink.registerSendCommand('updateServerInputActions');
 
         this.CommLinkReceiver = this.CommLink.registerListener(`frontend_${this.instanceID}`, packet => {
             try {
@@ -323,7 +326,7 @@ export default class AcasInstance {
                 case 'settingSave': {
                     const isFirstTime = msg?.data?.isFirstTime;
                     if(msg.data?.instanceID != null && String(msg.data.instanceID) !== String(this.instanceID)) break;
-                    if(['isUserscriptGhost', 'ghostScreenOverlay', 'ghostScreenOffsetX', 'ghostScreenOffsetY'].includes(msg.data?.key)) break;
+                    if(['isUserscriptGhost', 'ghostScreenOverlay', 'ghostScreenCapture', 'ghostScreenOffsetX', 'ghostScreenOffsetY'].includes(msg.data?.key)) break;
                     if(!isFirstTime && !msg.data?.noProfile && msg.data?.profile?.name)
                         await this.syncDynamicSettings(msg.data.profile.name, [msg.data.key], msg.data.isDirectlyCausedByUser);
                     else if(!isFirstTime) await this.updateSettings(msg);
@@ -428,6 +431,10 @@ export default class AcasInstance {
         return externalChessEngine;
     }
 
+    get screenTurnUnknown() {
+        return this.domain === 'Screenshare' && this.boardState.turn === null;
+    }
+
     applyBoardState(encodedState) {
         const state = DECODE_BOARD_STATE(encodedState);
         if(state?.version !== 1 || typeof state.revision !== 'number' || state.revision < this.boardState.rev) return false;
@@ -488,10 +495,11 @@ export default class AcasInstance {
                 this.calculateBestMoves(this.currentFen, { 'specificMovesObj': packet.data });
                 return true;
             case 'forceInstanceRestart':
-                FORCE_CLOSE_ALL_INSTANCES();
+                if(packet.data?.input) HANDLE_INPUT_ACTION('instanceRestart', 'userscript');
+                else FORCE_CLOSE_ALL_INSTANCES();
                 return true;
             case 'toggleConcealAssistance':
-                TOGGLE_CONCEAL_ASSISTANCE();
+                HANDLE_INPUT_ACTION('concealAssistance', 'userscript');
                 return true;
         }
     }
@@ -1061,6 +1069,7 @@ export default class AcasInstance {
 
     async getCurrentTurn() {
         const turn = this.boardState.turn;
+        if(this.screenTurnUnknown) return null;
 
         if(!turn) console.log('No turn value found for instance ID:', this.instanceID);
 
@@ -1210,8 +1219,9 @@ export default class AcasInstance {
     async getAndDisplayBookMoves(fen = this.currentFen, profile) {
         const liveFen = this.currentFen;
         const variables = this.pV[profile];
-        if(!fen || !variables || this.instanceClosed) return;
+        if(!fen || !variables || this.instanceClosed || this.screenTurnUnknown) return;
         if(this.isLearningProfile(profile) && (!this.learningReviewFen || fen !== this.displayFen)) return;
+        if(this.domain === 'Screenshare' && !this.isLearningProfile(profile) && fen !== liveFen) return;
         if(this.suggestionMix?.filtersBooks(profile)) {
             await this.suggestionMix.render(true);
             return;
@@ -1222,14 +1232,15 @@ export default class AcasInstance {
             variables.bookHintRevision = (variables.bookHintRevision || 0) + 1;
             this.Interface.removeBookMarkings(profile);
             if(variables.bookHintsExternal) {
-                this.CommLink.commands.renderVisualsToSite([{ profileID: profile, category: 'book' }]);
+                this.CommLink.commands.renderVisualsToSite([{ profileID: profile, category: 'book', positionFen: fen }]);
                 variables.bookHintsExternal = false;
             }
             return;
         }
 
         const bookMoves = await this.getBookMoves(fen, profile);
-        if(this.pV[profile] !== variables || this.instanceClosed || this.currentFen !== liveFen) return;
+        if(this.pV[profile] !== variables || this.instanceClosed || this.currentFen !== liveFen
+            || this.openingBooks?.get(profile) !== book || this.isLearningProfile(profile) && this.displayFen !== fen) return;
 
         await this.Interface.displayBookMoves(bookMoves, profile);
     }
@@ -1237,13 +1248,13 @@ export default class AcasInstance {
     async getBookMoves(fen, profile) {
         const variables = this.pV[profile];
         const book = this.openingBooks?.get(profile);
-        if(!fen || !variables || !book) return [];
+        if(!fen || !variables || !book || this.screenTurnUnknown) return [];
 
-        const alwaysMyTurn = await this.getConfigValue(this.configKeys.alwaysMyTurn, profile);
-        const playerColor = await this.getPlayerColor();
         const moveSuggestionAmount = variables.suggestionAmount ?? variables.multiPV;
 
-        if(!this.isLearningProfile(profile) && alwaysMyTurn && fen.split(' ')[1] !== playerColor) fen = REVERSE_FEN_TURN(fen);
+        const screenshare = this.domain === 'Screenshare';
+        if(!screenshare && !this.isLearningProfile(profile) && await this.getConfigValue(this.configKeys.alwaysMyTurn, profile)
+            && fen.split(' ')[1] !== await this.getPlayerColor()) fen = REVERSE_FEN_TURN(fen);
 
         // Allow variant books with compatible keys/moves; the reader safely
         // returns no moves for positions its format cannot represent.
@@ -1251,9 +1262,25 @@ export default class AcasInstance {
             chessVariant: variables.chessVariant || this.activeVariant || this.detectedChessVariant,
             useChess960: variables.useChess960
         };
-        return book.getMoves(fen, bookContext)
+        let moves = book.getMoves(fen, bookContext);
+        if(screenshare && moves.length) {
+            const current = () => this.pV[profile] === variables && !this.instanceClosed && !this.screenTurnUnknown
+                && (this.isLearningProfile(profile) ? this.displayFen : this.currentFen) === fen;
+            if(!current()) return [];
+            const context = variantConfig({ ...bookContext, variantText: variables.variantText });
+            const standard = context.variant === 'chess' && !context.useChess960;
+            let legal;
+            try { legal = standard ? legalRootMoves(fen) : await variantLegalRootMoves(fen, context, current); }
+            catch(error) {
+                console.warn('[Screenshare] Book moves could not be verified:', error);
+                return [];
+            }
+            if(!current()) return [];
+            moves = legalBookMoves(moves, legal, standard);
+        }
+        return moves
             .slice(0, moveSuggestionAmount)
-            .map(move => ({ ...move, profile, fen, ...bookContext }));
+            .map(move => ({ ...move, profile, fen, ...bookContext, ...(screenshare ? { positionFen: fen } : {}) }));
     }
 
     async loadOpeningBook() {
@@ -1269,7 +1296,7 @@ export default class AcasInstance {
                 this.openingBooks.set(profileName, null);
                 this.Interface.removeBookMarkings(profileName);
                 if(hadBook) this.CommLink?.commands?.renderVisualsToSite?.([{
-                    profileID: profileName, category: 'book'
+                    profileID: profileName, category: 'book', positionFen: this.currentFen
                 }]);
                 continue;
             }
@@ -1315,10 +1342,11 @@ export default class AcasInstance {
             return;
         }
         const fen = review ? this.displayFen : this.currentFen;
+        if(this.screenTurnUnknown || this.domain === 'Screenshare' && !review && moveObjects.some(move => move.positionFen !== fen)) return;
         const revision = (variables.hintDisplayRevision || 0) + 1;
         variables.hintDisplayRevision = revision;
         const learning = this.isLearningProfile(profile);
-        const isCurrent = () => this.pV[profile] === variables && !this.instanceClosed && this.isLearningProfile(profile) === learning
+        const isCurrent = () => this.pV[profile] === variables && !this.instanceClosed && !this.screenTurnUnknown && this.isLearningProfile(profile) === learning
             && (review ? this.displayFen : this.currentFen) === fen && variables.hintDisplayRevision === revision
             && (!mixCurrent || mixCurrent());
         if(!review && !mixCurrent) variables.hintCandidates = { fen, moves: moveObjects.filter(move => !move.isFuture) };
@@ -1360,6 +1388,8 @@ export default class AcasInstance {
                     !normalMove.playerHidden && normalMove.hintDetail === 'full' &&
                     normalMove.player?.[0] === parent.from &&
                     normalMove.player?.[1] === parent.to &&
+                    (!futureMove.positionFen || futureMove.positionFen === fen && normalMove.playerUci === parent.uci
+                        && normalMove.opponentUci === futureMove.afterReply) &&
                     (!parent.shot || normalMove.playerUci === parent.uci) &&
                     normalMove.player?.[1] === futureStart
                 );

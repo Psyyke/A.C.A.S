@@ -60,7 +60,7 @@ test('Pena settings, book labels and progress messages update in every supported
         window.USERSCRIPT = {
             getValue: key => values[key], setValue: (key, value) => { values[key] = value; },
             deleteValue: key => { delete values[key]; }, listValues: () => Object.keys(values),
-            getInfo: () => ({ scriptHandler: 'Tampermonkey', script: { version: '2.6.0' } })
+            getInfo: () => ({ scriptHandler: 'Tampermonkey', script: { version: '2.6.1' } })
         };
     });
     const page = await context.newPage();

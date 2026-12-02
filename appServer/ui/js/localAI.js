@@ -51,7 +51,7 @@
             ? t('vramUnknown')
             : t('runningLocal', { context: status.context.toLocaleString(), backend: status.capabilities.backend })
                 + (status.vramMode && status.vramMode !== 'fast'
-                    ? ` · ${t('vramMode', { mode: status.vramMode })}${status.vramAuto ? t('vramAuto') : ''}` : '');
+                    ? `, ${t('vramMode', { mode: status.vramMode })}${status.vramAuto ? t('vramAuto') : ''}` : '');
         else if(setup.phase === 'downloading')
             text = t('downloadingItem', { item: t(itemText[setup.item] || 'itemFiles'), received: gb(setup.received), total: gb(setup.total) });
         else if(setup.busy) text = t(phaseText[setup.phase] || 'working');

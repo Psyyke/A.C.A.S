@@ -2428,7 +2428,7 @@ test('Pena chat presentation uses grounded input, labels prose unverified and ke
     await page.evaluate(() => window.fixture.worker.onmessage({ data: { type: 'serverVersion', version: '1.2.0' } }));
     assert.equal(await page.locator('#server-update-floaty').isVisible(), true,
         'Pena-only server connections can open the update warning');
-    await page.evaluate(() => window.fixture.worker.onmessage({ data: { type: 'serverVersion', version: '1.2.1' } }));
+    await page.evaluate(() => window.fixture.worker.onmessage({ data: { type: 'serverVersion', version: '1.3.0' } }));
     assert.equal(await page.locator('#server-update-floaty').isVisible(), false);
 });
 

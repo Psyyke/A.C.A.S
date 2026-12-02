@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { moveArrowConfig } from '../app/assets/js/misc/arrowStyle.js';
+import { createMetricShapes } from '../app/assets/js/instance/metricGeometry.js';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const userscript = read('../acas.user.js');
 const interfaceSource = read('../app/assets/js/instance/Interface.js');
-const metricSource = read('../app/assets/js/instance/renderMetric.js');
 const fen = '8/8/8/8/8/8/8/8 w - - 0 1';
 
 export function frontendDrawer(browser = 'chromium', positionFen = fen) {
@@ -54,17 +54,11 @@ export function realProducerSnapshot(browser = 'chromium') {
             forceHoverOnly: true, from: 'e2', bringToFront: true }
     ];
     h.render(shapes.map(shape => ({ ...shape, profileID: 'moves', category: 'move' })));
-    const metrics = new Function('BoardDrawer', 'renderSquareAsDots', `
-        const BoardAnal = { indexToFen: pos => pos };
-        const externalOnly = false, addedMetrics = [], profile = 'metrics';
-        const CREATE_BOARD_DRAWER_MOVE_OBJ = (_element, shape) => shape;
-        ${metricSource.slice(metricSource.indexOf('    function fillSquare('),
-        metricSource.indexOf('    function renderDanger('))}
-        fillSquare('a1', 'fill:orange;');
-        addTextWithBorder('b2', 1.5, '⚠', 'opacity:1;', [0.3,0.1]);
-        for(const shape of addedMetrics) BoardDrawer.createShape(shape.shapeType, shape.shapeSquare, shape.shapeConfig);
-    `);
-    metrics(h.drawer, true);
+    const metrics = createMetricShapes({
+        fen: '4k3/8/8/3r4/3Q4/8/8/4K3 w - - 0 1', playerColor: 'w', variant: 'chess',
+        settings: { renderSquareAsDots: true, renderSquareContested: true, renderPiecePlayerCapture: true }
+    });
+    for(const shape of metrics) h.drawer.createShape(shape.shapeType, shape.shapeSquare, shape.shapeConfig);
     h.render([{ ...helpers.getHintSquareShape('d4', 'gold', 1), profileID: 'teacher', category: 'pena-teaching',
         teachingID: 1, teachingRevision: 1, teachingPulse: 1, positionFen: fen, expiresAt: Date.now() + 5000,
         feedbackDescription: '♞ Teaching <idea>' }]);

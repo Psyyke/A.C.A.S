@@ -35,7 +35,7 @@ test('Ghost offset saves do not update engine settings', async () => {
         updateSettings: async msg => updates.push(msg.data.key)
     };
     const handler = setup.call(instance);
-    for(const key of ['ghostScreenOffsetX', 'ghostScreenOffsetY', 'isUserscriptGhost', 'ghostScreenOverlay', 'engineNodes'])
+    for(const key of ['ghostScreenOffsetX', 'ghostScreenOffsetY', 'isUserscriptGhost', 'ghostScreenOverlay', 'ghostScreenCapture', 'engineNodes'])
         await handler({ data: { type: 'settingSave', data: { key, noProfile: true } } });
     assert.deepEqual(updates, ['engineNodes']);
 });
@@ -96,10 +96,10 @@ test('global-only Ghost settings stay global when an instance and profile are se
     assert.equal(input.value, -14);
 });
 
-test('a saved mobile screen overlay is turned off in shared settings', async () => {
-    const config = { global: { ghostScreenOverlay: true } };
+for(const key of ['ghostScreenOverlay', 'ghostScreenCapture']) test(`saved mobile ${key} is turned off in shared settings`, async () => {
+    const config = { global: { [key]: true } };
     const input = {
-        dataset: { key: 'ghostScreenOverlay', noProfile: 'true', globalOnly: 'true', defaultValue: 'false' },
+        dataset: { key, noProfile: 'true', globalOnly: 'true', defaultValue: 'false' },
         checked: false, disabled: true, closest: () => null
     };
     const broadcasts = [];
@@ -125,6 +125,6 @@ test('a saved mobile screen overlay is turned off in shared settings', async () 
     };
     vm.runInNewContext(`${source}\nglobalThis.api = { loopThroughAndUpdateSettingsValues };`, context);
     await context.api.loopThroughAndUpdateSettingsValues();
-    assert.equal(config.global.ghostScreenOverlay, false);
+    assert.equal(config.global[key], false);
     assert.equal(broadcasts[0].data.value, false);
 });

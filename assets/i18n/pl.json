@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Wybierz, co ten profil zawęża"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Odczytuj ekran przez serwer", "Pozwól lokalnemu serwerowi znaleźć i odczytać szachownicę bez udostępniania ekranu w przeglądarce"],
         "advancedSearchMode": ["Tryb wyszukiwania","Wybierz limit wyszukiwania"],
         "advancedSearchMovetime": ["Czas silnika na ruch (ms)","Czas na każdy ruch"],
         "pipSharedBoard": ["Wspólna szachownica", "Używaj jednej szachownicy z innymi profilami"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Automatyczne ukrywanie (ms)", "Automatycznie ukryj funkcje wsparcia po tym czasie"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Lokalny serwer szuka szachownicy...",
+            "serverReading": "Lokalny serwer odczytuje szachownicę.",
+            "serverUpdate": "Zaktualizuj lokalny serwer, aby odczytywać ekran.",
+            "serverFailed": "Lokalny czytnik ekranu: {error}",
+            "name": "Udostępnianie ekranu",
+            "title": "Udostępnij ekran, okno lub kartę, a A.C.A.S odczyta z nich szachownicę",
+            "active": "Udostępnianie ekranu aktywne",
+            "stop": "Zatrzymaj",
+            "captureFailed": "Nie udało się rozpocząć udostępniania ekranu.",
+            "waitingEngine": "Oczekiwanie na silnik przed wyświetleniem udostępnionej szachownicy.",
+            "instanceFailed": "A.C.A.S nie mógł otworzyć instancji dla udostępnionego ekranu.",
+            "ended": "Udostępnianie ekranu zakończone.",
+            "crashed": "Odczyt ekranu został nieoczekiwanie zatrzymany.",
+            "stopped": "Zatrzymano odczyt udostępnionego ekranu.",
+            "setupFailed": "Nie udało się rozpocząć odczytu ekranu.",
+            "started": "Odczytywanie ekranu. Otwórz szachownicę, a pojawi się tutaj.",
+            "overlayUpdate": "Zaktualizuj lokalny serwer, aby ustawiać położenie rysunków na udostępnionym ekranie.",
+            "overlayLimit": "Osiągnięto limit dopasowywania przechwyconych obrazów.",
+            "overlayNoMatch": "Udostępniona szachownica jest ukryta lub nie ma jednoznacznego dopasowania na ekranie.",
+            "overlayFailed": "Nie można dopasować udostępnionej szachownicy: {error}",
+            "screenPermission": "Zezwól serwerowi obliczeniowemu na nagrywanie ekranu w ustawieniach macOS.",
+            "noDisplays": "Brak obrazów z monitorów. Sprawdź uprawnienia do nagrywania ekranu."
+        },
         "serverUpdate": {
             "title": "Serwer wymaga aktualizacji",
             "message": "Zaktualizuj lokalny serwer A.C.A.S do wersji {version} lub nowszej, a następnie uruchom go ponownie. Starsze wersje mogą nie działać poprawnie z tą aplikacją.",
@@ -599,14 +624,14 @@
             "colors": "Kolory",
             "colorsHint": "Motyw i szachownica",
             "closeColors": "Zamknij ustawienia kolorów",
-            "customImage": "Własny obraz tła", "blur": "Rozmycie obrazu",
+            "customImage": "Własny obraz tła", "blur": "Rozmycie obrazu", "dim": "Przyciemnienie obrazu",
             "imageHint": "PNG, JPEG, WebP, GIF lub AVIF, do 10 MB. Zapisany tylko w tej przeglądarce, nie w eksporcie ustawień.",
             "noImage": "Nie wybrano obrazu", "chooseImage": "Wybierz obraz tła", "removeImage": "Usuń obraz",
             "noBook": "Nie wczytano książki", "chooseBook": "Wybierz książkę debiutową", "removeBook": "Usuń książkę debiutową",
             "loadingImage": "Wczytywanie zapisanego obrazu…", "imageUnavailable": "Zapisany obraz jest niedostępny. Wybierz obraz ponownie.",
             "invalidImage": "Nie można odczytać tego obrazu.", "imageType": "Wybierz obraz PNG, JPEG, WebP, GIF lub AVIF.", "imageSize": "Obraz nie może przekraczać 10 MB.",
             "imageSaveFailed": "Nie udało się zapisać tła. Pamięć jest niedostępna lub pełna.", "imageRemoveFailed": "Nie udało się usunąć zapisanego obrazu tła.",
-            "bookRemoveFailed": "Nie udało się usunąć książki debiutowej.", "blurValue": "{value} pikseli",
+            "bookRemoveFailed": "Nie udało się usunąć książki debiutowej.", "blurValue": "{value} pikseli", "dimValue": "{value} procent",
             "textures": {
                 "eclipse": "Zaćmienie", "pulsar": "Pulsar", "supernova": "Supernowa",
                 "black-hole": "Czarna dziura",

@@ -398,7 +398,7 @@ export async function loopThroughAndUpdateSettingsValues(isDirectlyCausedByUser)
         if(typeof value === 'boolean' || value || value === 0
             || value === '' && (inputElem.dataset.uciOptionType === 'string' || inputElem.dataset.dynamicValueType === 'text')) {
             setInputValue(inputElem, value);
-            if(key === 'ghostScreenOverlay' && value === true && inputElem.disabled && !inputElem.checked) {
+            if(['ghostScreenOverlay', 'ghostScreenCapture'].includes(key) && value === true && inputElem.disabled && !inputElem.checked) {
                 await saveSetting(inputElem, isDirectlyCausedByUser);
                 if(version !== settingsUpdateVersion || Object.keys(settingFilter).some(key => settingFilter[key] !== SETTING_FILTER_OBJ[key])) return;
             }

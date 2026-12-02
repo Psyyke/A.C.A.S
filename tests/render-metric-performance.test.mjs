@@ -4,12 +4,14 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import BoardAnalyzer from '../app/assets/js/BoardAnalyzer.js';
 import { removeMetricShapes, reconcileMetricShapes } from '../app/assets/js/instance/metricShapes.js';
+import { createMetricShapes, createPieceEvalShapes, metricKeys } from '../app/assets/js/instance/metricGeometry.js';
 
 const metricSource = readFileSync(new URL('../app/assets/js/instance/renderMetric.js', import.meta.url), 'utf8');
 const renderMetric = new Function('BoardAnalyzer', 'PieceEvaluator', 'removeMetricShapes', 'reconcileMetricShapes',
+    'createMetricShapes', 'createPieceEvalShapes', 'metricKeys',
     metricSource.replace(/^import .*;\r?\n/gm, '').replace('export default async function renderMetric',
         'async function renderMetric') + '\nreturn renderMetric;')(
-    BoardAnalyzer, class {}, removeMetricShapes, reconcileMetricShapes);
+    BoardAnalyzer, class {}, removeMetricShapes, reconcileMetricShapes, createMetricShapes, createPieceEvalShapes, metricKeys);
 
 const fen = 'r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1';
 const keys = ['renderSquarePlayer', 'renderSquareEnemy', 'renderSquareContested', 'renderSquareSafe',

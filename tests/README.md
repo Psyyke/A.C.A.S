@@ -1,5 +1,85 @@
 # Regression tests
 
+## Screenshare
+
+`node --test tests\screen-board-game.test.mjs tests\screen-board-browser.test.mjs tests\engine-position.test.mjs tests\screen-overlay.test.mjs tests\screen-overlay-input.test.mjs tests\screen-overlay-connection.test.mjs`
+checks settled mid-game joins, promoted material, flipped boards, partial PGN
+replay, the live GUI's capture worker and Ghost Script drawing payloads.
+Display matching checks include scaling, negative monitor origins, duplicate
+boards and cleanup while a match is in flight. They also measure 4K tracked
+matching against a 16.7ms median budget for 8x8, 10x8 and 10x10 boards, run the real
+capture renderer with a synthetic 4K stream, and check stale-arrow paint ordering.
+Mouse gesture checks cover two-click moves, drags, same-square deselection,
+outside clicks, variants, changing positions and native listener cleanup.
+`node --test tests\desktop-board-reader.test.mjs` checks opt-in native capture,
+single-GUI ownership, the optional approval hook, denial and cancellation, stale/private
+coordinates, disconnect races and errors. Forced rescan checks ownership,
+in-flight result fencing, full-view rediscovery and retained game history
+without restarting capture.
+`node --test tests\engine-suggestions.test.mjs` checks that an illegal Screenshare
+reply, including a backwards pawn move, cannot draw an arrow or block the next search.
+The live GUI test also feeds it an illegal move with **Always my turn** enabled,
+checks the retry uses the observed side and inspects every outgoing arrow. Book
+moves and opponent replies are checked separately, including variant rules.
+The browser suite also checks the Ghost checkbox, actual engine hints and closing
+its instance without ever calling browser display capture. All 42 locales include
+the setting and reader statuses.
+Pixel-read counters verify cropped monitoring and a full-frame fallback from the
+same frozen frame. Recognition checks cover briefly ignoring isolated impossible
+color/type changes without blocking persistent diagram edits, recognizing a last-move
+highlight pair, and withholding unproven castling rights on a midgame join.
+The browser suite starts from a still middlegame image and follows commentary
+seeks and rewinds at two position changes per second, then checks the partial PGN.
+Every board seen during those seeks must get a suggestion even without turn
+evidence. The game tests also switch between two boards with zero, one and two
+moves played meanwhile and check that the first game's turn, castling rights
+and record come back.
+The linked-mode regression feeds stationary A-B-A readings through the native
+reader's event forwarding and the GUI's WebSocket handler to a real Stockfish
+worker. Every visit must send a fresh `go` and finish with a current suggestion.
+It repeats with external move drawings off, **Draw on screen** off and **Q**
+concealment on, checking that searches continue but no visible drawing is sent.
+Only the capture results are synthetic, so it never reads the desktop.
+The browser suite also checks Screenshare string coverage and placeholders in
+all 42 app languages, then switches through them with a running capture to verify
+controls, tooltips, instance labels, text direction and the stop notification.
+
+On a Windows desktop, set `$env:ACAS_SCREEN_OVERLAY_SMOKE='1'` when running
+the overlay test to include production Electron display capture and native
+overlay alignment for monitor and tab reference coordinates. It briefly opens
+an isolated board window, checks every overlay edge within two desktop pixels
+and measures main-loop responsiveness under repeated drawing requests. It also
+starts the real native mouse hook, feeds it synthetic mouse events without moving
+the system pointer, and verifies immediate clearing and next-position recovery.
+It checks that native-window visibility animations are disabled and that repeated
+full-board color drawings keep their painted opacity, edges and native bounds.
+The same native smoke reads a real mid-game board directly from the desktop,
+checks prompt-free startup, places hints using image-free geometry and
+follows a move beneath them.
+The packaged smoke verifies the bundled recognition modules, model and chess.js,
+and checks repeated native capture and idle release.
+The [Screenshare lab](../tools/screen-board-lab/README.md#measuring-latency-without-sharing-a-desktop)
+has the 4K synthetic benchmarks for browser capture, native capture through the GUI
+and independence mode. They measure through the native overlay's compositor fence,
+not just the GUI socket. The same guide covers the classifier and game replays.
+
+`node --test tests\independent-engine.test.mjs tests\engine-options.test.mjs tests\server-engine-drop.test.mjs`
+runs a local UCI child through a crash, a silent timed search, a closed input pipe,
+a failed option edit and a deliberate stop. The test uses an in-memory store and
+never reads the desktop. To also check a real engine, set `ACAS_TEST_UCI_ENGINE`
+to the absolute path of a trusted local UCI executable. The smoke test follows
+one legal suggestion and checks the reply on the resulting position.
+
+`node --test tests\independent-policies.test.mjs tests\independent-webhook.test.mjs tests\independent-settings-ui.test.mjs tests\independent-metrics.test.mjs`
+checks own and enemy piece filters, filled and partial hints, warning-only
+selection, all turn-policy combinations, Discord destination validation and
+latest-event delivery, and the settings controls in isolated browser contexts.
+The native engine suite above also changes turn settings on a stationary board,
+checks warning-mode MultiPV, auto conceal and an unchanged FEN after restart.
+Webhook tests mock fetch and never contact Discord.
+Metric tests check shared geometry and real off-thread piece contributions,
+including rendering modes, cancellation and packaged resources.
+
 ## BookSmith personalities
 
 `node --test tests\personality.test.mjs tests\booksmith.test.mjs tests\suggestion-mix.test.mjs`
@@ -10,6 +90,8 @@ lazy board gallery with independent game/reference replay. It also checks
 attack-matrix and move/FEN parity, analytic neural
 gradients, nonlinear generalization, training budgets and learned-model controls.
 Browser checks use local bundled assets and block external HTTPS.
+BookSmith navigation press checks compare the surrounding board and panel
+bounds on desktop and mobile, so a held button cannot shrink or shift the layout.
 See [personality behavior and format](../app/assets/js/personality/README.md).
 The same suite covers selective BinProp parity, exact versus budgeted search,
 joint depth/style fitting, phase reports and validation-only Maia rating
@@ -442,6 +524,11 @@ save and load failures, and the compact Japanese header.
 `node --test tests/server-language.test.mjs` checks server language coverage,
 placeholders, persistence, right-to-left layouts and language switching in
 Chromium. It does not replace a native-speaker translation review.
+It also checks the persistent concealment reminder. On Windows, an isolated
+Electron fixture delays saved visibility settings and checks that fonts, engine
+cards and concealment are ready before the first window show. It never shows a
+desktop window or captures the screen. Screenshot requests are forced to fail,
+so startup cannot accidentally depend on Electron's capture support.
 
 `node --test tests\screen-overlay*.test.mjs` checks Ghost screen overlay settings,
 the userscript drawing lifecycle, server validation and BoardDrawer rendering.

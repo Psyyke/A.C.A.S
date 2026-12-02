@@ -15,7 +15,7 @@ const types = {
 };
 
 // Resolves with { server, port, url }. Games POSTed to /save are appended to outFile (JSON lines).
-export function startServer({ port = 0, outFile = join(dataDir, 'games.jsonl') } = {}) {
+export function startServer({ port = 0, host, outFile = join(dataDir, 'games.jsonl') } = {}) {
     mkdirSync(dirname(outFile), { recursive: true });
     const server = createServer((req, res) => {
         const url = new URL(req.url, 'http://localhost');
@@ -44,9 +44,9 @@ export function startServer({ port = 0, outFile = join(dataDir, 'games.jsonl') }
         res.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream');
         createReadStream(file).pipe(res);
     });
-    return new Promise(resolveServer => server.listen(port, () => {
+    return new Promise(resolveServer => server.listen(port, host, () => {
         const actual = server.address().port;
-        resolveServer({ server, port: actual, url: `http://localhost:${actual}` });
+        resolveServer({ server, port: actual, url: `http://${host || 'localhost'}:${actual}` });
     }));
 }
 

@@ -148,6 +148,71 @@ test('Funneling disables percentages only while learned habits are available', {
     }
 });
 
+test('external engine parameters fill their row and floaty notes are centered', { timeout: 60000 }, async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext();
+    try {
+        await context.routeWebSocket('ws://localhost:2800/', socket => socket.onMessage(() => {}));
+        await context.route('http://localhost/A.C.A.S/**', async route => {
+            const request = new URL(route.request().url());
+            const response = await route.fetch({ url: `${url}${request.pathname.slice('/A.C.A.S'.length)}${request.search}` });
+            await route.fulfill({ response });
+        });
+        await context.addInitScript(() => {
+            localStorage.setItem('gm:isTosAccepted', 'true');
+            localStorage.setItem('gm:AcasConfig', JSON.stringify({ global: {
+                chessEngineProfile: 'default', profiles: { default: { engineEnabled: false } }
+            } }));
+        });
+        const page = await context.newPage();
+        await page.addInitScript(await buildUserscript());
+        await page.goto('http://localhost/A.C.A.S/app/');
+        await page.waitForFunction(() => window.USERSCRIPT && SETTING_FILTER_OBJ.profileID);
+        await page.evaluate(async () => {
+            const { updateEnginesList } = await import('./assets/js/gui/externalEngine.js');
+            await updateEnginesList([{ engineId: 'test-engine', title: 'Test', name: 'engine.exe', path: 'C:\\engine.exe' }]);
+            document.querySelector('#engine-floaty').showModal();
+        });
+        const input = page.locator('#external-engine-dropdown .direct-ees-input');
+        assert.equal(await input.getAttribute('placeholder'), '--name=value (Launch parameters)');
+        assert.equal(await input.getAttribute('aria-label'), 'Launch parameters');
+        assert.equal(await page.locator('#external-engine-dropdown .dynamic-param-input .input-title').count(), 0);
+        const noteAlignments = await page.locator('.floaty-note').evaluateAll(notes => notes.map(note => getComputedStyle(note).textAlign));
+        assert.ok(noteAlignments.length > 1 && noteAlignments.every(align => align === 'center'));
+        await input.fill('--threads=4');
+        for(const width of [1280, 375, 320]) {
+            await page.setViewportSize({ width, height: 800 });
+            for(const dir of ['ltr', 'rtl']) {
+                await page.evaluate(dir => { document.documentElement.dir = dir; }, dir);
+                const bounds = await input.evaluate(el => {
+                    const input = el.getBoundingClientRect(), row = el.parentElement.getBoundingClientRect();
+                    const style = getComputedStyle(el.parentElement);
+                    return { input: input.toJSON(), row: row.toJSON(), sizing: getComputedStyle(el).boxSizing,
+                        padding: parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) };
+                });
+                assert.ok(Math.abs(bounds.input.width - (bounds.row.width - bounds.padding)) < 1, JSON.stringify({ width, dir, bounds }));
+                assert.equal(bounds.sizing, 'border-box');
+                const note = await page.locator('.external-engine-setting-panel .floaty-note').evaluate(el => {
+                    const rect = el.getBoundingClientRect(), parent = el.parentElement.getBoundingClientRect();
+                    return { center: (rect.left + rect.right) / 2, parentCenter: (parent.left + parent.right) / 2,
+                        align: getComputedStyle(el).textAlign };
+                });
+                assert.ok(Math.abs(note.center - note.parentCenter) < 1, JSON.stringify({ width, dir, note }));
+                assert.equal(note.align, 'center');
+            }
+        }
+        assert.equal(await input.inputValue(), '--threads=4');
+        await input.dispatchEvent('change');
+        await page.waitForFunction(() => JSON.parse(localStorage.getItem('gm:AcasConfig')).global.profiles.default
+            ['EXTERNAL_PARAMS_test-engine'] === '--threads=4');
+    } finally {
+        await context.close();
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
+
 test('Move Delay is the last Visual #2 setting and retains its saved value', { timeout: 60000 }, async () => {
     const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
     const browser = await chromium.launch({ headless:true });

@@ -1,8 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Chess } from '../app/assets/engines/libraries/chessjs/chess.js';
-import { enginePosition } from '../app/assets/js/instance/enginePosition.js';
+import { enginePosition, legalBookMoves, legalRootMoves } from '../app/assets/js/instance/enginePosition.js';
 import { readFileSync } from 'node:fs';
+
+test('screen books accept Polyglot castling only when that castle is legal', () => {
+    const book = [{ from: 'e1', to: 'h1', piece: 'K' }, { from: 'e1', to: 'a1', piece: 'K' },
+        { from: 'e4', to: 'e3', piece: 'P' }];
+    const legal = legalRootMoves('4k3/8/8/8/4P3/8/8/R3K2R w K - 0 1');
+    assert.deepEqual(legalBookMoves(book, legal, true), [{ from: 'e1', to: 'g1', piece: 'K' }]);
+});
 
 test('engine lookup uses actual profile names and accepts index zero', () => {
     const source = readFileSync(new URL('../app/assets/js/AcasInstance.js', import.meta.url), 'utf8');
@@ -179,4 +186,23 @@ test('the GUI explicitly reports unavailable PGN rather than presenting an incom
     assert.match(pgn.innerText, /PGN unavailable: moves were missed/);
     assert.equal(opening.innerText, '');
     assert.equal(updated, true);
+});
+
+test('Screenshare can export a legal PGN suffix after the latest ambiguous gap', () => {
+    const gui = readFileSync(new URL('../app/assets/js/globals.js', import.meta.url), 'utf8');
+    const start = gui.indexOf('function GET_PGN_FROM_STATE_HISTORY(');
+    const exportPgn = new Function('Chess', 'gameStateHistory', 'options',
+        `${gui.slice(start, gui.indexOf('\n}', start) + 2)}; return GET_PGN_FROM_STATE_HISTORY(gameStateHistory, options);`);
+    const { chess, history } = game(['e4', 'e5', 'Nf3', 'Nc6', 'Bb5']);
+    history[2].historyIncomplete = true;
+    history[3].historyIncomplete = true;
+    const pgn = exportPgn(Chess, history, { allowPartial: true });
+    assert.match(pgn, /\[SetUp "1"\]/);
+    assert.ok(pgn.includes(`[FEN "${history[3].fen.full}"]`));
+    assert.match(pgn, /2\. \.\.\. Nc6 3\. Bb5$/);
+    const loaded = new Chess();
+    assert.ok(loaded.load_pgn(pgn));
+    assert.equal(loaded.fen(), chess.fen());
+    assert.equal(history[3].historyIncomplete, true, 'engine and repetition history stays incomplete');
+    assert.equal(exportPgn(Chess, history), null, 'other callers keep the strict export behavior');
 });

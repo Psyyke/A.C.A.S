@@ -6,7 +6,7 @@ import Store from 'electron-store';
 import { sendUciLineToClient, sendEngineDeathCertificateToClient } from './server.js';
 import { verifyLaunchParams, createEngineID, toast } from './util.js';
 import { mainWindow } from './main.js';
-import { parseSetOption, formatSetOption, parseUciOption, isDefaultUciOptionValue, isValidSavedUciOptionValue,
+import { findUciOption, parseSetOption, formatSetOption, parseUciOption, isDefaultUciOptionValue, isValidSavedUciOptionValue,
     getSavedUciOptionsToReplay } from './engineOptions.js';
 
 const store = new Store();
@@ -16,6 +16,10 @@ const localStoredEngineOptions = store.get(seoStorageKey, null);
 const engineStartLocks = new Map(); // Map<identifierKey, Promise<ChildProcess>>
 // Recovery snapshots belong to one running session, not every board using a profile.
 const sessionEngineOptions = new Map();
+// Engines run by the server itself read their own output instead of the GUI.
+const lineHandlers = new Map();
+const pendingConsoleLogs = new Map();
+let consoleFlush;
 
 export let savedEngines = store.get(chessEnginesStorageKey, []);
 let aliveEngineProcesses = [];
@@ -23,7 +27,9 @@ let savedEngineOptions = localStoredEngineOptions || {};
 
 function getEngineDisplayLabel(identifierObj) {
     const engine = savedEngines.find(engine => engine.engineId === identifierObj.engineId);
-    return `${engine?.title || engine?.name || 'Unknown engine'} · ${identifierObj.siteDomain || 'Unknown site'} · ${identifierObj.profileName}`;
+    const name = engine?.title || engine?.name || 'Unknown engine';
+    if(identifierObj.siteDomain === 'local' && identifierObj.profileName === 'independent') return name;
+    return `${name} (${identifierObj.siteDomain || 'Unknown site'}, ${identifierObj.profileName})`;
 }
 
 function sendToRenderer(channel, payload) {
@@ -44,6 +50,7 @@ export function addConsoleView(identifierObj) {
 }
 
 export function removeConsoleView(identifierObj) {
+    flushConsoleLogs();
     sendToRenderer('removeConsoleView', { identifierObj });
 }
 
@@ -57,8 +64,22 @@ export function refreshEngineCards(aliveEngineProcesses) {
     sendToRenderer('refreshEngineCards', { aliveEngineProcesses: safeObjects });
 }
 
+function flushConsoleLogs() {
+    clearImmediate(consoleFlush);
+    consoleFlush = null;
+    for(const batch of pendingConsoleLogs.values()) sendToRenderer('log', batch);
+    pendingConsoleLogs.clear();
+}
+
 export function log(text, type, identifierObj) {
-    sendToRenderer('log', { text, type, identifierObj });
+    if(!mainWindow || mainWindow.isDestroyed()) return;
+    const key = identifierObj.identifierKey;
+    let batch = pendingConsoleLogs.get(key);
+    if(!batch) pendingConsoleLogs.set(key, batch = { identifierObj, entries: [] });
+    batch.entries.push({ text, type, timestamp: Date.now() });
+    // Only the console copy is batched. The engine protocol never waits for a display flush.
+    if(batch.entries.length >= 256) flushConsoleLogs();
+    else if(!consoleFlush) consoleFlush = setImmediate(flushConsoleLogs);
 }
 
 function addAliveEngineObj(engineObj) {
@@ -112,7 +133,7 @@ function killSpecificEngine(identifierObj, code, showToast = true) {
         // return that used to sit here also skipped the cleanup below, so quitting on
         // Windows/Linux left aliveEngineProcesses fully populated.
         if(showToast)
-            toast('message', `Stopped ${getEngineDisplayLabel(engineObjToKill.identifierObj)} (${code || 'Manually/Externally'})`, 4000);
+            toast('message', `Stopped ${getEngineDisplayLabel(engineObjToKill.identifierObj)}. ${code || 'Manually/Externally'}`, 4000);
 
         removeAliveEngineObj(identifierObj);
         refreshEngineCards(aliveEngineProcesses);
@@ -176,6 +197,14 @@ export function clearCache() {
     store.delete(seoStorageKey);
 }
 
+export function clearSavedEngineOptions(key) {
+    if(!Object.hasOwn(savedEngineOptions, key)) return;
+    const updated = { ...savedEngineOptions };
+    delete updated[key];
+    store.set(seoStorageKey, updated);
+    savedEngineOptions = updated;
+}
+
 export function saveEngineOptions(command, identifierObj) {
     const engineOptions = findAliveEngineObj(identifierObj)?.uciOptions ?? new Map();
     const option = parseSetOption(command, engineOptions);
@@ -201,23 +230,14 @@ export function saveEngineOptions(command, identifierObj) {
         return true;
     }
 
-    if(isButton || isInvalidValue || isDefaultValue) {
-        if(!Object.hasOwn(savedEngineOptions[engineIndex] ?? {}, name)) return true;
-
-        delete savedEngineOptions[engineIndex][name];
-    } else {
-        savedEngineOptions[engineIndex] ??= {};
-
-        if(Object.is(savedEngineOptions[engineIndex][name], value)) return true;
-
-        savedEngineOptions[engineIndex][name] = value;
-    }
-
-    try {
-        store.set(seoStorageKey, savedEngineOptions);
-    } catch (e) {
-        console.warn('Failed to save engine options to storage:', e);
-    }
+    const previous = savedEngineOptions[engineIndex] ?? {};
+    const oldKeys = Object.keys(previous).filter(key => key.toLowerCase() === name.toLowerCase());
+    const remove = isButton || isInvalidValue || isDefaultValue;
+    if(remove ? !oldKeys.length : oldKeys.length === 1 && Object.is(previous[name], value)) return true;
+    const next = Object.fromEntries(Object.entries(previous).filter(([key]) => !oldKeys.includes(key)));
+    const updated = { ...savedEngineOptions, [engineIndex]: remove ? next : { ...next, [name]: value } };
+    store.set(seoStorageKey, updated);
+    savedEngineOptions = updated;
 
     return true;
 }
@@ -243,8 +263,9 @@ function applySavedEngineOptions(identifierObj, engineOptions) {
         if(!engineObj?.resumedEngineOptions || !snapshot?.initialized) return;
 
         for(const [name, value] of Object.entries(snapshot.values)) {
-            if(isValidSavedUciOptionValue(value, engineOptions.get(name)))
-                sendToProcess(formatSetOption(name, value), identifierObj, 'savedConfig');
+            const option = findUciOption(engineOptions, name);
+            if(isValidSavedUciOptionValue(value, option))
+                sendToProcess(formatSetOption(option.name, value), identifierObj, 'savedConfig');
         }
 
         return;
@@ -258,7 +279,7 @@ function applySavedEngineOptions(identifierObj, engineOptions) {
     let removedOptions = false;
 
     for(const [key, value] of Object.entries(options)) {
-        const option = engineOptions.get(key);
+        const option = findUciOption(engineOptions, key);
         const shouldRemove = option
             && (!isValidSavedUciOptionValue(value, option) || isDefaultUciOptionValue(value, option));
 
@@ -280,6 +301,13 @@ function applySavedEngineOptions(identifierObj, engineOptions) {
     }
 }
 
+function brokenInput(engineProcess, error) {
+    console.error(`[engine] failed writing to engine stdin: ${error.message}`);
+    // A child can close just its input and keep running. Let the normal exit handler recover it.
+    if(!engineProcess.killed && engineProcess.exitCode === null && engineProcess.signalCode === null)
+        engineProcess.kill('SIGKILL');
+}
+
 export function sendToProcess(cmd, identifierObj, type = 'user') {
     const engineObj = findAliveEngineObj(identifierObj);
 
@@ -291,15 +319,15 @@ export function sendToProcess(cmd, identifierObj, type = 'user') {
         // writable stays true for a moment after the child dies, and an unhandled
         // stream error (EPIPE) would take the whole app down with every other engine
         try {
-            engineProcess.stdin.write(cmd + '\n', 'utf8', err => {
-                if(err) console.error(`[engine] failed writing to engine stdin: ${err.message}`);
+            engineProcess.stdin.write(cmd + '\n', 'utf8', error => {
+                if(error) brokenInput(engineProcess, error);
             });
-            if(type === 'user') saveEngineOptions(cmd, engineObj.identifierObj);
-        } catch (err) {
-            console.error(`[engine] failed writing to engine stdin: ${err.message}`);
+        } catch(error) {
+            brokenInput(engineProcess, error);
             return false;
         }
 
+        if(type === 'user') saveEngineOptions(cmd, engineObj.identifierObj);
         log(cmd, type, identifierObj);
 
         return true;
@@ -309,12 +337,12 @@ export function sendToProcess(cmd, identifierObj, type = 'user') {
 }
 
 export async function startEngine(enginePath, identifierObj) {
-    const { engineId, profileName, instanceId, identifierKey } = identifierObj;
+    const { identifierKey } = identifierObj;
 
     if(engineStartLocks.has(identifierKey))
         return engineStartLocks.get(identifierKey);
 
-    const startPromise = startEngineProcess(enginePath, identifierObj);
+    const startPromise = startEngineProcess(enginePath, identifierObj).finally(() => engineStartLocks.delete(identifierKey));
     engineStartLocks.set(identifierKey, startPromise);
 
     return startPromise;
@@ -324,10 +352,10 @@ export async function startEngine(enginePath, identifierObj) {
 async function startEngineProcess(enginePath, identifierObj) {
     const { engineId, profileName, instanceId, identifierKey } = identifierObj;
 
-    try {
-        const existingEngine = findAliveEngineObj(identifierObj);
-        if(existingEngine) killSpecificEngine(identifierObj, 'Relaunch');
+    const existingEngine = findAliveEngineObj(identifierObj);
+    if(existingEngine && !killSpecificEngine(identifierObj, 'Relaunch')) throw new Error('Could not stop the previous engine process.');
 
+    try {
         if(process.platform !== 'win32') {
             try {
                 fs.accessSync(enginePath, fs.constants.X_OK);
@@ -337,146 +365,139 @@ async function startEngineProcess(enginePath, identifierObj) {
             }
         }
 
+        const args = verifyLaunchParams(identifierObj.launchParams);
         return await new Promise((resolve, reject) => {
-            let engineProcess;
-            try {
-                const args = verifyLaunchParams(identifierObj.launchParams);
+            const engineProcess = spawn(enginePath, args, {
+                stdio: ['pipe', 'pipe', 'pipe'],
+                cwd: path.dirname(enginePath), windowsHide: true
+            });
 
-                engineProcess = spawn(enginePath, args, {
-                    stdio: ['pipe', 'pipe', 'pipe'],
-                    cwd: path.dirname(enginePath)
-                });
+            let settled = false;
 
-                let settled = false;
+            // spawn() sets pid synchronously on success and 'error' fires within a tick
+            // on failure, so the old !engineProcess.pid check could never be true. Track
+            // whether startup actually finished instead.
+            const launchTimeout = setTimeout(() => {
+                if(settled) return;
+                settled = true;
 
-                // spawn() sets pid synchronously on success and 'error' fires within a tick
-                // on failure, so the old !engineProcess.pid check could never be true. Track
-                // whether startup actually finished instead.
-                const launchTimeout = setTimeout(() => {
-                    if(settled) return;
-                    settled = true;
+                engineProcess.kill();
+                reject(new Error("Timeout while attempting to start engine"));
+            }, 5000);
 
-                    engineProcess.kill();
-                    reject(new Error("Timeout while attempting to start engine"));
-                }, 5000);
+            engineProcess.on('spawn', () => {
+                const snapshot = sessionEngineOptions.get(identifierKey);
+                const resumedEngineOptions = identifierObj.clientManagesOptions
+                    && identifierObj.resumeEngineOptions && snapshot?.initialized === true;
 
-                engineProcess.on('spawn', () => {
-                    const snapshot = sessionEngineOptions.get(identifierKey);
-                    const resumedEngineOptions = identifierObj.clientManagesOptions
-                        && identifierObj.resumeEngineOptions && snapshot?.initialized === true;
+                if(settled) return;
 
-                    if(settled) return;
+                settled = true;
+                clearTimeout(launchTimeout);
+                addConsoleView(identifierObj);
 
-                    settled = true;
-                    clearTimeout(launchTimeout);
-                    addConsoleView(identifierObj);
-
-                    // stdin is ready on spawn; don't delay every engine's first command.
-                    if(identifierObj.clientManagesOptions && !resumedEngineOptions) {
-                        sessionEngineOptions.set(identifierKey, {
-                            initialized: false,
-                            values: Object.create(null)
-                        });
-                    }
-
-                    addAliveEngineObj({
-                        engineProcess,
-                        identifierObj,
-                        currentFen: null,
-                        uciOptions: new Map(),
-                        resumedEngineOptions
+                // stdin is ready on spawn; don't delay every engine's first command.
+                if(identifierObj.clientManagesOptions && !resumedEngineOptions) {
+                    sessionEngineOptions.set(identifierKey, {
+                        initialized: false,
+                        values: Object.create(null)
                     });
-
-                    toast('message', `Launched: ${getEngineDisplayLabel(identifierObj)}`, 1500);
-                    refreshEngineCards(aliveEngineProcesses);
-                    resolve(engineProcess);
-                });
-
-                let stdoutBuffer = '';
-
-                engineProcess.stdout.on('data', (data) => {
-                    if(engineProcess.acasTerminated) return;
-                    stdoutBuffer += data.toString();
-
-                    const lines = stdoutBuffer.split(/\r?\n/);
-                    stdoutBuffer = lines.pop(); // keep the trailing incomplete line for the next chunk
-
-                    lines.forEach(line => {
-                        const engineObj = findAliveEngineObj(identifierObj);
-                        const option = parseUciOption(line);
-                        const isCurrentProcess = engineObj?.engineProcess === engineProcess;
-                        const isUciReady = line.trim() === 'uciok';
-                        const shouldRestoreOptions = isUciReady && isCurrentProcess
-                            && !engineProcess.acasSavedOptionsApplied;
-                        const details = isUciReady
-                            ? { optionsRestored: engineObj?.resumedEngineOptions === true } : {};
-
-                        if(option && isCurrentProcess)
-                            engineObj.uciOptions.set(option.name, option);
-
-                        if(shouldRestoreOptions) {
-                            engineProcess.acasSavedOptionsApplied = true;
-                            applySavedEngineOptions(identifierObj, engineObj.uciOptions);
-                        }
-
-                        if(line.trim())
-                            sendUciLineToClient(line, engineId, profileName, instanceId, details);
-
-                        log(line, 'engine', identifierObj);
-                    });
-                });
-
-                engineProcess.stderr.on('data', (data) => {
-                    if(!engineProcess.acasTerminated) log(`${data}`, 'info', identifierObj);
-                });
-
-                // Streams throw on an unhandled 'error', which kills the main process
-                for(const stream of [engineProcess.stdin, engineProcess.stdout, engineProcess.stderr]) {
-                    stream?.on('error', err => console.error(`[engine] stream error: ${err?.message}`));
                 }
 
-                engineProcess.on('error', (err) => {
-                    if(settled) return;
-                    settled = true;
-
-                    clearTimeout(launchTimeout);
-                    toast('error', `${getEngineDisplayLabel(identifierObj)}: ${err.message}`, 10000);
-                    reject(err);
+                addAliveEngineObj({
+                    engineProcess,
+                    identifierObj,
+                    currentFen: null,
+                    uciOptions: new Map(),
+                    resumedEngineOptions
                 });
 
-                engineProcess.on('close', (code, signal) => {
-                    if(engineProcess.acasTerminated) return;
+                toast('message', `Launched: ${getEngineDisplayLabel(identifierObj)}`, 1500);
+                refreshEngineCards(aliveEngineProcesses);
+                resolve(engineProcess);
+            });
+
+            let stdoutBuffer = '';
+            engineProcess.stdout.setEncoding('utf8');
+            engineProcess.stdout.on('data', (data) => {
+                if(engineProcess.acasTerminated) return;
+                stdoutBuffer += data;
+
+                const lines = stdoutBuffer.split(/\r\n|[\r\n]/);
+                stdoutBuffer = lines.pop(); // keep the trailing incomplete line for the next chunk
+
+                lines.forEach(raw => {
+                    const line = raw.trim();
+                    if(!line) return;
                     const engineObj = findAliveEngineObj(identifierObj);
+                    if(engineObj?.engineProcess !== engineProcess) return;
+                    const option = parseUciOption(line);
+                    const isUciReady = line === 'uciok';
+                    const shouldRestoreOptions = isUciReady && !engineProcess.acasSavedOptionsApplied;
+                    const details = isUciReady
+                        ? { optionsRestored: engineObj?.resumedEngineOptions === true } : {};
 
-                    // A relaunch registers the replacement under the same identifier, and a
-                    // wrapper script can hold its pipe open long enough for this to fire late.
-                    // Without this the dead process tears down the live one's bookkeeping, and
-                    // killAllEngines() then leaves it running after the app quits.
-                    if(engineObj && engineObj.engineProcess !== engineProcess) return;
+                    if(option)
+                        engineObj.uciOptions.set(option.name, option);
 
-                    const fen = engineObj?.currentFen;
+                    if(shouldRestoreOptions) {
+                        engineProcess.acasSavedOptionsApplied = true;
+                        applySavedEngineOptions(identifierObj, engineObj.uciOptions);
+                    }
 
-                    removeAliveEngineObj(identifierObj);
-                    refreshEngineCards(aliveEngineProcesses);
+                    const handler = lineHandlers.get(identifierKey);
+                    if(handler) handler(line);
+                    else sendUciLineToClient(line, engineId, profileName, instanceId, details);
 
-                    const accessViolation = typeof code === 'number' && (code >>> 0) === 0xC0000005;
-                    const reason = accessViolation ? 'Engine crashed: Windows access violation (0xC0000005)'
-                        : `Engine process closed${code != null ? ` (exit code ${code})` : signal ? ` (${signal})` : ''}`;
-                    sendEngineDeathCertificateToClient(reason, fen, engineId, profileName, instanceId, {
-                        recoverable: true, exitCode: code, signal
-                    });
+                    log(line, 'engine', identifierObj);
+                });
+            });
 
-                    toast('warning', `${getEngineDisplayLabel(identifierObj)} closed. ${reason}`, 3000);
+            engineProcess.stderr.on('data', (data) => {
+                if(!engineProcess.acasTerminated) log(`${data}`, 'info', identifierObj);
+            });
+
+            // Streams throw on an unhandled 'error', which kills the main process
+            for(const stream of [engineProcess.stdin, engineProcess.stdout, engineProcess.stderr]) {
+                stream?.on('error', err => console.error(`[engine] stream error: ${err?.message}`));
+            }
+
+            engineProcess.on('error', (err) => {
+                if(settled) return;
+                settled = true;
+
+                clearTimeout(launchTimeout);
+                reject(err);
+            });
+
+            engineProcess.on('close', (code, signal) => {
+                if(engineProcess.acasTerminated) return;
+                const engineObj = findAliveEngineObj(identifierObj);
+
+                // A relaunch registers the replacement under the same identifier, and a
+                // wrapper script can hold its pipe open long enough for this to fire late.
+                // Without this the dead process tears down the live one's bookkeeping, and
+                // killAllEngines() then leaves it running after the app quits.
+                if(engineObj && engineObj.engineProcess !== engineProcess) return;
+
+                const fen = engineObj?.currentFen;
+
+                removeAliveEngineObj(identifierObj);
+                refreshEngineCards(aliveEngineProcesses);
+
+                const accessViolation = typeof code === 'number' && (code >>> 0) === 0xC0000005;
+                const reason = accessViolation ? 'Engine crashed: Windows access violation 0xC0000005'
+                    : `Engine process closed${code != null ? `, exit code ${code}` : signal ? `, ${signal}` : ''}`;
+                sendEngineDeathCertificateToClient(reason, fen, engineId, profileName, instanceId, {
+                    recoverable: true, exitCode: code, signal
                 });
 
-            } catch (err) {
-                toast('error', `${getEngineDisplayLabel(identifierObj)}: ${err.message}`, 10000);
-                reject(err);
-            }
+                toast('warning', `${getEngineDisplayLabel(identifierObj)}: ${reason}`, 3000);
+            });
         });
-
-    } finally {
-        engineStartLocks.delete(identifierKey);
+    } catch(error) {
+        toast('error', `${getEngineDisplayLabel(identifierObj)}: ${error.message}`, 10000);
+        throw error;
     }
 }
 
@@ -551,6 +572,15 @@ export function removeEngine(enginePath) {
     }
 
     return true;
+}
+
+export function setEngineLineHandler(identifierKey, handler) {
+    if(handler) lineHandlers.set(identifierKey, handler);
+    else lineHandlers.delete(identifierKey);
+}
+
+export function getSavedEngineOptions(savedOptionsIdentifierKey) {
+    return { ...(savedEngineOptions[savedOptionsIdentifierKey] ?? {}) };
 }
 
 export function getSavedEngines() {

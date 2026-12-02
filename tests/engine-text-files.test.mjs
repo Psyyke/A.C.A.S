@@ -88,6 +88,8 @@ test('file contents never enter UCI commands, while external file paths keep nat
     Object.assign(instance.pV.default, { useExternalChessEngine: true, externalChessEngine: 'rodent-v' });
     assert.equal(await applyDynamicOption.call(instance, key, 'C:\\Rodent\\personalities\\tal.txt', 'default', true), true);
     assert.equal(commands[0][1], 'C:\\Rodent\\personalities\\tal.txt');
+    assert.equal(await applyDynamicOption.call(instance, key, 'value', 'default', true), true);
+    assert.equal(commands[1][1], 'value');
     assert.equal(await applyDynamicOption.call(instance, key, text, 'default', true), false);
 });
 

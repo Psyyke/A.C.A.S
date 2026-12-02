@@ -1,0 +1,101 @@
+{
+ "input": 32,
+ "classes": [
+  "empty",
+  "P",
+  "N",
+  "B",
+  "R",
+  "Q",
+  "K",
+  "A",
+  "C",
+  "p",
+  "n",
+  "b",
+  "r",
+  "q",
+  "k",
+  "a",
+  "c",
+  "unknown"
+ ],
+ "layers": [
+  {
+   "type": "conv",
+   "out": 16,
+   "in": 3,
+   "k": 4,
+   "stride": 2,
+   "pad": 1
+  },
+  {
+   "type": "conv",
+   "out": 32,
+   "in": 16,
+   "k": 3,
+   "stride": 1,
+   "pad": 1
+  },
+  {
+   "type": "conv",
+   "out": 64,
+   "in": 32,
+   "k": 3,
+   "stride": 2,
+   "pad": 1
+  },
+  {
+   "type": "conv",
+   "out": 64,
+   "in": 64,
+   "k": 3,
+   "stride": 2,
+   "pad": 1
+  },
+  {
+   "type": "fc",
+   "out": 64,
+   "in": 1024
+  },
+  {
+   "type": "fc",
+   "out": 18,
+   "in": 64
+  }
+ ],
+ "params": 127618,
+ "trainedOn": {
+  "pieces": {
+   "cburnett": "GPLv2+",
+   "celtic": "MIT",
+   "chessnut": "Apache-2.0",
+   "fantasy": "MIT",
+   "firi": "CC BY 4.0",
+   "glyph-dejavu": "Bitstream Vera (DejaVu Sans)",
+   "glyph-noto": "OFL-1.1 (Noto Sans Symbols 2)",
+   "governor": "AGPLv3+ (lila)",
+   "kiwen-suwi": "CC BY 4.0",
+   "kosal": "AGPLv3+ (lila)",
+   "letter": "AGPLv3+",
+   "merida": "GPLv2+",
+   "mpchess": "GPLv3+",
+   "pirouetti": "AGPLv3+",
+   "pixel": "AGPLv3+",
+   "py-alfaerie": "AGPL-3.0 (pychess-variants)",
+   "rhosgfx": "CC0-1.0",
+   "shapes": "CC BY-SA 4.0",
+   "spatial": "MIT",
+   "st-basic": "MIT (James Clarke)",
+   "st-experimental": "MIT (James Clarke)",
+   "st-glass": "MIT (James Clarke)",
+   "st-metal": "MIT (James Clarke)",
+   "st-modernjade": "MIT (James Clarke)",
+   "st-modernwood": "MIT (James Clarke)",
+   "st-redvblue": "MIT (James Clarke)",
+   "st-trimmed": "MIT (James Clarke)",
+   "st-wood": "MIT (James Clarke)"
+  },
+  "boards": "lichess board textures (AGPLv3+) and generated palettes"
+ }
+}

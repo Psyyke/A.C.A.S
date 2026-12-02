@@ -17,10 +17,11 @@ for(const platform of ['win32', 'darwin', 'linux']) {
         const source = (await readFile(new URL('../appServer/backend/main.js', import.meta.url), 'utf8'))
             .replace(/^import[\s\S]*?;\r?\n/gm, '').replace('export let mainWindow', 'let mainWindow');
         const events = new Map(), handlers = new Map(), windows = [];
-        const values = new Map(initialGpu === undefined ? [] : [['hardwareAcceleration', initialGpu]]);
+        const values = new Map(initialGpu === undefined ? [] : [['hardwareAcceleration', initialGpu], ['overlayDither', false]]);
         let quitCount = 0, serverStarts = 0, softwareRendering = false, picker;
+        const dither = [];
         const app = {
-            commandLine: { appendSwitch() {} }, getVersion: () => 'test',
+            commandLine: { appendSwitch() {}, hasSwitch: () => false }, getVersion: () => 'test',
             disableHardwareAcceleration: () => { softwareRendering = true; },
             getPath: () => 'userdata',
             whenReady: () => {
@@ -34,6 +35,7 @@ for(const platform of ['win32', 'darwin', 'linux']) {
         class FakeWindow {
             constructor(options) {
                 this.options = options;
+                this.listeners = {};
                 this.webContents = {
                     mainFrame: {},
                     setWindowOpenHandler() {},
@@ -43,7 +45,9 @@ for(const platform of ['win32', 'darwin', 'linux']) {
             }
             loadFile(file) { this.file = file; }
             setMenu() {}
-            on(event, callback) { if(event === 'closed') this.closed = callback; }
+            on(event, callback) { (this.listeners[event] ||= []).push(callback); }
+            once(event, callback) { this.on(event, callback); }
+            closed() { for(const callback of this.listeners.closed || []) callback(); }
             static getAllWindows() { return []; }
         }
         const nativePath = platform === 'win32' ? path.win32 : path.posix;
@@ -57,7 +61,9 @@ for(const platform of ['win32', 'darwin', 'linux']) {
             ipcMain: { handle: (name, callback) => handlers.set(name, callback) },
             dialog: { showOpenDialog: async (window, options) => { picker = options; return { canceled: true }; } },
             localAISetup: { on() {}, configure: async () => {} }, AI_DEFAULTS: {}, normalizeAISettings: value => value,
-            startLocalWSS: () => serverStarts++, renderEngineGrid() {}, console: { log() {} }
+            startLocalWSS: () => serverStarts++, renderEngineGrid() {}, console: { log() {} },
+            setTimeout: () => 0, clearTimeout() {},
+            setOverlayDither: enabled => dither.push(enabled)
         });
         assert.equal(windows[0].file, nativePath.join(nativePath.dirname(entry), '..', 'ui', 'index.html'));
         assert.equal(nativePath.isAbsolute(windows[0].file), true);
@@ -72,6 +78,16 @@ for(const platform of ['win32', 'darwin', 'linux']) {
         assert.throws(() => handlers.get('setHardwareAcceleration')(event, 'true'), /must be a boolean/);
         assert.throws(() => handlers.get('setHardwareAcceleration')({ ...event, sender: {} }, true), /untrusted/);
         assert.equal(softwareRendering, initialGpu !== true, 'changes apply on the next launch');
+        const initialDither = initialGpu === undefined;
+        assert.deepEqual(dither, [initialDither], 'solid pixels default on and respect an explicit saved opt-out');
+        assert.equal(await handlers.get('getOverlayDither')(event), initialDither);
+        assert.equal(await handlers.get('setOverlayDither')(event, !initialDither), !initialDither);
+        assert.equal(values.get('overlayDither'), !initialDither);
+        assert.deepEqual(dither, [initialDither, !initialDither], 'solid overlay pixels apply without a restart');
+        assert.equal(await handlers.get('getOverlayDither')(event), !initialDither);
+        assert.throws(() => handlers.get('setOverlayDither')(event, 1), /must be a boolean/);
+        assert.throws(() => handlers.get('setOverlayDither')({ ...event, sender: {} }, false), /untrusted/);
+        assert.deepEqual(dither, [initialDither, !initialDither]);
         await handlers.get('pickFile')(event, 'Lisää moottori', 'tiedostot');
         assert.equal(picker.title, 'Lisää moottori');
         assert.ok(picker.filters.some(filter => filter.name === 'tiedostot'));
@@ -115,6 +131,7 @@ test('GPU acceleration persists and takes effect only after restarting the serve
     const launch = async () => {
         application = await electron.launch({ executablePath: require('electron'), args: [entry], cwd: directory, env });
         const page = await application.firstWindow();
+        await page.waitForLoadState('load');
         await page.locator('#portSettingsBtn').click();
         await page.waitForFunction(() => !document.querySelector('#server-gpu-acceleration').disabled);
         return page;
@@ -211,13 +228,18 @@ test('native Calculation Server starts, serves WebSocket commands, and pins its 
         await page.waitForFunction(port => document.getElementById('portDisplay').textContent === String(port), port);
         for(const origin of ['http://localhost', 'https://acaschess.com']) {
             if(socket) await new Promise(resolve => { socket.once('close', resolve); socket.close(); });
-            const response = await new Promise((resolve, reject) => {
+            const packets = await new Promise((resolve, reject) => {
+                const messages = [];
                 socket = new WebSocket(`ws://127.0.0.1:${port}`, { origin });
                 socket.once('error', reject);
                 socket.once('open', () => socket.send(JSON.stringify({ type: 'getEngines' })));
-                socket.once('message', data => resolve(JSON.parse(data.toString())));
+                const collect = data => {
+                    messages.push(JSON.parse(data.toString()).type);
+                    if(messages.length === 2) { socket.off('message', collect); resolve(messages); }
+                };
+                socket.on('message', collect);
             });
-            assert.equal(response.type, 'enginesList', origin);
+            assert.deepEqual(packets, ['serverInfo', 'enginesList'], origin);
         }
         for(const origin of ['https://psyyke.github.io', 'http://acaschess.com',
             'https://acaschess.com.evil.example', 'https://acaschess.com:444']) {
@@ -232,7 +254,7 @@ test('native Calculation Server starts, serves WebSocket commands, and pins its 
         assert.equal(await page.evaluate(() => window.electronAPI.setAlwaysOnTop(true)), true);
         assert.equal(await page.evaluate(() => window.electronAPI.setAlwaysOnTop(false)), false);
         const enginePath = process.execPath;
-        const fixture = path.join(directory, 'uci-fixture.cjs');
+        const fixture = path.join(directory, 'uci fixture.cjs');
         const invalidFile = path.join(directory, 'not-an-engine.txt');
         await writeFile(fixture, `
             process.stdin.on('data', data => {
@@ -283,10 +305,11 @@ test('native Calculation Server starts, serves WebSocket commands, and pins its 
         assert.ok(engine);
         const identifier = { engineId: engine.engineId, instanceId: 'smoke', profileName: 'default' };
         socket.send(JSON.stringify({ type: 'uci', msg: {
-            ...identifier, command: 'uci', launchParams: ['--interactive'], siteDomain: 'localhost'
+            ...identifier, command: 'uci', launchParams: `"${fixture}"`, siteDomain: 'localhost'
         } }));
         await page.waitForSelector('.console-section');
         await page.waitForFunction(() => document.querySelector('.engine-status')?.textContent === '1 running');
+        await page.waitForFunction(() => document.querySelector('.console-section')?.textContent.includes('uciok'));
         assert.equal(await page.evaluate(identifier => window.engineAPI.killEngine(identifier), identifier), true);
         await page.waitForFunction(() => document.querySelector('.console-section') === null);
         if(process.platform !== 'darwin') {

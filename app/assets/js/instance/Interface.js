@@ -204,7 +204,7 @@ export default class Interface {
             ? [profile]
             : [...new Set(bookMoves?.map(move => move?.profile).filter(Boolean) || [])];
 
-        if(!profileNames.length) return;
+        if(!profileNames.length || this.AcasInstance.screenTurnUnknown) return;
 
         for(const profileName of profileNames) {
             const variables = this.AcasInstance.pV[profileName];
@@ -214,6 +214,9 @@ export default class Interface {
             const learning = this.AcasInstance.isLearningProfile(profileName);
             if(learning && (!this.AcasInstance.learningReviewFen
                 || bookMoves.some(move => move.fen !== this.AcasInstance.displayFen))) continue;
+            const positionFen = learning ? displayFen : fen;
+            if(this.AcasInstance.domain === 'Screenshare'
+                && bookMoves.some(move => move.profile === profileName && move.positionFen !== positionFen)) continue;
             const revision = (variables.bookHintRevision || 0) + 1;
             variables.bookHintRevision = revision;
             const hints = await getHintSettings(this.AcasInstance, profileName);
@@ -243,7 +246,7 @@ export default class Interface {
                 profileName
             );
 
-            const isCurrent = this.AcasInstance.pV[profileName] === variables && !this.AcasInstance.instanceClosed
+            const isCurrent = this.AcasInstance.pV[profileName] === variables && !this.AcasInstance.instanceClosed && !this.AcasInstance.screenTurnUnknown
                 && this.AcasInstance.currentFen === fen && this.AcasInstance.displayFen === displayFen
                 && this.AcasInstance.isLearningProfile(profileName) === learning && variables.bookHintRevision === revision
                 && (!funnelCurrent || funnelCurrent());
@@ -263,7 +266,8 @@ export default class Interface {
 
             if(displayMovesExternally || variables.bookHintsExternal) {
                 const entries = displayMovesExternally ? FORMAT_MOVE_OBJ_TO_EXTERNAL_SITE(bookMoveShapes) : [];
-                this.AcasInstance.CommLink.commands.renderVisualsToSite(entries.length ? entries : [{ profileID: profileName, category: 'book' }]);
+                entries.forEach(entry => { entry.positionFen = positionFen; });
+                this.AcasInstance.CommLink.commands.renderVisualsToSite(entries.length ? entries : [{ profileID: profileName, category: 'book', positionFen }]);
             }
             variables.bookHintsExternal = Boolean(displayMovesExternally);
         }
@@ -624,18 +628,29 @@ export default class Interface {
         if(!element || !opening || instance.instanceClosed) return;
         const request = this.pgnRequest = (this.pgnRequest || 0) + 1;
         const history = instance.gameStateHistory;
-        if(history.some(state => state.historyIncomplete)) {
+        const screenshare = instance.domain === 'Screenshare';
+        const incomplete = history.some(state => state.historyIncomplete);
+        if(incomplete && !screenshare) {
             element.innerText = 'PGN unavailable: moves were missed and the game history is incomplete.';
             opening.innerText = '';
             updatePipOpening(instance);
             return;
         }
         const context = this.getPgnConfig();
-
+        const variantTag = context.useChess960 || context.variant !== 'chess'
+            ? `[Variant ${JSON.stringify(context.useChess960 && context.variant === 'chess' ? 'Chess960' : context.variant)}]\n` : '';
+        if(instance.screenTurnUnknown) {
+            element.innerText = `${variantTag}[SetUp "1"]\n[FEN "${instance.boardState.fen}"]\n[ACASTurn "unknown"]\n\n*`;
+            opening.innerText = '';
+            updatePipOpening(instance);
+            return;
+        }
+        const turnTag = screenshare && instance.CommLink?.turnAssumed ? '[ACASTurn "assumed"]\n' : '';
         if(context.variant === 'chess' && !context.useChess960) {
-            const pgn = GET_PGN_FROM_STATE_HISTORY(history);
-            const book = pgn ? FIND_OPENING_BY_PGN(pgn) : null;
-            element.innerText = pgn === null ? 'PGN unavailable: the recorded moves could not be replayed.' : pgn || '1. (...)';
+            const pgn = GET_PGN_FROM_STATE_HISTORY(history, { allowPartial: screenshare });
+            const book = pgn && !incomplete ? FIND_OPENING_BY_PGN(pgn) : null;
+            element.innerText = pgn === null ? 'PGN unavailable: the recorded moves could not be replayed.'
+                : turnTag + (pgn || '1. (...)');
             opening.innerText = book ? `${book.name} (${book.eco})` : '';
             updatePipOpening(instance);
             return;
@@ -655,9 +670,13 @@ export default class Interface {
         element.innerText = 'Generating variant PGN...';
         try {
             this.pgnTransitions ??= new Map();
-            const result = await getVariantPgn(history, { ...context, isCurrent }, this.pgnTransitions);
-            if(isCurrent()) element.innerText = result?.pgn || result?.error
-                || 'PGN unavailable: the variant engine could not reconstruct this game.';
+            const segment = screenshare && incomplete ? history.slice(history.findLastIndex(state => state.historyIncomplete)) : history;
+            const result = await getVariantPgn(segment, { ...context, isCurrent }, this.pgnTransitions);
+            if(isCurrent()) {
+                const setup = screenshare && result?.pgn ? `${variantTag}[SetUp "1"]\n[FEN "${segment[0].fen.full}"]\n`
+                    + turnTag + '\n' : '';
+                element.innerText = setup + (result?.pgn || result?.error || 'PGN unavailable: the variant engine could not reconstruct this game.');
+            }
         } catch(error) {
             if(isCurrent()) element.innerText = 'PGN unavailable: variant notation could not be generated.';
             console.warn('[PGN] Could not generate variant PGN:', error);
@@ -672,16 +691,36 @@ export default class Interface {
         const basicFen = currentStateObj?.fen?.basic;
 
         if(!fen) return;
-        if(basicFen && basicFen === this.lastAcceptedBasicFen && fen === this.AcasInstance.currentFen
-            && !calculateMovesConfig?.skipValidityChecks) return;
-        if(basicFen && basicFen === this.lastAcceptedBasicFen && fen === this.AcasInstance.currentFen
-            && calculateMovesConfig?.specificProfileName) {
+        // Analysis and feedback only exist on the GUI side, so they're carried over by FEN.
+        const mergeHistory = () => {
+            const recorded = new Map(this.AcasInstance.gameStateHistory.map(state => [state.fen?.full, state]));
+            return boardStateHistory.map(state => ({ ...state, analysis: recorded.get(state.fen?.full)?.analysis,
+                feedback: recorded.get(state.fen?.full)?.feedback,
+                feedbackLoss: recorded.get(state.fen?.full)?.feedbackLoss }));
+        };
+        const turnAssumed = this.AcasInstance.CommLink?.turnAssumed;
+        const turnUnknown = this.AcasInstance.screenTurnUnknown;
+        const same = basicFen && basicFen === this.lastAcceptedBasicFen && fen === this.AcasInstance.currentFen
+            && this.boardUpdateFen === fen && this.lastTurnUnknown === turnUnknown;
+        // A guessed side that gets confirmed leaves the FEN as it was, so the
+        // running analysis still fits. Only the record and its turn tag change.
+        if(same && this.lastTurnAssumed !== turnAssumed && !calculateMovesConfig?.skipValidityChecks) {
+            this.lastTurnAssumed = turnAssumed;
+            this.AcasInstance.gameStateHistory = mergeHistory();
+            this.updatePgn().catch(error => console.warn('[PGN] Could not update game record:', error));
+            return;
+        }
+        if(same && !calculateMovesConfig?.skipValidityChecks) return;
+        if(same && calculateMovesConfig?.specificProfileName) {
             await this.AcasInstance.calculateBestMoves(fen, calculateMovesConfig);
             return;
         }
 
         const request = (this.boardUpdateRequest || 0) + 1;
         this.boardUpdateRequest = request;
+        this.boardUpdateFen = fen;
+        this.lastTurnUnknown = turnUnknown;
+        this.lastTurnAssumed = turnAssumed;
         const previousFen = this.AcasInstance.currentFen;
         const dimensions = GET_BOARD_DIMENSIONS_FROM_FEN(fen);
         if(this.AcasInstance.boardDimensions.width !== dimensions[0]
@@ -691,12 +730,8 @@ export default class Interface {
         }
 
         // Both histories are [initial, ..., newest]. The whole history is replaced so that
-        // reloading the GUI doesn't clear it; analysis and feedback only exist on the GUI side.
-        const recorded = new Map(this.AcasInstance.gameStateHistory.map(state => [state.fen?.full, state]));
-        this.AcasInstance.gameStateHistory = boardStateHistory
-            .map(state => ({ ...state, analysis: recorded.get(state.fen?.full)?.analysis,
-                feedback: recorded.get(state.fen?.full)?.feedback,
-                feedbackLoss: recorded.get(state.fen?.full)?.feedbackLoss }));
+        // reloading the GUI doesn't clear it.
+        this.AcasInstance.gameStateHistory = mergeHistory();
 
         const instanceElem = this?.AcasInstance?.instanceElem;
         const instanceFenElem = instanceElem?.querySelector('.instance-fen');

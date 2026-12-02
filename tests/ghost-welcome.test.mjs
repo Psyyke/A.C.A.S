@@ -41,7 +41,7 @@ async function openApp(t, { existing = false, accepted = true, mobile = false, u
             getValue, setValue,
             deleteValue: key => localStorage.removeItem(prefix + key),
             listValues: () => Object.keys(localStorage).filter(key => key.startsWith(prefix)).map(key => key.slice(prefix.length)),
-            getInfo: () => ({ scriptHandler: 'Tampermonkey', script: { version: '2.6.0' } })
+            getInfo: () => ({ scriptHandler: 'Tampermonkey', script: { version: '2.6.1' } })
         };
     }, { existing, accepted, language });
     const page = await context.newPage();
@@ -151,6 +151,44 @@ test('existing users are not prompted and their Ghost preference is preserved', 
     await page.waitForFunction(() => USERSCRIPT.getValue('acasGhostWelcomePending') === false && SETTING_FILTER_OBJ.profileID);
     assert.equal(await page.locator('#ghost-welcome').isVisible(), false);
     assert.equal(await page.evaluate(() => USERSCRIPT.getValue('AcasConfig').global.isUserscriptGhost), false);
+});
+
+test('Ghost disables external-site moves without changing the saved profile choice', { timeout: 60000 }, async t => {
+    const page = await openApp(t, { existing: true });
+    await page.locator('#acas-loading-screen').waitFor({ state: 'hidden' });
+    await page.waitForFunction(() => SETTING_FILTER_OBJ.profileID
+        && document.querySelector('input[data-key="displayMovesOnExternalSite"]').closest('.custom-input').getAttribute('aria-disabled') === 'false');
+    const external = page.locator('input[data-key="displayMovesOnExternalSite"]');
+    const ghost = page.locator('input[data-key="isUserscriptGhost"]');
+    const savedChoice = expected => page.waitForFunction(expected => {
+        const profile = GET_PROFILE_STORAGE_KEY(SETTING_FILTER_OBJ.profileID);
+        return USERSCRIPT.getValue('AcasConfig')?.global?.profiles?.[profile]?.displayMovesOnExternalSite === expected;
+    }, expected);
+
+    for(const choice of [false, true]) {
+        await external.evaluate((element, choice) => { if(element.checked !== choice) element.click(); }, choice);
+        await savedChoice(choice);
+        await ghost.evaluate(element => element.click());
+        await page.waitForFunction(() => {
+            const input = document.querySelector('input[data-key="displayMovesOnExternalSite"]');
+            return input.disabled && input.closest('.custom-input').inert
+                && USERSCRIPT.getValue('AcasConfig')?.global?.isUserscriptGhost === true;
+        });
+        assert.equal(await external.isChecked(), choice);
+        assert.equal(await external.evaluate(element => getComputedStyle(element.closest('.custom-input')).filter), 'blur(2px)');
+        await external.evaluate(element => element.click());
+        assert.equal(await external.isChecked(), choice, 'disabled input cannot change the choice');
+        await savedChoice(choice);
+        await page.reload();
+        await page.waitForFunction(() => document.querySelector('input[data-key="displayMovesOnExternalSite"]').disabled);
+        assert.equal(await external.isChecked(), choice, 'the saved choice survives reload');
+        await ghost.evaluate(element => element.click());
+        await page.waitForFunction(() => !document.querySelector('input[data-key="displayMovesOnExternalSite"]').disabled
+            && USERSCRIPT.getValue('AcasConfig')?.global?.isUserscriptGhost === false);
+        assert.equal(await external.isChecked(), choice, 'disabling Ghost restores the choice');
+        assert.equal(await external.evaluate(element => element.closest('.custom-input').inert), false);
+        await savedChoice(choice);
+    }
 });
 
 test('the mobile tip fits narrow and short screens and dismissal persists', { timeout: 60000 }, async t => {

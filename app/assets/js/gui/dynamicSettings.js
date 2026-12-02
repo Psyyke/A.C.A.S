@@ -115,8 +115,9 @@ function getSettingKeys() {
         .filter(key => key && getSettingDefinition(key)))];
 }
 
-function refreshSettingShortcuts(event) {
+function refreshSettingShortcuts(event, contextOnly = false) {
     const activeProfile = GET_HUMAN_READABLE_PROFILE_NAME(SETTING_FILTER_OBJ.profileID);
+    if(contextOnly && !curves.some(line => line.profile === activeProfile)) return;
     const changedInput = event?.target;
     const container = changedInput?.closest?.('.custom-input');
     const buttons = container
@@ -126,6 +127,7 @@ function refreshSettingShortcuts(event) {
     buttons.forEach(button => {
         const key = button.dataset.key;
         const line = curves.find(item => item.profile === activeProfile && item.key === key);
+        if(contextOnly && !line) return;
         const input = getOwnedSettingInput(button.closest('.custom-input'));
         const rawBase = input?.type === 'checkbox' ? input.checked : input?.value;
         const definition = getSettingDefinition(key);
@@ -1458,8 +1460,8 @@ function updatePreviewContext(instanceID, context) {
     currentContext = core.getContext(instanceID);
     currentVariableValue = core.getVariableValue(variable, currentContext);
     if(initialized) {
-        render();
-        refreshSettingShortcuts();
+        if(dialog.open) render();
+        refreshSettingShortcuts(null, true);
     }
 }
 

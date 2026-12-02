@@ -150,6 +150,7 @@
         "#des-no-result-text": "Some settings are parsed dynamically from the engine's UCI output. Please open a chess board to start your engine and load the dynamic settings."
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Read screen with server", "Read the board locally, without browser sharing"],
         "advancedSearchMode": ["Search mode","Choose search limit"],
         "advancedSearchMovetime": ["Engine movetime (ms)","Time per move"],
         "pipEval": ["Display Evaluation", "Show the evaluation bar and score in every floating panel mode"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Auto Conceal (ms)", "Automatically conceal after this time"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Local server is looking for a board...",
+            "serverReading": "Local server is reading the board.",
+            "serverUpdate": "Update the local server to read the screen.",
+            "serverFailed": "Local screen reader: {error}",
+            "name": "Screenshare",
+            "title": "Share a screen, window or tab and A.C.A.S reads the chess board from it",
+            "active": "Screenshare active",
+            "stop": "Stop",
+            "captureFailed": "Screenshare failed to start.",
+            "waitingEngine": "Waiting for the engine before showing the shared board.",
+            "instanceFailed": "A.C.A.S could not open an instance for the shared screen.",
+            "ended": "Screenshare ended.",
+            "crashed": "The screen reader stopped unexpectedly.",
+            "stopped": "Stopped reading the shared screen.",
+            "setupFailed": "The screen reader could not start.",
+            "started": "Reading your screen. Open a chess board and it will show up here.",
+            "overlayUpdate": "Update the local server to position Screenshare drawings.",
+            "overlayLimit": "Capture matching limit reached.",
+            "overlayNoMatch": "Screenshare board is hidden or has no unique screen match.",
+            "overlayFailed": "Cannot match Screenshare board: {error}",
+            "screenPermission": "Allow Screen Recording for the Calculation Server in macOS settings.",
+            "noDisplays": "No display images available. Check screen recording permissions."
+        },
         "serverUpdate": {
             "title": "Server update needed",
             "message": "Update your local A.C.A.S server to version {version} or newer, then restart it. Older versions may not work correctly with this app.",
@@ -517,14 +542,14 @@
             "colors": "Colors",
             "colorsHint": "Theme and board",
             "closeColors": "Close color settings",
-            "customImage": "Custom Background Image", "blur": "Image Blur",
+            "customImage": "Custom Background Image", "blur": "Image Blur", "dim": "Image Dimming",
             "imageHint": "PNG, JPEG, WebP, GIF or AVIF, up to 10 MB. Saved only in this browser, not in settings exports.",
             "noImage": "No image selected", "chooseImage": "Choose a background image", "removeImage": "Remove image",
             "noBook": "No book loaded", "chooseBook": "Choose an opening book", "removeBook": "Remove opening book",
             "loadingImage": "Loading saved image…", "imageUnavailable": "Saved image unavailable. Choose an image to try again.",
             "invalidImage": "This image could not be read.", "imageType": "Choose a PNG, JPEG, WebP, GIF or AVIF image.", "imageSize": "The image must be 10 MB or smaller.",
             "imageSaveFailed": "Could not save the background image. Storage may be unavailable or full.", "imageRemoveFailed": "Could not remove the saved background image.",
-            "bookRemoveFailed": "Could not remove the opening book.", "blurValue": "{value} pixels",
+            "bookRemoveFailed": "Could not remove the opening book.", "blurValue": "{value} pixels", "dimValue": "{value} percent",
             "textures": {
                 "eclipse": "Eclipse", "pulsar": "Pulsar", "supernova": "Supernova",
                 "black-hole": "Black Hole",

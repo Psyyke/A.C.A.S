@@ -3,7 +3,8 @@ import { updatePipData, updatePipHints } from '../gui/pip.js';
 import { incrementUserUsageStat } from '../gui/stats.js';
 import { setDynamicSettingsContext } from '../gui/dynamicSettings.js';
 import { Chess } from '../../engines/libraries/chessjs/chess.js';
-import { enginePosition } from './enginePosition.js';
+import { enginePosition, legalRootMoves } from './enginePosition.js';
+import { variantLegalRootMoves } from '../misc/moveNotation.js';
 import { searchCommand } from './searchCommand.js';
 import { isLc0Engine } from './lc0Engines.js';
 
@@ -30,7 +31,7 @@ function getTerminalOutcome(fen, playerColor) {
 // For example when a move is played and the opponent's piece disappears from the board before the player's piece appears on the board,
 // it can look like a legal position change (1 piece disappeared, 1 piece appeared) but it is not. Wrong fens like this might break A.C.A.S.
 export default async function calculateBestMoves(currentFen, config = {}) {
-    if(!currentFen || this.instanceClosed || this.currentFen && this.currentFen !== currentFen) return;
+    if(!currentFen || this.instanceClosed || this.screenTurnUnknown || this.currentFen && this.currentFen !== currentFen) return;
 
     const mixState = this.suggestionMix?.begin(currentFen);
     let mixPreparationComplete = false;
@@ -65,7 +66,7 @@ export default async function calculateBestMoves(currentFen, config = {}) {
         const profileName = profile.name;
         const profileVariables = this.pV[profileName];
         const learning = Boolean(profile.config.learningMode);
-        const isCurrentCalculation = () => !this.instanceClosed && this.pV[profileName] === profileVariables
+        const isCurrentCalculation = () => !this.instanceClosed && !this.screenTurnUnknown && this.pV[profileName] === profileVariables
             && (!this.currentFen || this.currentFen === currentFen);
         const queueLatestCalculation = () => {
             const active = profileVariables.pendingCalculations.find(x => !x.finished);
@@ -139,14 +140,15 @@ export default async function calculateBestMoves(currentFen, config = {}) {
             return;
         }
 
-        const alwaysMyTurn = await this.getConfigValue(this.configKeys.alwaysMyTurn, profileName);
+        const screenshare = this.domain === 'Screenshare';
+        const alwaysMyTurn = !screenshare && await this.getConfigValue(this.configKeys.alwaysMyTurn, profileName);
 
         if(!isCurrentCalculation()) return;
         const isCustomVariant = variant && variant !== 'chess';
 
         // Don't continue if player is attacking king and the variant is 'chess' (not custom)
         // Otherwise some engines crash! Some variants have such situations legally though.
-        if(!isCustomVariant && IS_PLAYER_ATTACKING_KING(currentFen, learning ? currentFen.split(' ')[1] : isAttackingPlayerColor))
+        if(!isCustomVariant && IS_PLAYER_ATTACKING_KING(currentFen, learning || screenshare ? currentFen.split(' ')[1] : isAttackingPlayerColor))
             return;
 
         const engineName = await this.getEngineName(profileName);
@@ -200,6 +202,8 @@ export default async function calculateBestMoves(currentFen, config = {}) {
             fen: currentFen, startedAt: Date.now(), finished: false, goSent: false,
             isSearchInfinite
         };
+        if(screenshare && !config.retriedIllegalMove)
+            calculation.screenRetry = { ...config, specificProfileName: profileName, retriedIllegalMove: true };
         profileVariables.pendingCalculations = profileVariables.pendingCalculations.filter(x => !x.finished);
         profileVariables.pendingCalculations.push(calculation);
         this.CommLink.analysisStarted?.(profileName, calculation);
@@ -212,7 +216,7 @@ export default async function calculateBestMoves(currentFen, config = {}) {
         if(!learning && alwaysMyTurn && profileFen.split(' ')[1] !== playerColor) profileFen = REVERSE_FEN_TURN(profileFen);
         if(!learning && alwaysMyTurn && reverseSide && !specificMovesObj) reversedFen = REVERSE_FEN_TURN(profileFen);
 
-        if(specificMovesObj?.isOpponent) reversedFen = REVERSE_FEN_TURN(profileFen);
+        if(specificMovesObj?.isOpponent && !screenshare) reversedFen = REVERSE_FEN_TURN(profileFen);
 
         calculation.analyzedFen = reversedFen || profileFen;
         calculation.analyzedColor = calculation.analyzedFen.split(' ')[1];
@@ -265,6 +269,12 @@ export default async function calculateBestMoves(currentFen, config = {}) {
             }
 
             let positionCommand = `position fen ${calculation.analyzedFen}`;
+            if(screenshare) {
+                calculation.legalRootMoves = variant === 'chess' && !profileVariables.useChess960
+                    ? legalRootMoves(calculation.analyzedFen)
+                    : await variantLegalRootMoves(calculation.analyzedFen, calculation, () => isCurrentCalculation() && !calculation.stopRequested);
+                if(!isCurrentCalculation() || calculation.stopRequested) { abandonCalculation(); return; }
+            }
             if(variant === 'chess' && !profileVariables.useChess960 && calculation.analyzedFen === currentFen) {
                 try {
                     positionCommand = enginePosition(currentFen, this.gameStateHistory,
@@ -296,6 +306,7 @@ export default async function calculateBestMoves(currentFen, config = {}) {
         } catch(error) {
             abandonCalculation(false);
             console.error('Could not start engine calculation:', error);
+            if(screenshare && isCurrentCalculation()) setProfileBubbleStatus('warning', profileName, error.message);
             return;
         }
         incrementUserUsageStat('engineCalculations');

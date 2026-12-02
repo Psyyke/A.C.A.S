@@ -148,6 +148,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Vyberte, co má tento profil zúžit"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Číst obrazovku pomocí serveru", "Umožnit místnímu serveru najít a přečíst šachovnici bez sdílení obrazovky v prohlížeči"],
         "advancedSearchMode": ["Režim hledání","Vyberte limit hledání"],
         "advancedSearchMovetime": ["Čas enginu na tah (ms)","Čas na každý tah"],
         "pipSharedBoard": ["Sdílet šachovnici", "Sdílejte jednu šachovnici s dalšími profily"],
@@ -257,6 +258,30 @@
         "concealAssistanceAutoDelayMs": ["Automatické skrytí (ms)", "Automaticky skrýt funkce pomoci po této době"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Místní server hledá šachovnici...",
+            "serverReading": "Místní server čte šachovnici.",
+            "serverUpdate": "Pro čtení obrazovky aktualizujte místní server.",
+            "serverFailed": "Místní čtečka obrazovky: {error}",
+            "name": "Sdílení obrazovky",
+            "title": "Sdílejte obrazovku, okno nebo kartu a A.C.A.S z ní přečte šachovnici",
+            "active": "Sdílení obrazovky je aktivní",
+            "stop": "Zastavit",
+            "captureFailed": "Sdílení obrazovky se nepodařilo spustit.",
+            "waitingEngine": "Před zobrazením sdílené šachovnice se čeká na engine.",
+            "instanceFailed": "A.C.A.S nemohl otevřít instanci pro sdílenou obrazovku.",
+            "ended": "Sdílení obrazovky skončilo.",
+            "crashed": "Čtení obrazovky se neočekávaně zastavilo.",
+            "stopped": "Čtení sdílené obrazovky bylo zastaveno.",
+            "setupFailed": "Čtení obrazovky se nepodařilo spustit.",
+            "started": "Čtu vaši obrazovku. Otevřete šachovnici a objeví se zde.",
+            "overlayUpdate": "Aktualizujte místní server pro umísťování kreseb na sdílené obrazovce.",
+            "overlayLimit": "Byl dosažen limit porovnávání snímků obrazovky.",
+            "overlayNoMatch": "Sdílená šachovnice je skrytá nebo pro ni na obrazovce není jednoznačná shoda.",
+            "overlayFailed": "Sdílenou šachovnici nelze najít: {error}",
+            "screenPermission": "V nastavení macOS povolte výpočetnímu serveru záznam obrazovky.",
+            "noDisplays": "Nejsou dostupné obrazy monitorů. Zkontrolujte oprávnění k záznamu obrazovky."
+        },
         "serverUpdate": {
             "title": "Server potřebuje aktualizaci",
             "message": "Aktualizujte místní server A.C.A.S na verzi {version} nebo novější a pak jej restartujte. Starší verze nemusí s touto aplikací fungovat správně.",
@@ -597,14 +622,14 @@
             "colors": "Barvy",
             "colorsHint": "Motiv a šachovnice",
             "closeColors": "Zavřít nastavení barev",
-            "customImage": "Vlastní obrázek pozadí", "blur": "Rozmazání obrázku",
+            "customImage": "Vlastní obrázek pozadí", "blur": "Rozmazání obrázku", "dim": "Ztmavení obrázku",
             "imageHint": "PNG, JPEG, WebP, GIF nebo AVIF, do 10 MB. Uloženo pouze v tomto prohlížeči, nikoli v exportu nastavení.",
             "noImage": "Není vybrán obrázek", "chooseImage": "Vybrat obrázek pozadí", "removeImage": "Odebrat obrázek",
             "noBook": "Kniha není načtena", "chooseBook": "Vybrat knihu zahájení", "removeBook": "Odebrat knihu zahájení",
             "loadingImage": "Načítání uloženého obrázku…", "imageUnavailable": "Uložený obrázek není dostupný. Vyberte obrázek znovu.",
             "invalidImage": "Tento obrázek nelze přečíst.", "imageType": "Vyberte obrázek PNG, JPEG, WebP, GIF nebo AVIF.", "imageSize": "Obrázek nesmí být větší než 10 MB.",
             "imageSaveFailed": "Obrázek pozadí nelze uložit. Úložiště je nedostupné nebo plné.", "imageRemoveFailed": "Uložený obrázek pozadí nelze odebrat.",
-            "bookRemoveFailed": "Knihu zahájení nelze odebrat.", "blurValue": "{value} pixelů",
+            "bookRemoveFailed": "Knihu zahájení nelze odebrat.", "blurValue": "{value} pixelů", "dimValue": "{value} procent",
             "textures": {
                 "eclipse": "Zatmění", "pulsar": "Pulsar", "supernova": "Supernova",
                 "black-hole": "Černá díra",

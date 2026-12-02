@@ -89,6 +89,10 @@ async function app(t, engine, fileName, text, saved = {}) {
 test('Fairy content edits refresh the variant dropdown, remove old variants and recover from invalid text', { timeout: 90000 }, async t => {
     const engine = 'fairy-stockfish-nnue-wasm', key = `DYNAMIC_${engine}_UCI_Variant`;
     const { gui, edit, loaded } = await app(t, engine, 'VariantPath', '[acastext:chess]\ndoubleStep = false', { [key]: 'acastext' });
+    const nativePath = 'C:\\My  Models\\min var File';
+    const option = await gui.evaluate(path => PARSE_UCI_OPTION('option\tname   Weights File\ttype string default ' + path), nativePath);
+    assert.equal(option.name, 'Weights File');
+    assert.equal(option.def, nativePath);
     assert.equal(await gui.evaluate(() => AcasInstances[0].instance.pV.default.chessVariant), 'acastext');
     assert.equal(await gui.evaluate(() => AcasInstances[0].instance.activeVariant), 'acastext');
     assert.match(await gui.evaluate(() => AcasInstances[0].instance.variantStartPosFen), /^rnbqkbnr/);

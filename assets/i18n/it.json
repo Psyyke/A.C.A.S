@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Scegli cosa convoglia questo profilo"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Leggi lo schermo con il server", "Consenti al server locale di trovare e leggere la scacchiera senza condividere lo schermo nel browser"],
         "advancedSearchMode": ["Modalità di ricerca","Scegli il limite di ricerca"],
         "advancedSearchMovetime": ["Tempo del motore (ms)","Tempo per mossa"],
         "pipSharedBoard": ["Condividi scacchiera", "Condividi una scacchiera con altri profili"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Occultamento automatico (ms)", "Nascondi automaticamente le funzioni di assistenza dopo questo tempo"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Il server locale sta cercando una scacchiera...",
+            "serverReading": "Il server locale sta leggendo la scacchiera.",
+            "serverUpdate": "Aggiorna il server locale per leggere lo schermo.",
+            "serverFailed": "Lettore dello schermo locale: {error}",
+            "name": "Condivisione schermo",
+            "title": "Condividi uno schermo, una finestra o una scheda e A.C.A.S leggerà la scacchiera",
+            "active": "Condivisione schermo attiva",
+            "stop": "Interrompi",
+            "captureFailed": "Impossibile avviare la condivisione dello schermo.",
+            "waitingEngine": "In attesa del motore prima di mostrare la scacchiera condivisa.",
+            "instanceFailed": "A.C.A.S non ha potuto aprire un'istanza per lo schermo condiviso.",
+            "ended": "La condivisione dello schermo è terminata.",
+            "crashed": "La lettura dello schermo si è interrotta in modo imprevisto.",
+            "stopped": "La lettura dello schermo condiviso è stata interrotta.",
+            "setupFailed": "Impossibile avviare la lettura dello schermo.",
+            "started": "Lettura dello schermo in corso. Apri una scacchiera e apparirà qui.",
+            "overlayUpdate": "Aggiorna il server locale per posizionare i disegni sullo schermo condiviso.",
+            "overlayLimit": "Raggiunto il limite di ricerche delle corrispondenze delle catture.",
+            "overlayNoMatch": "La scacchiera condivisa è nascosta o non ha una corrispondenza univoca sullo schermo.",
+            "overlayFailed": "Impossibile individuare la scacchiera condivisa: {error}",
+            "screenPermission": "Consenti la registrazione dello schermo per il server di calcolo nelle impostazioni di macOS.",
+            "noDisplays": "Nessuna immagine dei monitor disponibile. Controlla i permessi di registrazione dello schermo."
+        },
         "serverUpdate": {
             "title": "Il server va aggiornato",
             "message": "Aggiorna il server locale A.C.A.S alla versione {version} o successiva, poi riavvialo. Le versioni precedenti potrebbero non funzionare correttamente con questa app.",
@@ -599,14 +624,14 @@
             "colors": "Colori",
             "colorsHint": "Tema e scacchiera",
             "closeColors": "Chiudi le impostazioni dei colori",
-            "customImage": "Immagine di sfondo personalizzata", "blur": "Sfocatura immagine",
+            "customImage": "Immagine di sfondo personalizzata", "blur": "Sfocatura immagine", "dim": "Oscuramento immagine",
             "imageHint": "PNG, JPEG, WebP, GIF o AVIF, fino a 10 MB. Salvata solo in questo browser, non nelle impostazioni esportate.",
             "noImage": "Nessuna immagine selezionata", "chooseImage": "Scegli un’immagine di sfondo", "removeImage": "Rimuovi immagine",
             "noBook": "Nessun libro caricato", "chooseBook": "Scegli un libro di aperture", "removeBook": "Rimuovi libro di aperture",
             "loadingImage": "Caricamento dell’immagine salvata…", "imageUnavailable": "Immagine salvata non disponibile. Scegli un’immagine per riprovare.",
             "invalidImage": "Impossibile leggere questa immagine.", "imageType": "Scegli un’immagine PNG, JPEG, WebP, GIF o AVIF.", "imageSize": "L’immagine non deve superare 10 MB.",
             "imageSaveFailed": "Impossibile salvare l’immagine di sfondo. La memoria potrebbe essere piena o non disponibile.", "imageRemoveFailed": "Impossibile rimuovere l’immagine di sfondo salvata.",
-            "bookRemoveFailed": "Impossibile rimuovere il libro di aperture.", "blurValue": "{value} pixel",
+            "bookRemoveFailed": "Impossibile rimuovere il libro di aperture.", "blurValue": "{value} pixel", "dimValue": "{value} percento",
             "textures": {
                 "eclipse": "Eclissi", "pulsar": "Pulsar", "supernova": "Supernova",
                 "black-hole": "Buco nero",

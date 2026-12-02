@@ -52,7 +52,8 @@ app.whenReady().then(async () => {
         })()`);
         assert.equal(await window.webContents.executeJavaScript("document.querySelector('#local-ai').open"), true);
         window.webContents.send('aiStatus', originalStatus);
-        assert.equal(await window.webContents.executeJavaScript("document.querySelector('#acas-version-tag').textContent"), `v${app.getVersion()}`);
+        assert.equal(await window.webContents.executeJavaScript("document.querySelector('#acas-version-tag').textContent"),
+            `v${app.getVersion().split('.').slice(0, 2).join('.')}`);
         const numberControls = await window.webContents.executeJavaScript(`(() => {
             const inputs = [...document.querySelectorAll('input[type="number"]')];
             const input = document.getElementById('ai-gpu-layers');
@@ -128,14 +129,13 @@ app.whenReady().then(async () => {
                 refreshEngineCards(Array.from({ length: 4 }, (_, i) => ({ identifierObj: {
                     engineId: 'fixture', instanceId: String(i), profileName: 'Profile', siteDomain: 'lichess.org'
                 } })));
-                const list = card.querySelector('.engine-process-list');
+                const actions = card.querySelector('.engine-card-actions');
                 const active = { status: card.querySelector('.engine-status').textContent,
                     label: card.getAttribute('aria-label'),
                     highlighted: card.classList.contains('active'),
-                    rows: list.children.length, scrollable: list.scrollHeight > list.clientHeight,
-                    killButtons: list.querySelectorAll('.kill-engine-btn').length };
+                    killButtons: actions.querySelectorAll('.kill-engine-btn').length };
                 refreshEngineCards([]);
-                return { idle, active, messages, afterEdit, idleListEmpty: !list.children.length };
+                return { idle, active, messages, afterEdit, idleListEmpty: !actions.querySelector('.kill-engine-btn') };
             } finally {
                 toast.message = oldToast;
                 AcasPrompt.prompt = oldPrompt;
@@ -153,7 +153,7 @@ app.whenReady().then(async () => {
         assert.equal(cardCheck.afterEdit, 2);
         assert.match(cardCheck.messages[0], /web GUI/);
         assert.deepEqual(cardCheck.active, { status: '4 running', label: 'Engine. 4 running. Press Enter for usage information.',
-            highlighted: true, rows: 4, scrollable: true, killButtons: 4 });
+            highlighted: true, killButtons: 1 });
         assert.equal(cardCheck.idleListEmpty, true);
         const appStatus = await window.webContents.executeJavaScript('window.aiAPI.getStatus()');
         assert.equal(appStatus.state, 'offline');

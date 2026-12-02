@@ -27,6 +27,9 @@ questions.
 | A.C.A.S server and bundled UniversalBoardDrawer | GPLv3. Include the licence and the actual corresponding source, not just a link to a moving branch. |
 | Electron 45.2.3 | MIT plus its Chromium, Node.js, FFmpeg and other dependency terms. Keep `LICENSE.electron.txt` and the complete `LICENSES.chromium.html`. |
 | electron-store 11.0.2, ws 8.22.1 and production npm dependencies | Full installed licence and NOTICE files are collected at build time, including nested packages. |
+| uiohook-napi and bundled libuiohook | MIT binding with LGPL-3.0-or-later native code. Include both notices, the LGPL and GPL texts, and the exact native source and build files for rebuilding a modified copy. These ship in the installer source folder. |
+| chess.js, used by desktop board recognition | BSD-2-Clause. Retain the bundled source header and the full notice in the generated credits and notice bundle. |
+| Fairy-Stockfish WebAssembly 1.1.11, used for optional piece contributions | GPLv3. Keep its AUTHORS, Copying.txt and the local-change notice. Complete corresponding source and reproducible build instructions for the exact WASM remain a release requirement. |
 | Bootstrap Icons 1.10.5, including both WOFF files | MIT. The CSS banner alone is not the full permission notice. Added the upstream text. |
 | Mona Sans, IBM Plex Sans, Rubik, Whisper | OFL 1.1. Preserve copyright and reserved-name notices. |
 
@@ -39,7 +42,13 @@ Rubik and Whisper's embedded copyrights match the existing notices.
 No font binaries were modified.
 
 The server README previously listed browser-only chess engines and libraries.
-Those are outside this server installer. User-selected engine binaries are
+Those remain outside this server installer, except chess.js, now shared with
+the desktop board reader, and the Fairy-Stockfish worker used for independent
+piece contributions. The wrapper and notices ship in the source folder.
+That is not a complete corresponding-source bundle for the prebuilt WASM.
+Do not treat this addition as cleared for installer distribution until its
+matching engine source and build instructions accompany the binary.
+User-selected engine binaries are
 not copied into it and need their own licensing checks if you distribute them.
 Build tools such as electron-builder are not shipped as runtime dependencies.
 Keep upstream notices if you separately distribute a development environment.

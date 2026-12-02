@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Pilih apa yang dikumpulkan profil ini"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Baca layar dengan server", "Biarkan server lokal mencari dan membaca papan tanpa berbagi layar melalui peramban"],
         "advancedSearchMode": ["Mode pencarian","Pilih batas pencarian"],
         "advancedSearchMovetime": ["Waktu langkah mesin (ms)","Waktu per langkah"],
         "pipSharedBoard": ["Bagikan Papan", "Gunakan satu papan bersama profil lain"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Sembunyikan Otomatis (ms)", "Secara otomatis sembunyikan fitur bantuan setelah waktu ini"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Server lokal sedang mencari papan...",
+            "serverReading": "Server lokal sedang membaca papan.",
+            "serverUpdate": "Perbarui server lokal untuk membaca layar.",
+            "serverFailed": "Pembaca layar lokal: {error}",
+            "name": "Berbagi layar",
+            "title": "Bagikan layar, jendela, atau tab dan A.C.A.S akan membaca papan caturnya",
+            "active": "Berbagi layar aktif",
+            "stop": "Hentikan",
+            "captureFailed": "Berbagi layar gagal dimulai.",
+            "waitingEngine": "Menunggu mesin sebelum menampilkan papan yang dibagikan.",
+            "instanceFailed": "A.C.A.S tidak dapat membuka instans untuk layar yang dibagikan.",
+            "ended": "Berbagi layar berakhir.",
+            "crashed": "Pembacaan layar berhenti secara tidak terduga.",
+            "stopped": "Pembacaan layar yang dibagikan dihentikan.",
+            "setupFailed": "Pembacaan layar tidak dapat dimulai.",
+            "started": "Membaca layar Anda. Buka papan catur dan papan akan muncul di sini.",
+            "overlayUpdate": "Perbarui server lokal untuk menempatkan gambar berbagi layar.",
+            "overlayLimit": "Batas pencocokan tangkapan layar tercapai.",
+            "overlayNoMatch": "Papan yang dibagikan tersembunyi atau tidak memiliki kecocokan unik di layar.",
+            "overlayFailed": "Tidak dapat mencocokkan papan yang dibagikan: {error}",
+            "screenPermission": "Izinkan Perekaman Layar untuk server kalkulasi di pengaturan macOS.",
+            "noDisplays": "Gambar monitor tidak tersedia. Periksa izin perekaman layar."
+        },
         "serverUpdate": {
             "title": "Server perlu diperbarui",
             "message": "Perbarui server A.C.A.S lokal Anda ke versi {version} atau yang lebih baru, lalu mulai ulang. Versi lama mungkin tidak berfungsi dengan baik dengan aplikasi ini.",
@@ -599,14 +624,14 @@
             "colors": "Warna",
             "colorsHint": "Tema dan papan",
             "closeColors": "Tutup pengaturan warna",
-            "customImage": "Gambar latar belakang khusus", "blur": "Keburaman gambar",
+            "customImage": "Gambar latar belakang khusus", "blur": "Keburaman gambar", "dim": "Peredupan gambar",
             "imageHint": "PNG, JPEG, WebP, GIF atau AVIF, hingga 10 MB. Hanya disimpan di browser ini, tidak disertakan dalam ekspor pengaturan.",
             "noImage": "Belum ada gambar dipilih", "chooseImage": "Pilih gambar latar belakang", "removeImage": "Hapus gambar",
             "noBook": "Belum ada buku dimuat", "chooseBook": "Pilih buku pembukaan", "removeBook": "Hapus buku pembukaan",
             "loadingImage": "Memuat gambar tersimpan…", "imageUnavailable": "Gambar tersimpan tidak tersedia. Pilih gambar untuk mencoba lagi.",
             "invalidImage": "Gambar ini tidak dapat dibaca.", "imageType": "Pilih gambar PNG, JPEG, WebP, GIF atau AVIF.", "imageSize": "Ukuran gambar harus 10 MB atau kurang.",
             "imageSaveFailed": "Gagal menyimpan gambar latar belakang. Penyimpanan mungkin tidak tersedia atau penuh.", "imageRemoveFailed": "Gagal menghapus gambar latar belakang tersimpan.",
-            "bookRemoveFailed": "Gagal menghapus buku pembukaan.", "blurValue": "{value} piksel",
+            "bookRemoveFailed": "Gagal menghapus buku pembukaan.", "blurValue": "{value} piksel", "dimValue": "{value} persen",
             "textures": {
                 "eclipse": "Gerhana", "pulsar": "Pulsar", "supernova": "Supernova",
                 "black-hole": "Lubang hitam",

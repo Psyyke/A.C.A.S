@@ -55,7 +55,8 @@ test('actual ScreenBoardDrawer snapshots and live producers survive backend vali
             assert.equal(normalized.title, original.title);
         }
         assert.ok(safe.shapes.some(shape => shape.config.text === '×'));
-        assert.ok(safe.shapes.some(shape => shape.config.text === '⚠'));
+        assert.ok(safe.shapes.some(shape => shape.config.text === '💧'));
+        assert.ok(safe.shapes.some(shape => shape.config.text === '●'));
         assert.ok(safe.shapes.some(shape => shape.animations.length === 1));
         assert.ok(safe.shapes.some(shape => shape.title === '♞ Teaching <idea>'));
         h.document.hidden = true;

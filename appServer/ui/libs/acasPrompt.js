@@ -1,15 +1,15 @@
 window.AcasPrompt = (function() {
     const dialog = document.createElement('dialog');
 
-    dialog.classList.add('prompt-dialog');
+    dialog.classList.add('prompt-dialog', 'acas-prompt');
     dialog.setAttribute('aria-labelledby', 'acas-message');
     dialog.innerHTML = `
         <form method="dialog">
             <label id="acas-message" for="acas-input"></label>
-            <input type="text" id="acas-input" style="width: 90%; margin-bottom: 1em;" required />
-            <menu style="display:flex; justify-content:flex-end; gap: 0.5em;">
-                <button id="acas-cancel" class="acas-fancy-button" style="display: none; padding: 8px 15px;" type="button">Cancel</button>
-                <button id="acas-ok" class="acas-fancy-button" style="padding: 8px 15px;" type="submit" value="confirm">OK</button>
+            <input type="text" id="acas-input" spellcheck="false" autocomplete="off" required />
+            <menu>
+                <button id="acas-cancel" class="acas-fancy-button" type="button" hidden>Cancel</button>
+                <button id="acas-ok" class="acas-fancy-button" type="submit" value="confirm">OK</button>
             </menu>
         </form>
     `;
@@ -42,7 +42,7 @@ window.AcasPrompt = (function() {
             inputElem.value = defaultValue || '';
             inputElem.hidden = confirmation;
             inputElem.required = !confirmation;
-            cancelBtn.style.display = showCancel ? '' : 'none';
+            cancelBtn.hidden = !showCancel;
             cancelBtn.textContent = window.serverI18n.text('cancel');
             okBtn.textContent = confirmLabel;
             dialog.returnValue = '';

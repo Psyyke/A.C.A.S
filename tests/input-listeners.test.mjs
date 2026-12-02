@@ -22,9 +22,12 @@ test('keybinds ignore editable controls without changing normal or pointer short
         try {
             const result = await page.evaluate(({ declaration, functionName }) => {
                 const activeInputListeners = [], ACTIVE_INPUT_LISTENERS = [];
-                const create = new Function('document', 'activeInputListeners', 'ACTIVE_INPUT_LISTENERS', 'runUserscriptTask',
+                const create = new Function('document', 'activeInputListeners', 'ACTIVE_INPUT_LISTENERS', 'runUserscriptTask', 'HANDLE_INPUT_ACTION',
+                    'serverInputActions', 'serverInputActionsUntil',
                     `${declaration}\nreturn ${functionName};`)(
-                        document, activeInputListeners, ACTIVE_INPUT_LISTENERS, callback => callback());
+                        document, activeInputListeners, ACTIVE_INPUT_LISTENERS, callback => callback(),
+                        (type, _source, event) => ACTIVE_INPUT_LISTENERS.find(listener => listener.listenerType === type)?.callback(event),
+                        new Set(), 0);
                 let keys = 0, pointer = 0;
                 create('keyboard', 'KeyA', () => keys++);
                 create('pointer', 'InteractDoubleClick', () => pointer++);

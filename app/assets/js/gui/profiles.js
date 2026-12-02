@@ -4,6 +4,7 @@ import { saveSetting, loopThroughAndUpdateSettingsValues } from './settings.js';
 import { guiBroadcastChannel } from '../gui.js';
 import { ensureOneDynamicEngineSettingVisible } from './dynamicEngineOptions.js';
 import { closeAllExternalEnginesWithId } from '../AcasWebSocketClient.js';
+import { updateExternalEngineDropdownState } from './externalEngine.js';
 
 let profileSortingInitialized = false;
 
@@ -258,6 +259,7 @@ function addProfileTabItem(tabsElem, profileName, isDefault) {
 
         if(!didClickOnRemovalBtn) {
             SETTING_FILTER_OBJ.profileID = profileName;
+            updateExternalEngineDropdownState();
 
             saveSetting(inputElem, true); // save the profile setting
             loopThroughAndUpdateSettingsValues(e.isTrusted); // update values since profile changed

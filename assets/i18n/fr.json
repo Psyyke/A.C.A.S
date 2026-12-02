@@ -150,6 +150,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "Choisissez ce que ce profil canalise"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["Lire l’écran avec le serveur", "Laisser le serveur local trouver et lire l’échiquier sans partage d’écran dans le navigateur"],
         "advancedSearchMode": ["Mode de recherche","Choisir la limite de recherche"],
         "advancedSearchMovetime": ["Temps du moteur (ms)","Temps par coup"],
         "pipSharedBoard": ["Partager l’échiquier", "Partagez un échiquier avec d’autres profils"],
@@ -259,6 +260,30 @@
         "concealAssistanceAutoDelayMs": ["Dissimulation automatique (ms)", "Dissimuler automatiquement les fonctionnalités après ce délai"]
     },
     "translations": {
+        "screenBoard": {
+            "serverSearching": "Le serveur local recherche un échiquier...",
+            "serverReading": "Le serveur local lit l’échiquier.",
+            "serverUpdate": "Mettez à jour le serveur local pour lire l’écran.",
+            "serverFailed": "Lecteur d’écran local : {error}",
+            "name": "Partage d’écran",
+            "title": "Partagez un écran, une fenêtre ou un onglet et A.C.A.S y lira l’échiquier",
+            "active": "Partage d’écran actif",
+            "stop": "Arrêter",
+            "captureFailed": "Impossible de démarrer le partage d’écran.",
+            "waitingEngine": "En attente du moteur avant d’afficher l’échiquier partagé.",
+            "instanceFailed": "A.C.A.S n’a pas pu ouvrir d’instance pour l’écran partagé.",
+            "ended": "Le partage d’écran est terminé.",
+            "crashed": "La lecture de l’écran s’est arrêtée de façon inattendue.",
+            "stopped": "La lecture de l’écran partagé a été arrêtée.",
+            "setupFailed": "Impossible de démarrer la lecture de l’écran.",
+            "started": "Lecture de votre écran. Ouvrez un échiquier et il apparaîtra ici.",
+            "overlayUpdate": "Mettez à jour le serveur local pour positionner les dessins du partage d’écran.",
+            "overlayLimit": "La limite de recherches de correspondances des captures est atteinte.",
+            "overlayNoMatch": "L’échiquier partagé est masqué ou n’a pas de correspondance unique à l’écran.",
+            "overlayFailed": "Impossible de localiser l’échiquier partagé : {error}",
+            "screenPermission": "Autorisez l’enregistrement de l’écran pour le serveur de calcul dans les réglages de macOS.",
+            "noDisplays": "Aucune image d’écran disponible. Vérifiez les autorisations d’enregistrement de l’écran."
+        },
         "serverUpdate": {
             "title": "Le serveur a besoin d'une mise à jour",
             "message": "Mettez votre serveur local A.C.A.S à jour vers la version {version} ou une version plus récente, puis redémarrez-le. Les anciennes versions risquent de mal fonctionner avec cette application.",
@@ -599,14 +624,14 @@
             "colors": "Couleurs",
             "colorsHint": "Thème et échiquier",
             "closeColors": "Fermer les réglages des couleurs",
-            "customImage": "Image de fond personnalisée", "blur": "Flou de l’image",
+            "customImage": "Image de fond personnalisée", "blur": "Flou de l’image", "dim": "Assombrissement de l’image",
             "imageHint": "PNG, JPEG, WebP, GIF ou AVIF, jusqu’à 10 Mo. Enregistrée uniquement dans ce navigateur, pas dans les paramètres exportés.",
             "noImage": "Aucune image sélectionnée", "chooseImage": "Choisir une image de fond", "removeImage": "Retirer l’image",
             "noBook": "Aucun livre chargé", "chooseBook": "Choisir un livre d’ouvertures", "removeBook": "Retirer le livre d’ouvertures",
             "loadingImage": "Chargement de l’image enregistrée…", "imageUnavailable": "Image enregistrée indisponible. Choisissez une image pour réessayer.",
             "invalidImage": "Impossible de lire cette image.", "imageType": "Choisissez une image PNG, JPEG, WebP, GIF ou AVIF.", "imageSize": "L’image ne doit pas dépasser 10 Mo.",
             "imageSaveFailed": "Impossible d’enregistrer l’image de fond. Le stockage est peut-être indisponible ou plein.", "imageRemoveFailed": "Impossible de retirer l’image de fond enregistrée.",
-            "bookRemoveFailed": "Impossible de retirer le livre d’ouvertures.", "blurValue": "{value} pixels",
+            "bookRemoveFailed": "Impossible de retirer le livre d’ouvertures.", "blurValue": "{value} pixels", "dimValue": "{value} pour cent",
             "textures": {
                 "eclipse": "Éclipse", "pulsar": "Pulsar", "supernova": "Supernova",
                 "black-hole": "Trou noir",

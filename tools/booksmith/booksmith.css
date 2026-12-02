@@ -602,8 +602,8 @@
 /* Board */
 .book-board-column { min-width: 0; }
 .book-position-heading { position: relative; grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.book-opening { align-items: center; justify-content: center; min-width: 0; min-height: 20px; color: inherit; font-size: 20px; text-align: center; }
-.book-opening span { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.book-opening { align-items: center; justify-content: center; min-width: 0; height: 40px; flex-shrink: 0; color: inherit; font-size: 20px; text-align: center; }
+.book-opening span { min-width: 0; max-height: 100%; overflow-y: auto; scrollbar-width: thin; pointer-events: auto; white-space: normal; overflow-wrap: anywhere; }
 .book-board-surface { border-radius: 4px; }
 .book-board-surface:has(> .board-session > .cg-wrap:empty)::before,
 .book-board-surface:has(> .board-session > .cg-wrap:empty)::after,
@@ -662,12 +662,12 @@
 .book-nav { display: flex; gap: 8px; margin-top: 12px; }
 .book-nav .book-icon-button { flex: 1 1 0; min-height: 40px; padding: 0; font-size: 16px; }
 .book-page .book-nav .book-icon-button { border-color: #213a43; border-bottom-width: 3px; }
-.book-page .book-nav .book-icon-button:active:not(:disabled) { border-color: #213a43; border-bottom-width: 2px; transform: translateY(1px); margin-bottom: 1px; }
+.book-page .book-nav .book-icon-button:active:not(:disabled) { min-height: 40px; border-color: #213a43; border-bottom-width: 3px; transform: translateY(1px); margin-bottom: 0; }
 .book-start-icon { width: 24px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .book-page .book-nav .book-icon-button i::before { -webkit-text-stroke: 1.2px currentColor; }
 .book-page .book-nav :is(#nav-flip, #personality-flip) i { font-size: 22px; }
 .book-page .book-nav :is(#nav-flip, #personality-flip) i::before { -webkit-text-stroke: 0.8px currentColor; }
-.book-path { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; align-items: baseline; gap: 2px 2px; min-height: 24px; max-height: 72px; overflow-y: auto; font-family: "Rubik", sans-serif; font-size: 16px; line-height: 1.5; scrollbar-width: thin; }
+.book-path { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; align-items: baseline; gap: 2px 2px; height: 50px; flex-shrink: 0; overflow-y: auto; font-family: "Rubik", sans-serif; font-size: 16px; line-height: 1.5; scrollbar-width: thin; }
 .book-path li { display: inline-flex; align-items: baseline; }
 .book-path .book-path-intro { color: #4f6881; font-size: 15px; font-weight: 500; text-align: center; }
 .book-path-number { padding-left: 4px; color: #4f6881; font-size: 13px; }

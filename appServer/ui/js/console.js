@@ -9,6 +9,9 @@ const DEFAULT_LOG_FONT_SIZE = 14;
 const MIN_LOG_FONT_SIZE = 10;
 const MAX_LOG_FONT_SIZE = 24;
 const LOG_TIME_MODES = ['full', 'compact', 'seconds', 'none'];
+const fullLogTime = new Intl.DateTimeFormat(undefined, {
+    hour: '2-digit', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 3, hour12: false
+});
 let logFontSize = DEFAULT_LOG_FONT_SIZE;
 let wrapLogLines = true;
 let logTimeMode = 'full';
@@ -82,10 +85,7 @@ function formatLogTimestamp(timestamp, mode = logTimeMode) {
         const seconds = String(date.getSeconds()).padStart(2, '0');
         return `${seconds}.${String(date.getMilliseconds()).padStart(3, '0')}`;
     }
-    return date.toLocaleTimeString([], {
-        hour: '2-digit', minute: '2-digit', second: '2-digit',
-        fractionalSecondDigits: 3, hour12: false
-    });
+    return fullLogTime.format(date);
 }
 
 function filterConsoleEntries(logDiv, filterInput) {
@@ -130,46 +130,51 @@ function setLogTimeMode(mode) {
 function getEngineDisplayContext(identifierObj) {
     const engine = savedEngines.find(engine => engine.engineId === identifierObj.engineId);
     const name = engine?.title || engine?.name || window.serverI18n.text('unknownEngine');
+    const local = identifierObj.siteDomain === 'local' && identifierObj.profileName === 'independent';
     const site = identifierObj.siteDomain || window.serverI18n.text('unknownSite');
-    const profile = identifierObj.profileName;
-    const context = `${site} · ${profile}`;
-    return { name, site, profile, context, label: `${name} · ${context}` };
+    return { name, label: local ? name : `${name} (${site}, ${identifierObj.profileName})` };
 }
 
-function createKillEngineButton(identifierObj) {
+async function killEngineProcess(identifierObj) {
+    const { label } = getEngineDisplayContext(identifierObj);
+    try {
+        const result = await window.engineAPI.killEngine(identifierObj);
+        if(typeof result === 'string') toast.error(`${label}: ${window.serverI18n.localize(result)}`, 5000);
+        else if(result === false) toast.message(window.serverI18n.text('noLongerRunning', { label }), 2000);
+    } catch(error) {
+        console.error('Failed to kill engine:', error);
+        toast.error(window.serverI18n.text('killError', { label }), 5000);
+    }
+}
+
+// Takes one process or a list, so an engine card can stop all of its processes at once.
+function createKillEngineButton(identifiers) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'kill-engine-btn acas-fancy-button';
     button.innerHTML = '<i class="bi bi-stop-fill" aria-hidden="true"></i> <span></span>';
-    updateKillEngineButton(button, identifierObj);
+    updateKillEngineButton(button, identifiers);
     button.onclick = async event => {
         event.stopPropagation();
-        const { label } = getEngineDisplayContext(identifierObj);
         button.disabled = true;
-        try {
-            const result = await window.engineAPI.killEngine(identifierObj);
-            if(typeof result === 'string') toast.error(`${label}: ${result}`, 5000);
-            else if(result === false) toast.message(window.serverI18n.text('noLongerRunning', { label }), 2000);
-        } catch(error) {
-            console.error('Failed to kill engine:', error);
-            toast.error(window.serverI18n.text('killError', { label }), 5000);
-        } finally {
-            if(button.isConnected) button.disabled = false;
-        }
+        await Promise.all([identifiers].flat().map(killEngineProcess));
+        if(button.isConnected) button.disabled = false;
     };
     return button;
 }
 
-function updateKillEngineButton(button, identifierObj) {
-    const { label } = getEngineDisplayContext(identifierObj);
+function updateKillEngineButton(button, identifiers) {
+    const label = [identifiers].flat().map(identifierObj => getEngineDisplayContext(identifierObj).label).join(', ');
     button.querySelector('span').textContent = window.serverI18n.text('kill');
     button.title = window.serverI18n.text('killHint', { label });
     button.setAttribute('aria-label', window.serverI18n.text('killLabel', { label }));
 }
 
-async function log(text, type = 'info', identifierObj) {
-    if(text?.length === 0) return;
+function log(text, type = 'info', identifierObj) {
+    appendConsoleLogs([{ text, type, timestamp: Date.now() }], identifierObj);
+}
 
+function appendConsoleLogs(entries, identifierObj) {
     const consoleObj = CONSOLE_OBJS.get(identifierObj.identifierKey);
 
     if(!consoleObj) return console.error(`Console object not found!`, identifierObj);
@@ -178,32 +183,28 @@ async function log(text, type = 'info', identifierObj) {
 
     if(isPaused()) return;
 
-    const timestamp = Date.now();
-
-    const div = document.createElement('div');
-    div.classList.add('log-entry', `type-${type}`);
-    div.innerHTML = '<span class="timestamp"></span><span class="msg-body"></span>';
-    const time = div.querySelector('.timestamp');
-    time.dataset.timestamp = String(timestamp);
-    time.textContent = formatLogTimestamp(timestamp);
-    time.title = formatLogTimestamp(timestamp, 'full');
-    div.querySelector('.msg-body').textContent = text;
-
     const currentFilter = filterInput.value.toLowerCase();
-    if(currentFilter && !div.textContent.toLowerCase().includes(currentFilter))
-        div.style.display = 'none';
-
+    const fragment = document.createDocumentFragment();
+    for(const { text, type, timestamp } of entries) {
+        if(!text) continue;
+        const div = document.createElement('div');
+        div.classList.add('log-entry', `type-${type}`);
+        const time = document.createElement('span');
+        time.className = 'timestamp';
+        time.dataset.timestamp = String(timestamp);
+        time.title = formatLogTimestamp(timestamp, 'full');
+        time.textContent = logTimeMode === 'full' ? time.title : formatLogTimestamp(timestamp);
+        const message = document.createElement('span');
+        message.className = 'msg-body';
+        message.textContent = text;
+        div.append(time, message);
+        if(currentFilter && !div.textContent.toLowerCase().includes(currentFilter)) div.style.display = 'none';
+        fragment.appendChild(div);
+    }
     const shouldScroll = logDiv.scrollHeight - logDiv.clientHeight <= logDiv.scrollTop + 60;
-
-    logDiv.appendChild(div);
-
-    if(logDiv.childNodes.length > MAX_LOG_LINES) {
-        logDiv.removeChild(logDiv.firstChild);
-    }
-
-    if(shouldScroll) {
-        logDiv.scrollTop = logDiv.scrollHeight;
-    }
+    logDiv.appendChild(fragment);
+    while(logDiv.childNodes.length > MAX_LOG_LINES) logDiv.removeChild(logDiv.firstChild);
+    if(shouldScroll) logDiv.scrollTop = logDiv.scrollHeight;
 }
 
 function addConsoleView(identifierObj) {
@@ -220,9 +221,11 @@ function addConsoleView(identifierObj) {
         <div class="console-header">
             <div class="console-title-details">
                 <b class="console-engine-name">Console</b>
-                <span class="console-engine-context"><span class="console-engine-site"></span><span class="console-engine-separator"> · </span><span class="console-engine-profile"></span></span>
             </div>
-            <input type="text" class="logFilter" placeholder="Filter (depth, pv, ...)" />
+            <div class="console-filter">
+                <input type="text" class="logFilter" placeholder="Filter (depth, pv, ...)" />
+                <span class="log-filter-placeholder" aria-hidden="true">Filter (depth, pv, ...)</span>
+            </div>
             <button class="acas-fancy-button clearBtn" type="button">
                 <i class="bi bi-trash3" aria-hidden="true"></i>
             </button>
@@ -238,7 +241,6 @@ function addConsoleView(identifierObj) {
         </div>
         <div class="log" title="Ctrl + scroll to resize log text"></div>
         <div class="input-area">
-            <span class="prompt">\></span>
             <input class="cmdInput" autofocus placeholder="Enter UCI command..." />
         </div>`;
 
@@ -272,6 +274,18 @@ function addConsoleView(identifierObj) {
     filterInput.addEventListener('input', () => {
         filterConsoleEntries(logDiv, filterInput);
     });
+
+    cmdInput.addEventListener('wheel', event => {
+        if(event.ctrlKey || event.metaKey || consolesContainer.scrollWidth <= consolesContainer.clientWidth) return;
+        const direction = getComputedStyle(consolesContainer).direction === 'rtl' ? -1 : 1;
+        const delta = event.deltaX || event.deltaY * direction;
+        if(!delta) return;
+        event.preventDefault();
+        const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+            ? parseFloat(getComputedStyle(cmdInput).fontSize)
+            : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? consolesContainer.clientWidth : 1;
+        consolesContainer.scrollLeft += delta * unit;
+    }, { passive: false });
 
     cmdInput.addEventListener('keydown', async function(e) {
         if(e.key === 'Enter') {
@@ -329,6 +343,7 @@ function updateConsoleLanguage(consoleObj) {
     const { consoleSection, logDiv, cmdInput, filterInput, pauseBtn, clearBtn, timeBtn, wrapBtn, identifierObj, isPaused } = consoleObj;
     const t = window.serverI18n.text;
     filterInput.placeholder = t('filter');
+    consoleSection.querySelector('.log-filter-placeholder').textContent = filterInput.placeholder;
     cmdInput.placeholder = t('uciCommand');
     clearBtn.title = t('clear');
     clearBtn.setAttribute('aria-label', t('clear'));
@@ -336,12 +351,10 @@ function updateConsoleLanguage(consoleObj) {
     logDiv.title = t('resizeLogs');
     updateLogTimeControl(logDiv, timeBtn);
     updateLogWrapControl(logDiv, wrapBtn);
-    const { name, site, profile, label } = getEngineDisplayContext(identifierObj);
+    const { name, label } = getEngineDisplayContext(identifierObj);
     const details = consoleSection.querySelector('.console-title-details');
     details.title = label;
     details.querySelector('.console-engine-name').textContent = name;
-    details.querySelector('.console-engine-site').textContent = site;
-    details.querySelector('.console-engine-profile').textContent = profile;
     updateKillEngineButton(consoleSection.querySelector('.kill-engine-btn'), identifierObj);
     fitConsoleTitle(consoleSection);
 }
@@ -355,8 +368,8 @@ function updatePauseControl(pauseBtn, isPaused) {
     pauseBtn.querySelector('i').className = `bi ${isPaused ? 'bi-play-fill' : 'bi-pause-fill'}`;
 }
 
-// Keeps the console header on one line by dropping the site, then the whole context, then the name.
-const CONSOLE_TITLE_FIT_STEPS = ['', 'hide-site', 'hide-context', 'hide-name'];
+// Keeps the console header on one line by dropping the name when it does not fit.
+const CONSOLE_TITLE_FIT_STEPS = ['', 'hide-name'];
 
 function fitConsoleTitle(consoleSection) {
     const header = consoleSection.querySelector('.console-header');

@@ -9,12 +9,25 @@ import { killAllEngines, killEngine, clearCache, addEngine, getSavedEngines, ren
 import { startLocalWSS, stopLocalWSS, sendEnginesList, getServerPort, setServerPort, localAIHost, localAISetup } from './server.js';
 import { normalizeAISettings, AI_DEFAULTS } from './nativeAI.js';
 import { probeEngine } from './engineProbe.js';
+import { independentRunner } from './independentMode.js';
+import { setOverlayDither } from './screenOverlay.js';
 
 const store = new Store();
+const termsAccepted = () => store.get('termsAccepted') === true;
+const independenceEnabled = () => store.get('independenceMode', false) === true;
+const overlayDitherEnabled = () => store.get('overlayDither', true) === true;
+setOverlayDither(overlayDitherEnabled());
 const hardwareAccelerationEnabled = store.get('hardwareAcceleration', false);
 if(typeof hardwareAccelerationEnabled !== 'boolean')
 	throw new TypeError('Invalid saved hardware acceleration setting.');
 if(!hardwareAccelerationEnabled) app.disableHardwareAcceleration();
+
+// Keep transparent SDR drawings out of monitor-dependent HDR/ICC output paths.
+if(process.platform === 'win32' && !app.commandLine.hasSwitch('force-color-profile'))
+	app.commandLine.appendSwitch('force-color-profile', 'srgb');
+
+// Chromium otherwise fades and scales native overlay windows when they reappear.
+app.commandLine.appendSwitch('wm-window-animations-disabled');
 
 export let mainWindow = null;
 
@@ -65,7 +78,8 @@ app.commandLine.appendSwitch('disable-renderer-backgrounding');
 
 function createWindow() {
 	const win = new BrowserWindow({
-		title: `Advanced Chess Assistance Server v${app.getVersion()}`,
+		show: false,
+		title: `Advanced Chess Assistance Server v${app.getVersion().split('.').slice(0, 2).join('.')}`,
 		width: 735,
 		height: 800,
 		backgroundColor: '#161616',
@@ -76,6 +90,16 @@ function createWindow() {
 			nodeIntegration: false,
 			sandbox: false
 		}
+	});
+	const startupTimeout = setTimeout(() => {
+		if(win.isDestroyed()) return;
+		console.error('The server window did not finish loading within 10 seconds.');
+		win.emit('server-ui-ready');
+	}, 10000);
+	win.once('closed', () => clearTimeout(startupTimeout));
+	win.once('server-ui-ready', () => {
+		clearTimeout(startupTimeout);
+		if(!win.isDestroyed()) win.show();
 	});
 	win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 	win.webContents.on('will-navigate', (event, targetUrl) => {
@@ -103,7 +127,7 @@ function createAndTrackWindow() {
 	win.on('closed', () => {
 		if(mainWindow === win) mainWindow = null;
 		// Overlay windows can outlive the main window and prevent window-all-closed.
-		if(process.platform !== 'darwin') app.quit();
+		if(process.platform !== 'darwin' || !termsAccepted()) app.quit();
 	});
 	let initialLoad = true;
 	let recovered = false;
@@ -127,22 +151,28 @@ function createAndTrackWindow() {
 		win.webContents.reload();
 	});
 
-	win.webContents.on('did-finish-load', () => {
-		startLocalWSS();
+	function startServices() {
+		// Independence mode reads the screen itself, so nothing is hosted for a GUI.
+		if(independenceEnabled()) independentRunner.start();
+		else startLocalWSS();
 
+		if(initialLoad) {
+			initialLoad = false;
+			// Bring Pena back if it was running last time, but never start a download on launch.
+			setupReady.then(() => {
+				if(store.get('localAIAutoStart', false) && !independenceEnabled()) void localAISetup.run({ allowDownload: false });
+			});
+		}
+	}
+	win.on('terms-accepted', startServices);
+	win.webContents.on('did-finish-load', () => {
+		if(termsAccepted()) startServices();
 		renderEngineGrid();
 
 		if(recovered) {
 			recovered = false;
 			win.webContents.send('toast', { type: 'warning',
 				text: 'The server window stopped and was reloaded. Previous console output was cleared.', ms: 10000 });
-		}
-		if(initialLoad) {
-			initialLoad = false;
-			// Bring Pena back if it was running last time, but never start a download on launch.
-			setupReady.then(() => {
-				if(store.get('localAIAutoStart', false)) void localAISetup.run({ allowDownload: false });
-			});
 		}
 	});
 
@@ -156,6 +186,17 @@ app.whenReady().then(() => {
 		setAutoStart: enabled => store.set('localAIAutoStart', enabled)
 	}).catch(error => console.error('Pena setup folder is unavailable:', error));
 	createAndTrackWindow();
+	handleTrustedIpc('serverUIReady', () => {
+		const win = mainWindow;
+		if(!win.listenerCount('server-ui-ready')) return;
+		if(!win.isDestroyed()) win.emit('server-ui-ready');
+	});
+	handleTrustedIpc('getTermsAccepted', () => termsAccepted());
+	handleTrustedIpc('acceptTerms', () => {
+		store.set('termsAccepted', true);
+		mainWindow.emit('terms-accepted');
+	});
+	handleTrustedIpc('declineTerms', () => app.quit());
 
 	handleTrustedIpc('killAllEngines',
 		async (event) => killAllEngines());
@@ -215,7 +256,68 @@ app.whenReady().then(() => {
 		store.set('hardwareAcceleration', enabled);
 		return enabled;
 	});
+	handleTrustedIpc('getOverlayDither', () => overlayDitherEnabled());
+	handleTrustedIpc('setOverlayDither', (_event, enabled) => {
+		if(typeof enabled !== 'boolean') throw new TypeError('Solid overlay pixels must be a boolean.');
+		store.set('overlayDither', enabled);
+		setOverlayDither(enabled);
+		return enabled;
+	});
 	handleTrustedIpc('getAISettings', () => storedAISettings());
+	handleTrustedIpc('getIndependenceMode', () => independenceEnabled());
+	handleTrustedIpc('setIndependenceMode', (_event, enabled) => {
+		if(typeof enabled !== 'boolean') throw new TypeError('Independence mode must be a boolean.');
+		store.set('independenceMode', enabled);
+		if(enabled) {
+			stopLocalWSS();
+			independentRunner.start();
+		} else {
+			independentRunner.stop();
+			startLocalWSS();
+		}
+		return enabled;
+	});
+	const engineIdArg = engineId => {
+		if(typeof engineId !== 'string' || !engineId || engineId.length > 128) throw new TypeError('Invalid engine ID.');
+		return engineId;
+	};
+	handleTrustedIpc('getIndependentEngine', () => independentRunner.selectedEngineId());
+	handleTrustedIpc('selectIndependentEngine', (_event, engineId) => independentRunner.selectEngine(engineIdArg(engineId)));
+	handleTrustedIpc('getIndependentSettings', (_event, engineId) => independentRunner.settings(engineIdArg(engineId)));
+	handleTrustedIpc('setIndependentSettings', (_event, engineId, settings) =>
+		independentRunner.saveSettings(engineIdArg(engineId), settings));
+	handleTrustedIpc('resetIndependentSettings', (_event, engineId) => independentRunner.resetSettings(engineIdArg(engineId)));
+	handleTrustedIpc('testIndependentWebhook', (_event, engineId) => independentRunner.testWebhook(engineIdArg(engineId)));
+	handleTrustedIpc('getIndependentTranslations', async (_event, language) => {
+		if(typeof language !== 'string' || !/^[a-z]{2,4}$/.test(language)) throw new Error('Invalid language.');
+		const root = app.isPackaged ? path.join(process.resourcesPath, 'acas', 'assets', 'i18n')
+			: path.resolve(__dirname, '..', '..', 'assets', 'i18n');
+		const id = language === 'en' ? 'us' : language;
+		const meta = JSON.parse(await readFile(path.join(root, 'meta.json'), 'utf8'));
+		if(!meta.availableLanguages.some(([key]) => key === id)) throw new Error('Unsupported language.');
+		return JSON.parse(await readFile(path.join(root, `${id}.json`), 'utf8'));
+	});
+	handleTrustedIpc('getIndependentOptions', (_event, engineId) => independentRunner.engineOptions(engineIdArg(engineId)));
+	handleTrustedIpc('setIndependentOption', (_event, engineId, name, value) => {
+		if(typeof name !== 'string' || !name || name.length > 256) throw new TypeError('Invalid option name.');
+		return independentRunner.setEngineOption(engineIdArg(engineId), name, value);
+	});
+	handleTrustedIpc('releaseIndependentEngine', (_event, engineId) => independentRunner.release(engineIdArg(engineId)));
+	handleTrustedIpc('pickIndependentFile', async (_event, engineId, kind) => {
+		engineIdArg(engineId);
+		if(!['book', 'personality'].includes(kind)) throw new Error('Invalid file type.');
+		const result = await dialog.showOpenDialog(mainWindow, {
+			properties: ['openFile'],
+			filters: kind === 'book' ? [{ name: 'Opening book', extensions: ['bin', 'gz', 'epd'] }]
+				: [{ name: 'Personality', extensions: ['pbin'] }]
+		});
+		if(result.canceled) return null;
+		return independentRunner.setFile(engineId, kind, result.filePaths[0]);
+	});
+	handleTrustedIpc('clearIndependentFile', (_event, engineId, kind) => independentRunner.setFile(engineIdArg(engineId), kind, null));
+	handleTrustedIpc('getIndependentShortcuts', () => independentRunner.shortcuts());
+	handleTrustedIpc('getIndependentHidden', () => independentRunner.hidden);
+	handleTrustedIpc('setIndependentShortcuts', (_event, shortcuts) => independentRunner.saveShortcuts(shortcuts));
 	handleTrustedIpc('getAIStatus', () => localAISetup.fullStatus());
 	handleTrustedIpc('startAI', async (_event, settings) => {
 		if(settings !== undefined) store.set('localAI', normalizeAISettings(settings));
@@ -324,6 +426,7 @@ app.on('before-quit', event => {
 	quitCleanupStarted = true;
 	for(const controller of engineChecks.values()) controller.abort();
 	killAllEngines();
+	independentRunner.stop();
 	stopLocalWSS();
 	localAISetup.cancel({ quiet: true });
 	localAIHost.stop().finally(() => {

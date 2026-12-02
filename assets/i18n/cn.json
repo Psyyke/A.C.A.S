@@ -148,6 +148,7 @@
         "[data-translation-suggestion-mix-profile-hint]": "选择此配置要汇总的内容"
     },
     "configTranslations": {
+        "ghostScreenCapture": ["使用服务器读取屏幕", "让本地服务器查找并读取棋盘，无需浏览器屏幕共享"],
         "advancedSearchMode": ["搜索模式","选择搜索限制"],
         "advancedSearchMovetime": ["引擎走棋时间（毫秒）","每步用时"],
         "pipSharedBoard": ["共享棋盘", "与其他配置共用一个棋盘"],
@@ -257,6 +258,29 @@
         "concealAssistanceAutoDelayMs": ["自动隐藏（毫秒）", "此时间后自动隐藏辅助功能"]
     },
     "translations": {
+        "screenBoard": {            "serverSearching": "本地服务器正在查找棋盘...",
+            "serverReading": "本地服务器正在读取棋盘。",
+            "serverUpdate": "请更新本地服务器以读取屏幕。",
+            "serverFailed": "本地屏幕读取器：{error}",
+            "name": "屏幕共享",
+            "title": "共享屏幕、窗口或标签页，A.C.A.S 会读取其中的棋盘",
+            "active": "屏幕共享已开启",
+            "stop": "停止",
+            "captureFailed": "无法启动屏幕共享。",
+            "waitingEngine": "正在等待引擎就绪，以显示共享的棋盘。",
+            "instanceFailed": "A.C.A.S 无法为共享屏幕创建实例。",
+            "ended": "屏幕共享已结束。",
+            "crashed": "屏幕读取意外停止。",
+            "stopped": "已停止读取共享屏幕。",
+            "setupFailed": "无法启动屏幕读取。",
+            "started": "正在读取屏幕。打开棋盘后，它就会显示在这里。",
+            "overlayUpdate": "请更新本地服务器，以定位屏幕共享的绘图。",
+            "overlayLimit": "已达到画面匹配数量上限。",
+            "overlayNoMatch": "共享的棋盘已隐藏，或无法在屏幕上找到唯一匹配。",
+            "overlayFailed": "无法匹配共享的棋盘：{error}",
+            "screenPermission": "请在 macOS 设置中允许计算服务器录制屏幕。",
+            "noDisplays": "无法获取显示器画面。请检查屏幕录制权限。"
+        },
         "serverUpdate": {
             "title": "服务器需要更新",
             "message": "请将本地 A.C.A.S 服务器更新到 {version} 或更新版本，然后重新启动。旧版本可能无法与此应用正常配合使用。",
@@ -598,14 +622,14 @@
             "colors": "颜色",
             "colorsHint": "主题和棋盘",
             "closeColors": "关闭颜色设置",
-            "customImage": "自定义背景图片", "blur": "图片模糊度",
+            "customImage": "自定义背景图片", "blur": "图片模糊度", "dim": "图片变暗",
             "imageHint": "支持 PNG、JPEG、WebP、GIF 或 AVIF，最大 10 MB。仅保存在此浏览器中，不包含在导出的设置中。",
             "noImage": "未选择图片", "chooseImage": "选择背景图片", "removeImage": "移除图片",
             "noBook": "未加载开局库", "chooseBook": "选择开局库", "removeBook": "移除开局库",
             "loadingImage": "正在加载已保存的图片…", "imageUnavailable": "已保存的图片不可用，请重新选择图片。",
             "invalidImage": "无法读取此图片。", "imageType": "请选择 PNG、JPEG、WebP、GIF 或 AVIF 图片。", "imageSize": "图片大小不能超过 10 MB。",
             "imageSaveFailed": "无法保存背景图片，存储空间可能不可用或已满。", "imageRemoveFailed": "无法移除已保存的背景图片。",
-            "bookRemoveFailed": "无法移除开局库。", "blurValue": "{value} 像素",
+            "bookRemoveFailed": "无法移除开局库。", "blurValue": "{value} 像素", "dimValue": "{value}%",
             "textures": {
                 "eclipse": "日食", "pulsar": "脉冲星", "supernova": "超新星",
                 "black-hole": "黑洞",

@@ -1,32 +1,23 @@
+export function findUciOption(options, name) {
+    return options?.get(name) ?? (options && [...options.values()].find(option => option.name.toLowerCase() === name.toLowerCase()));
+}
+
 export function parseSetOption(command, engineOptions) {
-    if(typeof command !== 'string') return null;
-
-    const tokens = command.trim().split(/\s+/);
-
-    if(tokens[0] !== 'setoption') return null;
-
-    const nameIndex = tokens.indexOf('name');
-    const valueIndex = tokens.indexOf('value', nameIndex + 1);
-
-    if(nameIndex === -1) return null;
-
-    const hasValue = valueIndex > nameIndex;
-    const name = tokens.slice(nameIndex + 1, hasValue ? valueIndex : undefined).join(' ').trim();
-
-    if(!name) return null;
-    if(!hasValue) return { name, value: null }; // A button, not an empty string or true.
-
-    const valueTokens = tokens.slice(valueIndex + 1);
-
-    // Accept the extra "value" token sent by older clients.
-    if(valueTokens[0] === 'value') valueTokens.shift();
-
-    let value = valueTokens.join(' ').trim();
+    if(typeof command !== 'string' || /[\r\n]/.test(command)) return null;
+    const match = /^setoption\s+name\s+(.+?)(?:\s+(value)(?:\s+(.*))?)?$/i.exec(command.trim());
+    if(!match) return null;
+    const text = match[1].replace(/\s+/g, ' ');
+    if(/^value(?: |$)/i.test(text)) return null;
+    const option = findUciOption(engineOptions, text), name = option?.name ?? text;
+    if(!match[2]) return { name, value: null };
+    let value = match[3] ?? '';
+    // Older clients doubled the separator. An advertised string or combo may literally start with "value".
+    if(!['string', 'combo'].includes(option?.type)) {
+        value = value.replace(/^value(?:\s+|$)/, '');
+        if(value.toLowerCase() === 'value') return null;
+    }
 
     if(value === '<empty>') value = '';
-    if(value.toLowerCase() === 'value') return null;
-
-    const option = engineOptions?.get(name);
     const shouldParseTypedValue = value !== ''
         && (!engineOptions || option?.type === 'check' || option?.type === 'spin');
 
@@ -49,21 +40,33 @@ export function formatSetOption(name, value) {
 }
 
 export function parseUciOption(line) {
-    const prefix = 'option name ';
+    const header = /^option\s+name\s+(.+?)\s+type\s+(button|spin|string|check|combo)(?:\s+(.*))?$/i.exec(line.trim());
+    if(!header) return null;
+    const type = header[2].toLowerCase(), name = header[1].replace(/\s+/g, ' ');
+    if(type === 'string') {
+        const value = /^default(?:\s+(.*))?$/i.exec(header[3] || '');
+        return value ? { name, type, hasDefault: true, defaultValue: value[1] === '<empty>' ? '' : value[1] || '' }
+            : { name, type, hasDefault: false };
+    }
+    const tokens = (header[3] || '').split(/\s+/);
+    const defaultIndex = tokens.indexOf('default');
+    const option = { name, type, hasDefault: defaultIndex !== -1 };
 
-    if(!line.startsWith(prefix)) return null;
-
-    const tokens = line.slice(prefix.length).trim().split(/\s+/);
-    const typeIndex = tokens.indexOf('type');
-
-    if(typeIndex < 1 || !tokens[typeIndex + 1]) return null;
-
-    const defaultIndex = tokens.indexOf('default', typeIndex + 2);
-    const option = {
-        name: tokens.slice(0, typeIndex).join(' '),
-        type: tokens[typeIndex + 1],
-        hasDefault: defaultIndex !== -1
-    };
+    const isKeyword = token => ['default', 'min', 'max', 'var'].includes(token);
+    if(option.type === 'spin') {
+        for(const key of ['min', 'max']) {
+            const index = tokens.indexOf(key);
+            if(index !== -1 && Number.isFinite(Number(tokens[index + 1]))) option[key] = Number(tokens[index + 1]);
+        }
+    }
+    if(option.type === 'combo') {
+        const vars = tokens.flatMap((token, index) => {
+            if(token !== 'var') return [];
+            const end = tokens.findIndex((next, nextIndex) => nextIndex > index && isKeyword(next));
+            return [tokens.slice(index + 1, end === -1 ? undefined : end).join(' ')];
+        });
+        if(vars.length) option.vars = vars;
+    }
 
     if(!option.name || !option.hasDefault) return option;
 
@@ -82,19 +85,16 @@ export function isDefaultUciOptionValue(value, option) {
     if(option.type === 'check') return String(value).toLowerCase() === String(option.defaultValue).toLowerCase();
     if(option.type === 'spin') return Number(value) === Number(option.defaultValue);
 
-    const isNumericString = option.type === 'string' && String(value).trim() !== ''
-        && option.defaultValue.trim() !== '' && Number.isFinite(Number(value))
-        && Number.isFinite(Number(option.defaultValue));
-
-    // Lc0 exposes numbers as string options; the GUI can store 0.33 for 0.330000.
-    if(isNumericString)
+    // Older clients saved Lc0 numeric overrides as numbers. Two actual strings may be different filenames.
+    if(option.type === 'string' && typeof value === 'number' && option.defaultValue.trim() !== ''
+        && Number.isFinite(Number(option.defaultValue)))
         return Number(value) === Number(option.defaultValue);
 
     return String(value === '<empty>' ? '' : value) === option.defaultValue;
 }
 
 export function isValidSavedUciOptionValue(value, option) {
-    if(!option || option.type === 'button' || value == null) return false;
+    if(!option || option.type === 'button' || value == null || /[\r\n\0]/.test(String(value))) return false;
 
     const isTextValue = typeof value === 'string';
     const isNumericValue = typeof value === 'number' && Number.isFinite(value);
@@ -103,18 +103,22 @@ export function isValidSavedUciOptionValue(value, option) {
 
     // Old versions turned empty string values into booleans. Never replay those
     // as file paths, backend arguments or numeric strings such as Lc0 Contempt.
+    if(option.type === 'combo' && option.vars) return option.vars.includes(String(value));
     if(option.type === 'string' || option.type === 'combo')
         return isTextValue || isNumericValue;
     if(option.type === 'check') return /^(true|false)$/i.test(String(value));
-    if(option.type === 'spin') return isIntegerValue;
+    if(option.type === 'spin') return isIntegerValue && (option.min === undefined || Number(value) >= option.min)
+        && (option.max === undefined || Number(value) <= option.max);
 
     return false;
 }
 
 export function getSavedUciOptionsToReplay(savedOptions, engineOptions) {
-    return Object.entries(savedOptions ?? {}).filter(([name, value]) => {
-        const option = engineOptions.get(name);
-
-        return isValidSavedUciOptionValue(value, option) && !isDefaultUciOptionValue(value, option);
-    });
+    const entries = new Map();
+    for(const [name, value] of Object.entries(savedOptions ?? {})) {
+        const option = findUciOption(engineOptions, name);
+        if(isValidSavedUciOptionValue(value, option) && !isDefaultUciOptionValue(value, option))
+            entries.set(option.name, value);
+    }
+    return [...entries];
 }

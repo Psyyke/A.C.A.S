@@ -9,6 +9,7 @@ let portLoadId = 0;
 const t = window.serverI18n.text;
 const textSizeSelect = document.getElementById('server-text-size');
 const gpuAccelerationInput = document.getElementById('server-gpu-acceleration');
+const overlayDitherInput = document.getElementById('server-overlay-dither');
 const serverConnectionInfo = document.getElementById('serverConnectionInfo');
 const textSizeStorageKey = 'acas-server-text-size';
 
@@ -72,44 +73,56 @@ textSizeSelect.addEventListener('change', () => setServerTextSize(Number(textSiz
 const portRestartDelay = 5;
 let savedPort = null;
 let portCountdown = null;
-let savedGpuAcceleration = null;
-let gpuAccelerationBusy = false;
 
-async function loadGpuAcceleration() {
-    if(gpuAccelerationBusy) return;
-    gpuAccelerationBusy = true;
-    gpuAccelerationInput.disabled = true;
-    try {
-        const enabled = await window.serverAPI.getHardwareAcceleration();
-        if(typeof enabled !== 'boolean') throw new TypeError('Invalid hardware acceleration setting.');
-        savedGpuAcceleration = enabled;
-        gpuAccelerationInput.checked = enabled;
-        gpuAccelerationInput.disabled = false;
-    } catch(error) {
-        console.error('Failed to load GPU acceleration setting:', error);
-        toast.error(t('gpuAccelerationError'), 5000);
-    } finally {
-        gpuAccelerationBusy = false;
-    }
+// Loads a saved boolean server setting into a checkbox and saves changes, reverting on failure.
+function bindServerToggle(input, { name, load, save, errorKey }) {
+    let saved = null;
+    let busy = false;
+    input.addEventListener('change', async () => {
+        if(busy || saved === null) return;
+        const enabled = input.checked;
+        busy = true;
+        input.disabled = true;
+        try {
+            if(await save(enabled) !== enabled) throw new Error(`${name} setting was not saved.`);
+            saved = enabled;
+        } catch(error) {
+            input.checked = saved;
+            console.error(`Failed to save ${name} setting:`, error);
+            toast.error(t(errorKey), 5000);
+        } finally {
+            busy = false;
+            input.disabled = false;
+        }
+    });
+    return async () => {
+        if(busy) return;
+        busy = true;
+        input.disabled = true;
+        try {
+            const enabled = await load();
+            if(typeof enabled !== 'boolean') throw new TypeError(`Invalid ${name} setting.`);
+            saved = enabled;
+            input.checked = enabled;
+            input.disabled = false;
+        } catch(error) {
+            console.error(`Failed to load ${name} setting:`, error);
+            toast.error(t(errorKey), 5000);
+        } finally {
+            busy = false;
+        }
+    };
 }
 
-gpuAccelerationInput.addEventListener('change', async () => {
-    if(gpuAccelerationBusy || savedGpuAcceleration === null) return;
-    const enabled = gpuAccelerationInput.checked;
-    gpuAccelerationBusy = true;
-    gpuAccelerationInput.disabled = true;
-    try {
-        const saved = await window.serverAPI.setHardwareAcceleration(enabled);
-        if(saved !== enabled) throw new Error('Hardware acceleration setting was not saved.');
-        savedGpuAcceleration = enabled;
-    } catch(error) {
-        gpuAccelerationInput.checked = savedGpuAcceleration;
-        console.error('Failed to save GPU acceleration setting:', error);
-        toast.error(t('gpuAccelerationError'), 5000);
-    } finally {
-        gpuAccelerationBusy = false;
-        gpuAccelerationInput.disabled = false;
-    }
+const loadGpuAcceleration = bindServerToggle(gpuAccelerationInput, {
+    name: 'GPU acceleration', errorKey: 'gpuAccelerationError',
+    load: () => window.serverAPI.getHardwareAcceleration(),
+    save: enabled => window.serverAPI.setHardwareAcceleration(enabled)
+});
+const loadOverlayDither = bindServerToggle(overlayDitherInput, {
+    name: 'solid drawing pixels', errorKey: 'overlayDitherError',
+    load: () => window.serverAPI.getOverlayDither(),
+    save: enabled => window.serverAPI.setOverlayDither(enabled)
 });
 
 const setPortSettingsBusy = busy => {
@@ -167,6 +180,7 @@ portSettingsBtn.addEventListener('click', async () => {
     if(portSettingsDialog.open || portUpdatePending) return;
     portSettingsDialog.showModal();
     void loadGpuAcceleration();
+    void loadOverlayDither();
     if(portCountdown) return;
     portAvailable = false;
     setPortSettingsBusy(false);
@@ -185,6 +199,10 @@ portSettingsBtn.addEventListener('click', async () => {
     }
 });
 portSettingsCancel.addEventListener('click', () => portSettingsDialog.close('cancel'));
+// Only the control itself reacts. Clicking a setting's title leaves it alone.
+document.querySelectorAll('.settings-panel').forEach(panel => panel.addEventListener('click', event => {
+    if(event.target.closest('label') && !event.target.closest('input, select, button, textarea')) event.preventDefault();
+}));
 portSettingsDialog.addEventListener('close', () => { portLoadId++; });
 portSettingsDialog.addEventListener('click', event => {
     if(event.target !== portSettingsDialog || portUpdatePending) return;
@@ -221,7 +239,7 @@ async function applyPort(port) {
         const result = await window.serverAPI.setPort(port);
 
         if(typeof result === 'string') {
-            toast.error(result, 5000);
+            toast.error(window.serverI18n.localize(result), 5000);
             return;
         }
         if(result === false) {
@@ -252,7 +270,7 @@ function updateAlwaysOnTopButton(enabled) {
 
 const alwaysOnTopStorageKey = 'acas-server-always-on-top';
 
-(async () => {
+const pinStateReady = (async () => {
     try {
         let pinned = await window.electronAPI.getAlwaysOnTop();
         let savedPin = null;
@@ -318,7 +336,7 @@ try {
     console.warn('Could not restore layout preferences:', error);
 }
 
-(async () => {
+const engineLibraryReady = (async () => {
     try {
         await renderEngineGrid(await window.engineAPI.getSavedEngines());
     } catch(error) {
@@ -326,11 +344,12 @@ try {
     }
 })();
 
-(async () => {
+const serverVersionReady = (async () => {
     try {
         const version = await window.electronAPI.getVersion();
-        serverVersionTagElem.textContent = `v${version}`;
-        document.title = `Advanced Chess Assistance Server v${version}`;
+        const displayVersion = version.split('.').slice(0, 2).join('.');
+        serverVersionTagElem.textContent = `v${displayVersion}`;
+        document.title = `Advanced Chess Assistance Server v${displayVersion}`;
     } catch(error) {
         console.error('Failed to load server version:', error);
     }
@@ -346,7 +365,7 @@ document.querySelectorAll('a.external')
 
 if(engineUiGrid) {
     engineUiGrid.addEventListener('wheel', (evt) => {
-        if(evt.ctrlKey || evt.deltaX !== 0 || evt.target.closest('.engine-process-list')) return;
+        if(evt.ctrlKey || evt.deltaX !== 0) return;
 
         evt.preventDefault();
         engineUiGrid.scrollLeft += evt.deltaY;
@@ -374,7 +393,7 @@ addEngineBtn.onclick = async () => {
         const result = await window.engineAPI.addEngine(fileInfo, title);
 
         if (result === true) toast.success(t('engineAdded', { name: fileInfo.name }), 5000);
-        else if (typeof result === 'string') toast.error(result, 5000);
+        else if (typeof result === 'string') toast.error(window.serverI18n.localize(result), 5000);
     } catch (err) {
         console.error('Failed to add engine:', err);
     }
@@ -424,7 +443,7 @@ document.addEventListener('drop', async event => {
             try {
                 const result = await window.engineAPI.addDroppedEngine(filePath);
                 if(result === true) toast.success(t('engineAdded', { name }), 5000);
-                else toast.error(`${t('dropFailed', { name })} ${result}`, 10000);
+                else toast.error(`${t('dropFailed', { name })} ${window.serverI18n.localize(result)}`, 10000);
             } catch(error) {
                 console.error('Failed to check dropped engine:', error);
                 toast.error(t('dropFailed', { name }), 10000);
@@ -447,19 +466,8 @@ function refreshEngineCards(aliveEngineProcesses) {
         card.querySelector('.engine-status').textContent = status;
         card.setAttribute('aria-label', t('engineCardLabel', { name: card.querySelector('.engine-card-title').textContent, status }));
 
-        const processList = card.querySelector('.engine-process-list');
-        processList.replaceChildren();
-        processes.forEach(({ identifierObj }) => {
-            const row = document.createElement('div');
-            row.className = 'engine-process-row';
-            const context = document.createElement('span');
-            context.className = 'engine-process-context';
-            const display = getEngineDisplayContext(identifierObj);
-            context.textContent = display.context;
-            context.title = display.label;
-            row.append(context, createKillEngineButton(identifierObj));
-            processList.appendChild(row);
-        });
+        card.querySelector('.kill-engine-btn')?.remove();
+        if(processes.length) card.querySelector('.engine-card-actions').appendChild(createKillEngineButton(processes.map(engine => engine.identifierObj)));
     });
 }
 
@@ -487,6 +495,7 @@ async function renderEngineGrid(engines) {
             existingCard.querySelector('.edit-btn').setAttribute('aria-label', t('renameEngine', { name: title.textContent }));
             existingCard.querySelector('.remove-btn').title = t('removeEngineHint');
             existingCard.querySelector('.remove-btn').setAttribute('aria-label', t('removeEngineLabel', { name: title.textContent }));
+            labelSettingsButton(existingCard.querySelector('.settings-btn'), title.textContent);
             return;
         }
 
@@ -496,7 +505,11 @@ async function renderEngineGrid(engines) {
         card.dataset.enginePath = engine.path;
         card.tabIndex = 0;
         card.setAttribute('role', 'group');
-        const showUsage = () => toast.message(t('engineUsage'), 4000);
+        const showUsage = () => {
+            if(document.body.classList.contains('independent'))
+                document.dispatchEvent(new CustomEvent('engine-card-start', { detail: engine.engineId }));
+            else toast.message(t('engineUsage'), 4000);
+        };
         card.addEventListener('click', event => {
             if(!event.target.closest('button')) showUsage();
         });
@@ -547,7 +560,7 @@ async function renderEngineGrid(engines) {
 
                 const result = await window.engineAPI.renameEngine(engine.path, newTitle);
 
-                if(typeof result === 'string') toast.error(result, 5000);
+                if(typeof result === 'string') toast.error(window.serverI18n.localize(result), 5000);
                 else toast.success(t('engineRenamed'), 2000);
             } catch(error) {
                 console.error('Failed to rename engine:', error);
@@ -587,7 +600,7 @@ async function renderEngineGrid(engines) {
 
                 const result = await window.engineAPI.removeEngine(engine.path);
 
-                if(typeof result === 'string') toast.error(result, 5000);
+                if(typeof result === 'string') toast.error(window.serverI18n.localize(result), 5000);
             } catch(error) {
                 console.error('Failed to remove engine:', error);
                 toast.error(t('engineRemoveError'), 5000);
@@ -601,9 +614,20 @@ async function renderEngineGrid(engines) {
         icon.setAttribute('aria-hidden', 'true');
         removeBtn.appendChild(icon);
 
+        // Only shown in independence mode, where the server runs the engine itself.
+        const settingsBtn = document.createElement('button');
+        settingsBtn.className = 'settings-btn acas-fancy-button';
+        settingsBtn.type = 'button';
+        settingsBtn.innerHTML = '<i class="bi bi-sliders" aria-hidden="true"></i>';
+        labelSettingsButton(settingsBtn, engine.title || engine.name);
+        settingsBtn.onclick = event => {
+            event.stopPropagation();
+            document.dispatchEvent(new CustomEvent('engine-settings-open', { detail: engine.engineId }));
+        };
+
         const actions = document.createElement('div');
         actions.className = 'engine-card-actions';
-        actions.append(editBtn, removeBtn);
+        actions.append(editBtn, settingsBtn, removeBtn);
         top.append(engineIcon, title, actions);
 
         const bottom = document.createElement('div');
@@ -620,12 +644,8 @@ async function renderEngineGrid(engines) {
         path.title = engine.path;
         bottom.append(filename, path);
 
-        const processList = document.createElement('div');
-        processList.className = 'engine-process-list';
-
         card.appendChild(top);
         card.appendChild(bottom);
-        card.appendChild(processList);
         card.appendChild(status);
 
         engineUiGrid.appendChild(card);
@@ -641,8 +661,14 @@ async function renderEngineGrid(engines) {
         engineUiGrid.appendChild(emptyState);
     }
     refreshEngineCards(runningEngines);
+    document.dispatchEvent(new CustomEvent('engine-grid-rendered'));
 
     await window.serverAPI.sendEnginesList();
+}
+
+function labelSettingsButton(button, name) {
+    button.title = t('engineSettings');
+    button.setAttribute('aria-label', t('engineSettingsLabel', { name }));
 }
 
 function updateServerStatusIcon(state) {
@@ -655,7 +681,7 @@ function updateServerStatusIcon(state) {
     };
     const [icon, description] = statuses[state];
     statusDot.className = `bi ${icon}`;
-    const label = state === 'offline' ? t(description) : `${t(description)} · ${t('localPort')}: ${portDisplay.textContent}`;
+    const label = state === 'offline' ? t(description) : `${t(description)} (${t('localPort')}: ${portDisplay.textContent})`;
     serverConnectionInfo.title = label;
     serverConnectionInfo.setAttribute('aria-label', label);
 }
@@ -715,14 +741,9 @@ function refreshLanguage() {
         const remove = card.querySelector('.remove-btn');
         remove.title = t('removeEngineHint');
         remove.setAttribute('aria-label', t('removeEngineLabel', { name }));
-        card.querySelectorAll('.engine-process-row').forEach((row, index) => {
-            const identifier = processes[index]?.identifierObj;
-            if(!identifier) return;
-            const display = getEngineDisplayContext(identifier);
-            row.querySelector('.engine-process-context').textContent = display.context;
-            row.querySelector('.engine-process-context').title = display.label;
-            updateKillEngineButton(row.querySelector('.kill-engine-btn'), identifier);
-        });
+        labelSettingsButton(card.querySelector('.settings-btn'), name);
+        const stop = card.querySelector('.kill-engine-btn');
+        if(stop && processes.length) updateKillEngineButton(stop, processes.map(engine => engine.identifierObj));
     });
 }
 document.addEventListener('server-language-changed', refreshLanguage);
@@ -745,9 +766,20 @@ window.engineAPI.onRenderEngineGrid(({ savedEngines }) => {
 });
 
 window.toastAPI.onMessage(({ type, text, ms }) => {
-    toast[type](text, ms);
+    toast[type](window.serverI18n.localize(text), ms);
 });
 
-window.engineAPI.onLog(({ text, type, identifierObj }) => {
-    log(text, type, identifierObj);
+window.engineAPI.onLog(({ entries, identifierObj }) => {
+    appendConsoleLogs(entries, identifierObj);
 });
+
+window.addEventListener('load', async () => {
+    try {
+        await Promise.all([pinStateReady, engineLibraryReady, serverVersionReady, independentReady, serverBackgroundReady, window.termsReady]);
+        await document.fonts.ready;
+        fitLogoSubtitle();
+        await window.electronAPI.ready();
+    } catch(error) {
+        console.error('Failed to finish loading the server window:', error);
+    }
+}, { once: true });

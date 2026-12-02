@@ -8,7 +8,7 @@ import CommandQueue from './commandQueue.js';
 import { parseClientMessage, validateUciCommand } from './uciCommand.js';
 import { NativeAIHost, attachAIClient } from './nativeAI.js';
 import { PenaSetup } from './aiSetup.js';
-import { screenOverlays, reportOverlayCapabilities } from './screenOverlay.js';
+import { screenOverlays, reportOverlayCapabilities, desktopBoardReader, screenOverlayInput } from './screenOverlay.js';
 
 import { findAliveEngineObj, updateAliveEngineObjFen, killAllBy,
     sendToProcess, startEngine, savedEngines, markEngineOptionsInitialized } from './engine.js';
@@ -80,6 +80,8 @@ function disconnectClient(ws, wss) {
     guiClients.delete(ws);
     if(guiClients.size <= 1) warnedAboutMultipleClients = false;
     screenOverlays.disconnect(ws);
+    desktopBoardReader.disconnect(ws);
+    screenOverlayInput.disconnectShortcuts(ws);
     if(clients.size === 0) wss.onClientChange?.(false);
 }
 
@@ -260,6 +262,10 @@ export function startLocalWSS() {
                     reportOverlayCapabilities(ws);
                 } else if(parsed?.type === 'screenOverlay') {
                     screenOverlays.receive(ws, parsed.msg);
+                } else if(parsed?.type === 'screenBoardControl') {
+                    desktopBoardReader.control(ws, parsed.msg);
+                } else if(parsed?.type === 'screenShortcutControl') {
+                    screenOverlayInput.configureShortcuts(ws, parsed.msg);
                 } else if(parsed?.type === 'uci') {
                     const key = getIdentifierKey(parsed.msg);
                     commandQueue.run(key, () => onCommandReceived(parsed))
@@ -337,8 +343,10 @@ export function stopLocalWSS() {
     clearInterval(overlaySweepTimer);
     overlaySweepTimer = null;
     screenOverlays.close();
+    desktopBoardReader.stop();
 
     for(const ws of clients) {
+        screenOverlayInput.disconnectShortcuts(ws);
         try { ws.close(); } catch (e) {}
     }
 

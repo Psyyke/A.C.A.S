@@ -2,6 +2,7 @@ import { acasInstanceContainer, noInstancesContainer, settingsNavbarContainerEle
   settingsNavbarSubtitleElem, settingsNavbarGlobalElem, settingsInstanceDropdownElem, settingsInstanceDropdownContentElem,
   instanceSizeChangeContainerElem } from './elementDeclarations.js';
 import { loopThroughAndUpdateSettingsValues } from './settings.js';
+import { screenBoardText } from '../screenBoard/translations.js';
 
 const options = [settingsNavbarGlobalElem, settingsInstanceDropdownElem];
 
@@ -57,7 +58,8 @@ export function addInstanceToSettingsDropdown(instanceID, domain, chessVariant, 
 
     const titleElem = document.createElement('div');
         titleElem.classList.add('dropdown-item-title');
-        titleElem.textContent = `${chessVariant} (${domain})`;
+        titleElem.textContent = `${chessVariant} (${domain === 'Screenshare' ? screenBoardText('name') : domain})`;
+        if(domain === 'Screenshare') titleElem.dir = typeof FULL_TRANS_OBJ === 'undefined' ? 'auto' : FULL_TRANS_OBJ?.textDirection ?? 'auto';
     const subtitleElem = document.createElement('div');
         subtitleElem.classList.add('dropdown-item-subtitle');
         subtitleElem.textContent = instanceID;
