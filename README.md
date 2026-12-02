@@ -33,17 +33,26 @@ A.C.A.S (Advanced Chess Assistance System) is an open-source chess assistant (**
 * No anti-features on userscript
 
 <details>
-
 <summary>Used Libraries ❤️</summary>
 
 | Library | Description | License |
 |--------|------------|---------|
 | [Fairy Stockfish WASM](https://github.com/fairy-stockfish/fairy-stockfish.wasm) | Chess engine (variants) | GPL-3.0 |
 | [Stockfish WASM](https://github.com/nmrugg/stockfish.js/) | Chess engine (main engine) | GPL-3.0 |
-| [ZeroFish](https://github.com/schlawg/zerofish) | WASM port of Lc0 + Stockfish | GPL-3.0 |
+| [lila-stockfish-web](https://github.com/lichess-org/lila-stockfish) | Additional Stockfish WASM engines | GPL-3.0 |
+| [ZeroFish](https://github.com/schlawg/zerofish) | WASM port of Lc0 and Stockfish | GPL-3.0 |
+| [Lc0](https://github.com/LeelaChessZero/lc0) | Neural chess engine in the browser | GPL-3.0-or-later |
 | [Maia-Chess](https://github.com/CSSLab/maia-chess) | Human-like NN weights | GPL-3.0 |
 | [Maia-Platform-Frontend](https://github.com/CSSLab/maia-platform-frontend) | Maia 2 engine source | MIT |
+| [Maia 3](https://github.com/CSSLab/maia-chess) | Human-like Elo-aware neural chess engine | GPL-3.0 |
+| [Rodent V](https://github.com/nescitus/Rodent-V) | Personality-based NNUE chess engine | GPL-3.0 |
+| [Fusion](https://github.com/Psyyke/A.C.A.S/tree/main/app/assets/engines/Fusion) | Combines Stockfish with human-like Maia play | GPL-3.0 |
 | [Lozza](https://github.com/op12no2/lozza) | Additional chess engine | MIT |
+| [Pena](https://github.com/Psyyke/A.C.A.S/tree/main/app/assets/engines/pena-v2) | Chess coaching and speech interface | GPL-3.0 |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Native GGUF AI runtime | MIT |
+| [Wllama](https://github.com/ngxson/wllama) | GGUF AI runtime for the browser | MIT |
+| [Whisper](https://github.com/openai/whisper) | Optional speech recognition model | MIT |
+| [ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) | WebGPU speech synthesis runtime | MIT |
 | [COI-Serviceworker](https://github.com/gzuidhof/coi-serviceworker) | Enables WASM on GitHub Pages | MIT |
 | [ChessgroundX](https://github.com/gbtami/chessgroundx) | Chessboard UI (modified) | GPL-3.0 |
 | [FileSaver](http://purl.eligrey.com/github/FileSaver.js) | Save config files | MIT |
@@ -51,7 +60,7 @@ A.C.A.S (Advanced Chess Assistance System) is an open-source chess assistant (**
 | [chess.js](https://github.com/jhlywa/chess.js) | Game logic (Maia 2) | BSD-2-Clause |
 | [onnxruntime-web](https://github.com/Microsoft/onnxruntime) | Run ML models in browser | MIT |
 | [Klaro!](https://github.com/klaro-org/klaro-js) | Cookie consent manager | BSD 3-Clause |
-| [SnapDOM](https://github.com/zumerlab/snapdom) | DOM → image screenshots | MIT |
+| [SnapDOM](https://github.com/zumerlab/snapdom) | DOM to image screenshots | MIT |
 | [UniversalBoardDrawer](https://github.com/Hakorr/UniversalBoardDrawer) | Draw arrows on boards | GPL-3.0 |
 | [CommLink](https://github.com/AugmentedWeb/CommLink) | Cross-window communication | GPL-3.0 |
 | [Bootstrap Icons](https://getbootstrap.com/) | Icon set | MIT |
@@ -59,9 +68,11 @@ A.C.A.S (Advanced Chess Assistance System) is an open-source chess assistant (**
 | [Rubik](https://fonts.google.com/specimen/Rubik) | Sans-serif font | SIL Open Font License |
 | [IBM Plex Sans](https://github.com/IBM/plex) | IBM typeface | SIL Open Font License |
 | [ws](https://github.com/websockets/ws) | WebSocket server library | MIT |
+| [electron-store](https://github.com/sindresorhus/electron-store) | Persistent desktop settings | MIT |
+| [uiohook-napi](https://github.com/SnosMe/uiohook-napi) | Native desktop keyboard and mouse hooks | MIT and LGPL-3.0 |
 | [Electron](https://www.electronjs.org/) | Desktop app framework | MIT |
 
-There might be more, please let us know if anything is missing, thank you!
+There might be more, thank you for your understanding!
 
 </details>
 
