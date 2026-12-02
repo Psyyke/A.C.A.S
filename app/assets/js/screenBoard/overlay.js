@@ -126,6 +126,7 @@ export class CaptureOverlay {
                 display: entry.forceHoverOnly ? 'none' : '', animations: [],
                 // A move gesture only retires the move suggestions. Everything else stays put.
                 ...(SUGGESTION_CATEGORIES.has(entry.category) ? {} : { persist: true }),
+                ...(entry.pixelArt ? { pixelArt: entry.pixelArt } : {}),
                 ...(entry.feedbackDescription ? { ariaLabel: entry.feedbackDescription, title: entry.feedbackDescription } : {})
             }));
         sendScreenOverlay({

@@ -29,9 +29,11 @@ export async function readDesktopBoards(frames, visionUrl, request, exclusion, g
         run.readers.clear();
         run.revision = revision;
         run.hasState = false;
+        run.unconfirmed = false;
         run.selected = run.lastSelected = null;
     }
     const generation = revision ? `${id}:${revision}` : id;
+    const thorough = !run.hasState;
     for(const key of run.readers.keys())
         if(!frames.some(({ display }) => display.id === key)) {
             run.readers.get(key).reader.rescan();
@@ -48,7 +50,7 @@ export async function readDesktopBoards(frames, visionUrl, request, exclusion, g
         let entry = run.readers.get(frame.display.id);
         if(!entry) {
             entry = { pixels: createPixelReader(), revision: 0 };
-            entry.reader = new ScreenReader(run.classifier, { archive: run.archive, emit: message => {
+            entry.reader = new ScreenReader(run.classifier, { archive: run.archive, thorough, emit: message => {
                 if(message.type === 'state') {
                     entry.state = message;
                     entry.revision++;
@@ -63,6 +65,11 @@ export async function readDesktopBoards(frames, visionUrl, request, exclusion, g
         const serial = frame.frame.timestamp;
         const boundsKey = JSON.stringify([frame.display.bounds, frame.frame.displayWidth, frame.frame.displayHeight, exclusion]);
         const reader = entry.reader;
+        if(thorough && !reader.thorough) {
+            reader.searching = true;
+            reader.searchCandidateAt = performance.now();
+        }
+        reader.thorough = thorough;
         const matches = hint => {
             if(!hint || !reader.lock || hint.readerId !== `${generation}:${frame.display.id}`
                 || hint.positionId !== reader.game.publishedFen || hint.orientation !== reader.game.bottom) return false;
@@ -86,7 +93,8 @@ export async function readDesktopBoards(frames, visionUrl, request, exclusion, g
                     reader.gesture = { ...gesture, confirmedFrames: entry.firstDropFrame !== serial };
             }
         }
-        if(entry.serial === serial && entry.boundsKey === boundsKey && performance.now() - entry.reader.lastFrameAt < 250)
+        if(entry.serial === serial && entry.boundsKey === boundsKey && performance.now() - reader.lastFrameAt < 250
+            && performance.now() < reader.huntAt)
             entry.reader.idle();
         else {
             entry.reader.frame(entry.pixels.frame(frame.frame));
@@ -102,10 +110,12 @@ export async function readDesktopBoards(frames, visionUrl, request, exclusion, g
         }
     }
     const selected = [...run.readers.values()].filter(entry => entry.reader.lock)
-        .sort((a, b) => b.reader.lock.w * b.reader.lock.h - a.reader.lock.w * a.reader.lock.h)[0];
+        .sort((a, b) => Number(Boolean(b.state)) - Number(Boolean(a.state))
+            || b.reader.lock.w * b.reader.lock.h - a.reader.lock.w * a.reader.lock.h)[0];
     if(!selected) {
-        const events = run.hasState ? [{ type: 'lost' }] : [];
+        const events = run.hasState || run.unconfirmed ? [{ type: 'lost' }] : [];
         run.hasState = false;
+        run.unconfirmed = false;
         run.selected = null;
         const huntAt = Math.min(...[...run.readers.values()].map(entry => entry.reader.huntAt));
         return { events, bounds: null, locked: false, hunting: true,
@@ -115,15 +125,21 @@ export async function readDesktopBoards(frames, visionUrl, request, exclusion, g
     const differentBoard = run.lastSelected && run.lastSelected !== selected;
     run.selected = selected;
     const events = [];
+    const bounds = boardBounds(selected.frame, selected.reader.lock);
     if(!selected.state) {
-        const events = run.hasState ? [{ type: 'lost', unconfirmed: true }] : [];
+        const unconfirmed = run.lastSelected === selected && run.lastBoundsKey === JSON.stringify(bounds);
+        const lost = run.hasState || run.unconfirmed && !unconfirmed;
+        const events = lost ? [unconfirmed ? { type: 'lost', unconfirmed: true } : { type: 'lost' }] : [];
+        run.unconfirmed = Boolean(unconfirmed && (run.unconfirmed || run.hasState));
         run.hasState = false;
         const retryAt = selected.reader.retryAt;
         return { events, bounds: null, locked: false,
             ...(Number.isFinite(retryAt) ? { retryIn: Math.max(1, retryAt - performance.now()) } : {}) };
     }
     run.hasState = true;
+    run.unconfirmed = false;
     run.lastSelected = selected;
+    run.lastBoundsKey = JSON.stringify(bounds);
     if(selected.state && (switched || selected.sentRevision !== selected.revision)) {
         const { state, cols, rows, event } = selected.state;
         events.push({ type: 'state', state, cols, rows, event: differentBoard ? 'new' : event });
@@ -144,5 +160,5 @@ export async function readDesktopBoards(frames, visionUrl, request, exclusion, g
     const retryAt = selected.reader.retryAt;
     return { events, readerId, confirmedDrop: selected.confirmedDrop, locked: Boolean(selected.state),
         ...(Number.isFinite(retryAt) ? { retryIn: Math.max(1, retryAt - performance.now()) } : {}),
-        bounds: boardBounds(selected.frame, rect) };
+        bounds };
 }

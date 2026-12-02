@@ -32,9 +32,12 @@
     --server-control-height: calc(33px * var(--server-font-scale, 1));
     --server-divider: 1px solid #1c1c1c;
     --server-edge: 10px;
-    --grain-size: 80px 80px;
-    --grain: -webkit-cross-fade(url("../images/background-grain.png"), linear-gradient(transparent, transparent), 50%);
-    --grain-soft: -webkit-cross-fade(url("../images/background-grain.png"), linear-gradient(transparent, transparent), 28%);
+    --grain-size: 80px 100%, 80px 80px;
+    --weave: url("../images/background-weave.svg");
+    --grain-noise: -webkit-cross-fade(url("../images/background-grain.png"), linear-gradient(transparent, transparent), 50%);
+    --grain: var(--weave), var(--grain-noise);
+    --grain-soft: var(--weave), -webkit-cross-fade(url("../images/background-grain.png"), linear-gradient(transparent, transparent), 28%);
+    --grain-card: -webkit-cross-fade(var(--weave), linear-gradient(transparent, transparent), 50%), var(--weave), -webkit-cross-fade(url("../images/background-grain.png"), linear-gradient(transparent, transparent), 80%);
 }
 html { font-size: var(--server-body-text); }
 * {
@@ -241,7 +244,7 @@ header {
 .port-settings-hint { margin: 0; color: #c3c3c3; font-size: var(--server-small-text); font-weight: 500; }
 .server-settings, .local-ai, :is(.server-settings, .local-ai) :is(select, input) { font-weight: 500; }
 .server-settings h2, .local-ai h2 { font-weight: 700; }
-.server-settings button, .local-ai button, .local-ai .ai-advanced summary { font-weight: 600; }
+dialog.prompt-dialog button, .server-settings button, .local-ai button, .local-ai .ai-advanced summary { font-weight: 600; }
 .server-settings button .bi, .local-ai button .bi { -webkit-text-stroke: 0.04em currentColor; }
 .prompt-dialog.server-credits { width: min(calc(640px * var(--server-font-scale, 1)), 90vw); }
 .server-credits[open] { display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
@@ -280,7 +283,7 @@ header {
     background-color: rgb(36 36 36 / 62%);
     background-image: var(--grain-soft), linear-gradient(to bottom, rgb(0 0 0 / 4%), rgb(0 0 0 / 28%));
     background-size: var(--grain-size), 100% 100%;
-    background-repeat: repeat, no-repeat;
+    background-repeat: repeat, repeat, no-repeat;
     background-clip: padding-box;
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
@@ -299,13 +302,13 @@ header {
 .prompt-dialog select {
     appearance: none;
     padding-inline-end: 2.4em;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23ddd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.7em center;
-    background-size: 1em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23ddd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), var(--grain-soft);
+    background-repeat: no-repeat, repeat, repeat;
+    background-position: right 0.7em center, 0 0, 0 0;
+    background-size: 1em, var(--grain-size);
     color-scheme: dark;
 }
-[dir="rtl"] .prompt-dialog select { background-position: left 0.7em center; }
+[dir="rtl"] .prompt-dialog select { background-position: left 0.7em center, 0 0, 0 0; }
 .prompt-dialog select option { background-color: #242424; color: #eee; }
 .server-settings input[type="checkbox"] {
     appearance: none;
@@ -491,7 +494,7 @@ body.panels-collapsed #panelResizer { display: none; }
     justify-content: flex-end;
     padding: 4px var(--server-edge);
     flex-shrink: 0;
-    background: var(--surface) var(--grain);
+    background: var(--grain) var(--surface);
     border-top: var(--server-divider);
 }
 #console-toolbar button { padding: 0.4em 0.6em; font-size: var(--server-body-text); font-weight: 500; }
@@ -525,11 +528,12 @@ body.panels-collapsed > #console-toolbar button {
     height: 36px;
 }
 .engine-card {
+    user-select: none;
     flex: 0 0 calc(280px * var(--server-font-scale, 1));
     min-width: 0;
     box-sizing: border-box;
-    background: rgb(0 0 0 / 20%) -webkit-cross-fade(url("../images/background-grain.png"), linear-gradient(transparent, transparent), 80%);
-    background-size: var(--grain-size);
+    background: var(--grain-card) rgb(0 0 0 / 15%);
+    background-size: 80px 100%, var(--grain-size);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border: 1px solid rgb(255 255 255 / 12%);
@@ -587,12 +591,13 @@ body.independent .engine-card:is(:hover, :focus-within) .engine-card-actions { m
 .prompt-dialog.settings-panel::before { content: ""; position: absolute; inset: -2px -2px -5px; z-index: -1; pointer-events: none;
     border: 2px solid rgb(255 255 255 / 15%); border-bottom-width: 5px; border-radius: inherit;
     background-color: rgb(36 36 36 / 62%); background-image: var(--grain-soft), linear-gradient(to bottom, rgb(0 0 0 / 4%), rgb(0 0 0 / 28%));
-    background-size: var(--grain-size), 100% 100%; background-repeat: repeat, no-repeat; background-clip: padding-box;
+    background-size: var(--grain-size), 100% 100%; background-repeat: repeat, repeat, no-repeat; background-clip: padding-box;
     -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 .settings-panel > .settings-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 16px 16px; border-radius: 0 0 1px 1px; }
 .settings-panel > .settings-scroll::-webkit-scrollbar-track { margin-block: 0; }
 .settings-panel .unavailable { opacity: 0.45; filter: blur(0.6px); transition: opacity 0.15s, filter 0.15s; }
 .settings-panel .unavailable, .settings-panel .unavailable * { cursor: not-allowed !important; }
+.settings-panel .unavailable :is(input, select, button) { pointer-events: none; }
 .settings-panel { --control-size: max(28px, 2em); }
 .settings-panel .blocker { border-radius: 3px; animation: blocker 1.8s ease-out; }
 @keyframes blocker {
@@ -604,10 +609,12 @@ body.independent .engine-card:is(:hover, :focus-within) .engine-card-actions { m
     border: 2px solid rgb(255 255 255 / 20%); border-bottom-width: 5px; border-radius: 5px; background: rgb(255 255 255 / 6%); cursor: pointer; }
 .settings-panel input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .settings-panel input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 3px; }
-.settings-panel :is(input:not([type="range"]), select, button),
+.settings-panel :is(input:not([type="range"]), select, textarea, button),
 .local-ai :is(input, select) { transition: border-color 0.12s ease-out, transform 0.12s ease-out; }
+.settings-panel label:not([for]), .local-ai label:not([for]) { pointer-events: none; }
+.settings-panel label:not([for]) > *, .local-ai label:not([for]) > * { pointer-events: auto; }
 /* Chrome hovers a control while its label is hovered, so title hovers are filtered out here. */
-.settings-panel :is(input:not([type="range"]), select, .acas-fancy-button):hover:not(:disabled):not(.server-settings-row:has(label:hover) *, label:has(> span:hover) *),
+.settings-panel :is(input:not([type="range"]), select, textarea, .acas-fancy-button):hover:not(:disabled):not(.server-settings-row:has(label:hover) *, label:has(> :is(span, .dynamic-setting-title-row):hover) *),
 .local-ai :is(input, select):hover:not(:disabled):not(.ai-file-row:has(label:hover) *, label:has(> span:hover) *) { border-color: rgb(255 255 255 / 38%); }
 .settings-panel input[type="range"]::-webkit-slider-thumb { transition: box-shadow 0.12s ease-out; }
 .settings-panel input[type="range"]:hover:not(:disabled):not(.server-settings-row:has(label:hover) *)::-webkit-slider-thumb { box-shadow: 0 0 0 2px rgb(255 255 255 / 30%), 0 2px 3px rgb(0 0 0 / 60%), inset 0 1px 0 rgb(255 255 255 / 45%); }
@@ -619,31 +626,29 @@ body.independent .engine-card:is(:hover, :focus-within) .engine-card-actions { m
 .settings-panel .file-control > button:active { height: calc(var(--control-size) - 3px); }
 /* A custom background sits behind the grain, covered, blurred and dimmed so any picture stays calm. */
 #serverBackground { display: none; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-html.has-background, html.has-background body,
-html.has-background body > :is(#acas-header, #server-controls, #engine-library-heading, #engineGrid, #console-toolbar, #consoles-container) { background: transparent; }
+html.has-background, html.has-background body { background: transparent; }
+html.has-background body > :is(#acas-header, #server-controls, #engine-library-heading, #engineGrid, #console-toolbar, #consoles-container) { background-color: transparent; }
 html.has-background #serverBackground { display: block; }
 html.has-background { --server-divider: 1px solid rgb(255 255 255 / 7%); }
 #server-controls { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-html.has-background body > #acas-header { background: rgb(0 0 0 / 32%); }
-html.has-background body > #server-controls { background: rgb(20 20 20 / 22%); }
 /* The floor and the logs let the picture through, with enough shade left to keep text readable. */
 html.has-background #consoles-container::before { opacity: 0.5; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
-html.has-background #consoles-container::after { background: none; }
-html.has-background .console-section { background: transparent; }
-html.has-background .console-header { background: rgb(16 16 16 / 60%); }
-html.has-background .log { background: rgb(15 15 15 / 50%); }
-html.has-background .console-section :is(.input-area, .cmdInput) { background: rgb(15 15 15 / 60%); }
+html.has-background #consoles-container::after { background-image: var(--weave); background-size: 80px 100%; }
+html.has-background .console-section { background-color: transparent; }
+html.has-background .console-header { background-color: rgb(16 16 16 / 60%); }
+html.has-background .log { background-color: rgb(15 15 15 / 50%); }
+html.has-background .console-section :is(.input-area, .cmdInput) { background-color: rgb(15 15 15 / 60%); }
 #serverBackground::before { content: ""; position: absolute; inset: calc(var(--background-blur, 0px) * -2);
     background: var(--background-image) center / cover no-repeat; filter: blur(var(--background-blur, 0px)); }
 #serverBackground::after { content: ""; position: absolute; inset: 0;
-    background: var(--grain), color-mix(in srgb, var(--bg) calc(var(--background-dim, 60) * 1%), transparent);
-    background-size: var(--grain-size), auto; }
+    background: var(--grain-noise), color-mix(in srgb, var(--bg) calc(var(--background-dim, 60) * 1%), transparent);
+    background-size: 80px 80px, auto; }
 .settings-panel .server-settings-header {
     position: sticky;
     top: -16px;
     z-index: 2;
     margin: -16px -16px 4px;
-    padding: 16px calc(var(--control-size) + 40px) 12px 16px;
+    padding: 8px calc(var(--control-size) + 28px) 7px 14px;
     min-height: var(--control-size);
     background-color: rgb(40 40 40 / 38%);
     background-image: var(--grain-soft);
@@ -660,7 +665,7 @@ html.has-background .console-section :is(.input-area, .cmdInput) { background: r
     border-radius: 4px 4px 0 0;
 }
 .settings-panel .server-settings-header .settings-close {
-    position: absolute; inset-block: 0; inset-inline-end: 0; width: calc(var(--control-size) + 28px);
+    position: absolute; inset-block: 0; inset-inline-end: 0; width: calc(var(--control-size) + 16px);
     padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
@@ -690,11 +695,54 @@ html.has-background .console-section :is(.input-area, .cmdInput) { background: r
 .engine-settings-subtitle { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid #555; font-size: var(--server-body-text); }
 .engine-settings-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid #555; }
 .engine-settings-section > summary { cursor: pointer; font-weight: 700; }
-.engine-piece-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+#boardRenderingSettings { margin-block: 14px; padding-block: 6px; border-block: 1px solid rgb(255 255 255 / 10%); }
+#boardRenderingSettings .custom-input { position: relative; }
+#boardRenderingSettings .dynamic-setting-title-row {
+    --dynamic-setting-shortcut-size: 30px;
+    flex: 1 1 0 !important;
+    padding-inline: 0 36px;
+    min-width: 0;
+}
+#boardRenderingSettings .dynamic-setting-title-row .input-title { margin: 0; overflow-wrap: anywhere; }
+#boardRenderingSettings .dynamic-setting-shortcut {
+    inset-inline: auto 0;
+    box-sizing: border-box;
+    height: var(--dynamic-setting-shortcut-size);
+    border: 0;
+    outline: none;
+    background: transparent;
+    opacity: 0.5;
+    pointer-events: auto;
+}
+#boardRenderingSettings .dynamic-setting-shortcut:is(:hover, :focus-visible, .is-dynamic) { opacity: 1; }
+#boardRenderingSettings .dynamic-setting-shortcut:hover { background: rgb(255 255 255 / 10%); }
+#boardRenderingSettings .dynamic-setting-shortcut:focus-visible { outline: 2px solid #7bb0ff; }
+#boardRenderingSettings .dynamic-setting-shortcut.is-overridden { color: #b6e0d9; }
+#boardRenderingSettings .dynamic-setting-live-value { right: 15px; }
+#boardRenderingSettings .dynamic-setting-live-value:popover-open {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+}
+#boardRenderingSettings .dynamic-setting-live-value[data-placement="below"]::after {
+    top: auto;
+    bottom: 100%;
+    border-top-color: transparent;
+    border-bottom-color: rgb(0 0 0 / 85%);
+}
+#boardRenderingSettings .unavailable .dynamic-setting-shortcut { pointer-events: auto; }
+#boardRenderingSettings .unavailable .dynamic-setting-shortcut,
+#boardRenderingSettings .unavailable .dynamic-setting-shortcut * { cursor: pointer !important; }
+#boardRenderingSettings .dynamic-setting-shortcut:focus-visible + .dynamic-setting-live-value { opacity: 1; visibility: visible; }
+#boardRenderingSettings .unavailable:has(.is-dynamic) { opacity: 1; }
+.engine-piece-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(150px * var(--server-font-scale, 1))), 1fr)); gap: 16px; margin-top: 24px; }
 .engine-piece-filters fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-.engine-piece-filters legend { margin-bottom: 12px; font-size: var(--server-small-text); color: #c3c3c3; }
-.engine-piece-filters label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; pointer-events: none; }
-.engine-piece-filters label > * { pointer-events: auto; }
+.engine-piece-filters legend { margin-bottom: 0; font-size: var(--server-small-text); color: #c3c3c3; }
+.engine-piece-filters label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.engine-piece-filters legend + label { margin-top: 6px; }
 .engine-piece-filters label span { min-width: 0; overflow-wrap: anywhere; }
 .engine-piece-filters input[type="checkbox"] { flex: 0 0 auto; }
 .engine-settings .engine-settings-text { align-items: stretch; flex-direction: column; gap: 8px; }
@@ -718,6 +766,10 @@ html.has-background .console-section :is(.input-area, .cmdInput) { background: r
 .engine-options-list:empty { display: none; }
 .engine-options-list .server-settings-row { margin-top: 12px; }
 
+body { --console-toolbar-button-count: calc(3 + var(--console-settings-button-count, 0)); }
+body:has(> #consoles-container > .console-section ~ .console-section) { --console-toolbar-button-count: calc(4 + var(--console-settings-button-count, 0)); }
+#consoleSettingsBtn { display: none; }
+#consoleLayoutToggle[hidden] { display: none; }
 #consoles-container {
     position: relative;
     isolation: isolate;
@@ -749,6 +801,7 @@ html.has-background .console-section :is(.input-area, .cmdInput) { background: r
 #consoles-container::after {
     content: "";
     position: sticky;
+    inset-inline-start: 0;
     inset-inline-end: 0;
     flex: 0 0 100%;
     height: 100%;
@@ -757,26 +810,45 @@ html.has-background .console-section :is(.input-area, .cmdInput) { background: r
     z-index: -1;
     background-image: var(--grain), linear-gradient(to bottom, rgb(20 20 20 / 75%), transparent 14%);
     background-size: var(--grain-size), 100% 100%;
-    background-repeat: repeat, no-repeat;
+    background-repeat: repeat, repeat, no-repeat;
 }
 .console-section {
     display: flex;
     flex-direction: column;
-    background: rgb(20 20 20 / 88%) url("../images/background-grain.png");
-    flex: 1 0 360px;
+    background: var(--grain) rgb(20 20 20 / 88%);
+    flex: 1 0 0px;
     min-width: 360px;
     min-height: 0;
 }
 .console-section + .console-section {
     border-inline-start: var(--server-divider);
 }
+.console-splitter + .console-section { border-inline-start: var(--server-divider); }
+#consoles-container.stacked { flex-direction: column; overflow-x: hidden; overflow-y: auto; }
+#consoles-container.stacked::before,
+#consoles-container.stacked::after { position: absolute; inset: 0; width: 100%; margin: 0; }
+#consoles-container.stacked > .console-section { min-width: 100%; min-height: 128px; }
+#consoles-container.stacked > .console-splitter + .console-section { border-inline-start: 0; border-top: var(--server-divider); }
+.console-splitter {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 0;
+    align-self: stretch;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+}
+.console-splitter::after { content: ""; position: absolute; inset-block: 0; left: -4px; width: 8px; }
+.console-splitter:is(:hover, :focus-visible)::after { background: rgb(255 255 255 / 18%); }
+.stacked > .console-splitter { cursor: row-resize; }
+.stacked > .console-splitter::after { inset-inline: 0; top: -4px; width: auto; height: 8px; }
 body.logs-only .console-section > .console-header,
 body.logs-only .console-section > .input-area {
     display: none;
 }
 .console-header {
     border-bottom: var(--server-divider);
-    background: #101010 var(--grain);
+    background: var(--grain) #101010;
     padding: 10px var(--server-edge);
     display: flex;
     gap: 4px;
@@ -827,7 +899,7 @@ body.logs-only .console-section > .input-area {
         pointer-events: auto;
     }
     body:not(.logs-only):not(.panels-collapsed):has(> #consoles-container > .console-section:only-child) .console-header {
-        padding-inline-end: calc(3 * var(--server-control-height) + 2 * 4px + 2 * var(--server-edge));
+        padding-inline-end: calc(var(--console-toolbar-button-count) * var(--server-control-height) + (var(--console-toolbar-button-count) - 1) * 4px + 2 * var(--server-edge));
     }
 }
 /* Logs only, or no consoles yet: the toolbar floats as a small frosted pill in the top corner. */
@@ -844,12 +916,12 @@ body:not(.panels-collapsed):is(.logs-only, :not(:has(> #consoles-container > .co
     position: absolute;
     top: 8px;
     inset-inline-end: calc(var(--server-edge) - 4px);
-    width: calc(3 * var(--server-control-height) + 2 * 4px + 8px);
+    width: calc(var(--console-toolbar-button-count) * var(--server-control-height) + (var(--console-toolbar-button-count) - 1) * 4px + 8px);
     height: calc(var(--server-control-height) + 8px);
     box-sizing: border-box;
     border: 1px solid rgb(255 255 255 / 9%);
     border-radius: 7px;
-    background: rgb(18 18 18 / 55%) var(--grain);
+    background: var(--grain) rgb(18 18 18 / 55%);
     background-size: var(--grain-size);
     box-shadow: 0 6px 18px rgb(0 0 0 / 25%);
     -webkit-backdrop-filter: blur(12px);
@@ -866,14 +938,10 @@ body:not(.panels-collapsed):is(.logs-only, :not(:has(> #consoles-container > .co
 body:not(.panels-collapsed):is(.logs-only, :not(:has(> #consoles-container > .console-section))) > #console-toolbar button:active { height: calc(var(--server-control-height) - 3px); }
 body:not(.panels-collapsed):is(.logs-only, :not(:has(> #consoles-container > .console-section))) > #console-toolbar #panelResizer { pointer-events: auto; }
 #alwaysOnTopToggle .bi, #panelsToggle .bi, .console-header .timeBtn .bi { -webkit-text-stroke: 0.03em currentColor; }
-.console-title-details { flex: none; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; margin-inline-end: 4px; }
-.console-title-details.hide-name { display: none; }
-.console-engine-name {
-    font-family: "Mona Sans", "IBM Plex Sans", "Rubik";
-    font-size: var(--server-heading-text);
-    color: #eee;
-}
 .log {
+    --scrollbar-track-background: transparent;
+    --scrollbar-thumb-background: rgb(255 255 255 / 18%);
+    --scrollbar-thumb-hover-background: rgb(255 255 255 / 32%);
     flex: 1;
     min-height: 0;
     overflow-y: auto !important;
@@ -882,9 +950,11 @@ body:not(.panels-collapsed):is(.logs-only, :not(:has(> #consoles-container > .co
     font-family: 'Cascadia Code', Consolas, monospace;
     font-size: calc(var(--log-font-size) * var(--server-font-scale, 1));
     line-height: 1.55;
-    background: #0f0f0f var(--grain);
+    background: var(--grain) #0f0f0f;
 }
 .log * { font-family: inherit; }
+.log::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.log::-webkit-scrollbar-corner { background: transparent; }
 .log .log-entry { min-width: 100%; }
 [dir="rtl"] .log, [dir="rtl"] .cmdInput { direction: ltr; text-align: left; }
 .log.no-wrap .log-entry { width: max-content; }
@@ -914,7 +984,7 @@ input[type="number"] { color-scheme: dark; }
 .console-section .logFilter:focus { background-color: rgb(255 255 255 / 12%); }
 .console-section .logFilter:focus-visible { outline: none; }
 .console-section .input-area, .console-section .cmdInput {
-    background: #0f0f0f var(--grain);
+    background: var(--grain) #0f0f0f;
     background-size: var(--grain-size);
 }
 .console-section .cmdInput { margin: 0; padding: 0.95em var(--server-edge); border: 0; border-radius: 0; transition: background-color 0.12s ease-out; }
@@ -947,10 +1017,6 @@ input[type="number"]:focus::-webkit-inner-spin-button { opacity: 1; }
 .type-system { color: #9b9b9b; }
 .type-savedConfig { color: #977bff; }
 .type-defaultStartCommand { color: #535353; }
-
-.console-engine-name {
-    overflow-wrap: anywhere;
-}
 
 .timestamp {
     color: #858585;
@@ -1001,6 +1067,20 @@ html:lang(ja) #acas-is-free-reminder > span { line-height: 1.15; }
 }
 @media (max-width: 500px) {
     #acas-is-free-reminder { display: none; }
+    body:is(.brand-hidden, .panels-collapsed) { --console-settings-button-count: 1; }
+    body.brand-hidden > #server-controls { display: none; }
+    body.brand-hidden:not(.logs-only):has(> #consoles-container > .console-section) > #console-toolbar {
+        justify-content: center;
+    }
+    body:is(.brand-hidden, .panels-collapsed) #consoleSettingsBtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--server-control-height);
+        height: var(--server-control-height);
+        padding: 0;
+    }
+    body.panels-collapsed > #console-toolbar { width: max-content; }
     .header-buttons-container {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -1161,7 +1241,7 @@ html:lang(ja) #acas-is-free-reminder > span { line-height: 1.15; }
     color: rgba(255, 255, 255, 0.75);
     gap: 5px;
 }
-.acas-fancy-button:hover {
+.acas-fancy-button:hover:not(.server-settings-row:has(label:hover) *, label:has(> :is(span, .dynamic-setting-title-row):hover) *) {
     transform: scale(1.05);
     cursor: pointer;
     color: #fff;
@@ -1177,7 +1257,7 @@ html:lang(ja) #acas-is-free-reminder > span { line-height: 1.15; }
 /* ACAS header and logo styles */
 #acas-header {
     padding: 15px var(--server-edge) 20px;
-    background-color: #101010;
+    background-color: var(--surface);
     background-image: var(--grain);
     min-height: 50px;
     display: flex;
@@ -1187,7 +1267,8 @@ html:lang(ja) #acas-is-free-reminder > span { line-height: 1.15; }
     z-index: 1000;
     position: sticky;
     top: 0;
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     border-bottom: var(--server-divider);
     overflow-y: clip;
     flex-shrink: 0;
@@ -1267,6 +1348,7 @@ html:lang(ja) #acas-logo-secondary:not(.has-whisper-font) {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+.engine-card.is-dragging { opacity: 0.55; cursor: grabbing; pointer-events: none; }
 .kill-engine-btn { flex-shrink: 0; padding: 0.4em 0.7em; font-size: var(--server-body-text); }
 button:disabled { cursor: default; opacity: 0.5; }
 .acas-fancy-button:disabled:hover { transform: none; }
@@ -1276,4 +1358,11 @@ body, #acas-header, #server-controls, #console-toolbar, .engine-library-heading,
 .console-section, .console-header, .log {
     background-size: var(--grain-size);
     background-repeat: repeat;
+}
+#server-terms, #engineSummary, #engine-drop-overlay, .engine-empty-state, .engine-options-list,
+.acas-fancy-button, .credits-entry pre, .language-dropdown-input .dropdown-list-container,
+.prompt-dialog button, .prompt-dialog textarea,
+.prompt-dialog input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), .console-section input {
+    background-image: var(--grain-soft);
+    background-size: var(--grain-size);
 }

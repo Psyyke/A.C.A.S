@@ -1,11 +1,11 @@
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import Store from 'electron-store';
 import path from 'path';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, stat } from 'node:fs/promises';
 
 import { killAllEngines, killEngine, clearCache, addEngine, getSavedEngines, renderEngineGrid,
-	removeEngine, renameEngine, sendManualUciToEngine } from './engine.js';
+	removeEngine, renameEngine, reorderEngines, sendManualUciToEngine } from './engine.js';
 import { startLocalWSS, stopLocalWSS, sendEnginesList, getServerPort, setServerPort, localAIHost, localAISetup } from './server.js';
 import { normalizeAISettings, AI_DEFAULTS } from './nativeAI.js';
 import { probeEngine } from './engineProbe.js';
@@ -77,11 +77,17 @@ app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
 app.commandLine.appendSwitch('disable-renderer-backgrounding');
 
 function createWindow() {
+	const savedState = store.get('windowState');
+	const validState = savedState && [savedState.width, savedState.height]
+		.every(value => Number.isSafeInteger(value) && value > 0)
+		&& typeof savedState.maximized === 'boolean';
+	if(savedState !== undefined && !validState)
+		console.warn('Ignoring invalid saved server window size.');
 	const win = new BrowserWindow({
 		show: false,
-		title: `Advanced Chess Assistance Server v${app.getVersion().split('.').slice(0, 2).join('.')}`,
-		width: 735,
-		height: 800,
+		title: `Advanced Chess Assistance Server v${app.getVersion()}`,
+		width: validState ? savedState.width : 735,
+		height: validState ? savedState.height : 800,
 		backgroundColor: '#161616',
 		icon: path.join(__dirname, '..', 'ui', process.platform === 'win32' ? 'favicon.ico' : 'images/icon.png'),
 		webPreferences: {
@@ -91,6 +97,11 @@ function createWindow() {
 			sandbox: false
 		}
 	});
+	win.on('close', () => {
+		const { width, height } = win.getNormalBounds();
+		try { store.set('windowState', { width, height, maximized: win.isMaximized() }); }
+		catch(error) { console.error('Could not save server window size:', error); }
+	});
 	const startupTimeout = setTimeout(() => {
 		if(win.isDestroyed()) return;
 		console.error('The server window did not finish loading within 10 seconds.');
@@ -99,7 +110,10 @@ function createWindow() {
 	win.once('closed', () => clearTimeout(startupTimeout));
 	win.once('server-ui-ready', () => {
 		clearTimeout(startupTimeout);
-		if(!win.isDestroyed()) win.show();
+		if(!win.isDestroyed()) {
+			if(validState && savedState.maximized) win.maximize();
+			win.show();
+		}
 	});
 	win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 	win.webContents.on('will-navigate', (event, targetUrl) => {
@@ -283,10 +297,40 @@ app.whenReady().then(() => {
 	};
 	handleTrustedIpc('getIndependentEngine', () => independentRunner.selectedEngineId());
 	handleTrustedIpc('selectIndependentEngine', (_event, engineId) => independentRunner.selectEngine(engineIdArg(engineId)));
-	handleTrustedIpc('getIndependentSettings', (_event, engineId) => independentRunner.settings(engineIdArg(engineId)));
+	handleTrustedIpc('getIndependentSettings', (_event, engineId) => independentRunner.savedSettings(engineIdArg(engineId)));
+	handleTrustedIpc('getIndependentDynamicState', (_event, engineId) => independentRunner.dynamicState(engineIdArg(engineId)));
+	handleTrustedIpc('setIndependentDynamicCurve', (_event, engineId, key, curve) =>
+		independentRunner.saveDynamicCurve(engineIdArg(engineId), key, curve));
+	handleTrustedIpc('getIndependentDynamicAssets', () => ({
+		root: pathToFileURL((app.isPackaged ? path.join(process.resourcesPath, 'acas')
+			: path.resolve(__dirname, '..', '..')) + path.sep).href,
+		core: new URL('../../userscript-components/DynamicSettings.js', import.meta.url).href
+	}));
 	handleTrustedIpc('setIndependentSettings', (_event, engineId, settings) =>
 		independentRunner.saveSettings(engineIdArg(engineId), settings));
 	handleTrustedIpc('resetIndependentSettings', (_event, engineId) => independentRunner.resetSettings(engineIdArg(engineId)));
+	handleTrustedIpc('exportIndependentConfig', async (_event, engineId) => {
+		engineIdArg(engineId);
+		const result = await dialog.showSaveDialog(mainWindow, {
+			defaultPath: `acas-${engineId.slice(0, 12)}.json`,
+			filters: [{ name: 'A.C.A.S engine config', extensions: ['json'] }]
+		});
+		if(result.canceled) return false;
+		const config = await independentRunner.exportConfig(engineId);
+		await writeFile(result.filePath, JSON.stringify(config, null, 2) + '\n', 'utf8');
+		return true;
+	});
+	handleTrustedIpc('importIndependentConfig', async (_event, engineId) => {
+		engineIdArg(engineId);
+		const result = await dialog.showOpenDialog(mainWindow, {
+			properties: ['openFile'], filters: [{ name: 'A.C.A.S engine config', extensions: ['json'] }]
+		});
+		if(result.canceled) return null;
+		const file = result.filePaths[0];
+		if((await stat(file)).size > 2 * 1024 * 1024) throw new Error('Config exceeds the 2 MB limit.');
+		const config = JSON.parse(await readFile(file, 'utf8'));
+		return independentRunner.importConfig(engineId, config);
+	});
 	handleTrustedIpc('testIndependentWebhook', (_event, engineId) => independentRunner.testWebhook(engineIdArg(engineId)));
 	handleTrustedIpc('getIndependentTranslations', async (_event, language) => {
 		if(typeof language !== 'string' || !/^[a-z]{2,4}$/.test(language)) throw new Error('Invalid language.');
@@ -397,6 +441,9 @@ app.whenReady().then(() => {
 
 	handleTrustedIpc('renameEngine',
 		async (event, enginePath, title) => renameEngine(enginePath, title));
+
+	handleTrustedIpc('reorderEngines',
+		async (_event, paths) => reorderEngines(paths));
 	
 	handleTrustedIpc('pickFile', async (_event, title, filesLabel) => {
 		if(title !== undefined && (typeof title !== 'string' || !title.trim() || title.length > 256)) throw new Error('Invalid file picker title.');

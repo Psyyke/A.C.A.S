@@ -18,8 +18,9 @@ for(const platform of ['win32', 'darwin', 'linux']) {
             .replace(/^import[\s\S]*?;\r?\n/gm, '').replace('export let mainWindow', 'let mainWindow');
         const events = new Map(), handlers = new Map(), windows = [];
         const values = new Map(initialGpu === undefined ? [] : [['hardwareAcceleration', initialGpu], ['overlayDither', false]]);
+        values.set('termsAccepted', true);
         let quitCount = 0, serverStarts = 0, softwareRendering = false, picker;
-        const dither = [];
+        const dither = [], warnings = [];
         const app = {
             commandLine: { appendSwitch() {}, hasSwitch: () => false }, getVersion: () => 'test',
             disableHardwareAcceleration: () => { softwareRendering = true; },
@@ -45,6 +46,11 @@ for(const platform of ['win32', 'darwin', 'linux']) {
             }
             loadFile(file) { this.file = file; }
             setMenu() {}
+            getNormalBounds() { return this.normalBounds ?? { width: this.options.width, height: this.options.height }; }
+            isMaximized() { return this.maximized === true; }
+            isDestroyed() { return false; }
+            maximize() { this.maximized = true; }
+            show() { this.shown = true; }
             on(event, callback) { (this.listeners[event] ||= []).push(callback); }
             once(event, callback) { this.on(event, callback); }
             closed() { for(const callback of this.listeners.closed || []) callback(); }
@@ -52,7 +58,7 @@ for(const platform of ['win32', 'darwin', 'linux']) {
         }
         const nativePath = platform === 'win32' ? path.win32 : path.posix;
         const entry = platform === 'win32' ? 'C:\\repo\\appServer\\backend\\main.js' : '/repo/appServer/backend/main.js';
-        runInNewContext(source.replace('import.meta.url', '"entry"'), {
+        runInNewContext(source.replaceAll('import.meta.url', '"entry"'), {
             app, BrowserWindow: FakeWindow, Store: class {
                 get(key, fallback) { return values.has(key) ? values.get(key) : fallback; }
                 set(key, value) { values.set(key, value); }
@@ -61,12 +67,14 @@ for(const platform of ['win32', 'darwin', 'linux']) {
             ipcMain: { handle: (name, callback) => handlers.set(name, callback) },
             dialog: { showOpenDialog: async (window, options) => { picker = options; return { canceled: true }; } },
             localAISetup: { on() {}, configure: async () => {} }, AI_DEFAULTS: {}, normalizeAISettings: value => value,
-            startLocalWSS: () => serverStarts++, renderEngineGrid() {}, console: { log() {} },
+            startLocalWSS: () => serverStarts++, renderEngineGrid() {}, console: { log() {}, warn: message => warnings.push(message) },
             setTimeout: () => 0, clearTimeout() {},
             setOverlayDither: enabled => dither.push(enabled)
         });
         assert.equal(windows[0].file, nativePath.join(nativePath.dirname(entry), '..', 'ui', 'index.html'));
         assert.equal(nativePath.isAbsolute(windows[0].file), true);
+        assert.equal(windows[0].options.width, 735);
+        assert.equal(windows[0].options.height, 800);
         windows[0].loaded();
         const sender = windows[0].webContents;
         const senderFrame = sender.mainFrame;
@@ -96,7 +104,17 @@ for(const platform of ['win32', 'darwin', 'linux']) {
         await handlers.get('pickAIFile')(event, 'modelPath', 'Malli');
         assert.equal(picker.title, 'Malli');
         assert.deepEqual(Array.from(picker.filters[0].extensions), ['gguf']);
+        windows[0].normalBounds = { width: 480, height: 640 };
+        windows[0].maximized = true;
+        for(const callback of windows[0].listeners.close) callback();
+        assert.deepEqual(JSON.parse(JSON.stringify(values.get('windowState'))), { width: 480, height: 640, maximized: true });
         events.get('activate')();
+        assert.equal(windows[1].options.width, 480);
+        assert.equal(windows[1].options.height, 640);
+        assert.notEqual(windows[1].maximized, true, 'restoring must wait for the UI to be ready');
+        for(const callback of windows[1].listeners['server-ui-ready']) callback();
+        assert.equal(windows[1].maximized, true);
+        assert.equal(windows[1].shown, true);
         windows[1].loaded();
         assert.equal(serverStarts, 2, 'reopened windows must resynchronize server state');
         events.get('window-all-closed')();
@@ -104,6 +122,11 @@ for(const platform of ['win32', 'darwin', 'linux']) {
         windows[1].closed();
         assert.equal(quitCount, platform === 'darwin' ? 0 : 2,
             'Closing the main window quits even while auxiliary windows remain');
+        values.set('windowState', { width: -480, height: 640, maximized: false });
+        events.get('activate')();
+        assert.equal(windows[2].options.width, 735);
+        assert.equal(windows[2].options.height, 800);
+        assert.deepEqual(warnings, ['Ignoring invalid saved server window size.']);
     });
   }
 }
@@ -121,7 +144,7 @@ test('GPU acceleration persists and takes effect only after restarting the serve
     await new Promise(resolve => probe.close(resolve));
     const userData = path.join(directory, 'user-data');
     await mkdir(userData);
-    await writeFile(path.join(userData, 'config.json'), JSON.stringify({ serverPort: port }));
+    await writeFile(path.join(userData, 'config.json'), JSON.stringify({ serverPort: port, termsAccepted: true }));
     const entry = path.join(directory, 'main.mjs');
     await writeFile(entry, `import { app } from 'electron';
         app.setPath('userData', ${JSON.stringify(userData)});
@@ -174,7 +197,7 @@ test('native Calculation Server starts, serves WebSocket commands, and pins its 
         await new Promise(resolve => probe.close(resolve));
         const userData = path.join(directory, 'user-data');
         await mkdir(userData);
-        await writeFile(path.join(userData, 'config.json'), JSON.stringify({ serverPort: port }));
+        await writeFile(path.join(userData, 'config.json'), JSON.stringify({ serverPort: port, termsAccepted: true }));
         const entry = path.join(directory, 'main.mjs');
         await writeFile(entry, `import { app } from 'electron';
             app.setPath('userData', ${JSON.stringify(userData)});

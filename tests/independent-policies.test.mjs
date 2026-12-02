@@ -3,14 +3,197 @@ import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { analysisPosition, normalizeEngineSettings } from '../appServer/backend/independentSettings.js';
 import { normalizeOverlay } from '../appServer/backend/screenOverlayProtocol.js';
+import { ScreenGame, CLASSES, expandPlacement } from '../app/assets/js/screenBoard/game.js';
 
 const hooks = registerHooks({ resolve(specifier, context, next) {
     if(specifier === 'electron') return { url: 'data:text/javascript,export const app = { isPackaged: false };', shortCircuit: true };
     return next(specifier, context);
 } });
-const { arrangeMoves, moveShapes, screenRoots } = await import('../appServer/backend/independentPicks.js');
+const { arrangeMoves, moveShapes, screenRoots, evaluationBar, confirmedGameResult, recoverScreenMove, screenEnginePosition } = await import('../appServer/backend/independentPicks.js');
+const { Chess } = await import('../app/assets/engines/libraries/chessjs/chess.js');
 hooks.deregister();
 const start = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+test('native history commands replay verified moves, repetitions and special moves without inventing gaps', t => {
+    const warnings = [];
+    t.mock.method(console, 'warn', (...args) => warnings.push(args));
+    for(const [initial, moves] of [
+        [start, ['Nf3', 'Nf6', 'Ng1', 'Ng8', 'Nf3', 'Nf6', 'Ng1', 'Ng8']],
+        [start, ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nf6', 'O-O']],
+        [start, ['e4', 'a6', 'e5', 'd5', 'exd6']],
+        ['7k/P7/8/8/8/8/8/7K w - - 0 42', ['a8=N']]
+    ]) {
+        const board = new Chess(initial), history = [[board.fen()]], codes = [];
+        for(const san of moves) {
+            const move = board.move(san);
+            codes.push(move.from + move.to + (move.promotion || ''));
+            history.push([board.fen(), move.from, move.to, move.promotion || null, null]);
+        }
+        const fen = board.fen(), state = [1, 0, 'w', 'w', board.turn(), fen, history];
+        assert.equal(screenEnginePosition(state, fen, 'chess', true), `position fen ${initial} moves ${codes.join(' ')}`);
+        assert.equal(screenEnginePosition(state, fen, 'chess', false), `position fen ${fen}`);
+        assert.equal(screenEnginePosition(state, fen, 'chess960', true), `position fen ${fen}`);
+        const changedTurn = fen.replace(` ${board.turn()} `, board.turn() === 'w' ? ' b ' : ' w ');
+        assert.equal(screenEnginePosition(state, changedTurn, 'chess', true), `position fen ${changedTurn}`);
+        const broken = structuredClone(state);
+        broken[6].splice(1, 1);
+        assert.equal(screenEnginePosition(broken, fen, 'chess', true), `position fen ${fen}`);
+        const incomplete = structuredClone(state);
+        incomplete[6].at(-1)[6] = true;
+        assert.equal(screenEnginePosition(incomplete, fen, 'chess', true), `position fen ${fen}`);
+    }
+    assert.ok(warnings.length >= 4, 'unusable history must be reported rather than silently discarded');
+});
+
+test('reader resyncs recover only legal single moves and their clocks, including castles and promotions', () => {
+    const state = (fen, turn = fen.split(' ')[1]) => [1, 0, 'w', 'w', turn, fen, [[fen]]];
+    const resetClock = fen => fen.replace(/\d+$/, '1');
+    const board = new Chess(start);
+    board.move('e4');
+    const black = board.fen();
+    for(const [base, code] of [
+        [start, 'e4'], [black, 'e5'],
+        ['r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 7', 'O-O'],
+        ['7k/P7/8/8/8/8/8/7K w - - 0 42', 'a8=Q']
+    ]) {
+        const chess = new Chess(base);
+        const move = chess.move(code);
+        const observed = state(resetClock(chess.fen()));
+        const recovered = recoverScreenMove(state(base), observed, 'chess');
+        assert.equal(recovered.fen, chess.fen());
+        assert.equal(recovered.from + recovered.to, move.from + move.to);
+        assert.equal(recovered.promotion, move.promotion || null);
+        observed[4] = chess.turn() === 'w' ? 'b' : 'w';
+        assert.equal(recoverScreenMove(state(base), observed, 'chess'), null, 'a proven conflicting turn rejects the match');
+    }
+    board.move('e5');
+    const guessed = black.replace(' b ', ' w ');
+    assert.equal(recoverScreenMove(state(guessed, null), state(resetClock(board.fen()), null), 'chess', false).fen,
+        board.fen(), 'an unknown previous turn can be proved by the move');
+    assert.equal(recoverScreenMove(state(start), state(board.fen()), 'chess'), null,
+        'do not invent a single move for a multi-move seek or unrelated diagram');
+    const wide = '5k4/10/10/10/10/10/10/A4K4 w - - 0 7';
+    const next = '5k4/10/10/10/10/1A8/10/5K4 b - - 1 7';
+    assert.equal(recoverScreenMove(state(wide), state(resetClock(next), null), 'capablanca').fen, next);
+});
+
+test('result detection requires observed legal checkmate, never an advantage, seek or incomplete history', () => {
+    const positions = (fen, moves) => {
+        const board = new Chess(fen), history = [[board.fen(), null, null, null, null]];
+        const state = () => [1, history.length, 'w', 'w', board.turn(), board.fen(), history.map(entry => [...entry])];
+        const states = [state()];
+        for(const code of moves) {
+            const move = board.move(code);
+            assert.ok(move);
+            history.push([board.fen(), move.from, move.to, move.promotion || null, null]);
+            states.push(state());
+        }
+        return states;
+    };
+    const game = positions(start, ['f3', 'e5', 'g4', 'Qh4#']), before = game[3], mate = game[4];
+    assert.equal(confirmedGameResult(before, mate, 'move', 'w'), 'loss');
+    assert.equal(confirmedGameResult(before, mate, 'move', 'b'), 'win');
+    assert.equal(confirmedGameResult(game[2], mate, 'move', 'w'), 'loss', 'missed frames can contain proved moves');
+    assert.equal(confirmedGameResult(game[2], before, 'move', 'w'), null, 'an advantage is not a result');
+    for(const event of ['new', 'resync', 'rewind', 'resume'])
+        assert.equal(confirmedGameResult(before, mate, event, 'w'), null);
+    for(const change of [
+        state => { state[4] = null; },
+        state => { state[2] = 'b'; },
+        state => { state[6] = []; },
+        state => { state[6].at(-1)[1] = 'a8'; },
+        state => { state[6].at(-1)[6] = true; },
+        state => { state[6][0][0] = before[5]; }
+    ]) {
+        const unproven = structuredClone(mate);
+        change(unproven);
+        assert.equal(confirmedGameResult(before, unproven, 'move', 'w'), null);
+    }
+    assert.equal(confirmedGameResult(null, mate, 'move', 'w'), null, 'a fresh mate diagram is not a played result');
+    const stalemate = positions('7k/8/5KQ1/8/8/8/8/8 w - - 0 1', ['Qf7']);
+    assert.equal(new Chess(stalemate[1][5]).in_stalemate(), true);
+    assert.equal(confirmedGameResult(...stalemate, 'move', 'w'), null);
+    const promotion = positions('7k/5P2/6K1/8/8/8/8/8 w - - 0 1', ['f8=Q#']);
+    assert.equal(confirmedGameResult(...promotion, 'move', 'w'), 'win');
+});
+
+test('real screen-game histories produce the correct outcome on either board orientation', () => {
+    for(const flipped of [false, true]) {
+        let now = 1000;
+        const reader = new ScreenGame({ now: () => now }), board = new Chess();
+        const read = () => {
+            const squares = expandPlacement(board.fen().split(' ')[0], 8, 8);
+            if(flipped) squares.reverse();
+            const probs = new Float32Array(64 * CLASSES.length).fill(0.03 / (CLASSES.length - 1));
+            for(const [i, piece] of squares.entries())
+                probs[i * CLASSES.length + CLASSES.indexOf(piece === '.' ? 'empty' : piece)] = 0.97;
+            return probs;
+        };
+        assert.equal(reader.observe(read()).type, 'new');
+        for(const code of ['f3', 'e5', 'g4', 'Qh4#']) {
+            const previous = reader.state;
+            board.move(code);
+            now += 1000;
+            const observed = reader.observe(read());
+            assert.equal(observed.type, 'move');
+            assert.equal(confirmedGameResult(previous, reader.state, observed.type, reader.bottom),
+                code === 'Qh4#' ? flipped ? 'win' : 'loss' : null);
+        }
+    }
+});
+
+test('rendering opacity validates independently of arrow opacity and preserves existing defaults', () => {
+    assert.equal(normalizeEngineSettings({ opacity: 35 }).renderingOpacity, 100);
+    for(const renderingOpacity of [1, 40, 100]) {
+        const settings = normalizeEngineSettings({ opacity: 35, renderingOpacity });
+        assert.equal(settings.renderingOpacity, renderingOpacity);
+        assert.equal(settings.opacity, 35);
+    }
+    for(const renderingOpacity of [0, 101, 2.5, '40', NaN])
+        assert.equal(normalizeEngineSettings({ renderingOpacity }).renderingOpacity, 100);
+});
+
+test('zero arrow opacity produces no move shapes while positive opacity still draws hints', () => {
+    const moves = [{ code: 'e2e4', kind: 'best', detail: 'full' }];
+    const settings = normalizeEngineSettings({ opacity: 0 });
+    assert.equal(settings.opacity, 0);
+    for(const moveAsFilledSquares of [false, true]) {
+        for(const detail of ['full', 'piece', 'destination']) {
+            const hints = [{ ...moves[0], detail }];
+            assert.deepEqual(moveShapes(hints, { ...settings, moveAsFilledSquares }), []);
+            assert.ok(moveShapes(hints, { ...settings, opacity: 1, moveAsFilledSquares }).length > 0);
+        }
+    }
+    assert.equal(settings.renderingOpacity, 100);
+    assert.equal(normalizeEngineSettings({ opacity: -1 }).opacity, 50);
+});
+
+test('evaluation bars convert centipawns and mate from analyzed-side scores to White', () => {
+    assert.equal(normalizeEngineSettings().evalBarSide, 'left');
+    for(const side of ['left', 'right', 'top', 'bottom'])
+        assert.equal(normalizeEngineSettings({ evalBarSide: side }).evalBarSide, side);
+    assert.equal(normalizeEngineSettings({ evalBarSide: 'outside' }).evalBarSide, 'left');
+    assert.equal(evaluationBar({ cp: 0 }, start, 40).whiteShare, 0.5);
+    assert.equal(evaluationBar({ cp: 0 }, start, 40).opacity, 0.4);
+    assert.ok(evaluationBar({ cp: 200 }, start, 100).whiteShare > 0.5);
+    assert.ok(evaluationBar({ cp: 200 }, start.replace(' w ', ' b '), 100).whiteShare < 0.5);
+    for(const [mate, color, expected] of [[3, 'w', 1], [-3, 'w', 0], [3, 'b', 0], [0, 'b', 1]]) {
+        assert.equal(evaluationBar({ mate }, start.replace(' w ', ` ${color} `), 100).whiteShare, expected);
+    }
+    for(const score of [null, { cp: null, mate: null }, { cp: NaN }, { cp: Infinity }])
+        assert.equal(evaluationBar(score, start, 100), null);
+});
+
+test('raw engine output settings accept only supported sides and remain opt-in', () => {
+    assert.equal(normalizeEngineSettings().renderRawEngineOutput, false);
+    for(const side of ['left', 'bottom', 'right']) {
+        const settings = normalizeEngineSettings({ renderRawEngineOutput: true, rawEngineOutputSide: side });
+        assert.equal(settings.renderRawEngineOutput, true);
+        assert.equal(settings.rawEngineOutputSide, side);
+    }
+    for(const side of ['top', '', null, 1])
+        assert.equal(normalizeEngineSettings({ rawEngineOutputSide: side }).rawEngineOutputSide, 'bottom');
+});
 
 test('turn policies select either color, filter the observed turn first, and discard foreign en passant', () => {
     const state = [1, 0, 'w', 'b', 'b', start.replace(' w ', ' b ').replace(' - ', ' e3 ')];

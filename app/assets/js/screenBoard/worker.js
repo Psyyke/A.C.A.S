@@ -30,7 +30,7 @@ function handle(source, pulled = false) {
     const started = performance.now();
     try {
         const duplicate = pulled && Number.isFinite(source.timestamp) && source.timestamp === lastPullStamp
-            && started - lastPullReadAt < 250;
+            && started - lastPullReadAt < 250 && started < reader.huntAt;
         if(duplicate) reader.idle();
         else {
             reader.frame(pixels.frame(source));
@@ -83,7 +83,7 @@ onmessage = ({ data }) => {
     try {
         if(data.type === 'init') {
             const classifier = new SquareClassifier(data.meta, data.weights);
-            reader = new ScreenReader(classifier, { emit: message => {
+            reader = new ScreenReader(classifier, { thorough: true, emit: message => {
                 if(message.type === 'state') {
                     stateDims = `${message.cols}x${message.rows}`;
                     lastGeometryAt = -Infinity;
@@ -104,15 +104,16 @@ onmessage = ({ data }) => {
                     lastGeometryAt = performance.now();
                 }
             } });
-            // Pull mode asks the page for every frame. Stream mode only asks when the stream
-            // has gone quiet, which covers frames that arrived before it was attached.
+            // A quiet stream must not postpone a due hunt or leave a false candidate locked.
             setInterval(() => {
                 if(stopped || busy) return;
-                if(data.pull || performance.now() - lastStreamAt > STREAM_QUIET_MS) {
-                    lastStreamAt = data.pull ? 0 : performance.now();
+                const now = performance.now();
+                if(data.pull || now >= reader.huntAt || now - lastStreamAt > STREAM_QUIET_MS
+                    || reader.lock && reader.needsState && now - reader.lastFrameAt >= 250) {
+                    lastStreamAt = data.pull ? 0 : now;
                     postMessage({ type: 'pull', streamRevision });
                 }
-            }, data.pull ? 16 : 100);
+            }, 16);
             postMessage({ type: 'ready' });
         } else if(data.type === 'stream') {
             pump(data.readable).catch(error => postMessage({ type: 'error', message: error.message }));

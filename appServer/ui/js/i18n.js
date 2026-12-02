@@ -2900,7 +2900,7 @@
         Object.assign(catalog, { credits, creditsSearch, creditsLibraries, creditsFonts, creditsAI, creditsSource,
             creditsTerms, creditsChromium, creditsEmpty, creditsLoadError });
     }
-    const independentConfigKeys = ['renderOnExternalSite', 'renderSquareAsDots', 'renderSquarePlayer',
+    const independentConfigKeys = ['renderSquareAsDots', 'renderSquarePlayer',
         'renderSquareEnemy', 'renderSquareContested', 'renderSquareSafe', 'enableEveryPieceEvals',
         'renderPiecePlayerCapture', 'renderPieceEnemyCapture', 'renderPieceLongRange', 'renderPieceLongRangeStraight',
         'renderKnightVision', 'renderVisionSide', 'suggestPawn', 'suggestKnight', 'suggestBishop', 'suggestRook',
@@ -2967,6 +2967,242 @@
     };
     const webhookKeys = ['webhookAvatar', 'webhookInterval', 'webhookTest', 'webhookTestSuccess',
         'webhookTestError', 'webhookIncludeBoardText', 'webhookBoardPrivacy'];
+    const renderingOpacityLabels = {
+        en: 'Rendering opacity', fi: 'Piirrosten peittävyys', es: 'Opacidad del renderizado',
+        fr: 'Opacité du rendu', de: 'Deckkraft der Darstellung', pt: 'Opacidade da renderização',
+        it: 'Opacità del rendering', nl: 'Dekking van de weergave', se: 'Ritningarnas opacitet',
+        id: 'Opasitas gambar', cn: '绘制不透明度', jp: '描画の不透明度', ru: 'Непрозрачность отрисовки',
+        kr: '렌더링 불투명도', tr: 'Çizim opaklığı', pl: 'Krycie rysowania',
+        ua: 'Непрозорість відображення', vn: 'Độ mờ của lớp vẽ', ro: 'Opacitatea desenelor',
+        cz: 'Krytí vykreslování', arab: 'عتامة الرسم', in: 'चित्रण की अपारदर्शिता',
+        hr: 'Neprozirnost prikaza', sk: 'Krytie vykresľovania', ph: 'Opacity ng pagguhit',
+        bd: 'অঙ্কনের অস্বচ্ছতা', ir: 'تیرگی ترسیم', il: 'אטימות הציור', rs: 'Непрозирност приказа',
+        bg: 'Непрозрачност на изчертаването', gr: 'Αδιαφάνεια σχεδίασης', hu: 'Rajzok átlátszatlansága',
+        th: 'ความทึบของภาพวาด', ee: 'Jooniste läbipaistmatus', uz: 'Chizmalar shaffofmasligi',
+        az: 'Çizim qeyri-şəffaflığı', kz: 'Сызбалардың мөлдір еместігі', mn: 'Дүрслэлийн битүүмжлэл',
+        ta: 'வரைதலின் ஒளிபுகாமை', ge: 'ნახატის გაუმჭვირვალობა', am: 'Գծագրի անթափանցիկություն',
+        lk: 'ඇඳීමේ පාරාන්ධතාව'
+    };
+    const evalBarSideLabels = {
+        en: ['Evaluation bar side', 'Right', 'Left', 'Top', 'Bottom'],
+        fi: ['Arviopalkin sijainti', 'Oikea', 'Vasen', 'Yläreuna', 'Alareuna'],
+        es: ['Lado de la barra de evaluación', 'Derecha', 'Izquierda', 'Arriba', 'Abajo'],
+        fr: ["Côté de la barre d'évaluation", 'Droite', 'Gauche', 'Haut', 'Bas'],
+        de: ['Position der Bewertungsleiste', 'Rechts', 'Links', 'Oben', 'Unten'],
+        pt: ['Lado da barra de avaliação', 'Direita', 'Esquerda', 'Cima', 'Baixo'],
+        it: ['Lato della barra di valutazione', 'Destra', 'Sinistra', 'Alto', 'Basso'],
+        nl: ['Zijde van de evaluatiebalk', 'Rechts', 'Links', 'Boven', 'Onder'],
+        se: ['Utvärderingsstapelns sida', 'Höger', 'Vänster', 'Överst', 'Nederst'],
+        id: ['Sisi bilah evaluasi', 'Kanan', 'Kiri', 'Atas', 'Bawah'],
+        cn: ['评估条位置', '右侧', '左侧', '顶部', '底部'],
+        jp: ['評価バーの位置', '右', '左', '上', '下'],
+        ru: ['Сторона шкалы оценки', 'Справа', 'Слева', 'Сверху', 'Снизу'],
+        kr: ['평가 막대 위치', '오른쪽', '왼쪽', '위', '아래'],
+        tr: ['Değerlendirme çubuğu tarafı', 'Sağ', 'Sol', 'Üst', 'Alt'],
+        pl: ['Strona paska oceny', 'Prawa', 'Lewa', 'Góra', 'Dół'],
+        ua: ['Сторона шкали оцінки', 'Праворуч', 'Ліворуч', 'Зверху', 'Знизу'],
+        vn: ['Vị trí thanh đánh giá', 'Phải', 'Trái', 'Trên', 'Dưới'],
+        ro: ['Poziția barei de evaluare', 'Dreapta', 'Stânga', 'Sus', 'Jos'],
+        cz: ['Strana ukazatele hodnocení', 'Vpravo', 'Vlevo', 'Nahoře', 'Dole'],
+        arab: ['موضع شريط التقييم', 'اليمين', 'اليسار', 'الأعلى', 'الأسفل'],
+        in: ['मूल्यांकन पट्टी का स्थान', 'दायाँ', 'बायाँ', 'ऊपर', 'नीचे'],
+        hr: ['Strana trake procjene', 'Desno', 'Lijevo', 'Gore', 'Dolje'],
+        sk: ['Strana ukazovateľa hodnotenia', 'Vpravo', 'Vľavo', 'Hore', 'Dole'],
+        ph: ['Gilid ng evaluation bar', 'Kanan', 'Kaliwa', 'Itaas', 'Ibaba'],
+        bd: ['মূল্যায়ন বারের অবস্থান', 'ডান', 'বাম', 'উপরে', 'নিচে'],
+        ir: ['جای نوار ارزیابی', 'راست', 'چپ', 'بالا', 'پایین'],
+        il: ['מיקום סרגל ההערכה', 'ימין', 'שמאל', 'למעלה', 'למטה'],
+        rs: ['Страна траке процене', 'Десно', 'Лево', 'Горе', 'Доле'],
+        bg: ['Страна на лентата за оценка', 'Вдясно', 'Вляво', 'Горе', 'Долу'],
+        gr: ['Πλευρά γραμμής αξιολόγησης', 'Δεξιά', 'Αριστερά', 'Πάνω', 'Κάτω'],
+        hu: ['Értékelősáv oldala', 'Jobb', 'Bal', 'Fent', 'Lent'],
+        th: ['ตำแหน่งแถบประเมิน', 'ขวา', 'ซ้าย', 'บน', 'ล่าง'],
+        ee: ['Hinnanguriba asukoht', 'Paremal', 'Vasakul', 'Üleval', 'All'],
+        uz: ['Baholash paneli tomoni', "O'ng", 'Chap', 'Yuqori', 'Pastki'],
+        az: ['Qiymətləndirmə zolağının tərəfi', 'Sağ', 'Sol', 'Yuxarı', 'Aşağı'],
+        kz: ['Бағалау жолағының орны', 'Оң жақ', 'Сол жақ', 'Жоғары', 'Төмен'],
+        mn: ['Үнэлгээний зурвасын байрлал', 'Баруун', 'Зүүн', 'Дээд', 'Доод'],
+        ta: ['மதிப்பீட்டுப் பட்டையின் பக்கம்', 'வலது', 'இடது', 'மேல்', 'கீழ்'],
+        ge: ['შეფასების ზოლის მხარე', 'მარჯვნივ', 'მარცხნივ', 'ზემოთ', 'ქვემოთ'],
+        am: ['Գնահատման սանդղակի կողմը', 'Աջ', 'Ձախ', 'Վերև', 'Ներքև'],
+        lk: ['ඇගයීම් තීරුවේ පැත්ත', 'දකුණ', 'වම', 'ඉහළ', 'පහළ']
+    };
+    const rawOutputLabels = {
+        en: ['Raw engine output', 'Raw engine output side'],
+        fi: ['Moottorin raakatuloste', 'Raakatulosteen sijainti'],
+        es: ['Salida sin procesar del motor', 'Lado de la salida del motor'],
+        fr: ['Sortie brute du moteur', 'Côté de la sortie du moteur'],
+        de: ['Rohe Engine-Ausgabe', 'Position der Engine-Ausgabe'],
+        pt: ['Saída bruta do motor', 'Lado da saída do motor'],
+        it: ['Output grezzo del motore', "Lato dell'output del motore"],
+        nl: ['Ruwe engine-uitvoer', 'Zijde van de engine-uitvoer'],
+        se: ['Rå motorutdata', 'Sida för motorutdata'],
+        id: ['Keluaran mesin mentah', 'Sisi keluaran mesin'],
+        cn: ['引擎原始输出', '引擎输出位置'],
+        jp: ['エンジンの生出力', 'エンジン出力の位置'],
+        ru: ['Необработанный вывод движка', 'Сторона вывода движка'],
+        kr: ['엔진 원시 출력', '엔진 출력 위치'],
+        tr: ['Ham motor çıktısı', 'Motor çıktısı tarafı'],
+        pl: ['Surowe dane silnika', 'Strona danych silnika'],
+        ua: ['Необроблений вивід рушія', 'Сторона виводу рушія'],
+        vn: ['Đầu ra thô của động cơ', 'Vị trí đầu ra động cơ'],
+        ro: ['Ieșire brută a motorului', 'Poziția ieșirii motorului'],
+        cz: ['Nezpracovaný výstup enginu', 'Strana výstupu enginu'],
+        arab: ['مخرجات المحرك الخام', 'موضع مخرجات المحرك'],
+        in: ['इंजन का कच्चा आउटपुट', 'इंजन आउटपुट का स्थान'],
+        hr: ['Sirovi izlaz motora', 'Strana izlaza motora'],
+        sk: ['Nespracovaný výstup enginu', 'Strana výstupu enginu'],
+        ph: ['Raw na output ng engine', 'Gilid ng output ng engine'],
+        bd: ['ইঞ্জিনের কাঁচা আউটপুট', 'ইঞ্জিন আউটপুটের অবস্থান'],
+        ir: ['خروجی خام موتور', 'جای خروجی موتور'],
+        il: ['פלט מנוע גולמי', 'מיקום פלט המנוע'],
+        rs: ['Сирови излаз мотора', 'Страна излаза мотора'],
+        bg: ['Необработен изход на двигателя', 'Страна на изхода на двигателя'],
+        gr: ['Ακατέργαστη έξοδος μηχανής', 'Πλευρά εξόδου μηχανής'],
+        hu: ['Nyers motorüzenetek', 'Motorüzenetek oldala'],
+        th: ['ผลลัพธ์ดิบของเอนจิน', 'ตำแหน่งผลลัพธ์เอนจิน'],
+        ee: ['Mootori toorväljund', 'Mootori väljundi asukoht'],
+        uz: ['Dvigatelning xom chiqishi', 'Dvigatel chiqishi tomoni'],
+        az: ['Mühərrikin xam çıxışı', 'Mühərrik çıxışının tərəfi'],
+        kz: ['Қозғалтқыштың өңделмеген шығысы', 'Қозғалтқыш шығысының орны'],
+        mn: ['Хөдөлгүүрийн түүхий гаралт', 'Хөдөлгүүрийн гаралтын байрлал'],
+        ta: ['இயந்திரத்தின் மூல வெளியீடு', 'இயந்திர வெளியீட்டின் பக்கம்'],
+        ge: ['ძრავის დაუმუშავებელი გამოტანა', 'ძრავის გამოტანის მხარე'],
+        am: ['Շարժիչի չմշակված ելք', 'Շարժիչի ելքի կողմը'],
+        lk: ['එන්ජිමේ අමු ප්‍රතිදානය', 'එන්ජින් ප්‍රතිදාන පැත්ත']
+    };
+    const settingsMessageLabels = {
+        en: ['Send move history', 'Could not save engine settings.', 'Could not save your acceptance. Please try again.', 'Could not check your acceptance. Please try again.', 'Could not complete the action. Please try again.'],
+        fi: ['Lähetä siirtohistoria', 'Moottorin asetuksia ei voitu tallentaa.', 'Hyväksyntääsi ei voitu tallentaa. Yritä uudelleen.', 'Hyväksyntääsi ei voitu tarkistaa. Yritä uudelleen.', 'Toimintoa ei voitu suorittaa. Yritä uudelleen.'],
+        es: ['Enviar historial de jugadas', 'No se pudieron guardar los ajustes del motor.', 'No se pudo guardar tu aceptación. Inténtalo de nuevo.', 'No se pudo comprobar tu aceptación. Inténtalo de nuevo.', 'No se pudo completar la acción. Inténtalo de nuevo.'],
+        fr: ['Envoyer l’historique des coups', 'Impossible d’enregistrer les paramètres du moteur.', 'Impossible d’enregistrer votre acceptation. Réessayez.', 'Impossible de vérifier votre acceptation. Réessayez.', 'Impossible de terminer l’action. Réessayez.'],
+        de: ['Zugverlauf senden', 'Die Engine-Einstellungen konnten nicht gespeichert werden.', 'Deine Zustimmung konnte nicht gespeichert werden. Versuche es erneut.', 'Deine Zustimmung konnte nicht geprüft werden. Versuche es erneut.', 'Die Aktion konnte nicht abgeschlossen werden. Versuche es erneut.'],
+        pt: ['Enviar histórico de lances', 'Não foi possível salvar as configurações do motor.', 'Não foi possível salvar sua aceitação. Tente novamente.', 'Não foi possível verificar sua aceitação. Tente novamente.', 'Não foi possível concluir a ação. Tente novamente.'],
+        it: ['Invia cronologia delle mosse', 'Impossibile salvare le impostazioni del motore.', 'Impossibile salvare la tua accettazione. Riprova.', 'Impossibile verificare la tua accettazione. Riprova.', 'Impossibile completare l’azione. Riprova.'],
+        nl: ['Zetgeschiedenis verzenden', 'De engine-instellingen konden niet worden opgeslagen.', 'Je akkoord kon niet worden opgeslagen. Probeer het opnieuw.', 'Je akkoord kon niet worden gecontroleerd. Probeer het opnieuw.', 'De actie kon niet worden voltooid. Probeer het opnieuw.'],
+        se: ['Skicka draghistorik', 'Kunde inte spara motorinställningarna.', 'Kunde inte spara ditt godkännande. Försök igen.', 'Kunde inte kontrollera ditt godkännande. Försök igen.', 'Kunde inte slutföra åtgärden. Försök igen.'],
+        id: ['Kirim riwayat langkah', 'Tidak dapat menyimpan pengaturan mesin.', 'Tidak dapat menyimpan persetujuan Anda. Coba lagi.', 'Tidak dapat memeriksa persetujuan Anda. Coba lagi.', 'Tidak dapat menyelesaikan tindakan. Coba lagi.'],
+        cn: ['发送走棋历史', '无法保存引擎设置。', '无法保存您的同意记录。请重试。', '无法检查您的同意记录。请重试。', '无法完成操作。请重试。'],
+        jp: ['指し手の履歴を送信', 'エンジン設定を保存できませんでした。', '同意を保存できませんでした。もう一度お試しください。', '同意を確認できませんでした。もう一度お試しください。', '操作を完了できませんでした。もう一度お試しください。'],
+        ru: ['Отправлять историю ходов', 'Не удалось сохранить настройки движка.', 'Не удалось сохранить ваше согласие. Попробуйте ещё раз.', 'Не удалось проверить ваше согласие. Попробуйте ещё раз.', 'Не удалось выполнить действие. Попробуйте ещё раз.'],
+        kr: ['수 기록 보내기', '엔진 설정을 저장하지 못했습니다.', '동의 내용을 저장하지 못했습니다. 다시 시도하세요.', '동의 내용을 확인하지 못했습니다. 다시 시도하세요.', '작업을 완료하지 못했습니다. 다시 시도하세요.'],
+        tr: ['Hamle geçmişini gönder', 'Motor ayarları kaydedilemedi.', 'Onayınız kaydedilemedi. Tekrar deneyin.', 'Onayınız kontrol edilemedi. Tekrar deneyin.', 'İşlem tamamlanamadı. Tekrar deneyin.'],
+        pl: ['Wysyłaj historię ruchów', 'Nie udało się zapisać ustawień silnika.', 'Nie udało się zapisać Twojej zgody. Spróbuj ponownie.', 'Nie udało się sprawdzić Twojej zgody. Spróbuj ponownie.', 'Nie udało się ukończyć działania. Spróbuj ponownie.'],
+        ua: ['Надсилати історію ходів', 'Не вдалося зберегти налаштування рушія.', 'Не вдалося зберегти вашу згоду. Спробуйте ще раз.', 'Не вдалося перевірити вашу згоду. Спробуйте ще раз.', 'Не вдалося виконати дію. Спробуйте ще раз.'],
+        vn: ['Gửi lịch sử nước đi', 'Không thể lưu cài đặt động cơ.', 'Không thể lưu sự đồng ý của bạn. Vui lòng thử lại.', 'Không thể kiểm tra sự đồng ý của bạn. Vui lòng thử lại.', 'Không thể hoàn tất thao tác. Vui lòng thử lại.'],
+        ro: ['Trimite istoricul mutărilor', 'Nu s-au putut salva setările motorului.', 'Nu s-a putut salva acceptarea ta. Încearcă din nou.', 'Nu s-a putut verifica acceptarea ta. Încearcă din nou.', 'Nu s-a putut finaliza acțiunea. Încearcă din nou.'],
+        cz: ['Odesílat historii tahů', 'Nastavení enginu se nepodařilo uložit.', 'Váš souhlas se nepodařilo uložit. Zkuste to znovu.', 'Váš souhlas se nepodařilo ověřit. Zkuste to znovu.', 'Akci se nepodařilo dokončit. Zkuste to znovu.'],
+        arab: ['إرسال سجل النقلات', 'تعذر حفظ إعدادات المحرك.', 'تعذر حفظ موافقتك. حاول مرة أخرى.', 'تعذر التحقق من موافقتك. حاول مرة أخرى.', 'تعذر إكمال الإجراء. حاول مرة أخرى.'],
+        in: ['चालों का इतिहास भेजें', 'इंजन की सेटिंग सहेजी नहीं जा सकीं।', 'आपकी सहमति सहेजी नहीं जा सकी। फिर से कोशिश करें।', 'आपकी सहमति जाँची नहीं जा सकी। फिर से कोशिश करें।', 'कार्रवाई पूरी नहीं हो सकी। फिर से कोशिश करें।'],
+        hr: ['Šalji povijest poteza', 'Nije moguće spremiti postavke motora.', 'Nije moguće spremiti vaš pristanak. Pokušajte ponovno.', 'Nije moguće provjeriti vaš pristanak. Pokušajte ponovno.', 'Nije moguće dovršiti radnju. Pokušajte ponovno.'],
+        sk: ['Odosielať históriu ťahov', 'Nastavenia enginu sa nepodarilo uložiť.', 'Váš súhlas sa nepodarilo uložiť. Skúste to znova.', 'Váš súhlas sa nepodarilo overiť. Skúste to znova.', 'Akciu sa nepodarilo dokončiť. Skúste to znova.'],
+        ph: ['Ipadala ang kasaysayan ng mga tira', 'Hindi mai-save ang mga setting ng engine.', 'Hindi mai-save ang iyong pagsang-ayon. Subukan muli.', 'Hindi masuri ang iyong pagsang-ayon. Subukan muli.', 'Hindi makumpleto ang aksyon. Subukan muli.'],
+        bd: ['চালের ইতিহাস পাঠান', 'ইঞ্জিনের সেটিংস সংরক্ষণ করা যায়নি।', 'আপনার সম্মতি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।', 'আপনার সম্মতি যাচাই করা যায়নি। আবার চেষ্টা করুন।', 'কাজটি সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।'],
+        ir: ['ارسال تاریخچه حرکت‌ها', 'تنظیمات موتور ذخیره نشد.', 'موافقت شما ذخیره نشد. دوباره تلاش کنید.', 'موافقت شما بررسی نشد. دوباره تلاش کنید.', 'انجام این کار ممکن نشد. دوباره تلاش کنید.'],
+        il: ['שליחת היסטוריית מסעים', 'לא ניתן לשמור את הגדרות המנוע.', 'לא ניתן לשמור את הסכמתך. נסו שוב.', 'לא ניתן לבדוק את הסכמתך. נסו שוב.', 'לא ניתן להשלים את הפעולה. נסו שוב.'],
+        rs: ['Шаљи историју потеза', 'Није могуће сачувати подешавања мотора.', 'Није могуће сачувати вашу сагласност. Покушајте поново.', 'Није могуће проверити вашу сагласност. Покушајте поново.', 'Није могуће довршити радњу. Покушајте поново.'],
+        bg: ['Изпращане на историята на ходовете', 'Настройките на двигателя не можаха да бъдат запазени.', 'Съгласието ви не можа да бъде запазено. Опитайте отново.', 'Съгласието ви не можа да бъде проверено. Опитайте отново.', 'Действието не можа да бъде завършено. Опитайте отново.'],
+        gr: ['Αποστολή ιστορικού κινήσεων', 'Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων της μηχανής.', 'Δεν ήταν δυνατή η αποθήκευση της αποδοχής σας. Δοκιμάστε ξανά.', 'Δεν ήταν δυνατή η επαλήθευση της αποδοχής σας. Δοκιμάστε ξανά.', 'Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας. Δοκιμάστε ξανά.'],
+        hu: ['Lépéstörténet küldése', 'Nem sikerült menteni a motor beállításait.', 'Nem sikerült menteni az elfogadást. Próbáld újra.', 'Nem sikerült ellenőrizni az elfogadást. Próbáld újra.', 'Nem sikerült befejezni a műveletet. Próbáld újra.'],
+        th: ['ส่งประวัติการเดิน', 'ไม่สามารถบันทึกการตั้งค่าเอนจินได้', 'ไม่สามารถบันทึกการยอมรับของคุณได้ โปรดลองอีกครั้ง', 'ไม่สามารถตรวจสอบการยอมรับของคุณได้ โปรดลองอีกครั้ง', 'ไม่สามารถดำเนินการให้เสร็จได้ โปรดลองอีกครั้ง'],
+        ee: ['Saada käikude ajalugu', 'Mootori sätteid ei saanud salvestada.', 'Nõusolekut ei saanud salvestada. Proovi uuesti.', 'Nõusolekut ei saanud kontrollida. Proovi uuesti.', 'Toimingut ei saanud lõpule viia. Proovi uuesti.'],
+        uz: ['Yurishlar tarixini yuborish', 'Dvigatel sozlamalarini saqlab bo‘lmadi.', 'Roziligingizni saqlab bo‘lmadi. Qayta urinib ko‘ring.', 'Roziligingizni tekshirib bo‘lmadi. Qayta urinib ko‘ring.', 'Amalni yakunlab bo‘lmadi. Qayta urinib ko‘ring.'],
+        az: ['Gediş tarixçəsini göndər', 'Mühərrik parametrlərini saxlamaq mümkün olmadı.', 'Razılığınızı saxlamaq mümkün olmadı. Yenidən cəhd edin.', 'Razılığınızı yoxlamaq mümkün olmadı. Yenidən cəhd edin.', 'Əməliyyatı tamamlamaq mümkün olmadı. Yenidən cəhd edin.'],
+        kz: ['Жүрістер тарихын жіберу', 'Қозғалтқыш баптауларын сақтау мүмкін болмады.', 'Келісіміңізді сақтау мүмкін болмады. Қайталап көріңіз.', 'Келісіміңізді тексеру мүмкін болмады. Қайталап көріңіз.', 'Әрекетті аяқтау мүмкін болмады. Қайталап көріңіз.'],
+        mn: ['Нүүдлийн түүх илгээх', 'Хөдөлгүүрийн тохиргоог хадгалж чадсангүй.', 'Таны зөвшөөрлийг хадгалж чадсангүй. Дахин оролдоно уу.', 'Таны зөвшөөрлийг шалгаж чадсангүй. Дахин оролдоно уу.', 'Үйлдлийг дуусгаж чадсангүй. Дахин оролдоно уу.'],
+        ta: ['நகர்வு வரலாற்றை அனுப்பு', 'இயந்திர அமைப்புகளைச் சேமிக்க முடியவில்லை.', 'உங்கள் ஒப்புதலைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.', 'உங்கள் ஒப்புதலைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயலவும்.', 'செயலை முடிக்க முடியவில்லை. மீண்டும் முயலவும்.'],
+        ge: ['სვლების ისტორიის გაგზავნა', 'ძრავის პარამეტრების შენახვა ვერ მოხერხდა.', 'თქვენი თანხმობის შენახვა ვერ მოხერხდა. სცადეთ ხელახლა.', 'თქვენი თანხმობის შემოწმება ვერ მოხერხდა. სცადეთ ხელახლა.', 'მოქმედების დასრულება ვერ მოხერხდა. სცადეთ ხელახლა.'],
+        am: ['Ուղարկել քայլերի պատմությունը', 'Չհաջողվեց պահպանել շարժիչի կարգավորումները։', 'Չհաջողվեց պահպանել ձեր համաձայնությունը։ Փորձեք կրկին։', 'Չհաջողվեց ստուգել ձեր համաձայնությունը։ Փորձեք կրկին։', 'Չհաջողվեց ավարտել գործողությունը։ Փորձեք կրկին։'],
+        lk: ['ඇදීම් ඉතිහාසය යවන්න', 'එන්ජින් සැකසුම් සුරැකීමට නොහැකි විය.', 'ඔබේ එකඟතාව සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.', 'ඔබේ එකඟතාව පරීක්ෂා කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.', 'ක්‍රියාව සම්පූර්ණ කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.']
+    };
+    const renderingEnabledLabels = {
+        en: 'Enable renderings',
+        fi: 'Ota piirrokset käyttöön',
+        es: 'Activar visualizaciones',
+        fr: 'Activer les affichages',
+        de: 'Visualisierungen aktivieren',
+        pt: 'Ativar visualizações',
+        it: 'Attiva visualizzazioni',
+        nl: 'Weergaven inschakelen',
+        se: 'Aktivera visualiseringar',
+        id: 'Aktifkan visualisasi',
+        cn: '启用可视化',
+        jp: '描画を有効にする',
+        ru: 'Включить визуализации',
+        kr: '시각화 활성화',
+        tr: 'Görselleştirmeleri etkinleştir',
+        pl: 'Włącz wizualizacje',
+        ua: 'Увімкнути візуалізації',
+        vn: 'Bật hiển thị trực quan',
+        ro: 'Activează vizualizările',
+        cz: 'Zapnout vizualizace',
+        arab: 'تفعيل الرسومات',
+        in: 'दृश्यांकन सक्षम करें',
+        hr: 'Uključi vizualizacije',
+        sk: 'Zapnúť vizualizácie',
+        ph: 'Paganahin ang mga biswal',
+        bd: 'ভিজুয়ালাইজেশন চালু করুন',
+        ir: 'فعال‌سازی نمایش‌های بصری',
+        il: 'הפעלת תצוגות חזותיות',
+        rs: 'Укључи визуелизације',
+        bg: 'Включване на визуализациите',
+        gr: 'Ενεργοποίηση απεικονίσεων',
+        hu: 'Megjelenítések engedélyezése',
+        th: 'เปิดใช้งานภาพประกอบ',
+        ee: 'Luba visualiseeringud',
+        uz: 'Vizual ko‘rinishlarni yoqish',
+        az: 'Vizuallaşdırmaları aktivləşdir',
+        kz: 'Көрнекі бейнелерді қосу',
+        mn: 'Дүрслэлийг идэвхжүүлэх',
+        ta: 'காட்சிப்படுத்தல்களை இயக்கு',
+        ge: 'ვიზუალიზაციების ჩართვა',
+        am: 'Միացնել պատկերումները',
+        lk: 'දෘශ්‍යකරණ සක්‍රිය කරන්න'
+    };
+    const moveSuggestionLabels = {
+        en: 'Display move suggestions',
+        fi: 'Näytä siirtoehdotukset',
+        es: 'Mostrar sugerencias de jugadas',
+        fr: 'Afficher les suggestions de coups',
+        de: 'Zugvorschläge anzeigen',
+        pt: 'Mostrar sugestões de lances',
+        it: 'Mostra suggerimenti di mossa',
+        nl: 'Zetsuggesties tonen',
+        se: 'Visa dragförslag',
+        id: 'Tampilkan saran langkah',
+        cn: '显示走棋建议',
+        jp: '指し手の候補を表示',
+        ru: 'Показывать подсказки ходов',
+        kr: '추천 수 표시',
+        tr: 'Hamle önerilerini göster',
+        pl: 'Wyświetlaj propozycje ruchów',
+        ua: 'Показувати підказки ходів',
+        vn: 'Hiển thị gợi ý nước đi',
+        ro: 'Afișează sugestiile de mutări',
+        cz: 'Zobrazovat návrhy tahů',
+        arab: 'عرض اقتراحات النقلات',
+        in: 'चाल के सुझाव दिखाएँ',
+        hr: 'Prikaži prijedloge poteza',
+        sk: 'Zobrazovať návrhy ťahov',
+        ph: 'Ipakita ang mga mungkahing tira',
+        bd: 'চালের পরামর্শ দেখান',
+        ir: 'نمایش پیشنهادهای حرکت',
+        il: 'הצגת הצעות למסעים',
+        rs: 'Прикажи предлоге потеза',
+        bg: 'Показване на предложения за ходове',
+        gr: 'Εμφάνιση προτάσεων κινήσεων',
+        hu: 'Lépésjavaslatok megjelenítése',
+        th: 'แสดงคำแนะนำการเดิน',
+        ee: 'Kuva käigusoovitused',
+        uz: 'Yurish tavsiyalarini ko‘rsatish',
+        az: 'Gediş təkliflərini göstər',
+        kz: 'Жүріс ұсыныстарын көрсету',
+        mn: 'Нүүдлийн зөвлөмжийг харуулах',
+        ta: 'நகர்வுப் பரிந்துரைகளைக் காட்டு',
+        ge: 'სვლების შეთავაზებების ჩვენება',
+        am: 'Ցուցադրել քայլերի առաջարկները',
+        lk: 'ඇදීම් යෝජනා පෙන්වන්න'
+    };
     const sharedFallbacks = {
         termsWelcome: 'Welcome, my friend!',
         termsDescription: 'By using A.C.A.S, you confirm that you have read, understood, and agree to abide by the TOS.',
@@ -2975,16 +3211,20 @@
         termsSaveError: 'Could not save your acceptance. Please try again.',
         termsLoadError: 'Could not check your acceptance. Please try again.',
         termsActionError: 'Could not complete the action. Please try again.',
-        renderOnExternalSite: 'Render on external site', renderSquareAsDots: 'Use centered dots',
+        renderOnExternalSite: 'Enable renderings', renderSquareAsDots: 'Use centered dots', renderEvalBar: 'Evaluation bar',
+        renderRawEngineOutput: 'Raw engine output', rawEngineOutputSide: 'Raw engine output side',
         renderSquarePlayer: 'Own piece vision', renderSquareEnemy: 'Enemy piece vision',
         renderSquareContested: 'Contested squares', renderSquareSafe: 'Unwatched squares',
         enableEveryPieceEvals: 'Show piece contributions', renderPiecePlayerCapture: 'Own piece capture',
         renderPieceEnemyCapture: 'Enemy piece capture', renderPieceLongRange: 'Diagonal vision',
         renderPieceLongRangeStraight: 'File and rank vision', renderKnightVision: 'Knight vision',
+        renderPins: 'Pins and x-rays', renderForks: 'Fork indicators', renderOverloaded: 'Overloaded defenders',
+        renderPassedPawns: 'Passed-pawn runways', renderKingEscapes: 'King escape routes',
         renderVisionSide: 'Vision overlay side', alwaysMyTurn: 'Always my turn', onlyCalculateOwnTurn: 'Only own turn',
         reverseSide: 'Reverse side', autoConceal: 'Auto conceal (ms)', onlyShowWarningMoves: 'Only warning moves',
         markMistakeMoves: 'Mistakes', markBlunderMoves: 'Blunders', markMissMoves: 'Misses',
         moveAsFilledSquares: 'Use colored squares', webhookEnabled: 'Enabled', webhookUrl: 'Discord webhook URL',
+        sendMoveHistory: 'Send move history',
         webhookMessageTemplate: 'Message template',
         visionSettings: 'Rendering settings', filterPieces: 'Filter shown pieces', ownPieces: 'Own pieces',
         enemyPieces: 'Opponent pieces', visionBoth: 'Both', moveSettings: 'Move suggestion settings',
@@ -2997,9 +3237,308 @@
     }
     for(const [id, catalog] of Object.entries(catalogs)) {
         Object.assign(catalog, sharedFallbacks);
+        catalog.renderOnExternalSite = renderingEnabledLabels[id];
+        catalog.useEngine = moveSuggestionLabels[id];
+        ['sendMoveHistory', 'settingsSaveError', 'termsSaveError', 'termsLoadError', 'termsActionError']
+            .forEach((key, index) => { catalog[key] = settingsMessageLabels[id][index]; });
+        catalog.renderingOpacity = renderingOpacityLabels[id];
+        [catalog.renderRawEngineOutput, catalog.rawEngineOutputSide] = rawOutputLabels[id];
+        ['evalBarSide', 'evalBarRight', 'evalBarLeft', 'evalBarTop', 'evalBarBottom']
+            .forEach((key, index) => { catalog[key] = evalBarSideLabels[id][index]; });
         webhookKeys.forEach((key, index) => { catalog[key] = webhookLabels[id][index]; });
     }
+    const tacticalLabels = {
+        en: ['Pins and x-rays', 'Fork indicators', 'Overloaded defenders', 'Passed-pawn runways', 'King escape routes', 'Upload', 'Backup'],
+        fi: ['Kiinnitykset ja läpivalaisut', 'Haarukkamerkit', 'Ylikuormitetut puolustajat', 'Vapaasotilaiden reitit', 'Kuninkaan pakoreitit', 'Tuo', 'Varmuuskopioi'],
+        es: ['Clavadas y rayos X', 'Indicadores de doble ataque', 'Defensores sobrecargados', 'Rutas de peones pasados', 'Rutas de escape del rey', 'Importar', 'Copia de seguridad'],
+        fr: ['Clouages et rayons X', 'Indicateurs de fourchettes', 'Défenseurs surchargés', 'Trajets des pions passés', 'Cases de fuite du roi', 'Importer', 'Sauvegarder'],
+        de: ['Fesselungen und Röntgenangriffe', 'Gabelmarkierungen', 'Überlastete Verteidiger', 'Freibauernwege', 'Fluchtwege des Königs', 'Importieren', 'Sichern'],
+        pt: ['Cravadas e raios X', 'Indicadores de garfos', 'Defensores sobrecarregados', 'Rotas de peões passados', 'Rotas de fuga do rei', 'Importar', 'Backup'],
+        it: ['Inchiodature e raggi X', 'Indicatori di forchette', 'Difensori sovraccarichi', 'Percorsi dei pedoni passati', 'Vie di fuga del re', 'Importa', 'Backup'],
+        nl: ['Penningen en röntgenaanvallen', 'Vorkmarkeringen', 'Overbelaste verdedigers', 'Routes van vrijpionnen', 'Vluchtvelden van de koning', 'Importeren', 'Back-up'],
+        se: ['Bindningar och röntgenangrepp', 'Gaffelmarkeringar', 'Överbelastade försvarare', 'Fribondens väg', 'Kungens flyktvägar', 'Importera', 'Säkerhetskopiera'],
+        id: ['Ikatan dan serangan sinar X', 'Penanda garpu', 'Pembela yang kelebihan beban', 'Jalur pion bebas', 'Jalur pelarian raja', 'Impor', 'Cadangkan'],
+        cn: ['牵制与透视攻击', '捉双提示', '过载防守棋子', '通路兵路线', '王的逃生路线', '导入', '备份'],
+        jp: ['ピンとX線攻撃', 'フォークの表示', '過負荷の守備駒', 'パスポーンの進路', 'キングの逃げ道', 'インポート', 'バックアップ'],
+        ru: ['Связки и рентген', 'Индикаторы вилок', 'Перегруженные защитники', 'Пути проходных пешек', 'Пути отхода короля', 'Импорт', 'Резервная копия'],
+        kr: ['핀과 엑스레이 공격', '포크 표시', '과부하된 수비 기물', '통과 폰의 진로', '킹의 탈출 경로', '가져오기', '백업'],
+        tr: ['Açmazlar ve X ışını saldırıları', 'Çatal göstergeleri', 'Aşırı yüklenmiş savunucular', 'Geçer piyon yolları', 'Şahın kaçış yolları', 'İçe aktar', 'Yedekle'],
+        pl: ['Związania i ataki rentgenowskie', 'Wskaźniki widełek', 'Przeciążeni obrońcy', 'Drogi wolnych pionów', 'Drogi ucieczki króla', 'Importuj', 'Kopia zapasowa'],
+        ua: ['Зв’язки та рентген', 'Позначки виделок', 'Перевантажені захисники', 'Шляхи прохідних пішаків', 'Шляхи відступу короля', 'Імпорт', 'Резервна копія'],
+        vn: ['Ghim và tấn công xuyên', 'Dấu hiệu đòn đôi', 'Quân phòng thủ quá tải', 'Đường đi của tốt thông', 'Đường thoát của vua', 'Nhập', 'Sao lưu'],
+        arab: ['التثبيت وهجمات الأشعة السينية', 'مؤشرات الشوكة', 'المدافعون المثقلون', 'مسارات البيادق السالكة', 'مسارات هروب الملك', 'استيراد', 'نسخ احتياطي'],
+        in: ['पिन और एक्स-रे हमले', 'फोर्क संकेतक', 'अधिक भार वाले रक्षक', 'पास्ड प्यादों के रास्ते', 'राजा के बच निकलने के रास्ते', 'आयात करें', 'बैकअप'],
+        ro: ['Legări și atacuri cu raze X', 'Indicatoare de furculițe', 'Apărători suprasolicitați', 'Traseele pionilor liberi', 'Rute de scăpare ale regelui', 'Importă', 'Copie de siguranță'],
+        cz: ['Vazby a rentgenové útoky', 'Ukazatele vidliček', 'Přetížení obránci', 'Cesty volných pěšců', 'Únikové cesty krále', 'Importovat', 'Zálohovat'],
+        am: ['Կապեր և ռենտգենային հարձակումներ', 'Պատառաքաղների ցուցիչներ', 'Գերբեռնված պաշտպաններ', 'Անցողիկ զինվորների ուղիներ', 'Արքայի փախուստի ուղիներ', 'Ներմուծել', 'Պահուստավորել'],
+        az: ['Bağlamalar və rentgen hücumları', 'Çəngəl göstəriciləri', 'Həddən artıq yüklənmiş müdafiəçilər', 'Keçər piyadaların yolları', 'Şahın qaçış yolları', 'İdxal et', 'Yedəklə'],
+        bd: ['পিন ও এক্স-রে আক্রমণ', 'ফর্ক নির্দেশক', 'অতিরিক্ত চাপে থাকা রক্ষক', 'পাসড পনের পথ', 'রাজার পালানোর পথ', 'আমদানি', 'ব্যাকআপ'],
+        bg: ['Свързвания и рентгенови атаки', 'Индикатори за вилици', 'Претоварени защитници', 'Пътища на проходните пешки', 'Пътища за бягство на царя', 'Импортиране', 'Архивиране'],
+        ee: ['Sidumised ja röntgenrünnakud', 'Kahvlimärgid', 'Ülekoormatud kaitsjad', 'Vabaetturite teed', 'Kuninga põgenemisteed', 'Impordi', 'Varunda'],
+        ge: ['დაბმები და რენტგენული შეტევები', 'ორმაგი მუქარის ნიშნები', 'გადატვირთული დამცველები', 'გამსვლელი პაიკების გზები', 'მეფის გასაქცევი გზები', 'იმპორტი', 'სარეზერვო ასლი'],
+        gr: ['Καρφώματα και επιθέσεις ακτίνων Χ', 'Ενδείξεις πιρουνιών', 'Υπερφορτωμένοι αμυντικοί', 'Διαδρομές ελεύθερων πιονιών', 'Διαδρομές διαφυγής του βασιλιά', 'Εισαγωγή', 'Αντίγραφο ασφαλείας'],
+        hr: ['Vezivanja i rendgenski napadi', 'Oznake vilica', 'Preopterećeni branitelji', 'Putanje slobodnih pješaka', 'Kraljevi putovi bijega', 'Uvezi', 'Sigurnosna kopija'],
+        hu: ['Kötések és röntgentámadások', 'Villajelzések', 'Túlterhelt védők', 'Szabadgyalogok útvonalai', 'A király menekülési útvonalai', 'Importálás', 'Biztonsági mentés'],
+        il: ['ריתוקים והתקפות רנטגן', 'סימוני מזלג', 'מגינים עמוסים', 'מסלולי רגלים חופשיים', 'נתיבי מילוט למלך', 'ייבוא', 'גיבוי'],
+        ir: ['آچمزی و حملات اشعه ایکس', 'نشانگرهای چنگال', 'مدافعان پربار', 'مسیر پیاده‌های رونده', 'مسیرهای فرار شاه', 'وارد کردن', 'پشتیبان‌گیری'],
+        kz: ['Байламдар және рентгендік шабуылдар', 'Қос соққы көрсеткіштері', 'Шамадан тыс жүктелген қорғаушылар', 'Өтпелі пешкалардың жолдары', 'Патшаның қашу жолдары', 'Импорттау', 'Сақтық көшірме'],
+        lk: ['පින් සහ එක්ස් කිරණ ප්‍රහාර', 'ද්විත්ව ප්‍රහාර සලකුණු', 'වැඩි බරක් දරන ආරක්ෂකයන්', 'නිදහස් ඉත්තන්ගේ මාර්ග', 'රජුගේ පලා යන මාර්ග', 'ආයාත කරන්න', 'උපස්ථ කරන්න'],
+        mn: ['Дараас ба нэвт довтолгоо', 'Салааны тэмдэглэгээ', 'Хэт ачаалалтай хамгаалагчид', 'Гарцтай хүүний зам', 'Ноёны зугтах зам', 'Импортлох', 'Нөөцлөх'],
+        ph: ['Mga pin at X-ray na atake', 'Mga palatandaan ng tinidor', 'Mga depensang labis ang tungkulin', 'Mga landas ng malayang pawn', 'Mga takasan ng hari', 'Mag-import', 'Backup'],
+        rs: ['Везивања и рендгенски напади', 'Ознаке виљушки', 'Преоптерећени браниоци', 'Путање слободних пешака', 'Краљеви путеви бекства', 'Увези', 'Резервна копија'],
+        sk: ['Väzby a röntgenové útoky', 'Ukazovatele vidličiek', 'Preťažení obrancovia', 'Cesty voľných pešiakov', 'Únikové cesty kráľa', 'Importovať', 'Zálohovať'],
+        ta: ['கட்டுகள் மற்றும் எக்ஸ்-ரே தாக்குதல்கள்', 'இரட்டைத் தாக்குதல் குறிகள்', 'அதிகச் சுமையுள்ள பாதுகாவலர்கள்', 'கடந்த சிப்பாய்களின் பாதைகள்', 'அரசனின் தப்பிக்கும் வழிகள்', 'இறக்குமதி', 'காப்புப்பிரதி'],
+        th: ['การตรึงและการโจมตีทะลุ', 'ตัวบ่งชี้การรุกสองทาง', 'ตัวป้องกันที่รับภาระเกิน', 'เส้นทางเบี้ยผ่าน', 'ทางหนีของขุน', 'นำเข้า', 'สำรองข้อมูล'],
+        uz: ['Bog‘lashlar va rentgen hujumlari', 'Vilka ko‘rsatkichlari', 'Ortiqcha yuklangan himoyachilar', 'O‘tkinchi piyodalar yo‘llari', 'Shohning qochish yo‘llari', 'Import qilish', 'Zaxiralash']
+    };
+    for(const [id, catalog] of Object.entries(catalogs)) {
+        ['renderPins', 'renderForks', 'renderOverloaded', 'renderPassedPawns', 'renderKingEscapes', 'importEngineConfig', 'exportEngineConfig']
+            .forEach((key, index) => { catalog[key] = tacticalLabels[id][index]; });
+        Object.assign(catalog, {
+            importEngineConfirm: 'Replace this engine’s settings, curves and UCI options from a config? The engine file SHA-256 must match. Local books, personalities and webhook addresses stay unchanged.',
+            configImported: 'Engine config imported.', configExported: 'Engine config downloaded.',
+            configImportError: 'Could not import the config. Check that it is valid and matches this engine file.',
+            configExportError: 'Could not download the engine config.',
+            speechEnabled: 'Move TTS', speechRate: 'TTS Speed (1 - 100)',
+            speechVoice: 'Voice', speechAutomatic: 'Automatic (app language)', speechTest: 'Test voice',
+            speechUnavailable: 'No voice is installed for {language}. Install a speech voice for this language in your operating system’s language settings.',
+            speechVoiceUnavailable: 'The selected voice is unavailable. Choose Automatic or another voice.',
+            speechError: 'Could not speak this move.'
+        });
+    }
+    const speechMessageLabels = {
+        en: ['No voice is installed for {language}. Install a speech voice for this language in your operating system’s language settings.', 'The selected voice is unavailable. Choose Automatic or another voice.', 'Could not speak this move.', 'Could not download the engine config.'],
+        fi: ['Kielelle {language} ei ole asennettu puheääntä. Asenna tämän kielen puheääni käyttöjärjestelmän kieliasetuksista.', 'Valittu puheääni ei ole käytettävissä. Valitse Automaattinen tai toinen ääni.', 'Tätä siirtoa ei voitu puhua.', 'Moottorin kokoonpanoa ei voitu ladata.'],
+        es: ['No hay ninguna voz instalada para {language}. Instala una voz para este idioma en la configuración de idioma del sistema operativo.', 'La voz seleccionada no está disponible. Elige Automática u otra voz.', 'No se pudo pronunciar esta jugada.', 'No se pudo descargar la configuración del motor.'],
+        fr: ['Aucune voix n’est installée pour {language}. Installez une voix pour cette langue dans les paramètres de langue de votre système d’exploitation.', 'La voix sélectionnée est indisponible. Choisissez Automatique ou une autre voix.', 'Impossible de prononcer ce coup.', 'Impossible de télécharger la configuration du moteur.'],
+        de: ['Für {language} ist keine Stimme installiert. Installiere eine Stimme für diese Sprache in den Spracheinstellungen deines Betriebssystems.', 'Die ausgewählte Stimme ist nicht verfügbar. Wähle Automatisch oder eine andere Stimme.', 'Dieser Zug konnte nicht gesprochen werden.', 'Die Engine-Konfiguration konnte nicht heruntergeladen werden.'],
+        pt: ['Não há uma voz instalada para {language}. Instale uma voz para este idioma nas configurações de idioma do sistema operacional.', 'A voz selecionada não está disponível. Escolha Automática ou outra voz.', 'Não foi possível falar este lance.', 'Não foi possível baixar a configuração do motor.'],
+        it: ['Non è installata alcuna voce per {language}. Installa una voce per questa lingua nelle impostazioni della lingua del sistema operativo.', 'La voce selezionata non è disponibile. Scegli Automatico o un’altra voce.', 'Impossibile pronunciare questa mossa.', 'Impossibile scaricare la configurazione del motore.'],
+        nl: ['Er is geen stem geïnstalleerd voor {language}. Installeer een stem voor deze taal via de taalinstellingen van je besturingssysteem.', 'De geselecteerde stem is niet beschikbaar. Kies Automatisch of een andere stem.', 'Deze zet kon niet worden uitgesproken.', 'De engineconfiguratie kon niet worden gedownload.'],
+        se: ['Ingen röst är installerad för {language}. Installera en röst för språket i operativsystemets språkinställningar.', 'Den valda rösten är inte tillgänglig. Välj Automatisk eller en annan röst.', 'Det gick inte att läsa upp det här draget.', 'Det gick inte att ladda ned motorinställningarna.'],
+        id: ['Tidak ada suara yang terpasang untuk {language}. Pasang suara untuk bahasa ini di pengaturan bahasa sistem operasi.', 'Suara yang dipilih tidak tersedia. Pilih Otomatis atau suara lain.', 'Tidak dapat mengucapkan langkah ini.', 'Konfigurasi mesin tidak dapat diunduh.'],
+        cn: ['未安装适用于 {language} 的语音。请在操作系统的语言设置中为此语言安装语音。', '所选语音不可用。请选择“自动”或其他语音。', '无法朗读这步棋。', '无法下载引擎配置。'],
+        jp: ['{language} の音声がインストールされていません。OSの言語設定でこの言語の音声をインストールしてください。', '選択した音声は使用できません。「自動」または別の音声を選択してください。', 'この指し手を読み上げられませんでした。', 'エンジン設定をダウンロードできませんでした。'],
+        ru: ['Для языка {language} не установлен голос. Установите голос для этого языка в языковых настройках операционной системы.', 'Выбранный голос недоступен. Выберите «Автоматически» или другой голос.', 'Не удалось озвучить этот ход.', 'Не удалось скачать конфигурацию движка.'],
+        kr: ['{language} 음성이 설치되어 있지 않습니다. 운영 체제의 언어 설정에서 해당 언어 음성을 설치하세요.', '선택한 음성을 사용할 수 없습니다. 자동 또는 다른 음성을 선택하세요.', '이 수를 음성으로 읽을 수 없습니다.', '엔진 설정을 다운로드하지 못했습니다.'],
+        tr: ['{language} için yüklü bir ses yok. İşletim sisteminin dil ayarlarından bu dil için bir ses yükleyin.', 'Seçilen ses kullanılamıyor. Otomatik veya başka bir ses seçin.', 'Bu hamle seslendirilemedi.', 'Motor yapılandırması indirilemedi.'],
+        pl: ['Nie zainstalowano głosu dla języka {language}. Zainstaluj głos dla tego języka w ustawieniach językowych systemu operacyjnego.', 'Wybrany głos jest niedostępny. Wybierz Automatycznie lub inny głos.', 'Nie udało się wypowiedzieć tego ruchu.', 'Nie udało się pobrać konfiguracji silnika.'],
+        ua: ['Для мови {language} не встановлено голос. Установіть голос для цієї мови в мовних налаштуваннях операційної системи.', 'Вибраний голос недоступний. Виберіть «Автоматично» або інший голос.', 'Не вдалося озвучити цей хід.', 'Не вдалося завантажити конфігурацію рушія.'],
+        vn: ['Chưa cài giọng đọc cho {language}. Hãy cài giọng đọc cho ngôn ngữ này trong phần cài đặt ngôn ngữ của hệ điều hành.', 'Giọng đọc đã chọn không khả dụng. Hãy chọn Tự động hoặc giọng đọc khác.', 'Không thể đọc nước đi này.', 'Không thể tải cấu hình động cơ.'],
+        arab: ['لا يوجد صوت مثبت للغة {language}. ثبّت صوتًا لهذه اللغة من إعدادات اللغة في نظام التشغيل.', 'الصوت المحدد غير متاح. اختر تلقائي أو صوتًا آخر.', 'تعذرت قراءة هذه النقلة صوتيًا.', 'تعذر تنزيل إعدادات المحرك.'],
+        in: ['{language} के लिए कोई आवाज़ इंस्टॉल नहीं है। ऑपरेटिंग सिस्टम की भाषा सेटिंग में इस भाषा की आवाज़ इंस्टॉल करें।', 'चुनी गई आवाज़ उपलब्ध नहीं है। स्वचालित या कोई दूसरी आवाज़ चुनें।', 'इस चाल को बोलकर नहीं सुनाया जा सका।', 'इंजन कॉन्फ़िगरेशन डाउनलोड नहीं किया जा सका।'],
+        ro: ['Nu este instalată nicio voce pentru {language}. Instalează o voce pentru această limbă din setările lingvistice ale sistemului de operare.', 'Vocea selectată nu este disponibilă. Alege Automat sau altă voce.', 'Nu s-a putut rosti această mutare.', 'Configurația motorului nu a putut fi descărcată.'],
+        cz: ['Pro jazyk {language} není nainstalován hlas. Nainstalujte hlas pro tento jazyk v jazykovém nastavení operačního systému.', 'Vybraný hlas není dostupný. Vyberte Automaticky nebo jiný hlas.', 'Tento tah se nepodařilo přečíst.', 'Konfiguraci enginu se nepodařilo stáhnout.'],
+        am: ['{language} լեզվի համար ձայն տեղադրված չէ։ Տեղադրեք այս լեզվի ձայնը օպերացիոն համակարգի լեզվի կարգավորումներում։', 'Ընտրված ձայնն անհասանելի է։ Ընտրեք «Ինքնաշխատ» կամ մեկ այլ ձայն։', 'Չհաջողվեց արտասանել այս քայլը։', 'Չհաջողվեց ներբեռնել շարժիչի կազմաձևը։'],
+        az: ['{language} dili üçün səs quraşdırılmayıb. Əməliyyat sisteminin dil parametrlərindən bu dil üçün səs quraşdırın.', 'Seçilmiş səs əlçatan deyil. Avtomatik və ya başqa səs seçin.', 'Bu gedişi səsləndirmək mümkün olmadı.', 'Mühərrik konfiqurasiyasını yükləmək mümkün olmadı.'],
+        bd: ['{language} ভাষার জন্য কোনো কণ্ঠস্বর ইনস্টল করা নেই। অপারেটিং সিস্টেমের ভাষা সেটিংসে এই ভাষার কণ্ঠস্বর ইনস্টল করুন।', 'নির্বাচিত কণ্ঠস্বরটি উপলভ্য নয়। স্বয়ংক্রিয় বা অন্য কণ্ঠস্বর বেছে নিন।', 'এই চালটি বলা যায়নি।', 'ইঞ্জিন কনফিগারেশন ডাউনলোড করা যায়নি।'],
+        bg: ['Няма инсталиран глас за {language}. Инсталирайте глас за този език от езиковите настройки на операционната система.', 'Избраният глас не е наличен. Изберете „Автоматично“ или друг глас.', 'Този ход не можа да бъде произнесен.', 'Конфигурацията на двигателя не можа да бъде изтеглена.'],
+        ee: ['Keele {language} jaoks pole häält installitud. Installi selle keele hääl operatsioonisüsteemi keeleseadetes.', 'Valitud hääl pole saadaval. Vali Automaatne või mõni muu hääl.', 'Seda käiku ei saanud ette lugeda.', 'Mootori konfiguratsiooni ei saanud alla laadida.'],
+        ge: ['{language} ენისთვის ხმა დაყენებული არ არის. ამ ენის ხმა ოპერაციული სისტემის ენის პარამეტრებიდან დააყენეთ.', 'არჩეული ხმა ხელმისაწვდომი არ არის. აირჩიეთ ავტომატური ან სხვა ხმა.', 'ამ სვლის გახმოვანება ვერ მოხერხდა.', 'ძრავის კონფიგურაციის ჩამოტვირთვა ვერ მოხერხდა.'],
+        gr: ['Δεν έχει εγκατασταθεί φωνή για τα {language}. Εγκαταστήστε φωνή για αυτή τη γλώσσα από τις ρυθμίσεις γλώσσας του λειτουργικού συστήματος.', 'Η επιλεγμένη φωνή δεν είναι διαθέσιμη. Επιλέξτε Αυτόματα ή άλλη φωνή.', 'Δεν ήταν δυνατή η εκφώνηση αυτής της κίνησης.', 'Δεν ήταν δυνατή η λήψη της διαμόρφωσης της μηχανής.'],
+        hr: ['Nije instaliran glas za jezik {language}. Instalirajte glas za taj jezik u jezičnim postavkama operacijskog sustava.', 'Odabrani glas nije dostupan. Odaberite Automatski ili drugi glas.', 'Ovaj potez nije moguće izgovoriti.', 'Nije moguće preuzeti konfiguraciju motora.'],
+        hu: ['Nincs telepítve hang a(z) {language} nyelvhez. Telepíts hangot ehhez a nyelvhez az operációs rendszer nyelvi beállításaiban.', 'A kiválasztott hang nem érhető el. Válaszd az Automatikus beállítást vagy egy másik hangot.', 'Ezt a lépést nem sikerült felolvasni.', 'Nem sikerült letölteni a motor konfigurációját.'],
+        il: ['לא מותקן קול עבור {language}. התקינו קול לשפה זו בהגדרות השפה של מערכת ההפעלה.', 'הקול שנבחר אינו זמין. בחרו באוטומטי או בקול אחר.', 'לא ניתן להקריא את המהלך הזה.', 'לא ניתן להוריד את תצורת המנוע.'],
+        ir: ['هیچ صدایی برای {language} نصب نشده است. صدای این زبان را از تنظیمات زبان سیستم‌عامل نصب کنید.', 'صدای انتخاب‌شده در دسترس نیست. خودکار یا صدای دیگری را انتخاب کنید.', 'خواندن این حرکت ممکن نشد.', 'بارگیری پیکربندی موتور ممکن نشد.'],
+        kz: ['{language} тілі үшін дауыс орнатылмаған. Операциялық жүйенің тіл параметрлерінен осы тілге арналған дауысты орнатыңыз.', 'Таңдалған дауыс қолжетімді емес. Автоматты немесе басқа дауысты таңдаңыз.', 'Бұл жүрісті дыбыстап оқу мүмкін болмады.', 'Қозғалтқыш конфигурациясын жүктеп алу мүмкін болмады.'],
+        lk: ['{language} භාෂාව සඳහා හඬක් ස්ථාපනය කර නැත. මෙහෙයුම් පද්ධතියේ භාෂා සැකසුම් තුළ මෙම භාෂාව සඳහා හඬක් ස්ථාපනය කරන්න.', 'තෝරාගත් හඬ ලබාගත නොහැක. ස්වයංක්‍රීය හෝ වෙනත් හඬක් තෝරන්න.', 'මෙම චලනය හඬින් පැවසිය නොහැකි විය.', 'එන්ජින් වින්‍යාසය බාගත කළ නොහැකි විය.'],
+        mn: ['{language} хэлний дуу хоолой суулгаагүй байна. Үйлдлийн системийн хэлний тохиргооноос энэ хэлний дуу хоолойг суулгана уу.', 'Сонгосон дуу хоолой боломжгүй байна. Автомат эсвэл өөр дуу хоолойг сонгоно уу.', 'Энэ нүүдлийг дуугаар хэлж чадсангүй.', 'Хөдөлгүүрийн тохиргоог татаж чадсангүй.'],
+        ph: ['Walang naka-install na boses para sa {language}. Mag-install ng boses para sa wikang ito sa mga setting ng wika ng operating system.', 'Hindi available ang napiling boses. Piliin ang Awtomatiko o ibang boses.', 'Hindi mabigkas ang galaw na ito.', 'Hindi ma-download ang config ng engine.'],
+        rs: ['Није инсталиран глас за језик {language}. Инсталирајте глас за овај језик у језичким подешавањима оперативног система.', 'Изабрани глас није доступан. Изаберите Аутоматски или други глас.', 'Није могуће изговорити овај потез.', 'Није могуће преузети конфигурацију мотора.'],
+        sk: ['Pre jazyk {language} nie je nainštalovaný hlas. Nainštalujte hlas pre tento jazyk v jazykových nastaveniach operačného systému.', 'Vybraný hlas nie je dostupný. Vyberte Automaticky alebo iný hlas.', 'Tento ťah sa nepodarilo vysloviť.', 'Konfiguráciu enginu sa nepodarilo stiahnuť.'],
+        ta: ['{language} மொழிக்கான குரல் நிறுவப்படவில்லை. இயக்க முறைமையின் மொழி அமைப்புகளில் இந்த மொழிக்கான குரலை நிறுவவும்.', 'தேர்ந்தெடுத்த குரல் கிடைக்கவில்லை. தானியங்கி அல்லது வேறு குரலைத் தேர்ந்தெடுக்கவும்.', 'இந்த நகர்வைச் சொல்ல முடியவில்லை.', 'எஞ்சின் உள்ளமைவைப் பதிவிறக்க முடியவில்லை.'],
+        th: ['ยังไม่ได้ติดตั้งเสียงสำหรับ {language} โปรดติดตั้งเสียงสำหรับภาษานี้ในการตั้งค่าภาษาของระบบปฏิบัติการ', 'เสียงที่เลือกใช้งานไม่ได้ โปรดเลือกอัตโนมัติหรือเสียงอื่น', 'ไม่สามารถอ่านการเดินหมากนี้ได้', 'ไม่สามารถดาวน์โหลดการกำหนดค่าเอนจินได้'],
+        uz: ['{language} tili uchun ovoz o‘rnatilmagan. Operatsion tizimning til sozlamalarida ushbu til uchun ovoz o‘rnating.', 'Tanlangan ovoz mavjud emas. Avtomatik yoki boshqa ovozni tanlang.', 'Bu yurishni ovoz chiqarib aytib bo‘lmadi.', 'Dvigatel konfiguratsiyasini yuklab olib bo‘lmadi.']
+    };
+    for(const [id, labels] of Object.entries(speechMessageLabels)) {
+        ['speechUnavailable', 'speechVoiceUnavailable', 'speechError', 'configExportError']
+            .forEach((key, index) => { catalogs[id][key] = labels[index]; });
+    }
+    const consoleLabels = {
+        en: ['Stack consoles vertically', 'Place consoles side by side', 'Drag to resize consoles', 'Align UCI columns', 'Aligned columns on', 'Could not save engine order.', 'Hold and drag to reorder'],
+        cn: ['垂直堆叠控制台', '并排放置控制台', '拖动以调整控制台大小', '对齐 UCI 列', '已对齐列', '无法保存引擎顺序。', '按住并拖动以重新排序'],
+        in: ['कंसोल को लंबवत रखें', 'कंसोल को अगल-बगल रखें', 'कंसोल का आकार बदलने के लिए खींचें', 'UCI कॉलम संरेखित करें', 'कॉलम संरेखित हैं', 'इंजन क्रम सहेजा नहीं जा सका।', 'पुनः क्रमित करने के लिए दबाकर खींचें'],
+        es: ['Apilar consolas verticalmente', 'Colocar consolas una al lado de otra', 'Arrastra para cambiar el tamaño de las consolas', 'Alinear columnas UCI', 'Columnas alineadas activadas', 'No se pudo guardar el orden de los motores.', 'Mantén pulsado y arrastra para reordenar'],
+        arab: ['ترتيب وحدات التحكم عموديًا', 'وضع وحدات التحكم جنبًا إلى جنب', 'اسحب لتغيير حجم وحدات التحكم', 'محاذاة أعمدة UCI', 'تم تفعيل محاذاة الأعمدة', 'تعذر حفظ ترتيب المحركات.', 'اضغط باستمرار واسحب لإعادة الترتيب'],
+        fr: ['Empiler les consoles verticalement', 'Placer les consoles côte à côte', 'Faites glisser pour redimensionner les consoles', 'Aligner les colonnes UCI', 'Alignement des colonnes activé', 'Impossible d’enregistrer l’ordre des moteurs.', 'Maintenez et faites glisser pour réorganiser'],
+        bd: ['কনসোল উল্লম্বভাবে সাজান', 'কনসোল পাশাপাশি রাখুন', 'কনসোলের আকার বদলাতে টেনে আনুন', 'UCI কলাম সারিবদ্ধ করুন', 'কলাম সারিবদ্ধ করা হয়েছে', 'ইঞ্জিনের ক্রম সংরক্ষণ করা যায়নি।', 'পুনর্বিন্যাস করতে ধরে টানুন'],
+        pt: ['Empilhar consoles verticalmente', 'Colocar consoles lado a lado', 'Arraste para redimensionar os consoles', 'Alinhar colunas UCI', 'Alinhamento de colunas ativado', 'Não foi possível salvar a ordem dos motores.', 'Segure e arraste para reordenar'],
+        id: ['Susun konsol secara vertikal', 'Letakkan konsol berdampingan', 'Seret untuk mengubah ukuran konsol', 'Sejajarkan kolom UCI', 'Kolom sejajar aktif', 'Urutan mesin tidak dapat disimpan.', 'Tahan dan seret untuk mengurutkan ulang'],
+        ru: ['Расположить консоли вертикально', 'Разместить консоли рядом', 'Перетащите, чтобы изменить размер консолей', 'Выровнять столбцы UCI', 'Выравнивание столбцов включено', 'Не удалось сохранить порядок движков.', 'Удерживайте и перетащите для изменения порядка'],
+        de: ['Konsolen vertikal stapeln', 'Konsolen nebeneinander platzieren', 'Konsolen durch Ziehen in der Größe ändern', 'UCI-Spalten ausrichten', 'Spaltenausrichtung aktiviert', 'Engine-Reihenfolge konnte nicht gespeichert werden.', 'Zum Neuordnen halten und ziehen'],
+        jp: ['コンソールを縦に並べる', 'コンソールを横に並べる', 'ドラッグしてコンソールのサイズを変更', 'UCI列を揃える', '列の整列がオン', 'エンジンの順序を保存できませんでした。', '押したままドラッグして並べ替え'],
+        vn: ['Xếp các bảng điều khiển theo chiều dọc', 'Đặt các bảng điều khiển cạnh nhau', 'Kéo để đổi kích thước bảng điều khiển', 'Căn chỉnh các cột UCI', 'Đã bật căn chỉnh cột', 'Không thể lưu thứ tự động cơ.', 'Giữ và kéo để sắp xếp lại'],
+        tr: ['Konsolları dikey olarak sırala', 'Konsolları yan yana yerleştir', 'Konsolları yeniden boyutlandırmak için sürükle', 'UCI sütunlarını hizala', 'Sütun hizalama açık', 'Motor sırası kaydedilemedi.', 'Yeniden sıralamak için basılı tutup sürükle'],
+        ph: ['Ipatong nang patayo ang mga console', 'Ilagay nang magkatabi ang mga console', 'I-drag upang baguhin ang laki ng mga console', 'Ihanay ang mga column ng UCI', 'Naka-on ang pagkakahanay ng mga column', 'Hindi ma-save ang pagkakasunod-sunod ng engine.', 'Pindutin nang matagal at i-drag upang muling ayusin'],
+        ta: ['கன்சோல்களை செங்குத்தாக அடுக்கவும்', 'கன்சோல்களை அருகருகே வைக்கவும்', 'கன்சோல்களின் அளவை மாற்ற இழுக்கவும்', 'UCI நெடுவரிசைகளை சீரமைக்கவும்', 'நெடுவரிசை சீரமைப்பு இயக்கத்தில் உள்ளது', 'எஞ்சின் வரிசையைச் சேமிக்க முடியவில்லை.', 'மறுவரிசைப்படுத்த அழுத்திப் பிடித்து இழுக்கவும்'],
+        ir: ['کنسول‌ها را عمودی روی هم بچینید', 'کنسول‌ها را کنار هم قرار دهید', 'برای تغییر اندازه کنسول‌ها بکشید', 'ستون‌های UCI را تراز کنید', 'تراز ستون‌ها روشن است', 'ذخیره ترتیب موتور ناموفق بود.', 'برای مرتب‌سازی دوباره نگه دارید و بکشید'],
+        kr: ['콘솔을 세로로 쌓기', '콘솔을 나란히 배치', '드래그하여 콘솔 크기 조정', 'UCI 열 정렬', '열 정렬 켜짐', '엔진 순서를 저장하지 못했습니다.', '순서를 바꾸려면 누른 채 드래그'],
+        th: ['วางคอนโซลซ้อนกันในแนวตั้ง', 'วางคอนโซลเคียงข้างกัน', 'ลากเพื่อปรับขนาดคอนโซล', 'จัดแนวคอลัมน์ UCI', 'เปิดการจัดแนวคอลัมน์แล้ว', 'บันทึกลำดับเอนจินไม่ได้', 'กดค้างแล้วลากเพื่อจัดลำดับใหม่'],
+        it: ['Impila le console verticalmente', 'Disponi le console affiancate', 'Trascina per ridimensionare le console', 'Allinea le colonne UCI', 'Allineamento colonne attivo', 'Impossibile salvare l’ordine dei motori.', 'Tieni premuto e trascina per riordinare'],
+        pl: ['Ułóż konsole pionowo', 'Umieść konsole obok siebie', 'Przeciągnij, aby zmienić rozmiar konsol', 'Wyrównaj kolumny UCI', 'Wyrównywanie kolumn włączone', 'Nie udało się zapisać kolejności silników.', 'Przytrzymaj i przeciągnij, aby zmienić kolejność'],
+        ua: ['Розташувати консолі вертикально', 'Розмістити консолі поруч', 'Перетягніть, щоб змінити розмір консолей', 'Вирівняти стовпці UCI', 'Вирівнювання стовпців увімкнено', 'Не вдалося зберегти порядок рушіїв.', 'Утримуйте та перетягніть, щоб змінити порядок'],
+        uz: ['Konsollarni vertikal joylashtirish', 'Konsollarni yonma-yon joylashtirish', 'Konsol o‘lchamini o‘zgartirish uchun torting', 'UCI ustunlarini tekislash', 'Ustunlarni tekislash yoqilgan', 'Dvigatellar tartibini saqlab bo‘lmadi.', 'Qayta tartiblash uchun bosib turing va torting'],
+        nl: ['Consoles verticaal stapelen', 'Consoles naast elkaar plaatsen', 'Sleep om de grootte van consoles aan te passen', 'UCI-kolommen uitlijnen', 'Kolommen uitlijnen ingeschakeld', 'Enginevolgorde kan niet worden opgeslagen.', 'Houd ingedrukt en sleep om opnieuw te ordenen'],
+        ro: ['Stivuiește consolele vertical', 'Așază consolele una lângă alta', 'Trage pentru a redimensiona consolele', 'Aliniază coloanele UCI', 'Alinierea coloanelor este activată', 'Ordinea motoarelor nu a putut fi salvată.', 'Ține apăsat și trage pentru reordonare'],
+        kz: ['Консольдерді тігінен орналастыру', 'Консольдерді қатар қою', 'Консоль өлшемін өзгерту үшін сүйреңіз', 'UCI бағандарын туралау', 'Бағандарды туралау қосулы', 'Қозғалтқыштар ретін сақтау мүмкін болмады.', 'Қайта реттеу үшін басып тұрып сүйреңіз'],
+        lk: ['කොන්සෝල සිරස්ව ගොඩගසන්න', 'කොන්සෝල එක ළඟ තබන්න', 'කොන්සෝල ප්‍රමාණය වෙනස් කිරීමට ඇදගෙන යන්න', 'UCI තීරු පෙළගස්වන්න', 'තීරු පෙළගැස්වීම ක්‍රියාත්මකයි', 'එන්ජින් අනුපිළිවෙළ සුරැකිය නොහැකි විය.', 'නැවත සැකසීමට ඔබාගෙන ඇදගෙන යන්න'],
+        gr: ['Στοίβαξη κονσολών κάθετα', 'Τοποθέτηση κονσολών δίπλα-δίπλα', 'Σύρετε για αλλαγή μεγέθους κονσολών', 'Στοίχιση στηλών UCI', 'Η στοίχιση στηλών είναι ενεργή', 'Δεν ήταν δυνατή η αποθήκευση της σειράς των μηχανών.', 'Κρατήστε πατημένο και σύρετε για αναδιάταξη'],
+        se: ['Stapla konsoler vertikalt', 'Placera konsoler sida vid sida', 'Dra för att ändra storlek på konsoler', 'Justera UCI-kolumner', 'Kolumnjustering på', 'Det gick inte att spara motorordningen.', 'Håll ned och dra för att ändra ordning'],
+        cz: ['Skládat konzole svisle', 'Umístit konzole vedle sebe', 'Tažením změňte velikost konzolí', 'Zarovnat sloupce UCI', 'Zarovnání sloupců zapnuto', 'Pořadí enginů se nepodařilo uložit.', 'Podržením a tažením změňte pořadí'],
+        hu: ['Konzolok függőleges egymásra helyezése', 'Konzolok egymás mellé helyezése', 'Húzd a konzolok átméretezéséhez', 'UCI-oszlopok igazítása', 'Oszlopigazítás bekapcsolva', 'Nem sikerült menteni a motorok sorrendjét.', 'Tartsd lenyomva és húzd az átrendezéshez'],
+        il: ['ערימת מסופים אנכית', 'הצבת מסופים זה לצד זה', 'גררו כדי לשנות את גודל המסופים', 'יישור עמודות UCI', 'יישור העמודות מופעל', 'שמירת סדר המנועים נכשלה.', 'לחצו והחזיקו וגררו כדי לשנות את הסדר'],
+        az: ['Konsolları şaquli düzün', 'Konsolları yan-yana yerləşdirin', 'Konsolların ölçüsünü dəyişmək üçün dartın', 'UCI sütunlarını düzləndirin', 'Sütunların düzləndirilməsi aktivdir', 'Mühərrik sırasını saxlamaq mümkün olmadı.', 'Yenidən sıralamaq üçün basıb dartın'],
+        rs: ['Поређај конзоле вертикално', 'Постави конзоле једну поред друге', 'Превуци да промениш величину конзола', 'Поравнај UCI колоне', 'Поравнање колона укључено', 'Није успело чување редоследа мотора.', 'Задржи и превуци да промениш редослед'],
+        bg: ['Подреждане на конзолите вертикално', 'Поставяне на конзолите една до друга', 'Плъзнете, за да промените размера на конзолите', 'Подравняване на UCI колоните', 'Подравняването на колоните е включено', 'Редът на двигателите не може да бъде запазен.', 'Задръжте и плъзнете за пренареждане'],
+        sk: ['Usporiadať konzoly zvislo', 'Umiestniť konzoly vedľa seba', 'Potiahnutím zmeňte veľkosť konzol', 'Zarovnať stĺpce UCI', 'Zarovnanie stĺpcov zapnuté', 'Poradie enginov sa nepodarilo uložiť.', 'Podržaním a potiahnutím zmeňte poradie'],
+        hr: ['Posloži konzole okomito', 'Postavi konzole jednu pored druge', 'Povuci za promjenu veličine konzola', 'Poravnaj UCI stupce', 'Poravnanje stupaca uključeno', 'Nije moguće spremiti redoslijed motora.', 'Pritisni i povuci za promjenu redoslijeda'],
+        fi: ['Pinoa konsolit pystysuunnassa', 'Aseta konsolit vierekkäin', 'Muuta konsolien kokoa vetämällä', 'Tasaa UCI-sarakkeet', 'Sarakkeiden tasaus käytössä', 'Moottorien järjestystä ei voitu tallentaa.', 'Pidä painettuna ja vedä järjestääksesi uudelleen'],
+        ge: ['კონსოლების ვერტიკალურად დაწყობა', 'კონსოლების გვერდიგვერდ განთავსება', 'გადაათრიეთ კონსოლების ზომის შესაცვლელად', 'UCI სვეტების გასწორება', 'სვეტების გასწორება ჩართულია', 'ძრავების რიგის შენახვა ვერ მოხერხდა.', 'გეჭიროთ და გადაათრიეთ გადასალაგებლად'],
+        am: ['Վահանակները դասավորել ուղղահայաց', 'Վահանակները տեղադրել կողք կողքի', 'Քաշեք՝ վահանակների չափը փոխելու համար', 'Հավասարեցնել UCI սյունակները', 'Սյունակների հավասարեցումը միացված է', 'Չհաջողվեց պահպանել շարժիչների հերթականությունը։', 'Պահեք և քաշեք՝ վերադասավորելու համար'],
+        mn: ['Консолуудыг босоогоор давхарлах', 'Консолуудыг зэрэгцүүлэн байрлуулах', 'Консолын хэмжээг өөрчлөхийн тулд чирнэ үү', 'UCI багануудыг зэрэгцүүлэх', 'Багана зэрэгцүүлэлт асаалттай', 'Хөдөлгүүрийн дарааллыг хадгалж чадсангүй.', 'Дахин эрэмбэлэхийн тулд удаан дарж чирнэ үү'],
+        ee: ['Virnasta konsoolid vertikaalselt', 'Aseta konsoolid kõrvuti', 'Lohista konsoolide suuruse muutmiseks', 'Joonda UCI veerud', 'Veergude joondus sees', 'Mootorite järjestust ei saanud salvestada.', 'Ümberjärjestamiseks hoia all ja lohista']
+    };
+    for(const [id, labels] of Object.entries(consoleLabels)) {
+        ['stackConsoles', 'sideBySideConsoles', 'resizeConsoles', 'alignColumns', 'alignedOn', 'engineOrderError', 'engineReorderHint']
+            .forEach((key, index) => { catalogs[id][key] = labels[index]; });
+    }
+    const configFeatureLabels = {
+        en: ['Replace this engine’s settings, curves and UCI options from this config? The engine file SHA-256 must match. Local books, personalities and webhook addresses will stay unchanged.', 'Engine config downloaded.'],
+        fi: ['Korvataanko tämän moottorin asetukset, käyrät ja UCI-valinnat tällä kokoonpanolla? Moottoritiedoston SHA-256-tunnisteen on täsmättävä. Paikalliset avauskirjat, persoonallisuudet ja webhook-osoitteet säilyvät.', 'Moottorin kokoonpano ladattiin.'],
+        es: ['¿Quieres reemplazar los ajustes, las curvas y las opciones UCI de este motor con esta configuración? Debe coincidir el SHA-256 del archivo del motor. Se conservarán los libros locales, las personalidades y las direcciones de webhook.', 'Se descargó la configuración del motor.'],
+        fr: ['Remplacer les paramètres, courbes et options UCI de ce moteur par cette configuration ? Le SHA-256 du fichier moteur doit correspondre. Les livres locaux, personnalités et adresses webhook seront conservés.', 'Configuration du moteur téléchargée.'],
+        de: ['Einstellungen, Kurven und UCI-Optionen dieser Engine durch diese Konfiguration ersetzen? Die SHA-256-Prüfsumme der Engine-Datei muss übereinstimmen. Lokale Bücher, Persönlichkeiten und Webhook-Adressen bleiben erhalten.', 'Engine-Konfiguration heruntergeladen.'],
+        pt: ['Substituir as configurações, curvas e opções UCI deste motor pelas deste arquivo? O SHA-256 do arquivo do motor deve corresponder. Livros locais, personalidades e endereços de webhook serão mantidos.', 'Configuração do motor baixada.'],
+        it: ['Sostituire le impostazioni, le curve e le opzioni UCI di questo motore con quelle di questa configurazione? Lo SHA-256 del file del motore deve corrispondere. Libri locali, personalità e indirizzi webhook saranno mantenuti.', 'Configurazione del motore scaricata.'],
+        nl: ['De instellingen, grafieken en UCI-opties van deze engine vervangen door deze configuratie? De SHA-256 van het enginebestand moet overeenkomen. Lokale boeken, persoonlijkheden en webhookadressen blijven behouden.', 'Engineconfiguratie gedownload.'],
+        se: ['Ersätta motorns inställningar, kurvor och UCI-alternativ med den här konfigurationen? Motorns SHA-256 måste stämma. Lokala böcker, personligheter och webhook-adresser behålls.', 'Motorinställningar har laddats ned.'],
+        id: ['Ganti pengaturan, kurva, dan opsi UCI mesin ini dengan konfigurasi ini? SHA-256 berkas mesin harus cocok. Buku lokal, kepribadian, dan alamat webhook akan tetap ada.', 'Konfigurasi mesin diunduh.'],
+        cn: ['要用此配置替换此引擎的设置、曲线和 UCI 选项吗？引擎文件的 SHA-256 必须匹配。本地开局库、个性和 webhook 地址将保留。', '引擎配置已下载。'],
+        jp: ['この設定でエンジンの設定、曲線、UCIオプションを置き換えますか？エンジンファイルのSHA-256が一致する必要があります。ローカルの定跡、パーソナリティ、Webhookアドレスは保持されます。', 'エンジン設定をダウンロードしました。'],
+        ru: ['Заменить настройки, кривые и параметры UCI этого движка данными из конфигурации? SHA-256 файла движка должен совпадать. Локальные книги, профили и адреса вебхуков сохранятся.', 'Конфигурация движка скачана.'],
+        kr: ['이 설정으로 엔진의 설정, 곡선 및 UCI 옵션을 바꿀까요? 엔진 파일의 SHA-256이 일치해야 합니다. 로컬 오프닝 북, 성격 설정 및 웹훅 주소는 유지됩니다.', '엔진 설정을 다운로드했습니다.'],
+        tr: ['Bu motorun ayarları, eğrileri ve UCI seçenekleri bu yapılandırmayla değiştirilsin mi? Motor dosyasının SHA-256 değeri eşleşmelidir. Yerel kitaplar, kişilikler ve webhook adresleri korunur.', 'Motor yapılandırması indirildi.'],
+        pl: ['Zastąpić ustawienia, krzywe i opcje UCI tego silnika tą konfiguracją? Suma SHA-256 pliku silnika musi być zgodna. Lokalne książki, osobowości i adresy webhooków pozostaną bez zmian.', 'Pobrano konfigurację silnika.'],
+        ua: ['Замінити налаштування, криві та параметри UCI цього рушія цією конфігурацією? SHA-256 файлу рушія має збігатися. Локальні книги, профілі та адреси вебхуків збережуться.', 'Конфігурацію рушія завантажено.'],
+        vn: ['Thay thế cài đặt, đường cong và tùy chọn UCI của động cơ này bằng cấu hình này? SHA-256 của tệp động cơ phải khớp. Sách khai cuộc, cá tính và địa chỉ webhook cục bộ sẽ được giữ nguyên.', 'Đã tải cấu hình động cơ.'],
+        arab: ['هل تريد استبدال إعدادات هذا المحرك ومنحنياته وخيارات UCI بهذا التكوين؟ يجب أن تتطابق قيمة SHA-256 لملف المحرك. ستبقى الكتب المحلية والشخصيات وعناوين webhook كما هي.', 'تم تنزيل تكوين المحرك.'],
+        in: ['क्या इस कॉन्फ़िगरेशन से इंजन की सेटिंग, वक्र और UCI विकल्प बदलें? इंजन फ़ाइल का SHA-256 मेल खाना चाहिए। स्थानीय पुस्तकें, व्यक्तित्व और webhook पते सुरक्षित रहेंगे।', 'इंजन कॉन्फ़िगरेशन डाउनलोड किया गया।'],
+        ro: ['Înlocuiești setările, curbele și opțiunile UCI ale acestui motor cu această configurație? SHA-256 al fișierului motorului trebuie să corespundă. Cărțile locale, personalitățile și adresele webhook vor fi păstrate.', 'Configurația motorului a fost descărcată.'],
+        cz: ['Nahradit nastavení, křivky a možnosti UCI tohoto enginu touto konfigurací? SHA-256 souboru enginu se musí shodovat. Místní knihy, osobnosti a adresy webhooků zůstanou zachovány.', 'Konfigurace enginu byla stažena.'],
+        am: ['Փոխարինե՞լ այս շարժիչի կարգավորումները, կորերը և UCI ընտրանքները այս կազմաձևով։ Շարժիչի ֆայլի SHA-256-ը պետք է համընկնի։ Տեղական գրքերը, անհատականությունները և webhook հասցեները կպահպանվեն։', 'Շարժիչի կազմաձևը ներբեռնվել է։'],
+        az: ['Bu mühərrikin parametrləri, əyriləri və UCI seçimləri bu konfiqurasiya ilə əvəz edilsin? Mühərrik faylının SHA-256 dəyəri uyğun olmalıdır. Yerli kitablar, şəxsiyyətlər və webhook ünvanları saxlanılacaq.', 'Mühərrik konfiqurasiyası endirildi.'],
+        bd: ['এই কনফিগারেশন দিয়ে ইঞ্জিনের সেটিংস, কার্ভ এবং UCI বিকল্প প্রতিস্থাপন করবেন? ইঞ্জিন ফাইলের SHA-256 মিলতে হবে। স্থানীয় বই, ব্যক্তিত্ব এবং webhook ঠিকানা অপরিবর্তিত থাকবে।', 'ইঞ্জিন কনফিগারেশন ডাউনলোড হয়েছে।'],
+        bg: ['Да се заменят ли настройките, кривите и UCI опциите на този двигател с тази конфигурация? SHA-256 на файла на двигателя трябва да съвпада. Локалните книги, профили и webhook адреси ще се запазят.', 'Конфигурацията на двигателя е изтеглена.'],
+        ee: ['Kas asendada selle mootori sätted, kõverad ja UCI-valikud selle konfiguratsiooniga? Mootorifaili SHA-256 peab ühtima. Kohalikud avanguraamatud, isiksused ja webhook-aadressid säilivad.', 'Mootori konfiguratsioon laaditi alla.'],
+        ge: ['ჩავანაცვლოთ ამ ძრავის პარამეტრები, მრუდები და UCI პარამეტრები ამ კონფიგურაციით? ძრავის ფაილის SHA-256 უნდა ემთხვეოდეს. ადგილობრივი წიგნები, პერსონალობები და webhook მისამართები შენარჩუნდება.', 'ძრავის კონფიგურაცია ჩამოიტვირთა.'],
+        gr: ['Να αντικατασταθούν οι ρυθμίσεις, οι καμπύλες και οι επιλογές UCI αυτής της μηχανής με αυτή τη διαμόρφωση; Το SHA-256 του αρχείου μηχανής πρέπει να ταιριάζει. Τα τοπικά βιβλία, οι προσωπικότητες και οι διευθύνσεις webhook θα διατηρηθούν.', 'Έγινε λήψη της διαμόρφωσης μηχανής.'],
+        hr: ['Zamijeniti postavke, krivulje i UCI opcije ovog motora ovom konfiguracijom? SHA-256 datoteke motora mora se podudarati. Lokalne knjige, osobnosti i webhook adrese ostat će sačuvane.', 'Konfiguracija motora je preuzeta.'],
+        hu: ['Lecseréled ezzel a konfigurációval a motor beállításait, görbéit és UCI-opcióit? A motorfájl SHA-256 értékének egyeznie kell. A helyi könyvek, személyiségek és webhook-címek megmaradnak.', 'A motor konfigurációja letöltve.'],
+        il: ['להחליף את ההגדרות, העקומות ואפשרויות UCI של המנוע בתצורה הזו? ערך SHA-256 של קובץ המנוע חייב להיות תואם. ספרים מקומיים, אישיויות וכתובות webhook יישארו ללא שינוי.', 'תצורת המנוע הורדה.'],
+        ir: ['تنظیمات، منحنی‌ها و گزینه‌های UCI این موتور با این پیکربندی جایگزین شود؟ مقدار SHA-256 فایل موتور باید مطابقت داشته باشد. کتاب‌های محلی، شخصیت‌ها و نشانی‌های webhook حفظ می‌شوند.', 'پیکربندی موتور دانلود شد.'],
+        kz: ['Осы қозғалтқыштың баптауларын, қисықтарын және UCI параметрлерін осы конфигурациямен ауыстыру керек пе? Қозғалтқыш файлының SHA-256 мәні сәйкес болуы тиіс. Жергілікті кітаптар, тұлғалар және webhook мекенжайлары сақталады.', 'Қозғалтқыш конфигурациясы жүктелді.'],
+        lk: ['මෙම එන්ජිමේ සැකසුම්, වක්‍ර සහ UCI විකල්ප මෙම වින්‍යාසයෙන් ප්‍රතිස්ථාපනය කරන්නද? එන්ජින් ගොනුවේ SHA-256 ගැළපිය යුතුය. දේශීය පොත්, පෞරුෂ සහ webhook ලිපින එලෙසම පවතී.', 'එන්ජින් වින්‍යාසය බාගත කරන ලදී.'],
+        mn: ['Энэ хөдөлгүүрийн тохиргоо, муруй болон UCI сонголтыг энэ тохиргоогоор солих уу? Хөдөлгүүрийн файлын SHA-256 таарах ёстой. Дотоод ном, зан төлөв болон webhook хаягууд хэвээр үлдэнэ.', 'Хөдөлгүүрийн тохиргоог татлаа.'],
+        ph: ['Palitan ang mga setting, curve, at opsyon ng UCI ng engine na ito gamit ang config na ito? Dapat tumugma ang SHA-256 ng engine file. Mananatili ang mga lokal na libro, personalidad, at webhook address.', 'Na-download ang config ng engine.'],
+        rs: ['Заменити подешавања, криве и UCI опције овог мотора овом конфигурацијом? SHA-256 датотеке мотора мора да се подудара. Локалне књиге, личности и webhook адресе остају сачуване.', 'Конфигурација мотора је преузета.'],
+        sk: ['Nahradiť nastavenia, krivky a možnosti UCI tohto enginu touto konfiguráciou? SHA-256 súboru enginu sa musí zhodovať. Miestne knihy, osobnosti a adresy webhookov zostanú zachované.', 'Konfigurácia enginu bola stiahnutá.'],
+        ta: ['இந்த இயந்திரத்தின் அமைப்புகள், வளைவுகள் மற்றும் UCI விருப்பங்களை இந்த உள்ளமைப்பால் மாற்றவா? இயந்திரக் கோப்பின் SHA-256 பொருந்த வேண்டும். உள்ளூர் புத்தகங்கள், தன்மைகள் மற்றும் webhook முகவரிகள் மாறாமல் இருக்கும்.', 'இயந்திர உள்ளமைவு பதிவிறக்கப்பட்டது.'],
+        th: ['แทนที่การตั้งค่า เส้นโค้ง และตัวเลือก UCI ของเอนจินนี้ด้วยการกำหนดค่านี้หรือไม่ ค่า SHA-256 ของไฟล์เอนจินต้องตรงกัน หนังสือ บุคลิก และที่อยู่ webhook ในเครื่องจะยังคงเดิม', 'ดาวน์โหลดการกำหนดค่าเอนจินแล้ว'],
+        uz: ['Bu dvigatel sozlamalari, egri chiziqlari va UCI parametrlarini ushbu konfiguratsiya bilan almashtirasizmi? Dvigatel faylining SHA-256 qiymati mos kelishi kerak. Mahalliy kitoblar, shaxsiyatlar va webhook manzillari saqlanadi.', 'Dvigatel konfiguratsiyasi yuklab olindi.']
+    };
+    const dynamicEmptyLabels = {
+        en: 'Select a setting, then choose "{button}".',
+        fi: 'Valitse asetus ja paina "{button}".',
+        es: 'Selecciona un ajuste y pulsa "{button}".',
+        fr: 'Sélectionnez un réglage, puis cliquez sur "{button}".',
+        de: 'Wähle eine Einstellung und dann "{button}".',
+        pt: 'Selecione uma configuração e clique em "{button}".',
+        it: 'Seleziona un’impostazione, poi scegli "{button}".',
+        nl: 'Kies een instelling en klik op "{button}".',
+        se: 'Välj en inställning och sedan "{button}".',
+        id: 'Pilih pengaturan, lalu pilih "{button}".',
+        cn: '选择设置，然后点击“{button}”。',
+        jp: '設定を選び、「{button}」を押してください。',
+        ru: 'Выберите настройку, затем нажмите «{button}».',
+        kr: '설정을 선택한 다음 "{button}"을 누르세요.',
+        tr: 'Bir ayar seçin, ardından "{button}" düğmesine basın.',
+        pl: 'Wybierz ustawienie, a następnie "{button}".',
+        ua: 'Виберіть налаштування, потім натисніть «{button}».',
+        vn: 'Chọn một cài đặt, rồi chọn "{button}".',
+        arab: 'اختر إعدادًا، ثم اضغط على "{button}".',
+        in: 'एक सेटिंग चुनें, फिर "{button}" दबाएँ।',
+        ro: 'Selectează o setare, apoi apasă "{button}".',
+        cz: 'Vyberte nastavení a poté "{button}".',
+        am: 'Ընտրեք կարգավորումը, ապա սեղմեք «{button}»։',
+        az: 'Parametr seçin, sonra "{button}" düyməsini basın.',
+        bd: 'একটি সেটিং বেছে নিন, তারপর "{button}" চাপুন।',
+        bg: 'Изберете настройка, след това натиснете „{button}“.',
+        ee: 'Vali seadistus ja seejärel "{button}".',
+        ge: 'აირჩიეთ პარამეტრი, შემდეგ დააჭირეთ „{button}“.',
+        gr: 'Επιλέξτε μια ρύθμιση και μετά πατήστε «{button}».',
+        hr: 'Odaberite postavku, zatim "{button}".',
+        hu: 'Válassz egy beállítást, majd kattints a(z) "{button}" gombra.',
+        il: 'בחרו הגדרה, ואז לחצו על "{button}".',
+        ir: 'یک تنظیم را انتخاب کنید، سپس روی «{button}» بزنید.',
+        kz: 'Баптауды таңдаңыз, содан кейін «{button}» түймесін басыңыз.',
+        lk: 'සැකසුමක් තෝරා "{button}" ඔබන්න.',
+        mn: 'Тохиргоо сонгоод "{button}" дээр дарна уу.',
+        ph: 'Pumili ng setting, pagkatapos ay piliin ang "{button}".',
+        rs: 'Изаберите поставку, затим притисните „{button}“.',
+        sk: 'Vyberte nastavenie a potom "{button}".',
+        ta: 'அமைப்பைத் தேர்ந்தெடுத்து, "{button}" என்பதை அழுத்தவும்.',
+        th: 'เลือกการตั้งค่า แล้วกด "{button}"',
+        uz: 'Sozlamani tanlang, so‘ng "{button}" tugmasini bosing.'
+    };
+    for(const [id, catalog] of Object.entries(catalogs)) catalog.dynamicNoLines = dynamicEmptyLabels[id];
+    const speechLabels = {
+        en: ['Voice', 'Automatic (app language)', 'Test voice'],
+        fi: ['Puheääni', 'Automaattinen (sovelluksen kieli)', 'Kokeile ääntä'],
+        es: ['Voz', 'Automática (idioma de la aplicación)', 'Probar voz'],
+        fr: ['Voix', 'Automatique (langue de l’application)', 'Tester la voix'],
+        de: ['Stimme', 'Automatisch (App-Sprache)', 'Stimme testen'],
+        pt: ['Voz', 'Automática (idioma do aplicativo)', 'Testar voz'],
+        it: ['Voce', 'Automatica (lingua dell’app)', 'Prova voce'],
+        nl: ['Stem', 'Automatisch (app-taal)', 'Stem testen'],
+        se: ['Röst', 'Automatisk (appens språk)', 'Testa röst'],
+        id: ['Suara', 'Otomatis (bahasa aplikasi)', 'Uji suara'],
+        cn: ['语音', '自动（应用语言）', '测试语音'],
+        jp: ['音声', '自動（アプリの言語）', '音声をテスト'],
+        ru: ['Голос', 'Автоматически (язык приложения)', 'Проверить голос'],
+        kr: ['음성', '자동 (앱 언어)', '음성 테스트'],
+        tr: ['Ses', 'Otomatik (uygulama dili)', 'Sesi dene'],
+        pl: ['Głos', 'Automatycznie (język aplikacji)', 'Testuj głos'],
+        ua: ['Голос', 'Автоматично (мова застосунку)', 'Перевірити голос'],
+        vn: ['Giọng đọc', 'Tự động (ngôn ngữ ứng dụng)', 'Thử giọng đọc'],
+        arab: ['الصوت', 'تلقائي (لغة التطبيق)', 'اختبار الصوت'],
+        in: ['आवाज़', 'स्वचालित (ऐप की भाषा)', 'आवाज़ जाँचें'],
+        ro: ['Voce', 'Automat (limba aplicației)', 'Testează vocea'],
+        cz: ['Hlas', 'Automaticky (jazyk aplikace)', 'Vyzkoušet hlas'],
+        am: ['Ձայն', 'Ինքնաշխատ (հավելվածի լեզու)', 'Փորձարկել ձայնը'],
+        az: ['Səs', 'Avtomatik (tətbiqin dili)', 'Səsi sına'],
+        bd: ['কণ্ঠস্বর', 'স্বয়ংক্রিয় (অ্যাপের ভাষা)', 'কণ্ঠস্বর পরীক্ষা করুন'],
+        bg: ['Глас', 'Автоматично (език на приложението)', 'Проба на гласа'],
+        ee: ['Hääl', 'Automaatne (rakenduse keel)', 'Proovi häält'],
+        ge: ['ხმა', 'ავტომატური (აპის ენა)', 'ხმის შემოწმება'],
+        gr: ['Φωνή', 'Αυτόματα (γλώσσα εφαρμογής)', 'Δοκιμή φωνής'],
+        hr: ['Glas', 'Automatski (jezik aplikacije)', 'Isprobaj glas'],
+        hu: ['Hang', 'Automatikus (alkalmazás nyelve)', 'Hang kipróbálása'],
+        il: ['קול', 'אוטומטי (שפת היישום)', 'בדיקת קול'],
+        ir: ['صدا', 'خودکار (زبان برنامه)', 'آزمایش صدا'],
+        kz: ['Дауыс', 'Автоматты (қолданба тілі)', 'Дауысты тексеру'],
+        lk: ['හඬ', 'ස්වයංක්‍රීය (යෙදුමේ භාෂාව)', 'හඬ පරීක්ෂා කරන්න'],
+        mn: ['Дуу хоолой', 'Автомат (аппын хэл)', 'Дуу хоолой шалгах'],
+        ph: ['Boses', 'Awtomatiko (wika ng app)', 'Subukan ang boses'],
+        rs: ['Глас', 'Аутоматски (језик апликације)', 'Испробај глас'],
+        sk: ['Hlas', 'Automaticky (jazyk aplikácie)', 'Vyskúšať hlas'],
+        ta: ['குரல்', 'தானியங்கி (செயலியின் மொழி)', 'குரலைச் சோதிக்கவும்'],
+        th: ['เสียง', 'อัตโนมัติ (ภาษาของแอป)', 'ทดสอบเสียง'],
+        uz: ['Ovoz', 'Avtomatik (ilova tili)', 'Ovozni sinash']
+    };
+    for(const [id, catalog] of Object.entries(catalogs))
+        ['speechVoice', 'speechAutomatic', 'speechTest'].forEach((key, index) => { catalog[key] = speechLabels[id][index]; });
     const sharedCatalogs = new Map();
+    const sharedFeatureCatalogs = new Map();
     async function loadIndependentLabels(id) {
         if(!sharedCatalogs.has(id)) sharedCatalogs.set(id, (async () => {
             const web = window.independentAPI?.getTranslations
@@ -3009,7 +3548,15 @@
                     return response.json();
                 });
             const catalog = catalogs[id];
+            sharedFeatureCatalogs.set(id, web);
+            catalog.configImported = web.translations.configImportSuccess;
+            catalog.configImportError = web.translations.configUnknownError;
+            [catalog.importEngineConfirm, catalog.configExported] = configFeatureLabels[id];
+            catalog.dynamicGraphSaveError = web.translations.dynamicSettings.saveError;
+            catalog.speechEnabled = web.configTranslations.ttsVoiceEnabled[0];
+            catalog.speechRate = web.configTranslations.ttsVoiceSpeed[0];
             const serverLabel = text => text.replaceAll('\u00b7', ' | ');
+            catalog.renderEvalBar = serverLabel(web.configTranslations.pipEval[0]);
             catalog.termsWelcome = web.domTranslations['#tos-title'];
             catalog.termsDescription = web.domTranslations['.tos-footer-small'];
             catalog.termsAgreement = web.domTranslations['.tos-link'];
@@ -3070,6 +3617,12 @@
     // Backend messages arrive in English, so they are matched against their templates and re-rendered here.
     function localize(message) {
         if(typeof message !== 'string' || language === 'en') return message;
+        if(['Could not save this curve. Please try again.', 'Could not update graph translations.']
+            .includes(message))
+            return catalogs[language].dynamicGraphSaveError ?? message;
+        const searchFailure = /^Independence mode could not start the search: (.+)$/.exec(message);
+        if(searchFailure)
+            return text('srvIndependenceStartFailed', { error: localize(searchFailure[1]) });
         for(const [key, parts] of messageParts) {
             const values = fit(parts, message);
             if(!values) continue;
@@ -3105,14 +3658,23 @@
         }
         if(remember) try { localStorage.setItem(storageKey, next); }
         catch(error) { console.warn('Could not save the server language:', error); }
-        document.dispatchEvent(new Event('server-language-changed'));
         const ready = typeof fetch === 'function' || window.independentAPI?.getTranslations
             ? loadIndependentLabels(next).catch(() => {}) : Promise.resolve();
         if(window.serverI18n) window.serverI18n.ready = ready;
+        document.dispatchEvent(new Event('server-language-changed'));
         return ready;
     }
 
-    window.serverI18n = { text, translate, setLanguage, localize };
+    window.serverI18n = { text, translate, setLanguage, localize,
+        getSharedCatalog: () => sharedFeatureCatalogs.get(language) ?? {},
+        async getSharedCatalogForLanguage(locale) {
+            const code = String(locale || '').toLowerCase().replaceAll('_', '-').split('-')[0]
+                .replace(/^(tl|iw|in|cmn)$/, value => ({ tl: 'fil', iw: 'he', in: 'id', cmn: 'zh' })[value]);
+            const id = Object.keys(htmlLanguages).find(key => htmlLanguages[key] === code) || code;
+            if(!Object.hasOwn(catalogs, id)) return {};
+            await loadIndependentLabels(id);
+            return sharedFeatureCatalogs.get(id) ?? {};
+        } };
     const select = document.getElementById('server-language');
     select.addEventListener('change', () => setLanguage(select.value));
     setLanguage(language, false);

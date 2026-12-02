@@ -9,15 +9,23 @@ acceptance is saved on this computer. Closing the prompt quits the app without
 saving acceptance, so the prompt returns on the next launch.
 
 Open **Settings** with the gear beside the connection status and port. Choose any
-of the main app's 42 languages, adjust the server text size, or toggle console
-line wrapping. These preferences apply right away and are saved on this computer.
+of the main app's 42 languages or adjust the server text size. These preferences
+apply right away and are saved on this computer.
 You can also clear the cache here. Until you pick a language, the server simply
 follows your system language when it knows it, and English otherwise.
+Across the main, engine and Pena settings, hover highlights stay on the control
+itself, not its title or the space around it. Label clicks and keyboard focus
+still work as usual.
 
 Pick a **Custom Background Image** to put your own picture behind the whole app,
 logs and the checkerboard floor included. It is always cropped to fill the window,
 and the blur and dimness sliders keep even busy pictures calm. The image stays on
 this computer.
+The app also has a stationary woven-pixel texture in its backgrounds,
+including blurred headers, dialogs and custom pictures. Its darker, softer
+stitches stay even from top to bottom without stretching their pixels.
+Text stays clean above the texture. This does not depend on Solid drawing
+pixels being enabled.
 
 GPU acceleration for the server windows is off by default. You can turn it on
 in Settings and restart the server to apply the change. This does not change
@@ -45,6 +53,36 @@ change. Turn it off again to get the usual smooth drawings back. The older
 This is a compatibility workaround, not a confirmed fix for intermittent dimming
 in smooth mode.
 
+When Independence mode finds a board with Solid drawing pixels on, bright aqua
+corner brackets mark occupied squares for 1.5 seconds. Short aqua fragments
+unfurl together near each corner, slow into clear brackets with a flowing glint,
+then curl away in reverse. The motion never pauses in the middle.
+The brackets use a chunky pixel grid and the same dithered texture as the heart
+and skull effects.
+The pieces stay unobscured. There is no sweep
+or text. It repeats after the board has been lost for at least 500ms,
+not during short tracking gaps, ordinary moves or setting changes.
+The highlight stays inside occupied squares and does not delay analysis.
+It follows the board as evaluation and output panels appear or change sides.
+Independence mode reserves the configured panel slots before the first score
+arrives, so showing or clearing an evaluation cannot move the native window
+under a running animation. Board coordinates are explicit rather than inferred
+from a possibly still-resizing window.
+Hiding assistance or switching to smooth drawings clears it right away.
+
+Confirmed checkmate in a game being followed gets a pink pixel heart for a win
+or an ivory skull for a loss. The symbol assembles from scattered pixels, rests
+briefly, then dissolves in reverse. Results use the observed turn, legal move
+history and your selected player side, not engine scores or Always my turn.
+They need another 450ms on the same visible board. Duplicate frames and
+rewinding the same ending do not replay it. Fresh mate diagrams, board resyncs,
+incomplete histories, draws and unproven turns do not trigger them.
+Resignations and clock losses cannot be proved from board pixels alone, so
+those are not guessed.
+Once a result animation is visible, it finishes at its original size and
+position. Board updates, lost readings, new results and drawing-mode changes
+do not interrupt or restart it.
+
 **Credits & licences** opens a searchable panel for app libraries, fonts,
 icons and optional AI downloads. Expand an entry to read its licence or
 follow its source links. Chromium notices open as a separate document.
@@ -55,6 +93,9 @@ The web app needs server version **1.3.0** or newer. It shows a dismissible upda
 floaty when an older server connects, including legacy servers that do not report
 their version. The warning links to the latest release and appears only once per
 page visit. It closes automatically when a compatible server connects.
+
+The window title shows the full release version, like **v1.3.1**. The header logo
+keeps the shorter **v1.3** badge.
 
 On Windows and Linux, closing the main window stops the server and its Ghost
 overlays too. The Windows `run_dev_loop.bat` can then reopen it after a second.
@@ -191,13 +232,22 @@ while it is on. The GUI connection is closed, and the port, **AI** button and
 connection status are hidden, since they do nothing in this mode.
 
 Each engine card gets a settings button in the middle. Clicking the card itself
-picks that engine for suggestions and starts it right away, and it keeps
-running until you pick another one or turn the mode off. Clicking it again while
+opens that engine and starts it right away. Each opened engine
+keeps running until you kill it or turn the mode off. Clicking it again while
 it runs just tells you it's already going. To restart it, kill it first. In the settings you
 can choose how it searches (depth or nodes, move time, or infinite) and how
 many moves it suggests. Below that are the engine's own UCI options, loaded
 live from the engine and saved for next time. If you do not pick an engine,
-the first one in the library is used. Its console shows up as **Local**.
+the first one in the library is used.
+The server remembers the active engines and reopens them when Independence mode
+starts again, including after an app restart. Engines you killed stay stopped.
+If you kill every engine, they all stay stopped until you open one again.
+Engines opened only to view their settings are not included.
+
+**Display move suggestions** is a saved toggle for each engine. Turn it off to hide
+that engine's move hints and stop its move speech without stopping analysis.
+Board renderings, evaluation and raw output keep their own settings. Turn it
+back on whenever you want the move hints again.
 
 Independence mode starts at depth **10** unless you've saved another depth.
 That tells the engine when to stop, not how fast to search. Native engines
@@ -207,14 +257,121 @@ options. The engine keeps its own default unless you change it. Console lines
 are displayed in batches so verbose output takes less work to draw. Move
 replies don't wait for the console.
 
-The engine gets the current FEN, not a PGN. A late reply from the last position
+**Dynamic settings** work here too. The small curve button beside a supported
+setting opens the graph editor with native appServer controls. Each engine keeps its own
+curves. Use piece count, move number, your evaluation, material balance or the
+opponent's observed move time to change search effort, rendering settings,
+toggles, dropdowns and the engine's own options.
+
+If the board disappears briefly or a piece is moving, its live match variables
+stay at their last values for up to five seconds instead of dropping out.
+The same position returning in that time restores its move count, evaluation
+and opponent timing, even if the screen reader starts a fresh record. A proved
+legal move also continues the count when that record restarts during movement.
+Unrelated positions and longer gaps do not reuse that context. Move Number
+follows the observed game history and advances after Black's move. Joining a game midway
+cannot reveal moves that happened before the board was first seen, so an
+unknown count starts at 1.
+
+With several engines, other engines' matching curves stay visible but dimmed
+and read-only. Adding, editing, disabling or removing a line only affects the
+engine whose Settings opened the graph. Open another engine's Settings to
+change its curves. Comparison curves keep their own engine's numeric limits.
+Dropdown choices only offered by another engine stay visible on the graph but cannot
+be selected for yours. Options with incompatible value types are not compared.
+
+Add a line, drag its points and choose Step, Linear or Smooth. Toggles and
+dropdowns use Step. You can also type point coordinates, pan and zoom, fit the
+graph, or expand it to fill the window. Arrow keys move a selected point.
+While a point is selected, Add Point is disabled and its trash button stays
+available. Click the line or empty graph space to add another point.
+Escape leaves the expanded view first, then closes the editor. Edits save
+automatically, and a failed save shows an error and reloads the stored curve.
+Scroll over the variable tabs to move along them sideways.
+
+The normal input keeps your editable saved default. An outlined dot on its
+curve button means a curve is enabled, and a filled dot means it is applying.
+Hover or focus the button for its effective value, even beside the settings header.
+Curve buttons still work when the saved setting is unavailable, so you can
+prepare it for another search mode. Disabling or removing a
+line, waiting for a variable, or moving outside its points restores the saved
+default. Resetting that engine clears its curves too.
+
+Game-driven values update on confirmed position changes. Evaluation uses the
+latest completed primary score from that game, from your side, so a new score
+cannot keep restarting its own search. Opponent move time waits for a complete
+observed opponent turn. Seeking, switching boards or restarting clears the
+old game context.
+
+UCI curves apply between searches and wait for the engine's acknowledgement
+before the next search starts. They keep your saved UCI defaults separate and
+restore them when a curve stops applying. Options need an advertised default.
+Buttons and server-managed MultiPV and variant options keep their existing
+controls. Files, colors, move-mix percentages and webhooks keep their ordinary
+controls as well.
+
+Dialog buttons share the same text weight as Upload, Backup and Reset settings.
+The native graph editor fills the window without a header. Move to the top edge
+to reveal its centered exit button, or press Escape. On macOS, Command-period
+also closes it. Controls share a row when they fit. Line and Point each keep
+their add button and small delete icon joined. As the window narrows,
+trailing controls move beside the coordinates below, with the zoom buttons
+staying together. Empty-editor guidance hides once these controls wrap.
+The line checkbox and label hide together when they do not
+fit beside the controls, then return when there is room. In narrow windows,
+controls stack inside a short, scrollable toolbar, with zoom and fit sharing
+a row and X/Y sharing another, with their labels beside the inputs. The curve
+dropdown sits directly below the setting picker. Drag the divider to adjust the toolbar height,
+use its arrow keys, or double-click to reset the split.
+Dimmed curve buttons open the variable where the existing curve lives.
+Live position markers update without rebuilding
+the graph, and its opaque woven background keeps software rendering responsive.
+
+**Upload** and **Backup** sit beside Reset settings. A backup
+contains that engine's saved defaults, curves and UCI values in a JSON file,
+keyed by the executable's SHA-256. Uploading checks the actual binary before
+replacing its settings, so a renamed or relocated copy of the same engine works.
+A different build needs its own config. Other engines stay untouched.
+Books, personalities and webhook addresses stay local and are left unchanged
+on import. UCI string options and message templates can contain your own paths
+or text, so check the JSON before sharing it.
+
+**Move TTS** reads the suggested move using chess notation, including captures,
+castling, promotion and check. It follows the displayed move filters and partial
+hints, waits for a stable suggestion and cancels retired suggestions. Hiding
+assistance or losing the board stops speech. Voice and speed save per engine.
+The app's 42 languages have translated move phrases. Automatic chooses a
+matching installed system voice, or you can pick any installed voice yourself
+and use Test voice. Picking another supported language uses its translated move phrases
+without changing the app language.
+If none is available, install a speech voice for that language through your OS
+language settings. Availability varies by platform and installed voice packs.
+The app does not upload positions to a TTS service. A system voice can use its
+own online service, so choose an offline OS voice if you need fully local audio.
+
+The engine gets the current FEN by default. **Send move history**, below Only top
+moves in each engine's settings, also sends verified standard-chess moves using
+UCI's `position fen ... moves ...` command. It is off by default and can be
+controlled with a dynamic curve too. The move list helps engines remember
+repetitions and any history-dependent playing style. It is not literal PGN text.
+A record starting midgame uses its first known FEN, without guessing earlier
+moves. Unreplayable or incomplete history, unsupported variants and a forced
+turn that changes the analyzed position use the current FEN instead. Brief
+same-position capture interruptions keep the proven move record. Switching
+the toggle restarts that engine's search on the current board.
+
+A late reply from the last position
 is discarded. If the engine returns an illegal move, the server tries once
 more without drawing it. After a second bad reply it waits for the next board.
-Four small green corner marks show where independence mode has found the board.
+Four small dark grey brackets with softly rounded corners show where independence
+mode has found the board.
 Corners without an arrow mean the reader sees the board but has no move to show
 yet, for example while the engine thinks or a turn policy suppresses suggestions.
 A diagram without turn evidence is analyzed using the reader's best guess.
 Losing the board or hiding the drawings clears the corners too.
+The short stale-metric grace period only applies while the board is still
+visible and its position is settling. Once the reader finds no board, it clears
+the analysis overlay without waiting for that grace period.
 On a confirmed position,
 restarting a search need not blink out an already verified suggestion. A legal
 line can stay visible while the engine retries a bad final move for that same FEN.
@@ -237,7 +394,16 @@ needs. A WinBoard-only engine needs its own UCI adapter.
 
 There are a few extras too, just like in the GUI:
 
-- **Arrow opacity** starts at 50%. Adjust it for each engine to make its arrows fainter or bolder.
+- **Arrow opacity** starts at 50%. Adjust it for each engine to make its arrows
+  fainter or bolder. Set it to 0% to skip drawing move hints entirely.
+- Opening another engine from the library leaves previously opened engines
+  running. Each engine follows the board and draws its own suggestions, metrics
+  and evaluation with its own settings. Side panels stack beside one another.
+  Their Dynamic Settings curves appear together, like separate profiles.
+  Selecting an already running engine does not restart its search. Kill still stops an
+  engine, and turning Independence mode off stops its engines together.
+  Move gestures clear all engines' outdated arrows together, and Hide conceals
+  their drawings together.
 - **Reset settings** restores the defaults for just this engine, including its UCI options.
   It clears the opening book and personality selections without deleting the files.
   Your global shortcuts and choice of engine stay as they are.
@@ -262,6 +428,8 @@ There are a few extras too, just like in the GUI:
 - **Filter shown pieces** has separate choices for your pieces and the opponent's,
   including other pieces on supported variant boards. It filters hints, not the
   recognized position sent to the engine.
+  The two groups stay side by side while the panel has room, accounting for the
+  chosen text size. Only very narrow panels stack them.
 - **Filled squares** can replace move arrows. Piece-only and destination-only
   hints still reveal just the requested square.
 - **Only warning moves** hides good moves and books. It requests up to 200
@@ -276,12 +444,87 @@ There are a few extras too, just like in the GUI:
   With both turn restrictions off, either side can get suggestions.
   Forcing a turn clears any en passant opportunity belonging to the other turn.
   A diagram alone cannot prove whose turn it really is.
-- **Rendering settings** includes controlled, contested and safe squares,
+- Shared board-rendering controls appear directly in **Settings**, above
+  **Custom Background Image**, while Independence mode is on. There is no
+  dropdown, and no engine needs to be selected or running.
+  They include controlled, contested and safe squares,
   dots, capture and long-range lines, knight vision, vision-side selection and
-  per-piece evaluations. Enable external rendering to show these layers.
+  per-piece evaluations. Their **Enable renderings** switch starts off.
+  These layers use one shared analyzer, not the engines in your library, and
+  are drawn once even when several engines are running. Their opacity and
+  dynamic curves are shared too. Engine evaluation is not a shared curve input.
+  On the first load, existing board-vision settings and matching curves move
+  from the selected engine, or the first saved engine with board vision enabled.
+  Later engine edits, resets and config imports leave the shared controls alone.
+  Evaluation bars and raw engine output stay in each engine's settings, with
+  their own rendering switch and opacity.
   Metrics run separately from move searches and stale results are discarded.
+  During the screen reader's movement pause, previous layers stay for up to two
+  seconds. Once the board is confirmed, the last complete layers stay until their
+  full replacement is ready, including slower piece evaluations. Partial results
+  never briefly remove the remaining labels, and resyncs on the same board keep
+  their paint too.
+  Move arrows still clear right away. Rendering opacity adjusts these
+  layers separately from arrow opacity, with 100% keeping their usual appearance.
+  **Evaluation bar** shows the engine's score with a 5 px gap, a thickness of
+  24 px and rounded 5 px corners. Score changes get a brief 260ms pixelated
+  transition at the black/white boundary, without showing the destination early.
+  The bar stays still otherwise, and
+  reduced-motion preferences skip the transition. **Evaluation bar side**, below the raw output
+  controls, places it on the left, right, top or bottom. Left is the default.
+  Previously saved side choices stay as they are.
+  The bar spans the board's height or width. White and black follow the
+  board orientation. It uses rendering opacity and works in both drawing modes.
+  Between moves it keeps the last score until a fresh one arrives, avoiding a
+  brief disappearance or a resize of the drawing window.
+  **Raw engine output** adds a live UCI response log beside the board.
+  Its side selector offers left, bottom or right, with bottom as the default.
+  Side panels span the board's height and bottom panels span its width. If the
+  evaluation bar uses the same side, the log sits outside it with a 5 px gap.
+  The log keeps the latest 40 responses, limits each to 512 characters and wraps
+  them using the actual font width to fill the padded area and show the newest
+  text. The charcoal panel has softly rounded corners and a subtle outline,
+  with the newest response slightly brighter than earlier ones. Faint dotted
+  lines separate responses, not their wrapped rows, with no line below the
+  last response. Output-only refreshes are batched every 100 ms.
+  Its dark background is fully opaque at 100% rendering opacity.
+  It respects rendering opacity, concealment and Solid drawing pixels too.
   They use the same shapes in smooth and Solid drawing pixels modes. Dots,
   text and thin lines can look grainier in the latter.
+  Knight Vision is the exception in appServer's Solid mode. It uses wide, hollow
+  pixel chevrons without shafts, with muted jade for your side and coral for
+  the opponent. Smooth mode and browser drawings keep their usual arrows.
+  Capture warnings and contested-square flames also use custom shaded pixel
+  drops and fire in appServer's Solid mode, instead of system emoji and their
+  bright halos. Their positions and rendering opacity stay the same.
+  Five extra pixel overlays are available in the shared rendering controls, off by default.
+  They require Solid drawing pixels and standard chess or Chess960, and follow
+  Vision overlay side and Rendering opacity.
+  Clicking a disabled pixel tactic highlights Solid drawing pixels in Settings.
+  Its saved value is loaded at startup,
+  so enabled pixel drawings do not need an off/on toggle first. The overlays are:
+  - **Pins and x-rays** draw broken threads through a blocker, with a small
+    filled, outlined clasp. Pins include relative pins to a more valuable piece.
+    X-rays show a valuable enemy piece behind your own blocker.
+  - **Fork indicators** mark an existing double attack on valuable pieces with
+    a fork badge and wide hollow chevrons. Pinned attackers are excluded.
+  - **Overloaded defenders** mark pieces whose removal would make at least two
+    attacked, valuable friendly pieces lose material in a legal capture exchange.
+    Hover over the marked defender to reveal its connections. The overlay still
+    passes clicks through, and native cursor polling stops when these links are
+    not needed.
+  - **Passed-pawn runways** place faint stepping stones ahead of a passed pawn
+    and a small crown at promotion. The route stops before any occupied square,
+    and blocked routes have no crown.
+  - **King escape routes** mark safe adjacent king destinations with open gates.
+    Safety is checked after moving or capturing, including newly opened attacks.
+  The pin, fork and defender badges use chunky, filled silhouettes and stronger
+  opacity to stay clear over pieces and board textures. Rendering opacity still
+  applies to all of them.
+  New tactical marks assemble over 180ms in four pixel steps. Unchanged marks
+  stay still, hover does not replay the effect, and reduced motion skips it.
+  The [Independent mode usage guide](../usage/index.html#independent-mode)
+  shows the actual icon artwork, explains each hint and includes test FENs.
 - **Auto conceal (ms)** hides drawings after the chosen time from starting
   or revealing them, not from the last move. Zero turns it off. A conceal key
   must be enabled so you can bring drawings back.
@@ -293,8 +536,17 @@ There are a few extras too, just like in the GUI:
   setting and the one holding it back lights up in soft yellow.
 - **Shortcuts** work anywhere on your desktop. **Q** hides the drawings and
   **R** restarts the engine and forces a fresh full-view board search.
-  This also works when no board has been found yet. Capture stays open and
-  remembered games are kept. Click a key to change it, or press Backspace to
+  They pause while an appServer window is focused. The Hide key can still bring
+  drawings back while the blurred hidden-drawings reminder is showing.
+  Restart stays paused. Release a held key before using it after leaving the app.
+  No running engine or board movement is needed. Whenever no board is confirmed,
+  the reader actively retries even a still screen at several resolutions and
+  tries other candidates when a checker pattern cannot produce a valid chess
+  position. There is no search timeout. Once a board is confirmed, normal
+  lightweight tracking resumes. Already-approved
+  capture stays open and remembered games are kept. If capture has stopped,
+  the key requests it again through the usual approval flow.
+  Click a key to change it, or press Backspace to
   turn it off. If you close the server with the drawings hidden, they stay
   hidden next time. While drawings are hidden, the server window is lightly blurred
   with a centered reminder showing which key brings them back. The reminder
@@ -591,10 +843,33 @@ isolated temporary configuration.
 In the engine console, the clock button cycles through full timestamps,
 seconds and milliseconds, two-digit seconds, and hidden timestamps. The choice
 applies to all consoles and is remembered when the server restarts.
+The header leaves out the engine name to make room for its controls. The name
+is still shown in the UCI input and the stop button's tooltip.
+
+The line-format button cycles through wrapped text, horizontal scrolling and
+aligned UCI columns. Aligned columns are the default for new preferences.
+Fields such as depth, MultiPV and scores line up across responses, while filters
+still match the original engine text. Existing wrapping preferences are kept.
+
+The layout button beside the pin appears when there are at least two consoles
+and switches between side-by-side and stacked views.
+Drag the boundary between two consoles to adjust their shares, or
+focus the boundary and use the arrow keys. Each layout keeps its own shares
+while the consoles remain open. The layout choice survives restarts.
+
+Hold and drag engine cards to rearrange the library. Their order is saved
+without stopping or starting any engines.
 
 The pin button beside the collapse button toggles Always on Top for the current
 window. Pinning keeps the Calculation Server above other normal windows until
 you unpin it or close the app.
+
+In narrow windows, dragging the panels up until the header disappears also
+hides the Add engine, Kill all and Settings panel. An icon-only Settings button
+stays beside the pin, leaving more room for logs. Drag back down to restore
+the full controls.
+
+The server remembers the window size and maximized state when you close it.
 
 The log-only button beside the pin hides console titles, controls, and command
 inputs. Click it again to restore them. It also applies to newly opened consoles.

@@ -90,41 +90,6 @@
                     </div>
                 </section>
                 <section>
-                    <h2>♟️ Supported Chess Sites</h2>
-                    <ul>
-                        <li><strong>Battletested</strong> (Should work flawlessly)
-                            <ul>
-                                <li><a href="https://www.chess.com/play" target="_blank" rel="noopener">Chess.com</a></li>
-                                <li><a href="https://lichess.org" target="_blank" rel="noopener">Lichess.org</a></li>
-                                <li><a href="https://playstrategy.org" target="_blank" rel="noopener">Playstrategy.org</a></li>
-                                <li><a href="https://www.pychess.org/" target="_blank" rel="noopener">Pychess.org</a></li>
-                                <li><a href="https://chess.net/" target="_blank" rel="noopener">Chess.net</a></li>
-                            </ul>
-                        </li>
-                        <li><strong>Stable</strong> (Works fine, but might have some minor bugs)
-                            <ul>
-                                <li><a href="https://app.edchess.io/" target="_blank" rel="noopener">EdChess.io</a></li>
-                                <li><a href="https://chess.org" target="_blank" rel="noopener">Chess.org</a></li>
-                                <li><a href="https://papergames.io/en/chess" target="_blank" rel="noopener">Papergames.io</a></li>
-                                <li><a href="https://www.coolmathgames.com/0-chess" target="_blank" rel="noopener">Coolmathgames.com</a></li>
-                            </ul>
-                        </li>
-                        <li><strong>Uncertain</strong> (Might work fine, be buggy, or not work at all)
-                            <ul>
-                                <li><a href="https://worldchess.com/" target="_blank" rel="noopener">Worldchess.com</a></li>
-                                <li><a href="https://gameknot.com" target="_blank" rel="noopener">Gameknot.com</a></li>
-                                <li><a href="https://immortal.game/" target="_blank" rel="noopener">Immortal.game</a></li>
-                                <li><a href="https://www.freechess.club/" target="_blank" rel="noopener">Freechess.club</a></li>
-                                <li><a href="https://play.chessclub.com/" target="_blank" rel="noopener">Chessclub.com</a></li>
-                            </ul>
-                        </li>
-                    </ul>
-
-                    <blockquote class="bordered">
-                        <p>⚠️ This list might be outdated. Click <a target="_blank" href="../app?hl=supportedSites">see all supported sites</a> in the GUI for the current one.</p>
-                    </blockquote>
-                </section>
-                <section>
                     <h2 id="languages">🌐 Languages</h2><img loading="lazy" alt="A.C.A.S translated to Japanese." height="267" src="../assets/images/example5.png">
                     <p>Change the language with the flag dropdown at the top right of the <a target="_blank" href="../app">GUI</a>.</p>
                 </section>
@@ -138,16 +103,11 @@
                     <p>For arrows over the shared board, start the <a href="#external">local Calculation Server</a> and enable <a href="../app/?shl=ghostScreenOverlay"><strong>Draw on screen</strong> in the Ghost Script settings</a>. The server matches a small board reference against local display images, so tab sharing and whole-screen sharing don't depend on where the GUI is. Images stay in memory on your computer and are not uploaded or saved. On macOS, allow Screen Recording for the server. Keep the entire board visible on one display. Drawings pause if it is hidden, covered or has no unique match, including identical copies on several displays. Optional pixel offsets still apply. Hover-only hints and native Linux Wayland are not supported here.</p>
                 </section>
                 <section>
-                    <h2 id="board-controls">♟️ Board Controls</h2>
+                    <h2 id="board-controls">Board Controls</h2>
                     <p>Use the plus and minus buttons on the GUI to resize its boards. <strong>Show FEN</strong> shows the current position as text and <strong>Show PGN</strong> shows the recorded moves. The PGN only contains positions A.C.A.S saw, so keep it connected from the start if you want the whole game.</p>
                 </section>
                 <section>
-                    <h2 id="external">🔥 Running External Engines</h2>
-                    <blockquote class="bordered">
-                        <p>External engines can be less stable and a bit slower than the built-in WASM engines, depending on your hardware and the engine.</p>
-                    </blockquote>
-
-                    <p>Not every engine has been tested, so please report any bugs you run into. The server runs on Windows, macOS and Linux. Windows gets the most testing.</p>
+                    <h2 id="external">Calculation Server (Local A.C.A.S)</h2>
 
                     <img loading="lazy" alt="A.C.A.S Server GUI" height="600" src="../assets/images/extgui.png">
 
@@ -161,12 +121,47 @@
 
                     <p>If the server is running but the GUI won't connect, check <strong>Server Port</strong> in Engine Settings. It must match the port shown in the Calculation Server. The GUI starts with 2800. The icon beside the server's port shows its status: spinning ring means it is waiting for the web GUI to connect, a checkmark in a circle means the web GUI is connected, and a warning triangle means an unauthorized connection was blocked. Hover over the port for details, or click it to change the port.</p>
 
-                    <h3>Connection status circle</h3>
-                    <ul>
-                        <li>🔴 The server could not start or crashed.</li>
-                        <li>🟢 The server is up but not connected.</li>
-                        <li>🔵 Connected to the GUI.</li>
+                    <h3 id="independent-mode">Independence mode</h3>
+                    <p>Want to skip the web GUI? Turn on <strong>Independence mode</strong> in the Calculation Server's Settings, add an engine, then open its settings with the sliders button on its card. Choose <strong>Use this engine</strong>. The server reads the largest visible chess board and draws right over it. Keep the whole board visible on one display. Board recognition stays on your computer. On macOS, allow Screen Recording. Native Linux Wayland is not supported.</p>
+                    <p><strong>Dynamic settings</strong> work here too. Click the small curve button beside a supported setting to open the <a href="#⚙️-dynamic-settings">graph editor</a>. Each engine keeps its own curves for search settings, rendering, toggles, menus and supported UCI options. Edits save automatically. The normal input keeps your saved default, and hovering or focusing its curve button shows the effective value.</p>
+                    <p>Curves can follow piece count, move number, your evaluation, material balance or the opponent's observed move time. Game-driven values update when the position changes. Evaluation uses the latest completed score, and opponent move time waits for a full observed turn. UCI changes apply between searches. Disable or remove a curve to return to the saved default.</p>
+                    <p><strong>Upload</strong> and <strong>Backup</strong> sit beside Reset settings. Save an engine's defaults, curves and UCI values as JSON, then load them for the same engine on another setup. The executable's SHA-256 must match. Other engines, local books, personalities and webhook addresses stay unchanged. Check UCI text values and message templates before sharing a config.</p>
+                    <p><strong>Move TTS</strong> speaks chess moves in your selected app language, including captures, castling and promotion. Pick a voice and speed in the engine's settings, then try <strong>Test voice</strong>. All 42 languages have translated move phrases. Audio needs a matching system voice installed through your operating system's language settings. Hiding assistance or losing the board stops speech, and partial hints stay partial.</p>
+                    <p>Open <strong>Board vision</strong> in that engine's settings to pick your overlays. The five pixel tactics below work with standard chess and Chess960, with <strong>Solid drawing pixels</strong> on in the main Settings. Clicking a disabled pixel tactic takes you straight to that setting and highlights it. Each tactic starts off, so just enable the ones you like.</p>
+                    <p><strong>Vision overlay side</strong> chooses whose hints you see. Jade is your side, coral is the other side. <strong>Rendering opacity</strong> controls how visible they are. New marks briefly assemble from pixels, while unchanged ones stay still. Reduced motion skips the assembly.</p>
+                    <ul class="tactical-legend">
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="clasp"></span></span>
+                            <div><strong>Pins and x-rays</strong><p>A lock-like clasp marks the piece in the middle of a broken thread. For a pin, an enemy piece is shielding a more valuable piece behind it. For an x-ray, the attacker's own piece is blocking the line.</p></div>
+                        </li>
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="forkMark"></span></span>
+                            <div><strong>Fork indicators</strong><p>The branching badge marks a piece already attacking at least two enemy minor pieces, rooks, queens or kings. Hollow pixel chevrons point at the targets.</p></div>
+                        </li>
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="chain"></span></span>
+                            <div><strong>Overloaded defenders</strong><p>A chain badge marks a defender holding together at least two attacked pieces. Removing it would leave both losing material in a static exchange check. Hover over the defender's square to see its connections. The overlay stays click-through.</p></div>
+                        </li>
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="step"></span><span data-overlay-icon="crown"></span></span>
+                            <div><strong>Passed-pawn runways</strong><p>Little stepping stones lead ahead of a passed pawn, stopping at the first occupied square. A crown appears on the promotion square only when the path reaches it. A passed pawn has no enemy pawn ahead on its file or either neighboring file.</p></div>
+                        </li>
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="gate"></span></span>
+                            <div><strong>King escape routes</strong><p>Small gates mark adjacent squares the king can safely step to, including safe captures. The check uses the board after the king moves, so opening a rook or bishop line matters too.</p></div>
+                        </li>
                     </ul>
+
+                    <h4 id="pixel-tactic-examples">Try the pixel tactics</h4>
+                    <p>Paste one of these FENs into a board editor or analysis board, then keep it visible with Independent mode running. Enable the matching overlay and use <strong>Both</strong> for Vision overlay side. These are small diagrams to make the marks easy to spot.</p>
+                    <ol id="pixel-tactic-positions">
+                        <li><p><strong>Pin:</strong> e7's knight shields the king on e8 from the rook on e1. Look for the clasp on e7 and the broken e-file thread.<br><code>4k3/4n3/8/8/8/8/8/4R1K1 w - - 0 1</code></p></li>
+                        <li><p><strong>X-ray:</strong> the bishop on e4 sits between its rook on e1 and the enemy queen on e7.<br><code>7k/4q3/8/8/4B3/8/8/4R1K1 w - - 0 1</code></p></li>
+                        <li><p><strong>Fork:</strong> the knight on d4 attacks the rook on c6 and queen on e6.<br><code>7k/8/2r1q3/8/3N4/8/8/K7 w - - 0 1</code></p></li>
+                        <li><p><strong>Overloaded defender:</strong> the bishop on d5 protects both rooks on b3 and f3. The d3 pawn blocks the rooks from protecting each other. Hover over d5 for the connections.<br><code>1r3r1k/8/8/3B4/8/1R1P1R2/8/6K1 w - - 0 1</code></p></li>
+                        <li><p><strong>Passed pawn:</strong> the a4 pawn gets stones on a5, a6 and a7, then a crown on a8.<br><code>7k/8/8/8/P7/8/8/6K1 w - - 0 1</code></p></li>
+                        <li><p><strong>King escapes:</strong> White is in check along the e-file. Look for gates on d1, f1, d2 and f2.<br><code>4k3/8/8/8/4r3/8/8/4K3 w - - 0 1</code></p></li>
+                    </ol>
 
                     <h3>Risks of hosting a server</h3>
 
@@ -659,6 +654,8 @@
     </main>
     <script async="" src="../assets/js/site-additional-content.js"></script>
     <script defer="" src="../assets/js/usage-finder.js"></script>
+    <script defer src="../appServer/ui/screenOverlayArt.js"></script>
+    <script defer src="../assets/js/overlay-legend.js"></script>
     <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
 </body>
 </html>

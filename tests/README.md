@@ -9,6 +9,10 @@ Display matching checks include scaling, negative monitor origins, duplicate
 boards and cleanup while a match is in flight. They also measure 4K tracked
 matching against a 16.7ms median budget for 8x8, 10x8 and 10x10 boards, run the real
 capture renderer with a synthetic 4K stream, and check stale-arrow paint ordering.
+Browser worker checks cover both pull capture and quiet-stream fallback, with
+unchanged frame timestamps. They verify the 150ms multi-scale hunt keeps going
+beyond ten seconds, skips a larger empty board to find a paused middlegame and
+resumes automatically after losing a confirmed board.
 Mouse gesture checks cover two-click moves, drags, same-square deselection,
 outside clicks, variants, changing positions and native listener cleanup.
 `node --test tests\desktop-board-reader.test.mjs` checks opt-in native capture,
@@ -74,11 +78,19 @@ one legal suggestion and checks the reply on the resulting position.
 checks own and enemy piece filters, filled and partial hints, warning-only
 selection, all turn-policy combinations, Discord destination validation and
 latest-event delivery, and the settings controls in isolated browser contexts.
+Graph checks cover the borderless fullscreen layout, woven opaque background,
+translated engine prompts, hover states and live updates with GPU acceleration
+disabled. The shared web editor is checked separately for profile inheritance.
 The native engine suite above also changes turn settings on a stationary board,
 checks warning-mode MultiPV, auto conceal and an unchanged FEN after restart.
 Webhook tests mock fetch and never contact Discord.
 Metric tests check shared geometry and real off-thread piece contributions,
 including rendering modes, cancellation and packaged resources.
+Board-only rendering controls are checked expanded in the main Settings panel,
+between two faint dividers above Custom Background Image. Their values and
+curves work without engines, migrate once from older engine settings and draw
+through one shared analyzer even with several engines. Engine evaluation bars,
+raw output, resets and config imports remain separate.
 
 ## BookSmith personalities
 
@@ -779,6 +791,29 @@ manager's granted sandbox, not on injecting this script into the page.
 `https://update.greasyfork.org/scripts/604137/1988721/DynamicSettingsjs.js`;
 there is no inline userscript copy. The GUI uses the same implementation in
 `userscript-components/DynamicSettings.js`.
+
+The local server uses that evaluator too. Run
+`node --test tests\independent-config.test.mjs tests\independent-dynamic-settings.test.mjs tests\independent-settings-ui.test.mjs`
+for curve validation, packaging, per-engine persistence, live previews, keyboard
+focus, UCI input types and narrow or scaled graph layouts. It also checks native
+control styling, sideways variable scrolling, SHA-keyed config validation,
+all 42 tactical and speech catalogs, chess move phrasing, voice matching and
+stale speech cancellation. Browser speech tests use deterministic voice mocks,
+so they check requested text and voice selection without playing audio.
+The setting matrix checks every supported setting against all five variables,
+including typed bounds, interpolation, missing context and saved-default restoration.
+Native regressions also check actual tooltip pixels over the settings header,
+dialog button weights, unavailable-setting shortcuts, live-context loading races
+and read-only UCI comparisons with different limits or dropdown choices.
+`node --test --test-name-pattern="dynamic|engine config imports|move speech|real UCI searches" tests\independent-engine.test.mjs`
+also checks confirmed-game context, completed evaluations, observed opponent
+turns, persistent config import, filtered speech and real engine acknowledgement
+before applying a dynamic search. The CommonJS evaluator export is desktop-only
+and does not need a GreasyFork component publication.
+Native history tests also check the opt-in per-engine toggle, immediate search
+updates, capture recovery and the same verified UCI move lists the web GUI uses.
+Special moves, incomplete histories and turn overrides are covered without
+running any downloaded third-party engine.
 
 **Board parser is extracted and published.** `acas.user.js` now
 instantiates `BoardChangeParser` and contains no inline parser implementation.

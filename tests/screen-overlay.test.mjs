@@ -13,6 +13,8 @@ import { ScreenOverlayManager } from '../appServer/backend/screenOverlayManager.
 import { parseClientMessage } from '../appServer/backend/uciCommand.js';
 import { matchCaptureBoard, CaptureBoardMatcher } from '../appServer/backend/captureBoardMatcher.js';
 import { CaptureBoardResolver } from '../appServer/backend/captureBoardResolver.js';
+import { createMetricShapes } from '../app/assets/js/instance/metricGeometry.js';
+import { createTacticalShapes, tacticalFlags } from '../app/assets/js/instance/tacticalVision.js';
 import * as vision from '../app/assets/js/screenBoard/vision.js';
 import { chromium } from 'playwright';
 import { startServer } from './maia-elo/serve.mjs';
@@ -72,6 +74,10 @@ test('unsupported or unsafe drawing fields produce explicit status errors, even 
         [s => { s.type = 'futureShape'; }, /Unsupported overlay shape type/],
         [s => { s.unsupported = 'style.transform'; }, /Unsupported shape field: unsupported/],
         [s => { s.config.existingElem = {}; }, /Unsupported shape config field: existingElem/],
+        [s => { s.pixelArt = 'unknown'; }, /Invalid pixel art shape/],
+        [s => { s.type = 'rectangle'; s.pixelArt = 'knight'; }, /Invalid pixel art shape/],
+        [s => { s.hoverSquare = 'd5'; }, /Invalid defensive hover square/],
+        [s => { s.pixelArt = 'thread'; s.positions = ['a1', 'a1']; }, /distinct squares/],
         [s => { s.config.style = 'background-image:url(https://evil);'; }, /Unsupported shape style: background-image/],
         [s => { s.config.style = 'fill:url(https://evil);'; }, /shape style value: fill/],
         [s => { s.config.style = 'fill'; }, /Invalid shape style declaration/],
@@ -105,6 +111,34 @@ test('shape descriptors are bounded strings and never markup', () => {
     assert.throws(() => normalizeOverlay(data), /descriptor: title/);
     data.shapes[0].title = {};
     assert.throws(() => normalizeOverlay(data), /descriptor: title/);
+});
+
+test('evaluation bar values are bounded for both native and browser overlays', () => {
+    for(const data of [snapshot(), captureSnapshot()]) {
+        data.evalBar = { whiteShare: 0.75, opacity: 0.4 };
+        assert.deepEqual(normalizeOverlay(data).evalBar, data.evalBar);
+        for(const side of ['left', 'right', 'top', 'bottom'])
+            assert.equal(normalizeOverlay({ ...data, evalBar: { ...data.evalBar, side } }).evalBar.side, side);
+        for(const invalid of [{ whiteShare: -0.1, opacity: 1 }, { whiteShare: 1.1, opacity: 1 },
+            { whiteShare: 0.5, opacity: NaN }, { whiteShare: 0.5, opacity: 2 },
+            { whiteShare: 0.5, opacity: 1, side: 'outside' },
+            { whiteShare: 0.5, opacity: 1, html: '<script>' }]) {
+            assert.throws(() => normalizeOverlay({ ...data, evalBar: invalid }), /evaluation bar/);
+        }
+    }
+});
+
+test('raw engine output is bounded plain text for native and browser overlays', () => {
+    for(const data of [snapshot(), captureSnapshot()]) {
+        const output = { lines: ['info depth 1 score cp 20 pv e2e4', '<script>alert(1)</script>'],
+            side: 'left', opacity: 0.4 };
+        assert.deepEqual(normalizeOverlay({ ...data, rawEngineOutput: output }).rawEngineOutput, output);
+        for(const invalid of [{ ...output, lines: Array(41).fill('info') },
+            { ...output, lines: ['x'.repeat(513)] }, { ...output, lines: [3] },
+            { ...output, lines: ['info\nbestmove e2e4'] }, { ...output, side: 'top' },
+            { ...output, opacity: NaN }, { ...output, html: '<script>' }])
+            assert.throws(() => normalizeOverlay({ ...data, rawEngineOutput: invalid }), /raw engine output/);
+    }
 });
 
 test('converts Chromium and Firefox geometry with scaling and rejects off-screen boards', () => {
@@ -384,6 +418,607 @@ class FakeWindow extends EventEmitter {
     setBounds(bounds) { this.bounds = bounds; this.moves++; }
     destroy() { this.destroyed = true; this.emit('closed'); }
 }
+
+test('evaluation bar expands only the drawing window, leaving board hit testing unchanged', async t => {
+    const win = new FakeWindow(), client = {};
+    const bounds = { x: 100, y: 200, width: 400, height: 400, scaleFactor: 1 };
+    const manager = new ScreenOverlayManager({ screen, createWindow: () => win, resolveCapture: () => bounds });
+    t.after(() => manager.close());
+    const data = { ...captureSnapshot(), positionId: 'bar-test', evalBar: { whiteShare: 0.7, opacity: 0.6 } };
+    manager.receive(client, data);
+    await new Promise(resolve => setImmediate(resolve));
+    win.webContents.emit('did-finish-load');
+    assert.deepEqual(win.bounds, { x: 100, y: 200, width: 429, height: 400 });
+    assert.deepEqual(manager.inputTargets()[0].bounds, bounds);
+    assert.deepEqual(win.painted.evalBar, data.evalBar);
+    for(const [side, expected] of [
+        ['left', { x: 71, y: 200, width: 429, height: 400 }],
+        ['top', { x: 100, y: 171, width: 400, height: 429 }],
+        ['bottom', { x: 100, y: 200, width: 400, height: 429 }],
+        ['right', { x: 100, y: 200, width: 429, height: 400 }]
+    ]) {
+        manager.receive(client, { ...data, evalBar: { ...data.evalBar, side } });
+        await new Promise(resolve => setImmediate(resolve));
+        assert.deepEqual(win.bounds, expected);
+        assert.deepEqual(manager.inputTargets()[0].bounds, bounds);
+        assert.equal(win.painted.evalBar.side, side);
+    }
+    manager.setDither(true);
+    assert.equal(win.painted.dither, true);
+    assert.deepEqual(win.painted.evalBar, { ...data.evalBar, side: 'right' });
+    manager.receive(client, { ...data, evalBar: undefined });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(win.bounds, { x: 100, y: 200, width: 400, height: 400 });
+    assert.equal(win.painted.evalBar, undefined);
+});
+
+test('only appServer solid-mode Knight Vision uses board-aligned pixel arrows across flips and resizes', async t => {
+    const browser = await chromium.launch({ headless: true });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 480, height: 480 } });
+    await page.addInitScript(() => {
+        window.screenOverlay = { onSnapshot: callback => { window.applyOverlay = callback; } };
+    });
+    await page.goto(pathToFileURL(path.resolve('appServer', 'ui', 'screenOverlay.html')).href);
+    const metrics = createMetricShapes({
+        fen: '3n3k/8/8/8/3N4/8/8/K7 w - - 0 1',
+        settings: { renderKnightVision: true }
+    });
+    assert.equal(metrics.filter(item => item.shapeSquare[0] === 'd4').length, 8);
+    const arrows = metrics.map((item, id) => ({
+        id, type: item.shapeType, positions: item.shapeSquare, config: item.shapeConfig,
+        pixelArt: item.pixelArt, display: '', animations: []
+    }));
+    arrows.push({ ...arrows[0], id: 1000, pixelArt: undefined });
+    const data = normalizeOverlay({ ...snapshot(), shapes: arrows });
+    for(const size of [480, 720]) {
+        await page.setViewportSize({ width: size, height: size });
+        const checks = await page.evaluate(async data => {
+            const checks = [], svg = document.querySelector('body > svg');
+            for(const orientation of ['w', 'b']) {
+                window.applyOverlay({ ...data, orientation, dither: false });
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                const original = [...svg.children], normal = original.at(-1), normalPoints = normal.getAttribute('points');
+                checks.push(original.every(element => element.localName === 'polygon'));
+                const originalOpacity = original.map(element => element.style.opacity);
+                window.applyOverlay({ ...data, orientation, dither: true });
+                checks.push(svg.lastElementChild === normal && normal.getAttribute('points') === normalPoints);
+                const rect = svg.getBoundingClientRect(), square = rect.width / 8;
+                const pixel = Math.max(1, Math.round(square / 32));
+                const paths = [...svg.children].slice(0, -1);
+                checks.push(paths.length === data.shapes.length - 1);
+                for(const [index, path] of paths.entries()) {
+                    checks.push(path.localName === 'path' && !path.hasAttribute('transform'));
+                    checks.push(path.style.shapeRendering === 'crispedges' || path.style.shapeRendering === 'crispEdges');
+                    checks.push(path.style.opacity === originalOpacity[index]);
+                    checks.push([...path.getAttribute('d').matchAll(/-?\d+(?:\.\d+)?/g)]
+                        .every(match => Number(match[0]) % pixel === 0));
+                    const target = data.shapes[index].positions[1];
+                    let x = (target.charCodeAt(0) - 96.5) * square, y = (8.5 - Number(target.slice(1))) * square;
+                    if(orientation === 'b') { x = rect.width - x; y = rect.height - y; }
+                    const box = path.getBBox();
+                    checks.push(Math.hypot(box.x + box.width / 2 - x, box.y + box.height / 2 - y) < square * 0.4);
+                    checks.push(box.width > pixel && box.height > pixel);
+                    const from = data.shapes[index].positions[0];
+                    let fromX = (from.charCodeAt(0) - 96.5) * square, fromY = (8.5 - Number(from.slice(1))) * square;
+                    if(orientation === 'b') { fromX = rect.width - fromX; fromY = rect.height - fromY; }
+                    const distance = Math.hypot(x - fromX, y - fromY);
+                    const ux = (x - fromX) / distance, uy = (y - fromY) / distance;
+                    checks.push(!path.isPointInFill(new DOMPoint(x - ux * square * 0.075, y - uy * square * 0.075)));
+                    const outline = Array.from({ length: 100 }, (_, i) =>
+                        path.getPointAtLength(path.getTotalLength() * i / 100));
+                    const across = outline.map(point => -uy * point.x + ux * point.y);
+                    checks.push(Math.max(...across) - Math.min(...across) > square * 0.32);
+                }
+                checks.push(new Set(paths.map(path => path.style.fill)).size === 2);
+                window.applyOverlay({ ...data, orientation, dither: true });
+                checks.push(paths.every((path, index) => svg.children[index] === path));
+                window.applyOverlay({ ...data, orientation, dither: false });
+                checks.push([...svg.children].every(element => element.localName === 'polygon'));
+                checks.push(original.every((element, index) =>
+                    element.getAttribute('points') === svg.children[index].getAttribute('points')
+                    && element.getAttribute('style') === svg.children[index].getAttribute('style')));
+            }
+            return checks;
+        }, data);
+        assert.ok(checks.every(Boolean), `pixel arrows preserve targets, side colors, opacity and smooth geometry at ${size}px`);
+    }
+});
+
+test('solid metric emoji become shaded pixel sprites without halos, preserving placement, layering and ordinary text', async t => {
+    const browser = await chromium.launch({ headless: true });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 640, height: 640 }, deviceScaleFactor: 1.5 });
+    await page.addInitScript(() => {
+        window.screenOverlay = { onSnapshot: callback => { window.applyOverlay = callback; } };
+    });
+    await page.goto(pathToFileURL(path.resolve('appServer', 'ui', 'screenOverlay.html')).href);
+    const metrics = createMetricShapes({
+        fen: '4k3/8/8/3r4/3Q4/8/8/4K3 w - - 0 1',
+        settings: { renderPiecePlayerCapture: true, renderPieceEnemyCapture: true, renderSquareContested: true }
+    });
+    assert.deepEqual([...new Set(metrics.map(item => item.pixelArt).filter(Boolean))].sort(),
+        ['blood', 'drop', 'fire', 'halo']);
+    const shapes = metrics.map((item, id) => ({
+        id, type: item.shapeType, positions: item.shapeSquare,
+        config: { ...item.shapeConfig, style: `${item.shapeConfig.style} opacity: 0.55;` },
+        ...(item.pixelArt ? { pixelArt: item.pixelArt } : {}),
+        ariaLabel: `metric-${id}`, display: '', animations: []
+    }));
+    shapes.push({ id: 1000, type: 'text', positions: 'a1', config: { text: '42' },
+        ariaLabel: 'ordinary', display: '', animations: [] });
+    const data = normalizeOverlay({ ...snapshot(), shapes });
+    const results = await page.evaluate(async data => {
+        const checks = [], svg = document.querySelector('body > svg');
+        const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        for(const orientation of ['w', 'b']) {
+            window.applyOverlay({ ...data, orientation, dither: false });
+            await frame();
+            checks.push(svg.children.length === data.shapes.length);
+            const original = data.shapes.map(shape => {
+                const element = svg.querySelector(`[aria-label="${shape.ariaLabel}"]`);
+                return { tag: element.localName, style: element.getAttribute('style'), text: element.textContent };
+            });
+            window.applyOverlay({ ...data, orientation, dither: true });
+            const square = document.getElementById('board').clientWidth / 8;
+            const board = svg.getBoundingClientRect();
+            for(const shape of data.shapes) {
+                const element = svg.querySelector(`[aria-label="${shape.ariaLabel}"]`);
+                if(shape.pixelArt === 'halo') { checks.push(!element); continue; }
+                if(!shape.pixelArt) {
+                    checks.push(element.localName === (shape.type === 'rectangle' ? 'rect' : shape.type)
+                        && !element.hasAttribute('data-pixel-icon'));
+                    continue;
+                }
+                checks.push(element.localName === 'svg' && element.dataset.pixelIcon === shape.pixelArt);
+                checks.push(element.getAttribute('role') === 'img' && !element.querySelector('text'));
+                checks.push(Number(element.style.opacity) === 0.55);
+                const viewBox = element.viewBox.baseVal;
+                const colors = new Set();
+                for(const path of element.querySelectorAll('path')) {
+                    colors.add(path.getAttribute('fill'));
+                    checks.push(CSS.supports('color', path.getAttribute('fill')));
+                    const box = path.getBBox();
+                    checks.push(box.x >= 0 && box.y >= 0 && box.x + box.width <= viewBox.width
+                        && box.y + box.height <= viewBox.height);
+                }
+                checks.push(colors.size >= 3);
+                let x = (shape.positions.charCodeAt(0) - 96.5) * square, y = (8.5 - Number(shape.positions.slice(1))) * square;
+                if(orientation === 'b') { x = board.width - x; y = board.height - y; }
+                const [offsetX, offsetY] = shape.config.position || [0, 0];
+                const box = element.getBoundingClientRect();
+                checks.push(Math.abs(box.x - board.x + box.width / 2 - x - square * offsetX / 2) < 0.1);
+                checks.push(Math.abs(box.y - board.y + box.height / 2 - y + square * offsetY / 2) < 0.1);
+                const children = [...svg.children];
+                checks.push(children.filter(child => child.localName === 'rect')
+                    .every(rect => children.indexOf(rect) < children.indexOf(element)));
+            }
+            const icon = svg.querySelector('[data-pixel-icon]'), before = icon.getBoundingClientRect();
+            Object.assign(document.getElementById('board').style, { width: '75%', height: '75%' });
+            await frame();
+            checks.push(svg.contains(icon) && Math.abs(icon.getBoundingClientRect().width - before.width * 0.75) < 0.1);
+            window.applyOverlay({ ...data, orientation, dither: false });
+            await frame();
+            checks.push(svg.children.length === data.shapes.length && !svg.querySelector('[data-pixel-icon]'));
+            checks.push(data.shapes.every((shape, index) => {
+                const element = svg.querySelector(`[aria-label="${shape.ariaLabel}"]`), previous = original[index];
+                return element.localName === previous.tag && element.getAttribute('style') === previous.style
+                    && element.textContent === previous.text;
+            }));
+        }
+        return checks;
+    }, data);
+    assert.ok(results.every(Boolean), `pixel sprites preserve opacity, square offsets, front layers and smooth originals: ${JSON.stringify(results)}`);
+});
+
+test('pixel tactics are Solid-only, assemble once and reveal defender threads only for the hovered square', async t => {
+    const browser = await chromium.launch({ headless: true });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 640, height: 640 } });
+    await page.addInitScript(() => {
+        window.screenOverlay = {
+            onSnapshot: callback => { window.applyOverlay = callback; },
+            onPointer: callback => { window.movePointer = callback; }
+        };
+    });
+    await page.goto(pathToFileURL(path.resolve('appServer', 'ui', 'screenOverlay.html')).href);
+    const settings = Object.fromEntries(tacticalFlags.map(flag => [flag, true]));
+    const packets = [
+        '4k3/4n3/8/8/8/8/8/4R1K1 w - - 0 1',
+        '7k/8/2r1q3/8/3N4/8/8/K7 w - - 0 1',
+        '1r3r1k/8/8/3B4/P7/1R1P1R2/8/6K1 w - - 0 1'
+    ].map(fen => normalizeOverlay({ ...snapshot(), shapes: [
+        ...createTacticalShapes({ fen, settings }).map((item, id) => ({
+            id, type: item.shapeType, positions: item.shapeSquare, config: item.shapeConfig,
+            pixelArt: item.pixelArt, ...(item.hoverSquare ? { hoverSquare: item.hoverSquare } : {}),
+            ariaLabel: `tactical-${id}`, display: '', animations: []
+        })), shape(9000)
+    ] }));
+    const results = await page.evaluate(async packets => {
+        const checks = [], kinds = new Set(), svg = document.querySelector('body > svg');
+        const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        for(const packet of packets) for(const orientation of ['w', 'b']) {
+            window.applyOverlay({ ...packet, orientation, dither: false });
+            await frame();
+            checks.push(svg.children.length === 1 && !svg.querySelector('[data-tactical-art]'));
+            const ordinary = svg.firstElementChild;
+            window.applyOverlay({ ...packet, orientation, dither: true });
+            const arts = [...svg.querySelectorAll('[data-tactical-art]')];
+            checks.push(arts.length === packet.shapes.length - 1 && svg.contains(ordinary));
+            const animations = arts.flatMap(element => element.getAnimations());
+            checks.push(animations.length > 0);
+            animations.forEach(animation => animation.pause());
+            for(const art of arts) {
+                kinds.add(art.dataset.tacticalArt);
+                if(art.dataset.tacticalArt !== 'defender') continue;
+                checks.push(art.style.display === 'none');
+                const descriptor = packet.shapes.find(shape => shape.ariaLabel === art.getAttribute('aria-label'));
+                window.movePointer(descriptor.hoverSquare);
+                checks.push(art.style.display === '');
+                window.movePointer('a8');
+                checks.push(art.style.display === 'none');
+            }
+            window.applyOverlay({ ...packet, orientation, dither: true });
+            checks.push(arts.every(art => svg.contains(art)));
+            checks.push(animations.every(animation => arts.some(art => art.getAnimations().includes(animation))));
+            const line = arts.find(art => art.localName === 'path');
+            if(line) {
+                const d = line.getAttribute('d');
+                Object.assign(document.getElementById('board').style, { width: '75%', height: '75%' });
+                await frame();
+                checks.push(svg.contains(line) && line.getAttribute('d') !== d);
+            }
+            window.movePointer(null);
+            window.applyOverlay({ ...packet, orientation, dither: false });
+            checks.push(svg.children.length === 1 && svg.firstElementChild === ordinary);
+        }
+        return { checks, kinds: [...kinds].sort() };
+    }, packets);
+    assert.ok(results.checks.every(Boolean), `tactical layering, hover and change-only assembly: ${JSON.stringify(results.checks)}`);
+    assert.deepEqual(results.kinds, ['chain', 'clasp', 'crown', 'defender', 'fork', 'forkMark', 'gate', 'step', 'thread']);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert.equal(await page.evaluate(packet => {
+        window.applyOverlay({ ...packet, dither: true });
+        return [...document.querySelectorAll('[data-tactical-art]')].flatMap(element => element.getAnimations()).length;
+    }, packets[0]), 0, 'reduced motion skips the pixel assembly');
+});
+
+test('click-through native hover maps display coordinates and stops polling when hidden or switched off', t => {
+    const win = new FakeWindow(), client = {}, cursor = { x: -100, y: -100 };
+    win.autoPaint = false;
+    const manager = new ScreenOverlayManager({
+        createWindow: () => win, screen: { ...screen, getCursorScreenPoint: () => cursor }, dither: true
+    });
+    t.after(() => manager.close());
+    const data = { ...snapshot(), shapes: [{ ...shape(), pixelArt: 'defender', hoverSquare: 'd5' }] };
+    manager.receive(client, data);
+    win.webContents.emit('did-finish-load');
+    const entry = manager.clients.get(client).get(data.instanceId), bounds = entry.bounds;
+    const pointer = () => win.messages.filter(message => message[0] === 'screenOverlayPointer').at(-1)?.[1];
+    assert.equal(pointer(), null);
+    cursor.x = bounds.x + bounds.width * 3.5 / 8;
+    cursor.y = bounds.y + bounds.height * 3.5 / 8;
+    manager.syncHover();
+    assert.equal(pointer(), 'd5');
+    const count = win.messages.length;
+    manager.syncHover();
+    assert.equal(win.messages.length, count, 'stationary cursors do not keep sending IPC');
+    manager.receive(client, { ...data, orientation: 'b' });
+    assert.equal(pointer(), 'e4');
+    manager.setDither(false);
+    assert.equal(manager.hoverTimer, null);
+    manager.setDither(true);
+    assert.ok(manager.hoverTimer);
+    manager.receive(client, { ...data, visible: false });
+    assert.equal(manager.hoverTimer, null);
+    manager.disconnect(client);
+    assert.equal(manager.hoverTimer, null);
+});
+
+test('plain evaluation bars animate only changed scores, retarget without jumps and respect reduced motion', async t => {
+    const browser = await chromium.launch({ headless: true });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 400, height: 400 } });
+    await page.addInitScript(() => {
+        const frames = new Map();
+        let id = 0;
+        window.evalClock = 0;
+        performance.now = () => window.evalClock;
+        window.requestAnimationFrame = callback => { frames.set(++id, callback); return id; };
+        window.cancelAnimationFrame = id => frames.delete(id);
+        window.stepEvaluation = elapsed => {
+            window.evalClock = elapsed;
+            const pending = [...frames.values()];
+            frames.clear();
+            for(const callback of pending) callback(elapsed);
+            return frames.size;
+        };
+        window.screenOverlay = { onSnapshot: callback => { window.applyOverlay = callback; } };
+    });
+    await page.goto(pathToFileURL(path.resolve('appServer', 'ui', 'screenOverlay.html')).href);
+    const result = await page.evaluate(async () => {
+        const checks = [];
+        async function pixels() {
+            const bar = document.getElementById('evaluation-bar'), rect = bar.getBoundingClientRect();
+            const clone = bar.cloneNode(true), filter = document.getElementById('overlay-dither');
+            if(filter && bar.style.filter) clone.querySelector('defs').appendChild(filter.cloneNode(true));
+            const image = new Image();
+            image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(clone))}`;
+            await image.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(rect.width); canvas.height = Math.round(rect.height);
+            const context = canvas.getContext('2d');
+            context.drawImage(image, 0, 0);
+            return context.getImageData(0, 0, canvas.width, canvas.height).data;
+        }
+        for(const side of ['left', 'right', 'top', 'bottom']) for(const orientation of ['w', 'b'])
+            for(const dither of [false, true]) {
+                const snapshot = { dimensions: [8, 8], orientation, shapes: [], dither };
+                const apply = whiteShare => window.applyOverlay({ ...snapshot,
+                    evalBar: { side, whiteShare, opacity: 0.6 } });
+                window.applyOverlay(snapshot);
+                window.evalClock = 0;
+                apply(0.25);
+                const pixels = document.getElementById('evaluation-change');
+                checks.push(pixels.childElementCount === 0);
+                apply(0.75);
+                checks.push(pixels.childElementCount === 6);
+                window.stepEvaluation(100);
+                const bar = document.getElementById('evaluation-bar').getBoundingClientRect();
+                const horizontal = side === 'top' || side === 'bottom';
+                const whiteAtStart = horizontal ? orientation === 'w' : orientation === 'b';
+                const positions = () => {
+                    return [...pixels.children].map(rect => {
+                        const start = Number(rect.getAttribute(horizontal ? 'x' : 'y'));
+                        const size = Number(rect.getAttribute(horizontal ? 'width' : 'height'));
+                        return whiteAtStart ? start + size : start;
+                    });
+                };
+                const before = positions(), first = pixels.firstChild;
+                checks.push(new Set(before).size > 1);
+                apply(0.75);
+                checks.push(first === pixels.firstChild);
+                apply(0.5);
+                checks.push(positions().every((value, i) => Math.abs(value - before[i]) < 0.01));
+                checks.push(window.stepEvaluation(400) === 0 && pixels.childElementCount === 0);
+                const white = document.getElementById('evaluation-white');
+                checks.push(Math.abs(Number(white.getAttribute(horizontal ? 'width' : 'height'))
+                    - (horizontal ? bar.width : bar.height) * 0.5) < 0.01);
+                apply(0.5);
+                checks.push(pixels.childElementCount === 0);
+                apply(1);
+                window.applyOverlay(snapshot);
+                checks.push(window.stepEvaluation(800) === 0 && !document.getElementById('evaluation-bar'));
+                apply(0.5);
+                checks.push(pixels.childElementCount === 0);
+            }
+        const ghostFree = [];
+        for(const side of ['right', 'bottom']) for(const orientation of ['w', 'b'])
+            for(const dither of [false, true]) for(const [from, to] of [[0.4, 0.6731], [0.6731, 0.4]]) {
+            const snapshot = { dimensions: [8, 8], orientation, shapes: [], dither };
+            const apply = whiteShare => window.applyOverlay({ ...snapshot,
+                evalBar: { side, whiteShare, opacity: 0.6 } });
+            window.applyOverlay(snapshot);
+            window.evalClock = 0;
+            apply(from);
+            const before = await pixels();
+            apply(to);
+            const after = await pixels();
+            ghostFree.push(after.every((value, i) => value === before[i]));
+            window.stepEvaluation(100);
+            const moving = await pixels();
+            apply(from);
+            const retargeted = await pixels();
+            ghostFree.push(retargeted.every((value, i) => value === moving[i]));
+        }
+        window.applyOverlay({ dimensions: [8, 8], orientation: 'b', shapes: [],
+            evalBar: { side: 'bottom', whiteShare: 0.5, opacity: 0.6 } });
+        window.applyOverlay({ dimensions: [8, 8], orientation: 'b', shapes: [],
+            evalBar: { side: 'bottom', whiteShare: 0.2, opacity: 0.6 } });
+        return { checks, ghostFree, active: document.getElementById('evaluation-change').childElementCount };
+    });
+    assert.ok(result.checks.every(Boolean), 'scores use staggered pixel columns, preserve in-flight positions and settle without idle work');
+    assert.ok(result.ghostFree.every(Boolean), `fractional score changes cannot reveal the destination early: ${JSON.stringify(result.ghostFree)}`);
+    assert.equal(result.active, 6);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() => document.getElementById('evaluation-change').childElementCount === 0,
+        null, { polling: 10, timeout: 2000 });
+    assert.equal(await page.evaluate(() => {
+        window.applyOverlay({ dimensions: [8, 8], orientation: 'w', shapes: [],
+            evalBar: { side: 'bottom', whiteShare: 1, opacity: 0.6 } });
+        return document.getElementById('evaluation-change').childElementCount;
+    }), 0, 'reduced-motion users get immediate scores without a transition');
+});
+
+test('independent panel slots keep native board coordinates fixed before late paint arrives', async t => {
+    const win = new FakeWindow(), client = {}, transient = [];
+    const bounds = { x: 500, y: 200, width: 400, height: 400, scaleFactor: 1 };
+    const manager = new ScreenOverlayManager({ screen, createWindow: () => win, resolveCapture: () => bounds });
+    t.after(() => manager.close());
+    const setBounds = win.setBounds.bind(win);
+    win.setBounds = next => {
+        setBounds(next);
+        if(win.painted) transient.push({
+            x: next.x + (win.painted.boardRect?.x || 0),
+            y: next.y + (win.painted.boardRect?.y || 0)
+        });
+    };
+    const options = { boardCorners: true, boardIntro: true,
+        panelLayout: { evalBarSide: 'left', rawEngineOutputSide: 'bottom' } };
+    const data = { ...captureSnapshot(), positionId: 'intro' };
+    const settle = () => new Promise(resolve => setImmediate(resolve));
+    manager.receive(client, data, options);
+    await settle();
+    win.webContents.emit('did-finish-load');
+    assert.deepEqual(win.bounds, { x: 471, y: 200, width: 429, height: 565 },
+        'reserve configured panels before the engine has produced any output');
+    const boardRect = { x: 29, y: 0, width: 400, height: 400 };
+    assert.deepEqual(win.painted.boardRect, boardRect);
+    for(const extras of [
+        { evalBar: { side: 'left', whiteShare: 0.6, opacity: 1 } },
+        { rawEngineOutput: { side: 'bottom', lines: ['info depth 1'], opacity: 1 } },
+        { evalBar: { side: 'left', whiteShare: 0.3, opacity: 1 },
+            rawEngineOutput: { side: 'bottom', lines: ['info depth 2'], opacity: 1 } },
+        {},
+        { evalBar: { side: 'left', whiteShare: 0.8, opacity: 1 } }
+    ]) {
+        manager.receive(client, { ...data, ...extras }, options);
+        await settle();
+        assert.deepEqual(win.painted.boardRect, boardRect);
+        assert.equal(win.moves, 1, 'panel paint must not move or resize the playing animation window');
+    }
+    assert.deepEqual(transient, [], 'there cannot be a displaced native frame between setBounds and snapshot IPC');
+    assert.deepEqual(manager.inputTargets()[0].bounds, bounds);
+});
+
+test('raw output panels coexist with every evaluation side without changing board hit geometry', async t => {
+    const win = new FakeWindow(), client = {};
+    const bounds = { x: 500, y: 200, width: 400, height: 400, scaleFactor: 1 };
+    const manager = new ScreenOverlayManager({ screen, createWindow: () => win, resolveCapture: () => bounds });
+    t.after(() => manager.close());
+    let loaded = false;
+    for(const outputSide of ['left', 'bottom', 'right']) for(const evalSide of ['left', 'right', 'top', 'bottom']) {
+        const data = { ...captureSnapshot(), shapes: [], positionId: 'output-test',
+            evalBar: { whiteShare: 0.7, opacity: 0.6, side: evalSide },
+            rawEngineOutput: { lines: ['info string test'], side: outputSide, opacity: 0.6 } };
+        manager.receive(client, data);
+        await new Promise(resolve => setImmediate(resolve));
+        if(!loaded) { win.webContents.emit('did-finish-load'); loaded = true; }
+        assert.deepEqual(win.bounds, {
+            x: bounds.x - (evalSide === 'left' ? 29 : 0) - (outputSide === 'left' ? 325 : 0),
+            y: bounds.y - (evalSide === 'top' ? 29 : 0),
+            width: 400 + (['left', 'right'].includes(evalSide) ? 29 : 0) + (outputSide !== 'bottom' ? 325 : 0),
+            height: 400 + (['top', 'bottom'].includes(evalSide) ? 29 : 0) + (outputSide === 'bottom' ? 165 : 0)
+        });
+        assert.deepEqual(manager.inputTargets()[0].bounds, bounds);
+        assert.deepEqual(win.painted.rawEngineOutput, data.rawEngineOutput);
+    }
+    const rawOnly = { ...captureSnapshot(), shapes: [], positionId: 'output-test',
+        rawEngineOutput: { lines: ['bestmove e2e4'], side: 'right', opacity: 1 } };
+    manager.receive(client, rawOnly);
+    await new Promise(resolve => setImmediate(resolve));
+    manager.receive(client, { ...rawOnly, visible: false }, { retainMetrics: true });
+    assert.deepEqual(win.painted.rawEngineOutput, rawOnly.rawEngineOutput, 'movement does not briefly clear an output-only panel');
+    assert.equal(manager.inputTargets().length, 0, 'retained output does not create board input targets');
+    manager.receive(client, { ...rawOnly, visible: false });
+    assert.equal(win.painted.rawEngineOutput, undefined);
+    assert.equal(win.painted.evalBar, undefined);
+});
+
+test('native engine overlays share board gestures but unrelated or stale overlays stay separate', async t => {
+    const windows = [], client = {};
+    const manager = new ScreenOverlayManager({ screen, createWindow: () => {
+        const win = new FakeWindow();
+        windows.push(win);
+        return win;
+    }, resolveCapture: () => ({ x: 100, y: 200, width: 400, height: 400, scaleFactor: 1 }) });
+    t.after(() => manager.close());
+    const data = { ...captureSnapshot(), positionId: 'same-board',
+        shapes: [shape(1), { ...shape(2), persist: true }] };
+    const options = { inputGroup: 'independent' };
+    manager.receive(client, data, options);
+    manager.receive(client, { ...data, instanceId: 'second-engine' }, options);
+    await new Promise(resolve => setImmediate(resolve));
+    for(const win of windows) win.webContents.emit('did-finish-load');
+    assert.equal(manager.inputTargets().length, 1, 'Multiple engines must not make board input ambiguous');
+    manager.inputTargets()[0].clear({ dropId: 3 });
+    for(const win of windows) assert.equal(win.painted.shapes.length, 1, 'A move retires every engine arrow but keeps metrics');
+    manager.receive(client, { ...data, positionId: 'next-board', instanceId: 'second-engine' }, options);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(manager.inputTargets().length, 2, 'Different observed positions must not share gestures');
+    manager.receive(client, { ...data, instanceId: 'second-engine' });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(manager.inputTargets().length, 2, 'Overlapping ungrouped clients keep the ambiguity protection');
+});
+
+test('multi-engine panels reserve separate lanes in both drawing modes without moving the board', async t => {
+    const win = new FakeWindow(), client = {};
+    const bounds = { x: 900, y: 200, width: 400, height: 400, scaleFactor: 1 };
+    const manager = new ScreenOverlayManager({ screen, createWindow: () => win, resolveCapture: () => bounds });
+    const browser = await chromium.launch({ headless: true });
+    t.after(async () => { manager.close(); await browser.close(); });
+    const page = await browser.newPage({ viewport: { width: 1200, height: 1000 } });
+    await page.addInitScript(() => {
+        window.screenOverlay = { onSnapshot: callback => { window.applyOverlay = callback; } };
+    });
+    await page.goto(pathToFileURL(path.resolve('appServer', 'ui', 'screenOverlay.html')).href);
+    let loaded = false;
+    for(const dither of [false, true]) for(const side of ['left', 'right', 'bottom']) {
+        const offset = side === 'bottom' ? 194 : 354;
+        const data = { ...captureSnapshot(), shapes: [], positionId: 'second-engine',
+            evalBar: { whiteShare: 0.7, opacity: 0.6, side },
+            rawEngineOutput: { lines: ['info string second engine'], side, opacity: 0.8 } };
+        manager.setDither(dither);
+        manager.receive(client, data, { panelLayout: { evalBarSide: side, rawEngineOutputSide: side,
+            offsets: { [side]: offset } } });
+        await new Promise(resolve => setImmediate(resolve));
+        if(!loaded) { win.webContents.emit('did-finish-load'); loaded = true; }
+        assert.deepEqual(manager.inputTargets()[0].bounds, bounds);
+        assert.equal(win.painted.evalBar.offset, offset);
+        assert.equal(win.painted.rawEngineOutput.offset, offset);
+        const geometry = await page.evaluate(snapshot => {
+            window.applyOverlay(snapshot);
+            return Object.fromEntries(['board', 'evaluation-bar', 'raw-engine-output'].map(id =>
+                [id, document.getElementById(id).getBoundingClientRect().toJSON()]));
+        }, win.painted);
+        const board = geometry.board, bar = geometry['evaluation-bar'], output = geometry['raw-engine-output'];
+        assert.equal(board.width, 400);
+        assert.equal(board.height, 400);
+        if(side === 'left') {
+            assert.equal(board.left - bar.right, 5 + offset);
+            assert.equal(bar.left - output.right, 5);
+        } else if(side === 'right') {
+            assert.equal(bar.left - board.right, 5 + offset);
+            assert.equal(output.left - bar.right, 5);
+        } else {
+            assert.equal(bar.top - board.bottom, 5 + offset);
+            assert.equal(output.top - bar.bottom, 5);
+        }
+        assert.equal(win.bounds.x + win.painted.boardRect.x, bounds.x);
+        assert.equal(win.bounds.y + win.painted.boardRect.y, bounds.y);
+    }
+});
+
+test('unconfirmed movement retains painted metrics for two seconds but removes arrows immediately', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const win = new FakeWindow(), client = {};
+    const manager = new ScreenOverlayManager({ screen, createWindow: () => win,
+        resolveCapture: () => ({ x: 0, y: 0, width: 400, height: 400, scaleFactor: 1 }) });
+    t.after(() => manager.close());
+    const data = { ...captureSnapshot(), positionId: 'old', shapes: [shape(1), { ...shape(2), persist: true }] };
+    manager.receive(client, data);
+    await new Promise(resolve => setImmediate(resolve));
+    win.webContents.emit('did-finish-load');
+    assert.equal(win.visible, true);
+    manager.receive(client, { ...data, visible: false, geometry: null, shapes: [] }, { retainMetrics: true });
+    assert.equal(win.visible, true);
+    assert.deepEqual(win.painted.shapes.map(shape => shape.id), [2]);
+    assert.deepEqual(manager.inputTargets(), []);
+    t.mock.timers.tick(1999);
+    manager.receive(client, { ...data, visible: false, geometry: null, shapes: [] }, { retainMetrics: true });
+    assert.equal(win.visible, true);
+    t.mock.timers.tick(1);
+    assert.equal(win.visible, false);
+});
+
+test('replacement paint cancels movement expiry and explicit hiding bypasses retention', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const win = new FakeWindow(), client = {};
+    const manager = new ScreenOverlayManager({ screen, createWindow: () => win });
+    t.after(() => manager.close());
+    const data = { ...snapshot(), shapes: [{ ...shape(1), persist: true }] };
+    manager.receive(client, data);
+    win.webContents.emit('did-finish-load');
+    manager.receive(client, { ...data, visible: false }, { retainMetrics: true });
+    t.mock.timers.tick(500);
+    manager.receive(client, { ...data, shapes: [{ ...shape(2), persist: true }] });
+    t.mock.timers.tick(1500);
+    assert.equal(win.visible, true);
+    assert.equal(win.painted.shapes[0].id, 2);
+    manager.receive(client, { ...data, visible: false }, { retainMetrics: true });
+    manager.receive(client, { ...data, visible: false });
+    assert.equal(win.visible, false);
+});
 
 test('mouse clearing suppresses the same captured position, including in-flight matches, until the position changes', async () => {
     const windows = [], pending = [];
@@ -819,6 +1454,473 @@ test('solid drawing pixels switch on and off live in the same window, keeping it
     } finally { manager.close(); }
 });
 
+test('piece highlights repeat after at least 500ms of board loss', async t => {
+    for(const solid of [true, false]) {
+        let now = 0;
+        const windows = [], client = {};
+        const manager = new ScreenOverlayManager({ screen, dither: solid, now: () => now,
+            createWindow: () => { const win = new FakeWindow(); windows.push(win); return win; },
+            resolveCapture: () => ({ x: 100, y: 100, width: 400, height: 400, scaleFactor: 1 }) });
+        t.after(() => manager.close());
+        const data = captureSnapshot(), options = { boardCorners: true, boardIntro: true };
+        const settle = () => new Promise(resolve => setImmediate(resolve));
+        const highlights = () => windows.flatMap(win => win.messages).filter(([, payload]) => payload.boardIntro);
+        manager.receive(client, { ...data, visible: false }, options);
+        manager.receive(client, data, options);
+        manager.receive(client, data, options);
+        await settle();
+        const first = windows[0];
+        assert.equal(first.messages.length, 0, 'wait for the actual renderer to load');
+        first.webContents.emit('did-finish-load');
+        assert.equal(first.painted.boardIntro, undefined, 'wait for recognized pieces, not geometry alone');
+        data.positionId = 'p7/8/8/8/8/8/8/6K1 w - - 0 1';
+        manager.receive(client, data, options);
+        await settle();
+        assert.equal(highlights().length, solid ? 1 : 0);
+        manager.receive(client, data, options);
+        await settle();
+        first.webContents.emit('did-finish-load');
+        manager.setDither(false);
+        manager.setDither(true);
+        let expected = solid ? 1 : 0;
+        assert.equal(highlights().length, expected, 'updates, reloads and setting changes do not retrigger');
+        for(const gap of [100, 499, 500, 501, 2000]) {
+            const halfway = Math.floor(gap / 2);
+            manager.receive(client, { ...data, visible: false }, options);
+            now += halfway;
+            manager.receive(client, { ...data, visible: false }, options);
+            now += gap - halfway;
+            manager.receive(client, data, options);
+            await settle();
+            if(gap >= 500) expected++;
+            assert.equal(highlights().length, expected, `loss of ${gap}ms uses the original loss timestamp`);
+            manager.receive(client, { ...data, positionId: 'p7/8/8/8/8/8/6K1/8 b - - 0 1' }, options);
+            await settle();
+            assert.equal(highlights().length, expected, 'ordinary moves do not retrigger');
+        }
+        const ids = highlights().map(([, payload]) => payload.boardIntro);
+        assert.equal(new Set(ids).size, ids.length, 'each acquisition has its own highlight ID');
+        manager.remove(client, data.instanceId);
+        manager.receive(client, { ...data, instanceId: 'another-board' }, options);
+        await settle();
+        windows[1].webContents.emit('did-finish-load');
+        assert.equal(highlights().length, expected + 1, 'a newly discovered board gets a highlight');
+        manager.receive({}, data);
+        await settle();
+        windows[2].webContents.emit('did-finish-load');
+        assert.equal(windows[2].painted.boardIntro, undefined, 'ordinary screen overlays never get the intro');
+        manager.receive({}, data, options);
+        await settle();
+        windows[3].webContents.emit('did-finish-load');
+        assert.ok(windows[3].painted.boardIntro, 'a new independence session gets its own highlight');
+    }
+});
+
+test('piece highlights keep flowing through the middle and reverse their curl within occupied squares', async t => {
+    const browser = await chromium.launch({ headless: true });
+    t.after(() => browser.close());
+    for(const scale of [1, 1.5, 2]) for(const orientation of ['w', 'b']) {
+        const context = await browser.newContext({ viewport: { width: 669, height: 645 }, deviceScaleFactor: scale });
+        await context.addInitScript(() => {
+            const frames = new Map();
+            let id = 0;
+            window.requestAnimationFrame = callback => { frames.set(++id, callback); return id; };
+            window.cancelAnimationFrame = id => frames.delete(id);
+            window.stepIntro = elapsed => {
+                const pending = [...frames.values()];
+                frames.clear();
+                for(const frame of pending) frame(window.introStart + elapsed);
+                return frames.size;
+            };
+            window.screenOverlay = { onSnapshot: callback => { window.applyOverlay = callback; } };
+        });
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(pathToFileURL(path.resolve('appServer', 'ui', 'screenOverlay.html')).href);
+        const result = await page.evaluate(async orientation => {
+            await document.fonts.load('900 100px Rubik');
+            const fit = BoardIntro.prototype.fit;
+            BoardIntro.prototype.fit = function(rect) { fit.call(this, rect); window.brand = this; };
+            let textDraws = 0;
+            const fillText = CanvasRenderingContext2D.prototype.fillText;
+            CanvasRenderingContext2D.prototype.fillText = function(...args) {
+                textDraws++;
+                return fillText.apply(this, args);
+            };
+            const snapshot = { dimensions: [8, 8], orientation, shapes: [], boardCorners: true, dither: true,
+                positionId: 'p7/8/8/8/8/8/8/6K1 w - - 0 1',
+                evalBar: { side: 'left', whiteShare: 0.5, opacity: 1 },
+                rawEngineOutput: { side: 'bottom', lines: [], opacity: 1 }, boardIntro: true };
+            window.introStart = performance.now();
+            window.applyOverlay(snapshot);
+            await document.fonts.ready;
+            await Promise.resolve();
+            window.introStart = window.brand.started;
+            const canvas = document.getElementById('board-intro'), ctx = canvas.getContext('2d');
+            const board = document.getElementById('board').getBoundingClientRect();
+            const rect = canvas.getBoundingClientRect();
+            const pixels = () => ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            const coverage = (data, left, top, width, height) => {
+                let count = 0;
+                for(let y = top; y < top + height; y++) for(let x = left; x < left + width; x++)
+                    if(data[(y * canvas.width + x) * 4 + 3]) count++;
+                return count;
+            };
+            const initial = coverage(pixels(), 0, 0, canvas.width, canvas.height);
+            window.stepIntro(150);
+            const early = pixels(), quarter = Math.floor(Math.min(canvas.width, canvas.height) / 4);
+            const first = coverage(early, 0, 0, quarter, quarter);
+            const last = coverage(early, canvas.width - quarter, canvas.height - quarter, quarter, quarter);
+            window.applyOverlay({ ...snapshot, boardIntro: undefined });
+            const retained = canvas === document.getElementById('board-intro');
+            window.applyOverlay({ ...snapshot, boardIntro: undefined,
+                boardRect: { x: 29, y: 0, width: 640, height: 480 } });
+            document.body.style.width = '900px';
+            document.body.style.height = '900px';
+            window.stepIntro(200);
+            const fixed = document.getElementById('board').getBoundingClientRect();
+            const resizeLag = [fixed.x, fixed.y, fixed.width, fixed.height];
+            document.body.style.width = '';
+            document.body.style.height = '';
+            const aligned = () => {
+                const a = canvas.getBoundingClientRect(), b = document.getElementById('board').getBoundingClientRect();
+                return [a.x - b.x, a.y - b.y, a.width - b.width, a.height - b.height];
+            };
+            const moves = [];
+            document.body.style.width = '640px';
+            window.applyOverlay({ ...snapshot, boardIntro: undefined, evalBar: undefined });
+            window.stepIntro(500);
+            moves.push(aligned());
+            const middleArea = coverage(pixels(), 0, 0, canvas.width, canvas.height) / (canvas.width * canvas.height);
+            document.body.style.height = '674px';
+            window.applyOverlay({ ...snapshot, boardIntro: undefined, evalBar: { ...snapshot.evalBar, side: 'top' } });
+            window.stepIntro(600);
+            moves.push(aligned());
+            document.body.style.width = '720px';
+            document.body.style.height = '600px';
+            window.stepIntro(700);
+            moves.push(aligned());
+            const resized = canvas.width === Math.round(720 * devicePixelRatio)
+                && canvas.height === Math.round(406 * devicePixelRatio);
+            document.body.style.width = '';
+            document.body.style.height = '';
+            window.applyOverlay({ ...snapshot, boardIntro: undefined });
+            window.stepIntro(600);
+            let previous = pixels();
+            const middleChanges = [];
+            for(const elapsed of [650, 700, 750, 800, 850, 900]) {
+                window.stepIntro(elapsed);
+                const next = pixels();
+                let changed = 0;
+                for(let i = 0; i < next.length; i += 4)
+                    if(next[i] !== previous[i] || next[i + 1] !== previous[i + 1]
+                        || next[i + 2] !== previous[i + 2] || next[i + 3] !== previous[i + 3]) changed++;
+                middleChanges.push(changed);
+                previous = next;
+            }
+            window.stepIntro(750);
+            const whole = pixels();
+            let textureHoles = 0;
+            for(let y = 1; y < canvas.height - 1; y++) for(let x = 1; x < canvas.width - 1; x++) {
+                const alpha = (y * canvas.width + x) * 4 + 3;
+                if(!whole[alpha] && whole[alpha - 4] && whole[alpha + 4]
+                    && whole[alpha - canvas.width * 4] && whole[alpha + canvas.width * 4]) textureHoles++;
+            }
+            window.stepIntro(1350);
+            const revealed = pixels();
+            const reversed = revealed.every((value, i) => i % 4 !== 3 || value === early[i]);
+            const occupied = orientation === 'w' ? [[0, 0], [6, 7]] : [[7, 7], [1, 0]];
+            let solid = true, aqua = true, onlyPieces = true, drifting = 0;
+            for(let y = 0; y < canvas.height; y++) for(let x = 0; x < canvas.width; x++) {
+                const offset = (y * canvas.width + x) * 4 + 3, alpha = revealed[offset];
+                if(alpha !== 0 && alpha !== 255) solid = false;
+                if(!alpha) continue;
+                if(!whole[offset]) drifting++;
+                const [r, g, b] = revealed.slice(offset - 3, offset);
+                if(r < 113 || r > 231 || g < 167 || g > 246 || b < 184 || b > 250 || r >= g || g >= b) aqua = false;
+                const column = Math.floor(x / canvas.width * 8), row = Math.floor(y / canvas.height * 8);
+                if(!occupied.some(([cx, cy]) => cx === column && cy === row)) onlyPieces = false;
+            }
+            const area = coverage(revealed, 0, 0, canvas.width, canvas.height) / (canvas.width * canvas.height);
+            const fading = coverage(revealed, 0, 0, canvas.width, canvas.height)
+                < coverage(whole, 0, 0, canvas.width, canvas.height);
+            const visited = new Uint8Array(canvas.width * canvas.height);
+            let components = 0;
+            for(let start = 0; start < visited.length; start++) {
+                if(visited[start] || !revealed[start * 4 + 3]) continue;
+                components++;
+                const pending = [start];
+                visited[start] = 1;
+                while(pending.length) {
+                    const index = pending.pop(), x = index % canvas.width, y = Math.floor(index / canvas.width);
+                    for(const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+                        const nx = x + dx, ny = y + dy, next = ny * canvas.width + nx;
+                        if(nx < 0 || nx >= canvas.width || ny < 0 || ny >= canvas.height
+                            || visited[next] || !revealed[next * 4 + 3]) continue;
+                        visited[next] = 1;
+                        pending.push(next);
+                    }
+                }
+            }
+            const centersClear = occupied.every(([column, row]) =>
+                !revealed[(Math.floor((row + 0.5) / 8 * canvas.height) * canvas.width
+                    + Math.floor((column + 0.5) / 8 * canvas.width)) * 4 + 3]);
+            const pending = window.stepIntro(1500);
+            const cleared = !document.getElementById('board-intro');
+            window.applyOverlay(snapshot);
+            await Promise.resolve();
+            const replayed = !!document.getElementById('board-intro');
+            window.applyOverlay({ ...snapshot, boardIntro: 2 });
+            await Promise.resolve();
+            const reacquired = !!document.getElementById('board-intro');
+            return { initial, first, last, retained, solid, aqua, onlyPieces, middleChanges, textureHoles, reversed, drifting, centersClear, fading, components, textDraws, area, middleArea, cleared, pending, replayed, reacquired, moves, resized, resizeLag,
+                bounds: [rect.x - board.x, rect.y - board.y, rect.width - board.width, rect.height - board.height] };
+        }, orientation);
+        assert.ok(result.first > 0 && result.last > 0, 'pieces at both ends highlight together, without a sweep');
+        assert.equal(result.initial, 0, 'brackets assemble from an empty frame');
+        assert.deepEqual(result.bounds, [0, 0, 0, 0], 'animation excludes the evaluation and output panels');
+        assert.deepEqual(result.resizeLag, [29, 0, 640, 480], 'a delayed native resize cannot stretch or relocate highlights');
+        assert.deepEqual(result.moves, Array.from({ length: 3 }, () => [0, 0, 0, 0]),
+            'late side panels must move the animation with the board, not the overlay window');
+        assert.ok(result.resized, 'resizing refits the pixel grid without cancelling the reveal');
+        assert.equal(result.textDraws, 0, 'the intro must not draw any lettering');
+        assert.ok(result.aqua && result.onlyPieces, 'only recognized occupied squares get aqua paint');
+        assert.ok(result.retained && result.solid);
+        assert.ok(result.textureHoles > 20, 'brackets share the visible pixel-coverage texture used by heart and skull effects');
+        assert.ok(result.middleChanges.every(changed => changed > 20),
+            `the actual painted pixels must keep moving through the middle: ${JSON.stringify(result.middleChanges)}`);
+        assert.ok(result.centersClear, 'flowing brackets do not cover the pieces');
+        assert.ok(result.fading && result.reversed, 'fragment geometry reverses while the glint keeps flowing');
+        assert.ok(result.drifting > 20, 'fragments actually drift away from the bracket, not just switch pixels on and off');
+        assert.ok(result.components <= 48, `the two highlights stay cohesive instead of becoming confetti: ${JSON.stringify(result)}`);
+        assert.ok(result.area > 0.001 && result.area < 0.01, `brackets remain visible after 1.35s: ${JSON.stringify(result)}`);
+        assert.ok(result.middleArea > 0.0028 && result.middleArea > result.area && result.middleArea < 0.01,
+            'the prominent outline stays confined to the occupied squares');
+        assert.ok(result.cleared && !result.replayed && result.pending === 0, 'completion removes both canvas and RAF work');
+        assert.ok(result.reacquired, 'a new acquisition ID allows highlighting again');
+        assert.deepEqual(errors, []);
+        await context.close();
+    }
+});
+
+test('result effects are sent once, only by the independent producer in solid mode, and never replay on reload', async t => {
+    const windows = [], client = {};
+    const manager = new ScreenOverlayManager({ screen, dither: true,
+        createWindow: () => { const win = new FakeWindow(); windows.push(win); return win; },
+        resolveCapture: () => ({ x: 100, y: 100, width: 400, height: 400, scaleFactor: 1 }) });
+    t.after(() => manager.close());
+    const data = { ...captureSnapshot(), positionId: 'mate', evalBar: { whiteShare: 0.5, opacity: 1 } };
+    const result = { id: 1, kind: 'win' };
+    const settle = () => new Promise(resolve => setImmediate(resolve));
+    manager.receive(client, { ...data, boardResult: result }, { boardCorners: true });
+    await settle();
+    const win = windows[0];
+    win.webContents.emit('did-finish-load');
+    assert.equal(win.painted.boardResult, undefined, 'the public snapshot cannot request result effects');
+    const options = { boardCorners: true, boardResult: result };
+    manager.receive(client, data, options);
+    await settle();
+    assert.deepEqual(win.messages.find(([, payload]) => payload.boardResult)?.[1].boardResult,
+        { ...result, positionId: 'mate' });
+    manager.receive(client, { ...data, visible: false }, { ...options, retainMetrics: true });
+    assert.equal(win.painted.positionId, undefined, 'retained metrics do not claim a current board position');
+    assert.deepEqual(win.painted.evalBar, data.evalBar, 'retaining metrics does not blank the evaluation');
+    manager.receive(client, data, options);
+    await settle();
+    win.webContents.emit('did-finish-load');
+    manager.receive(client, { ...data, visible: false }, options);
+    manager.receive(client, data, options);
+    await settle();
+    assert.equal(win.messages.filter(([, payload]) => payload.boardResult).length, 1);
+    manager.setDither(false);
+    manager.receive(client, data, { ...options, boardResult: { id: 2, kind: 'loss' } });
+    await settle();
+    manager.setDither(true);
+    manager.receive(client, data, options);
+    await settle();
+    assert.equal(win.messages.filter(([, payload]) => payload.boardResult).length, 1,
+        'turning solid pixels on later cannot replay a missed result');
+    manager.remove(client, data.instanceId);
+    manager.receive(client, data, { ...options, boardResult: { id: 2, kind: 'loss' } });
+    await settle();
+    windows[1].webContents.emit('did-finish-load');
+    assert.equal(windows[1].painted.boardResult, undefined);
+});
+
+test('result effects hold native geometry until completion, then apply the newest board layout', async t => {
+    const win = new FakeWindow(), client = {};
+    let bounds = { x: 100, y: 100, width: 400, height: 400, scaleFactor: 1 };
+    const manager = new ScreenOverlayManager({ screen, dither: true, createWindow: () => win,
+        resolveCapture: () => bounds });
+    t.after(() => manager.close());
+    const data = { ...captureSnapshot(), positionId: 'mate' };
+    const settle = () => new Promise(resolve => setImmediate(resolve));
+    const options = { boardCorners: true, boardResult: { id: 1, kind: 'win' },
+        panelLayout: { evalBarSide: 'left', rawEngineOutputSide: 'bottom' } };
+    manager.receive(client, data, options);
+    await settle();
+    win.webContents.emit('did-finish-load');
+    const original = { ...win.bounds }, moves = win.moves;
+    bounds = { x: 260, y: 170, width: 300, height: 300, scaleFactor: 1 };
+    const nextOptions = { boardCorners: true, panelLayout: { evalBarSide: null, rawEngineOutputSide: null } };
+    manager.receive(client, { ...data, positionId: 'next-board' },
+        { ...nextOptions, boardResult: { id: 2, kind: 'loss' } });
+    await settle();
+    manager.setDither(false);
+    assert.equal(win.moves, moves, 'moving or resizing the board and removing panels cannot move the result window');
+    assert.deepEqual(win.bounds, original);
+    assert.deepEqual(win.painted.boardRect, { x: 189, y: 70, width: 300, height: 300 },
+        'new drawings stay at their real screen coordinates inside the temporarily fixed window');
+    assert.equal(win.messages.filter(([, payload]) => payload.boardResult).length, 1, 'a new result cannot replace the running one');
+    win.webContents.emit('ipc-message', {}, 'screenOverlayResultFinished', 2);
+    assert.equal(win.moves, moves, 'an unrelated completion cannot release the running result');
+    win.webContents.emit('ipc-message', {}, 'screenOverlayResultFinished', 1);
+    assert.equal(win.moves, moves + 1);
+    assert.deepEqual(win.bounds, { x: 260, y: 170, width: 300, height: 300 });
+    assert.deepEqual(win.painted.boardRect, { x: 0, y: 0, width: 300, height: 300 });
+    manager.setDither(true);
+    manager.receive(client, { ...data, positionId: 'next-board' },
+        { ...nextOptions, boardResult: { id: 2, kind: 'loss' } });
+    await settle();
+    assert.equal(win.messages.filter(([, payload]) => payload.boardResult).length, 1, 'the ignored result cannot replay later');
+    manager.receive(client, data, { ...nextOptions, boardResult: { id: 3, kind: 'win' } });
+    await settle();
+    const renderId = win.messages.at(-1)[2];
+    win.webContents.emit('ipc-message', {}, 'screenOverlayRenderFailed', renderId, 'test repaint failure');
+    bounds = { x: 300, y: 200, width: 350, height: 350, scaleFactor: 1 };
+    manager.receive(client, { ...data, positionId: 'after-failure' }, nextOptions);
+    await settle();
+    assert.deepEqual(win.bounds, { x: 300, y: 200, width: 350, height: 350 },
+        'a renderer failure must not strand the native window at the old animation bounds');
+});
+
+test('heart and skull pixels wither in and out in reverse and finish despite board or mode changes', async t => {
+    const browser = await chromium.launch({ headless: true });
+    t.after(() => browser.close());
+    for(const kind of ['win', 'loss']) for(const scale of [1, 1.5, 2]) {
+        const context = await browser.newContext({ viewport: { width: 509, height: 645 }, deviceScaleFactor: scale });
+        await context.addInitScript(() => {
+            performance.now = () => 1000;
+            const frames = new Map();
+            let id = 0;
+            window.requestAnimationFrame = callback => { frames.set(++id, callback); return id; };
+            window.cancelAnimationFrame = id => frames.delete(id);
+            window.stepResult = elapsed => {
+                const pending = [...frames.values()];
+                frames.clear();
+                for(const frame of pending) frame(1000 + elapsed);
+                return frames.size;
+            };
+            window.screenOverlay = { onSnapshot: callback => { window.applyOverlay = callback; } };
+        });
+        const page = await context.newPage();
+        await page.goto(pathToFileURL(path.resolve('appServer', 'ui', 'screenOverlay.html')).href);
+        const result = await page.evaluate(async kind => {
+            await document.fonts.load('900 100px Rubik');
+            const snapshot = { dimensions: [8, 8], orientation: 'w', shapes: [], boardCorners: true,
+                dither: true, positionId: 'mate', boardResult: { id: 1, kind, positionId: 'mate' },
+                evalBar: { side: 'left', whiteShare: 0.5, opacity: 1 },
+                rawEngineOutput: { side: 'bottom', lines: [], opacity: 1 } };
+            const ready = async () => { await document.fonts.ready; await Promise.resolve(); };
+            window.applyOverlay(snapshot);
+            await ready();
+            const canvas = document.getElementById('board-intro'), ctx = canvas.getContext('2d');
+            const pixels = () => ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            const count = data => data.reduce((sum, value, i) => sum + (i % 4 === 3 && value > 0 ? 1 : 0), 0);
+            const initial = count(pixels());
+            window.stepResult(300);
+            const assembling = pixels(), partial = count(assembling);
+            window.applyOverlay({ ...snapshot, boardResult: undefined });
+            window.stepResult(1100);
+            const whole = pixels(), full = count(whole);
+            let left = canvas.width, right = 0, top = canvas.height, bottom = 0, solid = true;
+            for(let y = 0; y < canvas.height; y++) for(let x = 0; x < canvas.width; x++) {
+                const alpha = whole[(y * canvas.width + x) * 4 + 3];
+                if(alpha !== 0 && alpha !== 255) solid = false;
+                if(!alpha) continue;
+                left = Math.min(left, x); right = Math.max(right, x);
+                top = Math.min(top, y); bottom = Math.max(bottom, y);
+            }
+            const aligned = canvas.getBoundingClientRect().x === document.getElementById('board').getBoundingClientRect().x;
+            window.stepResult(2100);
+            const withering = pixels(), reversed = assembling.every((value, i) => value === withering[i]);
+            const pending = window.stepResult(2450), cleared = !document.getElementById('board-intro');
+            window.applyOverlay(snapshot);
+            await ready();
+            const replayed = !!document.getElementById('board-intro');
+            window.applyOverlay({ ...snapshot, positionId: 'other-mate',
+                boardResult: { id: 2, kind, positionId: 'other-mate' } });
+            await ready();
+            const again = !!document.getElementById('board-intro');
+            const second = document.getElementById('board-intro');
+            const originalRect = JSON.stringify(second.getBoundingClientRect().toJSON());
+            const snapshots = [
+                { ...snapshot, positionId: 'new-board', boardResult: undefined,
+                    boardRect: { x: 90, y: 80, width: 240, height: 240 } },
+                { ...snapshot, boardCorners: false, shapes: [], boardResult: undefined, positionId: undefined },
+                { ...snapshot, dither: false, boardResult: undefined },
+                { ...snapshot, boardResult: { id: 3, kind: kind === 'win' ? 'loss' : 'win', positionId: 'next-mate' } }
+            ];
+            performance.now = () => 1800;
+            let uninterrupted = second.parentNode === document.body;
+            for(const next of snapshots) {
+                window.applyOverlay(next);
+                await ready();
+                uninterrupted &&= document.getElementById('board-intro') === second
+                    && JSON.stringify(second.getBoundingClientRect().toJSON()) === originalRect;
+            }
+            window.stepResult(1100);
+            const secondPixels = second.getContext('2d').getImageData(0, 0, second.width, second.height).data;
+            const unchanged = whole.every((value, i) => value === secondPixels[i]);
+            window.stepResult(2450);
+            const finished = !document.getElementById('board-intro');
+            return { initial, partial, full, solid, aligned, reversed, cleared, pending, replayed, again, uninterrupted, unchanged, finished,
+                center: [(left + right + 1 - canvas.width) / 2 / devicePixelRatio,
+                    (top + bottom + 1 - canvas.height) / 2 / devicePixelRatio],
+                fraction: full / (canvas.width * canvas.height) };
+        }, kind);
+        assert.equal(result.initial, 0);
+        assert.ok(result.partial > 0 && result.partial < result.full, JSON.stringify(result));
+        assert.ok(result.reversed, 'disassembly must be the exact reverse of assembly');
+        assert.ok(result.solid && result.aligned && result.center.every(offset => Math.abs(offset) <= 5),
+            `the result symbol stays centered on the board: ${JSON.stringify(result)}`);
+        assert.ok(result.fraction > 0.01 && result.fraction < 0.15, 'only the symbol is painted, not a board-wide wave');
+        assert.ok(result.cleared && !result.replayed && result.pending === 0);
+        assert.ok(result.again && result.uninterrupted && result.unchanged && result.finished,
+            `updates cannot move, replace or restart a running result: ${JSON.stringify(result)}`);
+        await context.close();
+    }
+});
+
+test('hiding or disabling solid pixels cancels a running or queued intro without waiting for fonts', async t => {
+    const browser = await chromium.launch({ headless: true });
+    t.after(() => browser.close());
+    for(const pending of [false, true]) for(const hide of [false, true]) {
+        const page = await browser.newPage({ viewport: { width: 400, height: 400 } });
+        await page.addInitScript(() => {
+            window.screenOverlay = { onSnapshot: callback => { window.applyOverlay = callback; } };
+        });
+        await page.goto(pathToFileURL(path.resolve('appServer', 'ui', 'screenOverlay.html')).href);
+        const result = await page.evaluate(async ({ pending, hide }) => {
+            await document.fonts.load('900 100px Rubik');
+            document.fonts.load = () => new Promise(() => {});
+            const snapshot = { dimensions: [8, 8], orientation: 'w', shapes: [],
+                positionId: 'p7/8/8/8/8/8/8/6K1 w - - 0 1',
+                boardCorners: true, dither: true, boardIntro: true };
+            window.applyOverlay(snapshot);
+            if(!pending) await Promise.resolve();
+            const running = !!document.getElementById('board-intro');
+            window.applyOverlay({ ...snapshot, boardIntro: undefined, ...(hide ? { boardCorners: false } : { dither: false }) });
+            await Promise.resolve();
+            return { running, remains: !!document.getElementById('board-intro') };
+        }, { pending, hide });
+        assert.equal(result.running, !pending);
+        assert.equal(result.remains, false);
+        await page.close();
+    }
+});
+
 test('real BoardDrawer renders, preserves animation and stacking across snapshots', async t => {
     const chrome = process.platform === 'win32' ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' : '';
     if(!chrome || !existsSync(chrome)) return t.skip('Chrome is not available');
@@ -905,9 +2007,93 @@ test('real BoardDrawer renders, preserves animation and stacking across snapshot
         data.shapes = [];
         await page.evaluate(value => window.applyOverlay(value), normalizeOverlay(data));
         assert.equal(await page.locator('svg > *').count(), 0);
+        await page.setViewportSize({ width: 640, height: 805 });
+        await page.addStyleTag({ content: '#raw-engine-output text { font: 10px monospace; }' });
+        const wrapping = await page.evaluate(value => {
+            window.applyOverlay({ ...value, rawEngineOutput: { side: 'bottom', opacity: 1, lines: ['X'.repeat(300)] } });
+            const text = document.querySelector('#raw-engine-output text');
+            const measure = document.createElement('canvas').getContext('2d');
+            measure.font = getComputedStyle(text).font;
+            const available = document.getElementById('raw-engine-output').getBoundingClientRect().width - 20;
+            return { available, glyph: measure.measureText('X').width,
+                widths: [...text.children].map(span => span.getComputedTextLength()) };
+        }, normalizeOverlay(data));
+        assert.ok(wrapping.widths.length > 1);
+        for(const width of wrapping.widths.slice(0, -1)) {
+            assert.ok(width <= wrapping.available + 0.1, 'wrapped rows preserve the right padding');
+            assert.ok(wrapping.available - width < wrapping.glyph + 0.1,
+                'bottom output fills each row instead of wrapping at a guessed character width');
+        }
     } finally {
         if(context) await context.close();
         rmSync(profile, { recursive: true, force: true });
+    }
+});
+
+test('raw output separators divide responses, not wrapped rows, and never follow the last entry', async t => {
+    const browser = await chromium.launch({ headless: true });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 1000, height: 600 } });
+    await page.addInitScript(() => {
+        window.screenOverlay = { onSnapshot: callback => { window.applyOverlay = callback; } };
+    });
+    await page.goto(pathToFileURL(path.resolve('appServer', 'ui', 'screenOverlay.html')).href);
+    const results = await page.evaluate(() => {
+        const results = [];
+        for(const dither of [false, true]) for(const side of ['left', 'bottom', 'right']) {
+            const snapshot = { dimensions: [8, 8], orientation: 'w', shapes: [], dither,
+                boardRect: { x: 325, y: 0, width: 320, height: 320 } };
+            const cases = [
+                { name: 'wrapped', lines: [`first ${'A'.repeat(100)}`, `second ${'B'.repeat(100)}`, 'last entry'], expected: 2 },
+                { name: 'single', lines: [`only ${'A'.repeat(300)}`], expected: 0 },
+                { name: 'empty', lines: [], expected: 0 },
+                { name: 'clipped response', lines: [`first ${'A'.repeat(1000)}`, 'last entry'], expected: 1 },
+                { name: 'clipped log', lines: Array.from({ length: 40 }, (_, i) => `entry-${i}`) }
+            ];
+            for(const test of cases) {
+                window.applyOverlay({ ...snapshot, rawEngineOutput: { side, lines: test.lines, opacity: 0.6 } });
+                const panel = document.getElementById('raw-engine-output');
+                const rows = [...panel.querySelectorAll('tspan')].map(span => {
+                    const box = span.getBBox();
+                    return { text: span.textContent, top: box.y, bottom: box.y + box.height,
+                        fill: getComputedStyle(span).fill };
+                });
+                const separators = [...panel.querySelectorAll('#raw-engine-output-separators line')].map(line => ({
+                    x1: line.x1.baseVal.value, x2: line.x2.baseVal.value, y: line.y1.baseVal.value
+                }));
+                results.push({ name: test.name, dither, side, expected: test.expected ?? rows.length - 1,
+                    rows, separators, width: panel.getBoundingClientRect().width });
+            }
+        }
+        window.applyOverlay({ dimensions: [8, 8], orientation: 'w', shapes: [],
+            boardRect: { x: 325, y: 0, width: 320, height: 26 },
+            rawEngineOutput: { side: 'left', lines: ['does not fit'], opacity: 1 } });
+        results.push({ name: 'tiny panel', expected: 0,
+            rows: [...document.querySelectorAll('#raw-engine-output tspan')].map(span => span.textContent), width: 320,
+            separators: [...document.querySelectorAll('#raw-engine-output-separators line')] });
+        return results;
+    });
+    for(const result of results) {
+        const label = `${result.name}, ${result.side}, solid=${result.dither}`;
+        assert.equal(result.separators.length, result.expected, label);
+        if(result.name === 'tiny panel' || result.name === 'empty') assert.equal(result.rows.length, 0, label);
+        if(result.name === 'single' || result.name === 'wrapped') assert.ok(result.rows.length > 3, label);
+        if(result.name === 'single') assert.equal(new Set(result.rows.map(row => row.fill)).size, 1,
+            `wrapped rows of the newest response share its emphasis: ${label}`);
+        else if(result.rows.length) assert.ok(result.rows.slice(0, -1).every(row => row.fill !== result.rows.at(-1).fill),
+            `only the newest response is emphasized: ${label}`);
+        if(result.name === 'clipped response') assert.equal(result.rows.at(-1).text, 'last entry', label);
+        if(result.name === 'clipped log') {
+            assert.equal(result.rows.at(-1).text, 'entry-39', label);
+            assert.notEqual(result.rows[0].text, 'entry-0', label);
+        }
+        for(const line of result.separators) {
+            assert.equal(line.x1, 10, label);
+            assert.equal(line.x2, result.width - 10, label);
+            assert.ok(result.rows.some((row, i) => i && result.rows[i - 1].bottom < line.y && line.y < row.top),
+                `separators stay in the space between responses: ${JSON.stringify({ label, line, rows: result.rows })}`);
+            assert.ok(line.y < result.rows.at(-1).top, 'the last entry has no lower border');
+        }
     }
 });
 

@@ -325,8 +325,33 @@ export class BoardTracker {
             }
             this.refreshCursor = (this.refreshCursor + REFRESH_PER_UPDATE) % total;
         }
+        if(!this.hasAccepted && classified) classified += this.recheckKings(board, now);
         this.classifyMs = performance.now() - started;
         return { settled: true, changed: dirty.length > 0 || flipped, classified, restless, quietMs };
+    }
+
+    recheckKings(board, now) {
+        if(typeof this.classifier.recheckAlignment !== 'function') return 0;
+        const { classes } = this.classifier;
+        let classified = 0;
+        for(const piece of ['K', 'k']) {
+            const label = classes.indexOf(piece), squares = [];
+            for(let i = 0; i < this.cols * this.rows; i++) if(this.argmax(i) === label) squares.push(i);
+            if(squares.length !== 2) continue;
+            const anchors = squares.filter(i => this.probs[i * this.classifier.numClasses + label] >= 0.95);
+            if(anchors.length !== 1) continue;
+            const anchor = anchors[0], i = squares.find(i => i !== anchor);
+            const c = i % this.cols, r = Math.floor(i / this.cols);
+            const memory = this.memory || new SiteMemory(this.classifier.numClasses);
+            if(memory.sameGlyph(board, board, this.width, anchor % this.cols, Math.floor(anchor / this.cols), c, r, label)) continue;
+            // An unfamiliar queen can look like a second king. Keep the clear king
+            // and re-read only the different, weaker glyph without accumulating votes.
+            this.read(board, c, r, now);
+            this.classifier.recheckAlignment(board, this.width, c * TILE, r * TILE,
+                this.probs, i * this.classifier.numClasses);
+            classified++;
+        }
+        return classified;
     }
 
     // Squares that changed since the game accepted the board only the way a resting mouse pointer

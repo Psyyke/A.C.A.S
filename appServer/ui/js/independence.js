@@ -3,7 +3,10 @@ const independentReady = (() => {
     const api = window.independentAPI;
     const modeInput = document.getElementById('server-independence');
     const dialog = document.getElementById('engineSettingsDialog');
-    const useInput = document.getElementById('engineSettingsUse');
+    const mainDialog = document.getElementById('portSettingsDialog');
+    const boardSection = document.getElementById('boardRenderingSettings');
+    const boardInputs = [...boardSection.querySelectorAll('[data-setting], [data-flag], [data-text-setting]')];
+    const boardId = 'board-rendering';
     const searchMode = document.getElementById('engineSettingsMode');
     const funnel = document.getElementById('engineSettingsFunnel');
     const hintDetail = document.getElementById('engineSettingsDetail');
@@ -24,6 +27,9 @@ const independentReady = (() => {
     const optionsStatus = document.getElementById('engineOptionsStatus');
     const optionsList = document.getElementById('engineOptionsList');
     const resetButton = document.getElementById('engineSettingsReset');
+    const importButton = document.getElementById('engineSettingsImport');
+    const exportButton = document.getElementById('engineSettingsExport');
+    const configButtons = [resetButton, importButton, exportButton];
     const hiddenNotice = document.getElementById('independent-hidden-notice');
     let pendingEdits = 0;
     let enabled = false;
@@ -37,6 +43,106 @@ const independentReady = (() => {
     let drawingsHidden = false;
     let concealKey = '';
     let visibilityRevision = 0;
+    let dynamicEditor = null;
+    let dynamicReady = null;
+    let panelRevision = 0;
+    let boardLoad = 0;
+    let boardSettings = null;
+    let boardSaveQueue = Promise.resolve();
+    let boardEdit = 0;
+    import('./speech.js').then(module => module.initializeIndependentSpeech(api))
+        .catch(error => fail(error, 'speechError'));
+
+    async function getDynamicEditor() {
+        if(!dynamicReady) dynamicReady = import('./dynamicSettings.js')
+            .then(module => module.createIndependentDynamicSettings({
+                api, toast, saveCurve: (...args) => disableResetDuring(api.setDynamicCurve(...args)),
+                getEngines: () => savedEngines
+            })).catch(error => { dynamicReady = null; throw error; });
+        dynamicEditor = await dynamicReady;
+        return dynamicEditor;
+    }
+
+    async function loadDynamicEditor(engine, options, values, load) {
+        const revision = panelRevision;
+        await getDynamicEditor();
+        if(load !== dialogLoad || revision !== panelRevision) return;
+        await dynamicEditor.setEngine(engine.engineId, engine.title || engine.name, options, values);
+    }
+
+    function fillBoardSettings(settings) {
+        boardSettings = settings;
+        boardInputs.forEach(input => {
+            const key = input.dataset.flag || input.dataset.setting || input.dataset.textSetting;
+            if(input.type === 'checkbox') input.checked = Boolean(settings[key]);
+            else input.value = settings[key] ?? input.dataset.default ?? '';
+        });
+        refreshControls();
+        dynamicEditor?.refresh();
+    }
+
+    async function openBoardSettings() {
+        if(!enabled || !mainDialog.open) return;
+        const load = ++boardLoad;
+        const revision = ++panelRevision;
+        boardSettings = null;
+        boardInputs.forEach(input => { input.disabled = true; });
+        try {
+            await dynamicEditor?.close();
+            await boardSaveQueue;
+            const settings = await api.getSettings(boardId);
+            if(load !== boardLoad || revision !== panelRevision || !mainDialog.open || !enabled) return;
+            fillBoardSettings(settings);
+            boardInputs.forEach(input => { input.disabled = false; });
+            refreshControls();
+            await getDynamicEditor();
+            if(load !== boardLoad || revision !== panelRevision || !mainDialog.open || !enabled) return;
+            await dynamicEditor.setEngine(boardId, t('visionSettings'), [], {}, mainDialog);
+        } catch(error) {
+            if(load === boardLoad && revision === panelRevision) fail(error, 'settingsSaveError');
+        }
+    }
+
+    boardInputs.forEach(input => input.addEventListener('change', () => {
+        if(!boardSettings || !input.checkValidity()) return;
+        const load = boardLoad;
+        const edit = ++boardEdit;
+        const raw = { ...boardSettings };
+        boardInputs.forEach(control => {
+            const key = control.dataset.flag || control.dataset.setting || control.dataset.textSetting;
+            raw[key] = control.type === 'checkbox' ? control.checked
+                : control.type === 'range' || control.type === 'number' ? Number(control.value) : control.value;
+        });
+        boardSettings = raw;
+        refreshControls();
+        boardSaveQueue = boardSaveQueue.catch(() => {}).then(async () => {
+            try {
+                await api.setSettings(boardId, raw);
+                if(load === boardLoad) dynamicEditor?.refresh();
+            } catch(error) {
+                console.error('Could not save board rendering settings:', error);
+                if(load === boardLoad) {
+                    toast.error(t('settingsSaveError'), 5000);
+                    try {
+                        const settings = await api.getSettings(boardId);
+                        if(load === boardLoad && edit === boardEdit) fillBoardSettings(settings);
+                    } catch(error) {
+                        console.error('Could not reload board rendering settings:', error);
+                    }
+                }
+            }
+        });
+    }));
+
+    mainDialog.addEventListener('toggle', event => {
+        if(event.newState === 'open') void openBoardSettings();
+    });
+    mainDialog.addEventListener('close', () => {
+        if(mainDialog.open) return;
+        boardLoad++;
+        boardSettings = null;
+        if(dynamicEditor) void dynamicEditor.close(mainDialog);
+    });
 
     function refreshHiddenNotice() {
         const show = enabled && drawingsHidden && Boolean(concealKey);
@@ -65,9 +171,12 @@ const independentReady = (() => {
 
     async function disableResetDuring(request) {
         pendingEdits++;
-        resetButton.disabled = true;
+        configButtons.forEach(button => { button.disabled = true; });
         try { return await request; }
-        finally { resetButton.disabled = --pendingEdits > 0 || !dialogSettings; }
+        finally {
+            const disabled = --pendingEdits > 0 || !dialogSettings;
+            configButtons.forEach(button => { button.disabled = disabled; });
+        }
     }
 
     function markSelected() {
@@ -87,9 +196,11 @@ const independentReady = (() => {
         try {
             enabled = await api.getMode() === true;
             document.body.classList.toggle('independent', enabled);
+            boardSection.hidden = !enabled;
             modeInput.checked = enabled;
             refreshHiddenNotice();
             modeInput.disabled = false;
+            if(enabled && mainDialog.open && !boardSettings) void openBoardSettings();
             await refreshSelected();
         } catch(error) { fail(error); }
         finally { modeBusy = false; }
@@ -102,6 +213,12 @@ const independentReady = (() => {
         try {
             enabled = await api.setMode(modeInput.checked) === true;
             document.body.classList.toggle('independent', enabled);
+            boardSection.hidden = !enabled;
+            if(enabled && mainDialog.open) void openBoardSettings();
+            if(!enabled) {
+                boardLoad++;
+                if(dynamicEditor) void dynamicEditor.close(mainDialog);
+            }
             refreshHiddenNotice();
             if(!enabled && dialog.open) dialog.close();
             await refreshSelected();
@@ -120,6 +237,8 @@ const independentReady = (() => {
     const file = kind => dialog.querySelector(`[data-file="${kind}"]`);
     const blockers = [];
     const REQUIREMENTS = {
+        pixelVision: () => !document.getElementById('server-overlay-dither').checked
+            ? document.getElementById('server-overlay-dither') : null,
         depth: current => current.searchMode !== 'standard' ? searchMode : current.nodes > 0 ? setting('nodes') : null,
         nodes: current => current.searchMode !== 'standard' ? searchMode : null,
         movetime: current => current.searchMode !== 'movetime' ? searchMode : null,
@@ -133,34 +252,45 @@ const independentReady = (() => {
     };
 
     function refreshControls() {
-        const opacity = document.getElementById('engineSettingsOpacity');
-        opacity.style.setProperty('--fill', `${(opacity.value - opacity.min) / (opacity.max - opacity.min) * 100}%`);
+        [...settingInputs, ...boardInputs].filter(input => input.type === 'range').forEach(input => {
+            input.style.setProperty('--fill', `${(input.value - input.min) / (input.max - input.min) * 100}%`);
+        });
         const current = { searchMode: searchMode.value, funnel: funnel.value, book: dialogSettings?.book,
             personality: dialogSettings?.personality };
         settingInputs.forEach(input => { current[input.dataset.setting] = Number(input.value); });
         current.habits = habitsInput.checked && !REQUIREMENTS.habits(current);
         blockers.length = 0;
-        dialog.querySelectorAll('[data-requires]').forEach(row => {
+        [...dialog.querySelectorAll('[data-requires]'), ...boardSection.querySelectorAll('[data-requires]')].forEach(row => {
             const blocker = REQUIREMENTS[row.dataset.requires](current);
             if(blocker) blockers.push([row, blocker]);
             row.classList.toggle('unavailable', Boolean(blocker));
-            row.querySelectorAll('input, select, button').forEach(control => { control.disabled = Boolean(blocker); });
+            row.querySelectorAll('input, select, button').forEach(control => {
+                control.disabled = (Boolean(blocker) || (boardSection.contains(control) && !boardSettings))
+                    && !control.classList.contains('dynamic-setting-shortcut');
+            });
         });
     }
+    const solidPixelsInput = document.getElementById('server-overlay-dither');
+    solidPixelsInput.addEventListener('change', refreshControls);
+    new MutationObserver(refreshControls).observe(solidPixelsInput, { attributes: true, attributeFilter: ['disabled'] });
 
     // Pressing a faded setting points at whatever is holding it back.
-    dialog.addEventListener('pointerdown', event => {
+    [dialog, mainDialog].forEach(panel => panel.addEventListener('click', event => {
         const row = event.target.closest?.('.unavailable');
         const blocker = blockers.find(([item]) => item === row)?.[1];
         if(!blocker) return;
         event.preventDefault();
+        if(!panel.contains(blocker)) {
+            dialog.close();
+            document.getElementById('portSettingsBtn').click();
+        }
         const target = blocker.closest('.server-settings-row, label') || blocker;
-        target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        target.scrollIntoView({ block: 'center', behavior: 'instant' });
         target.classList.remove('blocker');
         void target.offsetWidth;
         target.classList.add('blocker');
-    });
-    dialog.addEventListener('animationend', event => event.target.classList.remove('blocker'));
+    }));
+    document.addEventListener('animationend', event => event.target.classList.remove('blocker'));
 
     const fileName = file => file ? file.split(/[\\/]/).pop() : t('noFile');
 
@@ -188,6 +318,8 @@ const independentReady = (() => {
         showWeightMode();
         fillFiles();
         refreshControls();
+        document.dispatchEvent(new CustomEvent('independent-settings-filled', { detail: settings }));
+        dynamicEditor?.refresh();
     }
 
     function refreshWebhookStatus() {
@@ -358,20 +490,6 @@ const independentReady = (() => {
         fillShortcuts();
     }));
 
-    useInput.addEventListener('change', async () => {
-        const engineId = dialogEngineId;
-        if(!engineId || !useInput.checked) return;
-        useInput.disabled = true;
-        try {
-            selectedId = (await api.selectEngine(engineId)).engineId;
-            markSelected();
-        } catch(error) {
-            useInput.checked = false;
-            useInput.disabled = false;
-            fail(error);
-        }
-    });
-
     document.addEventListener('engine-card-start', async event => {
         if(!enabled) return;
         try {
@@ -435,7 +553,11 @@ const independentReady = (() => {
         const engineId = dialogEngineId;
         if(!engineId) return;
         control.disabled = true;
-        try { return await disableResetDuring(api.setOption(engineId, name, value)); }
+        try {
+            const saved = await disableResetDuring(api.setOption(engineId, name, value));
+            if(saved) dynamicEditor?.updateOption(engineId, name, value);
+            return saved;
+        }
         catch(error) { fail(error, 'engineOptionsError'); return false; }
         finally { if(engineId === dialogEngineId) control.disabled = false; }
     }
@@ -451,6 +573,7 @@ const independentReady = (() => {
             row.className = 'server-settings-row';
             const label = document.createElement('label');
             const control = optionControl(option, values[option.name]);
+            control.dataset.optionName = option.name;
             label.textContent = option.name;
             if(option.type !== 'button') {
                 control.id = `engineOption${index}`;
@@ -471,6 +594,7 @@ const independentReady = (() => {
             if(load !== dialogLoad) return;
             renderOptions(options, values);
             optionsStatus.hidden = true;
+            return { options, values };
         } catch(error) {
             if(load !== dialogLoad) return;
             console.error('Engine options:', error);
@@ -481,14 +605,16 @@ const independentReady = (() => {
     async function openSettings(engineId) {
         const engine = savedEngines.find(item => item.engineId === engineId);
         if(!enabled || !engine) return;
+        const revision = ++panelRevision;
+        boardLoad++;
+        await dynamicEditor?.close();
+        if(!enabled || revision !== panelRevision) return;
         const load = ++dialogLoad;
         dialogEngineId = engineId;
         dialogSettings = null;
         webhookStatus.textContent = '';
         capturing = null;
         void loadShortcuts();
-        useInput.checked = engineId === selectedId;
-        useInput.disabled = useInput.checked;
         optionsList.replaceChildren();
         optionsStatus.textContent = t('engineOptionsLoading');
         optionsStatus.hidden = false;
@@ -497,11 +623,16 @@ const independentReady = (() => {
             const settings = await api.getSettings(engineId);
             if(load !== dialogLoad) return;
             fillSettings(settings);
-            await loadOptions(engineId, load);
+            const optionData = await loadOptions(engineId, load);
+            if(load !== dialogLoad || !optionData) return;
+            await loadDynamicEditor(engine, optionData.options, optionData.values, load);
+            if(load !== dialogLoad) return;
+            refreshControls();
         } catch(error) {
             if(load !== dialogLoad) return;
             console.error('Engine options:', error);
             optionsStatus.textContent = t('engineOptionsError');
+            optionsStatus.hidden = false;
         }
     }
 
@@ -518,11 +649,36 @@ const independentReady = (() => {
                 if(load !== dialogLoad) return;
                 fillSettings(settings);
             } finally { dialog.inert = false; }
-            await loadOptions(engine.engineId, load);
+            const optionData = await loadOptions(engine.engineId, load);
+            if(load === dialogLoad && optionData)
+                await loadDynamicEditor(engine, optionData.options, optionData.values, load);
         } catch(error) { fail(error); }
     }
 
     resetButton.addEventListener('click', () => disableResetDuring(resetSettings()));
+    async function transferConfig(importing) {
+        const engineId = dialogEngineId, load = dialogLoad;
+        if(!engineId) return;
+        try {
+            if(importing && !await AcasPrompt.confirm(t('importEngineConfirm'), t('importEngineConfig'))) return;
+            if(load !== dialogLoad) return;
+            await dynamicEditor?.close();
+            dialog.inert = true;
+            const result = await (importing ? api.importConfig(engineId) : api.exportConfig(engineId));
+            if(load !== dialogLoad || !result) return;
+            if(importing) {
+                fillSettings(result);
+                const engine = savedEngines.find(item => item.engineId === engineId);
+                const optionData = await loadOptions(engineId, load);
+                if(load === dialogLoad && engine && optionData)
+                    await loadDynamicEditor(engine, optionData.options, optionData.values, load);
+            }
+            toast.message(t(importing ? 'configImported' : 'configExported'), 4000);
+        } catch(error) { fail(error, importing ? 'configImportError' : 'configExportError'); }
+        finally { dialog.inert = false; }
+    }
+    importButton.addEventListener('click', () => disableResetDuring(transferConfig(true)));
+    exportButton.addEventListener('click', () => disableResetDuring(transferConfig(false)));
     document.getElementById('engineSettingsClose').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
         if(event.target !== dialog) return;
@@ -530,14 +686,18 @@ const independentReady = (() => {
         if(event.clientX < bounds.left || event.clientX > bounds.right ||
             event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     });
-    dialog.addEventListener('close', () => {
+    dialog.addEventListener('close', async () => {
+        if(dialog.open) return;
+        const flushed = dynamicEditor?.close(dialog);
         const engineId = dialogEngineId;
         dialogEngineId = null;
         dialogSettings = null;
         capturing = null;
         dialogLoad++;
         optionsList.replaceChildren();
-        if(engineId) api.release(engineId).catch(error => console.error('Engine release:', error));
+        await flushed;
+        if(engineId && engineId !== dialogEngineId)
+            api.release(engineId).catch(error => console.error('Engine release:', error));
     });
 
     document.addEventListener('engine-settings-open', event => void disableResetDuring(openSettings(event.detail)));

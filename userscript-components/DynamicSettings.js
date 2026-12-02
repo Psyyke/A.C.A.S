@@ -280,3 +280,5 @@ const DynamicSettingsCore = (() => {
         removeContext: safeMethod(removeContext, () => undefined)
     });
 })();
+
+if(typeof window === 'undefined' && typeof module === 'object' && module?.exports) module.exports = DynamicSettingsCore;

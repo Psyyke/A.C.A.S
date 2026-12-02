@@ -306,6 +306,15 @@ body {
 .markdown-section em {
     color: #34495e;
 }
+.markdown-section .tactical-legend { list-style: none; padding: 0; }
+.tactical-legend li { display: flex; align-items: flex-start; gap: 16px; margin: 20px 0; }
+.tactical-legend-icons {
+    display: flex; align-items: center; justify-content: center; gap: 4px; flex: 0 0 80px;
+    min-height: 48px; color: #8fc6b2; background: #eef1ed; border-radius: 4px;
+}
+.tactical-legend-icons svg { display: block; width: 36px; height: 36px; }
+.tactical-legend p { margin: 4px 0 0; }
+#pixel-tactic-positions code { overflow-wrap: anywhere; }
 .tip {
     border-left: 5px solid #213a43;
     padding-left: 10px;

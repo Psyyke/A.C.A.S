@@ -10,6 +10,7 @@ window.addEventListener('unhandledrejection', event => sendError(event.reason));
 
 try {
     const { createMetricShapes, createPieceEvalShapes } = await import('./app/assets/js/instance/metricGeometry.js');
+    const { createTacticalShapes } = await import('./app/assets/js/instance/tacticalVision.js');
     const { default: PieceEvaluator } = await import('./app/assets/js/PieceEvaluator.js');
 
     // FairyAnalysis deliberately degrades failures to an empty result in the web
@@ -33,7 +34,10 @@ try {
 
     const overlayShapes = shapes => shapes.map((shape, index) => ({
         id: 1000000 + index, type: shape.shapeType, positions: shape.shapeSquare,
-        config: shape.shapeConfig, display: '', animations: [], persist: true
+        config: shape.shapeConfig, display: '', animations: [], persist: true,
+        ...(shape.pixelArt ? { pixelArt: shape.pixelArt } : {}),
+        ...(shape.hoverSquare ? { hoverSquare: shape.hoverSquare } : {}),
+        ...(shape.title ? { title: shape.title, ariaLabel: shape.ariaLabel } : {})
     }));
 
     api.onRequest(async message => {
@@ -44,7 +48,7 @@ try {
         const isCurrent = () => revision === taskRevision;
         try {
             const input = message.input;
-            const attackShapes = createMetricShapes(input);
+            const attackShapes = [...createMetricShapes(input), ...createTacticalShapes(input)];
             api.result({ revision: taskRevision, shapes: overlayShapes(attackShapes),
                 done: !input.settings.enableEveryPieceEvals });
             if(!input.settings.enableEveryPieceEvals) return;

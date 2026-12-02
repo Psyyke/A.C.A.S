@@ -10,6 +10,231 @@ import { DesktopBoardReader } from '../appServer/backend/desktopBoardReader.js';
 const locale = code => JSON.parse(readFileSync(new URL(`../assets/i18n/${code}.json`, import.meta.url), 'utf8'));
 const languages = locale('meta').availableLanguages;
 
+for(const pull of [false, true]) test(`Screenshare ${pull ? 'pull' : 'stream fallback'} hunts paused frames aggressively and skips false boards`,
+{ timeout: 45000 }, async t => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    t.after(async () => { await browser.close(); await new Promise(resolve => server.close(resolve)); });
+    const page = await browser.newPage();
+    await page.goto(url);
+    const result = await page.evaluate(async pull => {
+        const base = new URL('/app/assets/js/screenBoard/', location.href);
+        const [meta, weights] = await Promise.all([
+            fetch(new URL('model/model.json', base)).then(response => response.json()),
+            fetch(new URL('model/model.bin', base)).then(response => response.arrayBuffer())
+        ]);
+        const wrapper = URL.createObjectURL(new Blob([`
+            let now = 1000;
+            performance.now = () => now;
+            const timers = [];
+            self.setInterval = callback => timers.push(callback);
+            const getImageData = OffscreenCanvasRenderingContext2D.prototype.getImageData;
+            OffscreenCanvasRenderingContext2D.prototype.getImageData = function(...args) {
+                if(this.canvas.width >= 960)
+                    postMessage({ type: 'sample', width: this.canvas.width, at: now });
+                return getImageData.apply(this, args);
+            };
+            await import(${JSON.stringify(new URL('worker.js', base).href)});
+            const receive = self.onmessage;
+            self.onmessage = ({ data }) => {
+                if(data.type === 'tick') {
+                    now = data.now;
+                    for(const callback of timers) callback();
+                } else receive({ data });
+                postMessage({ type: 'ack' });
+            };
+            postMessage({ type: 'loaded' });
+        `], { type: 'text/javascript' }));
+        const worker = new Worker(wrapper, { type: 'module' }), events = [];
+        try {
+            let acknowledge;
+            const loaded = new Promise(resolve => {
+                worker.onmessage = ({ data }) => {
+                    events.push(data);
+                    if(data.type === 'loaded') resolve();
+                    if(data.type === 'ack') acknowledge();
+                };
+            });
+            const send = (data, transfer = []) => new Promise(resolve => {
+                acknowledge = resolve;
+                worker.postMessage(data, transfer);
+            });
+            await loaded;
+            await send({ type: 'init', meta, weights, pull }, [weights]);
+            const canvas = new OffscreenCanvas(1920, 1080), ctx = canvas.getContext('2d');
+            const blank = () => {
+                ctx.fillStyle = '#2b2b2b';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            };
+            blank();
+            let now = 1000, timestamp = 7;
+            const frame = async () => {
+                const bitmap = new VideoFrame(canvas, { timestamp });
+                await send({ type: 'frame', bitmap, streamRevision: 0 }, [bitmap]);
+            };
+            const tick = async at => {
+                now = at;
+                const count = events.length;
+                await send({ type: 'tick', now });
+                if(events.slice(count).some(event => event.type === 'pull')) await frame();
+            };
+            await tick(now);
+            for(const at of [1149, 1150, 1299, 1300, 11000, 11150]) await tick(at);
+            const blankSamples = events.filter(event => event.type === 'sample');
+            const images = Object.fromEntries(await Promise.all([...'KQRBNPkqrbnp'].map(async ch => {
+                const image = new Image();
+                image.src = `/assets/images/pieces/staunty/${ch === ch.toUpperCase() ? 'w' : 'b'}${ch.toUpperCase()}.svg`;
+                await image.decode();
+                return [ch, image];
+            })));
+            const placement = '2rq1rk1/pp2bppp/2n1pn2/3p4/3P1B2/2N1PN2/PPQ2PPP/2R1KB1R';
+            const { expandPlacement } = await import(new URL('game.js', base));
+            const drawBoard = (left, size, squares) => {
+                for(let i = 0; i < 64; i++) {
+                    const x = left + i % 8 * size, y = 100 + Math.floor(i / 8) * size;
+                    ctx.fillStyle = (i + Math.floor(i / 8)) % 2 ? '#b58863' : '#f0d9b5';
+                    ctx.fillRect(x, y, size, size);
+                    if(squares?.[i] && squares[i] !== '.') ctx.drawImage(images[squares[i]], x, y, size, size);
+                }
+            };
+            drawBoard(1100, 64);
+            drawBoard(360, 32, expandPlacement(placement, 8, 8));
+            timestamp++;
+            for(let i = 0; i < 50 && !events.some(event => event.type === 'state'); i++) await tick(now + 150);
+            const states = events.filter(event => event.type === 'state').map(event => event.state[5].split(' ')[0]);
+            const geometry = events.findLast(event => event.type === 'geometry')?.geometry;
+            const confirmedSamples = events.filter(event => event.type === 'sample').length;
+            for(let i = 0; i < 4; i++) await tick(now + 100);
+            const trackingSamples = events.filter(event => event.type === 'sample').length - confirmedSamples;
+            blank();
+            timestamp++;
+            await tick(now + 1600);
+            const lossStart = events.length;
+            for(let i = 0; i < 4; i++) await tick(now + 150);
+            return { blankSamples, states, placement, geometry, trackingSamples,
+                recovery: events.slice(lossStart).filter(event => event.type === 'sample'),
+                errors: events.filter(event => event.type === 'error') };
+        } finally {
+            worker.terminate();
+            URL.revokeObjectURL(wrapper);
+        }
+    }, pull);
+    assert.deepEqual(result.errors, []);
+    assert.deepEqual(result.blankSamples, [
+        { type: 'sample', width: 960, at: 1000 },
+        { type: 'sample', width: 1440, at: 1150 },
+        { type: 'sample', width: 1920, at: 1300 },
+        { type: 'sample', width: 960, at: 11000 },
+        { type: 'sample', width: 1440, at: 11150 }
+    ], 'held timestamps still get each due 150ms scan, at every scale and beyond ten seconds');
+    assert.deepEqual(result.states, [result.placement], 'an empty larger board cannot prevent confirming a paused middlegame');
+    assert.ok(result.geometry?.rect.left < 400 && result.geometry.rect.width < 260);
+    assert.equal(result.trackingSamples, 0, 'confirming a board stops the extra full-screen hunts');
+    assert.ok(result.recovery.length >= 3, 'a lost confirmed board resumes aggressive hunting automatically');
+    assert.ok(result.recovery.some(sample => sample.width === 1920), 'recovery also reaches the finest search scale');
+});
+
+test('cold middlegame acquisition retries queen-like extra kings without inventing pieces', async t => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    t.after(async () => { await browser.close(); await new Promise(resolve => server.close(resolve)); });
+    const page = await browser.newPage();
+    await page.goto(url);
+    const { results, disappearance } = await page.evaluate(async () => {
+        const base = '/app/assets/js/screenBoard/';
+        const [{ ScreenReader }, { SquareClassifier }, { createPixelReader }, { expandPlacement }] = await Promise.all([
+            import(base + 'reader.js'), import(base + 'classifier.js'), import(base + 'pixels.js'), import(base + 'game.js')
+        ]);
+        const classifier = await SquareClassifier.load(base + 'model');
+        const canvas = document.createElement('canvas');
+        canvas.width = 1280; canvas.height = 720;
+        const ctx = canvas.getContext('2d'), pixels = createPixelReader(), results = [];
+        const images = Object.fromEntries(await Promise.all([...'KQRBNPkqrbnp'].map(async ch => {
+            const image = new Image(), white = ch === ch.toUpperCase();
+            image.src = `/assets/images/pieces/staunty/${white ? 'w' : 'b'}${ch.toUpperCase()}.svg`;
+            await image.decode();
+            return [ch, image];
+        })));
+        const middlegame = '2rq1rk1/pp2bppp/2n1pn2/3p4/3P1B2/2N1PN2/PPQ2PPP/2R1KB1R';
+        const extraKing = '4k3/8/8/8/8/8/4K3/4K3';
+        for(const size of [32, 64]) for(const { placement, flipped, expected, thorough = false } of [
+            { placement: middlegame, flipped: false, expected: middlegame },
+            { placement: extraKing, flipped: false, expected: null },
+            { placement: extraKing, flipped: true, expected: null },
+            ...(size === 32 ? [{ placement: middlegame, flipped: false, expected: middlegame, thorough: true }] : [])
+        ]) {
+            ctx.fillStyle = '#2b2b2b'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            if(thorough) for(let y = 0; y < 8; y++) for(let x = 0; x < 8; x++) {
+                ctx.fillStyle = (x + y) % 2 ? '#b58863' : '#f0d9b5';
+                ctx.fillRect(700 + x * 64, 100 + y * 64, 64, 64);
+            }
+            const squares = expandPlacement(placement, 8, 8);
+            const display = flipped ? squares.slice().reverse() : squares;
+            display.forEach((ch, i) => {
+                const x = 360 + i % 8 * size, y = 100 + Math.floor(i / 8) * size;
+                ctx.fillStyle = (i + Math.floor(i / 8)) % 2 ? '#b58863' : '#f0d9b5';
+                ctx.fillRect(x, y, size, size);
+                if(ch !== '.') ctx.drawImage(images[ch], x, y, size, size);
+            });
+            let now = 1000;
+            const states = [];
+            const reader = new ScreenReader(classifier, { now: () => now, thorough,
+                emit: event => { if(event.type === 'state') states.push(event.state[5].split(' ')[0]); } });
+            reader.frame(pixels.frame(canvas));
+            const firstLock = reader.lock;
+            if(thorough) for(let i = 0; i < 50 && !states.length; i++) {
+                now += 150;
+                reader.frame(pixels.frame(canvas));
+                reader.idle();
+            }
+            else for(let i = 0; i < 5; i++) { now += 100; reader.idle(); }
+            const labels = reader.game?.readObservation(reader.tracker.probs).display;
+            results.push({ size, flipped, expected, states, thorough, firstLock,
+                actual: reader.game?.position?.fen.split(' ')[0] ?? null, lock: reader.lock,
+                mismatches: labels?.flatMap((ch, i) => ch !== display[i] ? [{ i, ch, want: display[i] }] : []) });
+        }
+        const { readDesktopBoards } = await import('/appServer/ui/desktopBoardRenderer.js');
+        ctx.fillStyle = '#2b2b2b';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        expandPlacement(middlegame, 8, 8).forEach((ch, i) => {
+            const x = 360 + i % 8 * 64, y = 100 + Math.floor(i / 8) * 64;
+            ctx.fillStyle = (i + Math.floor(i / 8)) % 2 ? '#b58863' : '#f0d9b5';
+            ctx.fillRect(x, y, 64, 64);
+            if(ch !== '.') ctx.drawImage(images[ch], x, y, 64, 64);
+        });
+        let now = 1000;
+        performance.now = () => now;
+        Object.assign(canvas, { displayWidth: canvas.width, displayHeight: canvas.height, timestamp: 1 });
+        const frames = [{ display: { id: 1, scaleFactor: 1,
+            bounds: { x: 0, y: 0, width: canvas.width, height: canvas.height } }, frame: canvas }];
+        const read = () => readDesktopBoards(frames, new URL(base, location.href).href, 'disappearance-test');
+        let reading;
+        for(let i = 0; i < 10; i++) {
+            reading = await read();
+            if(reading.locked) break;
+            now += 50;
+        }
+        const confirmed = reading.locked;
+        ctx.fillStyle = '#2b2b2b';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        canvas.timestamp++;
+        now += 16;
+        const moving = await read();
+        now += 250;
+        const gone = await read();
+        return { results, disappearance: { confirmed, moving: moving.events, gone: gone.events, hunting: gone.hunting } };
+    });
+    assert.deepEqual(results.filter(result => result.actual !== result.expected || result.states.some(state => state !== result.expected)), []);
+    const recovery = results.find(result => result.thorough);
+    assert.ok(recovery.firstLock?.x > 690 && recovery.lock?.x < 400,
+        'forced recovery skips a larger empty checkerboard and confirms the real paused middlegame');
+    assert.ok(disappearance.confirmed);
+    assert.deepEqual(disappearance.moving, [{ type: 'lost', unconfirmed: true }]);
+    assert.deepEqual(disappearance.gone, [{ type: 'lost' }],
+        'a real board disappearing from the pixels becomes a hard loss within 250ms, not a two-second stale wait');
+    assert.equal(disappearance.hunting, true);
+});
+
 async function replyInOneMs(page, placement, bestmove) {
     await page.waitForFunction(() => {
         const profile = window.AcasInstances[0]?.instance.pV.default;

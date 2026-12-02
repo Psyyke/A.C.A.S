@@ -16,7 +16,11 @@ test('console floor stays across the viewport while scrolling multiple engines',
                 <div class="console-section"><div class="log"></div></div>
                 <div class="console-section"><div class="log"></div></div>
             </div>`);
-        await page.addStyleTag({ content: '#serverBackground { background: rgb(70, 65, 60); }' });
+        await page.addStyleTag({ content: `
+            #serverBackground { background: rgb(70, 65, 60); }
+            /* Compare the stationary floor, not the textures on scrolling console surfaces. */
+            .console-section, .log { background-image: none; }
+        ` });
         await page.evaluate(async () => {
             document.documentElement.classList.add('has-background');
             const image = new Image();
@@ -106,9 +110,13 @@ test('narrow controls hide the connection indicator and give AI its own full row
         await page.evaluate(() => document.body.classList.remove('independent'));
         const colors = async () => page.locator('#acas-header, #server-controls').evaluateAll(elements =>
             elements.map(element => getComputedStyle(element).backgroundColor));
-        assert.deepEqual(await colors(), ['rgb(16, 16, 16)', 'rgb(20, 20, 20)']);
+        const blurs = async () => page.locator('#acas-header, #server-controls').evaluateAll(elements =>
+            elements.map(element => getComputedStyle(element).backdropFilter));
+        assert.deepEqual(await colors(), ['rgb(20, 20, 20)', 'rgb(20, 20, 20)']);
+        assert.deepEqual(await blurs(), ['blur(6px)', 'blur(6px)']);
         await page.evaluate(() => document.documentElement.classList.add('has-background'));
-        assert.deepEqual(await colors(), ['rgba(0, 0, 0, 0.32)', 'rgba(20, 20, 20, 0.22)']);
+        assert.deepEqual(await colors(), ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)']);
+        assert.deepEqual(await blurs(), ['blur(6px)', 'blur(6px)']);
     } finally {
         await browser.close();
         await new Promise(resolve => server.close(resolve));
@@ -196,6 +204,87 @@ test('settings close icons are bolder at different text sizes', async () => {
             assert.equal(main, engine);
             assert.ok(main > await stroke('#engineSettingsDialog .file-control .bi-x-lg'), `scale ${scale}`);
         }
+    } finally {
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+});
+
+test('settings controls highlight only under the pointer, not their labels or gaps', async () => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    try {
+        const page = await browser.newPage({ viewport: { width: 1000, height: 900 } });
+        const html = readFileSync(new URL('../appServer/ui/index.html', import.meta.url), 'utf8')
+            .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+        await page.route(`${url}/appServer/ui/index.html`, route => route.fulfill({ contentType: 'text/html', body: html }));
+        await page.goto(`${url}/appServer/ui/index.html`);
+        await page.addStyleTag({ content: '* { transition: none !important; }' });
+        await page.evaluate(() => {
+            document.getElementById('boardRenderingSettings').hidden = false;
+            document.querySelectorAll('[data-background-setting]').forEach(row => { row.hidden = false; });
+            document.querySelectorAll('details').forEach(details => { details.open = true; });
+            document.querySelectorAll('.settings-panel :disabled, .local-ai :disabled')
+                .forEach(control => { control.disabled = false; });
+            document.getElementById('serverBackgroundPick').textContent = 'Choose image';
+        });
+        for(const panelId of ['portSettingsDialog', 'engineSettingsDialog', 'local-ai']) {
+            const panel = page.locator(`#${panelId}`);
+            await panel.evaluate(dialog => dialog.showModal());
+            const labels = await panel.locator('label').all();
+            for(let index = 0; index < labels.length; index++) {
+                const label = labels[index];
+                const controlId = `hover-control-${panelId}-${index}`;
+                const hasControl = await label.evaluate((element, controlId) => {
+                    const control = element.control || element.querySelector('input, select, textarea');
+                    if(!control || control.hidden || control.type === 'file') return false;
+                    control.dataset.hoverControl = controlId;
+                    return true;
+                }, controlId);
+                if(!hasControl) continue;
+                const control = panel.locator(`[data-hover-control="${controlId}"]`);
+                if(!await control.isVisible()) continue;
+                const title = await label.locator('span').count() ? label.locator('span').first() : label;
+                await control.scrollIntoViewIfNeeded();
+                await page.mouse.move(0, 0);
+                const appearance = async () => {
+                    if(await control.getAttribute('type') === 'range')
+                        return control.screenshot({ animations: 'disabled' });
+                    return control.evaluate(element => {
+                        const style = getComputedStyle(element);
+                        return [style.borderColor, style.backgroundColor, style.color, style.transform, style.boxShadow];
+                    });
+                };
+                const name = await label.textContent();
+                const idle = await appearance();
+                await title.hover();
+                assert.deepEqual(await appearance(), idle, `${panelId}: ${name} title hover`);
+                const gap = await label.evaluate(element => {
+                    const control = element.control || element.querySelector('input, select, textarea');
+                    const title = element.querySelector('span') || element;
+                    const a = title.getBoundingClientRect(), b = control.getBoundingClientRect();
+                    if(b.left > a.right + 2)
+                        return { x: (a.right + b.left) / 2, y: b.top + b.height / 2 };
+                    if(b.top > a.bottom + 2)
+                        return { x: b.left + b.width / 2, y: (a.bottom + b.top) / 2 };
+                    return null;
+                });
+                if(gap) {
+                    await page.mouse.move(gap.x, gap.y);
+                    assert.deepEqual(await appearance(), idle, `${panelId}: ${name} gap hover`);
+                }
+                await control.hover();
+                assert.notDeepEqual(await appearance(), idle, `${panelId}: ${name} direct hover`);
+            }
+            await panel.evaluate(dialog => dialog.close());
+        }
+        await page.locator('#portSettingsDialog').evaluate(dialog => dialog.showModal());
+        await page.evaluate(() => {
+            window.backgroundClicks = 0;
+            document.getElementById('serverBackgroundPick').addEventListener('click', () => window.backgroundClicks++);
+        });
+        await page.locator('label[for="serverBackgroundPick"]').click();
+        assert.equal(await page.evaluate(() => window.backgroundClicks), 1, 'labels still activate their controls when clicked');
     } finally {
         await browser.close();
         await new Promise(resolve => server.close(resolve));
@@ -360,7 +449,7 @@ test('engine card has a thicker bottom edge without clipping the path', async ()
     }
 });
 
-test('engine cards add subtle grain without changing their background or blur', async () => {
+test('engine cards keep woven backgrounds without changing their base color or blur', async () => {
     const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
     const browser = await chromium.launch({ headless: true });
     try {
@@ -371,16 +460,24 @@ test('engine cards add subtle grain without changing their background or blur', 
                 <div class="engine-card" style="flex:none;width:280px;height:120px"></div>
             </div>`);
         await page.evaluate(async () => {
-            const image = new Image();
-            image.src = '/appServer/ui/images/background-grain.png';
-            await image.decode();
+            await Promise.all(['background-grain.png', 'background-weave.svg'].map(async name => {
+                const image = new Image();
+                image.src = `/appServer/ui/images/${name}`;
+                await image.decode();
+            }));
         });
         const card = page.locator('.engine-card');
         await card.evaluate(element => { element.style.backgroundImage = 'none'; });
         const plain = (await card.screenshot()).toString('base64');
+        await card.evaluate(element => {
+            element.style.backgroundImage = 'var(--weave), -webkit-cross-fade(url("/appServer/ui/images/background-grain.png"), linear-gradient(transparent, transparent), 80%)';
+            element.style.backgroundSize = 'var(--grain-size)';
+        });
+        const previous = (await card.screenshot()).toString('base64');
+        await card.evaluate(element => { element.style.backgroundSize = ''; });
         await card.evaluate(element => { element.style.backgroundImage = ''; });
         const grain = (await card.screenshot()).toString('base64');
-        const difference = await page.evaluate(async ([plain, grain]) => {
+        const difference = await page.evaluate(async ([plain, grain, previous]) => {
             async function pixels(base64) {
                 const image = new Image();
                 image.src = `data:image/png;base64,${base64}`;
@@ -392,17 +489,28 @@ test('engine cards add subtle grain without changing their background or blur', 
                 context.drawImage(image, 0, 0);
                 return context.getImageData(0, 0, image.width, image.height).data;
             }
-            const before = await pixels(plain), after = await pixels(grain);
+            const before = await pixels(plain), after = await pixels(grain), old = await pixels(previous);
             let total = 0, changed = 0;
             for(let i = 0; i < before.length; i += 4) {
                 const delta = Math.abs(before[i] - after[i]);
                 total += delta;
                 if(delta > 0) changed++;
             }
-            return { mean: total / (before.length / 4), changed: changed / (before.length / 4) };
-        }, [plain, grain]);
-        assert.ok(difference.changed > 0.1 && difference.mean > 0.1 && difference.mean < 4,
-            `grain should be visible but subtle: ${JSON.stringify(difference)}`);
+            const contrast = data => {
+                let total = 0, count = 0;
+                for(let y = 10; y < 100; y++) for(let x = 10; x < 260; x++) {
+                    total += Math.abs(data[(y * 280 + x) * 4] - data[(y * 280 + x + 2) * 4]);
+                    count++;
+                }
+                return total / count;
+            };
+            return { mean: total / (before.length / 4), changed: changed / (before.length / 4),
+                previousContrast: contrast(old), contrast: contrast(after) };
+        }, [plain, grain, previous]);
+        assert.ok(difference.changed > 0.1 && difference.mean > 0.5 && difference.mean < 12,
+            `woven background should remain visible: ${JSON.stringify(difference)}`);
+        assert.ok(difference.contrast > difference.previousContrast * 1.1,
+            `the card weave is a little more distinct than before: ${JSON.stringify(difference)}`);
         for(const customBackground of [false, true]) {
             await page.evaluate(enabled => document.documentElement.classList.toggle('has-background', enabled), customBackground);
             const style = await card.evaluate(element => {
@@ -410,8 +518,8 @@ test('engine cards add subtle grain without changing their background or blur', 
                 return { image: css.backgroundImage, color: css.backgroundColor, size: css.backgroundSize, blur: css.backdropFilter };
             });
             assert.match(style.image, /background-grain\.png/);
-            assert.equal(style.color, 'rgba(0, 0, 0, 0.2)');
-            assert.equal(style.size, '80px 80px');
+            assert.equal(style.color, 'rgba(0, 0, 0, 0.15)');
+            assert.equal(style.size, '80px 100%, 80px 100%, 80px 80px');
             assert.equal(style.blur, 'blur(10px)');
         }
     } finally {
@@ -420,7 +528,161 @@ test('engine cards add subtle grain without changing their background or blur', 
     }
 });
 
-test('server surfaces use a finer grain and darker engine cards', async () => {
+test('custom background has no shaded strip above the engine library', async t => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    t.after(async () => { await browser.close(); await new Promise(resolve => server.close(resolve)); });
+    const page = await browser.newPage({ viewport: { width: 400, height: 300 }, deviceScaleFactor: 1.25 });
+    await page.goto(url);
+    await page.setContent(`<link rel="stylesheet" href="${url}/appServer/ui/css/main.css">
+        <div id="serverBackground"></div><header id="server-controls" style="height:60px"></header>
+        <div id="engine-library-heading" class="engine-library-heading" style="height:60px"></div>`);
+    await page.evaluate(async () => {
+        document.documentElement.classList.add('has-background');
+        document.documentElement.style.setProperty('--background-image', 'linear-gradient(#808080, #808080)');
+        document.documentElement.style.setProperty('--background-dim', '0');
+        await Promise.all(['background-grain.png', 'background-weave.svg'].map(async name => {
+            const image = new Image();
+            image.src = `/appServer/ui/images/${name}`;
+            await image.decode();
+        }));
+    });
+    const heading = await page.locator('#engine-library-heading').boundingBox();
+    const strips = await Promise.all([heading.y - 12, heading.y + 4].map(y =>
+        page.screenshot({ clip: { x: 20, y, width: 360, height: 8 } })));
+    const brightness = await page.evaluate(async images => Promise.all(images.map(async base64 => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${base64}`;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext('2d');
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, image.width, image.height).data;
+        let total = 0;
+        for(let i = 0; i < pixels.length; i += 4) total += (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
+        return total / (pixels.length / 4);
+    })), strips.map(image => image.toString('base64')));
+    assert.ok(Math.abs(brightness[0] - brightness[1]) < 1,
+        `the strip above the library should match the background below: ${JSON.stringify(brightness)}`);
+});
+
+test('woven backgrounds stay visible through blur at fractional DPI without painting over text', async t => {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    const browser = await chromium.launch({ headless: true });
+    t.after(async () => { await browser.close(); await new Promise(resolve => server.close(resolve)); });
+    const page = await browser.newPage({ viewport: { width: 400, height: 300 }, deviceScaleFactor: 1.25 });
+    await page.goto(url);
+    await page.setContent(`<link rel="stylesheet" href="${url}/appServer/ui/css/main.css">
+        <div id="serverBackground"></div><header id="acas-header" style="height:80px;position:relative">
+            <button id="texture-control">Test control</button>
+            <span id="texture-ink" style="position:absolute;left:125px;top:50px;color:#fff;font:24px monospace">MMMM</span>
+        </header><div class="engine-grid"><div class="engine-card" style="height:120px;transition:none"></div></div>`);
+    await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all(['background-grain.png', 'background-weave.svg'].map(async name => {
+            const image = new Image();
+            image.src = `/appServer/ui/images/${name}`;
+            await image.decode();
+        }));
+    });
+    for(const custom of [false, true]) {
+        await page.evaluate(custom => {
+            document.documentElement.classList.toggle('has-background', custom);
+            document.documentElement.style.setProperty('--background-image', 'linear-gradient(120deg, #916477, #397d8c)');
+            document.documentElement.style.setProperty('--background-blur', '0px');
+            document.documentElement.style.setProperty('--background-dim', '20');
+        }, custom);
+        const headerBounds = await page.locator('#acas-header').boundingBox();
+        const clip = { x: 200, y: headerBounds.y + 8, width: 180, height: headerBounds.height - 16 };
+        const styled = await page.screenshot({ clip });
+        const inkStyled = await page.locator('#texture-ink').screenshot();
+        assert.ok((await page.screenshot({ clip })).equals(styled), `${custom ? 'custom' : 'plain'} texture must not animate`);
+        await page.evaluate(() => document.documentElement.style.setProperty('--weave', 'linear-gradient(transparent, transparent)'));
+        const plain = await page.screenshot({ clip });
+        const inkPlain = await page.locator('#texture-ink').screenshot();
+        const difference = await page.evaluate(async ([a, b, inkA, inkB]) => {
+            const pixels = async base64 => {
+                const image = new Image();
+                image.src = `data:image/png;base64,${base64}`;
+                await image.decode();
+                const canvas = document.createElement('canvas');
+                canvas.width = image.width; canvas.height = image.height;
+                const context = canvas.getContext('2d');
+                context.drawImage(image, 0, 0);
+                return context.getImageData(0, 0, image.width, image.height);
+            };
+            const firstImage = await pixels(a), secondImage = await pixels(b);
+            const first = firstImage.data, second = secondImage.data, width = firstImage.width;
+            const texturedInk = (await pixels(inkA)).data, plainInk = (await pixels(inkB)).data;
+            let inkCore = 0, inkChanged = 0;
+            for(let i = 0; i < plainInk.length; i += 4) {
+                if(plainInk[i] !== 255 || plainInk[i + 1] !== 255 || plainInk[i + 2] !== 255) continue;
+                inkCore++;
+                if(texturedInk[i] !== 255 || texturedInk[i + 1] !== 255 || texturedInk[i + 2] !== 255) inkChanged++;
+            }
+            let total = 0, brightness = 0, changed = 0, top = 0, bottom = 0, horizontal = 0, vertical = 0;
+            const third = Math.floor(first.length / 4 / 3);
+            for(let i = 0; i < first.length; i += 4) {
+                const delta = Math.abs(first[i] - second[i]);
+                total += delta;
+                if(delta) changed++;
+                if(i / 4 < third) top += delta;
+                if(i / 4 >= first.length / 4 - third) bottom += delta;
+                const signed = first[i] - second[i];
+                brightness += (signed + first[i + 1] - second[i + 1] + first[i + 2] - second[i + 2]) / 3;
+                if(i / 4 % width < width - 1) horizontal += Math.abs(signed - (first[i + 4] - second[i + 4]));
+                if(i + width * 4 < first.length) vertical += Math.abs(signed - (first[i + width * 4] - second[i + width * 4]));
+            }
+            return { mean: total / (first.length / 4), brightness: brightness / (first.length / 4), changed: changed / (first.length / 4),
+                top: top / third, bottom: bottom / third, directionRatio: horizontal / vertical, inkCore, inkChanged };
+        }, [styled.toString('base64'), plain.toString('base64'), inkStyled.toString('base64'), inkPlain.toString('base64')]);
+        assert.ok(difference.changed > 0.8 && difference.mean > 1 && difference.mean < (custom ? 22 : 6),
+            `${custom ? 'custom' : 'plain'} background texture should remain subtle: ${JSON.stringify(difference)}`);
+        assert.ok(difference.brightness < -1, `weave should darken backgrounds instead of brightening them: ${JSON.stringify(difference)}`);
+        if(!custom) assert.ok(Math.abs(difference.bottom - difference.top) < 0.5,
+            `texture strength should stay uniform from top to bottom: ${JSON.stringify(difference)}`);
+        assert.ok(difference.top > 0.8, 'the header keeps a visible texture');
+        assert.ok(difference.inkCore > 20);
+        assert.equal(difference.inkChanged, 0, 'weave must not darken or pattern opaque text pixels');
+        assert.ok(difference.directionRatio > 0.8 && difference.directionRatio < 1.2,
+            `woven pixels must alternate in both directions, not form vertical stripes: ${JSON.stringify(difference)}`);
+        await page.evaluate(() => document.documentElement.style.removeProperty('--weave'));
+    }
+    let clicks = 0;
+    await page.exposeFunction('textureClicked', () => { clicks++; });
+    await page.locator('#texture-control').evaluate(button => button.addEventListener('click', () => window.textureClicked()));
+    await page.locator('#texture-control').click();
+    assert.equal(clicks, 1);
+    await page.evaluate(() => {
+        const floor = document.createElement('div');
+        floor.id = 'consoles-container';
+        document.body.appendChild(floor);
+    });
+    const floor = page.locator('#consoles-container');
+    const texturedFloor = await floor.screenshot();
+    await page.evaluate(() => document.documentElement.style.setProperty('--weave', 'none'));
+    assert.ok(!(await floor.screenshot()).equals(texturedFloor), 'the empty log floor also keeps its background texture in view');
+    await page.evaluate(() => document.documentElement.style.removeProperty('--weave'));
+    await page.evaluate(() => {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'prompt-dialog settings-panel';
+        dialog.style.cssText = 'width:300px;height:180px';
+        dialog.innerHTML = '<header class="server-settings-header" style="height:80px"><button id="modal-texture-control">Modal control</button></header>';
+        document.body.appendChild(dialog);
+        dialog.showModal();
+        document.getElementById('modal-texture-control').addEventListener('click', () => window.textureClicked());
+    });
+    const header = page.locator('.server-settings-header');
+    const textured = await header.screenshot();
+    await page.evaluate(() => document.documentElement.style.setProperty('--weave', 'none'));
+    assert.ok(!(await header.screenshot()).equals(textured), 'modal headers keep their background texture above the backdrop blur too');
+    await page.locator('#modal-texture-control').click();
+    assert.equal(clicks, 2);
+});
+
+test('server surfaces layer fine grain with the weave and keep darker engine cards', async () => {
     const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
     const browser = await chromium.launch({ headless: true });
     try {
@@ -435,19 +697,27 @@ test('server surfaces use a finer grain and darker engine cards', async () => {
             <div class="prompt-dialog server-settings"></div>`);
         await page.addStyleTag({ content: '.engine-card { transition: none; }' });
         for(const selector of ['body', '#acas-header', '#server-controls', '.engine-library-heading', '.engine-grid',
-            '#console-toolbar', '.console-section', '.console-header', '.log', '.prompt-dialog.server-settings']) {
+            '.console-section', '.console-header', '.log', '.prompt-dialog.server-settings']) {
             const style = await page.locator(selector).evaluate(element => ({
                 image: getComputedStyle(element).backgroundImage, size: getComputedStyle(element).backgroundSize
             }));
             assert.match(style.image, /background-grain\.png/, selector);
-            assert.equal(style.size.split(',')[0], '160px 160px', selector);
+            assert.deepEqual(style.size.split(',').slice(0, 2).map(size => size.trim()),
+                ['80px 100%', '80px 80px'], selector);
         }
-        for(const selector of ['.engine-library-heading', '.engine-grid', '#console-toolbar']) {
+        const floatingToolbar = await page.locator('#console-toolbar').evaluate(element => {
+            const style = getComputedStyle(element, '::before');
+            return { image: style.backgroundImage, size: style.backgroundSize, color: style.backgroundColor };
+        });
+        assert.match(floatingToolbar.image, /background-grain\.png/);
+        assert.equal(floatingToolbar.size, '80px 100%, 80px 80px');
+        assert.equal(floatingToolbar.color, 'rgba(18, 18, 18, 0.55)');
+        for(const selector of ['.engine-library-heading', '.engine-grid']) {
             assert.equal(await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(20, 20, 20)');
         }
         assert.equal(await page.locator('.console-header').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(16, 16, 16)');
         for(const selector of ['#idle', '#active'])
-            assert.equal(await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0.2)');
+            assert.equal(await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0.15)');
         const toolbar = await page.locator('#console-toolbar').evaluate(element => {
             const style = getComputedStyle(element);
             return { width: style.borderTopWidth, color: style.borderTopColor };
@@ -457,18 +727,20 @@ test('server surfaces use a finer grain and darker engine cards', async () => {
             const style = getComputedStyle(element);
             const floor = getComputedStyle(element, '::before');
             return { background: style.backgroundColor, image: floor.backgroundImage, size: floor.backgroundSize,
-                transform: floor.transform, inset: floor.inset,
+                transform: floor.transform, position: floor.position,
                 fade: getComputedStyle(element, '::after').backgroundImage, pointerEvents: floor.pointerEvents };
         });
         assert.equal(emptyConsole.background, 'rgb(20, 20, 20)');
         assert.match(emptyConsole.image, /checkerboard-floor\.svg/);
-        assert.equal(emptyConsole.size, 'cover');
+        const [floorWidth, floorHeight] = emptyConsole.size.split(' ').map(value => parseFloat(value));
+        assert.ok(floorWidth > 0 && floorHeight > 0 && Math.abs(floorWidth / floorHeight - 1000 / 600) < 0.01,
+            `floor keeps its aspect ratio: ${emptyConsole.size}`);
         assert.equal(emptyConsole.transform, 'none');
-        assert.equal(emptyConsole.inset, '0px');
+        assert.equal(emptyConsole.position, 'sticky');
         assert.match(emptyConsole.fade, /linear-gradient/);
         assert.match(emptyConsole.fade, /background-grain\.png/);
         assert.equal(await page.locator('#consoles-container').evaluate(element =>
-            getComputedStyle(element, '::after').backgroundSize), '160px 160px, 100% 100%');
+            getComputedStyle(element, '::after').backgroundSize), '80px 100%, 80px 80px, 100% 100%');
         assert.equal(emptyConsole.pointerEvents, 'none');
         await page.locator('#consoles-container').evaluate(element => {
             const consoleSection = document.querySelector('.console-section');
@@ -496,7 +768,7 @@ test('server surfaces use a finer grain and darker engine cards', async () => {
         assert.deepEqual(floorSize, [1000, 600]);
         for(const selector of ['#idle', '#active']) {
             await page.locator(selector).hover();
-            assert.equal(await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0.2)');
+            assert.equal(await page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0.15)');
         }
 
         const source = readFileSync(new URL('../app/assets/js/gui/backgroundGrain.js', import.meta.url), 'utf8')

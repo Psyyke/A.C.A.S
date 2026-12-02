@@ -9,6 +9,8 @@ const RECOVER_MS = 500;
 const OBSERVE_EVERY_MS = 250;
 // A position waiting for its second look gets looked at sooner.
 const CONFIRM_EVERY_MS = 100;
+const SEARCH_RETRY_MS = 150;
+const SEARCH_CANDIDATE_MS = 900;
 // The board is read through a rect pulled in by a sliver of a square on every side. The lock
 // can be a pixel off, and whatever sits right next to the board (labels, panels, clocks)
 // would otherwise bleed into the edge squares.
@@ -20,8 +22,8 @@ function insetRect(rect) {
     return { ...rect, x: rect.x + dx, y: rect.y + dy, w: rect.w - 2 * dx, h: rect.h - 2 * dy };
 }
 
-function sameRect(a, b) {
-    const tol = Math.max(2, Math.min(a.w / a.cols, a.h / a.rows) * 0.06);
+function sameRect(a, b, fraction = 0.06) {
+    const tol = Math.max(2, Math.min(a.w / a.cols, a.h / a.rows) * fraction);
     return a.cols === b.cols && a.rows === b.rows && Math.abs(a.x - b.x) < tol && Math.abs(a.y - b.y) < tol
         && Math.abs(a.w - b.w) < tol && Math.abs(a.h - b.h) < tol;
 }
@@ -32,7 +34,7 @@ function sameRect(a, b) {
 //   frame.board(rect, cols, rows) -> RGBA of cols*32 x rows*32, one square per tile
 export class ScreenReader {
     constructor(classifier, { now = () => performance.now(), emit = () => {}, locateSide = 960, memory = true,
-        exclude = () => false, avoid = null, archive = [] } = {}) {
+        exclude = () => false, avoid = null, archive = [], thorough = false } = {}) {
         this.classifier = classifier;
         this.now = now;
         this.emit = emit;
@@ -53,6 +55,11 @@ export class ScreenReader {
         this.retryAt = Infinity;
         this.lastCheckAt = -Infinity;
         this.locateMs = 0;
+        this.thorough = thorough;
+        this.searching = thorough;
+        this.searchPass = 0;
+        this.searchEmpty = 0;
+        this.searchSkipped = [];
     }
 
     rescan() {
@@ -65,44 +72,71 @@ export class ScreenReader {
         this.needsState = true;
         this.unconfirmedAt = this.learnedRevision = this.releasedAt = this.idleFrameAt = null;
         this.wasHeld = false;
+        this.searching = this.thorough;
+        this.lockLocateSide = null;
         if(locked) this.emit({ type: 'lost', unconfirmed: true });
     }
 
     get huntAt() {
-        return this.lock ? Infinity : this.lastCheckAt + RECOVER_MS;
+        return this.lock ? Infinity : this.lastCheckAt + (this.thorough ? SEARCH_RETRY_MS : RECOVER_MS);
     }
 
     frame(frame) {
         const now = this.now();
+        if(this.thorough && this.needsState && this.unconfirmedAt != null
+            && now - this.unconfirmedAt >= SEARCH_CANDIDATE_MS && !this.gesture) this.searching = true;
+        const thorough = this.thorough && (this.searching || !this.lock);
         this.lastFrameAt = now;
         const resizedFrame = this.frameWidth !== frame.width || this.frameHeight !== frame.height;
         this.frameWidth = frame.width;
         this.frameHeight = frame.height;
-        if(resizedFrame) this.lastCheckAt = -Infinity;
+        if(resizedFrame) {
+            this.lastCheckAt = -Infinity;
+            this.searchSkipped = [];
+        }
+        if(thorough && this.lock && this.needsState && !this.gesture && now - this.searchCandidateAt >= SEARCH_CANDIDATE_MS) {
+            this.searchSkipped.push({ rect: this.lock, side: this.lockLocateSide });
+            if(this.searchSkipped.length > 24) this.searchSkipped.shift();
+            this.lock = this.tracker = this.lastBoard = this.memory = null;
+            this.lastCheckAt = -Infinity;
+            this.emit({ type: 'lost', unconfirmed: true });
+        }
         if(this.lock && (resizedFrame || this.exclude(this.lock))) {
             this.lock = this.tracker = this.lastBoard = this.memory = null;
             this.lastCheckAt = -Infinity;
             this.emit({ type: 'lost', unconfirmed: true });
         }
-        if(!this.lock && now - this.lastCheckAt < RECOVER_MS) return;
+        if(!this.lock && now - this.lastCheckAt < (thorough ? SEARCH_RETRY_MS : RECOVER_MS)) return;
         if(!this.lock || now - this.lastCheckAt > RECHECK_MS) {
             this.lastCheckAt = now;
             const started = performance.now();
-            const found = locateOnScreen(frame.sample, frame.width, frame.height, this.locateSide,
-                rect => !screenVariant(rect.cols, rect.rows) || this.exclude(rect), this.avoid);
+            const side = this.lock ? this.lockLocateSide || this.locateSide
+                : thorough ? Math.max(this.locateSide, [960, 1440, 1920][this.searchPass++ % 3]) : this.locateSide;
+            const found = locateOnScreen(frame.sample, frame.width, frame.height, side,
+                rect => !screenVariant(rect.cols, rect.rows) || this.exclude(rect)
+                    || thorough && this.searchSkipped.some(skipped => skipped.side === side && sameRect(skipped.rect, rect, 0.25)),
+                this.avoid);
             this.locateMs = performance.now() - started;
             if(!found) {
+                if(thorough && ++this.searchEmpty >= 3) {
+                    this.searchSkipped = [];
+                    this.searchEmpty = 0;
+                }
                 if(this.lock) {
                     this.lock = this.tracker = this.lastBoard = this.memory = null;
                     this.emit({ type: 'lost', unconfirmed: true });
                 }
                 return;
             } else {
+                this.searchEmpty = 0;
                 if(!this.lock || !sameRect(this.lock, found)) {
                     const resized = !this.game || this.game.cols !== found.cols || this.game.rows !== found.rows;
                     // A different square size draws the pieces differently, so the learned looks go too.
                     const rescaled = !this.lock || Math.abs(found.w / this.lock.w - 1) > 0.04;
                     this.lock = found;
+                    this.searching = this.thorough;
+                    this.lockLocateSide = side;
+                    this.searchCandidateAt = now;
                     this.gesture = null;
                     this.readRect = insetRect(found);
                     if(resized || !this.game) {
@@ -189,6 +223,8 @@ export class ScreenReader {
         }
         if(accepted || this.needsState && outcome.type === 'none' && !outcome.settling && this.game.position) {
             this.needsState = false;
+            this.searching = false;
+            this.searchSkipped = [];
             this.emit({ type: 'state', event: accepted ? outcome.type : 'resume',
                 state: this.game.state, cols: this.lock.cols, rows: this.lock.rows });
         }

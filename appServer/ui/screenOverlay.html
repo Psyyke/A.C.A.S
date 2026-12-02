@@ -6,18 +6,42 @@
     <style>
         @font-face { font-family: Rubik; src: url('./fonts/Rubik.ttf') format('truetype'); font-weight: 200 900; }
         html, body, #board { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; pointer-events: none; font-family: Rubik, Arial, sans-serif; }
+        #board { position: relative; }
+        #evaluation-bar, #raw-engine-output { position: absolute; }
+        #board-intro { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2000; image-rendering: pixelated; }
     </style>
 </head>
 <body>
     <div id="board"></div>
+    <template id="evaluation-bar-template">
+    <svg id="evaluation-bar" preserveAspectRatio="none" aria-label="Evaluation">
+        <defs>
+            <clipPath id="evaluation-clip"><rect rx="5"/></clipPath>
+        </defs>
+        <g id="evaluation-ink" clip-path="url(#evaluation-clip)">
+            <rect id="evaluation-black" fill="#222"/>
+            <rect id="evaluation-white" fill="#f2f2f2"/>
+            <g id="evaluation-change"></g>
+            <rect id="evaluation-border" x="1" y="1" rx="4" fill="none" stroke="#777" stroke-width="2"/>
+        </g>
+    </svg>
+    </template>
+    <template id="raw-engine-output-template">
+    <svg id="raw-engine-output" aria-label="Raw engine output">
+        <g id="raw-engine-output-ink">
+            <rect width="100%" height="100%" rx="8" fill="#262522"/>
+            <rect id="raw-engine-output-border" x=".5" y=".5" rx="7.5" fill="none"
+                stroke="#666159" stroke-opacity=".55" stroke-width="1"/>
+            <g id="raw-engine-output-separators" stroke="#aaa59c" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 4"></g>
+            <text x="10" y="20" fill="#bbb7af" font-family="monospace" font-size="12" style="white-space:pre"></text>
+        </g>
+    </svg>
+    </template>
     <template id="board-corners">
         <svg width="100%" height="100%" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M28 5H5V28 M972 5H995V28 M995 972V995H972 M28 995H5V972"
-                fill="none" stroke="#142016" stroke-width="4" vector-effect="non-scaling-stroke"
-                stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
-            <path d="M28 5H5V28 M972 5H995V28 M995 972V995H972 M28 995H5V972"
-                fill="none" stroke="#ade9ab" stroke-width="2" vector-effect="non-scaling-stroke"
-                stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>
+            <path d="M34 7H13Q7 7 7 13V34 M966 7H987Q993 7 993 13V34 M993 966V987Q993 993 987 993H966 M34 993H13Q7 993 7 987V966"
+                fill="none" stroke="#444" stroke-width="3" vector-effect="non-scaling-stroke"
+                stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
         </svg>
     </template>
     <template id="dither-definitions">
@@ -35,6 +59,8 @@
         </svg>
     </template>
     <script src="../../userscript-components/UniversalBoardDrawer.js"></script>
+    <script src="screenOverlayIntro.js"></script>
+    <script src="screenOverlayArt.js"></script>
     <script src="screenOverlayRenderer.js"></script>
 </body>
 </html>

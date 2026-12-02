@@ -106,6 +106,7 @@ function CREATE_BOARD_DRAWER_MOVE_OBJ(
             shapeType: move.shapeType ?? null,
             shapeSquare: move.shapeSquare ?? null,
             shapeConfig: move.shapeConfig ?? null,
+            ...(move.pixelArt ? { pixelArt: move.pixelArt } : {}),
 
             // Player move
             from: move.from ?? move.player?.[0] ?? null,

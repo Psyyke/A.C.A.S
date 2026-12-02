@@ -8,9 +8,9 @@ const targetKey = target => JSON.stringify([target.positionId, target.bounds, ta
 
 export class ScreenOverlayInput {
     constructor({ getTargets, loadHook, pointForEvent, reportError, keepListening = () => false, keycodeForCode = () => null,
-        sendShortcut = () => {}, shortcutsUnsupported = null }) {
+        sendShortcut = () => {}, shortcutsUnsupported = null, shouldIgnoreShortcuts = () => false }) {
         Object.assign(this, { getTargets, loadHook, pointForEvent, reportError, keepListening,
-            keycodeForCode, sendShortcut, shortcutsUnsupported });
+            keycodeForCode, sendShortcut, shortcutsUnsupported, shouldIgnoreShortcuts });
         this.selection = null;
         this.down = null;
         this.onDown = event => this.handleDown(event);
@@ -67,7 +67,7 @@ export class ScreenOverlayInput {
         }).finally(() => { this.loading = null; });
     }
 
-    configureShortcuts(client, bindings) {
+    configureShortcuts(client, bindings, { allowWhileFocused = () => false } = {}) {
         const reject = (error, retryAfter) => this.sendShortcut(client, 'screenShortcutStatus', {
             active: this.shortcutClient === client && Boolean(this.hook),
             actions: this.shortcutClient === client ? Object.keys(this.shortcutBindings) : [],
@@ -107,6 +107,7 @@ export class ScreenOverlayInput {
         }
         this.shortcutClient = client;
         this.shortcutBindings = { ...bindings };
+        this.allowShortcutWhileFocused = allowWhileFocused;
         this.lastShortcutStatus = null;
         if(changed) this.failed = false;
         this.sync();
@@ -151,8 +152,10 @@ export class ScreenOverlayInput {
         if(!this.shortcutClient || this.shortcutClient.readyState !== 1 || !actions
             || event.ctrlKey || event.altKey || event.metaKey || this.heldKeys.has(event.keycode)) return;
         this.heldKeys.add(event.keycode);
+        const ignore = this.shouldIgnoreShortcuts();
         const now = performance.now();
         for(const action of actions) {
+            if(ignore && !this.allowShortcutWhileFocused(action)) continue;
             if(now - (this.shortcutTimes.get(action) ?? -Infinity) < 500) continue;
             this.shortcutTimes.set(action, now);
             this.sendShortcut(this.shortcutClient, 'screenShortcut', { action, date: Date.now() });
@@ -163,6 +166,7 @@ export class ScreenOverlayInput {
         if(this.shortcutClient !== client) return;
         this.shortcutClient = null;
         this.shortcutBindings = {};
+        this.allowShortcutWhileFocused = null;
         this.shortcutKeys.clear();
         this.heldKeys.clear();
         this.sync();

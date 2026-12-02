@@ -742,6 +742,72 @@ test('force rescan drops learned geometry and immediately rediscovers the larges
     assert.equal(archive.length, 6, 'rescan uses the existing bounded game archive');
 });
 
+test('active search keeps retrying a still screen at multiple resolutions without a timeout', () => {
+    const time = clock(), widths = [];
+    const reader = new ScreenReader({ numClasses: N }, { now: time.now, thorough: true });
+    const frame = { width: 1920, height: 1080,
+        sample: (_x, _y, _w, _h, width, height) => {
+            widths.push(width);
+            return { width, height, data: new Uint8ClampedArray(width * height * 4).fill(48) };
+        }, board: () => assert.fail('a blank screen cannot be classified as a board') };
+    reader.frame(frame);
+    assert.equal(reader.huntAt, time.now() + 150);
+    time.tick(149);
+    reader.frame(frame);
+    assert.equal(widths.length, 1);
+    time.tick(1);
+    reader.frame(frame);
+    time.tick(150);
+    reader.frame(frame);
+    assert.deepEqual(widths, [960, 1440, 1920]);
+    time.tick(9700);
+    reader.frame(frame);
+    time.tick(150);
+    reader.frame(frame);
+    assert.equal(widths.at(-1), 1440, 'higher-resolution searches continue after ten seconds');
+    assert.equal(reader.huntAt, time.now() + 150);
+    const normal = new ScreenReader({ numClasses: N }, { now: time.now });
+    normal.frame(frame);
+    assert.equal(normal.huntAt, time.now() + 500, 'readers without thorough mode retain their normal idle CPU policy');
+});
+
+test('forced search finds a stationary small board missed by the normal coarse scan and keeps its working resolution', () => {
+    const width = 3840, height = 2160, side = 16;
+    const data = new Uint8ClampedArray(width * height * 4).fill(48);
+    for(let y = 0; y < side * 8; y++) for(let x = 0; x < side * 8; x++) {
+        const shade = ((Math.floor(y / side) + Math.floor(x / side)) % 2) ? 135 : 214;
+        const offset = ((y + 100) * width + x + 500) * 4;
+        data.fill(shade, offset, offset + 3);
+    }
+    const sample = imageSampler({ data, width, height });
+    const display = expandPlacement(START_PLACEMENT, 8, 8);
+    const classifier = { numClasses: N, classifyTile(_data, _width, x, y, probs, offset) {
+        probs.fill(0, offset, offset + N);
+        const ch = display[y * 8 + x];
+        probs[offset + CLASSES.indexOf(ch === '.' ? 'empty' : ch)] = 1;
+    } };
+    const frame = { width, height, sample,
+        board: r => sample(r.x, r.y, r.w, r.h, 8 * TILE, 8 * TILE).data };
+    const time = clock(), states = [];
+    const normal = new ScreenReader(classifier, { now: time.now });
+    normal.frame(frame);
+    assert.equal(normal.lock, null);
+    const reader = new ScreenReader(classifier, { now: time.now, thorough: true,
+        emit: event => { if(event.type === 'state') states.push(event.state[5]); } });
+    for(let i = 0; i < 3; i++) {
+        reader.frame(frame);
+        time.tick(150);
+    }
+    reader.idle();
+    assert.ok(reader.lock && Math.abs(reader.lock.w - 128) < 2);
+    assert.equal(states.length, 1, 'the unchanged board publishes a position without waiting for screen motion');
+    assert.equal(reader.lockLocateSide, 1920);
+    assert.equal(reader.searching, false, 'successful confirmation ends the extra recovery work');
+    time.tick(1501);
+    reader.frame(frame);
+    assert.ok(reader.lock && Math.abs(reader.lock.w - 128) < 2, 'routine rechecks do not lose the recovered small board');
+});
+
 test('multi-square motion hides once, a held ghost never advances history, and a cancelled drag resumes', () => {
     const events = [], reader = new ScreenReader({ numClasses: N, classifyTile(board, width, x, y, probs, offset) {
         probs.fill(0, offset, offset + N);

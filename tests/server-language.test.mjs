@@ -237,6 +237,9 @@ test('server translation catalogs have matching keys and placeholders', () => {
     const placeholders = value => [...value.matchAll(/\{\w+\}/g)].map(match => match[0]).sort();
     for(const [language, catalog] of Object.entries(translations)) {
         assert.deepEqual(Object.keys(catalog).sort(), Object.keys(en).sort(), language);
+        for(const key of ['sendMoveHistory', 'settingsSaveError', 'termsSaveError', 'termsLoadError', 'termsActionError',
+            'renderOnExternalSite', 'useEngine'])
+            assert.notEqual(catalog[key], en[key], `${language}: ${key} needs a translation`);
         for(const key of Object.keys(en)) {
             assert.ok(typeof catalog[key] === 'string' && catalog[key].trim(), `${language}: ${key} is empty`);
             assert.doesNotMatch(catalog[key], en[key].endsWith('?') ? /\?{2,}|\p{L}\?\p{L}/u : /\?{2,}|\p{L}\?\p{L}|\?$/u,
@@ -264,11 +267,21 @@ test('concealed drawings keep a centered blurred reminder until they return', as
             window.t = (...args) => window.serverI18n.text(...args);
             window.visibilityFixture = { hidden: true, key: 'KeyQ', toasts: [] };
             const fixture = window.visibilityFixture;
+            const visibilityListeners = [];
             window.independentAPI = {
                 getMode: async () => true, getEngine: async () => null,
+                getSettings: async () => ({}),
+                getDynamicAssets: async () => ({ root: new URL('/', location).href,
+                    core: new URL('/userscript-components/DynamicSettings.js', location).href }),
+                getDynamicState: async engineId => ({ engineId, definitions: {}, curves: {}, context: {} }),
+                onDynamicContext() {},
                 getHidden: async () => fixture.hidden,
                 getShortcuts: async () => ({ concealAssistance: fixture.key }),
-                onVisibility: cb => fixture.change = state => { Object.assign(fixture, state); cb(state); },
+                onSpeech() {},
+                onVisibility: cb => {
+                    visibilityListeners.push(cb);
+                    fixture.change = state => { Object.assign(fixture, state); visibilityListeners.forEach(listener => listener(state)); };
+                },
                 setMode: async enabled => { fixture.change({ hidden: enabled && fixture.hidden, key: fixture.key }); return enabled; }
             };
             window.toast = { message: text => fixture.toasts.push(text), error: text => fixture.toasts.push(text) };
@@ -344,6 +357,20 @@ test('the Electron window waits for saved concealment and fonts before its first
     }
 });
 
+test('the Electron window remembers its size after closing and restarting', async t => {
+    const electron = path.resolve('appServer', 'node_modules', 'electron', 'dist', 'electron.exe');
+    if(process.platform !== 'win32' || !existsSync(electron)) return t.skip('Requires the Windows appServer runtime');
+    const profile = mkdtempSync(path.join(tmpdir(), 'acas-server-window-size-'));
+    try {
+        for(const flag of ['--save-window-size', '--check-saved-size']) {
+            const { stdout } = await promisify(execFile)(electron,
+                [path.resolve('tests', 'fixtures', 'server-startup-electron.mjs'), `--user-data-dir=${profile}`, flag],
+                { timeout: 20000 });
+            assert.match(stdout, /Startup ready before show/);
+        }
+    } finally { rmSync(profile, { recursive: true, force: true, maxRetries: 3 }); }
+});
+
 test('server language changes preserve live UI state and persist', async () => {
     const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
     const browser = await chromium.launch({ headless: true });
@@ -363,6 +390,8 @@ test('server language changes preserve live UI state and persist', async () => {
                 getPort: async () => 2800,
                 setPort: async port => { window.fixture.portUpdates.push(port); return false; },
                 getHardwareAcceleration: async () => window.fixture.gpu,
+                getOverlayDither: async () => true,
+                setOverlayDither: async enabled => enabled,
                 setHardwareAcceleration: async enabled => {
                     if(window.fixture.failGpu) throw new Error('test GPU save');
                     window.fixture.gpu = enabled;
@@ -374,7 +403,7 @@ test('server language changes preserve live UI state and persist', async () => {
                 setAlwaysOnTop: async enabled => { (window.fixture.pins ||= []).push(enabled); return enabled; } };
             window.fileAPI = { pickFile: async (...args) => { window.fixture.enginePicker = args; return null; } };
             window.toastAPI = { onMessage: cb => callbacks.toast = cb };
-            window.independentAPI = { getMode: async () => false, getEngine: async () => null, onVisibility() {} };
+            window.independentAPI = { getMode: async () => false, getEngine: async () => null, onVisibility() {}, onSpeech() {} };
             window.aiAPI = {
                 onStatus: cb => callbacks.ai = cb,
                 pickFile: async (...args) => { window.fixture.aiPicker = args; return null; },
@@ -405,7 +434,7 @@ test('server language changes preserve live UI state and persist', async () => {
         assert.equal(await page.locator('#open-local-ai .bi-stars').evaluate(element => getComputedStyle(element).filter), 'none');
         assert.equal(await page.locator('#open-local-ai').evaluate(element => getComputedStyle(element).boxShadow), 'none');
         const controlHeights = await page.locator('#server-controls .acas-fancy-button, #console-toolbar .acas-fancy-button').evaluateAll(elements =>
-            elements.map(element => element.offsetHeight));
+            elements.filter(element => element.checkVisibility()).map(element => element.offsetHeight));
         assert.equal(new Set(controlHeights).size, 1, `control buttons differ in height: ${controlHeights}`);
         const controlsHeight = () => page.locator('#server-controls').evaluate(element => element.getBoundingClientRect().height);
         const restingControlsHeight = await controlsHeight();
@@ -487,6 +516,8 @@ test('server language changes preserve live UI state and persist', async () => {
             await openSettings();
             await page.selectOption('#server-language', language);
             await closeSettings();
+            await page.mouse.move(0, 0);
+            await page.waitForFunction(() => getComputedStyle(document.getElementById('portSettingsBtn')).transform === 'none');
         };
         await selectLanguage('jp');
         const brand = await page.locator('#acas-header').evaluate(element => {
@@ -580,7 +611,7 @@ test('server language changes preserve live UI state and persist', async () => {
             for(const id of ['server-language', 'server-text-size', 'serverPortInput'])
                 document.getElementById(id).addEventListener('click', () => window.fixture.controlClicks++);
         });
-        for(const row of await page.locator('#portSettingsDialog .server-settings-row').all()) {
+        for(const row of await page.locator('#portSettingsDialog .server-settings-row:visible').all()) {
             const label = await row.locator('label').boundingBox();
             const control = await row.locator('select, input:not([type="file"]), button').first().boundingBox();
             assert.ok(control.x > label.x + label.width, 'empty space exists between the label and control');
@@ -666,25 +697,21 @@ test('server language changes preserve live UI state and persist', async () => {
         assert.equal(await page.locator('.cmdInput').inputValue(), 'uci');
         assert.equal(await page.locator('.cmdInput').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(15, 15, 15)');
         const consoleHeader = () => page.locator('.console-header').evaluate(header => {
-            const details = header.querySelector('.console-title-details');
             const rows = [...header.children].filter(child => child.offsetWidth).map(child => Math.round(child.getBoundingClientRect().top + child.offsetHeight / 2));
             return { fits: header.scrollWidth <= header.clientWidth, oneRow: Math.max(...rows) - Math.min(...rows) <= 2,
-                hidden: ['hide-name'].filter(name => details.classList.contains(name)),
+                names: header.querySelectorAll('.console-engine-name').length,
                 iconOnly: [...header.querySelectorAll('button')].every(button => !button.innerText.trim() && button.getAttribute('aria-label')) };
         });
-        assert.deepEqual(await consoleHeader(), { fits: true, oneRow: true, hidden: [], iconOnly: true });
-        const squeezeSteps = [];
+        assert.deepEqual(await consoleHeader(), { fits: true, oneRow: true, names: 0, iconOnly: true });
         for(const width of [560, 470, 420, 360]) {
-            await page.locator('.console-section').evaluate((section, width) => { section.style.cssText = `flex: 0 0 ${width}px; min-width: ${width}px`; }, width);
+            await page.setViewportSize({ width, height: 800 });
             await page.waitForTimeout(50);
             const state = await consoleHeader();
             assert.ok(state.fits && state.oneRow, `console header should stay on one line at ${width}px`);
-            squeezeSteps.push(state.hidden.length);
+            assert.equal(state.names, 0);
         }
-        assert.deepEqual([...squeezeSteps].sort(), squeezeSteps, `console title should hide progressively: ${squeezeSteps}`);
-        assert.ok(squeezeSteps.at(-1) > 0, 'a narrow console should start hiding title parts');
-        await page.locator('.console-section').evaluate(section => { section.style.cssText = ''; });
-        await page.waitForFunction(() => !document.querySelector('.console-title-details').className.includes('hide-'));
+        await page.setViewportSize({ width: 1000, height: 800 });
+        assert.equal((await consoleHeader()).names, 0);
         assert.equal(await page.locator('.log-entry').count(), 1);
         assert.equal(await page.evaluate(() => window.fixture.killButton === document.querySelector('.engine-card-actions .kill-engine-btn') && window.fixture.killButton.disabled), true);
         assert.equal(await page.locator('#ai-summary').textContent(), 'Ladataan 50 %');
@@ -725,6 +752,9 @@ test('server language changes preserve live UI state and persist', async () => {
         await page.locator('#serverPortInput').fill('2800');
         await page.waitForFunction(() => !document.querySelector('#acas-toast-container').textContent.includes('2801'));
         await closeSettings();
+        assert.equal(await page.locator('.wrapBtn').getAttribute('data-wrap-mode'), 'aligned');
+        await page.locator('.wrapBtn').click();
+        assert.equal(await page.locator('.log').evaluate(element => element.classList.contains('no-wrap')), false);
         await page.locator('.wrapBtn').click();
         assert.equal(await page.locator('.log').evaluate(element => element.classList.contains('no-wrap')), true);
         assert.deepEqual(await page.evaluate(() => window.fixture.portUpdates), []);
@@ -744,7 +774,7 @@ test('server language changes preserve live UI state and persist', async () => {
             .map(key => localStorage.getItem(key))), ['0', '0', '0']);
         await page.reload();
         await page.waitForSelector('.engine-card');
-        assert.equal(await page.evaluate(() => localStorage.getItem('acas-server-log-wrap-lines')), 'false');
+        assert.equal(await page.evaluate(() => localStorage.getItem('acas-server-log-wrap-lines')), 'overflow');
         await page.evaluate(() => localStorage.removeItem('acas-server-log-wrap-lines'));
         await openSettings();
         assert.equal(await page.locator('#server-text-size').inputValue(), '140');
@@ -866,7 +896,8 @@ test('server language changes preserve live UI state and persist', async () => {
                 await openSettings();
                 const selectorBounds = await page.locator('#server-language').boundingBox();
                 assert.ok(selectorBounds && selectorBounds.x >= 0 && selectorBounds.x + selectorBounds.width <= 500);
-                assert.equal(await page.locator('#server-language').evaluate(element => getComputedStyle(element).backgroundPositionX), '13.65px');
+                assert.equal(await page.locator('#server-language').evaluate(element =>
+                    getComputedStyle(element).backgroundPositionX.split(',')[0].trim()), '13.65px');
                 await closeSettings();
                 assert.equal(await page.locator('.cmdInput').evaluate(element => getComputedStyle(element).direction), 'ltr');
                 assert.equal(await page.locator('.log').evaluate(element => getComputedStyle(element).direction), 'ltr');

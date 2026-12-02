@@ -134,8 +134,8 @@ test('native renderer rescans held frames with fresh geometry tokens but keeps t
     const source = readFileSync(new URL('../appServer/ui/desktopBoardRenderer.js', import.meta.url), 'utf8');
     const readers = [];
     class ScreenReader {
-        constructor(_classifier, { archive, emit }) {
-            Object.assign(this, { archive, emit, game: { publishedFen: 'fen', bottom: 'w' } });
+        constructor(_classifier, { archive, emit, thorough }) {
+            Object.assign(this, { archive, emit, thorough, game: { publishedFen: 'fen', bottom: 'w' } });
             readers.push(this);
         }
         frame(frame) {
@@ -143,7 +143,9 @@ test('native renderer rescans held frames with fresh geometry tokens but keeps t
             this.lastFrameAt = 0;
             this.huntAt = 500;
             this.lock = frame.rect;
-            if(this.lock) this.emit({ type: 'state', state: [null, 1, 'w', 'w', 'w', 'fen'], cols: 8, rows: 8 });
+            if(this.lock && frame.confirmed !== false)
+                this.emit({ type: 'state', state: [null, 1, 'w', 'w', 'w', 'fen'], cols: 8, rows: 8 });
+            else this.emit({ type: 'lost', unconfirmed: Boolean(this.lock) });
         }
         idle() {}
         rescan() { this.archive.push('remembered'); this.rescanned = true; }
@@ -156,26 +158,98 @@ test('native renderer rescans held frames with fresh geometry tokens but keeps t
         fixture: { reader: { ScreenReader }, classifier: { SquareClassifier: class {} },
             pixels: { createPixelReader: () => ({ frame: frame => frame }) } },
         URL, fetch: async () => ({ ok: true, json: async () => ({}), arrayBuffer: async () => new ArrayBuffer(0) }),
-        performance: { now: () => 0 }
+        performance: { now: () => now }
     });
+    let now = 0;
     const frames = [{ display: { id: 1, bounds: { x: 0, y: 0, width: 800, height: 600 }, scaleFactor: 1 },
         frame: { timestamp: 123, displayWidth: 800, displayHeight: 600,
             rect: { x: 10, y: 20, w: 400, h: 400, cols: 8, rows: 8 } } }];
     const first = await read(frames, 'file:///fixture/', 'session');
     assert.equal(first.readerId, 'session:1');
+    const originalRect = frames[0].frame.rect;
+    frames[0].frame.confirmed = false;
+    frames[0].frame.timestamp++;
+    const settling = await read(frames, 'file:///fixture/', 'session');
+    assert.equal(JSON.stringify(settling.events), JSON.stringify([{ type: 'lost', unconfirmed: true }]));
+    const stillSettling = await read(frames, 'file:///fixture/', 'session');
+    assert.equal(stillSettling.events.length, 0, 'a settling pause is announced only once');
+    frames[0].frame.rect = null;
+    frames[0].frame.timestamp++;
+    const disappeared = await read(frames, 'file:///fixture/', 'session');
+    assert.equal(JSON.stringify(disappeared.events), JSON.stringify([{ type: 'lost' }]),
+        'geometry loss must still be announced after an earlier unconfirmed reading');
+    assert.equal((await read(frames, 'file:///fixture/', 'session')).events.length, 0);
+    frames[0].frame.rect = originalRect;
+    delete frames[0].frame.confirmed;
+    frames[0].frame.timestamp++;
     const next = await read(frames, 'file:///fixture/', { id: 'session', revision: 1 });
     assert.equal(readers[0].rescanned, true);
     assert.equal(readers[1].frames, 1, 'an unchanged video timestamp must not bypass the forced full-frame scan');
+    assert.equal(readers[0].thorough, true, 'initial capture actively searches without needing the restart key');
+    assert.equal(readers[1].thorough, true, 'restarted capture also actively searches');
     assert.equal(readers[1].archive, readers[0].archive);
     assert.equal(readers[1].archive[0], 'remembered');
     assert.equal(next.readerId, 'session:1:1');
     assert.equal(next.events[0].type, 'state', 'the old publication cache cannot suppress the rediscovered position');
+    frames[0].frame.confirmed = false;
+    frames[0].frame.rect = { ...originalRect, x: 200 };
+    frames[0].frame.timestamp++;
+    const displaced = await read(frames, 'file:///fixture/', { id: 'session', revision: 1 });
+    assert.equal(JSON.stringify(displaced.events), JSON.stringify([{ type: 'lost' }]),
+        'a candidate at different bounds cannot keep stale paint at the old location');
+    frames[0].frame.rect = originalRect;
+    delete frames[0].frame.confirmed;
+    frames[0].frame.timestamp++;
     await read(frames, 'file:///fixture/', 'another-owner');
     assert.notEqual(readers[2].archive, readers[1].archive, 'another GUI/session never inherits private board history');
     frames[0].frame.rect = null;
     const hunting = await read(frames, 'file:///fixture/', { id: 'another-owner', revision: 1 });
     assert.equal(hunting.hunting, true);
     assert.equal(hunting.retryIn, 500);
+    now = 500;
+    await read(frames, 'file:///fixture/', { id: 'another-owner', revision: 1 });
+    assert.equal(readers[3].frames, 2, 'a due hunt rereads a held timestamp rather than idling past the scan deadline');
+    frames[0].frame.rect = { x: 10, y: 20, w: 240, h: 240, cols: 8, rows: 8 };
+    const decoy = { display: { ...frames[0].display, id: 2 },
+        frame: { ...frames[0].frame, rect: { x: 10, y: 20, w: 480, h: 480, cols: 8, rows: 8 }, confirmed: false } };
+    const confirmed = await read([...frames, decoy], 'file:///fixture/', { id: 'another-owner', revision: 2 });
+    assert.equal(confirmed.locked, true, 'an unrecognized larger checkerboard cannot mask a confirmed board on another display');
+    assert.equal(confirmed.readerId, 'another-owner:2:1');
+    await read([...frames, decoy], 'file:///fixture/', { id: 'another-owner', revision: 2 });
+    assert.equal(readers.at(-1).thorough, false, 'a confirmed match also stops aggressive hunting on other displays');
+    frames[0].frame.rect = null;
+    frames[0].frame.timestamp++;
+    const lostMatch = await read([...frames, decoy], 'file:///fixture/', { id: 'another-owner', revision: 2 });
+    assert.equal(JSON.stringify(lostMatch.events), JSON.stringify([{ type: 'lost' }]),
+        'a checker candidate on another display cannot retain paint from the vanished board');
+    await read([...frames, decoy], 'file:///fixture/', { id: 'another-owner', revision: 2 });
+    assert.equal(readers.at(-1).thorough, true, 'losing the match resumes active hunting automatically');
+});
+
+test('a restart before capture approval carries the forced search into the first held frame', async () => {
+    let approve, request;
+    const owner = { readyState: 1 };
+    const reader = new DesktopBoardReader({
+        authorize: () => new Promise(resolve => { approve = resolve; }),
+        capture: id => { request = id; return new Promise(() => {}); }, send() {}
+    });
+    try {
+        reader.control(owner, { enabled: true });
+        assert.equal(reader.rescan(owner), true);
+        approve(true);
+        await flush();
+        assert.equal(request.revision, 1);
+        assert.equal(reader.run.client, owner);
+    } finally { reader.stop(); }
+    let approvals = 0;
+    const recovered = new DesktopBoardReader({ authorize: async () => { approvals++; return true; },
+        capture: id => { request = id; return new Promise(() => {}); }, send() {} });
+    try {
+        recovered.control(owner, { enabled: true, rescan: true });
+        await flush();
+        assert.equal(approvals, 1, 'a stopped capture still requires normal approval');
+        assert.equal(request.revision, 1);
+    } finally { recovered.stop(); }
 });
 
 test('native hunt waits for the locator deadline instead of capturing sixty throttled frames per second', async () => {

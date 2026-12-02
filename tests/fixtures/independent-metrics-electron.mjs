@@ -61,6 +61,20 @@ try {
             renderPieceLongRangeStraight: true, renderKnightVision: true, renderVisionSide: 'enemy' }
     }, () => {});
     assert.ok(rays.length && rays.every(shape => shape.type === 'arrow' && shape.config.style.includes('fill: red;')));
+    assert.ok(rays.some(shape => shape.pixelArt === 'knight'));
+    const icons = await metrics.update({
+        ...input, fen: '4k3/8/8/3r4/3Q4/8/8/4K3 w - - 0 1',
+        settings: { renderOnExternalSite: true, renderPiecePlayerCapture: true,
+            renderPieceEnemyCapture: true, renderSquareContested: true }
+    }, () => {});
+    assert.deepEqual([...new Set(icons.map(shape => shape.pixelArt).filter(Boolean))].sort(),
+        ['blood', 'drop', 'fire', 'halo']);
+    const tactics = await metrics.update({
+        ...input, fen: '1r3r1k/8/8/3B4/P7/1R1P1R2/8/6K1 w - - 0 1',
+        settings: { renderOnExternalSite: true, renderOverloaded: true, renderPassedPawns: true, renderKingEscapes: true }
+    }, () => {});
+    assert.ok(tactics.some(shape => shape.pixelArt === 'defender' && shape.hoverSquare === 'd5'));
+    for(const kind of ['chain', 'step', 'crown', 'gate']) assert.ok(tactics.some(shape => shape.pixelArt === kind), kind);
     await assert.rejects(metrics.update({ ...input, variant: 'unknown-metrics-variant' }, () => {}),
         /Unsupported Fairy variant: unknownmetricsvariant/);
     assert.equal(errors.length, 1);

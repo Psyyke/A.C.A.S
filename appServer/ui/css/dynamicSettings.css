@@ -1,0 +1,310 @@
+#dynamic-settings-floaty.settings-panel {
+    --dynamic-control-font-size: var(--server-body-text);
+    --settings-input-main-bg-color: rgb(0 0 0 / 30%);
+    --settings-input-border-radius: 5px;
+    --settings-input-border-width: 2px;
+    --settings-input-border-style: solid;
+    --settings-input-border-color: rgb(255 255 255 / 20%);
+    --control-size: var(--server-control-height);
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: #242424;
+    background-image: var(--grain-soft), linear-gradient(to bottom, rgb(0 0 0 / 4%), rgb(0 0 0 / 28%));
+    background-size: var(--grain-size), 100% 100%;
+    overflow: hidden;
+}
+#dynamic-settings-floaty.settings-panel::before { display: none; }
+#dynamic-settings-floaty::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+#dynamic-settings-floaty .floaty-container { display: flex; flex-direction: column; min-width: 0; height: 100%; max-height: none; }
+#dynamic-settings-floaty .independent-graph-exit-area {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    left: 50%;
+    width: 80px;
+    height: 12px;
+    transform: translateX(-50%);
+}
+#dynamic-settings-floaty .independent-graph-exit-area:is(:hover, :focus-within) { height: 56px; }
+#dynamic-settings-floaty.settings-panel .independent-graph-exit-area .independent-graph-exit {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    border: 1px solid transparent !important;
+    border-radius: 6px;
+    background: var(--grain-soft) #242424;
+    background-size: var(--grain-size);
+    color: #eee;
+    outline: none !important;
+    box-shadow: none !important;
+    opacity: 0;
+    transform: translate(-50%, -60px);
+    cursor: pointer;
+}
+#dynamic-settings-floaty .independent-graph-exit-area:is(:hover, :focus-within) .independent-graph-exit { opacity: 1; transform: translateX(-50%); }
+#dynamic-settings-floaty.settings-panel .independent-graph-exit:hover {
+    background-color: #444;
+    border-color: rgb(255 255 255 / 35%) !important;
+}
+#dynamic-settings-floaty.settings-panel .independent-graph-exit:focus-visible { outline: 2px solid #7bb0ff !important; outline-offset: -3px; }
+#dynamic-settings-floaty .settings-close svg { width: 20px; height: 20px; }
+#dynamic-settings-floaty .dynamic-settings-body { display: flex; flex-direction: column; flex: 1; min-height: 0; max-height: none; gap: 0; padding: 0; }
+#dynamic-settings-floaty .dynamic-graph-panel { display: flex; flex-direction: column; flex: 1; min-height: 240px; border: 0; border-radius: 0; }
+#dynamic-settings-floaty .dynamic-graph-wrap { flex: 1; min-height: 150px; }
+#dynamic-settings-floaty #dynamic-settings-graph { position: absolute; inset: 0; height: 100%; }
+#dynamic-settings-floaty #dynamic-fullscreen-toggle { display: none; }
+#dynamic-settings-floaty .independent-graph-splitter { display: none; }
+#dynamic-settings-floaty.independent-graph-resizing,
+#dynamic-settings-floaty.independent-graph-resizing * { cursor: ns-resize !important; user-select: none; }
+#dynamic-settings-floaty .dynamic-graph-toolbar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; overflow: visible; }
+#dynamic-settings-floaty :is(.independent-primary-row, .independent-secondary-row) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+#dynamic-settings-floaty .independent-secondary-row { position: relative; }
+#dynamic-settings-floaty :is(.independent-curve-settings, .independent-curve-actions, .independent-coordinates-row, .independent-zoom-actions) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: max-content; max-width: 100%; min-width: 0; }
+#dynamic-settings-floaty .independent-curve-actions { flex: none; margin-inline-start: auto; }
+#dynamic-settings-floaty .independent-coordinates-row { flex: none; justify-content: flex-end; margin-inline-start: auto; }
+#dynamic-settings-floaty .independent-lower-actions { display: contents; }
+#dynamic-settings-floaty .independent-zoom-actions { flex-wrap: nowrap; }
+#dynamic-settings-floaty .independent-curve-actions:empty { display: none; }
+#dynamic-settings-floaty :is(.independent-curve-settings, .independent-curve-actions, .independent-coordinates-row, .independent-lower-actions, .independent-zoom-actions) > * { flex: none; }
+#dynamic-settings-floaty .independent-curve-settings .dynamic-setting-picker { width: clamp(160px, 22vw, 300px); max-width: 100%; }
+#dynamic-settings-floaty .dynamic-graph-toolbar .dynamic-axis-control { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; }
+#dynamic-settings-floaty .dynamic-graph-toolbar .dynamic-field-label { display: none; }
+#dynamic-settings-floaty .dynamic-graph-toolbar #dynamic-interpolation { width: 8em; }
+#dynamic-settings-floaty .dynamic-graph-toolbar.has-wrapped-actions .dynamic-legend-empty { display: none; }
+#dynamic-settings-floaty :is(.independent-curve-settings, .independent-curve-actions, .independent-lower-actions, .independent-zoom-actions, .independent-add-delete-actions) > button,
+#dynamic-settings-floaty.settings-panel .dynamic-point-inspector :is(input, button),
+#dynamic-settings-floaty.settings-panel :is(#dynamic-add-setting, #dynamic-interpolation, #dynamic-variable-compact, #dynamic-point-choice, #dynamic-point-text) {
+    box-sizing: border-box;
+    height: auto;
+    min-height: var(--server-control-height);
+    padding: 0.55em 0.7em;
+    border: 2px solid rgb(255 255 255 / 20%);
+    border-bottom-width: 5px;
+    border-radius: 5px;
+    background-color: rgb(0 0 0 / 30%);
+    color: #ddd;
+    font: 500 var(--server-body-text) "Rubik", "IBM Plex Sans", sans-serif;
+}
+#dynamic-settings-floaty.settings-panel :is(#dynamic-add-setting, #dynamic-interpolation, #dynamic-variable-compact, #dynamic-point-choice) {
+    appearance: none;
+    display: block;
+    padding-inline-end: 2.4em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23ddd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), var(--grain-soft);
+    background-repeat: no-repeat, repeat, repeat;
+    background-position: right 0.7em center, 0 0, 0 0;
+    background-size: 1em, var(--grain-size);
+    color-scheme: dark;
+}
+[dir="rtl"] #dynamic-settings-floaty.settings-panel :is(#dynamic-add-setting, #dynamic-interpolation, #dynamic-variable-compact, #dynamic-point-choice) {
+    background-position: left 0.7em center, 0 0, 0 0;
+}
+#dynamic-settings-floaty.settings-panel :is(#dynamic-add-setting, #dynamic-interpolation, #dynamic-point-choice, #dynamic-point-x, #dynamic-point-y, #dynamic-point-text, #dynamic-apply-text):hover:not(:disabled),
+#dynamic-settings-floaty.settings-panel :is(.independent-curve-settings, .independent-curve-actions, .independent-lower-actions, .independent-zoom-actions, .independent-add-delete-actions) > button:hover:not(:disabled) {
+    border-color: rgb(255 255 255 / 38%);
+}
+#dynamic-settings-floaty.settings-panel :is(input, select, button):focus-visible {
+    outline: 2px solid rgb(255 255 255 / 45%);
+    outline-offset: 2px;
+}
+#dynamic-settings-floaty.settings-panel :is(#dynamic-add-setting, #dynamic-interpolation, #dynamic-variable-compact, #dynamic-point-choice) option { padding: 0; margin: 0; border: 0; border-radius: 0; background: #242424; color: #eee; font: inherit; }
+#dynamic-settings-floaty .dynamic-lines-list { flex: none; width: max-content; max-width: 100%; min-width: 0; gap: 12px; padding: 0; border: 0; background: transparent; overflow: visible; }
+#dynamic-settings-floaty .dynamic-lines-list.is-overflowing { position: absolute; visibility: hidden; pointer-events: none; }
+#dynamic-settings-floaty.settings-panel .dynamic-line-row { max-width: none; border: 0; background: transparent; padding: 0; }
+#dynamic-settings-floaty .dynamic-line-select { flex: none; max-width: none; background: transparent; }
+#dynamic-settings-floaty :is(.dynamic-curve-line, .dynamic-curve-point).is-read-only { opacity: 0.35; pointer-events: none; }
+#dynamic-settings-floaty :is(button, input, select):is(:disabled, [aria-disabled="true"]),
+#dynamic-settings-floaty #dynamic-interpolation:disabled,
+#dynamic-settings-floaty .dynamic-axis-control.is-locked,
+#dynamic-settings-floaty .dynamic-point-inspector > label:has(:disabled) { cursor: not-allowed; }
+#dynamic-settings-floaty button[aria-disabled="true"] { opacity: 0.4; }
+#dynamic-settings-floaty .dynamic-point-inspector { flex: none; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+#dynamic-settings-floaty :is(.dynamic-setting-picker, .dynamic-axis-control)::after { display: none; }
+#dynamic-settings-floaty :is(.independent-curve-settings, .independent-curve-actions, .independent-lower-actions, .independent-zoom-actions, .independent-add-delete-actions) > button { background-color: rgb(255 255 255 / 6%); font-weight: 600; white-space: nowrap; }
+#dynamic-settings-floaty #dynamic-apply-text,
+#dynamic-settings-floaty.settings-panel :is(.dynamic-variable-tabs, .dynamic-point-inspector, .dynamic-line-row) button { font-weight: 600; }
+#dynamic-settings-floaty.settings-panel :is(#dynamic-add-line, #dynamic-add-point):not(:disabled) {
+    border-color: rgb(255 255 255 / 20%);
+    background-color: rgb(255 255 255 / 6%);
+    color: #ddd;
+}
+#dynamic-settings-floaty.settings-panel :is(#dynamic-add-line, #dynamic-add-point):hover:not(:disabled) {
+    border-color: rgb(255 255 255 / 38%);
+    background-color: rgb(255 255 255 / 10%);
+}
+#dynamic-settings-floaty .independent-add-delete-actions { display: flex; flex: none; align-items: stretch; width: max-content; gap: 0; }
+#dynamic-settings-floaty .independent-add-delete-actions > button { display: flex; align-items: center; justify-content: center; margin: 0 !important; transform: none !important; }
+#dynamic-settings-floaty.settings-panel .independent-add-delete-actions > button:first-child {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    border-inline-end-width: 0 !important;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+#dynamic-settings-floaty.settings-panel .independent-add-delete-actions > #dynamic-add-line { flex: 1; }
+#dynamic-settings-floaty.settings-panel .independent-add-delete-actions > .independent-delete-button {
+    flex: none;
+    width: var(--server-control-height);
+    min-width: var(--server-control-height);
+    padding: 0;
+    gap: 0;
+    border-inline-start-width: 0 !important;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    font-size: 0;
+}
+#dynamic-settings-floaty.settings-panel .independent-add-delete-actions > button:first-child:not(:disabled):not([aria-disabled="true"]):has(+ button:is(:disabled, [aria-disabled="true"])) {
+    border-inline-end-width: 2px !important;
+}
+#dynamic-settings-floaty.settings-panel .independent-add-delete-actions > .independent-delete-button:is(:disabled, [aria-disabled="true"]),
+#dynamic-settings-floaty.settings-panel .independent-add-delete-actions > button:is(:disabled, [aria-disabled="true"]) + button:not(:disabled):not([aria-disabled="true"]) {
+    border-inline-start-width: 2px !important;
+}
+#dynamic-settings-floaty .independent-delete-button::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#dynamic-settings-floaty :is(.independent-curve-actions, .independent-lower-actions, .independent-zoom-actions) > .dynamic-graph-icon-button { width: var(--server-control-height); min-width: var(--server-control-height); padding: 0; }
+#dynamic-settings-floaty .dynamic-graph-icon-button svg { width: 18px; height: 18px; }
+#dynamic-settings-floaty .independent-zoom-actions svg { width: 16px; height: 16px; }
+#dynamic-settings-floaty #dynamic-variable-control { border: 0; border-bottom: 1px solid rgb(255 255 255 / 10%); background: transparent; }
+#dynamic-settings-floaty .dynamic-variable-tabs > button { min-height: var(--server-control-height); font-size: var(--server-body-text); }
+#dynamic-settings-floaty .dynamic-variable-tabs > button:is(:hover, :focus-visible) { background-color: rgb(255 255 255 / 10%); color: #fff; opacity: 1; }
+#dynamic-settings-floaty #dynamic-settings-graph { direction: ltr; }
+#dynamic-settings-floaty .dynamic-lines-list:empty { display: none; }
+#dynamic-settings-floaty .dynamic-line-row input[type="checkbox"] {
+    display: grid;
+    place-content: center;
+    flex: none;
+    width: calc(var(--control-size) - 3px);
+    height: var(--control-size);
+    padding: 0;
+    border: 2px solid rgb(255 255 255 / 20%);
+    border-bottom-width: 5px;
+    border-radius: 5px;
+    background: rgb(255 255 255 / 6%);
+}
+#engineSettingsDialog .custom-input { position: relative; }
+#engineSettingsDialog .dynamic-setting-title-row {
+    --dynamic-setting-shortcut-size: 30px;
+    flex: 1 1 0 !important;
+    padding-inline: 0 36px;
+    min-width: 0;
+}
+#engineSettingsDialog .dynamic-setting-title-row .input-title { margin: 0; overflow-wrap: anywhere; }
+#engineSettingsDialog .dynamic-setting-shortcut {
+    inset-inline: auto 0;
+    box-sizing: border-box;
+    height: var(--dynamic-setting-shortcut-size);
+    border: 0;
+    outline: none;
+    background: transparent;
+    opacity: 0.5;
+    pointer-events: auto;
+}
+#engineSettingsDialog .dynamic-setting-shortcut:is(:hover, :focus-visible, .is-dynamic) { opacity: 1; }
+#engineSettingsDialog .dynamic-setting-shortcut:hover { background: rgb(255 255 255 / 10%); }
+#engineSettingsDialog .dynamic-setting-shortcut:focus-visible { outline: 2px solid #7bb0ff; }
+#engineSettingsDialog .dynamic-setting-shortcut.is-overridden { color: #b6e0d9; }
+#engineSettingsDialog .dynamic-setting-live-value { right: 15px; }
+#engineSettingsDialog .dynamic-setting-live-value:popover-open {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+}
+#engineSettingsDialog .dynamic-setting-live-value[data-placement="below"]::after {
+    top: auto;
+    bottom: 100%;
+    border-top-color: transparent;
+    border-bottom-color: rgb(0 0 0 / 85%);
+}
+#engineSettingsDialog .unavailable .dynamic-setting-shortcut { pointer-events: auto; }
+#engineSettingsDialog .unavailable .dynamic-setting-shortcut,
+#engineSettingsDialog .unavailable .dynamic-setting-shortcut * { cursor: pointer !important; }
+#engineSettingsDialog .dynamic-setting-shortcut:focus-visible + .dynamic-setting-live-value { opacity: 1; visibility: visible; }
+#engineSettingsDialog .unavailable .dynamic-setting-shortcut { pointer-events: auto; }
+#engineSettingsDialog .unavailable:has(.is-dynamic) { opacity: 1; }
+.independent-graph-open #engineSettingsDialog { overflow: hidden; }
+@media (max-width: 700px) {
+    #dynamic-settings-floaty.settings-panel { border: 0; border-radius: 0; }
+    #dynamic-settings-floaty .dynamic-graph-toolbar { padding: 8px; }
+    #dynamic-settings-floaty .dynamic-settings-body { max-height: none; }
+}
+@media (max-width: 520px) {
+    #dynamic-settings-floaty.settings-panel .dynamic-graph-toolbar {
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        align-content: start;
+        flex: none;
+        height: var(--independent-toolbar-height, min(36dvh, 280px));
+        min-height: 72px;
+        max-height: calc(100% - 158px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgb(255 255 255 / 18%) transparent;
+        scrollbar-gutter: stable;
+    }
+    #dynamic-settings-floaty :is(.independent-primary-row, .independent-secondary-row,
+        .independent-curve-settings, .independent-curve-actions, .independent-coordinates-row,
+        .independent-zoom-actions, .dynamic-point-inspector, #dynamic-point-text-control) { display: contents; }
+    #dynamic-settings-floaty .dynamic-graph-toolbar :is(.dynamic-setting-picker, .dynamic-axis-control,
+        .independent-add-delete-actions, #dynamic-point-text-control > *) { grid-column: 1 / -1; width: 100%; max-width: none; }
+    #dynamic-settings-floaty .dynamic-point-inspector > label { grid-column: span 3; width: 100%; min-width: 0; }
+    #dynamic-settings-floaty .dynamic-point-inspector > label { flex-direction: row; align-items: center; gap: 6px; }
+    #dynamic-settings-floaty.settings-panel .dynamic-point-inspector > label :is(input, select) { flex: 1; width: 0; }
+    #dynamic-settings-floaty :is(#dynamic-zoom-out, #dynamic-zoom-in, #dynamic-fit-graph) {
+        grid-column: span 2;
+        min-height: calc(var(--server-control-height) + 6px);
+    }
+    #dynamic-settings-floaty .dynamic-lines-list { display: none; }
+    #dynamic-settings-floaty.settings-panel .dynamic-graph-toolbar :is(button, input, select) {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0 !important;
+        transform: none !important;
+    }
+    #dynamic-settings-floaty.settings-panel #independent-dynamic-toolbar button.acas-fancy-button:active {
+        border-bottom-width: 5px !important;
+        background-color: rgb(255 255 255 / 28%);
+    }
+    #dynamic-settings-floaty .independent-graph-splitter {
+        display: grid;
+        flex: 0 0 8px;
+        place-items: center;
+        cursor: ns-resize;
+        touch-action: none;
+        background: rgb(255 255 255 / 3%);
+    }
+    #dynamic-settings-floaty .independent-graph-splitter::before { content: ""; width: 36px; height: 2px; border-radius: 2px; background: rgb(255 255 255 / 22%); }
+    #dynamic-settings-floaty .independent-graph-splitter:is(:hover, :focus-visible) { background: rgb(255 255 255 / 9%); }
+    #dynamic-settings-floaty .independent-graph-splitter:focus-visible { outline: 1px solid #7bb0ff; outline-offset: -1px; }
+    #dynamic-settings-floaty .dynamic-graph-toolbar::-webkit-scrollbar { width: 5px; }
+    #dynamic-settings-floaty .dynamic-graph-toolbar::-webkit-scrollbar-track { background: transparent; }
+    #dynamic-settings-floaty .dynamic-graph-toolbar::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 18%); border-radius: 8px; }
+}

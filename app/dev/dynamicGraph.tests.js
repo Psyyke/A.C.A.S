@@ -1246,14 +1246,16 @@ test('Closing a keyboard-opened editor returns focus to its shortcut', () => {
 
 // Inspect the real markup/styles too, rather than duplicating the toolbar in a fixture.
 try {
-    const [markup, graphStyles, inputStyles] = await Promise.all([
-        '../index.html', '../gui.css', '../../assets/css/custom-inputs.css'
+    const [markup, graphStyles, inputStyles, template] = await Promise.all([
+        '../index.html', '../assets/css/dynamicSettings.css', '../../assets/css/dynamic-setting-shortcuts.css',
+        '../assets/js/gui/dynamicSettingsTemplate.js'
     ].map(async path => {
         const response = await fetch(path);
         if(!response.ok) throw new Error(`Cannot read regression source ${path}: ${response.status}`);
         return response.text();
     }));
     const appDocument = new DOMParser().parseFromString(markup, 'text/html');
+    appDocument.body.insertAdjacentHTML('beforeend', template.slice(template.indexOf('`') + 1, template.lastIndexOf('`')));
     const coveredKeys = new Set();
     appDocument.querySelectorAll('input[data-key],textarea[data-key],select[data-key]').forEach(input => {
         const definition = describeSettingInput(input, PARSE_MINMAX_FROM_STR);

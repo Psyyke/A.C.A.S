@@ -1,16 +1,17 @@
 // Panel shortcuts describe runtime overrides without ever changing an input's value.
 import { formatSettingValue } from './dynamicGraph.js';
-import { dynamicText as text, dynamicVariableLabel } from '../misc/featureTranslations.js';
+import { dynamicText as text } from '../misc/featureTranslations.js';
 
 export function getOwnedSettingInput(container) {
     return [...container.querySelectorAll('input[data-key],textarea[data-key],select[data-key]')]
         .find(input => input.closest('.custom-input') === container) ?? null;
 }
 
-export function describeDynamicSetting(core, base, curve, context, name) {
+export function describeDynamicSetting(core, base, curve, context, name, translate = text) {
+    const text = translate;
     const format = formatSettingValue;
     const variableName = core.variables[curve?.variable]
-        ? dynamicVariableLabel(curve.variable, core.variables[curve.variable].label) : null;
+        ? translate(curve.variable, core.variables[curve.variable].label) : null;
     const enabled = Boolean(curve?.enabled && variableName && core.normalizeCurve(curve).points.length);
     const variableValue = enabled ? core.getVariableValue(curve.variable, context) : null;
     const result = variableValue === null ? null : core.evaluateCurve(curve, variableValue);
@@ -80,7 +81,7 @@ export function restoreDynamicSettingShortcutFocus(button, keyboardActivated) {
     }
 }
 
-export function updateDynamicSettingShortcut(button, state, name) {
+export function updateDynamicSettingShortcut(button, state, name, translate = text) {
     const container = button.closest('.custom-input');
     button.classList.toggle('is-dynamic', state.enabled);
     button.classList.toggle('is-overridden', state.overridden);
@@ -89,5 +90,5 @@ export function updateDynamicSettingShortcut(button, state, name) {
     liveValue.hidden = !state.overridden;
     liveValue.textContent = state.overridden ? state.displayValue : '';
     button.setAttribute('aria-description', state.description);
-    button.setAttribute('aria-label', text('openSetting', 'Open dynamic settings for {setting}', { setting: name }));
+    button.setAttribute('aria-label', translate('openSetting', 'Open dynamic settings for {setting}', { setting: name }));
 }

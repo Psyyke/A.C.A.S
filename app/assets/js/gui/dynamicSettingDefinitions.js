@@ -1,7 +1,7 @@
 // Categorical Y coordinates are stable indices into persisted values, not strings to interpolate.
 import { dynamicText as text } from '../misc/featureTranslations.js';
 
-export function describeSettingInput(input, parseBounds) {
+export function describeSettingInput(input, parseBounds, translate = text) {
     if(!input || input.dataset.noProfile) return null;
 
     if(input.getAttribute('additional-type') === 'dropdown' || input.tagName === 'SELECT') {
@@ -20,7 +20,7 @@ export function describeSettingInput(input, parseBounds) {
 
             seen.add(value);
             const label = [...item.childNodes].filter(node => node.nodeType === 3)
-                .map(node => node.textContent).join(' ').replace(/\s+/g, ' ').trim() || value || text('none', 'None');
+                .map(node => node.textContent).join(' ').replace(/\s+/g, ' ').trim() || value || translate('none', 'None');
 
             options.push({ value, label });
         });
@@ -28,7 +28,7 @@ export function describeSettingInput(input, parseBounds) {
         if(!options.length) return null;
 
         return { min: 0, max: options.length, type: 'dropdown', categorical: true, input,
-            values: [null, ...options.map(option => option.value)], labels: [text('savedDefault', 'Saved default'), ...options.map(option => option.label)] };
+            values: [null, ...options.map(option => option.value)], labels: [translate('savedDefault', 'Saved default'), ...options.map(option => option.label)] };
     }
 
     if(input.type === 'checkbox') return { min: 0, max: 1, boolean: true, type: 'boolean', input };
@@ -63,14 +63,14 @@ export function describeSettingInput(input, parseBounds) {
             type: 'number', input };
     }
 
-    if(input.dataset.key?.startsWith('DYNAMIC_')) {
+    if(input.dataset.key?.startsWith('DYNAMIC_') || input.dataset.dynamicText === 'true') {
         return { min: 0, max: 0, type: 'text', text: true, categorical: true, input,
-            values: [null], labels: [text('savedDefault', 'Saved default')] };
+            values: [null], labels: [translate('savedDefault', 'Saved default')] };
     }
     return null;
 }
 
-export function categoricalCurveDefinition(definition, curve) {
+export function categoricalCurveDefinition(definition, curve, translate = text) {
     if(!definition?.categorical || !Array.isArray(curve?.values)) return definition;
 
     const values = [...curve.values];
@@ -80,8 +80,8 @@ export function categoricalCurveDefinition(definition, curve) {
 
     const labels = values.map(value => {
         const index = definition.values.indexOf(value);
-        return index < 0 ? definition.text ? textValueLabel(value)
-            : text('unavailable', '{value} (unavailable)', { value }) : definition.labels[index];
+        return index < 0 ? definition.text ? textValueLabel(value, translate)
+            : translate('unavailable', '{value} (unavailable)', { value }) : definition.labels[index];
     });
 
     return { ...definition, values, labels, min: 0, max: values.length - 1 };
@@ -99,8 +99,8 @@ export function alignCategoricalCurves(lines, definition) {
     });
 }
 
-export function textValueLabel(value) {
-    return value === '' ? text('emptyText', '(empty text)') : String(value);
+export function textValueLabel(value, translate = text) {
+    return value === '' ? translate('emptyText', '(empty text)') : String(value);
 }
 
 export function coercePointY(value, definition) {

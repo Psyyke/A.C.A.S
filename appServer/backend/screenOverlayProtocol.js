@@ -99,6 +99,25 @@ export function normalizeOverlay(input) {
         || !input.dimensions.every(n => Number.isInteger(n) && n >= 1 && n <= 69)
         || !Array.isArray(input.shapes)) throw new Error('Invalid board or shapes');
     if(input.shapes.length > 8192) throw new Error('Overlay shape limit exceeded (8192 shapes per snapshot)');
+    const extras = {};
+    if(input.rawEngineOutput !== undefined) {
+        const output = input.rawEngineOutput;
+        if(!object(output) || !Array.isArray(output.lines) || output.lines.length > 40
+            || !output.lines.every(line => typeof line === 'string' && line.length <= 512 && !/[\r\n]/.test(line))
+            || !['left', 'bottom', 'right'].includes(output.side) || !number(output.opacity, 0, 1))
+            throw new Error('Invalid raw engine output');
+        rejectUnsupportedFields(output, ['lines', 'side', 'opacity'], 'raw engine output');
+        extras.rawEngineOutput = { lines: output.lines.slice(), side: output.side, opacity: output.opacity };
+    }
+    if(input.evalBar !== undefined) {
+        if(!object(input.evalBar) || !number(input.evalBar.whiteShare, 0, 1) || !number(input.evalBar.opacity, 0, 1))
+            throw new Error('Invalid evaluation bar');
+        if(input.evalBar.side !== undefined && !['left', 'right', 'top', 'bottom'].includes(input.evalBar.side))
+            throw new Error('Invalid evaluation bar side');
+        rejectUnsupportedFields(input.evalBar, ['whiteShare', 'opacity', 'side'], 'evaluation bar');
+        extras.evalBar = { whiteShare: input.evalBar.whiteShare, opacity: input.evalBar.opacity };
+        if(input.evalBar.side !== undefined) extras.evalBar.side = input.evalBar.side;
+    }
     const offset = input.offset === undefined ? { x: 0, y: 0 } : input.offset;
     if(!object(offset) || !['x', 'y'].every(key => Number.isInteger(offset[key]) && number(offset[key], -1000, 1000)))
         throw new Error('Invalid screen overlay offset');
@@ -116,13 +135,22 @@ export function normalizeOverlay(input) {
             || !['arrow', 'rectangle', 'text'].includes(shape.type) || !object(shape.config)
             || !['', 'none', 'block', 'inherit', 'inline'].includes(shape.display)
             || !Array.isArray(shape.animations) || shape.animations.length > 8) throw new Error('Invalid shape');
-        rejectUnsupportedFields(shape, ['id', 'type', 'positions', 'config', 'display', 'animations', 'ariaLabel', 'title', 'persist'], 'shape');
+        rejectUnsupportedFields(shape, ['id', 'type', 'positions', 'config', 'display', 'animations', 'ariaLabel', 'title', 'persist', 'pixelArt', 'hoverSquare'], 'shape');
         if(shape.persist !== undefined && typeof shape.persist !== 'boolean') throw new Error('Invalid shape persistence');
+        const pixelArrows = ['knight', 'thread', 'fork', 'defender'];
+        if(shape.pixelArt !== undefined && (![...pixelArrows, 'drop', 'blood', 'fire', 'halo',
+            'clasp', 'forkMark', 'chain', 'step', 'crown', 'gate'].includes(shape.pixelArt)
+            || shape.type !== (pixelArrows.includes(shape.pixelArt) ? 'arrow' : 'text')))
+            throw new Error('Invalid pixel art shape');
+        if(shape.hoverSquare !== undefined && (shape.pixelArt !== 'defender' || !square(shape.hoverSquare)))
+            throw new Error('Invalid defensive hover square');
         rejectUnsupportedFields(shape.config,
             ['style', 'lineWidth', 'arrowheadWidth', 'arrowheadHeight', 'startOffset', 'size', 'text', 'position'], 'shape config');
         ids.add(shape.id);
         if(shape.type === 'arrow' ? !Array.isArray(shape.positions) || shape.positions.length !== 2 || !shape.positions.every(square)
             : !square(shape.positions)) throw new Error('Invalid shape positions');
+        if(pixelArrows.includes(shape.pixelArt) && shape.positions[0] === shape.positions[1])
+            throw new Error('Pixel arrows need distinct squares');
         const config = { style: sanitizeStyle(shape.config.style) };
         for(const key of ['lineWidth', 'arrowheadWidth', 'arrowheadHeight', 'startOffset', 'size']) {
             if(shape.config[key] !== undefined) {
@@ -150,6 +178,8 @@ export function normalizeOverlay(input) {
         }
         return { id: shape.id, type: shape.type, positions: shape.positions, config,
             display: shape.display, animations: shape.animations.map(normalizeAnimation), ...descriptors,
+            ...(shape.pixelArt ? { pixelArt: shape.pixelArt } : {}),
+            ...(shape.hoverSquare ? { hoverSquare: shape.hoverSquare } : {}),
             ...(shape.persist ? { persist: true } : {}) };
     });
     const geometryError = message => Object.assign(new Error(message), { overlayGeometry: true });
@@ -176,7 +206,7 @@ export function normalizeOverlay(input) {
             rect: { left: r.left, top: r.top, width: r.width, height: r.height },
             ...(g.readerId === undefined ? { reference: g.reference.slice() } : {})
         }, ...(input.positionId === undefined ? {} : { positionId: input.positionId }),
-        offset: { x: offset.x, y: offset.y }, orientation: input.orientation, dimensions: input.dimensions.slice(), shapes };
+        offset: { x: offset.x, y: offset.y }, orientation: input.orientation, dimensions: input.dimensions.slice(), shapes, ...extras };
     }
     if(!object(g) || !object(g.rect) || !['chromium', 'firefox'].includes(g.browser)
         || !number(g.screenX, -100000, 100000) || !number(g.screenY, -100000, 100000)
@@ -195,7 +225,7 @@ export function normalizeOverlay(input) {
         innerWidth: g.innerWidth, innerHeight: g.innerHeight, dpr: g.dpr, browser: g.browser,
         mozInnerScreenX: g.mozInnerScreenX, mozInnerScreenY: g.mozInnerScreenY,
         rect: { left: r.left, top: r.top, width: r.width, height: r.height }
-    }, offset: { x: offset.x, y: offset.y }, orientation: input.orientation, dimensions: input.dimensions.slice(), shapes };
+    }, offset: { x: offset.x, y: offset.y }, orientation: input.orientation, dimensions: input.dimensions.slice(), shapes, ...extras };
 }
 
 export function overlayBounds(g, screen, platform = process.platform, offset = { x: 0, y: 0 }) {

@@ -17,10 +17,10 @@ const identifier = { engineId: 'engine-hash', profileName: 'Aggressive', instanc
     identifierKey: 'process-key', siteDomain: 'lichess.org' };
 const savedEngines = [{ engineId: identifier.engineId, title: 'AggroChess', name: 'aggro.exe' }];
 
-test('server version display omits the patch without changing the reported version', async () => {
+test('server title keeps the full version while the logo badge omits the patch', async () => {
     const code = uiSource.slice(uiSource.indexOf('const serverVersionReady ='),
         uiSource.indexOf('document.querySelectorAll(\'a.external\')'));
-    for(const version of ['1.3.0', '12.34.56']) {
+    for(const version of ['1.3.1', '12.34.56', '1.3.1-rc.1']) {
         const tag = {}, document = {};
         await runInNewContext(`${code}\nserverVersionReady`, {
             serverVersionTagElem: tag, document, console,
@@ -28,7 +28,7 @@ test('server version display omits the patch without changing the reported versi
         });
         const display = version.split('.').slice(0, 2).join('.');
         assert.equal(tag.textContent, `v${display}`);
-        assert.equal(document.title, `Advanced Chess Assistance Server v${display}`);
+        assert.equal(document.title, `Advanced Chess Assistance Server v${version}`);
     }
 });
 
@@ -95,7 +95,7 @@ test('server update floaty checks the exact minimum, translates all languages an
     await page.goto(`${url}/app/index.html`);
     const packageInfo = JSON.parse(read('../appServer/package.json'));
     const lock = JSON.parse(read('../appServer/package-lock.json'));
-    assert.equal(packageInfo.version, '1.3.0');
+    assert.equal(packageInfo.version, '1.3.1');
     assert.equal(lock.version, packageInfo.version);
     assert.equal(lock.packages[''].version, packageInfo.version);
     assert.match(read('../appServer/ui/index.html'), /id="acas-version-tag">v1\.3</);
@@ -107,7 +107,7 @@ test('server update floaty checks the exact minimum, translates all languages an
         return { minimum: api.MINIMUM_SERVER_VERSION, checks: versions.map(api.serverNeedsUpdate),
             open: document.getElementById('server-update-floaty').open };
     }, versions);
-    assert.deepEqual(results, { minimum: packageInfo.version,
+    assert.deepEqual(results, { minimum: '1.3.0',
         checks: [true, true, true, false, false, false, false, false, false, true, true], open: false });
     await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion('1.2.2'));
     const dialog = page.locator('#server-update-floaty');
@@ -228,7 +228,8 @@ test('console and library labels use domains but retain internal IDs for kill ac
             addConsoleView(identifier);
             refreshEngineCards([{ identifierObj: identifier }]);
         ` });
-        assert.equal(await page.locator('.console-engine-name').textContent(), 'AggroChess');
+        assert.equal(await page.locator('.console-engine-name').count(), 0);
+        assert.match(await page.locator('.console-section').getAttribute('aria-label'), /AggroChess.*lichess\.org.*Aggressive/);
         assert.equal(await page.locator('.console-engine-context').count(), 0);
         assert.equal(await page.locator('.engine-card-actions .kill-engine-btn').count(), 1);
         for(const button of await page.locator('.kill-engine-btn').all())
@@ -240,4 +241,94 @@ test('console and library labels use domains but retain internal IDs for kill ac
     } finally {
         await browser.close();
     }
+});
+
+test('engine reordering persists only exact library permutations and rolls back failed writes', () => {
+    const savedEngines = [{ engineId: 'same-file', path: 'C:\\one.exe' }, { engineId: 'same-file', path: 'C:\\two.exe' }];
+    const writes = [], errors = [];
+    let renders = 0, fail = false;
+    const source = engineSource.slice(engineSource.indexOf('export function reorderEngines('),
+        engineSource.indexOf('export function removeEngine(')).replace('export function', 'function');
+    const reorder = runInNewContext(`${source}\nreorderEngines;`, {
+        savedEngines, chessEnginesStorageKey: 'engines',
+        store: { set: (_key, value) => {
+            if(fail) throw new Error('test disk failure');
+            writes.push(value.map(engine => engine.path));
+        } },
+        renderEngineGrid: () => { renders++; }, console: { error: (...args) => errors.push(args) }
+    });
+    for(const invalid of [null, {}, [], ['C:\\one.exe'], ['C:\\one.exe', 'C:\\one.exe'],
+        ['C:\\one.exe', 'C:\\missing.exe'], ['C:\\one.exe', 42]]) {
+        assert.equal(reorder(invalid), 'Invalid engine order.');
+    }
+    assert.equal(writes.length, 0);
+    assert.equal(reorder(['C:\\two.exe', 'C:\\one.exe']), true);
+    assert.deepEqual(savedEngines.map(engine => engine.path), ['C:\\two.exe', 'C:\\one.exe']);
+    assert.deepEqual(writes, [['C:\\two.exe', 'C:\\one.exe']]);
+    assert.equal(renders, 1);
+    fail = true;
+    assert.equal(reorder(['C:\\one.exe', 'C:\\two.exe']), 'Could not save engine order.');
+    assert.deepEqual(savedEngines.map(engine => engine.path), writes[0]);
+    assert.equal(errors.length, 1);
+    assert.equal(renders, 1);
+});
+
+test('holding and dragging library cards saves their order without starting engines and restores failed saves', async t => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const css = read('../appServer/ui/css/main.css');
+    await page.setContent(`<style>${css} .engine-card { transition: none; }</style>
+        <select id="server-language" hidden></select><span id="engineSummary"></span><div id="engineGrid"></div>
+        <div id="consoles-container"></div>`);
+    await page.addScriptTag({ content: i18nSource });
+    const gridSource = uiSource.slice(uiSource.indexOf('function refreshEngineCards('),
+        uiSource.indexOf('function updateServerStatusIcon('));
+    await page.addScriptTag({ content: `
+        const consolesContainer = document.getElementById('consoles-container');
+        const engineSummary = document.getElementById('engineSummary'), engineUiGrid = document.getElementById('engineGrid');
+        let savedEngines = [], runningEngines = [];
+        const t = window.serverI18n.text, GET_NICE_PATH = path => path;
+        const toast = { error: () => window.orderErrors++ }, AcasPrompt = { prompt: async () => null };
+        window.started = []; window.orders = []; window.orderErrors = 0;
+        window.serverAPI = { sendEnginesList: async () => {} };
+        window.engineAPI = { reorderEngines: async paths => {
+            window.orders.push(paths);
+            if(window.failOrder) throw new Error('test disk failure');
+            await renderEngineGrid(paths.map(path => savedEngines.find(engine => engine.path === path)));
+            return true;
+        } };
+        document.body.classList.add('independent');
+        document.addEventListener('engine-card-start', event => window.started.push(event.detail));
+        ${gridSource}
+        renderEngineGrid(['a', 'b', 'c'].map(name => ({ name, title: name, engineId: name, path: name })));
+    ` });
+    const order = () => page.locator('.engine-card').evaluateAll(cards => cards.map(card => card.dataset.engineId));
+    const dragFirstToEnd = async () => {
+        const first = await page.locator('.engine-card').first().boundingBox();
+        const last = await page.locator('.engine-card').last().boundingBox();
+        await page.mouse.move(first.x + 30, first.y + first.height - 15);
+        await page.mouse.down();
+        await page.waitForTimeout(240);
+        await page.mouse.move(last.x + last.width * 0.8, last.y + last.height - 15, { steps: 10 });
+        await page.mouse.up();
+    };
+    assert.equal(await page.locator('.engine-card-title').first().evaluate(element => getComputedStyle(element).userSelect), 'none');
+    await dragFirstToEnd();
+    await page.waitForFunction(() => window.orders.length === 1);
+    assert.deepEqual(await order(), ['b', 'c', 'a']);
+    assert.deepEqual(await page.evaluate(() => window.started), []);
+    assert.deepEqual(await page.evaluate(() => window.orders[0]), ['b', 'c', 'a']);
+    await page.evaluate(() => { window.failOrder = true; });
+    await dragFirstToEnd();
+    await page.waitForFunction(() => window.orderErrors === 1);
+    assert.deepEqual(await order(), ['b', 'c', 'a']);
+    assert.deepEqual(await page.evaluate(() => window.started), []);
+    await page.locator('.engine-card').first().click({ position: { x: 30, y: 40 } });
+    assert.deepEqual(await page.evaluate(() => window.started), ['b']);
+    await page.locator('.engine-card').first().press('Enter');
+    assert.deepEqual(await page.evaluate(() => window.started), ['b', 'b']);
+    assert.deepEqual(errors, []);
 });

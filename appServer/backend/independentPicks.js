@@ -11,14 +11,92 @@ const root = app.isPackaged ? path.join(process.resourcesPath, 'acas')
 export const loadShared = relative => import(pathToFileURL(path.join(root, ...relative.split('/'))).href);
 const load = loadShared;
 const MAX_BOOK_BYTES = 1024 ** 3;
-export const { legalRootMoves, legalBookMoves } = await load('app/assets/js/instance/enginePosition.js');
+export const { legalRootMoves, legalBookMoves, enginePosition } = await load('app/assets/js/instance/enginePosition.js');
 const { Chess } = await load('app/assets/engines/libraries/chessjs/chess.js');
 const { moveArrowConfig } = await load('app/assets/js/misc/arrowStyle.js');
+const { evaluationForPlayer } = await load('app/assets/js/misc/evaluation.js');
 const { parseVariantMove, parseVariantFen } = await load('app/assets/js/misc/variantPosition.js');
 const wide = app.isPackaged ? path.join(process.resourcesPath, 'screen-board', 'js', 'screenBoard', 'wideMoves.js')
     : path.join(root, 'app', 'assets', 'js', 'screenBoard', 'wideMoves.js');
-const { screenVariant, wideRoots } = await import(pathToFileURL(wide).href);
+const { screenVariant, wideRoots, wideMove } = await import(pathToFileURL(wide).href);
 export { screenVariant };
+
+export function screenEnginePosition(state, fen, variant, sendHistory) {
+    const current = `position fen ${fen}`;
+    if(!sendHistory || variant !== 'chess' || fen !== state[5]) return current;
+    try {
+        const history = (state[6] ?? []).map(([full, from, to, promotionPiece, , , historyIncomplete]) => ({
+            fen: { full }, boardChanges: { from, to, promotionPiece }, historyIncomplete
+        }));
+        return enginePosition(fen, history);
+    } catch(error) {
+        console.warn('[Independence] Move history unavailable; analyzing current FEN only:', error);
+        return current;
+    }
+}
+
+export function parseSpeechMove(code) {
+    const move = parseVariantMove(code);
+    return move ? { player: [move.drop ? `${move.drop}@` : move.from, move.to],
+        playerUci: code, playerPromotion: move.promotion } : null;
+}
+
+export function recoverScreenMove(previous, state, variant, turnKnown = true) {
+    if(!['chess', 'capablanca', 'grand'].includes(variant)) return null;
+    const target = state[5].split(' ')[0], bases = [previous[5]];
+    if(!turnKnown) {
+        const fields = previous[5].split(' ');
+        fields[1] = fields[1] === 'w' ? 'b' : 'w';
+        fields[3] = '-';
+        bases.push(fields.join(' '));
+    }
+    for(const base of bases) {
+        if(variant !== 'chess') {
+            const before = parseVariantFen(base), after = parseVariantFen(state[5]);
+            const move = wideMove(before.rows.flat().map(piece => piece || '.'),
+                after.rows.flat().map(piece => piece || '.'), before.fields, true);
+            if(move && (!state[4] || state[4] === move.fields[0]))
+                return { base, fen: [target, ...move.fields].join(' '),
+                    from: move.from, to: move.to, promotion: move.promotion };
+            continue;
+        }
+        const board = new Chess(base);
+        for(const code of screenRoots(base, variant)) {
+            const parsed = parseVariantMove(code);
+            const move = board.move({ from: parsed.from, to: parsed.to, promotion: parsed.promotion || undefined });
+            const fen = board.fen();
+            board.undo();
+            if(move && fen.split(' ')[0] === target && (!state[4] || state[4] === fen.split(' ')[1]))
+                return { base, fen, from: move.from, to: move.to, promotion: move.promotion || null };
+        }
+    }
+    return null;
+}
+
+export function evaluationBar(score, fen, opacity) {
+    if(!score) return null;
+    const mate = score.mate != null;
+    const result = evaluationForPlayer(mate ? score.mate : score.cp, mate, fen.split(' ')[1], 'w');
+    return result ? { whiteShare: result.whiteAdvantage, opacity: opacity / 100 } : null;
+}
+
+export function confirmedGameResult(previous, state, event, playerColor) {
+    if(event !== 'move' || !previous?.[4] || !state[4] || previous[2] !== state[2]
+        || !['w', 'b'].includes(playerColor)) return null;
+    const before = previous[6], after = state[6];
+    if(!before?.length || !after || after.length <= before.length
+        || !before.every((entry, i) => entry[0] === after[i]?.[0])
+        || before.at(-1)[0] !== previous[5] || after.at(-1)[0] !== state[5]) return null;
+    const board = new Chess();
+    if(!board.load(previous[5])) throw new Error('Cannot validate a game result from an invalid observed position.');
+    for(const entry of after.slice(before.length)) {
+        if(!entry[1] || !entry[2] || entry[6]) return null;
+        const move = board.move({ from: entry[1], to: entry[2], promotion: entry[3] || undefined });
+        if(!move || board.fen() !== entry[0]) return null;
+    }
+    if(board.turn() !== state[4] || !board.in_checkmate()) return null;
+    return board.turn() === playerColor ? 'loss' : 'win';
+}
 
 export function screenRoots(fen, variant) {
     if(variant === 'chess') {
@@ -137,6 +215,7 @@ export async function arrangeMoves({ lines, books, fen, settings, personality, k
 }
 
 export function moveShapes(moves, settings, opponent = false) {
+    if(settings.opacity === 0) return [];
     const marked = new Set(), opacity = settings.opacity / 100;
     return moves.flatMap(({ code, kind, detail }, index) => {
         const move = parseVariantMove(code);

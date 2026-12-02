@@ -205,6 +205,12 @@ export function clearSavedEngineOptions(key) {
     savedEngineOptions = updated;
 }
 
+export function replaceSavedEngineOptions(key, values) {
+    const updated = { ...savedEngineOptions, [key]: { ...values } };
+    store.set(seoStorageKey, updated);
+    savedEngineOptions = updated;
+}
+
 export function saveEngineOptions(command, identifierObj) {
     const engineOptions = findAliveEngineObj(identifierObj)?.uciOptions ?? new Map();
     const option = parseSetOption(command, engineOptions);
@@ -546,6 +552,24 @@ export function renameEngine(enginePath, title) {
         return 'Something went wrong while renaming the engine.';
     }
 
+    renderEngineGrid();
+    return true;
+}
+
+export function reorderEngines(paths) {
+    if(!Array.isArray(paths) || paths.length !== savedEngines.length
+        || paths.some(item => typeof item !== 'string') || new Set(paths).size !== paths.length)
+        return 'Invalid engine order.';
+    const enginesByPath = new Map(savedEngines.map(engine => [engine.path, engine]));
+    if(paths.some(item => !enginesByPath.has(item))) return 'Invalid engine order.';
+    const ordered = paths.map(item => enginesByPath.get(item));
+    try {
+        store.set(chessEnginesStorageKey, ordered);
+    } catch(error) {
+        console.error('[engine] reorderEngines failed:', error);
+        return 'Could not save engine order.';
+    }
+    savedEngines.splice(0, savedEngines.length, ...ordered);
     renderEngineGrid();
     return true;
 }

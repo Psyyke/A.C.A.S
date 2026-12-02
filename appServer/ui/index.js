@@ -124,12 +124,14 @@ const loadOverlayDither = bindServerToggle(overlayDitherInput, {
     load: () => window.serverAPI.getOverlayDither(),
     save: enabled => window.serverAPI.setOverlayDither(enabled)
 });
+void loadOverlayDither();
 
 const setPortSettingsBusy = busy => {
     portUpdatePending = busy;
     serverPortInput.disabled = busy || portRestarting || !portAvailable;
     portSettingsCancel.disabled = busy;
     portSettingsBtn.disabled = busy;
+    consoleSettingsBtn.disabled = busy;
 };
 
 function cancelPortCountdown() {
@@ -176,7 +178,7 @@ serverPortInput.addEventListener('input', () => {
     startPortCountdown(port);
 });
 
-portSettingsBtn.addEventListener('click', async () => {
+[portSettingsBtn, consoleSettingsBtn].forEach(button => button.addEventListener('click', async () => {
     if(portSettingsDialog.open || portUpdatePending) return;
     portSettingsDialog.showModal();
     void loadGpuAcceleration();
@@ -197,7 +199,7 @@ portSettingsBtn.addEventListener('click', async () => {
         console.error('Failed to load server port:', error);
         toast.error(t('portLoadError'), 5000);
     }
-});
+}));
 portSettingsCancel.addEventListener('click', () => portSettingsDialog.close('cancel'));
 // Only the control itself reacts. Clicking a setting's title leaves it alone.
 document.querySelectorAll('.settings-panel').forEach(panel => panel.addEventListener('click', event => {
@@ -349,7 +351,7 @@ const serverVersionReady = (async () => {
         const version = await window.electronAPI.getVersion();
         const displayVersion = version.split('.').slice(0, 2).join('.');
         serverVersionTagElem.textContent = `v${displayVersion}`;
-        document.title = `Advanced Chess Assistance Server v${displayVersion}`;
+        document.title = `Advanced Chess Assistance Server v${version}`;
     } catch(error) {
         console.error('Failed to load server version:', error);
     }
@@ -471,6 +473,76 @@ function refreshEngineCards(aliveEngineProcesses) {
     });
 }
 
+let engineOrderSaving = false;
+
+function enableEngineCardReordering(card) {
+    card.addEventListener('pointerdown', event => {
+        if(event.button !== 0 || !event.isPrimary || event.target.closest('button') || engineOrderSaving) return;
+        delete card.dataset.suppressClick;
+        let dragging = false;
+        const original = [...engineUiGrid.querySelectorAll('.engine-card')].map(item => item.dataset.enginePath);
+        const start = () => {
+            if(!card.isConnected) return;
+            dragging = true;
+            card.dataset.suppressClick = 'true';
+            card.classList.add('is-dragging');
+            card.setPointerCapture(event.pointerId);
+        };
+        const timer = setTimeout(start, 220);
+        const move = next => {
+            if(next.pointerId !== event.pointerId) return;
+            if(!dragging && next.pointerType === 'mouse'
+                && Math.hypot(next.clientX - event.clientX, next.clientY - event.clientY) > 6) {
+                clearTimeout(timer);
+                start();
+            }
+            if(!dragging) return;
+            next.preventDefault();
+            const target = document.elementFromPoint(next.clientX, next.clientY)?.closest('.engine-card');
+            if(!target || target === card || target.parentElement !== engineUiGrid) return;
+            const rect = target.getBoundingClientRect();
+            const rtl = getComputedStyle(engineUiGrid).direction === 'rtl';
+            const after = rtl ? next.clientX < rect.left + rect.width / 2 : next.clientX > rect.left + rect.width / 2;
+            target[after ? 'after' : 'before'](card);
+            engineUiGrid.scrollBy({ left: next.clientX > engineUiGrid.getBoundingClientRect().right - 24 ? 30
+                : next.clientX < engineUiGrid.getBoundingClientRect().left + 24 ? -30 : 0 });
+        };
+        const stop = async next => {
+            if(next.pointerId !== event.pointerId) return;
+            clearTimeout(timer);
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', stop);
+            window.removeEventListener('pointercancel', stop);
+            window.removeEventListener('blur', cancel);
+            card.classList.remove('is-dragging');
+            if(card.hasPointerCapture(event.pointerId)) card.releasePointerCapture(event.pointerId);
+            if(!dragging) return;
+            if(next.type === 'pointercancel') {
+                await renderEngineGrid(savedEngines);
+                return;
+            }
+            const paths = [...engineUiGrid.querySelectorAll('.engine-card')].map(item => item.dataset.enginePath);
+            if(paths.every((path, index) => path === original[index])) return;
+            engineOrderSaving = true;
+            try {
+                const result = await window.engineAPI.reorderEngines(paths);
+                if(result !== true) throw new Error(String(result));
+            } catch(error) {
+                console.error('Could not reorder engines:', error);
+                toast.error(t('engineOrderError'), 5000);
+                await renderEngineGrid(savedEngines);
+            } finally {
+                engineOrderSaving = false;
+            }
+        };
+        window.addEventListener('pointermove', move, { passive: false });
+        window.addEventListener('pointerup', stop);
+        window.addEventListener('pointercancel', stop);
+        const cancel = () => stop({ pointerId: event.pointerId, type: 'pointercancel' });
+        window.addEventListener('blur', cancel);
+    });
+}
+
 async function renderEngineGrid(engines) {
     // This parameter used to be called savedEngines and shadowed the module-level list,
     // so the IPC refresh never reached it and console.js kept reading a stale (often
@@ -488,6 +560,8 @@ async function renderEngineGrid(engines) {
         const existingCard = [...engineUiGrid.querySelectorAll('.engine-card')]
             .find(card => card.dataset.enginePath === engine.path);
         if(existingCard) {
+            engineUiGrid.appendChild(existingCard);
+            existingCard.title = t('engineReorderHint');
             const title = existingCard.querySelector('.engine-card-title');
             title.textContent = engine.title || engine.name;
             title.title = title.textContent;
@@ -505,12 +579,19 @@ async function renderEngineGrid(engines) {
         card.dataset.enginePath = engine.path;
         card.tabIndex = 0;
         card.setAttribute('role', 'group');
+        card.title = t('engineReorderHint');
+        enableEngineCardReordering(card);
         const showUsage = () => {
             if(document.body.classList.contains('independent'))
                 document.dispatchEvent(new CustomEvent('engine-card-start', { detail: engine.engineId }));
             else toast.message(t('engineUsage'), 4000);
         };
         card.addEventListener('click', event => {
+            if(card.dataset.suppressClick) {
+                delete card.dataset.suppressClick;
+                event.preventDefault();
+                return;
+            }
             if(!event.target.closest('button')) showUsage();
         });
         card.addEventListener('keydown', event => {

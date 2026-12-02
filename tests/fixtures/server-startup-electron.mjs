@@ -82,7 +82,8 @@ async function run() {
     })()`);
     const displayVersion = app.getVersion().split('.').slice(0, 2).join('.');
     assert.equal(state.versionTag, `v${displayVersion}`);
-    assert.equal(state.title, `Advanced Chess Assistance Server v${displayVersion}`);
+    assert.equal(state.title, `Advanced Chess Assistance Server v${app.getVersion()}`);
+    assert.equal(window.getTitle(), state.title);
     assert.equal(state.open, hidden && !linked);
     assert.equal(state.text, hidden && !linked ? state.expected : '');
     assert.equal(state.blur, 'blur(4px)');
@@ -105,6 +106,14 @@ async function run() {
     assert.deepEqual(labels.invalid, ['../us', 'meta', 'zzzz']);
     assert.deepEqual(errors, []);
     assert.equal(window.isVisible(), false, 'the fixture never exposes a desktop window');
+    if(process.argv.includes('--check-saved-size'))
+        assert.deepEqual(window.getSize(), [480, 640], 'restore the size saved by the previous process');
+    if(process.argv.includes('--save-window-size')) {
+        window.setSize(520, 700);
+        window.setSize(480, 640);
+        window.close();
+        assert.deepEqual(store.get('windowState'), { width: 480, height: 640, maximized: false });
+    }
     console.log(`Startup ready before show, ${linked ? 'linked mode' : hidden ? 'drawings hidden' : 'drawings visible'}.`);
     app.exit(0);
 }

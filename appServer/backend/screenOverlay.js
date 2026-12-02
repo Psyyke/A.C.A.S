@@ -64,6 +64,7 @@ export const desktopBoardReader = new DesktopBoardReader({
 });
 let nativeKeyCodes;
 export const screenOverlayInput = new ScreenOverlayInput({
+    shouldIgnoreShortcuts: () => BrowserWindow.getFocusedWindow() !== null,
     keepListening: () => Boolean(desktopBoardReader.run),
     getTargets: () => {
         const overlays = screenOverlays.inputTargets(), native = desktopBoardReader.inputTarget();

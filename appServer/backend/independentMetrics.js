@@ -3,17 +3,16 @@ import { createReadStream } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { metricFlags } from './independentSettings.js';
 
 const backend = path.dirname(fileURLToPath(import.meta.url));
-const flags = ['renderOnExternalSite', 'renderSquareAsDots', 'renderSquarePlayer', 'renderSquareEnemy',
-    'renderSquareContested', 'renderSquareSafe', 'enableEveryPieceEvals', 'renderPiecePlayerCapture',
-    'renderPieceEnemyCapture', 'renderPieceLongRange', 'renderPieceLongRangeStraight', 'renderKnightVision'];
+const flags = ['renderOnExternalSite', ...metricFlags];
 const drawingFlags = flags.filter(key => !['renderOnExternalSite', 'renderSquareAsDots'].includes(key));
 
 // Keep this allowlist in sync with the browser modules' imports and packaging.
 export const metricBrowserFiles = [
     'app/assets/js/BoardAnalyzer.js', 'app/assets/js/PieceEvaluator.js', 'app/assets/js/FairyAnalysis.js',
-    'app/assets/js/instance/metricGeometry.js', 'app/assets/js/instance/engineWorker.js',
+    'app/assets/js/instance/metricGeometry.js', 'app/assets/js/instance/tacticalVision.js', 'app/assets/js/instance/engineWorker.js',
     'app/assets/js/misc/captureExchange.js', 'app/assets/js/misc/variantAttacks.js',
     'app/assets/js/misc/variantPosition.js', 'app/assets/js/misc/variantSpeech.js',
     'app/assets/js/misc/moveNotation.js', 'app/assets/js/misc/fusionIdentity.js',
@@ -55,9 +54,19 @@ export class IndependentMetrics {
     }
 
     publish(shapes) {
+        clearTimeout(this.retentionTimer);
+        this.retentionTimer = null;
+        this.retained = false;
         this.shapes = shapes;
         try { this.onShapes?.(shapes); }
         catch(error) { this.report(error); }
+    }
+
+    retain() {
+        if(!this.shapes.length) { this.publish([]); return; }
+        this.retained = true;
+        if(this.retentionTimer) return;
+        this.retentionTimer = setTimeout(() => this.publish([]), 2000);
     }
 
     update(input, onShapes) {
@@ -72,16 +81,23 @@ export class IndependentMetrics {
         }
         const key = JSON.stringify(normalized);
         if(this.key === key) {
-            this.publish(this.shapes);
+            if(!this.retained && !this.pending?.retained) this.publish(this.shapes);
             return this.pending?.promise || Promise.resolve(this.shapes);
         }
+        const retained = this.retained && this.shapes.length > 0;
         this.cancel();
         this.key = key;
-        this.publish([]);
-        if(!normalized.settings.renderOnExternalSite || !drawingFlags.some(flag => normalized.settings[flag]))
+        if(!normalized.settings.renderOnExternalSite || !drawingFlags.some(flag => normalized.settings[flag])) {
+            this.publish([]);
             return Promise.resolve([]);
+        }
+        if(retained) {
+            // A confirmed board keeps its last complete paint until the next one is ready.
+            clearTimeout(this.retentionTimer);
+            this.retentionTimer = null;
+        } else this.publish([]);
         const revision = this.revision;
-        const pending = { revision };
+        const pending = { revision, retained };
         pending.promise = new Promise((resolve, reject) => Object.assign(pending, { resolve, reject }));
         this.pending = pending;
         pending.timer = setTimeout(() => this.fail(new Error('Independent metric analysis timed out.')), this.timeout);
@@ -106,7 +122,8 @@ export class IndependentMetrics {
         const pending = this.pending;
         if(!pending || message.revision !== pending.revision) return;
         if(message.error) { this.fail(new Error(message.error)); return; }
-        if(Array.isArray(message.shapes)) this.publish(message.shapes);
+        if(Array.isArray(message.shapes) && (!pending.retained || message.done))
+            this.publish(message.shapes);
         if(message.done && this.pending === pending) {
             clearTimeout(pending.timer);
             this.pending = null;
@@ -143,10 +160,11 @@ export class IndependentMetrics {
         this.transport?.cancel(this.revision);
     }
 
-    clear() {
+    clear({ retain = false } = {}) {
         this.cancel();
         this.key = null;
-        this.publish([]);
+        if(retain) this.retain();
+        else this.publish([]);
     }
 
     release() {

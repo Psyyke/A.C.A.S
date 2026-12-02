@@ -9,11 +9,19 @@ const DEFAULT_LOG_FONT_SIZE = 14;
 const MIN_LOG_FONT_SIZE = 10;
 const MAX_LOG_FONT_SIZE = 24;
 const LOG_TIME_MODES = ['full', 'compact', 'seconds', 'none'];
+const LOG_WRAP_MODES = ['wrap', 'overflow', 'aligned'];
+const UCI_COLUMNS = ['depth', 'seldepth', 'multipv', 'score', 'wdl', 'time', 'nodes', 'nps',
+    'hashfull', 'tbhits', 'sbhits', 'cpuload', 'currmove', 'currmovenumber'];
+const parsedLogMessages = new WeakMap();
+const CONSOLE_LAYOUT_STORAGE_KEY = 'acas-server-console-layout';
+const consolePaneShares = { horizontal: new Map(), vertical: new Map() };
+let consoleLayout = 'horizontal';
+let stopConsoleResize;
 const fullLogTime = new Intl.DateTimeFormat(undefined, {
     hour: '2-digit', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 3, hour12: false
 });
 let logFontSize = DEFAULT_LOG_FONT_SIZE;
-let wrapLogLines = true;
+let logWrapMode = 'aligned';
 let logTimeMode = 'full';
 
 try {
@@ -24,7 +32,9 @@ try {
 
 try {
     const storedWrapMode = localStorage.getItem(LOG_WRAP_STORAGE_KEY);
-    if(storedWrapMode === 'false') wrapLogLines = false;
+    if(LOG_WRAP_MODES.includes(storedWrapMode)) logWrapMode = storedWrapMode;
+    else if(storedWrapMode === 'false') logWrapMode = 'overflow';
+    else if(storedWrapMode === 'true') logWrapMode = 'wrap';
 } catch { /* Line wrapping still works when storage is unavailable. */ }
 
 try {
@@ -34,6 +44,112 @@ try {
 } catch { /* Timestamp toggling still works when storage is unavailable. */ }
 
 document.documentElement.style.setProperty('--log-font-size', `${logFontSize}px`);
+
+try {
+    if(localStorage.getItem(CONSOLE_LAYOUT_STORAGE_KEY) === 'vertical') consoleLayout = 'vertical';
+} catch(error) { console.warn('Could not restore console layout:', error); }
+
+function updateConsoleLayoutControl() {
+    const stacked = consoleLayout === 'vertical';
+    const button = document.getElementById('consoleLayoutToggle');
+    if(button) {
+        button.hidden = CONSOLE_OBJS.size < 2;
+        const label = window.serverI18n.text(stacked ? 'sideBySideConsoles' : 'stackConsoles');
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        button.querySelector('i').className = `bi ${stacked ? 'bi-layout-split' : 'bi-view-stacked'}`;
+    }
+    consolesContainer.querySelectorAll('.console-splitter').forEach(divider => {
+        divider.title = window.serverI18n.text('resizeConsoles');
+        divider.setAttribute('aria-label', divider.title);
+        divider.setAttribute('aria-orientation', stacked ? 'horizontal' : 'vertical');
+    });
+}
+
+function setConsoleLayout(layout, remember = true) {
+    if(!['horizontal', 'vertical'].includes(layout)) throw new Error(`Unknown console layout: ${layout}`);
+    stopConsoleResize?.();
+    consoleLayout = layout;
+    consolesContainer.classList.toggle('stacked', layout === 'vertical');
+    CONSOLE_OBJS.forEach(({ consoleSection, identifierObj }) => {
+        consoleSection.style.flexGrow = consolePaneShares[layout].get(identifierObj.identifierKey) ?? 1;
+    });
+    updateConsoleLayoutControl();
+    if(remember) try { localStorage.setItem(CONSOLE_LAYOUT_STORAGE_KEY, layout); }
+    catch(error) { console.warn('Could not save console layout:', error); }
+}
+
+function refreshConsoleSplitters() {
+    stopConsoleResize?.();
+    consolesContainer.querySelectorAll('.console-splitter').forEach(divider => divider.remove());
+    const panes = [...consolesContainer.querySelectorAll('.console-section')];
+    for(let i = 1; i < panes.length; i++) {
+        const before = panes[i - 1], after = panes[i];
+        const divider = document.createElement('div');
+        divider.className = 'console-splitter';
+        divider.tabIndex = 0;
+        divider.setAttribute('role', 'separator');
+        divider.setAttribute('aria-valuemin', '0');
+        divider.setAttribute('aria-valuemax', '100');
+        const measure = () => {
+            const axis = consoleLayout === 'vertical' ? 'height' : 'width';
+            const sizes = panes.map(pane => pane.getBoundingClientRect()[axis]);
+            panes.forEach((pane, index) => { pane.style.flexGrow = sizes[index]; });
+            return { first: sizes[i - 1], total: sizes[i - 1] + sizes[i],
+                min: consoleLayout === 'vertical' ? 128 : 360 };
+        };
+        const resize = (size, delta) => {
+            const first = Math.max(size.min, Math.min(size.total - size.min, size.first + delta));
+            before.style.flexGrow = first;
+            after.style.flexGrow = size.total - first;
+            panes.forEach(pane => consolePaneShares[consoleLayout].set(pane.dataset.consoleKey, Number(pane.style.flexGrow)));
+            divider.setAttribute('aria-valuenow', String(Math.round(first / size.total * 100)));
+        };
+        divider.addEventListener('pointerdown', event => {
+            if(event.button !== 0 || !event.isPrimary) return;
+            event.preventDefault();
+            stopConsoleResize?.();
+            const vertical = consoleLayout === 'vertical';
+            const direction = !vertical && getComputedStyle(consolesContainer).direction === 'rtl' ? -1 : 1;
+            const coordinate = event => vertical ? event.clientY : event.clientX;
+            const start = coordinate(event), size = measure();
+            divider.setPointerCapture(event.pointerId);
+            const pointerId = event.pointerId;
+            const move = event => {
+                if(event.pointerId === pointerId) resize(size, (coordinate(event) - start) * direction);
+            };
+            const stop = () => {
+                divider.removeEventListener('pointermove', move);
+                divider.removeEventListener('pointerup', stop);
+                divider.removeEventListener('pointercancel', stop);
+                divider.removeEventListener('lostpointercapture', stop);
+                stopConsoleResize = undefined;
+            };
+            divider.addEventListener('pointermove', move);
+            divider.addEventListener('pointerup', stop);
+            divider.addEventListener('pointercancel', stop);
+            divider.addEventListener('lostpointercapture', stop);
+            stopConsoleResize = stop;
+        });
+        divider.addEventListener('keydown', event => {
+            const vertical = consoleLayout === 'vertical';
+            const negative = vertical ? 'ArrowUp' : 'ArrowLeft', positive = vertical ? 'ArrowDown' : 'ArrowRight';
+            if(![negative, positive].includes(event.key)) return;
+            event.preventDefault();
+            const direction = !vertical && getComputedStyle(consolesContainer).direction === 'rtl' ? -1 : 1;
+            resize(measure(), (event.key === positive ? 24 : -24) * direction);
+        });
+        after.before(divider);
+        const axis = consoleLayout === 'vertical' ? 'height' : 'width';
+        const first = before.getBoundingClientRect()[axis], second = after.getBoundingClientRect()[axis];
+        divider.setAttribute('aria-valuenow', String(Math.round(first / (first + second) * 100)));
+    }
+    updateConsoleLayoutControl();
+}
+
+document.getElementById('consoleLayoutToggle')?.addEventListener('click', () =>
+    setConsoleLayout(consoleLayout === 'vertical' ? 'horizontal' : 'vertical'));
+setConsoleLayout(consoleLayout, false);
 
 function setLogFontSize(size) {
     const nextSize = Math.max(MIN_LOG_FONT_SIZE, Math.min(MAX_LOG_FONT_SIZE, size));
@@ -52,29 +168,68 @@ function setLogFontSize(size) {
     try { localStorage.setItem(LOG_FONT_STORAGE_KEY, String(logFontSize)); } catch { /* Optional preference. */ }
 }
 
-function setLogWrapMode(wrapLines) {
-    if(wrapLogLines === wrapLines) return;
+function setLogWrapMode(mode) {
+    if(!LOG_WRAP_MODES.includes(mode)) throw new Error(`Unknown console line mode: ${mode}`);
+    if(logWrapMode === mode) return;
     const scrollPositions = [...CONSOLE_OBJS.values()].map(({ logDiv }) => ({
         logDiv,
         atBottom: logDiv.scrollHeight - logDiv.clientHeight <= logDiv.scrollTop + 60,
         ratio: logDiv.scrollTop / Math.max(1, logDiv.scrollHeight - logDiv.clientHeight)
     }));
-    wrapLogLines = wrapLines;
-    CONSOLE_OBJS.forEach(({ logDiv, wrapBtn }) => {
+    logWrapMode = mode;
+    CONSOLE_OBJS.forEach(({ logDiv, wrapBtn, columnWidths }) => {
         updateLogWrapControl(logDiv, wrapBtn);
+        renderLogMessages(logDiv, columnWidths);
     });
     scrollPositions.forEach(({ logDiv, atBottom, ratio }) => {
         logDiv.scrollTop = atBottom ? logDiv.scrollHeight : ratio * (logDiv.scrollHeight - logDiv.clientHeight);
     });
-    try { localStorage.setItem(LOG_WRAP_STORAGE_KEY, String(wrapLogLines)); } catch { /* Optional preference. */ }
+    try { localStorage.setItem(LOG_WRAP_STORAGE_KEY, mode); } catch { /* Optional preference. */ }
 }
 
 function updateLogWrapControl(logDiv, wrapBtn) {
-    logDiv.classList.toggle('no-wrap', !wrapLogLines);
-    wrapBtn.setAttribute('aria-pressed', String(!wrapLogLines));
-    wrapBtn.setAttribute('aria-label', window.serverI18n.text(wrapLogLines ? 'wrapOff' : 'wrapOn'));
-    wrapBtn.title = window.serverI18n.text(wrapLogLines ? 'wrappingOn' : 'horizontalOn');
-    wrapBtn.querySelector('i').className = `bi ${wrapLogLines ? 'bi-arrow-return-left' : 'bi-arrow-right-short'}`;
+    logDiv.classList.toggle('no-wrap', logWrapMode !== 'wrap');
+    wrapBtn.dataset.wrapMode = logWrapMode;
+    wrapBtn.setAttribute('aria-pressed', 'false');
+    const next = LOG_WRAP_MODES[(LOG_WRAP_MODES.indexOf(logWrapMode) + 1) % LOG_WRAP_MODES.length];
+    wrapBtn.setAttribute('aria-label', window.serverI18n.text({ wrap: 'wrapOn', overflow: 'wrapOff', aligned: 'alignColumns' }[next]));
+    wrapBtn.title = window.serverI18n.text({ wrap: 'wrappingOn', overflow: 'horizontalOn', aligned: 'alignedOn' }[logWrapMode]);
+    wrapBtn.querySelector('i').className = `bi ${{ wrap: 'bi-arrow-return-left', overflow: 'bi-arrow-right-short', aligned: 'bi-list-columns' }[logWrapMode]}`;
+}
+
+function parseUciColumns(text) {
+    const tokens = text.trim().split(/\s+/);
+    if(tokens.shift() !== 'info') return null;
+    const fields = new Map();
+    let tail = '';
+    for(let i = 0; i < tokens.length;) {
+        const key = tokens[i++];
+        if(['pv', 'refutation', 'currline'].includes(key)) {
+            tail = [key, ...tokens.slice(i)].join(' ');
+            break;
+        }
+        if(!UCI_COLUMNS.includes(key)) return null;
+        const start = i;
+        while(i < tokens.length && !UCI_COLUMNS.includes(tokens[i])
+            && !['pv', 'refutation', 'currline', 'string'].includes(tokens[i])) i++;
+        if(start === i) return null;
+        const value = tokens.slice(start, i).join(' ');
+        fields.set(key, `${key} ${value}`);
+    }
+    return fields.size ? { fields, tail } : null;
+}
+
+function formattedLogMessage(message, widths) {
+    const parsed = parsedLogMessages.get(message);
+    if(logWrapMode !== 'aligned' || !parsed) return message.dataset.rawText;
+    return ('info ' + UCI_COLUMNS.filter(key => widths.has(key))
+        .map(key => (parsed.fields.get(key) ?? '').padEnd(widths.get(key) + 1)).join('') + parsed.tail).trimEnd();
+}
+
+function renderLogMessages(logDiv, widths) {
+    logDiv.querySelectorAll('.msg-body').forEach(message => {
+        message.textContent = formattedLogMessage(message, widths);
+    });
 }
 
 function formatLogTimestamp(timestamp, mode = logTimeMode) {
@@ -91,7 +246,8 @@ function formatLogTimestamp(timestamp, mode = logTimeMode) {
 function filterConsoleEntries(logDiv, filterInput) {
     const filterText = filterInput.value.toLowerCase();
     logDiv.querySelectorAll('.log-entry').forEach(entry => {
-        entry.style.display = entry.textContent.toLowerCase().includes(filterText) ? 'flex' : 'none';
+        const raw = entry.querySelector('.timestamp').textContent + entry.querySelector('.msg-body').dataset.rawText;
+        entry.style.display = raw.toLowerCase().includes(filterText) ? 'flex' : 'none';
     });
 }
 
@@ -179,12 +335,13 @@ function appendConsoleLogs(entries, identifierObj) {
 
     if(!consoleObj) return console.error(`Console object not found!`, identifierObj);
 
-    const { logDiv, filterInput, isPaused } = consoleObj;
+    const { logDiv, filterInput, isPaused, columnWidths } = consoleObj;
 
     if(isPaused()) return;
 
     const currentFilter = filterInput.value.toLowerCase();
     const fragment = document.createDocumentFragment();
+    let columnsChanged = false;
     for(const { text, type, timestamp } of entries) {
         if(!text) continue;
         const div = document.createElement('div');
@@ -196,14 +353,26 @@ function appendConsoleLogs(entries, identifierObj) {
         time.textContent = logTimeMode === 'full' ? time.title : formatLogTimestamp(timestamp);
         const message = document.createElement('span');
         message.className = 'msg-body';
-        message.textContent = text;
+        message.dataset.rawText = text;
+        const parsed = parseUciColumns(text);
+        if(parsed) {
+            parsedLogMessages.set(message, parsed);
+            for(const [key, value] of parsed.fields) {
+                if(value.length > (columnWidths.get(key) ?? 0)) {
+                    columnWidths.set(key, value.length);
+                    columnsChanged = true;
+                }
+            }
+        }
+        message.textContent = formattedLogMessage(message, columnWidths);
         div.append(time, message);
-        if(currentFilter && !div.textContent.toLowerCase().includes(currentFilter)) div.style.display = 'none';
+        if(currentFilter && !(time.textContent + text).toLowerCase().includes(currentFilter)) div.style.display = 'none';
         fragment.appendChild(div);
     }
     const shouldScroll = logDiv.scrollHeight - logDiv.clientHeight <= logDiv.scrollTop + 60;
     logDiv.appendChild(fragment);
     while(logDiv.childNodes.length > MAX_LOG_LINES) logDiv.removeChild(logDiv.firstChild);
+    if(columnsChanged && logWrapMode === 'aligned') renderLogMessages(logDiv, columnWidths);
     if(shouldScroll) logDiv.scrollTop = logDiv.scrollHeight;
 }
 
@@ -217,11 +386,11 @@ function addConsoleView(identifierObj) {
 
     const consoleSection = document.createElement('div');
     consoleSection.className = 'console-section advanced-console';
+    consoleSection.setAttribute('role', 'region');
+    consoleSection.dataset.consoleKey = identifierKey;
+    consoleSection.style.flexGrow = consolePaneShares[consoleLayout].get(identifierKey) ?? 1;
     consoleSection.innerHTML = `
         <div class="console-header">
-            <div class="console-title-details">
-                <b class="console-engine-name">Console</b>
-            </div>
             <div class="console-filter">
                 <input type="text" class="logFilter" placeholder="Filter (depth, pv, ...)" />
                 <span class="log-filter-placeholder" aria-hidden="true">Filter (depth, pv, ...)</span>
@@ -241,7 +410,7 @@ function addConsoleView(identifierObj) {
         </div>
         <div class="log" title="Ctrl + scroll to resize log text"></div>
         <div class="input-area">
-            <input class="cmdInput" autofocus placeholder="Enter UCI command..." />
+            <input class="cmdInput" autofocus />
         </div>`;
 
     consoleSection.querySelector('.console-header').appendChild(createKillEngineButton(identifierObj));
@@ -255,7 +424,7 @@ function addConsoleView(identifierObj) {
     timeBtn.onclick = () => setLogTimeMode(LOG_TIME_MODES[(LOG_TIME_MODES.indexOf(logTimeMode) + 1) % LOG_TIME_MODES.length]);
     updateLogTimeControl(logDiv, timeBtn);
     const wrapBtn = consoleSection.querySelector('.wrapBtn');
-    wrapBtn.onclick = () => setLogWrapMode(!wrapLogLines);
+    wrapBtn.onclick = () => setLogWrapMode(LOG_WRAP_MODES[(LOG_WRAP_MODES.indexOf(logWrapMode) + 1) % LOG_WRAP_MODES.length]);
     updateLogWrapControl(logDiv, wrapBtn);
     logDiv.addEventListener('wheel', event => {
         if(!event.ctrlKey) return;
@@ -269,7 +438,8 @@ function addConsoleView(identifierObj) {
         updatePauseControl(pauseBtn, isPaused);
     };
 
-    clearBtn.onclick = () => { logDiv.innerHTML = ''; };
+    const columnWidths = new Map();
+    clearBtn.onclick = () => { logDiv.replaceChildren(); columnWidths.clear(); };
 
     filterInput.addEventListener('input', () => {
         filterConsoleEntries(logDiv, filterInput);
@@ -322,7 +492,6 @@ function addConsoleView(identifierObj) {
     });
 
     consolesContainer.prepend(consoleSection);
-    consoleTitleObserver.observe(consoleSection.querySelector('.console-header'));
 
     CONSOLE_OBJS.set(identifierObj.identifierKey, {
         consoleSection,
@@ -333,10 +502,12 @@ function addConsoleView(identifierObj) {
         clearBtn,
         timeBtn,
         wrapBtn,
+        columnWidths,
         identifierObj,
         'isPaused': () => isPaused
     });
     updateConsoleLanguage(CONSOLE_OBJS.get(identifierKey));
+    refreshConsoleSplitters();
 }
 
 function updateConsoleLanguage(consoleObj) {
@@ -344,7 +515,6 @@ function updateConsoleLanguage(consoleObj) {
     const t = window.serverI18n.text;
     filterInput.placeholder = t('filter');
     consoleSection.querySelector('.log-filter-placeholder').textContent = filterInput.placeholder;
-    cmdInput.placeholder = t('uciCommand');
     clearBtn.title = t('clear');
     clearBtn.setAttribute('aria-label', t('clear'));
     updatePauseControl(pauseBtn, isPaused());
@@ -352,11 +522,10 @@ function updateConsoleLanguage(consoleObj) {
     updateLogTimeControl(logDiv, timeBtn);
     updateLogWrapControl(logDiv, wrapBtn);
     const { name, label } = getEngineDisplayContext(identifierObj);
-    const details = consoleSection.querySelector('.console-title-details');
-    details.title = label;
-    details.querySelector('.console-engine-name').textContent = name;
+    cmdInput.placeholder = `UCI "${name}"`;
+    cmdInput.setAttribute('aria-label', cmdInput.placeholder);
+    consoleSection.setAttribute('aria-label', label);
     updateKillEngineButton(consoleSection.querySelector('.kill-engine-btn'), identifierObj);
-    fitConsoleTitle(consoleSection);
 }
 
 function updatePauseControl(pauseBtn, isPaused) {
@@ -368,30 +537,19 @@ function updatePauseControl(pauseBtn, isPaused) {
     pauseBtn.querySelector('i').className = `bi ${isPaused ? 'bi-play-fill' : 'bi-pause-fill'}`;
 }
 
-// Keeps the console header on one line by dropping the name when it does not fit.
-const CONSOLE_TITLE_FIT_STEPS = ['', 'hide-name'];
-
-function fitConsoleTitle(consoleSection) {
-    const header = consoleSection.querySelector('.console-header');
-    const details = header?.querySelector('.console-title-details');
-    if(!details) return;
-    for(const step of CONSOLE_TITLE_FIT_STEPS) {
-        details.classList.remove(...CONSOLE_TITLE_FIT_STEPS.filter(Boolean));
-        if(step) details.classList.add(...CONSOLE_TITLE_FIT_STEPS.slice(1, CONSOLE_TITLE_FIT_STEPS.indexOf(step) + 1));
-        if(header.scrollWidth <= header.clientWidth) return;
-    }
-}
-
-const consoleTitleObserver = new ResizeObserver(entries => entries.forEach(entry => fitConsoleTitle(entry.target.closest('.console-section'))));
-
-document.addEventListener('server-language-changed', () => CONSOLE_OBJS.forEach(updateConsoleLanguage));
+document.addEventListener('server-language-changed', () => {
+    CONSOLE_OBJS.forEach(updateConsoleLanguage);
+    updateConsoleLayoutControl();
+});
+document.addEventListener('engine-grid-rendered', () => CONSOLE_OBJS.forEach(updateConsoleLanguage));
 
 async function removeConsoleView(identifierObj) {
     const consoleObj = CONSOLE_OBJS.get(identifierObj.identifierKey);
 
     if(consoleObj) {
-        consoleTitleObserver.unobserve(consoleObj.consoleSection.querySelector('.console-header'));
         consoleObj.consoleSection.remove();
         CONSOLE_OBJS.delete(identifierObj.identifierKey);
+        Object.values(consolePaneShares).forEach(shares => shares.delete(identifierObj.identifierKey));
+        refreshConsoleSplitters();
     }
 }

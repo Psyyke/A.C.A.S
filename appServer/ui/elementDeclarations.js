@@ -5,6 +5,7 @@ const clearBtn = document.getElementById('clearBtn');
 const engineUiGrid = document.getElementById('engineGrid');
 const portDisplay = document.getElementById('portDisplay');
 const portSettingsBtn = document.getElementById('portSettingsBtn');
+const consoleSettingsBtn = document.getElementById('consoleSettingsBtn');
 const portSettingsDialog = document.getElementById('portSettingsDialog');
 const portSettingsForm = document.getElementById('portSettingsForm');
 const serverPortInput = document.getElementById('serverPortInput');

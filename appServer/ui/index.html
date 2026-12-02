@@ -92,6 +92,10 @@
 <div id="console-toolbar">
     <div id="panelResizer" role="separator" aria-orientation="horizontal" aria-controls="engineGrid consoles-container" tabindex="0"
         aria-label="Drag to resize the log panel" title="Drag to resize the log panel" data-i18n-label="resizeLogPanel" data-i18n-title="resizeLogPanel"></div>
+    <button id="consoleSettingsBtn" class="acas-fancy-button" type="button"
+        aria-haspopup="dialog" aria-controls="portSettingsDialog" data-i18n-label="settings" data-i18n-title="settings">
+        <i class="bi bi-gear-fill" aria-hidden="true"></i>
+    </button>
     <button id="logOnlyToggle" class="acas-fancy-button" type="button" aria-pressed="false"
         aria-controls="consoles-container" aria-label="Show logs only" title="Show logs only">
         <i class="bi bi-eye-slash-fill" aria-hidden="true"></i>
@@ -99,6 +103,10 @@
     <button id="alwaysOnTopToggle" class="acas-fancy-button" type="button" aria-pressed="false"
         aria-label="Keep window always on top" title="Keep window always on top" disabled>
         <i class="bi bi-pin-angle" aria-hidden="true"></i>
+    </button>
+    <button id="consoleLayoutToggle" class="acas-fancy-button" type="button"
+        aria-label="Stack consoles vertically" title="Stack consoles vertically">
+        <i class="bi bi-view-stacked" aria-hidden="true"></i>
     </button>
     <button id="panelsToggle" class="acas-fancy-button" type="button" aria-expanded="true"
         aria-controls="acas-header server-controls engine-library-heading engineGrid"
@@ -194,6 +202,39 @@
         </div>
         <input id="server-independence" type="checkbox" aria-describedby="server-independence-hint" disabled>
     </div>
+    <div id="boardRenderingSettings" hidden>
+        <div class="server-settings-row"><label for="board-renderOnExternalSite" data-i18n="renderOnExternalSite">Enable renderings</label><input id="board-renderOnExternalSite" type="checkbox" data-flag="renderOnExternalSite"></div>
+        <div class="server-settings-row"><label for="ind-renderSquareAsDots" data-i18n="renderSquareAsDots">Use centered dots</label><input id="ind-renderSquareAsDots" type="checkbox" data-flag="renderSquareAsDots"></div>
+        <div class="server-settings-row"><label for="ind-renderSquarePlayer" data-i18n="renderSquarePlayer">Own piece vision</label><input id="ind-renderSquarePlayer" type="checkbox" data-flag="renderSquarePlayer"></div>
+        <div class="server-settings-row"><label for="ind-renderSquareEnemy" data-i18n="renderSquareEnemy">Enemy piece vision</label><input id="ind-renderSquareEnemy" type="checkbox" data-flag="renderSquareEnemy"></div>
+        <div class="server-settings-row"><label for="ind-renderSquareContested" data-i18n="renderSquareContested">Contested squares</label><input id="ind-renderSquareContested" type="checkbox" data-flag="renderSquareContested"></div>
+        <div class="server-settings-row"><label for="ind-renderSquareSafe" data-i18n="renderSquareSafe">Unwatched squares</label><input id="ind-renderSquareSafe" type="checkbox" data-flag="renderSquareSafe"></div>
+        <div class="server-settings-row"><label for="ind-enableEveryPieceEvals" data-i18n="enableEveryPieceEvals">Evaluate every piece</label><input id="ind-enableEveryPieceEvals" type="checkbox" data-flag="enableEveryPieceEvals"></div>
+        <div class="server-settings-row"><label for="ind-renderPiecePlayerCapture" data-i18n="renderPiecePlayerCapture">Own piece capture</label><input id="ind-renderPiecePlayerCapture" type="checkbox" data-flag="renderPiecePlayerCapture"></div>
+        <div class="server-settings-row"><label for="ind-renderPieceEnemyCapture" data-i18n="renderPieceEnemyCapture">Enemy piece capture</label><input id="ind-renderPieceEnemyCapture" type="checkbox" data-flag="renderPieceEnemyCapture"></div>
+        <div class="server-settings-row"><label for="ind-renderPieceLongRange" data-i18n="renderPieceLongRange">Diagonal vision</label><input id="ind-renderPieceLongRange" type="checkbox" data-flag="renderPieceLongRange"></div>
+        <div class="server-settings-row"><label for="ind-renderPieceLongRangeStraight" data-i18n="renderPieceLongRangeStraight">File and rank vision</label><input id="ind-renderPieceLongRangeStraight" type="checkbox" data-flag="renderPieceLongRangeStraight"></div>
+        <div class="server-settings-row"><label for="ind-renderKnightVision" data-i18n="renderKnightVision">Knight vision</label><input id="ind-renderKnightVision" type="checkbox" data-flag="renderKnightVision"></div>
+        <div data-requires="pixelVision">
+            <div class="server-settings-row"><label for="ind-renderPins" data-i18n="renderPins">Pins and x-rays</label><input id="ind-renderPins" type="checkbox" data-flag="renderPins"></div>
+            <div class="server-settings-row"><label for="ind-renderForks" data-i18n="renderForks">Fork indicators</label><input id="ind-renderForks" type="checkbox" data-flag="renderForks"></div>
+            <div class="server-settings-row"><label for="ind-renderOverloaded" data-i18n="renderOverloaded">Overloaded defenders</label><input id="ind-renderOverloaded" type="checkbox" data-flag="renderOverloaded"></div>
+            <div class="server-settings-row"><label for="ind-renderPassedPawns" data-i18n="renderPassedPawns">Passed-pawn runways</label><input id="ind-renderPassedPawns" type="checkbox" data-flag="renderPassedPawns"></div>
+            <div class="server-settings-row"><label for="ind-renderKingEscapes" data-i18n="renderKingEscapes">King escape routes</label><input id="ind-renderKingEscapes" type="checkbox" data-flag="renderKingEscapes"></div>
+        </div>
+        <div class="server-settings-row">
+            <label for="ind-renderVisionSide" data-i18n="renderVisionSide">Vision overlay side</label>
+            <select id="ind-renderVisionSide" data-text-setting="renderVisionSide" data-default="both" required>
+                <option value="both" data-i18n="visionBoth">Both</option>
+                <option value="own" data-i18n="ownPieces">Own pieces</option>
+                <option value="enemy" data-i18n="enemyPieces">Opponent pieces</option>
+            </select>
+        </div>
+        <div class="server-settings-row">
+            <label for="boardRenderingOpacity" data-i18n="renderingOpacity">Rendering opacity</label>
+            <input id="boardRenderingOpacity" type="range" min="1" max="100" step="1" data-setting="renderingOpacity">
+        </div>
+    </div>
     <div class="server-settings-row">
         <label for="serverBackgroundPick" data-i18n="backgroundImage">Custom Background Image</label>
         <div class="file-control">
@@ -240,12 +281,16 @@
     </div>
 <div class="settings-scroll">
     <div class="server-settings-row">
-        <label for="engineSettingsUse" data-i18n="useEngine">Use for suggestions</label>
-        <input id="engineSettingsUse" type="checkbox">
+        <label for="engineSettingsUse" data-i18n="useEngine">Display move suggestions</label>
+        <input id="engineSettingsUse" type="checkbox" data-flag="useForSuggestions">
     </div>
     <div class="server-settings-row" data-requires="onlyTop">
         <label for="engineSettingsOnlyTop" data-i18n="onlyTopMoves">Only top moves</label>
         <input id="engineSettingsOnlyTop" type="checkbox" data-flag="onlyTopMoves">
+    </div>
+    <div class="server-settings-row">
+        <label for="engineSettingsHistory" data-i18n="sendMoveHistory">Send move history</label>
+        <input id="engineSettingsHistory" type="checkbox" data-flag="sendMoveHistory">
     </div>
     <div class="server-settings-row" data-requires="preferBook">
         <label for="engineSettingsPreferBook" data-i18n="preferBook">Prefer book</label>
@@ -334,7 +379,7 @@
     </div>
     <div class="server-settings-row">
         <label for="engineSettingsOpacity" data-i18n="arrowOpacity">Arrow opacity</label>
-        <input id="engineSettingsOpacity" type="range" min="1" max="100" step="1" data-setting="opacity">
+        <input id="engineSettingsOpacity" type="range" min="0" max="100" step="1" data-setting="opacity">
     </div>
     <div class="server-settings-row">
         <label for="engineSettingsSuggestions" data-i18n="suggestionCount">Suggested moves</label>
@@ -363,25 +408,29 @@
     </div>
     <details class="engine-settings-section">
         <summary data-i18n="visionSettings">Board vision</summary>
-        <div class="server-settings-row"><label for="ind-renderOnExternalSite" data-i18n="renderOnExternalSite">Render on external site</label><input id="ind-renderOnExternalSite" type="checkbox" data-flag="renderOnExternalSite"></div>
-        <div class="server-settings-row"><label for="ind-renderSquareAsDots" data-i18n="renderSquareAsDots">Use centered dots</label><input id="ind-renderSquareAsDots" type="checkbox" data-flag="renderSquareAsDots"></div>
-        <div class="server-settings-row"><label for="ind-renderSquarePlayer" data-i18n="renderSquarePlayer">Own piece vision</label><input id="ind-renderSquarePlayer" type="checkbox" data-flag="renderSquarePlayer"></div>
-        <div class="server-settings-row"><label for="ind-renderSquareEnemy" data-i18n="renderSquareEnemy">Enemy piece vision</label><input id="ind-renderSquareEnemy" type="checkbox" data-flag="renderSquareEnemy"></div>
-        <div class="server-settings-row"><label for="ind-renderSquareContested" data-i18n="renderSquareContested">Contested squares</label><input id="ind-renderSquareContested" type="checkbox" data-flag="renderSquareContested"></div>
-        <div class="server-settings-row"><label for="ind-renderSquareSafe" data-i18n="renderSquareSafe">Unwatched squares</label><input id="ind-renderSquareSafe" type="checkbox" data-flag="renderSquareSafe"></div>
-        <div class="server-settings-row"><label for="ind-enableEveryPieceEvals" data-i18n="enableEveryPieceEvals">Evaluate every piece</label><input id="ind-enableEveryPieceEvals" type="checkbox" data-flag="enableEveryPieceEvals"></div>
-        <div class="server-settings-row"><label for="ind-renderPiecePlayerCapture" data-i18n="renderPiecePlayerCapture">Own piece capture</label><input id="ind-renderPiecePlayerCapture" type="checkbox" data-flag="renderPiecePlayerCapture"></div>
-        <div class="server-settings-row"><label for="ind-renderPieceEnemyCapture" data-i18n="renderPieceEnemyCapture">Enemy piece capture</label><input id="ind-renderPieceEnemyCapture" type="checkbox" data-flag="renderPieceEnemyCapture"></div>
-        <div class="server-settings-row"><label for="ind-renderPieceLongRange" data-i18n="renderPieceLongRange">Diagonal vision</label><input id="ind-renderPieceLongRange" type="checkbox" data-flag="renderPieceLongRange"></div>
-        <div class="server-settings-row"><label for="ind-renderPieceLongRangeStraight" data-i18n="renderPieceLongRangeStraight">File and rank vision</label><input id="ind-renderPieceLongRangeStraight" type="checkbox" data-flag="renderPieceLongRangeStraight"></div>
-        <div class="server-settings-row"><label for="ind-renderKnightVision" data-i18n="renderKnightVision">Knight vision</label><input id="ind-renderKnightVision" type="checkbox" data-flag="renderKnightVision"></div>
+        <div class="server-settings-row"><label for="ind-renderOnExternalSite" data-i18n="renderOnExternalSite">Enable renderings</label><input id="ind-renderOnExternalSite" type="checkbox" data-flag="renderOnExternalSite"></div>
+        <div class="server-settings-row"><label for="ind-renderEvalBar" data-i18n="renderEvalBar">Evaluation bar</label><input id="ind-renderEvalBar" type="checkbox" data-flag="renderEvalBar"></div>
+        <div class="server-settings-row"><label for="ind-renderRawEngineOutput" data-i18n="renderRawEngineOutput">Raw engine output</label><input id="ind-renderRawEngineOutput" type="checkbox" data-flag="renderRawEngineOutput"></div>
         <div class="server-settings-row">
-            <label for="ind-renderVisionSide" data-i18n="renderVisionSide">Vision overlay side</label>
-            <select id="ind-renderVisionSide" data-text-setting="renderVisionSide" data-default="both" required>
-                <option value="both" data-i18n="visionBoth">Both</option>
-                <option value="own" data-i18n="ownPieces">Own pieces</option>
-                <option value="enemy" data-i18n="enemyPieces">Opponent pieces</option>
+            <label for="ind-rawEngineOutputSide" data-i18n="rawEngineOutputSide">Raw engine output side</label>
+            <select id="ind-rawEngineOutputSide" data-text-setting="rawEngineOutputSide" data-default="bottom" required>
+                <option value="left" data-i18n="evalBarLeft">Left</option>
+                <option value="bottom" data-i18n="evalBarBottom">Bottom</option>
+                <option value="right" data-i18n="evalBarRight">Right</option>
             </select>
+        </div>
+        <div class="server-settings-row">
+            <label for="ind-evalBarSide" data-i18n="evalBarSide">Evaluation bar side</label>
+            <select id="ind-evalBarSide" data-text-setting="evalBarSide" data-default="left" required>
+                <option value="right" data-i18n="evalBarRight">Right</option>
+                <option value="left" data-i18n="evalBarLeft">Left</option>
+                <option value="top" data-i18n="evalBarTop">Top</option>
+                <option value="bottom" data-i18n="evalBarBottom">Bottom</option>
+            </select>
+        </div>
+        <div class="server-settings-row">
+            <label for="engineSettingsRenderingOpacity" data-i18n="renderingOpacity">Rendering opacity</label>
+            <input id="engineSettingsRenderingOpacity" type="range" min="1" max="100" step="1" data-setting="renderingOpacity">
         </div>
     </details>
     <details class="engine-settings-section">
@@ -414,12 +463,20 @@
         <div class="server-settings-row"><label for="ind-alwaysMyTurn" data-i18n="alwaysMyTurn">Always my turn</label><input id="ind-alwaysMyTurn" type="checkbox" data-flag="alwaysMyTurn"></div>
         <div class="server-settings-row"><label for="ind-onlyCalculateOwnTurn" data-i18n="onlyCalculateOwnTurn">Only own turn</label><input id="ind-onlyCalculateOwnTurn" type="checkbox" data-flag="onlyCalculateOwnTurn"></div>
         <div class="server-settings-row"><label for="ind-reverseSide" data-i18n="reverseSide">Reverse side</label><input id="ind-reverseSide" type="checkbox" data-flag="reverseSide"></div>
-        <div class="server-settings-row"><label for="ind-autoConceal" data-i18n="autoConceal">Auto conceal (ms)</label><input id="ind-autoConceal" type="number" min="0" max="3600000" step="1" data-setting="autoConceal"></div>
         <div class="server-settings-row"><label for="ind-onlyShowWarningMoves" data-i18n="onlyShowWarningMoves">Only warning moves</label><input id="ind-onlyShowWarningMoves" type="checkbox" data-flag="onlyShowWarningMoves"></div>
         <div class="server-settings-row"><label for="ind-markMistakeMoves" data-i18n="markMistakeMoves">Mistakes</label><input id="ind-markMistakeMoves" type="checkbox" data-flag="markMistakeMoves"></div>
         <div class="server-settings-row"><label for="ind-markBlunderMoves" data-i18n="markBlunderMoves">Blunders</label><input id="ind-markBlunderMoves" type="checkbox" data-flag="markBlunderMoves"></div>
         <div class="server-settings-row"><label for="ind-markMissMoves" data-i18n="markMissMoves">Misses</label><input id="ind-markMissMoves" type="checkbox" data-flag="markMissMoves"></div>
         <div class="server-settings-row"><label for="ind-moveAsFilledSquares" data-i18n="moveAsFilledSquares">Use colored squares</label><input id="ind-moveAsFilledSquares" type="checkbox" data-flag="moveAsFilledSquares"></div>
+        <div class="server-settings-row"><label for="ind-autoConceal" data-i18n="autoConceal">Auto conceal (ms)</label><input id="ind-autoConceal" type="number" min="0" max="3600000" step="1" data-setting="autoConceal"></div>
+    </details>
+    <details class="engine-settings-section" id="engineSettingsSpeech">
+        <summary data-i18n="speechEnabled">Move TTS</summary>
+        <div class="server-settings-row"><label for="ind-speechEnabled" data-i18n="speechEnabled">Move TTS</label><input id="ind-speechEnabled" type="checkbox" data-flag="speechEnabled"></div>
+        <div class="server-settings-row"><label for="ind-speechVoice" data-i18n="speechVoice">Voice</label><select id="ind-speechVoice" data-text-setting="speechVoice"><option value="" data-i18n="speechAutomatic">Automatic (app language)</option></select></div>
+        <div class="server-settings-row"><label for="ind-speechRate" data-i18n="speechRate">TTS Speed (1 - 100)</label><input id="ind-speechRate" type="range" min="1" max="100" step="1" data-setting="speechRate"></div>
+        <p id="engineSpeechStatus" class="port-settings-hint" role="status" aria-live="polite"></p>
+        <div class="server-settings-actions"><button id="engineSpeechTest" class="acas-fancy-button" type="button" data-i18n="speechTest">Test voice</button></div>
     </details>
     <details class="engine-settings-section" id="engineSettingsWebhook">
         <summary>Discord <span data-i18n="webhookMessages">Messages</span></summary>
@@ -434,6 +491,9 @@
         <div class="server-settings-actions"><button id="engineSettingsTestWebhook" class="acas-fancy-button" type="button" data-i18n="webhookTest">Test message</button></div>
         <p id="engineSettingsWebhookStatus" class="port-settings-hint" role="status" aria-live="polite"></p>
     </details>
+    <h3 class="engine-settings-subtitle" data-i18n="engineOptions">Engine options</h3>
+    <p id="engineOptionsStatus" class="port-settings-hint" role="status" aria-live="polite"></p>
+    <div id="engineOptionsList" class="engine-options-list"></div>
     <h3 class="engine-settings-subtitle" data-i18n="shortcuts">Shortcuts</h3>
     <div class="server-settings-row">
         <span data-i18n="hideShortcut">Hide</span>
@@ -443,10 +503,9 @@
         <span data-i18n="restartShortcut">Restart</span>
         <button class="acas-fancy-button shortcut-key" type="button" data-shortcut="instanceRestart"></button>
     </div>
-    <h3 class="engine-settings-subtitle" data-i18n="engineOptions">Engine options</h3>
-    <p id="engineOptionsStatus" class="port-settings-hint" role="status" aria-live="polite"></p>
-    <div id="engineOptionsList" class="engine-options-list"></div>
     <div class="server-settings-actions">
+        <button id="engineSettingsImport" class="acas-fancy-button" type="button" disabled><i class="bi bi-upload" aria-hidden="true"></i> <span data-i18n="importEngineConfig">Upload</span></button>
+        <button id="engineSettingsExport" class="acas-fancy-button" type="button" disabled><i class="bi bi-download" aria-hidden="true"></i> <span data-i18n="exportEngineConfig">Backup</span></button>
         <button id="engineSettingsReset" class="acas-fancy-button" type="button" disabled><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> <span data-i18n="resetEngineSettings">Reset settings</span></button>
     </div>
 </div>
@@ -493,8 +552,8 @@
 <script src="./js/i18n.js"></script>
 <script src="./js/terms.js"></script>
 <script src="./js/utils.js"></script>
-<script src="./js/console.js"></script>
 <script src="./elementDeclarations.js"></script>
+<script src="./js/console.js"></script>
 <script src="./index.js"></script>
 <script src="./js/independence.js"></script>
 <script src="./js/background.js"></script>

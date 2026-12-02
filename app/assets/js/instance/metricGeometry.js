@@ -62,14 +62,19 @@ export function createMetricShapes({ fen, playerColor = 'w', variant = 'chess', 
     }
 
     function addText(squareFen, size, text, style, position) {
-        addedMetrics.push({
-            shapeType: 'text', shapeSquare: squareFen, shapeConfig: { size, text, style, position }
-        });
+        const pixelArt = { '\u{1f4a7}': 'drop', '\u{1fa78}': 'blood', '\u{1f525}': 'fire' }[text];
+        const shape = {
+            shapeType: 'text', shapeSquare: squareFen, shapeConfig: { size, text, style, position },
+            ...(pixelArt ? { pixelArt } : {})
+        };
+        addedMetrics.push(shape);
+        return shape;
     }
 
     function addTextWithBorder(squareFen, size, text, style, position) {
         addText(squareFen, size, text, style, position);
-        addText(squareFen, size + 0.35, text, 'opacity: 0.75; filter: sepia(2) brightness(4);', position);
+        const halo = addText(squareFen, size + 0.35, text, 'opacity: 0.75; filter: sepia(2) brightness(4);', position);
+        if(halo.pixelArt) halo.pixelArt = 'halo';
     }
 
     function renderDanger(piece, emoji) {
@@ -212,6 +217,7 @@ export function createMetricShapes({ fen, playerColor = 'w', variant = 'chess', 
                     const arrowheadShaftLength = 4;
                     addedMetrics.push({
                         shapeType: 'arrow',
+                        pixelArt: 'knight',
                         shapeSquare: [BoardAnal.indexToFen(piece.position), BoardAnal.indexToFen(target)],
                         shapeConfig: {
                             lineWidth: 13, arrowheadWidth, arrowheadHeight,

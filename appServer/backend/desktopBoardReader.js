@@ -33,9 +33,18 @@ export class DesktopBoardReader {
             this.send(client, 'screenBoardStatus', { active: Boolean(this.run), error: error.message });
             return;
         }
-        if(this.run) { this.run.exclusion = exclusion; return; }
-        if(this.pending) { this.pending.exclusion = exclusion; return; }
-        const pending = this.pending = { client, exclusion, controller: new AbortController() };
+        if(this.run) {
+            this.run.exclusion = exclusion;
+            if(message.rescan === true) this.rescan(client);
+            return;
+        }
+        if(this.pending) {
+            this.pending.exclusion = exclusion;
+            if(message.rescan === true) this.rescan(client);
+            return;
+        }
+        const pending = this.pending = { client, exclusion, revision: message.rescan === true ? 1 : 0,
+            controller: new AbortController() };
         void this.start(pending);
     }
 
@@ -49,7 +58,8 @@ export class DesktopBoardReader {
                     error: 'Desktop screen reading was not approved in the local server.' });
                 return;
             }
-            const run = this.run = { client: pending.client, id: randomUUID(), locked: false, exclusion: pending.exclusion };
+            const run = this.run = { client: pending.client, id: randomUUID(), revision: pending.revision,
+                locked: false, exclusion: pending.exclusion };
             this.onActive(true);
             this.pending = null;
             this.send(run.client, 'screenBoardStatus', { active: true, locked: false });
@@ -66,7 +76,11 @@ export class DesktopBoardReader {
     // Only the owning GUI may invalidate its board; this never starts a new session.
     rescan(client) {
         const previous = this.run;
-        if(!previous) return Boolean(this.pending && this.pending.client === client && !(client.readyState > 1));
+        if(!previous) {
+            if(!this.pending || this.pending.client !== client || client.readyState > 1) return false;
+            this.pending.revision++;
+            return true;
+        }
         if(previous.client !== client || client.readyState > 1) return false;
         clearTimeout(this.timer);
         const run = this.run = { client, id: previous.id, revision: (previous.revision || 0) + 1,

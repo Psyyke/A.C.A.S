@@ -37,6 +37,66 @@ test('two completed clicks on different variant-board squares clear only after t
     assert.equal(h.clears(), 1, 'repeated clicks in the same square deselect, rather than clear');
 });
 
+test('global chess shortcuts ignore focused app windows and held keys until release', async t => {
+    const h = harness(t);
+    let focused = true;
+    const sent = [];
+    h.input.shouldIgnoreShortcuts = () => focused;
+    h.input.keycodeForCode = code => ({ KeyQ: 1, KeyR: 2 })[code];
+    h.input.sendShortcut = (_client, type, message) => { if(type === 'screenShortcut') sent.push(message.action); };
+    h.input.configureShortcuts({ readyState: 1 }, { concealAssistance: 'KeyQ', instanceRestart: 'KeyR' });
+    await flush();
+    h.hook.emit('keydown', { keycode: 1 });
+    focused = false;
+    h.hook.emit('keydown', { keycode: 1 });
+    assert.deepEqual(sent, [], 'A key held while leaving the app must not become a shortcut');
+    h.hook.emit('keyup', { keycode: 1 });
+    h.hook.emit('keydown', { keycode: 1 });
+    assert.deepEqual(sent, ['concealAssistance']);
+    h.hook.emit('keyup', { keycode: 1 });
+    focused = true;
+    h.hook.emit('keydown', { keycode: 2 });
+    h.hook.emit('keyup', { keycode: 2 });
+    assert.deepEqual(sent, ['concealAssistance']);
+    focused = false;
+    h.hook.emit('keydown', { keycode: 2 });
+    assert.deepEqual(sent, ['concealAssistance', 'instanceRestart']);
+});
+
+test('focused concealment can reveal hidden drawings without enabling restart or held-key repeats', async t => {
+    const h = harness(t), client = { readyState: 1 }, sent = [];
+    let hidden = false;
+    h.input.shouldIgnoreShortcuts = () => true;
+    h.input.keycodeForCode = () => 1;
+    h.input.sendShortcut = (_client, type, message) => {
+        if(type !== 'screenShortcut') return;
+        sent.push(message.action);
+        if(message.action === 'concealAssistance') hidden = false;
+    };
+    const bindings = { concealAssistance: 'KeyQ', instanceRestart: 'KeyQ' };
+    h.input.configureShortcuts(client, bindings, {
+        allowWhileFocused: action => hidden && action === 'concealAssistance'
+    });
+    await flush();
+    h.hook.emit('keydown', { keycode: 1 });
+    assert.deepEqual(sent, []);
+    h.hook.emit('keyup', { keycode: 1 });
+    hidden = true;
+    h.hook.emit('keydown', { keycode: 1 });
+    assert.deepEqual(sent, ['concealAssistance']);
+    h.hook.emit('keydown', { keycode: 1 });
+    assert.deepEqual(sent, ['concealAssistance'], 'A held key must not hide drawings again');
+    h.hook.emit('keyup', { keycode: 1 });
+    h.input.shortcutTimes.clear();
+    h.hook.emit('keydown', { keycode: 1 });
+    assert.deepEqual(sent, ['concealAssistance'], 'Visible drawings keep the focused-app protection');
+    h.hook.emit('keyup', { keycode: 1 });
+    hidden = true;
+    h.input.configureShortcuts(client, bindings);
+    h.hook.emit('keydown', { keycode: 1 });
+    assert.deepEqual(sent, ['concealAssistance'], 'Reconfiguration without the exception must restore the default protection');
+});
+
 test('dragging between squares clears on release, not mouse-down or small same-square jitter', async t => {
     const h = harness(t);
     h.input.sync();

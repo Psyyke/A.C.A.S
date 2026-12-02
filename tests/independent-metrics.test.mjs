@@ -15,8 +15,35 @@ const input = settings => ({ fen, playerColor: 'w', variant: 'chess', squareSize
 const generate = settings => createMetricShapes(input(settings));
 const asOverlay = shapes => shapes.map((shape, id) => ({
     id, type: shape.shapeType, positions: shape.shapeSquare, config: shape.shapeConfig,
-    display: '', animations: [], persist: true
+    display: '', animations: [], persist: true, ...(shape.pixelArt ? { pixelArt: shape.pixelArt } : {})
 }));
+
+test('pixel art hints survive GUI visual commands, capture publishing and native validation', async () => {
+    const globals = await readFile(path.resolve('app', 'assets', 'js', 'globals.js'), 'utf8');
+    const make = new Function(globals.slice(globals.indexOf('function CREATE_BOARD_DRAWER_MOVE_OBJ('),
+        globals.indexOf('function FORMAT_MOVE_OBJ_TO_EXTERNAL_SITE(')) + '\nreturn CREATE_BOARD_DRAWER_MOVE_OBJ;')();
+    const source = await readFile(path.resolve('app', 'assets', 'js', 'screenBoard', 'overlay.js'), 'utf8');
+    const sent = [];
+    const CaptureOverlay = new Function('sendScreenOverlay', 'clearScreenOverlay',
+        source.replace(/^import .*[\r\n]+/, '').replace('export class CaptureOverlay', 'class CaptureOverlay')
+        + '\nreturn CaptureOverlay;')(snapshot => sent.push(snapshot), () => {});
+    const position = '4k3/8/8/3r4/3Q4/8/8/4K3 w - - 0 1';
+    const descriptors = [...createMetricShapes({
+        ...input({ renderPiecePlayerCapture: true, renderPieceEnemyCapture: true, renderSquareContested: true }), fen: position
+    }), ...generate({ renderKnightVision: true })];
+    const overlay = new CaptureOverlay({
+        id: 'pixel-capture', dims: '8x8', state: [null, null, null, 'w', 'w', position]
+    });
+    overlay.update({ browser: 'capture', readerId: 'pixel-test', innerWidth: 640, innerHeight: 640,
+        rect: { left: 0, top: 0, width: 640, height: 640 } });
+    overlay.render(descriptors.map(shape => make(null, shape, 'default', 'metric').data));
+    await new Promise(resolve => setImmediate(resolve));
+    const safe = normalizeOverlay(sent.at(-1));
+    assert.deepEqual(safe.shapes.map(shape => shape.pixelArt).filter(Boolean).sort(),
+        descriptors.map(shape => shape.pixelArt).filter(Boolean).sort());
+    assert.deepEqual([...new Set(safe.shapes.map(shape => shape.pixelArt).filter(Boolean))].sort(),
+        ['blood', 'drop', 'fire', 'halo', 'knight']);
+});
 
 test('all square settings and dots use the shared geometry and overlay protocol', () => {
     for(const [setting, color] of [
@@ -85,6 +112,8 @@ test('all normal shape descriptors are accepted by the overlay for smooth and di
         });
         assert.equal(overlay.shapes.length, shapes.length);
         assert.ok(overlay.shapes.every(shape => shape.persist));
+        assert.ok(overlay.shapes.some(shape => shape.pixelArt === 'knight'));
+        assert.deepEqual(overlay.shapes.map(shape => shape.pixelArt), shapes.map(shape => shape.pixelArt));
     }
 });
 
@@ -171,6 +200,79 @@ test('closing during lazy startup releases its eventual hidden renderer without 
     await tick();
     assert.equal(requests, 0);
     assert.ok(closes >= 1);
+});
+
+test('confirmed updates retain complete metrics across slow partial results and rapid moves', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const h = harness();
+    t.after(() => h.metrics.close());
+    const settings = { renderSquarePlayer: true };
+    const first = h.metrics.update(input(settings), h.publish);
+    await tick();
+    h.hooks.onMessage({ revision: h.requests[0].revision, shapes: ['old vision'], done: true });
+    await first;
+    h.metrics.clear({ retain: true });
+    const next = { ...input(settings), fen: fen.replace(' w ', ' b ') };
+    const second = h.metrics.update(next, h.publish);
+    await tick();
+    const revision = h.requests[1].revision;
+    h.hooks.onMessage({ revision, shapes: ['partial attack map'], done: false });
+    t.mock.timers.tick(2500);
+    assert.deepEqual(h.events.at(-1), ['old vision']);
+    h.metrics.update(next, h.publish);
+    h.metrics.clear({ retain: true });
+    await second;
+    const third = h.metrics.update(input(settings), h.publish);
+    await tick();
+    t.mock.timers.tick(1);
+    assert.deepEqual(h.events.at(-1), ['old vision']);
+    h.hooks.onMessage({ revision, shapes: ['stale'], done: true });
+    assert.deepEqual(h.events.at(-1), ['old vision']);
+    h.hooks.onMessage({ revision: h.requests[2].revision, shapes: ['fresh vision'], done: true });
+    assert.deepEqual(await third, ['fresh vision']);
+});
+
+test('unconfirmed metrics expire after two seconds, without extending on repeated pauses', t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const h = harness();
+    t.after(() => h.metrics.close());
+    h.metrics.onShapes = h.publish;
+    h.metrics.publish(['old vision']);
+    h.metrics.clear({ retain: true });
+    t.mock.timers.tick(1999);
+    assert.deepEqual(h.events.at(-1), ['old vision']);
+    h.metrics.clear({ retain: true });
+    t.mock.timers.tick(1);
+    assert.deepEqual(h.events.at(-1), []);
+});
+
+test('fresh metrics replace retained layers immediately and explicit clearing never waits', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const h = harness();
+    t.after(() => h.metrics.close());
+    const settings = { renderSquarePlayer: true };
+    const first = h.metrics.update(input(settings), h.publish);
+    await tick();
+    h.hooks.onMessage({ revision: h.requests[0].revision, shapes: ['old'], done: true });
+    await first;
+    h.metrics.clear({ retain: true });
+    const second = h.metrics.update({ ...input(settings), squareSize: 50 }, h.publish);
+    await tick();
+    t.mock.timers.tick(100);
+    h.hooks.onMessage({ revision: h.requests[1].revision, shapes: ['new'], done: true });
+    assert.deepEqual(await second, ['new']);
+    t.mock.timers.tick(1900);
+    assert.deepEqual(h.events.at(-1), ['new']);
+    h.metrics.clear({ retain: true });
+    const empty = h.metrics.update(input(settings), h.publish);
+    await tick();
+    h.hooks.onMessage({ revision: h.requests[2].revision, shapes: [], done: true });
+    assert.deepEqual(await empty, []);
+    assert.deepEqual(h.events.at(-1), []);
+    h.metrics.publish(['visible']);
+    h.metrics.clear({ retain: true });
+    h.metrics.clear();
+    assert.deepEqual(h.events.at(-1), []);
 });
 
 test('current failures are reported and rejected, while already-published attack maps remain available', async () => {
