@@ -537,9 +537,19 @@ header {
     position: sticky;
     top: 0;
     z-index: 30;
+    transition: padding 0.2s ease, border-bottom-width 0.2s ease;
 }
 header.is-stuck {
     border-radius: 0;
+}
+@media (min-width: 769px) {
+    header.is-stuck {
+        padding: 5px 20px;
+        border-bottom-width: 2px;
+    }
+    header.is-stuck a {
+        font-size: 18px;
+    }
 }
 /* Main page, mobile only: hide the header until the page is scrolled, with no JS. Browsers without scroll-driven animations keep it visible. */
 @supports (animation-timeline: scroll()) {
@@ -718,6 +728,7 @@ header a {
     border: 2px solid #213a43;
     border-bottom-width: 5px;
     text-decoration: none;
+    transition: font-size 0.2s ease;
 }
 .bordered {
     border: 2px solid #213a43;
@@ -1598,12 +1609,12 @@ ul {
         background-size: 61.2px 61.2px;
         background-position: 0 0, 30.6px 30.6px;
         visibility: hidden;
-        transition: grid-template-rows 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.18s;
+        transition: grid-template-rows 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.18s, top 0.2s ease;
     }
     .mobile-nav.is-open {
         grid-template-rows: 1fr;
         visibility: visible;
-        transition: grid-template-rows 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: grid-template-rows 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.2s ease;
     }
     .mobile-nav-clip {
         min-height: 0;
@@ -1680,10 +1691,18 @@ ul {
     }
 }
 @media (prefers-reduced-motion: reduce) {
+    header,
+    header a,
     .nav-burger,
     .nav-burger span,
     .mobile-nav {
         transition: none !important;
+    }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+    header.is-stuck + .mobile-nav {
+        top: 84px;
+        max-height: calc(100vh - 84px);
     }
 }
 @media (max-width: 920px) {

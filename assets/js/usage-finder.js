@@ -427,6 +427,8 @@
         root.style.setProperty("--usage-offset", `${headerH + bar.offsetHeight + 12}px`);
     };
     measure();
+    const headerObserver = new ResizeObserver(measure);
+    headerObserver.observe(header, { box: "border-box" });
     window.addEventListener("resize", measure);
 
     let lastKey = "";
