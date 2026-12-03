@@ -2,6 +2,21 @@
 
 ## Screenshare
 
+`$env:SCREEN_BOARD_ARTWORK_DIR='C:\path\to\pieces'` enables
+`node --test tests\screen-board-artwork.test.mjs`. Supply your own twelve PNGs
+named `wk.png` through `bp.png`. Nothing is downloaded or bundled.
+This long check measures every piece cold and after learning a real starting
+board, across checker colors, highlights, sizes and one-pixel or fractional
+shifts. It also checks complete positions through the shared browser reader and
+the appServer renderer, including quiet frames. It reports raw classification
+limits separately from confirmed positions and fails on an incorrect published
+position, a missed aligned board or a held position that does not recover within
+500ms once the artwork settles back into place.
+It also follows 11,000 legal moves through both readers while the artwork stays
+shifted. Every move must retain the exact FEN and history within 300ms, without
+waiting for the shift to disappear. Small synthetic checks separately ensure
+that this tolerance cannot freeze a capture, color swap or different glyph.
+
 `node --test tests\screen-board-game.test.mjs tests\screen-board-browser.test.mjs tests\engine-position.test.mjs tests\screen-overlay.test.mjs tests\screen-overlay-input.test.mjs tests\screen-overlay-connection.test.mjs`
 checks settled mid-game joins, promoted material, flipped boards, partial PGN
 replay, the live GUI's capture worker and Ghost Script drawing payloads.
@@ -32,6 +47,9 @@ Pixel-read counters verify cropped monitoring and a full-frame fallback from the
 same frozen frame. Recognition checks cover briefly ignoring isolated impossible
 color/type changes without blocking persistent diagram edits, recognizing a last-move
 highlight pair, and withholding unproven castling rights on a midgame join.
+Classifier checks verify that disputed piece colors get within-square alignment
+votes, clear colors skip that extra work and inconclusive votes cannot reverse
+an existing reading.
 The browser suite starts from a still middlegame image and follows commentary
 seeks and rewinds at two position changes per second, then checks the partial PGN.
 Every board seen during those seeks must get a suggestion even without turn

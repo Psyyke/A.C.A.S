@@ -9,6 +9,245 @@ const i18n = readFileSync(new URL('../appServer/ui/js/i18n.js', import.meta.url)
 const css = readFileSync(new URL('../appServer/ui/css/main.css', import.meta.url), 'utf8');
 const key = 'acas-server-log-compact-time';
 
+async function consoleAppearanceFixture(t, saved = {}) {
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    t.after(() => new Promise(resolve => server.close(resolve)));
+    const browser = await chromium.launch({ headless: true });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+    const errors = [], warnings = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if(message.type() === 'warning') warnings.push(message.text()); });
+    const html = readFileSync(new URL('../appServer/ui/index.html', import.meta.url), 'utf8')
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+    await page.route(`${url}/appServer/ui/index.html`, route => route.fulfill({ contentType: 'text/html', body: html }));
+    const load = async seed => {
+        await page.goto(`${url}/appServer/ui/index.html`);
+        if(seed) await page.evaluate(values => {
+            Object.entries(values).forEach(([key, value]) => localStorage.setItem(key, value));
+        }, seed);
+        await page.addScriptTag({ url: `${url}/appServer/ui/js/i18n.js` });
+        await page.evaluate(() => window.serverI18n.ready);
+        await page.evaluate(() => {
+            window.consolesContainer = document.getElementById('consoles-container');
+            window.savedEngines = [];
+        });
+        await page.addScriptTag({ url: `${url}/appServer/ui/js/console.js` });
+        await page.evaluate(() => {
+            window.consoleTestId = { engineId: 'e', profileName: 'p', identifierKey: 'appearance' };
+            addConsoleView(consoleTestId);
+            appendConsoleLogs(['engine', 'user', 'error', 'info', 'system', 'savedConfig', 'defaultStartCommand']
+                .map(type => ({ type, text: type, timestamp: 10000 })), consoleTestId);
+            document.getElementById('portSettingsDialog').showModal();
+        });
+    };
+    await load(saved);
+    return { page, load, errors, warnings };
+}
+
+test('console appearance controls match engine swatches, update all logs and survive restart', async t => {
+    const { page, load, errors, warnings } = await consoleAppearanceFixture(t);
+    const section = page.locator('#consoleAppearanceSettings');
+    assert.equal(await section.isVisible(), true, 'available outside Independence mode');
+    const inputWidths = await section.locator('.server-settings-row').evaluateAll(rows =>
+        rows.map(row => row.querySelector('input, select').getBoundingClientRect().width));
+    assert.ok(inputWidths.every((width, index) => index === 0 || width >= inputWidths[index - 1]),
+        `controls run from narrowest to widest: ${inputWidths}`);
+    assert.deepEqual(await section.evaluate(element => ({
+        before: element.previousElementSibling.id,
+        after: element.nextElementSibling.querySelector('button').id,
+        divider: getComputedStyle(element).borderBottom
+    })), { before: 'boardRenderingSettings', after: 'serverBackgroundPick', divider: '1px solid rgba(255, 255, 255, 0.1)' });
+    const swatches = section.locator('input[type="color"]');
+    assert.equal(await swatches.count(), 8);
+    const controls = await swatches.evaluateAll(inputs => inputs.map(input => ({
+        width: getComputedStyle(input).width, height: getComputedStyle(input).height,
+        border: getComputedStyle(input).border, padding: getComputedStyle(input).padding
+    })));
+    const engineStyle = await page.locator('#engineSettingsColor-best').evaluate(input => ({
+        width: getComputedStyle(input).width, height: getComputedStyle(input).height,
+        border: getComputedStyle(input).border, padding: getComputedStyle(input).padding
+    }));
+    controls.forEach(style => assert.deepEqual(style, engineStyle));
+    const checkbox = await page.locator('#server-independence').evaluate(input => ({
+        width: getComputedStyle(input).width, height: getComputedStyle(input).height
+    }));
+    assert.deepEqual({ width: controls[0].width, height: controls[0].height }, checkbox);
+    const swatch = swatches.first();
+    const border = () => swatch.evaluate(element => getComputedStyle(element).borderColor);
+    const normalBorder = await border();
+    await section.locator('label[for="serverLogColor-engine"]').hover();
+    await page.waitForTimeout(150);
+    assert.equal(await border(), normalBorder, 'hovering the title must not activate its swatch');
+    await swatch.hover();
+    await page.waitForTimeout(150);
+    assert.notEqual(await border(), normalBorder);
+
+    assert.deepEqual(await page.locator('.log').evaluate(element => ({
+        size: getComputedStyle(element).fontSize, weight: getComputedStyle(element).fontWeight
+    })), { size: '14px', weight: '400' });
+    const palette = await swatches.evaluateAll(inputs => inputs.map((input, index) => {
+        const value = `#${(index + 1).toString(16).repeat(6)}`;
+        input.value = value;
+        input.dispatchEvent(new Event('input'));
+        return { key: input.dataset.logColor, value, rgb: `rgb(${(index + 1) * 17}, ${(index + 1) * 17}, ${(index + 1) * 17})` };
+    }));
+    const checkPalette = async () => {
+        for(const { key, rgb } of palette) {
+            const selector = key === 'timestamp' ? '.timestamp' : `.type-${key} .msg-body`;
+            const colors = await page.locator(selector).evaluateAll(elements => elements.map(element => getComputedStyle(element).color));
+            assert.ok(colors.length > 0);
+            assert.ok(colors.every(color => color === rgb), key);
+        }
+    };
+    await checkPalette();
+    await page.evaluate(() => {
+        const future = { ...consoleTestId, identifierKey: 'future' };
+        addConsoleView(future);
+        appendConsoleLogs(['engine', 'user', 'error', 'info', 'system', 'savedConfig', 'defaultStartCommand']
+            .map(type => ({ type, text: type, timestamp: 10000 })), future);
+        appendConsoleLogs(Array.from({ length: 100 }, (_, i) => ({
+            timestamp: 10000, type: 'engine', text: `line ${i}`
+        })), consoleTestId);
+        const log = document.querySelector('[data-console-key="appearance"] .log');
+        log.scrollTop = log.scrollHeight;
+    });
+    await checkPalette();
+    await page.locator('#serverLogFontSize').evaluate(input => {
+        input.value = '20'; input.dispatchEvent(new Event('input'));
+    });
+    await page.locator('#serverLogFontWeight').selectOption('700');
+    const logState = () => page.locator('.log').evaluateAll(logs => logs.map(log => ({
+        size: getComputedStyle(log).fontSize, weight: getComputedStyle(log).fontWeight
+    })));
+    assert.deepEqual(await logState(), [{ size: '20px', weight: '700' }, { size: '20px', weight: '700' }]);
+    const scroll = await page.locator('[data-console-key="appearance"] .log').evaluate(log => ({
+        height: log.clientHeight, content: log.scrollHeight, top: log.scrollTop
+    }));
+    assert.ok(scroll.height > 0 && scroll.content > scroll.height && scroll.content - scroll.height - scroll.top <= 1,
+        `font changes preserve bottom anchoring: ${JSON.stringify(scroll)}`);
+    await page.evaluate(() => document.documentElement.style.setProperty('--server-font-scale', '1.5'));
+    assert.equal((await logState())[0].size, '30px', 'console size still follows global text scaling');
+    await page.evaluate(() => document.documentElement.style.removeProperty('--server-font-scale'));
+    await page.locator('.log').first().evaluate(log => log.dispatchEvent(new WheelEvent('wheel', {
+        deltaY: -120, ctrlKey: true, cancelable: true
+    })));
+    assert.equal(await page.locator('#serverLogFontSize').inputValue(), '21', 'Ctrl-scroll synchronizes Settings');
+    assert.equal(await page.evaluate(() => localStorage.getItem('acas-server-log-font-size')), '21');
+
+    const translations = await page.evaluate(async () => {
+        const result = [];
+        for(const option of document.querySelector('#server-language').options) {
+            await window.serverI18n.setLanguage(option.value);
+            result.push([...document.querySelectorAll('#consoleAppearanceSettings label[data-i18n]')]
+                .map(label => label.textContent));
+        }
+        await window.serverI18n.setLanguage('en');
+        return result;
+    });
+    assert.equal(translations.length, 42);
+    translations.forEach(labels => {
+        assert.equal(labels.length, 11);
+        assert.ok(labels.every(label => label && !label.startsWith('console')));
+    });
+    assert.ok(translations.slice(1).every(labels => labels[0] !== translations[0][0]));
+    await load();
+    assert.equal(await page.locator('#serverLogFontSize').inputValue(), '21');
+    assert.equal(await page.locator('#serverLogFontWeight').inputValue(), '700');
+    for(const { key, value } of palette)
+        assert.equal(await page.locator(`[data-log-color="${key}"]`).inputValue(), value);
+    await checkPalette();
+    assert.deepEqual(await logState(), [{ size: '21px', weight: '700' }]);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(warnings.filter(message => !message.startsWith('A preload for ')), []);
+});
+
+test('console appearance rejects invalid saved values and reports storage failures', async t => {
+    const sizeKey = 'acas-server-log-font-size', appearanceKey = 'acas-server-console-appearance';
+    const { page, load, errors, warnings } = await consoleAppearanceFixture(t, { [sizeKey]: '19' });
+    assert.equal(await page.locator('#serverLogFontSize').inputValue(), '19', 'existing Ctrl-scroll preference is kept');
+    for(const [size, appearance] of [
+        ['NaN', 'not json'],
+        ['25', JSON.stringify({ weight: 9000, colors: {} })],
+        ['9', JSON.stringify({ weight: 700, colors: { engine: 'url(https://example.invalid)' } })]
+    ]) {
+        const before = warnings.length;
+        await load({ [sizeKey]: size, [appearanceKey]: appearance });
+        assert.equal(await page.locator('#serverLogFontSize').inputValue(), '14');
+        assert.equal(await page.locator('#serverLogFontWeight').inputValue(), '400');
+        assert.equal(await page.locator('[data-log-color="engine"]').inputValue(), '#4fc3f7');
+        assert.equal(warnings.slice(before).filter(message => message.startsWith('Could not restore console ')).length, 2,
+            `invalid stored preferences are reported: ${warnings.slice(before).join('\n')}`);
+    }
+    const before = warnings.length;
+    await page.evaluate(() => {
+        Storage.prototype.setItem = () => { throw new DOMException('Storage denied', 'SecurityError'); };
+        const color = document.querySelector('[data-log-color="engine"]');
+        color.value = '#123456'; color.dispatchEvent(new Event('input'));
+        const size = document.getElementById('serverLogFontSize');
+        size.value = '18'; size.dispatchEvent(new Event('input'));
+    });
+    assert.equal(await page.locator('.type-engine').evaluate(element => getComputedStyle(element).color), 'rgb(18, 52, 86)');
+    assert.equal(await page.locator('.log').evaluate(element => getComputedStyle(element).fontSize), '18px');
+    assert.ok(warnings.slice(before).some(message => message.startsWith('Could not save console appearance:')));
+    assert.ok(warnings.slice(before).some(message => message.startsWith('Could not save console font size:')));
+    assert.deepEqual(errors, []);
+});
+
+test('console font choices apply loaded fonts, preserve scrolling and restore compatible preferences', async t => {
+    const { page, load, errors, warnings } = await consoleAppearanceFixture(t);
+    const select = page.locator('#serverLogFontFamily');
+    assert.equal(await select.inputValue(), 'default');
+    await page.evaluate(() => {
+        setLogWrapMode('wrap');
+        appendConsoleLogs(Array.from({ length: 100 }, (_, i) => ({
+            timestamp: 10000, type: 'engine', text: `line ${i} ${'a long console message '.repeat(15)}`
+        })), consoleTestId);
+        const log = document.querySelector('.log');
+        log.scrollTop = log.scrollHeight;
+    });
+    await select.selectOption('Mona Sans');
+    await page.waitForFunction(() => !document.getElementById('serverLogFontFamily').disabled);
+    assert.ok(await page.evaluate(() => [...document.fonts]
+        .some(face => face.family === 'Mona Sans' && face.status === 'loaded')), 'load the chosen bundled font before applying it');
+    const families = () => page.locator('.log, .log .msg-body, .log .timestamp')
+        .evaluateAll(elements => elements.map(element => getComputedStyle(element).fontFamily));
+    assert.ok((await families()).every(family => family.startsWith('"Mona Sans"')));
+    const scroll = await page.locator('.log').evaluate(log => ({
+        height: log.clientHeight, content: log.scrollHeight, top: log.scrollTop
+    }));
+    assert.ok(scroll.height > 0 && scroll.content > scroll.height && scroll.content - scroll.height - scroll.top <= 1,
+        `font-family changes preserve bottom anchoring: ${JSON.stringify(scroll)}`);
+    await page.evaluate(() => addConsoleView({ ...consoleTestId, identifierKey: 'future' }));
+    assert.ok((await families()).every(family => family.startsWith('"Mona Sans"')), 'new panes inherit the font');
+    await page.locator('#serverLogFontWeight').selectOption('700');
+    await page.locator('[data-log-color="engine"]').evaluate(input => {
+        input.value = '#123456'; input.dispatchEvent(new Event('input'));
+    });
+    await load();
+    assert.equal(await select.inputValue(), 'Mona Sans');
+    assert.ok((await families()).every(family => family.startsWith('"Mona Sans"')));
+
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('acas-server-console-appearance')));
+    delete saved.font;
+    await load({ 'acas-server-console-appearance': JSON.stringify(saved) });
+    assert.equal(await select.inputValue(), 'default', 'older preferences without a family keep the original font');
+    assert.equal(await page.locator('#serverLogFontWeight').inputValue(), '700');
+    assert.equal(await page.locator('[data-log-color="engine"]').inputValue(), '#123456');
+    const before = warnings.length;
+    await load({ 'acas-server-console-appearance': JSON.stringify({ ...saved, font: 'url(https://example.invalid)' }) });
+    assert.equal(await select.inputValue(), 'default');
+    assert.equal(await page.locator('#serverLogFontWeight').inputValue(), '700', 'invalid fonts do not discard other preferences');
+    assert.equal(await page.locator('[data-log-color="engine"]').inputValue(), '#123456');
+    assert.ok(warnings.slice(before).some(message => message.startsWith('Could not restore console font:')));
+    await page.evaluate(() => { document.fonts.load = async () => { throw new Error('Font unavailable'); }; });
+    await select.selectOption('Rubik');
+    await page.waitForFunction(() => !document.getElementById('serverLogFontFamily').disabled);
+    assert.equal(await select.inputValue(), 'default', 'failed font loads keep the previous font');
+    assert.ok(warnings.some(message => message.startsWith('Could not load console font:')));
+    assert.deepEqual(errors, []);
+});
+
 test('log-only toggle keeps the normal toolbar border in either mode', async () => {
     const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
     const browser = await chromium.launch({ headless: true });

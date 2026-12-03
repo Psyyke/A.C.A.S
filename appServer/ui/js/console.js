@@ -8,6 +8,34 @@ const LOG_TIME_STORAGE_KEY = 'acas-server-log-compact-time';
 const DEFAULT_LOG_FONT_SIZE = 14;
 const MIN_LOG_FONT_SIZE = 10;
 const MAX_LOG_FONT_SIZE = 24;
+const LOG_APPEARANCE_STORAGE_KEY = 'acas-server-console-appearance';
+const logFontFamilies = new Map([
+    ['default', "'Cascadia Code', Consolas, monospace"],
+    ['monospace', 'monospace'], ['sans-serif', 'sans-serif'], ['serif', 'serif'],
+    ...['IBM Plex Sans', 'Mona Sans', 'Rubik', 'Whisper'].map(name => [name, `"${name}", monospace`])
+]);
+const systemLogFonts = ['Arial', 'Cascadia Code', 'Cascadia Mono', 'Consolas', 'Courier New',
+    'DejaVu Sans Mono', 'Fira Code', 'Georgia', 'Hack', 'Inconsolata', 'Iosevka', 'JetBrains Mono',
+    'Liberation Mono', 'Lucida Console', 'Menlo', 'Monaco', 'Noto Sans Mono', 'Roboto Mono',
+    'Segoe UI', 'Source Code Pro', 'Tahoma', 'Times New Roman', 'Ubuntu Mono', 'Verdana'];
+const logFontProbe = document.createElement('canvas').getContext('2d');
+if(logFontProbe) {
+    const sample = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const baselines = ['monospace', 'sans-serif', 'serif'].map(family => {
+        logFontProbe.font = `72px ${family}`;
+        return { family, width: logFontProbe.measureText(sample).width };
+    });
+    systemLogFonts.forEach(name => {
+        if(baselines.some(({ family, width }) => {
+            logFontProbe.font = `72px "${name}", ${family}`;
+            return logFontProbe.measureText(sample).width !== width;
+        })) logFontFamilies.set(name, `"${name}", monospace`);
+    });
+} else console.warn('Could not detect installed console fonts: canvas text measurement is unavailable.');
+let logFontFamily = 'default';
+const logColors = { engine: '#4fc3f7', user: '#aed581', error: '#f44336', info: '#ffd54f',
+    system: '#9b9b9b', savedConfig: '#977bff', defaultStartCommand: '#535353', timestamp: '#858585' };
+let logFontWeight = 400;
 const LOG_TIME_MODES = ['full', 'compact', 'seconds', 'none'];
 const LOG_WRAP_MODES = ['wrap', 'overflow', 'aligned'];
 const UCI_COLUMNS = ['depth', 'seldepth', 'multipv', 'score', 'wdl', 'time', 'nodes', 'nps',
@@ -25,10 +53,14 @@ let logWrapMode = 'aligned';
 let logTimeMode = 'full';
 
 try {
-    const storedSize = Number(localStorage.getItem(LOG_FONT_STORAGE_KEY));
-    if(Number.isFinite(storedSize) && storedSize >= MIN_LOG_FONT_SIZE && storedSize <= MAX_LOG_FONT_SIZE)
+    const stored = localStorage.getItem(LOG_FONT_STORAGE_KEY);
+    if(stored !== null) {
+        const storedSize = Number(stored);
+        if(!Number.isFinite(storedSize) || storedSize < MIN_LOG_FONT_SIZE || storedSize > MAX_LOG_FONT_SIZE)
+            throw new RangeError('Invalid console font size preference.');
         logFontSize = Math.round(storedSize);
-} catch { /* Font resizing still works when storage is unavailable. */ }
+    }
+} catch(error) { console.warn('Could not restore console font size:', error); }
 
 try {
     const storedWrapMode = localStorage.getItem(LOG_WRAP_STORAGE_KEY);
@@ -44,6 +76,92 @@ try {
 } catch { /* Timestamp toggling still works when storage is unavailable. */ }
 
 document.documentElement.style.setProperty('--log-font-size', `${logFontSize}px`);
+const logFontSizeInput = document.getElementById('serverLogFontSize');
+const logFontWeightInput = document.getElementById('serverLogFontWeight');
+const logFontFamilyInput = document.getElementById('serverLogFontFamily');
+try {
+    const saved = JSON.parse(localStorage.getItem(LOG_APPEARANCE_STORAGE_KEY) || 'null');
+    if(saved !== null) {
+        if(typeof saved !== 'object' || Array.isArray(saved) || !Number.isInteger(saved.weight)
+            || saved.weight < 100 || saved.weight > 900 || saved.weight % 100 !== 0
+            || !saved.colors || typeof saved.colors !== 'object' || Array.isArray(saved.colors)
+            || !Object.keys(logColors).every(key => typeof saved.colors[key] === 'string'
+                && /^#[0-9a-f]{6}$/i.test(saved.colors[key])))
+            throw new TypeError('Invalid console appearance preference.');
+        logFontWeight = saved.weight;
+        Object.keys(logColors).forEach(key => { logColors[key] = saved.colors[key]; });
+        if(saved.font !== undefined) {
+            if(logFontFamilies.has(saved.font)) logFontFamily = saved.font;
+            else console.warn('Could not restore console font: the saved family is unavailable or invalid.');
+        }
+    }
+} catch(error) { console.warn('Could not restore console appearance:', error); }
+
+function saveLogAppearance() {
+    try { localStorage.setItem(LOG_APPEARANCE_STORAGE_KEY,
+        JSON.stringify({ font: logFontFamily, weight: logFontWeight, colors: logColors })); }
+    catch(error) { console.warn('Could not save console appearance:', error); }
+}
+
+function updateLogFontSizeControl() {
+    if(!logFontSizeInput) return;
+    logFontSizeInput.value = String(logFontSize);
+    logFontSizeInput.title = `${logFontSize}px`;
+    logFontSizeInput.style.setProperty('--fill', `${(logFontSize - MIN_LOG_FONT_SIZE) / (MAX_LOG_FONT_SIZE - MIN_LOG_FONT_SIZE) * 100}%`);
+}
+updateLogFontSizeControl();
+logFontSizeInput?.addEventListener('input', () => setLogFontSize(logFontSizeInput.valueAsNumber));
+document.documentElement.style.setProperty('--log-font-family', logFontFamilies.get(logFontFamily));
+if(logFontFamilyInput) {
+    [...logFontFamilies.keys()].filter(name => name !== 'default').sort().forEach(name => {
+        logFontFamilyInput.add(new Option(name, name));
+    });
+    logFontFamilyInput.value = logFontFamily;
+    logFontFamilyInput.addEventListener('change', async () => {
+        const family = logFontFamilyInput.value;
+        if(!logFontFamilies.has(family)) throw new RangeError('Invalid console font family.');
+        logFontFamilyInput.disabled = true;
+        try {
+            await document.fonts.load(`${logFontSize}px ${logFontFamilies.get(family)}`);
+            updateLogTypography(() => {
+                logFontFamily = family;
+                document.documentElement.style.setProperty('--log-font-family', logFontFamilies.get(family));
+            });
+            saveLogAppearance();
+        } catch(error) {
+            logFontFamilyInput.value = logFontFamily;
+            console.warn('Could not load console font:', error);
+        } finally {
+            logFontFamilyInput.disabled = false;
+        }
+    });
+}
+document.documentElement.style.setProperty('--log-font-weight', String(logFontWeight));
+if(logFontWeightInput) {
+    logFontWeightInput.value = String(logFontWeight);
+    logFontWeightInput.addEventListener('change', () => {
+        const weight = Number(logFontWeightInput.value);
+        if(!Number.isInteger(weight) || weight < 100 || weight > 900 || weight % 100 !== 0)
+            throw new RangeError('Invalid console font weight.');
+        updateLogTypography(() => {
+            logFontWeight = weight;
+            document.documentElement.style.setProperty('--log-font-weight', String(weight));
+        });
+        saveLogAppearance();
+    });
+}
+Object.entries(logColors).forEach(([key, color]) => {
+    document.documentElement.style.setProperty(`--log-color-${key}`, color);
+    const input = document.querySelector(`[data-log-color="${key}"]`);
+    if(!input) return;
+    input.value = color;
+    input.addEventListener('input', () => {
+        if(!/^#[0-9a-f]{6}$/i.test(input.value)) throw new TypeError('Invalid console text color.');
+        logColors[key] = input.value;
+        document.documentElement.style.setProperty(`--log-color-${key}`, input.value);
+        saveLogAppearance();
+    });
+});
 
 try {
     if(localStorage.getItem(CONSOLE_LAYOUT_STORAGE_KEY) === 'vertical') consoleLayout = 'vertical';
@@ -151,21 +269,30 @@ document.getElementById('consoleLayoutToggle')?.addEventListener('click', () =>
     setConsoleLayout(consoleLayout === 'vertical' ? 'horizontal' : 'vertical'));
 setConsoleLayout(consoleLayout, false);
 
-function setLogFontSize(size) {
-    const nextSize = Math.max(MIN_LOG_FONT_SIZE, Math.min(MAX_LOG_FONT_SIZE, size));
-    if(nextSize === logFontSize) return;
+function updateLogTypography(update) {
     const scrollPositions = [...CONSOLE_OBJS.values()].map(({ logDiv }) => ({
         logDiv,
         atBottom: logDiv.scrollHeight - logDiv.clientHeight <= logDiv.scrollTop + 60,
         ratio: logDiv.scrollTop / Math.max(1, logDiv.scrollHeight - logDiv.clientHeight)
     }));
 
-    logFontSize = nextSize;
-    document.documentElement.style.setProperty('--log-font-size', `${logFontSize}px`);
+    update();
     scrollPositions.forEach(({ logDiv, atBottom, ratio }) => {
         logDiv.scrollTop = atBottom ? logDiv.scrollHeight : ratio * (logDiv.scrollHeight - logDiv.clientHeight);
     });
-    try { localStorage.setItem(LOG_FONT_STORAGE_KEY, String(logFontSize)); } catch { /* Optional preference. */ }
+}
+
+function setLogFontSize(size) {
+    if(!Number.isInteger(size)) throw new RangeError('Invalid console font size.');
+    const nextSize = Math.max(MIN_LOG_FONT_SIZE, Math.min(MAX_LOG_FONT_SIZE, size));
+    if(nextSize === logFontSize) return;
+    updateLogTypography(() => {
+        logFontSize = nextSize;
+        document.documentElement.style.setProperty('--log-font-size', `${logFontSize}px`);
+        updateLogFontSizeControl();
+    });
+    try { localStorage.setItem(LOG_FONT_STORAGE_KEY, String(logFontSize)); }
+    catch(error) { console.warn('Could not save console font size:', error); }
 }
 
 function setLogWrapMode(mode) {
@@ -407,6 +534,10 @@ function addConsoleView(identifierObj) {
             <button class="wrapBtn acas-fancy-button" type="button" aria-pressed="false">
                 <i class="bi bi-arrow-return-left" aria-hidden="true"></i>
             </button>
+            <button class="consoleSettingsBtn acas-fancy-button" type="button"
+                aria-haspopup="dialog" aria-controls="engineSettingsDialog">
+                <i class="bi bi-sliders" aria-hidden="true"></i>
+            </button>
         </div>
         <div class="log" title="Ctrl + scroll to resize log text"></div>
         <div class="input-area">
@@ -420,6 +551,8 @@ function addConsoleView(identifierObj) {
     const filterInput = consoleSection.querySelector('.logFilter');
     const pauseBtn = consoleSection.querySelector('.pauseBtn');
     const clearBtn = consoleSection.querySelector('.clearBtn');
+    consoleSection.querySelector('.consoleSettingsBtn').onclick = () =>
+        document.dispatchEvent(new CustomEvent('engine-settings-open', { detail: identifierObj.engineId }));
     const timeBtn = consoleSection.querySelector('.timeBtn');
     timeBtn.onclick = () => setLogTimeMode(LOG_TIME_MODES[(LOG_TIME_MODES.indexOf(logTimeMode) + 1) % LOG_TIME_MODES.length]);
     updateLogTimeControl(logDiv, timeBtn);
@@ -517,11 +650,14 @@ function updateConsoleLanguage(consoleObj) {
     consoleSection.querySelector('.log-filter-placeholder').textContent = filterInput.placeholder;
     clearBtn.title = t('clear');
     clearBtn.setAttribute('aria-label', t('clear'));
+    const settingsBtn = consoleSection.querySelector('.consoleSettingsBtn');
     updatePauseControl(pauseBtn, isPaused());
     logDiv.title = t('resizeLogs');
     updateLogTimeControl(logDiv, timeBtn);
     updateLogWrapControl(logDiv, wrapBtn);
     const { name, label } = getEngineDisplayContext(identifierObj);
+    settingsBtn.title = t('engineSettings');
+    settingsBtn.setAttribute('aria-label', t('engineSettingsLabel', { name }));
     cmdInput.placeholder = `UCI "${name}"`;
     cmdInput.setAttribute('aria-label', cmdInput.placeholder);
     consoleSection.setAttribute('aria-label', label);

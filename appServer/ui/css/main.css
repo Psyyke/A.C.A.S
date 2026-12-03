@@ -696,6 +696,8 @@ html.has-background .console-section :is(.input-area, .cmdInput) { background-co
 .engine-settings-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid #555; }
 .engine-settings-section > summary { cursor: pointer; font-weight: 700; }
 #boardRenderingSettings { margin-block: 14px; padding-block: 6px; border-block: 1px solid rgb(255 255 255 / 10%); }
+#consoleAppearanceSettings { margin-block: 14px; padding-block: 6px 16px; border-bottom: 1px solid rgb(255 255 255 / 10%); }
+#boardRenderingSettings[hidden] + #consoleAppearanceSettings { border-top: 1px solid rgb(255 255 255 / 10%); }
 #boardRenderingSettings .custom-input { position: relative; }
 #boardRenderingSettings .dynamic-setting-title-row {
     --dynamic-setting-shortcut-size: 30px;
@@ -813,6 +815,7 @@ body:has(> #consoles-container > .console-section ~ .console-section) { --consol
     background-repeat: repeat, repeat, no-repeat;
 }
 .console-section {
+    container: console / inline-size;
     display: flex;
     flex-direction: column;
     background: var(--grain) rgb(20 20 20 / 88%);
@@ -877,6 +880,10 @@ body.logs-only .console-section > .input-area {
 .console-header button:active { height: calc(var(--server-control-height) - 3px); }
 .console-header button .bi::before { display: block; line-height: 1; vertical-align: 0; }
 .console-header .kill-engine-btn span { display: none; }
+.console-header .consoleSettingsBtn { display: none; }
+@container console (min-width: 28em) {
+    body.independent:is(.library-hidden, .panels-collapsed) .console-header .consoleSettingsBtn { display: inline-flex; }
+}
 .console-header .wrapBtn .bi-arrow-right-short { font-size: 1.25em; -webkit-text-stroke: 0.03em currentColor; }
 .console-header .wrapBtn .bi-arrow-return-left { font-size: 0.85em; -webkit-text-stroke: 0.03em currentColor; }
 @media (min-width: 700px) {
@@ -947,8 +954,9 @@ body:not(.panels-collapsed):is(.logs-only, :not(:has(> #consoles-container > .co
     overflow-y: auto !important;
     overflow-x: auto;
     padding: 15px;
-    font-family: 'Cascadia Code', Consolas, monospace;
+    font-family: var(--log-font-family, 'Cascadia Code', Consolas, monospace);
     font-size: calc(var(--log-font-size) * var(--server-font-scale, 1));
+    font-weight: var(--log-font-weight, 400);
     line-height: 1.55;
     background: var(--grain) #0f0f0f;
 }
@@ -1010,16 +1018,16 @@ input[type="number"]:focus::-webkit-inner-spin-button { opacity: 1; }
     border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 
-.type-engine { color: #4fc3f7; }
-.type-user { color: #aed581; }
-.type-error { color: #f44336; }
-.type-info { color: #ffd54f; }
-.type-system { color: #9b9b9b; }
-.type-savedConfig { color: #977bff; }
-.type-defaultStartCommand { color: #535353; }
+.type-engine { color: var(--log-color-engine, #4fc3f7); }
+.type-user { color: var(--log-color-user, #aed581); }
+.type-error { color: var(--log-color-error, #f44336); }
+.type-info { color: var(--log-color-info, #ffd54f); }
+.type-system { color: var(--log-color-system, #9b9b9b); }
+.type-savedConfig { color: var(--log-color-savedConfig, #977bff); }
+.type-defaultStartCommand { color: var(--log-color-defaultStartCommand, #535353); }
 
 .timestamp {
-    color: #858585;
+    color: var(--log-color-timestamp, #858585);
     margin-right: 8px;
     user-select: none;
     flex: 0 0 12ch;

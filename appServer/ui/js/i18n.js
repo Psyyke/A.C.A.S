@@ -3537,6 +3537,69 @@
     };
     for(const [id, catalog] of Object.entries(catalogs))
         ['speechVoice', 'speechAutomatic', 'speechTest'].forEach((key, index) => { catalog[key] = speechLabels[id][index]; });
+    const consoleAppearanceLabels = {
+        en: ['Console font size', 'Console font weight', 'Engine output color', 'Command color', 'Error color', 'Info color', 'System color', 'Saved configuration color', 'Startup command color', 'Timestamp color'],
+        fi: ['Konsolin fonttikoko', 'Konsolin fontin vahvuus', 'Moottorin tulosteen väri', 'Komentojen väri', 'Virheiden väri', 'Tietoviestien väri', 'Järjestelmäviestien väri', 'Tallennettujen asetusten väri', 'Aloituskomentojen väri', 'Aikaleimojen väri'],
+        es: ['Tamaño de letra de consola', 'Grosor de letra de consola', 'Color de salida del motor', 'Color de comandos', 'Color de errores', 'Color de información', 'Color del sistema', 'Color de configuración guardada', 'Color de comandos iniciales', 'Color de marcas de tiempo'],
+        fr: ['Taille du texte de console', 'Graisse du texte de console', 'Couleur des sorties du moteur', 'Couleur des commandes', 'Couleur des erreurs', 'Couleur des informations', 'Couleur du système', 'Couleur des réglages enregistrés', 'Couleur des commandes initiales', 'Couleur des horodatages'],
+        de: ['Konsolenschriftgröße', 'Konsolenschriftstärke', 'Farbe der Engine-Ausgabe', 'Befehlsfarbe', 'Fehlerfarbe', 'Informationsfarbe', 'Systemfarbe', 'Farbe gespeicherter Einstellungen', 'Farbe der Startbefehle', 'Zeitstempelfarbe'],
+        pt: ['Tamanho da fonte do console', 'Peso da fonte do console', 'Cor da saída do motor', 'Cor dos comandos', 'Cor dos erros', 'Cor das informações', 'Cor do sistema', 'Cor da configuração salva', 'Cor dos comandos iniciais', 'Cor dos horários'],
+        it: ['Dimensione testo console', 'Spessore testo console', 'Colore output motore', 'Colore comandi', 'Colore errori', 'Colore informazioni', 'Colore sistema', 'Colore configurazione salvata', 'Colore comandi iniziali', 'Colore orari'],
+        nl: ['Lettergrootte console', 'Letterdikte console', 'Kleur engine-uitvoer', 'Kleur opdrachten', 'Kleur fouten', 'Kleur informatie', 'Kleur systeem', 'Kleur opgeslagen instellingen', 'Kleur startopdrachten', 'Kleur tijdstempels'],
+        se: ['Konsolens textstorlek', 'Konsolens teckenvikt', 'Färg på motorutdata', 'Kommandofärg', 'Felfärg', 'Informationsfärg', 'Systemfärg', 'Färg på sparade inställningar', 'Färg på startkommandon', 'Tidsstämpelfärg'],
+        id: ['Ukuran font konsol', 'Ketebalan font konsol', 'Warna keluaran mesin', 'Warna perintah', 'Warna kesalahan', 'Warna informasi', 'Warna sistem', 'Warna konfigurasi tersimpan', 'Warna perintah awal', 'Warna stempel waktu'],
+        cn: ['控制台字号', '控制台字重', '引擎输出颜色', '命令颜色', '错误颜色', '信息颜色', '系统颜色', '已保存配置颜色', '启动命令颜色', '时间戳颜色'],
+        jp: ['コンソールの文字サイズ', 'コンソールの文字の太さ', 'エンジン出力の色', 'コマンドの色', 'エラーの色', '情報の色', 'システムの色', '保存済み設定の色', '起動コマンドの色', 'タイムスタンプの色'],
+        ru: ['Размер шрифта консоли', 'Толщина шрифта консоли', 'Цвет вывода движка', 'Цвет команд', 'Цвет ошибок', 'Цвет информации', 'Цвет системных сообщений', 'Цвет сохранённых настроек', 'Цвет начальных команд', 'Цвет времени'],
+        kr: ['콘솔 글꼴 크기', '콘솔 글꼴 굵기', '엔진 출력 색상', '명령 색상', '오류 색상', '정보 색상', '시스템 색상', '저장된 설정 색상', '시작 명령 색상', '타임스탬프 색상'],
+        tr: ['Konsol yazı boyutu', 'Konsol yazı kalınlığı', 'Motor çıktısı rengi', 'Komut rengi', 'Hata rengi', 'Bilgi rengi', 'Sistem rengi', 'Kayıtlı yapılandırma rengi', 'Başlangıç komutu rengi', 'Zaman damgası rengi'],
+        pl: ['Rozmiar czcionki konsoli', 'Grubość czcionki konsoli', 'Kolor wyjścia silnika', 'Kolor poleceń', 'Kolor błędów', 'Kolor informacji', 'Kolor systemu', 'Kolor zapisanych ustawień', 'Kolor poleceń początkowych', 'Kolor znaczników czasu'],
+        ua: ['Розмір шрифту консолі', 'Товщина шрифту консолі', 'Колір виводу рушія', 'Колір команд', 'Колір помилок', 'Колір інформації', 'Колір системних повідомлень', 'Колір збережених налаштувань', 'Колір початкових команд', 'Колір часу'],
+        vn: ['Cỡ chữ bảng điều khiển', 'Độ đậm chữ bảng điều khiển', 'Màu đầu ra động cơ', 'Màu lệnh', 'Màu lỗi', 'Màu thông tin', 'Màu hệ thống', 'Màu cấu hình đã lưu', 'Màu lệnh khởi động', 'Màu dấu thời gian'],
+        arab: ['حجم خط وحدة التحكم', 'سماكة خط وحدة التحكم', 'لون مخرجات المحرك', 'لون الأوامر', 'لون الأخطاء', 'لون المعلومات', 'لون النظام', 'لون الإعدادات المحفوظة', 'لون أوامر البدء', 'لون الطوابع الزمنية'],
+        in: ['कंसोल फ़ॉन्ट आकार', 'कंसोल फ़ॉन्ट मोटाई', 'इंजन आउटपुट का रंग', 'कमांड का रंग', 'त्रुटि का रंग', 'जानकारी का रंग', 'सिस्टम का रंग', 'सहेजे गए कॉन्फ़िगरेशन का रंग', 'प्रारंभिक कमांड का रंग', 'टाइमस्टैम्प का रंग'],
+        ro: ['Dimensiunea fontului consolei', 'Grosimea fontului consolei', 'Culoarea ieșirii motorului', 'Culoarea comenzilor', 'Culoarea erorilor', 'Culoarea informațiilor', 'Culoarea sistemului', 'Culoarea configurației salvate', 'Culoarea comenzilor inițiale', 'Culoarea marcajelor de timp'],
+        cz: ['Velikost písma konzole', 'Tloušťka písma konzole', 'Barva výstupu enginu', 'Barva příkazů', 'Barva chyb', 'Barva informací', 'Barva systému', 'Barva uloženého nastavení', 'Barva počátečních příkazů', 'Barva časových značek'],
+        am: ['Վահանակի տառաչափ', 'Վահանակի տառերի հաստություն', 'Շարժիչի ելքի գույն', 'Հրամանների գույն', 'Սխալների գույն', 'Տեղեկությունների գույն', 'Համակարգի գույն', 'Պահված կարգավորումների գույն', 'Մեկնարկային հրամանների գույն', 'Ժամադրոշմների գույն'],
+        az: ['Konsol şrift ölçüsü', 'Konsol şrift qalınlığı', 'Mühərrik çıxışının rəngi', 'Əmr rəngi', 'Xəta rəngi', 'Məlumat rəngi', 'Sistem rəngi', 'Saxlanmış ayarların rəngi', 'Başlanğıc əmrlərinin rəngi', 'Vaxt nişanlarının rəngi'],
+        bd: ['কনসোলের ফন্টের আকার', 'কনসোলের ফন্টের পুরুত্ব', 'ইঞ্জিন আউটপুটের রং', 'কমান্ডের রং', 'ত্রুটির রং', 'তথ্যের রং', 'সিস্টেমের রং', 'সংরক্ষিত কনফিগারেশনের রং', 'প্রারম্ভিক কমান্ডের রং', 'টাইমস্ট্যাম্পের রং'],
+        bg: ['Размер на шрифта в конзолата', 'Дебелина на шрифта в конзолата', 'Цвят на изхода на енджина', 'Цвят на командите', 'Цвят на грешките', 'Цвят на информацията', 'Цвят на системата', 'Цвят на запазените настройки', 'Цвят на началните команди', 'Цвят на времевите отметки'],
+        ee: ['Konsooli fondisuurus', 'Konsooli fondi paksus', 'Mootori väljundi värv', 'Käskude värv', 'Vigade värv', 'Teabe värv', 'Süsteemi värv', 'Salvestatud seadete värv', 'Algkäskude värv', 'Ajatemplite värv'],
+        ge: ['კონსოლის შრიფტის ზომა', 'კონსოლის შრიფტის სისქე', 'ძრავის გამოტანის ფერი', 'ბრძანებების ფერი', 'შეცდომების ფერი', 'ინფორმაციის ფერი', 'სისტემის ფერი', 'შენახული პარამეტრების ფერი', 'საწყისი ბრძანებების ფერი', 'დროის ნიშნულების ფერი'],
+        gr: ['Μέγεθος γραμματοσειράς κονσόλας', 'Πάχος γραμματοσειράς κονσόλας', 'Χρώμα εξόδου μηχανής', 'Χρώμα εντολών', 'Χρώμα σφαλμάτων', 'Χρώμα πληροφοριών', 'Χρώμα συστήματος', 'Χρώμα αποθηκευμένων ρυθμίσεων', 'Χρώμα αρχικών εντολών', 'Χρώμα χρονικών σημάνσεων'],
+        hr: ['Veličina fonta konzole', 'Debljina fonta konzole', 'Boja izlaza motora', 'Boja naredbi', 'Boja pogrešaka', 'Boja informacija', 'Boja sustava', 'Boja spremljenih postavki', 'Boja početnih naredbi', 'Boja vremenskih oznaka'],
+        hu: ['Konzol betűmérete', 'Konzol betűvastagsága', 'Motor kimenetének színe', 'Parancsok színe', 'Hibák színe', 'Információk színe', 'Rendszer színe', 'Mentett beállítások színe', 'Indítási parancsok színe', 'Időbélyegek színe'],
+        il: ['גודל גופן המסוף', 'עובי גופן המסוף', 'צבע פלט המנוע', 'צבע פקודות', 'צבע שגיאות', 'צבע מידע', 'צבע מערכת', 'צבע הגדרות שמורות', 'צבע פקודות התחלה', 'צבע חותמות זמן'],
+        ir: ['اندازه قلم کنسول', 'ضخامت قلم کنسول', 'رنگ خروجی موتور', 'رنگ فرمان‌ها', 'رنگ خطاها', 'رنگ اطلاعات', 'رنگ سیستم', 'رنگ تنظیمات ذخیره‌شده', 'رنگ فرمان‌های آغازین', 'رنگ برچسب‌های زمانی'],
+        kz: ['Консоль қарпінің өлшемі', 'Консоль қарпінің қалыңдығы', 'Қозғалтқыш шығысының түсі', 'Пәрмендер түсі', 'Қателер түсі', 'Ақпарат түсі', 'Жүйе түсі', 'Сақталған параметрлер түсі', 'Бастапқы пәрмендер түсі', 'Уақыт белгілерінің түсі'],
+        lk: ['කොන්සෝලයේ අකුරු ප්‍රමාණය', 'කොන්සෝලයේ අකුරු ඝනකම', 'එන්ජින් ප්‍රතිදාන වර්ණය', 'විධාන වර්ණය', 'දෝෂ වර්ණය', 'තොරතුරු වර්ණය', 'පද්ධති වර්ණය', 'සුරැකි සැකසුම් වර්ණය', 'ආරම්භක විධාන වර්ණය', 'වේලා සලකුණු වර්ණය'],
+        mn: ['Консолын үсгийн хэмжээ', 'Консолын үсгийн бүдүүн', 'Хөдөлгүүрийн гаралтын өнгө', 'Тушаалын өнгө', 'Алдааны өнгө', 'Мэдээллийн өнгө', 'Системийн өнгө', 'Хадгалсан тохиргооны өнгө', 'Эхлэх тушаалын өнгө', 'Цагийн тэмдэглэгээний өнгө'],
+        ph: ['Laki ng font ng console', 'Kapal ng font ng console', 'Kulay ng output ng engine', 'Kulay ng mga command', 'Kulay ng mga error', 'Kulay ng impormasyon', 'Kulay ng system', 'Kulay ng naka-save na configuration', 'Kulay ng mga panimulang command', 'Kulay ng mga timestamp'],
+        rs: ['Величина фонта конзоле', 'Дебљина фонта конзоле', 'Боја излаза мотора', 'Боја команди', 'Боја грешака', 'Боја информација', 'Боја система', 'Боја сачуваних подешавања', 'Боја почетних команди', 'Боја временских ознака'],
+        sk: ['Veľkosť písma konzoly', 'Hrúbka písma konzoly', 'Farba výstupu enginu', 'Farba príkazov', 'Farba chýb', 'Farba informácií', 'Farba systému', 'Farba uložených nastavení', 'Farba počiatočných príkazov', 'Farba časových značiek'],
+        ta: ['கன்சோல் எழுத்துரு அளவு', 'கன்சோல் எழுத்துரு தடிமன்', 'எஞ்சின் வெளியீட்டு நிறம்', 'கட்டளை நிறம்', 'பிழை நிறம்', 'தகவல் நிறம்', 'கணினி நிறம்', 'சேமித்த அமைப்புகளின் நிறம்', 'தொடக்கக் கட்டளைகளின் நிறம்', 'நேர முத்திரை நிறம்'],
+        th: ['ขนาดตัวอักษรคอนโซล', 'ความหนาตัวอักษรคอนโซล', 'สีผลลัพธ์เอนจิน', 'สีคำสั่ง', 'สีข้อผิดพลาด', 'สีข้อมูล', 'สีระบบ', 'สีการตั้งค่าที่บันทึก', 'สีคำสั่งเริ่มต้น', 'สีประทับเวลา'],
+        uz: ['Konsol shrift hajmi', 'Konsol shrift qalinligi', 'Dvigatel chiqishi rangi', 'Buyruqlar rangi', 'Xatolar rangi', 'Axborot rangi', 'Tizim rangi', 'Saqlangan sozlamalar rangi', 'Boshlang‘ich buyruqlar rangi', 'Vaqt belgilari rangi']
+    };
+    const consoleFontLabels = {
+        en: 'Console font', fi: 'Konsolin fontti', es: 'Fuente de consola', fr: 'Police de console',
+        de: 'Konsolenschriftart', pt: 'Fonte do console', it: 'Carattere console', nl: 'Consolelettertype',
+        se: 'Konsolens typsnitt', id: 'Font konsol', cn: '控制台字体', jp: 'コンソールのフォント',
+        ru: 'Шрифт консоли', kr: '콘솔 글꼴', tr: 'Konsol yazı tipi', pl: 'Czcionka konsoli',
+        ua: 'Шрифт консолі', vn: 'Phông chữ bảng điều khiển', arab: 'خط وحدة التحكم', in: 'कंसोल फ़ॉन्ट',
+        ro: 'Fontul consolei', cz: 'Písmo konzole', am: 'Վահանակի տառատեսակ', az: 'Konsol şrifti',
+        bd: 'কনসোলের ফন্ট', bg: 'Шрифт на конзолата', ee: 'Konsooli font', ge: 'კონსოლის შრიფტი',
+        gr: 'Γραμματοσειρά κονσόλας', hr: 'Font konzole', hu: 'Konzol betűtípusa', il: 'גופן המסוף',
+        ir: 'قلم کنسول', kz: 'Консоль қарпі', lk: 'කොන්සෝලයේ අකුරු වර්ගය', mn: 'Консолын үсгийн фонт',
+        ph: 'Font ng console', rs: 'Фонт конзоле', sk: 'Písmo konzoly', ta: 'கன்சோல் எழுத்துரு',
+        th: 'แบบอักษรคอนโซล', uz: 'Konsol shrifti'
+    };
+    for(const [id, catalog] of Object.entries(catalogs)) {
+        catalog.consoleFont = consoleFontLabels[id];
+        ['consoleFontSize', 'consoleFontWeight', 'consoleEngineColor', 'consoleCommandColor', 'consoleErrorColor',
+            'consoleInfoColor', 'consoleSystemColor', 'consoleConfigColor', 'consoleStartupColor', 'consoleTimeColor']
+            .forEach((key, index) => { catalog[key] = consoleAppearanceLabels[id][index]; });
+    }
     const sharedCatalogs = new Map();
     const sharedFeatureCatalogs = new Map();
     async function loadIndependentLabels(id) {

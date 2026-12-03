@@ -124,6 +124,7 @@ export class BoardTracker {
         const size = this.width * rows * TILE * 4;
         this.previous = new Uint8ClampedArray(size);
         this.reference = new Uint8ClampedArray(size);
+        this.alignmentBoard = null;
         this.probs = new Float32Array(cols * rows * classifier.numClasses);
         this.movedAt = new Float64Array(cols * rows);
         this.movingSince = new Float64Array(cols * rows);
@@ -144,6 +145,7 @@ export class BoardTracker {
         // Squares that only a pointer changed since the game accepted the board, worked out once per update.
         this.groups = null;
         this.hasAccepted = false;
+        this.acceptedLooks = new Int8Array(cols * rows).fill(-1);
         this.refreshCursor = 0;
         this.lastRefresh = -Infinity;
         this.fresh = true;
@@ -216,17 +218,17 @@ export class BoardTracker {
 
     // Returns { settled, changed }. When settled, `probs` describes a still board.
     update(board, now = performance.now()) {
-        const { cols, rows, width, previous, reference, classifier, probs } = this;
-        const n = classifier.numClasses;
+        const { cols, rows, width, previous, reference } = this;
         const started = performance.now();
         let classified = 0;
         this.groups = null;
 
         if(this.fresh) {
+            this.acceptedLooks.fill(-1);
             this.diagramExamples = null;
             for(let r = 0; r < rows; r++)
                 for(let c = 0; c < cols; c++) {
-                    classifier.classifyTile(board, width, c, r, probs, (r * cols + c) * n, this.memory);
+                    this.read(board, c, r, now);
                 }
             this.hasMotionFrame = false;
             previous.set(board);
@@ -252,6 +254,7 @@ export class BoardTracker {
                 const i = r * cols + c, x0 = c * TILE, y0 = r * TILE;
                 const still = tileDiff(board, previous, width, x0, y0) < STILL;
                 frameStill[i] = still;
+                if(!still) this.acceptedLooks[i] = -1;
                 // A pointer gliding over a square leaves it as it was. An unsure read of a square
                 // the game has yet to accept is worth another look, since the game relies on it.
                 if(!still && pointerAware && (this.pointerOver(board, i) || pointerPixels(board, previous, width, x0, y0, POINTER_STEP) >= 0)) {
@@ -336,7 +339,13 @@ export class BoardTracker {
         let classified = 0;
         for(const piece of ['K', 'k']) {
             const label = classes.indexOf(piece), squares = [];
-            for(let i = 0; i < this.cols * this.rows; i++) if(this.argmax(i) === label) squares.push(i);
+            for(let i = 0; i < this.cols * this.rows; i++) {
+                let best = this.argmax(i);
+                if(this.alignmentBoard && best === this.classifier.numClasses - 1
+                    && this.probs[i * this.classifier.numClasses + label] > 0.2)
+                    best = this.argmax(i, this.classifier.numClasses - 1);
+                if(best === label) squares.push(i);
+            }
             if(squares.length !== 2) continue;
             const anchors = squares.filter(i => this.probs[i * this.classifier.numClasses + label] >= 0.95);
             if(anchors.length !== 1) continue;
@@ -349,6 +358,15 @@ export class BoardTracker {
             this.read(board, c, r, now);
             this.classifier.recheckAlignment(board, this.width, c * TILE, r * TILE,
                 this.probs, i * this.classifier.numClasses);
+            if(this.alignmentBoard && [label, this.classifier.numClasses - 1].includes(this.argmax(i))) {
+                const offset = i * this.classifier.numClasses;
+                const prior = this.probs.slice(offset, offset + this.classifier.numClasses);
+                const opposite = classes.indexOf(piece === 'K' ? 'k' : 'K');
+                this.classifier.classifyTile(this.alignmentBoard, this.width, c, r, this.probs, offset);
+                if(this.argmax(i) !== opposite || this.probs[offset + opposite] < 0.6
+                    || this.probs[offset + opposite] < this.probs[offset + label] * 2)
+                    this.probs.set(prior, offset);
+            }
             classified++;
         }
         return classified;
@@ -404,7 +422,22 @@ export class BoardTracker {
     read(board, c, r, now) {
         this.diagramExamples = null;
         const i = r * this.cols + c;
+        this.acceptedLooks[i] = -1;
         this.classifier.classifyTile(board, this.width, c, r, this.probs, i * this.classifier.numClasses, this.memory);
+        const n = this.classifier.numClasses, offset = i * n;
+        if(this.alignmentBoard && this.argmax(i) === n - 1) {
+            // Keep unknown evidence intact. A different crop must strengthen the
+            // same piece, not invent a label or borrow a neighboring square.
+            let label = 1;
+            for(let k = 2; k < n - 1; k++) if(this.probs[offset + k] > this.probs[offset + label]) label = k;
+            const prior = this.probs.slice(offset, offset + n);
+            this.classifier.classifyTile(this.alignmentBoard, this.width, c, r, this.probs, offset);
+            let rival = 0;
+            for(let k = 0; k < n - 1; k++) if(k !== label) rival = Math.max(rival, this.probs[offset + k]);
+            if(this.argmax(i, n - 1) !== label || this.probs[offset + label] <= prior[label]
+                || this.probs[offset + label] < rival * 2)
+                this.probs.set(prior, offset);
+        }
         copyTile(board, this.reference, this.width, c * TILE, r * TILE);
         this.touched[i] = 0;
         this.readAt[i] = now;
@@ -419,6 +452,7 @@ export class BoardTracker {
     }
 
     markAccepted() {
+        this.acceptedLooks.fill(-1);
         if(this.hasAccepted && this.pointerAware) {
             // A pointer resting on a square that has not changed is no part of how it looks. One
             // resting on a square that did change is, until it is seen moving elsewhere.
@@ -462,13 +496,16 @@ export class BoardTracker {
         }
     }
 
-    // Squares that have not changed at all since the last accepted position, so whatever was on
-    // them then is still on them now, however the vision reads them today. Null before the
-    // first acceptance.
+    // Keep known pieces through small sampling shifts, but only when their learned
+    // artwork still agrees. Empty, changed-color and different glyphs stay unfrozen.
     frozenSquares() {
         if(!this.hasAccepted) return null;
         const out = new Uint8Array(this.cols * this.rows);
-        for(let i = 0; i < out.length; i++) out[i] = !this.movedSinceAccept[i] && this.looksAccepted(i) ? 1 : 0;
+        for(let i = 0; i < out.length; i++) {
+            const same = this.movedSinceAccept[i]
+                ? !this.touched[i] && this.sameAcceptedGlyph(i) : this.looksAccepted(i);
+            out[i] = same ? 1 : 0;
+        }
         return out;
     }
 
@@ -489,6 +526,17 @@ export class BoardTracker {
             || this.pointerAware && pointerPixels(this.previous, this.accepted, this.width, x0, y0) >= 0;
     }
 
+    sameAcceptedGlyph(i) {
+        if(!this.memory) return false;
+        if(this.acceptedLooks[i] < 0) {
+            const c = i % this.cols, r = Math.floor(i / this.cols);
+            const label = this.memory.match(this.accepted, this.width, c, r);
+            this.acceptedLooks[i] = label > 0 && this.memory.sameGlyph(this.accepted, this.previous, this.width,
+                c, r, c, r, label) ? 1 : 0;
+        }
+        return this.acceptedLooks[i] === 1;
+    }
+
     // Whether square i of `board` looks as it did last, apart from a pointer. That is as accepted,
     // or as last read while the game has yet to accept its new look.
     pointerOver(board, i) {
@@ -502,10 +550,10 @@ export class BoardTracker {
         return this.pointerAware && pointerPixels(board, look, this.width, i % this.cols * TILE, Math.floor(i / this.cols) * TILE) > 0;
     }
 
-    argmax(i) {
+    argmax(i, limit = this.classifier.numClasses) {
         const n = this.classifier.numClasses, probs = this.probs;
         let best = 0;
-        for(let k = 1; k < n; k++) if(probs[i * n + k] > probs[i * n + best]) best = k;
+        for(let k = 1; k < limit; k++) if(probs[i * n + k] > probs[i * n + best]) best = k;
         return best;
     }
 

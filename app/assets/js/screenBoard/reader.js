@@ -11,15 +11,21 @@ const OBSERVE_EVERY_MS = 250;
 const CONFIRM_EVERY_MS = 100;
 const SEARCH_RETRY_MS = 150;
 const SEARCH_CANDIDATE_MS = 900;
-// The board is read through a rect pulled in by a sliver of a square on every side. The lock
-// can be a pixel off, and whatever sits right next to the board (labels, panels, clocks)
-// would otherwise bleed into the edge squares.
+// Keep labels and panels hugging the board out of the primary crop.
 const INSET = 0.04;
 
 function insetRect(rect) {
     const dx = Math.min(3, Math.max(1, rect.w / rect.cols * INSET));
     const dy = Math.min(3, Math.max(1, rect.h / rect.rows * INSET));
     return { ...rect, x: rect.x + dx, y: rect.y + dy, w: rect.w - 2 * dx, h: rect.h - 2 * dy };
+}
+
+function samplingRect(rect, width, height) {
+    // Grid corners use pixel-center coordinates. Crops use pixel edges.
+    // Insetting the whole board instead shifts and stretches every outer tile.
+    const x = rect.x > 0 ? rect.x + 0.5 : 0, y = rect.y > 0 ? rect.y + 0.5 : 0;
+    return { ...rect, x, y, w: Math.min(width, rect.x + rect.w + 0.5) - x,
+        h: Math.min(height, rect.y + rect.h + 0.5) - y };
 }
 
 function sameRect(a, b, fraction = 0.06) {
@@ -153,6 +159,8 @@ export class ScreenReader {
             }
         }
         this.lastBoard = frame.board(this.readRect, this.lock.cols, this.lock.rows);
+        this.tracker.alignmentBoard = this.tracker.hasAccepted ? null
+            : frame.board(samplingRect(this.lock, frame.width, frame.height), this.lock.cols, this.lock.rows);
         this.track(now);
         // A board that changes almost everywhere at once was probably scrolled or resized.
         if(this.tracker.lastMoving > this.lock.cols * this.lock.rows * 0.5) this.lastCheckAt = -Infinity;

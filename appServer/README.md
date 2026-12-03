@@ -843,6 +843,14 @@ isolated temporary configuration.
 In the engine console, the clock button cycles through full timestamps,
 seconds and milliseconds, two-digit seconds, and hidden timestamps. The choice
 applies to all consoles and is remembered when the server restarts.
+In **Settings**, just below Rendering opacity, you can change the console font,
+size, font weight and each message color, including timestamps. The font list
+includes the bundled IBM Plex Sans, Mona Sans, Rubik and Whisper, generic system
+families, and common installed fonts detected on your computer. Automatic keeps
+the original Cascadia Code, Consolas and monospace fallback. The color pickers
+match the engine settings. Changes apply to existing and new consoles and survive
+restarts. Ctrl + scroll over a log still adjusts the same console font size.
+Choose a monospaced font if you want the aligned UCI columns to stay lined up.
 The header leaves out the engine name to make room for its controls. The name
 is still shown in the UCI input and the stop button's tooltip.
 
@@ -868,6 +876,9 @@ In narrow windows, dragging the panels up until the header disappears also
 hides the Add engine, Kill all and Settings panel. An icon-only Settings button
 stays beside the pin, leaving more room for logs. Drag back down to restore
 the full controls.
+When the engine library is hidden in Independence mode, wider console headers
+also get an engine settings button. It opens the settings for that log's engine
+and stays hidden in tight panes to leave room for the console controls.
 
 The server remembers the window size and maximized state when you close it.
 

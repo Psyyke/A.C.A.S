@@ -12,6 +12,116 @@ import fs from 'node:fs';
 
 const N = CLASSES.length;
 
+test('a disputed piece color gets alignment votes instead of trusting one shifted look', () => {
+    const classifier = Object.create(SquareClassifier.prototype);
+    classifier.classes = CLASSES;
+    classifier.numClasses = N;
+    classifier.mirrored = new Float32Array(N);
+    const tile = new Uint8ClampedArray(TILE * TILE * 4);
+    for(let i = 0; i < tile.length; i++) tile[i] = i % 251;
+    for(const [leading, opposite, confidence, rival, vote, expected] of [
+        ['B', 'b', 0.66, 0.2, [0.05, 0.95], 'b'],
+        ['b', 'B', 0.66, 0.2, [0.05, 0.95], 'B'],
+        ['B', 'b', 0.97, 0.02, [0.05, 0.95], 'B'],
+        ['k', 'K', 0.68, 0.18, [0.3, 0.48], 'k']
+    ]) {
+        let calls = 0;
+        classifier.classifyAt = (_rgba, _width, _x, _y, out, offset = 0) => {
+            out.fill(0, offset, offset + N);
+            out[offset + CLASSES.indexOf(leading)] = calls === 0 ? confidence : vote[0];
+            out[offset + CLASSES.indexOf(opposite)] = calls++ === 0 ? rival : vote[1];
+            out[offset + N - 1] = 1 - out[offset + CLASSES.indexOf(leading)] - out[offset + CLASSES.indexOf(opposite)];
+        };
+        const probs = new Float32Array(N);
+        classifier.classifyTile(tile, TILE, 0, 0, probs);
+        assert.equal(CLASSES[probs.indexOf(Math.max(...probs))], expected);
+        assert.equal(calls, confidence > 0.95 ? 1 : 5, 'clear colors skip the extra reads');
+    }
+});
+
+test('an alternate grid strengthens unknown evidence only when the piece and color agree', () => {
+    const board = new Uint8ClampedArray(TILE * TILE * 4), aligned = board.slice();
+    for(const [prior, alternate, expected] of [
+        [{ unknown: 0.8, q: 0.2 }, { unknown: 0.6, q: 0.4 }, { unknown: 0.6, q: 0.4 }],
+        [{ unknown: 0.8, q: 0.2 }, { unknown: 0.1, Q: 0.9 }, { unknown: 0.8, q: 0.2 }],
+        [{ unknown: 0.8, q: 0.2 }, { unknown: 0.4, q: 0.35, b: 0.25 }, { unknown: 0.8, q: 0.2 }],
+        [{ unknown: 0.8, empty: 0.11, p: 0.09 }, { unknown: 0.3, empty: 0.05, p: 0.65 },
+            { unknown: 0.3, empty: 0.05, p: 0.65 }]
+    ]) {
+        const tracker = new BoardTracker({ numClasses: N, classifyTile(source, _width, _c, _r, out, offset) {
+            out.fill(0, offset, offset + N);
+            for(const [piece, confidence] of Object.entries(source === aligned ? alternate : prior))
+                out[offset + CLASSES.indexOf(piece)] = confidence;
+        } }, 1, 1);
+        tracker.alignmentBoard = aligned;
+        tracker.update(board, 1000);
+        for(const [piece, confidence] of Object.entries(expected))
+            assert.ok(Math.abs(tracker.probs[CLASSES.indexOf(piece)] - confidence) < 1e-6);
+        assert.deepEqual(tracker.reference, board, 'learning keeps the primary tile, not mixed crop geometry');
+    }
+});
+
+test('a disputed unknown-leading king color heals on a still frame without flipping the clear king', () => {
+    for(const clear of ['K', 'k']) for(const confidence of [0.85, 0.45]) {
+        const opposite = clear === 'K' ? 'k' : 'K';
+        const board = new Uint8ClampedArray(2 * TILE * TILE * 4), aligned = board.slice();
+        const classifier = { classes: CLASSES, numClasses: N, recheckAlignment() {},
+            classifyTile(source, _width, c, _r, out, offset) {
+                out.fill(0, offset, offset + N);
+                const values = c === 0 ? { [clear]: 0.98, unknown: 0.02 }
+                    : source === aligned ? { [opposite]: confidence, [clear]: 0.1, unknown: 0.9 - confidence }
+                    : { [clear]: 0.42, [opposite]: 0.08, unknown: 0.5 };
+                for(const [piece, p] of Object.entries(values)) out[offset + CLASSES.indexOf(piece)] = p;
+            } };
+        const tracker = new BoardTracker(classifier, 2, 1, { sameGlyph: () => false });
+        tracker.alignmentBoard = aligned;
+        tracker.update(board, 1000);
+        const first = tracker.probs.slice(N);
+        tracker.update(board, 1100);
+        assert.equal(CLASSES[tracker.argmax(0)], clear);
+        if(confidence > 0.6) assert.equal(CLASSES[tracker.argmax(1)], opposite, 'a held frame heals in 100ms');
+        else assert.deepEqual(tracker.probs.slice(N), first, 'inconclusive alternate colors keep the original evidence');
+    }
+});
+
+test('learned pieces survive a persistent pixel shift, but captures, color and glyph changes do not freeze', () => {
+    const draw = (pieces, dx = 0, dy = 0) => {
+        const rgba = new Uint8ClampedArray(4 * TILE * TILE * 4);
+        for(let r = 0; r < 2; r++) for(let c = 0; c < 2; c++) {
+            const piece = pieces[r * 2 + c], background = (r + c) % 2 ? 160 : 120;
+            for(let y = 0; y < TILE; y++) for(let x = 0; x < TILE; x++) {
+                const gx = x - dx, gy = y - dy;
+                const glyph = piece.toLowerCase() === 'p'
+                    ? gx >= 11 && gx < 21 && gy >= 6 && gy < 25
+                    : gx >= 7 && gx < 24 && gy >= 7 && gy < 25 && gx + gy > 26;
+                const ink = piece !== '.' && glyph;
+                const value = ink ? piece === piece.toUpperCase() ? 240 : 30 : background;
+                rgba.set([value, value, value, 255], ((r * TILE + y) * TILE * 2 + c * TILE + x) * 4);
+            }
+        }
+        return rgba;
+    };
+    const memory = new SiteMemory(N), pieces = ['P', 'p', 'N', 'n'];
+    const tracker = new BoardTracker({ numClasses: N, classifyTile(_rgba, _width, _c, _r, out, offset) {
+        out.fill(0, offset, offset + N);
+        out[offset + N - 1] = 1;
+    } }, 2, 2, memory);
+    tracker.update(draw(pieces), 1000);
+    tracker.markAccepted();
+    memory.learn(tracker.accepted, TILE * 2, 2, 2, pieces.map(piece => CLASSES.indexOf(piece)));
+    const shifted = draw(pieces, -1, 1);
+    tracker.update(shifted, 1100);
+    assert.ok(tracker.movedSinceAccept[0] && tracker.movedSinceAccept[1],
+        'both pawn tiles really changed, not just the model output');
+    tracker.update(shifted, 1125);
+    assert.deepEqual([...tracker.frozenSquares()], [1, 1, 1, 1]);
+    const changed = draw(['p', '.', 'P', 'n'], -1, 1);
+    tracker.update(changed, 1200);
+    tracker.update(changed, 1225);
+    assert.deepEqual([...tracker.frozenSquares()], [0, 0, 0, 1],
+        'cached glyph matches are invalidated when the piece changes or disappears');
+});
+
 // Builds classifier-like output for what the screen shows. Display order is top row first,
 // so a board seen from black is the FEN order reversed.
 function observe(placement, { flipped = false, confidence = 0.97, blur = {}, cols = 8, rows = 8 } = {}) {
@@ -691,6 +801,30 @@ test('a larger unsupported grid does not mask a smaller supported board', () => 
     const reader = new ScreenReader({ numClasses: N, classifyTile() {} });
     reader.frame({ width, height, sample, board: r => sample(r.x, r.y, r.w, r.h, 10 * TILE, 8 * TILE).data });
     assert.deepEqual([reader.lock?.cols, reader.lock?.rows], [10, 8]);
+});
+
+test('the alternate grid preserves square boundaries, including boards touching capture edges', () => {
+    for(const [width, height, left, top] of [[320, 320, 32, 32], [320, 320, 0, 0],
+        [320, 320, 64, 64], [256, 256, 0, 0]]) {
+        const data = new Uint8ClampedArray(width * height * 4).fill(48);
+        for(let y = 0; y < 256; y++) for(let x = 0; x < 256; x++) {
+            const shade = (Math.floor(x / 32) + Math.floor(y / 32)) % 2 ? 135 : 214;
+            const offset = ((y + top) * width + x + left) * 4;
+            data.set([shade, shade, shade, 255], offset);
+        }
+        const sample = imageSampler({ data, width, height }), rects = [];
+        const reader = new ScreenReader({ numClasses: N, classifyTile() {} });
+        reader.frame({ width, height, sample, board(rect, cols, rows) {
+            rects.push(rect);
+            return sample(rect.x, rect.y, rect.w, rect.h, cols * TILE, rows * TILE).data;
+        } });
+        const rect = rects.at(-1);
+        assert.ok(rect && Math.abs(rect.x - left) < 0.1 && Math.abs(rect.y - top) < 0.1,
+            `sampling starts at the real pixel edge for ${left},${top}`);
+        assert.ok(Math.abs(rect.w - 256) < 0.1 && Math.abs(rect.h - 256) < 0.1,
+            'the outer files and ranks are not stretched or shifted');
+        assert.ok(rect.x >= 0 && rect.y >= 0 && rect.x + rect.w <= width && rect.y + rect.h <= height);
+    }
 });
 
 test('force rescan drops learned geometry and immediately rediscovers the largest board, retaining game memory', () => {

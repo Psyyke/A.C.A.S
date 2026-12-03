@@ -164,13 +164,28 @@ export class SquareClassifier {
         }
         if(!memory?.refine(rgba, width, tx, ty, out, outOffset)
             && out[outOffset] < 0.1 && out[outOffset + this.numClasses - 1] < 0.2) {
-            let best = 0, second = 0;
+            let best = 0, second = 0, label = -1;
             for(let k = 1; k < this.numClasses - 1; k++) {
                 const p = out[outOffset + k];
-                if(p > best) { second = best; best = p; }
+                if(p > best) { second = best; best = p; label = k; }
                 else second = Math.max(second, p);
             }
-            if(best < 0.55 && second > best * 0.5) this.recheckAlignment(rgba, width, x, y, out, outOffset);
+            const piece = this.classes[label];
+            const opposite = piece ? this.classes.indexOf(piece === piece.toUpperCase() ? piece.toLowerCase() : piece.toUpperCase()) : -1;
+            const otherSide = opposite > 0 ? out[outOffset + opposite] : 0;
+            const uncertainGlyph = best < 0.55 && second > best * 0.5;
+            // A shifted dark bishop can favor the light bishop without looking
+            // uncertain enough to trigger the general glyph recheck.
+            if(uncertainGlyph || best < 0.9 && otherSide > 0.15 && otherSide > best * 0.25) {
+                const prior = uncertainGlyph ? null : (this.colorPrior ??= new Float32Array(this.numClasses));
+                prior?.set(out.subarray(outOffset, outOffset + this.numClasses));
+                this.recheckAlignment(rgba, width, x, y, out, outOffset);
+                if(prior) {
+                    const own = out[outOffset + label], other = out[outOffset + opposite];
+                    if(Math.max(own, other) < 0.6 || Math.max(own, other) < Math.min(own, other) * 2)
+                        out.set(prior, outOffset);
+                }
+            }
         }
         return out;
     }

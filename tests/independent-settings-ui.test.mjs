@@ -675,6 +675,72 @@ test('native settings headers stay compact, graph shortcuts are borderless and s
     assert.deepEqual(errors, []);
 });
 
+test('hidden engine libraries expose each console engine settings when the pane has room', async t => {
+    const { page, errors } = await fixture(t, { serverSettings: true });
+    await page.locator('#engineSettingsClose').click();
+    await page.addScriptTag({ url: new URL('js/console.js', page.url()).href });
+    await page.evaluate(() => {
+        addConsoleView({ engineId: 'e', profileName: 'default', identifierKey: 'settings-header' });
+        window.settingsFixture.settings.e.depth = 13;
+        window.settingsFixture.settings.f.depth = 23;
+        window.settingsFixture.portLoads = 0;
+        window.serverAPI.getPort = async () => { window.settingsFixture.portLoads++; return 2800; };
+    });
+    const settings = page.locator('.consoleSettingsBtn').first();
+    assert.equal(await settings.isVisible(), false, 'no duplicate when the library is visible');
+    for(const state of ['library-hidden', 'panels-collapsed']) {
+        await page.evaluate(state => {
+            document.body.classList.remove('library-hidden', 'panels-collapsed');
+            document.body.classList.add(state);
+        }, state);
+        assert.equal(await settings.isVisible(), true, state);
+        assert.equal(await settings.getAttribute('aria-haspopup'), 'dialog');
+        assert.equal(await settings.getAttribute('aria-controls'), 'engineSettingsDialog');
+        await settings.click();
+        await page.waitForFunction(() => document.getElementById('engineSettingsDialog').open
+            && !document.getElementById('engineSettingsReset').disabled
+            && document.getElementById('engineSettingsDepth').value === '13');
+        assert.equal(await page.locator('#portSettingsDialog').evaluate(dialog => dialog.open), false);
+        await page.locator('#engineSettingsClose').click();
+    }
+    assert.equal(await page.evaluate(() => window.settingsFixture.portLoads), 0, 'does not open main Settings');
+    for(const [language, scale] of [['en', 1], ['arab', 1.5]]) {
+        await page.evaluate(async ({ language, scale }) => {
+            document.body.classList.remove('panels-collapsed');
+            document.body.classList.add('library-hidden');
+            document.documentElement.style.setProperty('--server-font-scale', scale);
+            await window.serverI18n.setLanguage(language);
+        }, { language, scale });
+        assert.equal(await settings.getAttribute('aria-label'),
+            await page.evaluate(() => window.serverI18n.text('engineSettingsLabel', { name: 'Engine E' })));
+        assert.equal(await settings.getAttribute('title'), await page.evaluate(() => window.serverI18n.text('engineSettings')));
+        const reachable = await settings.evaluate(button => {
+            const rect = button.getBoundingClientRect();
+            return button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        });
+        assert.equal(reachable, true, `${language} ${scale}: the shortcut stays clickable`);
+    }
+    await page.evaluate(() => {
+        document.documentElement.style.removeProperty('--server-font-scale');
+        addConsoleView({ engineId: 'f', profileName: 'default', identifierKey: 'narrow-header' });
+        document.querySelector('.console-section').style.flexGrow = '0';
+    });
+    assert.equal(await page.locator('.consoleSettingsBtn').first().isVisible(), false, 'hide in a narrow split pane');
+    assert.equal(await page.locator('.consoleSettingsBtn').last().isVisible(), true, 'keep in the wider sibling pane');
+    await page.locator('.console-section').first().evaluate(pane => { pane.style.flexGrow = '1'; });
+    await page.locator('.consoleSettingsBtn').first().click();
+    await page.waitForFunction(() => document.getElementById('engineSettingsDialog').open
+        && !document.getElementById('engineSettingsReset').disabled
+        && document.getElementById('engineSettingsDepth').value === '23');
+    await page.locator('#engineSettingsClose').click();
+    await page.evaluate(() => document.body.classList.remove('independent'));
+    assert.equal(await page.locator('.consoleSettingsBtn:visible').count(), 0, 'engine settings require Independence mode');
+    await page.evaluate(() => document.body.classList.add('independent'));
+    await page.setViewportSize({ width: 360, height: 800 });
+    assert.equal(await page.locator('.consoleSettingsBtn:visible').count(), 0, 'narrow screens keep the existing compact Settings shortcut');
+    assert.deepEqual(errors, []);
+});
+
 test('dragging narrow panels closed keeps icon-only Settings beside the pin without the action panel', async t => {
     const { page, errors } = await fixture(t, { serverSettings: true });
     await page.locator('#engineSettingsClose').click();
@@ -1837,8 +1903,8 @@ test('global board settings and curves are isolated from engine profiles', async
     await openMain();
     assert.equal(await page.locator('#boardRenderingSettings').evaluate(section =>
         section.tagName === 'DIV' && !section.querySelector('summary, details')
-        && section.nextElementSibling.querySelector('#serverBackgroundPick') !== null), true,
-    'shared controls are expanded directly above the custom background setting');
+        && section.nextElementSibling.id === 'consoleAppearanceSettings'), true,
+    'shared controls are expanded directly above console appearance');
     assert.equal(await page.locator('#ind-renderSquarePlayer').isVisible(), true);
     assert.deepEqual(await page.locator('#boardRenderingSettings').evaluate(section => {
         const style = getComputedStyle(section);

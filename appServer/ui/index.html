@@ -235,6 +235,28 @@
             <input id="boardRenderingOpacity" type="range" min="1" max="100" step="1" data-setting="renderingOpacity">
         </div>
     </div>
+    <div id="consoleAppearanceSettings">
+        <div class="server-settings-row"><label for="serverLogColor-engine" data-i18n="consoleEngineColor">Engine output color</label><input id="serverLogColor-engine" type="color" data-log-color="engine"></div>
+        <div class="server-settings-row"><label for="serverLogColor-user" data-i18n="consoleCommandColor">Command color</label><input id="serverLogColor-user" type="color" data-log-color="user"></div>
+        <div class="server-settings-row"><label for="serverLogColor-error" data-i18n="consoleErrorColor">Error color</label><input id="serverLogColor-error" type="color" data-log-color="error"></div>
+        <div class="server-settings-row"><label for="serverLogColor-info" data-i18n="consoleInfoColor">Info color</label><input id="serverLogColor-info" type="color" data-log-color="info"></div>
+        <div class="server-settings-row"><label for="serverLogColor-system" data-i18n="consoleSystemColor">System color</label><input id="serverLogColor-system" type="color" data-log-color="system"></div>
+        <div class="server-settings-row"><label for="serverLogColor-savedConfig" data-i18n="consoleConfigColor">Saved configuration color</label><input id="serverLogColor-savedConfig" type="color" data-log-color="savedConfig"></div>
+        <div class="server-settings-row"><label for="serverLogColor-defaultStartCommand" data-i18n="consoleStartupColor">Startup command color</label><input id="serverLogColor-defaultStartCommand" type="color" data-log-color="defaultStartCommand"></div>
+        <div class="server-settings-row"><label for="serverLogColor-timestamp" data-i18n="consoleTimeColor">Timestamp color</label><input id="serverLogColor-timestamp" type="color" data-log-color="timestamp"></div>
+        <div class="server-settings-row">
+            <label for="serverLogFontFamily" data-i18n="consoleFont">Console font</label>
+            <select id="serverLogFontFamily"><option value="default" data-i18n="automatic">Automatic</option></select>
+        </div>
+        <div class="server-settings-row">
+            <label for="serverLogFontWeight" data-i18n="consoleFontWeight">Console font weight</label>
+            <select id="serverLogFontWeight">
+                <option>100</option><option>200</option><option>300</option><option selected>400</option>
+                <option>500</option><option>600</option><option>700</option><option>800</option><option>900</option>
+            </select>
+        </div>
+        <div class="server-settings-row"><label for="serverLogFontSize" data-i18n="consoleFontSize">Console font size</label><input id="serverLogFontSize" type="range" min="10" max="24" step="1" value="14"></div>
+    </div>
     <div class="server-settings-row">
         <label for="serverBackgroundPick" data-i18n="backgroundImage">Custom Background Image</label>
         <div class="file-control">
