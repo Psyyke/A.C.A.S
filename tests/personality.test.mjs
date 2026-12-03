@@ -1190,6 +1190,38 @@ test('profile selection isolates personalities and leaves learning, warnings, va
     assert.equal(rankProfileMoves(instance, 'a', startFen, [{ ...moves[0], hintDetail:'piece' }, moves[1]])[0].playerUci, 'e2e4');
 });
 
+test('profile personality ranks candidates at their turn-overridden search position', () => {
+    const position = new Chess();
+    position.move('e4');
+    const actualFen = position.fen();
+    const parts = actualFen.split(' ');
+    parts[1] = 'w';
+    parts[3] = '-';
+    const analyzedFen = parts.join(' ');
+    const moves = ['d2d4', 'g1f3'].map(playerUci => ({
+        player:[playerUci.slice(0, 2), playerUci.slice(2, 4)], playerUci, fen:analyzedFen, cp:0, mate:null
+    }));
+    const instance = { pV:{ main:{ personality:knight(), chessVariant:'chess' } },
+        gameStateHistory:[{ fen:{ full:startFen } }, { fen:{ full:actualFen } }] };
+    assert.equal(rankProfileMoves(instance, 'main', actualFen, moves)[0].playerUci, 'g1f3');
+    assert.equal(rankProfileMoves(instance, 'main', analyzedFen, moves)[0].playerUci, 'g1f3');
+    const blackFen = startFen.replace(' w ', ' b ');
+    const blackMoves = ['e7e6', 'g8f6'].map(playerUci => ({
+        player:[playerUci.slice(0, 2), playerUci.slice(2, 4)], playerUci, fen:blackFen, cp:0, mate:null
+    }));
+    assert.equal(rankProfileMoves(instance, 'main', startFen, blackMoves)[0].playerUci, 'g8f6');
+    const withoutEnPassant = actualFen.split(' ');
+    withoutEnPassant[3] = '-';
+    const sameTurnMoves = ['e7e6', 'g8f6'].map(playerUci => ({
+        player:[playerUci.slice(0, 2), playerUci.slice(2, 4)], playerUci,
+        fen:withoutEnPassant.join(' '), cp:0, mate:null
+    }));
+    assert.equal(rankProfileMoves(instance, 'main', actualFen, sameTurnMoves)[0].playerUci, 'g8f6');
+    assert.throws(() => rankProfileMoves(instance, 'main', actualFen,
+        [moves[0], { ...moves[1], fen:actualFen }]), /inconsistent search positions/);
+    assert.throws(() => rankProfileMoves(instance, 'main', startFen, moves), /inconsistent search positions/);
+});
+
 test('workspace version two preserves personalities and old workspaces stay version one', () => {
     const stack = { mode:'priority', orientation:'white', active:'a',
         layers:[{ id:'a', name:'Book', color:'#527783', enabled:true, book:new Map() }] };

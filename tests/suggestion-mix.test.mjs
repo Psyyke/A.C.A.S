@@ -85,6 +85,20 @@ test('personality stays inside the chosen engine category and preserves the orig
     assert.equal(mix.pickFromPools([bestPool], false, () => 0).pick.source.playerUci, 'e2e4');
 });
 
+test('funneling ranks personality moves using the engine search turn', async () => {
+    const { mix, instance } = harness({ main:{ suggestionMixShared:false } });
+    const analyzedFen = fen.replace(' w ', ' b ');
+    const variables = instance.pV.main;
+    variables.personality = createPersonality('Knights', { knight:100, pawn:-100 });
+    variables.hintCandidates.moves = ['e7e6', 'd7d5', 'g8f6'].map(code => ({
+        ...move(code), fen:analyzedFen
+    }));
+    await mix.configure();
+    setMixOptions(mix, { weights:weightsFor('alternative') });
+    const pool = await mix.collect('main', variables, fen);
+    assert.equal(mix.pickFromPools([pool], false, () => 0).pick.source.playerUci, 'g8f6');
+});
+
 test('learned personality habits replace the percentages only when enabled', async () => {
     const { mix, instance, calls } = harness({ main:{ suggestionMixShared:false, suggestionMixPersonality:true } });
     const variables = instance.pV.main;
@@ -142,7 +156,7 @@ test('Funneling applies PBIN BinProp preferences inside learned habit groups', a
     const position = '4k3/8/8/8/8/8/q7/R3K3 w Q - 0 1';
     const variables = instance.pV.main;
     instance.currentFen = position;
-    variables.hintCandidates = { fen:position, moves:[move('a1b1'), move('a1a2')] };
+    variables.hintCandidates = { fen:position, moves:[move('a1b1'), move('a1a2')].map(candidate => ({ ...candidate, fen:position })) };
     const material = personalityRules.find(rule => rule.motif?.code === 'MAT');
     const profile = createPersonality('Material', { [material.id]:100 });
     profile.mistakes = { moves:[10], officers:[4], weights:Array.from({ length:4 }, () => [100, 0, 0, 0, 0, 0]) };

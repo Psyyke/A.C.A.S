@@ -10,11 +10,20 @@ export function rankProfileMoves(instance, profile, fen, moves) {
     if(!variables?.personality || variables.learningMode || variables.onlyShowWarningMoves
         || variables.useChess960 || !['chess', 'standard', 'normal'].includes(variables.chessVariant || 'chess')
         || moves.some(move => move.playerHidden || move.hintDetail && move.hintDetail !== 'full')) return moves;
+    const analyzedFen = moves[0]?.fen ?? fen;
+    const reversed = fen.split(' ');
+    reversed[3] = '-';
+    const withoutEnPassant = reversed.join(' ');
+    reversed[1] = reversed[1] === 'w' ? 'b' : 'w';
+    if(analyzedFen !== fen && analyzedFen !== withoutEnPassant && analyzedFen !== reversed.join(' ')
+        || moves.some(move => move.fen && move.fen !== analyzedFen))
+        throw new Error('Personality candidates have inconsistent search positions.');
     const candidates = moves.map(move => ({ code: move.playerUci
         || `${move.player?.[0]}${move.player?.[1]}${move.playerPromotion || ''}`, cp: move.cp, mate: move.mate,
         ...(Number.isFinite(move.policy) ? { policy: move.policy } : {}), source: move }));
-    const ranked = rankPersonality(variables.personality, fen, candidates, {
-        history: instance.gameStateHistory?.map(state => state.fen?.full).filter(Boolean) || []
+    const ranked = rankPersonality(variables.personality, analyzedFen, candidates, {
+        history: analyzedFen === fen || analyzedFen === withoutEnPassant
+            ? instance.gameStateHistory?.map(state => state.fen?.full).filter(Boolean) || [] : []
     });
     if(ranked === candidates) return moves;
     const best = variables.hintCandidates?.fen === fen ? variables.hintCandidates.moves.find(move => !move.isFuture) : moves[0];
