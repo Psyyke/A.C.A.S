@@ -202,53 +202,47 @@
     align-items: center;
     gap: 18px;
 }
-.elo-accuracy-table {
-    overflow-x: auto;
-    border: 2px solid #213a43;
-    border-bottom-width: 5px;
-    border-radius: 5px;
+:is(.elo-accuracy-table, .personality-guide-card) {
+    min-width: 0;
+    background: white;
+    border: 1px solid #d5dfe2;
+    border-bottom: 3px solid #9aafb3;
+    border-radius: 4px;
 }
-.elo-accuracy-table table {
+.elo-accuracy-table { overflow-x: auto; }
+.personality-guide-card { overflow: hidden; }
+:is(.elo-accuracy-table, .book-page .personality-guide-card) table {
     display: table;
     width: 100%;
     margin: 0;
     border: 0;
     border-collapse: collapse;
-    table-layout: fixed;
+    color: #213a43;
+    font: 600 16px/1.5 "Rubik", sans-serif;
     font-variant-numeric: tabular-nums;
 }
-.elo-accuracy-table tr {
+:is(.elo-accuracy-table, .book-page .personality-guide-card) tr {
     display: table-row;
-}
-.elo-accuracy-table th:first-child {
-    width: 34%;
-}
-.elo-accuracy-table th[scope="row"],
-.elo-accuracy-table tbody td,
-.elo-accuracy-table thead th:last-child {
-    font-family: "Rubik", sans-serif;
-}
-.elo-accuracy-table th,
-.elo-accuracy-table td {
-    font-family: "Mona Sans", sans-serif;
-    display: table-cell;
-    padding: 14px 18px;
     border: 0;
-    border-bottom: 1px solid #ebebeb;
+    background: transparent;
+    font: inherit;
+}
+:is(.elo-accuracy-table, .book-page .personality-guide-card) :is(th, td) {
+    padding: 6px 10px;
+    border: 0;
+    border-bottom: 1px solid #dce5e6;
     text-align: left;
     vertical-align: middle;
+    font: inherit;
     overflow-wrap: anywhere;
 }
-.elo-accuracy-table tr > :last-child {
-    border-left: 1px solid #ebebeb;
+:is(.elo-accuracy-table, .book-page .personality-guide-card) thead {
+    background: #eef4f3;
 }
-.elo-accuracy-table thead {
-    background: #f5f5f5;
+:is(.elo-accuracy-table, .book-page .personality-guide-card) thead th {
+    font-weight: 700;
 }
-.elo-accuracy-table tbody th {
-    font-weight: 500;
-}
-.elo-accuracy-table tbody tr:last-child > * {
+:is(.elo-accuracy-table, .book-page .personality-guide-card) tbody tr:last-child > * {
     border-bottom: 0;
 }
 .elo-guide-art {

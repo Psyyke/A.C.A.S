@@ -515,6 +515,9 @@ textarea:hover,
     border-style: var(--settings-input-border-style);
     border-color: var(--settings-input-border-color);
 }
+.dropdown-input:not(.dropdown-input-special) .dropdown-input-container {
+    padding-block: 1px;
+}
 .dropdown-input .dropdown-icon {
     width: 20px;
     height: 20px;
@@ -725,6 +728,7 @@ dialog .dropdown-list-container[popover]::backdrop {
     flex-direction: row;
     align-items: center;
     width: fit-content;
+    padding-block: 1px;
     border-radius: var(--settings-input-border-radius);
     background-color: var(--settings-input-main-bg-color);
     color: rgb(255 255 255 / 75%);
@@ -864,6 +868,26 @@ dialog {
     border-color:rgb(255 255 255 / 30%);
     max-width: 600px;
     max-height: 85%;
+}
+dialog:has(> .floaty-container) {
+    --scrollbar-width: 3px;
+    --scrollbar-height: 3px;
+}
+dialog:has(> .floaty-container),
+dialog:has(> .floaty-container) * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb-background) transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+    dialog:has(> .floaty-container),
+    dialog:has(> .floaty-container) * {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+    dialog:has(> .floaty-container)::-webkit-scrollbar-button,
+    dialog:has(> .floaty-container) ::-webkit-scrollbar-button {
+        display: none;
+    }
 }
 dialog > .floaty-container {
     position: relative;

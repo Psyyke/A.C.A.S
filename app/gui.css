@@ -29,6 +29,10 @@
 html:root {
     --scrollbar-width: 4px;
     --scrollbar-track-background: rgb(0 0 0 / 40%);
+    scrollbar-gutter: stable;
+}
+html:has(dialog:modal) {
+    background-color: color-mix(in srgb, var(--background-texture-base, #5f8895) 27%, #000);
 }
 @supports (-moz-appearance: none) {
     html {
@@ -774,6 +778,9 @@ cg-container {
     :is(#acas-settings-container, dialog) .setting-panel-title {
         font-size: 17px;
     }
+    #chess-engine-profile-tabs .profile-tab p {
+        font-size: 14px;
+    }
     :is(#acas-settings-container, dialog) :is(.dropdown-item, .dropdown-none-item) {
         font-size: 16px;
     }
@@ -1114,9 +1121,9 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
     text-shadow: 0px 2px 0px #000;
 }
 #tos-continue-button:active {
-	transform: scale(0.9);
-	margin-bottom: 10px;
-	transform: translateY(10px) !important;
+	border-bottom-width: 5px !important;
+	margin-top: 10px !important;
+	transform: translateY(3px) !important;
 }
 #tos-continue-button:hover {
 	transform: scale(1);
@@ -1824,7 +1831,7 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	height: 20px;
 	align-items: center;
 	grid-gap: 5px;
-	padding: 5px 10px 5px 10px;
+	padding: 6px 10px 6px 10px;
 	font-size: 18px;
 	font-weight: 400;
 	border-radius: 6px;
@@ -3643,11 +3650,16 @@ dialog > .floaty-container::before,
 		border-inline-width: 0;
         border-top: 3px solid rgb(0 0 0 / 40%);
         border-bottom: 3px solid rgb(0 0 0 / 20%);
+        margin-top: -1px;
 	}
 	#acas-header,
 	#acas-header::before {
 		border-radius: 0;
         border-bottom: 2px solid rgb(255 255 255 / 3%);
+	}
+	body:has(#acas-instance-container > .acas-instance) #acas-header,
+	body:has(#acas-instance-container > .acas-instance) #acas-header::before {
+        margin-bottom: 1px;
 	}
 	.acas-instance .instance-header,
 	.acas-instance .instance-feedback-container,

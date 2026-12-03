@@ -47,13 +47,6 @@
 .book-page #personality-guide > section { margin: 0; padding: 0; }
 .book-page #personality-guide :is(.bi-arrow-right, .bi-bookmark) { display: inline-flex; width: 1em; height: 1em; vertical-align: -0.1em; }
 .personality-guide-icon-label { white-space: nowrap; }
-.personality-guide-card { min-width: 0; overflow: hidden; background: white; border: 1px solid #d5dfe2; border-bottom: 3px solid #9aafb3; border-radius: 4px; }
-.book-page .personality-guide-card table { display: table; width: 100%; margin: 0; border: 0; border-collapse: collapse; color: #213a43; font: 600 16px/1.5 "Rubik", sans-serif; font-variant-numeric: tabular-nums; }
-.book-page .personality-guide-card tr { display: table-row; border: 0; background: transparent; font: inherit; }
-.book-page .personality-guide-card :is(th, td) { padding: 6px 10px; border: 0; border-bottom: 1px solid #dce5e6; text-align: left; vertical-align: middle; font: inherit; overflow-wrap: anywhere; }
-.book-page .personality-guide-card thead { background: #eef4f3; }
-.book-page .personality-guide-card thead th { font-weight: 700; }
-.book-page .personality-guide-card tbody tr:last-child > * { border-bottom: 0; }
 .book-page .personality-guide-card .maia-field-help { margin-left: 4px; vertical-align: middle; }
 .book-page .personality-guide-card .maia-field-help > button { display: inline-flex; align-items: center; justify-content: center; min-height: 0; height: auto; line-height: 1; opacity: 0.35; }
 .book-page .personality-guide-card .maia-field-help:is(:hover, :focus-within) > button { opacity: 1; }

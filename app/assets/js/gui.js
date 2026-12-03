@@ -95,7 +95,7 @@ function initializeWebhookTemplateEditor() {
 
 export function setThemeColorHex(value) {
     document.body.style['background-color'] = value || null;
-    document.body.style.setProperty('--background-texture-base', value || '#5f8895');
+    document.documentElement.style.setProperty('--background-texture-base', value || '#5f8895');
     acasInstanceContainer.style['background-color'] = value || null;
     updatePipData({ [THEME_COLOR_STORAGE_KEY]: value });
     localStorage.setItem(THEME_COLOR_STORAGE_KEY, value);

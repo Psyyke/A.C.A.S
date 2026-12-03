@@ -20,6 +20,11 @@ function displayNoUserscriptNotification(isEnable) {
 }
 
 function displayTOS() {
+    document.querySelector('#tos-agreement-label').onclick = function(event) {
+        if(!event.target.closest('a'))
+            tosCheckboxElem.click();
+    }
+
     tosCheckboxElem.onchange = function() {
         if(tosCheckboxElem.checked) {
             tosContinueBtnElem.classList.add('active');
