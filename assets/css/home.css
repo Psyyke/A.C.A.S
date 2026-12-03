@@ -294,6 +294,43 @@ body {
     25%  { transform: rotate(0deg) scale(1); }
     100% { transform: rotate(0deg) scale(1); } 
 }
+.page-home .home-actions .tweaking {
+    position: relative;
+    isolation: isolate;
+    animation: none;
+}
+.page-home .home-actions .tweaking:active {
+    /* Draw the shorter border without changing the flex item's layout. */
+    border-bottom-color: transparent;
+    background-image: linear-gradient(#213a43, #213a43);
+    background-origin: border-box;
+    background-clip: border-box;
+    background-position: center bottom 3px;
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    transform: translateY(3px);
+}
+.page-home .home-actions .tweaking::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 8px;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, transparent, #272727, transparent) 0 0 / 45% 2px no-repeat,
+        linear-gradient(90deg, transparent, #272727, transparent) 100% 100% / 45% 2px no-repeat,
+        linear-gradient(0deg, transparent, #272727, transparent) 0 100% / 2px 45% no-repeat,
+        linear-gradient(0deg, transparent, #272727, transparent) 100% 0 / 2px 45% no-repeat;
+    animation: home-action-outline 2.5s ease-in-out infinite alternate;
+}
+@keyframes home-action-outline {
+    to { background-position: 100% 0, 0 100%, 0 0, 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-home .home-actions .tweaking::after {
+        display: none;
+    }
+}
 .markdown-section-sub {
     padding: 50px clamp(20px, 6vw, 100px) !important;
 }
@@ -537,7 +574,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 30;
-    transition: padding 0.2s ease, border-bottom-width 0.2s ease;
+    transition: padding 0.2s ease, border-bottom-width 0.2s ease, margin-bottom 0.2s ease;
 }
 header.is-stuck {
     border-radius: 0;
@@ -546,6 +583,7 @@ header.is-stuck {
     header.is-stuck {
         padding: 5px 20px;
         border-bottom-width: 2px;
+        margin-bottom: 33px;
     }
     header.is-stuck a {
         font-size: 18px;
@@ -989,7 +1027,7 @@ header a:has(.bi, .site-nav-icon) {
     align-items: center;
     justify-content: center;
     font-family: "Mona Sans";
-    font-weight: 500;
+    font-weight: 600;
 }
 header div:nth-of-type(2) {
     display: flex;
@@ -1014,6 +1052,9 @@ th a {
     font-stretch: extra-expanded;
     font-size: 16px;
     font-weight: 800;
+}
+.page-home .home-actions a {
+    color: #272727;
 }
 th a .bi {
     -webkit-text-stroke: 1px currentColor;

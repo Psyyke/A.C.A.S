@@ -34,6 +34,14 @@ html:root {
 html:has(dialog:modal) {
     background-color: color-mix(in srgb, var(--background-texture-base, #5f8895) 27%, #000);
 }
+body:has(dialog:modal)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--background-texture-base, #5f8895);
+    pointer-events: none;
+}
 @supports (-moz-appearance: none) {
     html {
         scrollbar-color: var(--scrollbar-thumb-background) var(--scrollbar-track-background);
