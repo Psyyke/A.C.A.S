@@ -675,6 +675,7 @@ cg-container {
     stroke-linejoin: round;
 }
 .future-line-actions [hidden] { display: none; }
+.future-line-stale .future-line-body { opacity: .4; pointer-events: none; transition: opacity .15s; }
 .future-line-body {
     flex: 1;
     display: flex;

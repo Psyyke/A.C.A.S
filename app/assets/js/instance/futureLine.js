@@ -6,6 +6,8 @@ import FutureEval from './futureEval.js';
 const EVAL_DEPTH = 10;
 const ALTERNATIVE_DEPTH = 12;
 const ALTERNATIVE_COLOR = '#ffffff';
+// How long the old picks wait, dimmed, for the next position's hints before the bar hides.
+const STALE_MS = 2000;
 
 const icons = {
     previous: '<path d="m15 6-6 6 6 6"/>',
@@ -32,8 +34,13 @@ export default class FutureLine {
             if(this.active && this.frames[this.index]?.fen === fen) this.render();
         });
         this.positionChanged = event => {
-            // The next hints rebuild the bar for the new position.
-            if(event.detail.instance === instance && instance.currentFen !== this.rootFen) this.clear();
+            if(event.detail.instance !== instance || instance.currentFen === this.rootFen) return;
+            // The bar stays put so it doesn't flash between moves, and hides if the new position brings no hints.
+            if(this.active || !this.actions) return this.clear();
+            this.stale = true;
+            this.actions.classList.add('future-line-stale');
+            clearTimeout(this.staleTimer);
+            this.staleTimer = setTimeout(() => this.clear(), STALE_MS);
         };
         this.translate = () => this.actions && this.render();
         this.keydown = event => {
@@ -60,8 +67,14 @@ export default class FutureLine {
         }
         const host = this.instance.instanceElem?.querySelector('.chessboard-components > .chessground-x');
         if(!host) return;
-        const reuse = this.actions && this.profile === profile && this.rootFen === this.instance.currentFen && this.host === host;
-        if(!reuse) {
+        const reuse = this.actions && this.profile === profile && this.host === host
+            && (this.stale || this.rootFen === this.instance.currentFen);
+        if(reuse && this.stale) {
+            this.unstale();
+            this.rootFen = this.instance.currentFen;
+            this.selected = 0;
+            this.actions.querySelector('.future-line-body').scrollLeft = 0;
+        } else if(!reuse) {
             this.clear();
             this.profile = profile;
             this.rootFen = this.instance.currentFen;
@@ -139,6 +152,7 @@ export default class FutureLine {
     }
 
     explore(lineIndex) {
+        if(this.stale) return;
         this.selected = lineIndex;
         this.index = 1;
         this.active = true;
@@ -272,8 +286,15 @@ export default class FutureLine {
         this.liveOverlay = null;
     }
 
+    unstale() {
+        clearTimeout(this.staleTimer);
+        this.stale = false;
+        this.actions?.classList.remove('future-line-stale');
+    }
+
     clear(profile) {
         if(profile && this.profile !== profile) return;
+        this.unstale();
         this.removeBoard();
         this.actions?.remove();
         this.actions = null;

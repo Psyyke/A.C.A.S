@@ -193,6 +193,18 @@ test('future viewer picks a line, steps with arrow keys, resets on a new positio
     assert.equal(await page.locator('.future-line-caption').textContent(), '2/4: e5 (-M2)', 'mates count down');
     await page.keyboard.press('Escape');
     assert.equal(await fill.evaluate(element => element.style.height), '50%', 'closing restores the live score');
+    await page.evaluate(() => {
+        fixture.instance.currentFen = fixture.frames[2].fen;
+        document.dispatchEvent(new CustomEvent('acas-board-position', { detail: { instance: fixture.instance } }));
+    });
+    assert.equal(await page.locator('.future-line-actions.future-line-stale').count(), 1, 'the bar waits dimmed for the next hints');
+    await page.evaluate(() => fixture.viewer.update(fixture.viewer.lines, 'main', 5, fixture.viewer.colors));
+    assert.equal(await page.locator('.future-line-actions:not(.future-line-stale)').count(), 1, 'new hints reuse the bar');
+    await page.evaluate(() => {
+        fixture.instance.currentFen = fixture.frames[3].fen;
+        document.dispatchEvent(new CustomEvent('acas-board-position', { detail: { instance: fixture.instance } }));
+    });
+    await page.locator('.future-line-actions').waitFor({ state: 'detached', timeout: 4000 });
     const warning = 'rgb(255, 165, 0)';
     await page.evaluate(({ colors, warning }) => {
         const [best, other] = fixture.lines;
