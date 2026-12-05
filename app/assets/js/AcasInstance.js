@@ -1434,7 +1434,8 @@ export default class AcasInstance {
             this.futureLine ??= new FutureLine(this);
             this.futureLine.update(visibleLines, profile, futureSettings.futureMoveCount, {
                 player: futureSettings.primaryArrowColorHex, secondary: futureSettings.secondaryArrowColorHex,
-                opponent: futureSettings.opponentArrowColorHex, opacity: normalMoveOpacity / 100 });
+                opponent: futureSettings.opponentArrowColorHex, opacity: normalMoveOpacity / 100,
+                styles: variables.moveStyles });
         } else if(!this.futureLine?.active) this.futureLine?.clear(profile);
         if(!silent) variables.pastMoveObjects = [];
 

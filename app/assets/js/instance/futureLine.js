@@ -106,7 +106,14 @@ export default class FutureLine {
     }
 
     lineColor(line) {
-        return line.rank === 0 ? this.colors.player : this.colors.secondary ?? this.colors.player;
+        return this.colors.styles?.get(line.move.playerUci)?.color
+            ?? (line.rank === 0 ? this.colors.player : this.colors.secondary ?? this.colors.player);
+    }
+
+    lineScale(line) {
+        const style = this.colors.styles?.get(line.move.playerUci);
+        return style ? computeArrowScale(style.rank, style.total)
+            : computeArrowScale(line.rank ?? 0, line.total ?? this.lines.length);
     }
 
     evaluation(line, plies = 0) {
@@ -226,7 +233,7 @@ export default class FutureLine {
         const arrow = (move, type, color, line) => {
             if(!isSquare(move?.[0]) || !isSquare(move?.[1]) || move[0] === move[1]) return;
             this.drawer.createShape('arrow', [move[0], move[1]],
-                moveArrowConfig(type, color, opacity, computeArrowScale(line.rank ?? 0, line.total ?? this.lines.length)));
+                moveArrowConfig(type, color, opacity, this.lineScale(line)));
         };
         // The start shows every suggestion like the live board does, and later steps hint the next move.
         if(this.index === 0) {

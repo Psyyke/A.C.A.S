@@ -193,6 +193,14 @@ test('future viewer picks a line, steps with arrow keys, resets on a new positio
     assert.equal(await page.locator('.future-line-caption').textContent(), '2/4: e5 (-M2)', 'mates count down');
     await page.keyboard.press('Escape');
     assert.equal(await fill.evaluate(element => element.style.height), '50%', 'closing restores the live score');
+    const warning = 'rgb(255, 165, 0)';
+    await page.evaluate(({ colors, warning }) => {
+        const [best, other] = fixture.lines;
+        fixture.viewer.update([best, { ...other, move: { ...other.move, playerUci: 'e2e4' } }], 'main', 5,
+            { ...colors, styles: new Map([['e2e4', { color: warning, rank: 1, total: 2 }]]) });
+    }, { colors, warning });
+    assert.deepEqual(await picks.evaluateAll(elements => elements.map(element => element.style.getPropertyValue('--move-color'))),
+        [colors.player, warning], 'a pick takes the color its live arrow was drawn with, like a mistake color');
     await page.evaluate(() => fixture.viewer.destroy());
 });
 test('live future-move checkbox enables its adjacent count and persists without narrowing the layout', async t => {

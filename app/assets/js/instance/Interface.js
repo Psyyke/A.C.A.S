@@ -463,6 +463,11 @@ export default class Interface {
 
         this.AcasInstance.pV[profile].activeSquareListeners = squareListeners;
         this.AcasInstance.pV[profile].pipMoveShapes = pipMoveShapes;
+        // Future Moves matches each pick to the arrow actually drawn, warnings included.
+        variables.moveStyles = new Map([...parentStyles].map(([uci, { index, ctx }]) => [uci, {
+            color: index === 0 ? ctx.primaryArrowColorHex : ctx.secondaryArrowColorHex,
+            rank: index, total: ctx.totalRanks
+        }]));
         variables.pipWarningMoves = onlyShowWarningMoves
             ? moveObjArr.filter(move => move.suggestionMix || keptWarnings.includes(move)) : [];
         if(moveObjArr.some(move => move.suggestionMix)) {
