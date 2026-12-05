@@ -29,9 +29,9 @@ function observeFloatyDropdown(list) {
     observer.observe(list);
 }
 
-function initializeFloatyDropdown(list, input) {
+function initializeViewportDropdown(list, input) {
     const dialog = list.closest('dialog');
-    if(!dialog || list.closest('.dropdown-input-special')) return;
+    if((!dialog && !list.closest('.background-texture-picker')) || list.closest('.dropdown-input-special')) return;
     if(typeof list.showPopover !== 'function') {
         observeFloatyDropdown(list);
         return;
@@ -44,7 +44,7 @@ function initializeFloatyDropdown(list, input) {
 
     function position() {
         if(!list.matches(':popover-open')) return;
-        if(!dialog.open || !trigger.isConnected || !list.children.length) return close();
+        if((dialog && !dialog.open) || !trigger.isConnected || !list.children.length) return close();
         const bounds = trigger.getBoundingClientRect();
         const edge = 8;
         if(bounds.bottom <= 0 || bounds.top >= innerHeight) return close();
@@ -77,7 +77,7 @@ function initializeFloatyDropdown(list, input) {
 
     function open() {
         clearTimeout(hoverTimer);
-        if(input.disabled || !dialog.open || !list.isConnected || !list.children.length) return;
+        if(input.disabled || (dialog && !dialog.open) || !list.isConnected || !list.children.length) return;
         if(!list.matches(':popover-open')) list.showPopover();
         position();
         if(!list.matches(':popover-open')) return;
@@ -100,14 +100,14 @@ function initializeFloatyDropdown(list, input) {
     list.addEventListener('click', event => {
         if(event.target.closest('.dropdown-item[data-value]')) close();
     });
-    dialog.addEventListener('keydown', event => {
+    (dialog ?? trigger).addEventListener('keydown', event => {
         if(event.key === 'Escape' && list.matches(':popover-open')) {
             event.preventDefault();
             event.stopPropagation();
             close();
         }
     }, true);
-    dialog.addEventListener('close', close);
+    dialog?.addEventListener('close', close);
     list.addEventListener('toggle', event => {
         if(event.newState === 'closed') close();
     });
@@ -152,7 +152,7 @@ export function initializeDropdown(dropdownElem) {
     const iconElem = dropdownElem.querySelector('.dropdown-icon');
     const listContainerElem = dropdownElem.querySelector('.dropdown-list-container');
     // Engine option dropdowns are initialized before they are attached.
-    requestAnimationFrame(() => initializeFloatyDropdown(listContainerElem, inputElem));
+    requestAnimationFrame(() => initializeViewportDropdown(listContainerElem, inputElem));
 
     function updateDropdown(showAll) {
         const listItems = [...listContainerElem.querySelectorAll('.dropdown-item')]

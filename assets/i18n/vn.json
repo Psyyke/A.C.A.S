@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Chọn nội dung hồ sơ này muốn gộp lại"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Ẩn trợ giúp", "Ẩn gợi ý và tạm dừng giọng nói mà không dừng phân tích"],
+        "mediaKeepAlive": ["Âm thanh nền", "Cố gắng giữ ứng dụng hoạt động khi bảng nổi đóng"],
         "ghostScreenCapture": ["Đọc màn hình bằng máy chủ", "Cho phép máy chủ cục bộ tìm và đọc bàn cờ mà không cần chia sẻ màn hình qua trình duyệt"],
         "advancedSearchMode": ["Chế độ tìm kiếm","Chọn giới hạn tìm kiếm"],
         "advancedSearchMovetime": ["Thời gian động cơ (ms)","Thời gian mỗi nước đi"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Tự động ẩn (ms)", "Tự động ẩn các tính năng trợ giúp sau khoảng thời gian này"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Chế độ chia sẻ màn hình",
+            "title": "Phân tích cờ vua",
+            "banner": "{userscript} để có nước đi nhanh và ổn định hơn (cả trên điện thoại) hoặc dùng {server} làm lựa chọn bên ngoài an toàn hơn cho máy tính",
+            "install": "Tải userscript",
+            "dismiss": "Đóng",
+            "welcome": "Có vẻ bạn đang dùng A.C.A.S mà chưa cài userscript. Để vẽ lên bàn cờ, hãy cài {userscript} hoặc {server}.",
+            "userscript": "userscript",
+            "server": "máy chủ cục bộ",
+            "tos": "Rất vui vì bạn ghé qua! Có vẻ bạn chưa cài userscript, nên hiện tại chúng tôi chỉ có thể hiển thị nước đi và phân tích trong ứng dụng này.\n\nĐể bắt đầu, hãy chia sẻ màn hình có bàn cờ. Bạn có thể cài userscript bất cứ lúc nào để dùng thêm tính năng ngay trên trang cờ vua <𝟑 .ᐟ",
+            "waitingTitle": "Chia sẻ bàn cờ",
+            "waitingSubtitle": "Chọn màn hình cửa sổ hoặc thẻ để bắt đầu",
+            "captureGesture": "Nhấn Chia sẻ màn hình để chọn bàn cờ",
+            "storageError": "Không lưu được cài đặt\nKiểm tra bộ nhớ trình duyệt rồi thử lại"
+        },
         "screenBoard": {
             "serverSearching": "Máy chủ cục bộ đang tìm bàn cờ...",
             "serverReading": "Máy chủ cục bộ đang đọc bàn cờ.",
@@ -276,7 +293,7 @@
             "crashed": "Việc đọc màn hình đã dừng đột ngột.",
             "stopped": "Đã dừng đọc màn hình được chia sẻ.",
             "setupFailed": "Không thể bắt đầu đọc màn hình.",
-            "started": "Đang đọc màn hình của bạn. Mở bàn cờ và bàn cờ sẽ xuất hiện ở đây.",
+            "started": "A.C.A.S đọc màn hình bạn chia sẻ để tìm bàn cờ. Mọi thứ được xử lý ngay trên thiết bị của bạn, nên nội dung màn hình vẫn riêng tư.",
             "overlayUpdate": "Cập nhật máy chủ cục bộ để định vị hình vẽ trên màn hình được chia sẻ.",
             "overlayLimit": "Đã đạt giới hạn đối chiếu ảnh chụp màn hình.",
             "overlayNoMatch": "Bàn cờ được chia sẻ đang bị ẩn hoặc không có vị trí khớp duy nhất trên màn hình.",
@@ -733,7 +750,7 @@
         "revisitReconnect": "Quay lại trang để kết nối lại",
         "winning": "Đang thắng",
         "losing": "Đang thua",
-        "excessiveTabChangeWarning": "Cảnh báo: Phát hiện chuyển tab quá nhiều. Việc liên tục chuyển tab có thể dẫn đến bị cấm tài khoản.\n\nĐể tránh phải chuyển tab, hãy thử một trong các cách sau:\n- Mở hai cửa sổ riêng biệt cạnh nhau\n- Hiển thị nước đi ngay trên trang (cách này dễ bị phát hiện)\n- Bật TTS (đọc nước đi thành tiếng)\n- Bật tùy chọn Bảng Nổi",
+        "excessiveTabChangeWarning": "Cảnh báo: Phát hiện chuyển tab quá nhiều. Việc liên tục chuyển tab có thể dẫn đến bị cấm tài khoản.\n\nĐể tránh phải chuyển tab, hãy thử một trong các cách sau:\n- Mở hai cửa sổ riêng biệt cạnh nhau\n- Hiển thị nước đi ngay trên trang (cách này dễ bị phát hiện)\n- Bật TTS (đọc nước đi thành tiếng)\n- Bật tùy chọn Bảng Nổi\n- Dùng tab chia màn hình nếu trình duyệt hỗ trợ\n- Dùng máy chủ cục bộ để vẽ trên màn hình máy tính",
         "otherUserscriptManagerWarning": "Rất khuyến khích dùng Tampermonkey để có trải nghiệm tốt nhất. Các lựa chọn khác có thể hoạt động, nhưng không có gì đảm bảo.",
         "instanceConnectionTermination": "Đã kết thúc phiên do mất kết nối.\n\nKhông như mong đợi? Hãy quay lại tab để kích hoạt lại A.C.A.S.",
         "calculationDepth": "Độ sâu",

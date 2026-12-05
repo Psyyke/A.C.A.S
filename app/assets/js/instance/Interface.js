@@ -313,7 +313,8 @@ export default class Interface {
             this.AcasInstance.getConfigValue(cfgKeys.secondaryArrowColorHex, profile),
             this.AcasInstance.getConfigValue(cfgKeys.opponentArrowColorHex, profile),
             this.AcasInstance.getConfigValue(cfgKeys.moveAsFilledSquares, profile),
-            this.AcasInstance.getConfigValue(cfgKeys.displayMovesOnExternalSite, profile),
+            this.AcasInstance.getConfigValue(cfgKeys.displayMovesOnExternalSite, profile)
+                .then(value => value || window.ACAS_SCREENSHARE_ONLY && this.AcasInstance.domain === 'EloEye'),
             this.AcasInstance.getEngineName(profile)
         ]);
 
@@ -716,6 +717,10 @@ export default class Interface {
             return;
         }
 
+        if(this.assistanceFen !== fen) {
+            this.assistanceFen = fen;
+            this.assistancePositionStartedAt = Date.now();
+        }
         const request = (this.boardUpdateRequest || 0) + 1;
         this.boardUpdateRequest = request;
         this.boardUpdateFen = fen;
@@ -761,6 +766,8 @@ export default class Interface {
             });
             await this.AcasInstance.syncDynamicSettings();
             if(this.boardUpdateRequest !== request || this.AcasInstance.currentFen !== fen || this.AcasInstance.instanceClosed) return;
+            await START_CONCEAL_ASSISTANCE_POSITION(this.AcasInstance, fen, this.assistancePositionStartedAt);
+            if(this.boardUpdateRequest !== request || this.AcasInstance.currentFen !== fen || this.AcasInstance.instanceClosed) return;
             if(instanceFenElem) instanceFenElem.innerText = fen;
 
             await this.updateLearningBoard();
@@ -790,7 +797,8 @@ export default class Interface {
         if(basicFen) this.lastAcceptedBasicFen = basicFen;
         annotateOpponentMove.call(this.AcasInstance, currentStateObj, previousFen).catch(error => console.warn('[Audio] Move annotation failed:', error));
         this.AcasInstance.renderFeedback(currentStateObj).catch(error => console.warn('[Feedback] Board refresh failed:', error));
-        this.AcasInstance.calculateBestMoves(fen, calculateMovesConfig).catch(error =>
+        // A newly accepted position belongs to every profile, including engines that became ready together.
+        this.AcasInstance.calculateBestMoves(fen, { ...calculateMovesConfig, specificProfileName: undefined }).catch(error =>
             console.error('[Engine] Board update calculation failed:', error));
 
         if(this.AcasInstance.debugLogsEnabled) {

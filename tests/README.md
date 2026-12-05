@@ -1,6 +1,42 @@
 # Regression tests
 
+## Settings layout
+
+`node --test tests\floaty-layout.test.mjs`
+checks matching concealment borders and control widths and presses floaty save buttons at narrow
+and desktop widths without changing the dialog size or adding horizontal scrolling
+Checkbox presses check the live app with dynamic controls and fractional zoom
+Pixel checks cover visible border compression while settings and nearby rows stay put
+Center and edge clicks must still toggle the checkbox
+Pressed faces keep rounded corners and hover outlines including the bordered tool styles
+
+`node --test tests\concealment-timing.test.mjs`
+checks the two second reveal and four second conceal window along with manual hiding
+profile delays setting changes stale timers and board cleanup
+Both timers control the live Conceal Assistance checkbox even when it starts checked
+Either timer can run alone and manual changes leave later timed transitions in place
+The live Ghost server browser check also follows the window through external screen drawing
+and checks that refreshing settings cannot restore a hidden master switch
+
 ## Screenshare
+
+`node --test tests\screen-only.test.mjs tests\ghost-welcome.test.mjs`
+checks startup without a userscript on supported desktop and mobile browsers
+and keeps the install screen for browsers without capture support
+It covers terms acceptance automatic capture attempts disabled settings
+large config import and export and the one-time handoff to userscript storage
+Userscript edits are mirrored back to browser storage without queueing another handoff
+Settings loading only stores missing defaults for the userscript and never overwrites edits from a newer selection
+Concurrent tabs keep independent edits and cannot bring removed profiles back
+Curve saves share the same atomic config updates as ordinary settings
+Live profile checks create and remove screen analysis engines including reusing a name
+Pending writes guard refresh and failed transactions leave the previous config intact
+Mobile settings request numeric or decimal keyboards without changing control types
+External screen engines close on restarts engine replacements and stopping capture
+Capture requests are simulated so these checks never share your desktop
+Piece image checks deliberately fail stylesheet and SVG requests
+They check that pieces become visible again without a reload and that switching
+between all four piece styles still works
 
 `$env:SCREEN_BOARD_ARTWORK_DIR='C:\path\to\pieces'` enables
 `node --test tests\screen-board-artwork.test.mjs`. Supply your own twelve PNGs
@@ -30,6 +66,8 @@ beyond ten seconds, skips a larger empty board to find a paused middlegame and
 resumes automatically after losing a confirmed board.
 Mouse gesture checks cover two-click moves, drags, same-square deselection,
 outside clicks, variants, changing positions and native listener cleanup.
+Connection checks cover ordered external engine replacement and page-owned cleanup
+before disconnecting or leaving the page without touching another session's engines
 `node --test tests\desktop-board-reader.test.mjs` checks opt-in native capture,
 single-GUI ownership, the optional approval hook, denial and cancellation, stale/private
 coordinates, disconnect races and errors. Forced rescan checks ownership,
@@ -747,14 +785,17 @@ cancellation, fallback notifications and illegal-move rejection.
 
 Production EloEye now uses `BoardSession`: ordinary Chessground DOM boards and
 explicit same-origin `BroadcastChannel` sessions. No game iframes or per-match
-userscript contexts are created. The GUI still uses the installed userscript
-for settings/storage, but game state and hints do not travel through manager
+userscript contexts are created. The GUI uses userscript storage when installed
+or browser storage without it, but game state and hints do not travel through manager
 storage or userscript DOM observers. This measures the configured GUI profile
 and its visible suggestions, **not** end-to-end parsing/Auto Move on chess sites.
 The EloEye page itself does not require the userscript or its page globals.
 Readiness and the GUI's manager name use request/reply messages on the same-origin
-session channel; no GM-storage heartbeat is written. The GUI still needs the
-userscript for its normal configuration/storage access. W/D/L is shown compactly
+session channel; no GM-storage heartbeat is written. The `app/?eloeye` link also
+works without screen-sharing support and skips automatic capture prompts
+while keeping the usual terms flow. Browser-only EloEye sessions receive the GUI
+move hints even when drawing on external sites is disabled.
+W/D/L is shown compactly
 beside the match count, without a separate technical-details panel.
 Keep EloEye and the updated GUI on the same origin (scheme, hostname and port).
 

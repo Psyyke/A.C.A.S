@@ -148,6 +148,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Valitse, mitä tämä profiili kerää"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Piilota avustus", "Piilota vihjeet ja keskeytä puhe pysäyttämättä analyysiä"],
+        "mediaKeepAlive": ["Taustaääni", "Yrittää pitää sovelluksen käynnissä kun kelluva paneeli on suljettu"],
         "ghostScreenCapture": ["Lue näyttö palvelimella", "Anna paikallisen palvelimen löytää ja lukea pelilauta ilman näytön jakamista selaimessa"],
         "advancedSearchMode": ["Hakutila","Valitse haun raja"],
         "advancedSearchMovetime": ["Moottorin miettimisaika (ms)","Aika siirtoa kohden"],
@@ -258,6 +260,21 @@
         "concealAssistanceAutoDelayMs": ["Automaattinen piilotus (ms)", "Piilota avustajatoiminnot automaattisesti tämän ajan jälkeen"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Näytönjakotila",
+            "title": "Shakkianalyysi",
+            "banner": "{userscript} nopeampia ja vakaampia siirtoja varten (myös puhelimella) tai turvallisempi ulkoinen {server} tietokoneelle",
+            "install": "Asenna käyttäjäskripti",
+            "dismiss": "Sulje",
+            "welcome": "Näyttää siltä, että käytät A.C.A.Sia ilman userscriptiä. Jos haluat piirroksia pelilaudalle, asenna {userscript} tai {server}.",
+            "userscript": "käyttäjäskripti",
+            "server": "paikallinen palvelin",
+            "tos": "Kiva kun olet täällä! Näyttää siltä, ettei userscriptiä ole asennettu, joten voimme toistaiseksi näyttää siirrot ja analyysin vain tässä sovelluksessa.\n\nAloita jakamalla näyttö, jolla shakkilauta näkyy. Voit asentaa userscriptin milloin vain, jos haluat käyttää lisätoimintoja suoraan shakkisivustolla <𝟑 .ᐟ",
+            "waitingTitle": "Jaa shakkilauta",
+            "waitingSubtitle": "Valitse näyttö ikkuna tai välilehti niin päästään alkuun",
+            "captureGesture": "Valitse pelilauta painamalla Näytönjako",
+            "storageError": "Asetusten tallennus ei onnistunut\nTarkista selaimen tallennustila ja yritä uudelleen"
+        },
         "screenBoard": {
             "serverSearching": "Paikallinen palvelin etsii pelilautaa...",
             "serverReading": "Paikallinen palvelin lukee pelilautaa.",
@@ -274,7 +291,7 @@
             "crashed": "Näytön lukeminen pysähtyi odottamatta.",
             "stopped": "Jaetun näytön lukeminen lopetettiin.",
             "setupFailed": "Näytön lukemista ei voitu aloittaa.",
-            "started": "Luetaan näyttöäsi. Avaa shakkilauta, niin se ilmestyy tänne.",
+            "started": "A.C.A.S lukee jakamaasi näyttöä löytääkseen shakkilaudan. Kaikki käsittely tapahtuu paikallisesti omalla laitteellasi, joten näytön sisältö pysyy yksityisenä.",
             "overlayUpdate": "Päivitä paikallinen palvelin näytönjaon piirrosten kohdistamista varten.",
             "overlayLimit": "Näyttökuvien kohdistusten enimmäismäärä saavutettu.",
             "overlayNoMatch": "Jaettu lauta on piilossa tai sille ei löydy yksiselitteistä vastinetta näytöltä.",
@@ -770,7 +787,7 @@
         "revisitReconnect": "Palaa sivulle yhdistääksesi uudelleen",
         "winning": "Voittamassa",
         "losing": "Häviämässä",
-        "excessiveTabChangeWarning": "Varoitus: Liiallista välilehtien vaihtoa havaittu. Jatkuva vaihto saattaa johtaa banniin.\n\nVältä välilehtien vaihtamista seuraavilla tavoilla:\n- Tee kaksi erillistä ikkunaa vierekkäin\n- Näytä siirrot sivulla (Tämä on helposti havaittavissa)\n- Ota TTS (Tekstistä puheeksi) käyttöön\n- Ota kelluvan paneelin asetus käyttöön",
+        "excessiveTabChangeWarning": "Varoitus: Liiallista välilehtien vaihtoa havaittu. Jatkuva vaihto saattaa johtaa banniin.\n\nVältä välilehtien vaihtamista seuraavilla tavoilla:\n- Tee kaksi erillistä ikkunaa vierekkäin\n- Näytä siirrot sivulla (Tämä on helposti havaittavissa)\n- Ota TTS (Tekstistä puheeksi) käyttöön\n- Ota kelluvan paneelin asetus käyttöön\n- Käytä selaimen jaettuja välilehtiä, jos ne ovat käytettävissä\n- Käytä paikallisen palvelimen näytölle piirtämistä tietokoneella",
         "otherUserscriptManagerWarning": "Tampermonkeyta suositellaan vahvasti parhaan kokemuksen takaamiseksi. Muutkin vaihtoehdot voivat toimia, mutta takeita ei ole.",
         "instanceConnectionTermination": "Instanssi päättyi yhteyden katkeamisen vuoksi.\n\nTuliko tämä yllätyksenä? Siirry takaisin shakkivälilehdelle aktivoidaksesi A.C.A.S:in uudelleen.",
         "calculationDepth": "Syvyys",

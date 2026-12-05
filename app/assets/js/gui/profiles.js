@@ -1,23 +1,25 @@
 import { settingsPanelsElem, addNewProfileBtn, profileTabs } from './elementDeclarations.js';
 import { setInstanceSelectionStatus } from './instances.js';
-import { saveSetting, loopThroughAndUpdateSettingsValues } from './settings.js';
+import { saveSetting, loopThroughAndUpdateSettingsValues, queueConfigUpdate } from './settings.js';
 import { guiBroadcastChannel } from '../gui.js';
 import { ensureOneDynamicEngineSettingVisible } from './dynamicEngineOptions.js';
 import { closeAllExternalEnginesWithId } from '../AcasWebSocketClient.js';
 import { updateExternalEngineDropdownState } from './externalEngine.js';
 
 let profileSortingInitialized = false;
+let profileFillVersion = 0;
+const pendingRemovals = new Set();
 
 function profileTabItems() {
     return [...profileTabs.querySelectorAll('.profile-tab')];
 }
 
 async function saveProfileOrder(order) {
-    const key = USERSCRIPT_SHARED_VARS.gmConfigKey;
-    const config = await USERSCRIPT.getValue(key);
-    const previous = Array.isArray(config.profileOrder) ? config.profileOrder : [];
-    config.profileOrder = [...new Set([...order, ...previous])];
-    await USERSCRIPT.setValue(key, config);
+    await queueConfigUpdate(config => {
+        const previous = Array.isArray(config.profileOrder) ? config.profileOrder : [];
+        const names = new Set(Object.keys(config.global?.profiles ?? {}));
+        config.profileOrder = [...new Set([...order, ...previous])].filter(name => names.has(name));
+    });
     window.REFRESH_PIP_DISPLAY?.();
 }
 
@@ -143,41 +145,44 @@ async function deleteProfile(profileName) {
 
     if(!confirm(warningText)) return;
 
-    const gmConfigKey = USERSCRIPT_SHARED_VARS.gmConfigKey;
-
-    selectNearestProfileTab(profileTabs, profileName);
-    removeProfileTabItem(profileTabs, profileName);
-
-    const config = await USERSCRIPT.getValue(gmConfigKey);
+    const filter = { ...SETTING_FILTER_OBJ };
     const profileKey = GET_PROFILE_STORAGE_KEY(profileName);
+    if(pendingRemovals.has(profileKey)) return;
+    pendingRemovals.add(profileKey);
+    const selected = GET_PROFILE_STORAGE_KEY(filter.profileID) === profileKey;
+    const items = profileTabItems();
+    const index = items.findIndex(item => item.dataset.value === profileKey);
+    const nearest = items[index - 1] ?? items[index + 1];
+    let fallback = nearest?.dataset.value ?? 'default';
 
-    if(SETTING_FILTER_OBJ.instanceID) {
-        delete config?.[SETTING_FILTER_OBJ.type]?.[SETTING_FILTER_OBJ.instanceID]?.['profiles']?.[profileKey];
-    } else {
-        delete config?.[SETTING_FILTER_OBJ.type]?.['profiles']?.[profileKey];
+    try {
+        await queueConfigUpdate(config => {
+            const scope = filter.instanceID ? config?.[filter.type]?.[filter.instanceID] : config?.[filter.type];
+            delete scope?.profiles?.[profileKey];
+            if(!config.global?.profiles?.[fallback] && !config.instance?.[filter.instanceID]?.profiles?.[fallback])
+                fallback = 'default';
+            if(scope?.chessEngineProfile === profileKey) scope.chessEngineProfile = fallback;
+            if(!filter.instanceID) {
+                for(const instance of Object.values(config.instance ?? {})) {
+                    if(instance.chessEngineProfile === profileKey && !instance.profiles?.[profileKey])
+                        instance.chessEngineProfile = fallback;
+                }
+            }
+            if(!filter.instanceID && Array.isArray(config.profileOrder))
+                config.profileOrder = config.profileOrder.filter(name => name !== profileKey);
+        });
+    } finally {
+        pendingRemovals.delete(profileKey);
     }
-
-    await USERSCRIPT.setValue(gmConfigKey, config);
+    if(filter.type === SETTING_FILTER_OBJ.type && filter.instanceID === SETTING_FILTER_OBJ.instanceID) {
+        profileTabItems().find(item => item.dataset.value === profileKey)?.remove();
+        if(selected && GET_PROFILE_STORAGE_KEY(SETTING_FILTER_OBJ.profileID) === profileKey)
+            SETTING_FILTER_OBJ.profileID = fallback;
+        await fillProfileTabs();
+    }
+    guiBroadcastChannel.postMessage({ type: 'profilesChanged', data: { profileName, instanceID: filter.instanceID } });
     window.REFRESH_PIP_DISPLAY?.();
-
-    closeAllExternalEnginesWithId(profileName, 'profileName');
-}
-
-function selectNearestProfileTab(tabsElem, profileName) {
-    const listContainerElem = tabsElem.querySelector('.tabs-list-container');
-    if(!listContainerElem) return;
-
-    const listTabItems = [...listContainerElem.children].filter(x => x?.dataset?.value);
-    const formattedName = GET_PROFILE_STORAGE_KEY(profileName);
-    const indexOfCurrentTab = listTabItems.findIndex(x => x.dataset.value === formattedName);
-
-    if(indexOfCurrentTab >= 0) {
-        const nearestTab = listTabItems[indexOfCurrentTab - 1] || listTabItems[indexOfCurrentTab + 1];
-
-        setTimeout(() => {
-            nearestTab?.click();
-        }, 100);
-    }
+    await closeAllExternalEnginesWithId(GET_HUMAN_READABLE_PROFILE_NAME(profileName), 'profileName');
 }
 
 export function setProfileBubbleStatus(status, profileName, title = status) {
@@ -234,14 +239,21 @@ function addProfileTabItem(tabsElem, profileName, isDefault) {
               removalButton.classList.add('no-select');
               removalButton.title = 'Remove profile';
 
-        removalButton.onclick = () => {
-            deleteProfile(profileName);
+        removalButton.onclick = event => {
+            event.stopPropagation();
+            deleteProfile(profileName).catch(error => console.error('Could not remove profile:', error));
         };
 
         itemElem.appendChild(removalButton);
     }
 
-    itemElem.onclick = e => {
+    itemElem.onclick = e => selectProfile(e).catch(error => {
+        console.error('Could not select profile:', error);
+        fillProfileTabs().catch(console.error);
+    });
+
+    async function selectProfile(e) {
+        if(e.target?.closest('.profile-removal-button')) return;
         inputElem.value = profileName;
 
         const listItems = [...listContainerElem.querySelectorAll('.tab-item')]
@@ -255,18 +267,19 @@ function addProfileTabItem(tabsElem, profileName, isDefault) {
         const transitionTime = (e.isTrusted) ? 600 : null;
         settingPanelTransitionAnimation(transitionTime);
 
-        const didClickOnRemovalBtn = e?.target?.classList?.contains('profile-removal-button');
+        SETTING_FILTER_OBJ.profileID = profileName;
+        const filter = { ...SETTING_FILTER_OBJ };
+        updateExternalEngineDropdownState();
 
-        if(!didClickOnRemovalBtn) {
-            SETTING_FILTER_OBJ.profileID = profileName;
-            updateExternalEngineDropdownState();
-
-            saveSetting(inputElem, true); // save the profile setting
-            loopThroughAndUpdateSettingsValues(e.isTrusted); // update values since profile changed
-
-            // Use the current selection, even if another tab was clicked during the delay.
-            setTimeout(() => ensureOneDynamicEngineSettingVisible(), 250);
+        if(await saveSetting(inputElem, e.isTrusted, filter) === false) {
+            await fillProfileTabs();
+            return;
         }
+        if(Object.keys(filter).some(key => filter[key] !== SETTING_FILTER_OBJ[key])) return;
+        await loopThroughAndUpdateSettingsValues(e.isTrusted);
+
+        // Use the current selection, even if another tab was clicked during the delay.
+        setTimeout(() => ensureOneDynamicEngineSettingVisible(), 250);
     }
 
     if(addNewProfileBtn) {
@@ -278,24 +291,9 @@ function addProfileTabItem(tabsElem, profileName, isDefault) {
     return itemElem;
 }
 
-function removeProfileTabItem(tabsElem, itemValue, newValue) {
-    const encodedName = GET_PROFILE_STORAGE_KEY(itemValue);
-    const dropdownItem = tabsElem.querySelector(`*[data-value="${encodedName}"]`);
-    const dropdownInput = tabsElem.querySelector('input[data-default-value]');
-
-    if(!dropdownInput) {
-        dropdownItem?.remove();
-        return;
-    }
-
-    dropdownInput.value = (newValue || dropdownInput.dataset.defaultValue);
-
-    dropdownItem?.remove();
-
-    dropdownInput.dispatchEvent(new Event('change'));
-}
-
 export async function fillProfileTabs() {
+    const version = ++profileFillVersion;
+    const filter = { ...SETTING_FILTER_OBJ };
     initializeProfileSorting();
     const defaultValue = profileTabs.querySelector('input').dataset.defaultValue || 'default';
     let profileNames = await GET_PROFILE_NAMES();
@@ -305,7 +303,13 @@ export async function fillProfileTabs() {
     else if(!profileNames.includes(defaultValue))
         profileNames = [defaultValue, ...profileNames];
 
+    let selectedItem;
+    const currentActiveProfileName = await GET_GM_CFG_VALUE('chessEngineProfile', SETTING_FILTER_OBJ.instanceID, false);
+    if(version !== profileFillVersion || Object.keys(filter).some(key => filter[key] !== SETTING_FILTER_OBJ[key])) return;
     setInstanceSelectionStatus(profileNames.length > 1);
+    const selectedName = profileNames.includes(GET_PROFILE_STORAGE_KEY(filter.profileID)) ? GET_PROFILE_STORAGE_KEY(filter.profileID)
+        : profileNames.includes(currentActiveProfileName) ? currentActiveProfileName : defaultValue;
+    profileTabItems().filter(item => !profileNames.includes(item.dataset.value)).forEach(item => item.remove());
 
     for(const profileName of profileNames) {
         const formattedName = GET_PROFILE_STORAGE_KEY(profileName);
@@ -316,22 +320,25 @@ export async function fillProfileTabs() {
 
         if(nameExists) {
             addNewProfileBtn.before(nameExists);
+            if(formattedName === selectedName) selectedItem = nameExists;
             continue;
         }
 
         const isDefault = profileName?.toLowerCase() === defaultValue?.toLowerCase();
         const itemElem = addProfileTabItem(profileTabs, profileName, isDefault);
-        const currentActiveProfileName = await GET_GM_CFG_VALUE('chessEngineProfile', SETTING_FILTER_OBJ.instanceID, false);
+        if(formattedName === selectedName) selectedItem = itemElem;
+    }
 
-        if(profileName === currentActiveProfileName) {
-            setTimeout(() => {
-                itemElem.click();
-            }, 100);
-        }
+    if(selectedItem) {
+        SETTING_FILTER_OBJ.profileID = selectedItem.dataset.value;
+        profileTabs.querySelector('input').value = selectedItem.dataset.value;
+        profileTabItems().forEach(item => item.classList.toggle('selected-tab-item', item === selectedItem));
+        updateExternalEngineDropdownState();
+        await loopThroughAndUpdateSettingsValues();
     }
 }
 
-export function createNewProfile() {
+export async function createNewProfile() {
     while(true) {
         const msg = TRANS_OBJ?.profileNamePrompt ?? 'Enter the profile name:';
         const userInput = prompt(`${msg} `);
@@ -351,22 +358,27 @@ export function createNewProfile() {
         }
 
         if(profileName.length > 0 && !nameExists) {
-            const itemElem = addProfileTabItem(profileTabs, profileName);
-
-            setTimeout(() => {
-                itemElem.click();
-            }, 100);
-
-            setTimeout(() => {
-                guiBroadcastChannel.postMessage({
-                    'type': 'newProfileMade',
-                    'data' : { 'profileName': profileName }
-                });
-            }, 1000);
+            const filter = { ...SETTING_FILTER_OBJ };
+            await queueConfigUpdate(config => {
+                if(config.global?.profiles?.[profileName] || config.instance?.[filter.instanceID]?.profiles?.[profileName])
+                    throw new Error('That profile already exists');
+                const path = filter.instanceID ? [filter.type, filter.instanceID] : [filter.type];
+                INIT_NESTED_OBJECT(config, [...path, 'profiles']);
+                const scope = path.reduce((object, key) => object[key], config);
+                scope.profiles[profileName] = {};
+                scope.chessEngineProfile = profileName;
+            });
+            if(filter.type === SETTING_FILTER_OBJ.type && filter.instanceID === SETTING_FILTER_OBJ.instanceID) {
+                SETTING_FILTER_OBJ.profileID = profileName;
+                await fillProfileTabs();
+            }
+            guiBroadcastChannel.postMessage({
+                type: 'newProfileMade', data: { profileName: GET_HUMAN_READABLE_PROFILE_NAME(profileName), instanceID: filter.instanceID }
+            });
+            guiBroadcastChannel.postMessage({ type: 'profilesChanged', data: { instanceID: filter.instanceID } });
 
             break;
         }
     }
     
-    loopThroughAndUpdateSettingsValues();
 }

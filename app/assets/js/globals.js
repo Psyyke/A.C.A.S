@@ -63,6 +63,15 @@ let FULL_TRANS_OBJ = null; // set by translationProcessor.js
 let IS_INSTANCE_SETTING_BTN_DISABLED = false;
 let LAST_FORCE_CLOSE_TIME = 0;
 let CONCEAL_ASSISTANCE_ACTIVE = null;
+let CONCEAL_ASSISTANCE_OVERRIDE = null;
+let CONCEAL_OVERRIDE_AUTOMATIC = false;
+let CONCEAL_POSITION = null;
+let CONCEAL_REVEAL_TIMEOUT = null;
+let CONCEAL_DYNAMIC_VALUE = null;
+let CONCEAL_BASE_VALUE = null;
+let CONCEAL_SYNC_VERSION = 0;
+let CONCEAL_DELAY_VERSION = 0;
+let CONCEAL_SET_VERSION = 0;
 let CONCEAL_TIMEOUT = null;
 
 function GET_NO_INSTANCES_FONT_FAMILY(text) {
@@ -139,37 +148,46 @@ function FORMAT_MOVE_OBJ_TO_EXTERNAL_SITE(moveObjs) {
     return moveObjs.map(x => x?.data ?? x);
 }
 
-function APPLY_ASSISTANCE_CONCEALMENT(isConcealed) {
+function APPLY_ASSISTANCE_CONCEALMENT(isConcealed, scheduleAutoConceal = true) {
+    const changed = CONCEAL_ASSISTANCE_ACTIVE !== isConcealed;
     // Concealed right at instance creation
     if(CONCEAL_ASSISTANCE_ACTIVE === null && isConcealed)
         toast.warning(TRANS_OBJ?.concealmentActive ?? 'Concealment active!', 5000);
 
     CONCEAL_ASSISTANCE_ACTIVE = isConcealed;
+    const input = document.querySelector(`input[data-key="${CONCEAL_ASSISTANCE_ACTIVE_KEY}"]`);
+    if(input && input.checked !== isConcealed) {
+        input.checked = isConcealed;
+        input.dispatchEvent(new Event('acas-value-set'));
+    }
 
-    window.AcasInstances.forEach(async iObj => {
-        if(iObj.instance && typeof iObj.instance.close === "function") {
-            await WAIT_UNTIL_VAR(() => iObj.instance.BoardDrawer?.boardContainerElem);
-            const BoardDrawerSvg = iObj.instance.BoardDrawer.boardContainerElem;
+    Promise.all(window.AcasInstances.map(async ({ instance }) => {
+        if(instance && !instance.instanceClosed) {
+            const BoardDrawerSvg = instance.BoardDrawer?.boardContainerElem;
             
             if('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-            if(isConcealed) BoardDrawerSvg.style.display = 'none';
-            else {
+            if(BoardDrawerSvg && isConcealed) BoardDrawerSvg.style.display = 'none';
+            else if(BoardDrawerSvg) {
                 BoardDrawerSvg.style.display = 'block';
 
-                Object.keys(iObj.instance.pV).forEach(profileName => {
-                    const pending = iObj.instance.pV[profileName]?.pendingMoveDisplay;
-                    if(Array.isArray(pending) && (!iObj.instance.suggestionMix?.handles(profileName)
-                        || iObj.instance.isLearningProfile(profileName))) {
-                        iObj.instance.displayMoves(...pending);
+                for(const profileName of Object.keys(instance.pV)) {
+                    if(CONCEAL_ASSISTANCE_ACTIVE !== isConcealed || instance.instanceClosed) return;
+                    const variables = instance.pV[profileName];
+                    const pending = variables?.pendingMoveDisplay;
+                    if(Array.isArray(pending) && (pending[4] || variables.hintCandidates?.fen === instance.currentFen)
+                        && (!instance.suggestionMix?.handles(profileName)
+                        || instance.isLearningProfile(profileName))) {
+                        await instance.displayMoves(...pending);
                     }
-                });
-                if(iObj.instance.suggestionMix?.enabled) await iObj.instance.suggestionMix.render();
+                }
+                if(instance.suggestionMix?.enabled) await instance.suggestionMix.render();
             }
 
-            iObj.instance.CommLink.commands.applyAssistanceConcealment(isConcealed);
+            if(CONCEAL_ASSISTANCE_ACTIVE === isConcealed && !instance.instanceClosed)
+                await instance.CommLink?.commands?.applyAssistanceConcealment?.(isConcealed);
         }
-    });
+    })).catch(error => console.error('[Concealment] Could not update assistance:', error));
 
     const chessboardComponents = document.querySelectorAll('.chessboard-components, .instance-feedback-container');
 
@@ -179,39 +197,177 @@ function APPLY_ASSISTANCE_CONCEALMENT(isConcealed) {
 
     if(typeof REFRESH_PIP_DISPLAY === 'function') REFRESH_PIP_DISPLAY();
 
-    RUN_CONCEAL_ASSISTANCE_AUTO_DELAY();
+    if(changed && scheduleAutoConceal) RUN_CONCEAL_ASSISTANCE_AUTO_DELAY().catch(console.error);
+}
+
+async function SYNC_ASSISTANCE_CONCEALMENT() {
+    if(CONCEAL_POSITION && (CONCEAL_POSITION.instance.instanceClosed
+        || CONCEAL_POSITION.automated === false && CONCEAL_POSITION.instance.currentFen !== CONCEAL_POSITION.fen)) {
+        CANCEL_CONCEAL_ASSISTANCE_WINDOW();
+        if(CONCEAL_OVERRIDE_AUTOMATIC) {
+            CONCEAL_ASSISTANCE_OVERRIDE = null;
+            CONCEAL_OVERRIDE_AUTOMATIC = false;
+        }
+    }
+    // Timed windows keep their state until the next position decides, so profile syncs on a new move can't flash it.
+    const holding = Boolean(CONCEAL_POSITION && CONCEAL_POSITION.automated !== false);
+    const version = ++CONCEAL_SYNC_VERSION;
+    const config = await USERSCRIPT.getValue(USERSCRIPT_SHARED_VARS.gmConfigKey);
+    if(version !== CONCEAL_SYNC_VERSION) return;
+    let dynamicValue = null;
+    for(const { instance } of window.AcasInstances) {
+        if(!instance || instance.instanceClosed) continue;
+        const instanceID = instance.instanceID;
+        const globalProfiles = config?.global?.profiles ?? {};
+        const instanceProfiles = config?.instance?.[instanceID]?.profiles ?? {};
+        for(const name of new Set([...Object.keys(globalProfiles), ...Object.keys(instanceProfiles)])) {
+            if(!RESOLVE_GM_CFG_VALUE(config, 'engineEnabled', instanceID, name)) continue;
+            const curve = instanceProfiles[name]?.[DYNAMIC_SETTINGS_STORAGE_KEY]?.[CONCEAL_ASSISTANCE_ACTIVE_KEY]
+                ?? globalProfiles[name]?.[DYNAMIC_SETTINGS_STORAGE_KEY]?.[CONCEAL_ASSISTANCE_ACTIVE_KEY];
+            if(!curve?.enabled) continue;
+            const value = Boolean(RESOLVE_GM_CFG_VALUE(config, CONCEAL_ASSISTANCE_ACTIVE_KEY, instanceID, name));
+            dynamicValue = Boolean(dynamicValue || value);
+        }
+    }
+    // Timed windows and manual hiding take priority over dynamic decisions.
+    if(!holding) {
+        if(dynamicValue !== CONCEAL_DYNAMIC_VALUE
+            && !(CONCEAL_ASSISTANCE_OVERRIDE === true && !CONCEAL_OVERRIDE_AUTOMATIC)) {
+            CONCEAL_ASSISTANCE_OVERRIDE = null;
+            CONCEAL_OVERRIDE_AUTOMATIC = false;
+        }
+        CONCEAL_DYNAMIC_VALUE = dynamicValue;
+    }
+    const baseValue = Boolean(config?.global?.[CONCEAL_ASSISTANCE_ACTIVE_KEY]);
+    if(baseValue !== CONCEAL_BASE_VALUE && (CONCEAL_BASE_VALUE !== null || baseValue)) {
+        CONCEAL_ASSISTANCE_OVERRIDE = baseValue;
+        CONCEAL_OVERRIDE_AUTOMATIC = false;
+    }
+    CONCEAL_BASE_VALUE = baseValue;
+    const concealed = CONCEAL_ASSISTANCE_OVERRIDE ?? dynamicValue ?? baseValue;
+    if(concealed !== CONCEAL_ASSISTANCE_ACTIVE) APPLY_ASSISTANCE_CONCEALMENT(concealed, !holding);
+}
+
+function CANCEL_CONCEAL_ASSISTANCE_WINDOW() {
+    clearTimeout(CONCEAL_TIMEOUT);
+    clearTimeout(CONCEAL_REVEAL_TIMEOUT);
+    CONCEAL_DELAY_VERSION++;
+    CONCEAL_POSITION = null;
+}
+
+function APPLY_AUTOMATIC_ASSISTANCE_CONCEALMENT(isConcealed) {
+    CONCEAL_ASSISTANCE_OVERRIDE = isConcealed;
+    CONCEAL_OVERRIDE_AUTOMATIC = true;
+    if(CONCEAL_ASSISTANCE_ACTIVE !== isConcealed)
+        APPLY_ASSISTANCE_CONCEALMENT(isConcealed, false);
+}
+
+async function START_CONCEAL_ASSISTANCE_POSITION(instance, fen, startedAt) {
+    if(instance.instanceClosed || instance.currentFen !== fen || instance.concealmentFen === fen) return;
+    instance.concealmentFen = fen;
+    CANCEL_CONCEAL_ASSISTANCE_WINDOW();
+    CONCEAL_POSITION = { instance, fen, startedAt, automated: null };
+    await RUN_CONCEAL_ASSISTANCE_AUTO_DELAY();
 }
 
 async function RUN_CONCEAL_ASSISTANCE_AUTO_DELAY() {
-    const delay = await GET_GM_CFG_VALUE(CONCEAL_ASSISTANCE_DELAY_KEY, false, false);
+    clearTimeout(CONCEAL_TIMEOUT);
+    clearTimeout(CONCEAL_REVEAL_TIMEOUT);
+    const version = ++CONCEAL_DELAY_VERSION;
+    const delay = Number(await GET_GM_CFG_VALUE(CONCEAL_ASSISTANCE_DELAY_KEY, false, false));
 
-    if(delay && !CONCEAL_ASSISTANCE_ACTIVE) {
+    if(version !== CONCEAL_DELAY_VERSION) return;
+    if(!Number.isFinite(delay) || delay < 0 || delay > 3600000) {
+        console.warn('[Concealment] Invalid auto delay:', delay);
+        if(CONCEAL_POSITION) CONCEAL_POSITION.automated = false;
+        return;
+    }
+    const position = CONCEAL_POSITION;
+    if(position) {
+        const { instance, fen, startedAt } = position;
+        const isCurrent = () => version === CONCEAL_DELAY_VERSION && CONCEAL_POSITION === position
+            && !instance.instanceClosed && instance.currentFen === fen;
+        const profiles = (await GET_PROFILES(instance.instanceID)).filter(profile => profile?.config.engineEnabled);
+        if(!isCurrent()) return;
+        if(!profiles.length) {
+            CANCEL_CONCEAL_ASSISTANCE_WINDOW();
+            if(CONCEAL_OVERRIDE_AUTOMATIC) {
+                CONCEAL_ASSISTANCE_OVERRIDE = null;
+                CONCEAL_OVERRIDE_AUTOMATIC = false;
+                await SYNC_ASSISTANCE_CONCEALMENT();
+            }
+            return;
+        }
+        // Without Auto Conceal, Move Delay only holds back the move drawings of each profile.
+        position.automated = delay > 0;
+        position.hideDelay = delay;
+        if(!position.automated) {
+            CONCEAL_OVERRIDE_AUTOMATIC = false;
+            await SYNC_ASSISTANCE_CONCEALMENT();
+            return;
+        }
+        const delays = profiles.map(profile => Number(profile.config.moveDisplayDelay ?? 0));
+        if(delays.some(value => !Number.isFinite(value) || value < 0)) {
+            console.warn('[Concealment] Invalid move display delay:', delays);
+            position.automated = false;
+            return;
+        }
+        const revealDelay = Math.min(...delays);
+        const elapsed = Date.now() - startedAt;
+        APPLY_AUTOMATIC_ASSISTANCE_CONCEALMENT(elapsed < revealDelay || delay > 0 && elapsed >= delay);
+        if(elapsed < revealDelay && (delay === 0 || revealDelay < delay)) {
+            CONCEAL_REVEAL_TIMEOUT = setTimeout(() => {
+                if(isCurrent() && (delay === 0 || Date.now() - startedAt < delay))
+                    APPLY_AUTOMATIC_ASSISTANCE_CONCEALMENT(false);
+            }, revealDelay - elapsed);
+        }
+        if(delay > 0 && elapsed < delay) {
+            CONCEAL_TIMEOUT = setTimeout(() => {
+                if(isCurrent()) APPLY_AUTOMATIC_ASSISTANCE_CONCEALMENT(true);
+            }, delay - elapsed);
+        }
+        return;
+    }
+    if(delay > 0 && !CONCEAL_ASSISTANCE_ACTIVE && window.AcasInstances.some(({ instance }) =>
+        instance && !instance.instanceClosed && Object.keys(instance.pV).length)) {
         CONCEAL_TIMEOUT = setTimeout(() => {
-            SET_CONCEAL_ASSISTANCE(true);
+            if(version === CONCEAL_DELAY_VERSION) APPLY_AUTOMATIC_ASSISTANCE_CONCEALMENT(true);
         }, delay);
     }
 }
 
-async function SET_CONCEAL_ASSISTANCE(isConcealed) {
-    clearTimeout(CONCEAL_TIMEOUT);
-
-    const gmConfigKey = USERSCRIPT_SHARED_VARS.gmConfigKey;
-    const config = await USERSCRIPT.getValue(gmConfigKey);
-
-    config.global[CONCEAL_ASSISTANCE_ACTIVE_KEY] = isConcealed;
-
-    await USERSCRIPT.setValue(gmConfigKey, config);
-
-    APPLY_ASSISTANCE_CONCEALMENT(isConcealed);
+async function SET_CONCEAL_ASSISTANCE(isConcealed, persist = true) {
+    const version = ++CONCEAL_SET_VERSION;
+    await SYNC_ASSISTANCE_CONCEALMENT();
+    if(version !== CONCEAL_SET_VERSION) return;
+    isConcealed = Boolean(isConcealed);
+    const input = document.querySelector(`input[data-key="${CONCEAL_ASSISTANCE_ACTIVE_KEY}"]`);
+    if(persist) {
+        if(!input) throw new Error('Conceal Assistance control is missing');
+        const { saveSetting } = await import('./gui/settings.js');
+        if(version !== CONCEAL_SET_VERSION) return;
+        input.checked = isConcealed;
+        input.dispatchEvent(new Event('acas-value-set'));
+        await saveSetting(input, true);
+        if(version !== CONCEAL_SET_VERSION) return;
+    }
+    CONCEAL_BASE_VALUE = isConcealed;
+    CONCEAL_SYNC_VERSION++;
+    CONCEAL_ASSISTANCE_OVERRIDE = isConcealed;
+    CONCEAL_OVERRIDE_AUTOMATIC = false;
+    if(input && input.checked !== isConcealed) {
+        input.checked = isConcealed;
+        input.dispatchEvent(new Event('acas-value-set'));
+    }
+    if(CONCEAL_ASSISTANCE_ACTIVE !== isConcealed) APPLY_ASSISTANCE_CONCEALMENT(isConcealed, false);
+    if(!isConcealed && CONCEAL_POSITION?.hideDelay > 0
+        && Date.now() - CONCEAL_POSITION.startedAt >= CONCEAL_POSITION.hideDelay)
+        CANCEL_CONCEAL_ASSISTANCE_WINDOW();
+    if(!CONCEAL_POSITION?.automated) await RUN_CONCEAL_ASSISTANCE_AUTO_DELAY();
 }
 
 async function TOGGLE_CONCEAL_ASSISTANCE() {
-    const gmConfigKey = USERSCRIPT_SHARED_VARS.gmConfigKey;
-    const config = await USERSCRIPT.getValue(gmConfigKey);
-
-    const currentState = config?.global?.[CONCEAL_ASSISTANCE_ACTIVE_KEY] ?? false;
-
-    return SET_CONCEAL_ASSISTANCE(!currentState);
+    return SET_CONCEAL_ASSISTANCE(!CONCEAL_ASSISTANCE_ACTIVE);
 }
 
 function HANDLE_INPUT_ACTION(listenerType, source = 'local', event = null) {
@@ -911,7 +1067,8 @@ async function GET_PROFILE_FOR_INSTANCE(profileName, instanceID) {
         return false;
     }
 
-    profile.config = { ...config?.global, ...config?.instance?.[instanceID], ...globalProfileObj, ...instanceProfileObj };
+    profile.config = { ...window.ACAS_SETTING_DEFAULTS?.global, ...window.ACAS_SETTING_DEFAULTS?.profile,
+        ...config?.global, ...config?.instance?.[instanceID], ...globalProfileObj, ...instanceProfileObj };
     delete profile.config.profiles;
     profile.config[DYNAMIC_SETTINGS_STORAGE_KEY] = {
         ...globalProfileObj?.[DYNAMIC_SETTINGS_STORAGE_KEY],
@@ -927,7 +1084,12 @@ async function GET_PROFILE_FOR_INSTANCE(profileName, instanceID) {
         );
         if(baseValue !== undefined && resolved !== undefined) profile.config[key] = resolved;
     }
+    if(window.ACAS_SETTING_DEFAULTS?.resolveAdvancedMode) {
+        profile.config.enableAdvancedElo = window.ACAS_SETTING_DEFAULTS.resolveAdvancedMode(
+            profile.config.chessEngine, profile.config.useExternalChessEngine, profile.config.enableAdvancedElo);
+    }
 
+    if(window.ACAS_SCREENSHARE_ONLY) profile.config.movesOnDemand = false;
     return profile;
 }
 
@@ -977,6 +1139,7 @@ async function GET_ACTIVE_ENGINE_NAME(profileName) {
 
 function RESOLVE_GM_CFG_VALUE(config, key, instanceID, profileID) {
     if(profileID === null) return null;
+    if(window.ACAS_SCREENSHARE_ONLY && key === 'movesOnDemand') return false;
     if(typeof profileID === 'object') {
         profileID = profileID.name;
     }
@@ -987,19 +1150,26 @@ function RESOLVE_GM_CFG_VALUE(config, key, instanceID, profileID) {
         : globalProfile?.[key] !== undefined ? globalProfile
         : config?.instance?.[instanceID]?.[key] !== undefined ? config.instance[instanceID]
         : config?.global;
-    const value = source?.[key];
+    const value = source?.[key] ?? (profileKey ? window.ACAS_SETTING_DEFAULTS?.profile?.[key] : undefined)
+        ?? window.ACAS_SETTING_DEFAULTS?.global?.[key] ?? (key === 'concealAssistanceActive' ? false : undefined);
     if(value === undefined) return null;
 
     const curve = instanceProfile?.[DYNAMIC_SETTINGS_STORAGE_KEY]?.[key]
         ?? globalProfile?.[DYNAMIC_SETTINGS_STORAGE_KEY]?.[key];
+    let resolved = value;
     if(curve && curve.enabled) {
-        return (typeof AppDynamicSettingsCore === 'undefined' ? DynamicSettingsCore : AppDynamicSettingsCore).resolveValue(
+        resolved = (typeof AppDynamicSettingsCore === 'undefined' ? DynamicSettingsCore : AppDynamicSettingsCore).resolveValue(
             value,
             curve,
             DynamicSettingsCore?.getContext(instanceID)
         ) ?? value;
     }
-    return value;
+    if(key === 'enableAdvancedElo' && window.ACAS_SETTING_DEFAULTS?.resolveAdvancedMode) {
+        return window.ACAS_SETTING_DEFAULTS.resolveAdvancedMode(
+            RESOLVE_GM_CFG_VALUE(config, 'chessEngine', instanceID, profileID),
+            RESOLVE_GM_CFG_VALUE(config, 'useExternalChessEngine', instanceID, profileID), resolved);
+    }
+    return resolved;
 }
 
 async function GET_GM_CFG_VALUES(keys, instanceID, profileID) {
@@ -1015,15 +1185,21 @@ async function GET_GM_CFG_VALUE(key, instanceID, profileID) {
 
 async function GET_GM_CFG_BASE_VALUE(key, instanceID, profileID) {
     if(profileID === null) return null;
-    if(typeof profileID === 'object') profileID = profileID.name;
     const config = await USERSCRIPT.getValue(USERSCRIPT_SHARED_VARS.gmConfigKey);
+    return RESOLVE_GM_CFG_BASE_VALUE(config, key, instanceID, profileID);
+}
+
+function RESOLVE_GM_CFG_BASE_VALUE(config, key, instanceID, profileID) {
+    if(profileID === null) return null;
+    if(typeof profileID === 'object') profileID = profileID.name;
     const profileKey = profileID ? GET_PROFILE_STORAGE_KEY(profileID) : null;
     const instanceProfile = profileKey ? config?.instance?.[instanceID]?.profiles?.[profileKey] : null;
     const globalProfile = profileKey ? config?.global?.profiles?.[profileKey] : null;
     if(instanceProfile?.[key] !== undefined) return instanceProfile[key];
     if(globalProfile?.[key] !== undefined) return globalProfile[key];
     if(config?.instance?.[instanceID]?.[key] !== undefined) return config.instance[instanceID][key];
-    return config?.global?.[key] ?? null;
+    return config?.global?.[key] ?? (profileKey ? window.ACAS_SETTING_DEFAULTS?.profile?.[key] : undefined)
+        ?? window.ACAS_SETTING_DEFAULTS?.global?.[key] ?? null;
 }
 
 async function GET_GM_DYNAMIC_CURVE(key, instanceID, profileID) {
@@ -1272,6 +1448,19 @@ function FORMAT_CHESS_FONT(str) {
         ?.toLowerCase();
 }
 
+function RESOLVE_CHESS_FONT(value) {
+    const fonts = ['staunty', 'merida', 'cburnett', 'letters'];
+    const format = font => typeof font === 'string' ? FORMAT_CHESS_FONT(font) : null;
+    const font = format(value);
+    if(fonts.includes(font)) return font;
+
+    const input = document.querySelector('input[data-key="chessFont"]');
+    const fallback = [input?.value, input?.dataset.defaultValue].map(format).find(name => fonts.includes(name));
+    if(!fallback) throw new Error('No valid default chess font is available');
+    console.warn('[Chess font] Missing or invalid setting, using', fallback);
+    return fallback;
+}
+
 function GET_BOARD_DIMENSION_PERCENTAGES(boardDimensionsObj) {
     const { width, height } = boardDimensionsObj;
     const isSquare = width === height;
@@ -1466,12 +1655,10 @@ function GET_PROFILE_STORAGE_KEY(profileName) {
     return `${PROFILE_STORAGE_KEY_PREFIX}${BASE64_ENCODE_UNICODE(rawName)}`;
 }
 
-async function MIGRATE_OUTDATED_PROFILE_KEYS() {
-    const gmConfigKey = USERSCRIPT_SHARED_VARS.gmConfigKey;
-    const config = await USERSCRIPT.getValue(gmConfigKey);
+function MIGRATE_OUTDATED_PROFILE_KEYS(config) {
     let hasChanges = false;
 
-    async function migrateProfiles(profilesObj) {
+    function migrateProfiles(profilesObj) {
         if(!profilesObj) return false;
         let changed = false;
 
@@ -1490,15 +1677,14 @@ async function MIGRATE_OUTDATED_PROFILE_KEYS() {
         return changed;
     }
 
-    if(config?.global?.profiles && await migrateProfiles(config.global.profiles)) hasChanges = true;
+    if(config?.global?.profiles && migrateProfiles(config.global.profiles)) hasChanges = true;
 
     if(config?.instance) {
         for(const inst of Object.values(config.instance)) {
-            if(inst?.profiles && await migrateProfiles(inst.profiles)) hasChanges = true;
+            if(inst?.profiles && migrateProfiles(inst.profiles)) hasChanges = true;
         }
     }
 
-    if(hasChanges) await USERSCRIPT.setValue(gmConfigKey, config);
     return hasChanges;
 }
 

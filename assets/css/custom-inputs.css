@@ -43,6 +43,7 @@ input:focus,
 .disabled-input {
     pointer-events: auto !important;
     opacity: 0.25 !important;
+    filter: blur(2px);
     cursor: not-allowed;
 }
 .disabled-input * {
@@ -130,8 +131,8 @@ input:focus,
 textarea:focus,
 input:hover,
 textarea:hover,
-.checkbox-container:hover,
-.acas-fancy-button:hover,
+.checkbox-container:hover::before,
+.acas-fancy-button:hover:not(:disabled),
 .language-dropdown-input .dropdown-input-container:hover {
     border-color: rgb(255 255 255 / 55%);
     outline: 2px solid rgb(255 255 255 / 35%) !important;
@@ -568,10 +569,10 @@ textarea:hover,
 .dropdown-input .dropdown-list-container:empty {
     display: none !important;
 }
-dialog .dropdown-list-container[popover]:not(:popover-open) {
+.dropdown-list-container[popover]:not(:popover-open) {
     display: none !important;
 }
-dialog .dropdown-list-container[popover]:popover-open {
+.dropdown-list-container[popover]:popover-open {
     display: block !important;
     position: fixed !important;
     left: var(--dropdown-x, 0px) !important;
@@ -585,7 +586,7 @@ dialog .dropdown-list-container[popover]:popover-open {
     max-height: min(300px, var(--dropdown-max-height, 300px));
     animation: none !important;
 }
-dialog .dropdown-list-container[popover]::backdrop {
+.dropdown-list-container[popover]::backdrop {
     background: transparent;
     pointer-events: none;
 }
@@ -816,23 +817,22 @@ dialog .dropdown-list-container[popover]::backdrop {
     text-decoration: none;
     box-shadow: 0 .1rem 0 rgb(0 0 0 / 10%);
 }
-.acas-fancy-button:hover {
+.acas-fancy-button:hover:not(:disabled) {
     transform: scale(1.05);
     cursor: pointer;
 }
-.acas-fancy-button:active {
-    border-width: 2px !important;
+/* Keep presses visual so wrapped settings retain their layout size. */
+.acas-fancy-button:active:not(:disabled) {
     transform: translateY(3px) !important;
-    margin-top: 3px !important;
 }
-/* Pressed buttons move/shrink away from the pointer; this keeps the original hit area so edge/corner clicks still fire */
-:is(.acas-fancy-button, .open-floaty-btn, .instance-settings-btn, .control-panel-btn, #tos-continue-button, #see-supported-sites-btn, .get-deal-btn, .install-notification-btn):active {
-    contain: layout;
+:where(.acas-fancy-button, .open-floaty-btn, .instance-settings-btn, .control-panel-btn, #tos-continue-button, #see-supported-sites-btn, .get-deal-btn, .install-notification-btn) {
+    position: relative;
 }
+/* Extend vertically for presses without adding horizontal scroll overflow. */
 :is(.acas-fancy-button, .open-floaty-btn, .instance-settings-btn, .control-panel-btn, #tos-continue-button, #see-supported-sites-btn, .get-deal-btn, .install-notification-btn):active::after {
     content: '';
     position: absolute;
-    inset: -12px;
+    inset: -12px 0;
 }
 /* Floaty */
 .open-floaty-btn {
@@ -850,10 +850,8 @@ dialog .dropdown-list-container[popover]::backdrop {
     border-style: var(--settings-input-border-style);
     border-color: var(--settings-input-border-color);
 }
-.open-floaty-btn:active {
-    border-width: 2px !important;
+.open-floaty-btn:active:not(:disabled) {
     transform: translateY(2px) !important;
-    margin-top: 0px !important;
 }
 dialog {
     border-radius: 5px;

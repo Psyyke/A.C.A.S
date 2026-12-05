@@ -1,6 +1,13 @@
 import { screenBoardBtn, screenBoardStatusElem } from './elementDeclarations.js';
 import { isScreenBoardSupported, startScreenBoard, stopScreenBoard } from '../screenBoard/index.js';
 import { screenBoardText } from '../screenBoard/translations.js';
+import { screenOnlyText } from './screenOnlyMode.js';
+
+let offerCapture;
+
+export function offerScreenBoard() {
+    offerCapture?.();
+}
 
 function translateScreenBoard() {
     const direction = typeof FULL_TRANS_OBJ === 'undefined' ? 'auto' : FULL_TRANS_OBJ?.textDirection ?? 'auto';
@@ -37,14 +44,19 @@ export function initializeScreenBoard() {
     const stopBtn = screenBoardStatusElem.querySelector('.screen-board-stop');
     const sync = running => {
         screenBoardStatusElem.classList.toggle('hidden', !running);
-        screenBoardBtn.classList.toggle('hidden', running);
+        screenBoardBtn.disabled = running;
     };
 
     screenBoardBtn.classList.remove('hidden');
-    screenBoardBtn.onclick = async () => {
-        if(screenBoardBtn.classList.contains('busy')) return;
+    offerCapture = screenBoardBtn.onclick = async () => {
+        if(screenBoardBtn.disabled || screenBoardBtn.classList.contains('busy')) return;
         screenBoardBtn.classList.add('busy');
-        try { await startScreenBoard({ onChange: sync }); }
+        try {
+            await startScreenBoard({
+                onChange: sync,
+                onActivationRequired: () => toast.message(screenOnlyText('captureGesture'), 5000)
+            });
+        }
         finally { screenBoardBtn.classList.remove('busy'); }
     };
     stopBtn.onclick = () => stopScreenBoard();

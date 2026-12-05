@@ -47,11 +47,11 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
         if(selectedVariant) variant = selectedVariant;
 
         let variantText = variant;
-        let chessFont = FORMAT_CHESS_FONT(await this.getConfigValue(this.configKeys.chessFont));
+        let chessFont = RESOLVE_CHESS_FONT(await this.getConfigValue(this.configKeys.chessFont));
 
         const isConcealAssistanceActive = await GET_GM_CFG_VALUE(CONCEAL_ASSISTANCE_ACTIVE_KEY);
         const formattedChessVariant = FORMAT_VARIANT(variant);
-        const shouldSwitchFont = chessFont === 'staunty' && ![
+        const fairyPiecesOnBoard = ![
             // Chess variants which don't have special pieces
             "chess", "crazyhouse", "chess960", 
             "kingofthehill", "threecheck", "3check", 
@@ -63,7 +63,7 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
             "shako", "knightmate", "perfect"
         ].includes(formattedChessVariant);
 
-        if(shouldSwitchFont)
+        if(chessFont === 'staunty' && fairyPiecesOnBoard)
             chessFont = 'merida';
 
         this.variantStartPosFen = startpos;
@@ -307,6 +307,9 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
             });
         }
 
+        this.fairyPiecesOnBoard = fairyPiecesOnBoard;
+        // Re-read so a font saved while the board was being built still wins.
+        this.setChessFont(await this.getConfigValue(this.configKeys.chessFont));
         this.instanceReady = true;
 
         if(fen.includes('8/8/8/8/8/8/8/8') && this.domain === 'chess.com') {
@@ -318,7 +321,8 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
 
         if(!oldInstanceElem) incrementUserUsageStat('createdInstances');
 
-        APPLY_ASSISTANCE_CONCEALMENT(isConcealAssistanceActive);
+        APPLY_ASSISTANCE_CONCEALMENT(CONCEAL_ASSISTANCE_ACTIVE ?? isConcealAssistanceActive);
+        SYNC_ASSISTANCE_CONCEALMENT().catch(console.error);
     } catch(e) { 
         console.error(e);
         this.environmentSetupRun = false;

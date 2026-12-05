@@ -956,6 +956,7 @@
     cursor: pointer;
 }
 .elo-mix-toggle .checkbox-container {
+    --checkbox-face-inset: -2px -2px -4px;
     width: 28px;
     height: 28px;
     --settings-input-border-radius: 5px;

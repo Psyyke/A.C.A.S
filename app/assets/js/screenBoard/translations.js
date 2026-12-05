@@ -16,7 +16,7 @@ export const screenBoardStrings = {
     crashed: 'The screen reader stopped unexpectedly.',
     stopped: 'Stopped reading the shared screen.',
     setupFailed: 'The screen reader could not start.',
-    started: 'Reading your screen. Open a chess board and it will show up here.',
+    started: 'A.C.A.S reads your shared screen to find the chessboard. Everything is processed locally on your device, so your screen content stays private.',
     overlayUpdate: 'Update the local server to position Screenshare drawings.',
     overlayLimit: 'Capture matching limit reached.',
     overlayNoMatch: 'Screenshare board is hidden or has no unique screen match.',

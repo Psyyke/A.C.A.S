@@ -230,12 +230,15 @@
 				}
 
 				elemArr
-					.filter(x => comparisonFormat(x.innerText) !== comparisonFormat(translation))
+					.filter(x => comparisonFormat(x.innerText) !== comparisonFormat(
+						window.ACAS_SCREENSHARE_ONLY && x.dataset.screenOnlyText
+							? TRANS_OBJ.screenOnly[x.dataset.screenOnlyText] : translation))
 					.forEach(x => {
 						console.warn('Translated:', x.innerText, '-->',  translation);
 
 						x.dir = FULL_TRANS_OBJ?.textDirection ?? 'auto';
-						x.innerText = translation;
+						x.innerText = window.ACAS_SCREENSHARE_ONLY && x.dataset.screenOnlyText
+							? TRANS_OBJ.screenOnly[x.dataset.screenOnlyText] : translation;
 					});
 			}
 		});

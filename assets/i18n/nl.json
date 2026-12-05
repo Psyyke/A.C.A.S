@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Kies wat dit profiel bundelt"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Hulp verbergen", "Verberg hints en pauzeer spraak zonder de analyse te stoppen"],
+        "mediaKeepAlive": ["Achtergrondaudio", "Probeert de app actief te houden wanneer het zwevende paneel gesloten is"],
         "ghostScreenCapture": ["Scherm lezen met server", "Laat de lokale server het bord zoeken en lezen zonder schermdeling in de browser"],
         "advancedSearchMode": ["Zoekmodus","Kies de zoeklimiet"],
         "advancedSearchMovetime": ["Engine-denktijd (ms)","Tijd per zet"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Automatisch verbergen (ms)", "Hulpfuncties na deze tijd automatisch verbergen"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Schermdeelmodus",
+            "title": "Schaakanalyse",
+            "banner": "{userscript} voor snellere en stabielere zetten (ook op je telefoon) of de {server} als veiligere externe optie op desktop",
+            "install": "Installeer gebruikersscript",
+            "dismiss": "Sluiten",
+            "welcome": "Het lijkt erop dat je A.C.A.S zonder userscript gebruikt. Installeer {userscript} of {server} om op het bord te tekenen.",
+            "userscript": "gebruikersscript",
+            "server": "lokale server",
+            "tos": "Leuk dat je er bent! Het lijkt erop dat je geen userscript hebt geïnstalleerd, dus kunnen we zetten en analyses voorlopig alleen in deze app tonen.\n\nDeel om te beginnen je scherm met het schaakbord erop. Je kunt het userscript altijd installeren om functies rechtstreeks op de schaaksite te gebruiken <𝟑 .ᐟ",
+            "waitingTitle": "Deel een schaakbord",
+            "waitingSubtitle": "Kies een scherm venster of tabblad om te beginnen",
+            "captureGesture": "Druk op Scherm delen om je bord te kiezen",
+            "storageError": "Je instellingen konden niet worden opgeslagen\nControleer de browseropslag en probeer het opnieuw"
+        },
         "screenBoard": {
             "serverSearching": "De lokale server zoekt naar een bord...",
             "serverReading": "De lokale server leest het bord.",
@@ -276,7 +293,7 @@
             "crashed": "Het lezen van het scherm is onverwacht gestopt.",
             "stopped": "Het lezen van het gedeelde scherm is gestopt.",
             "setupFailed": "Het lezen van het scherm kon niet worden gestart.",
-            "started": "Je scherm wordt gelezen. Open een schaakbord en het verschijnt hier.",
+            "started": "A.C.A.S leest je gedeelde scherm om het schaakbord te vinden. Alles wordt lokaal op je eigen apparaat verwerkt, dus de inhoud van je scherm blijft privé.",
             "overlayUpdate": "Werk de lokale server bij om tekeningen op het gedeelde scherm te plaatsen.",
             "overlayLimit": "De limiet voor het vergelijken van schermopnamen is bereikt.",
             "overlayNoMatch": "Het gedeelde bord is verborgen of heeft geen unieke overeenkomst op het scherm.",
@@ -743,7 +760,7 @@
         "revisitReconnect": "Bezoek de pagina opnieuw om opnieuw verbinding te maken",
         "winning": "Winnend",
         "losing": "Verliezend",
-        "excessiveTabChangeWarning": "Waarschuwing: Overmatig tabbladwisselen gedetecteerd. Vervolg dit kan leiden tot een ban.\n\nOm niet steeds tussen tabs te schakelen, doe een van de volgende,\n- Maak twee afzonderlijke vensters naast elkaar\n- Toon zetten op de pagina (Dit wordt gemakkelijk gedetecteerd)\n- Zet TTS (Text-to-Speech) in\n- Schakel de zwevende paneel instelling in",
+        "excessiveTabChangeWarning": "Waarschuwing: Overmatig tabbladwisselen gedetecteerd. Vervolg dit kan leiden tot een ban.\n\nOm niet steeds tussen tabs te schakelen, doe een van de volgende,\n- Maak twee afzonderlijke vensters naast elkaar\n- Toon zetten op de pagina (Dit wordt gemakkelijk gedetecteerd)\n- Zet TTS (Text-to-Speech) in\n- Schakel de zwevende paneel instelling in\n- Gebruik gesplitste tabbladen als je browser dat ondersteunt\n- Gebruik de lokale server om op je computerscherm te tekenen",
         "otherUserscriptManagerWarning": "Tampermonkey wordt sterk aanbevolen voor de beste ervaring. Andere opties werken misschien, maar zonder garantie.",
         "instanceConnectionTermination": "Instantie beëindigd wegens verlies van verbinding.\n\nOnverwacht? Bezoek het tabblad om A.C.A.S opnieuw te activeren.",
         "calculationDepth": "Diepte",

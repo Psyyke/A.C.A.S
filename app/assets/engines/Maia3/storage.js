@@ -22,6 +22,10 @@ export class MaiaModelStorage {
 
 			request.onsuccess = () => {
 				this.db = request.result;
+				this.db.onversionchange = () => {
+					this.db.close();
+					this.db = null;
+				};
 				resolve(request.result);
 			};
 

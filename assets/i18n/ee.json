@@ -148,6 +148,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Vali, mida see profiil filtreerib"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Peida abi", "Peida vihjed ja peata kõne analüüsi katkestamata"],
+        "mediaKeepAlive": ["Taustaheli", "Proovib hoida rakendust aktiivsena kui hõljuv paneel on suletud"],
         "ghostScreenCapture": ["Loe ekraani serveriga", "Luba kohalikul serveril mängulaud leida ja seda lugeda ilma brauseris ekraani jagamata"],
         "advancedSearchMode": ["Otsingurežiim","Vali otsingu piirang"],
         "advancedSearchMovetime": ["Mootori mõtlemisaeg (ms)","Aeg käigu kohta"],
@@ -259,6 +261,21 @@
 
     },
     "translations": {
+        "screenOnly": {
+            "name": "Ekraanijagamise režiim",
+            "title": "Maleanalüüs",
+            "banner": "{userscript} kiiremateks ja stabiilsemateks käikudeks (ka telefonis) või {server} turvalisemaks väliseks kasutuseks arvutis",
+            "install": "Hangi kasutajaskript",
+            "dismiss": "Sulge",
+            "welcome": "Paistab, et kasutad A.C.A.S-i ilma kasutajaskriptita. Joonistuste nägemiseks malelaual paigalda {userscript} või {server}.",
+            "userscript": "kasutajaskript",
+            "server": "kohalik server",
+            "tos": "Hea meel, et oled siin! Paistab, et kasutajaskript pole paigaldatud, seega saame praegu käike ja analüüsi näidata ainult selles rakenduses.\n\nAlustamiseks jaga ekraani, kus malelaud on näha. Lisafunktsioonide kasutamiseks otse malemängu veebisaidil saad kasutajaskripti igal ajal paigaldada <𝟑 .ᐟ",
+            "waitingTitle": "Jaga malelauda",
+            "waitingSubtitle": "Alustamiseks vali ekraan aken või vahekaart",
+            "captureGesture": "Laua valimiseks vajuta Ekraani jagamine",
+            "storageError": "Seadeid ei saanud salvestada\nKontrolli brauseri salvestusruumi ja proovi uuesti"
+        },
         "screenBoard": {
             "serverSearching": "Kohalik server otsib mängulauda...",
             "serverReading": "Kohalik server loeb mängulauda.",
@@ -275,7 +292,7 @@
             "crashed": "Ekraani lugemine peatus ootamatult.",
             "stopped": "Jagatud ekraani lugemine peatati.",
             "setupFailed": "Ekraani lugemist ei õnnestunud käivitada.",
-            "started": "Sinu ekraani loetakse. Ava malelaud ja see ilmub siia.",
+            "started": "A.C.A.S loeb jagatud ekraani, et leida malelaud. Kogu töötlemine toimub sinu enda seadmes, nii et ekraani sisu jääb privaatseks.",
             "overlayUpdate": "Jagatud ekraani joonistuste paigutamiseks uuenda kohalikku serverit.",
             "overlayLimit": "Ekraanipiltide vastendamise piirang on saavutatud.",
             "overlayNoMatch": "Jagatud laud on peidetud või sellel pole ekraanil ühest vastet.",
@@ -738,7 +755,7 @@
         "revisitReconnect": "Külastage lehte uuesti, et uuesti ühenduda",
         "winning": "Võitmine",
         "losing": "Kaotamine",
-        "excessiveTabChangeWarning": "Hoiatus: Ülemäärane vahekaartide vahetus tuvastatud. Jätkuv vahetus võib põhjustada keelu.\n\nKuna te ei pea vahetama vahekaartide vahel, tehke üks järgmistest,\n- Looge kaks eraldi akent kõrvuti\n- Kuvage käigud lehel (see on kergesti tuvastatav)\n- Aktiveerige TTS (Text to Speech)\n- Aktiveerige hõljupaneeli seade",
+        "excessiveTabChangeWarning": "Hoiatus: Ülemäärane vahekaartide vahetus tuvastatud. Jätkuv vahetus võib põhjustada keelu.\n\nKuna te ei pea vahetama vahekaartide vahel, tehke üks järgmistest,\n- Looge kaks eraldi akent kõrvuti\n- Kuvage käigud lehel (see on kergesti tuvastatav)\n- Aktiveerige TTS (Text to Speech)\n- Aktiveerige hõljupaneeli seade\n- Kasuta jagatud vahelehti, kui brauser seda toetab\n- Kasuta kohalikku serverit, et arvutis ekraanile joonistada",
         "otherUserscriptManagerWarning": "Parima kogemuse jaoks soovitame tungivalt Tampermonkeyt. Muud valikud võivad toimida, kuid garantiid pole.",
         "instanceConnectionTermination": "Instants lõpetati ühenduse kaotamise tõttu.\n\nOotamatu? Külastage vahekaarti, et aktiveerida A.C.A.S uuesti.",
         "calculationDepth": "Sügavus",

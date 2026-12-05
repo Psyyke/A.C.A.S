@@ -30,7 +30,7 @@ function say(kind, message) {
 
 export function isScreenBoardActive() { return Boolean(active); }
 
-export async function startScreenBoard({ onChange } = {}) {
+export async function startScreenBoard({ onChange, onActivationRequired } = {}) {
     if(active) return active;
     let stream;
     try {
@@ -39,7 +39,9 @@ export async function startScreenBoard({ onChange } = {}) {
             selfBrowserSurface: 'exclude', surfaceSwitching: 'include', preferCurrentTab: false
         });
     } catch(error) {
-        if(error?.name !== 'NotAllowedError' && error?.name !== 'AbortError') {
+        if(error?.name === 'InvalidStateError' && onActivationRequired) {
+            onActivationRequired();
+        } else if(error?.name !== 'NotAllowedError' && error?.name !== 'AbortError') {
             console.error('[Screen board] Capture failed:', error);
             say('error', screenBoardText('captureFailed'));
         }

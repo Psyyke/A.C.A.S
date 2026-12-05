@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Pilih apa yang dikumpulkan profil ini"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Sembunyikan bantuan", "Sembunyikan petunjuk dan jeda suara tanpa menghentikan analisis"],
+        "mediaKeepAlive": ["Audio latar belakang", "Mencoba menjaga aplikasi tetap aktif saat panel mengambang ditutup"],
         "ghostScreenCapture": ["Baca layar dengan server", "Biarkan server lokal mencari dan membaca papan tanpa berbagi layar melalui peramban"],
         "advancedSearchMode": ["Mode pencarian","Pilih batas pencarian"],
         "advancedSearchMovetime": ["Waktu langkah mesin (ms)","Waktu per langkah"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Sembunyikan Otomatis (ms)", "Secara otomatis sembunyikan fitur bantuan setelah waktu ini"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Mode berbagi layar",
+            "title": "Analisis Catur",
+            "banner": "{userscript} untuk langkah lebih cepat dan stabil (di ponsel juga) atau gunakan {server} sebagai opsi eksternal yang lebih aman di komputer",
+            "install": "Dapatkan userscript",
+            "dismiss": "Tutup",
+            "welcome": "Sepertinya kamu memakai A.C.A.S tanpa userscript. Untuk menampilkan gambar di papan, pasang {userscript} atau {server}.",
+            "userscript": "userscript",
+            "server": "server lokal",
+            "tos": "Senang kamu mampir! Sepertinya userscript belum terpasang, jadi untuk sementara kami hanya bisa menampilkan langkah dan analisis di aplikasi ini.\n\nUntuk mulai, bagikan layar yang menampilkan papan catur. Pasang userscript kapan saja untuk memakai fitur langsung di situs catur <𝟑 .ᐟ",
+            "waitingTitle": "Bagikan papan catur",
+            "waitingSubtitle": "Pilih layar jendela atau tab untuk mulai",
+            "captureGesture": "Tekan Berbagi layar untuk memilih papan",
+            "storageError": "Pengaturanmu tidak bisa disimpan\nPeriksa penyimpanan browser lalu coba lagi"
+        },
         "screenBoard": {
             "serverSearching": "Server lokal sedang mencari papan...",
             "serverReading": "Server lokal sedang membaca papan.",
@@ -276,7 +293,7 @@
             "crashed": "Pembacaan layar berhenti secara tidak terduga.",
             "stopped": "Pembacaan layar yang dibagikan dihentikan.",
             "setupFailed": "Pembacaan layar tidak dapat dimulai.",
-            "started": "Membaca layar Anda. Buka papan catur dan papan akan muncul di sini.",
+            "started": "A.C.A.S membaca layar yang kamu bagikan untuk menemukan papan catur. Semua diproses secara lokal di perangkatmu, jadi isi layarmu tetap pribadi.",
             "overlayUpdate": "Perbarui server lokal untuk menempatkan gambar berbagi layar.",
             "overlayLimit": "Batas pencocokan tangkapan layar tercapai.",
             "overlayNoMatch": "Papan yang dibagikan tersembunyi atau tidak memiliki kecocokan unik di layar.",
@@ -739,7 +756,7 @@
         "revisitReconnect": "Kunjungi kembali halaman untuk menyambung kembali",
         "winning": "Menang",
         "losing": "Kalah",
-        "excessiveTabChangeWarning": "Peringatan: Perubahan tab berlebihan terdeteksi. Terus berpindah tab dapat menyebabkan larangan.\n\nUntuk menghindari perlu beralih tab, lakukan salah satu dari berikut,\n- Buat dua jendela terpisah berdampingan\n- Tampilkan gerakan di halaman (Ini mudah terdeteksi)\n- Aktifkan TTS (Text to Speech)\n- Aktifkan pengaturan panel mengambang",
+        "excessiveTabChangeWarning": "Peringatan: Perubahan tab berlebihan terdeteksi. Terus berpindah tab dapat menyebabkan larangan.\n\nUntuk menghindari perlu beralih tab, lakukan salah satu dari berikut,\n- Buat dua jendela terpisah berdampingan\n- Tampilkan gerakan di halaman (Ini mudah terdeteksi)\n- Aktifkan TTS (Text to Speech)\n- Aktifkan pengaturan panel mengambang\n- Gunakan tab layar terbagi jika browser mendukungnya\n- Gunakan server lokal untuk menggambar di layar komputer",
         "otherUserscriptManagerWarning": "Tampermonkey sangat direkomendasikan untuk pengalaman terbaik. Opsi lain mungkin berfungsi, tetapi tanpa jaminan.",
         "instanceConnectionTermination": "Instance dihentikan karena kehilangan koneksi.\n\nTidak terduga? Kunjungi tab untuk mengaktifkan kembali A.C.A.S.",
         "calculationDepth": "Kedalaman",

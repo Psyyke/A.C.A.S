@@ -148,6 +148,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Bu profilin neleri bir araya getireceğini seçin"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Yardımı gizle", "Analizi durdurmadan ipuçlarını gizle ve sesi duraklat"],
+        "mediaKeepAlive": ["Arka plan sesi", "Kayan panel kapalıyken uygulamayı etkin tutmaya çalışır"],
         "ghostScreenCapture": ["Ekranı sunucuyla oku", "Tarayıcıda ekran paylaşmadan yerel sunucunun tahtayı bulup okumasına izin ver"],
         "advancedSearchMode": ["Arama modu","Arama sınırını seçin"],
         "advancedSearchMovetime": ["Motor hamle süresi (ms)","Hamle başına süre"],
@@ -258,6 +260,21 @@
         "concealAssistanceAutoDelayMs": ["Otomatik Gizle (ms)", "Yardım özelliklerini bu süreden sonra otomatik olarak gizle"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Ekran paylaşımı modu",
+            "title": "Satranç Analizi",
+            "banner": "(Telefonda da) daha hızlı ve kararlı hamleler için {userscript} veya bilgisayarda daha güvenli harici seçenek olarak {server} kullan",
+            "install": "Kullanıcı betiğini yükle",
+            "dismiss": "Kapat",
+            "welcome": "A.C.A.S'yi userscript olmadan kullanıyor gibisin. Tahtaya çizim yapmak için {userscript} veya {server} yükle.",
+            "userscript": "kullanıcı betiğini",
+            "server": "yerel sunucuyu",
+            "tos": "Burada olmana sevindik! Userscript yüklü görünmüyor, bu yüzden şimdilik hamleleri ve analizi yalnızca bu uygulamada gösterebiliyoruz.\n\nBaşlamak için satranç tahtasının göründüğü ekranı paylaş. Satranç sitesindeki özellikleri kullanmak için userscripti istediğin zaman yükleyebilirsin <𝟑 .ᐟ",
+            "waitingTitle": "Satranç tahtanı paylaş",
+            "waitingSubtitle": "Başlamak için bir ekran pencere veya sekme seç",
+            "captureGesture": "Tahtanı seçmek için Ekran paylaşımı düğmesine bas",
+            "storageError": "Ayarların kaydedilemedi\nTarayıcı depolamasını kontrol edip tekrar dene"
+        },
         "screenBoard": {
             "serverSearching": "Yerel sunucu bir tahta arıyor...",
             "serverReading": "Yerel sunucu tahtayı okuyor.",
@@ -274,7 +291,7 @@
             "crashed": "Ekran okuma beklenmedik şekilde durdu.",
             "stopped": "Paylaşılan ekranın okunması durduruldu.",
             "setupFailed": "Ekran okuma başlatılamadı.",
-            "started": "Ekranınız okunuyor. Bir satranç tahtası açın, burada görünecektir.",
+            "started": "A.C.A.S satranç tahtasını bulmak için paylaştığın ekranı okur. Her şey kendi cihazında yerel olarak işlenir, böylece ekranındaki içerik gizli kalır.",
             "overlayUpdate": "Ekran paylaşımı çizimlerini konumlandırmak için yerel sunucuyu güncelleyin.",
             "overlayLimit": "Ekran görüntüsü eşleştirme sınırına ulaşıldı.",
             "overlayNoMatch": "Paylaşılan tahta gizli veya ekranda benzersiz bir eşleşmesi yok.",
@@ -730,7 +747,7 @@
         "revisitReconnect": "Yeniden bağlanmak için sayfayı ziyaret edin",
         "winning": "Kazanan",
         "losing": "Kaybeden",
-        "excessiveTabChangeWarning": "Uyarı: Aşırı sekme değişikliği tespit edildi. Sürekli sekme değiştirme, yasaklanmaya neden olabilir.\n\nSekmeler arasında geçiş yapmanız gerektiğinde, şunlardan birini yapın,\n- İki ayrı pencereyi yan yana açın\n- Hamleleri sayfada görüntüleyin (Bu kolayca tespit edilir)\n- TTS (Metinden Sese) etkinleştirin\n- Yüzen Panel ayarını etkinleştir",
+        "excessiveTabChangeWarning": "Uyarı: Aşırı sekme değişikliği tespit edildi. Sürekli sekme değiştirme, yasaklanmaya neden olabilir.\n\nSekmeler arasında geçiş yapmanız gerektiğinde, şunlardan birini yapın,\n- İki ayrı pencereyi yan yana açın\n- Hamleleri sayfada görüntüleyin (Bu kolayca tespit edilir)\n- TTS (Metinden Sese) etkinleştirin\n- Yüzen Panel ayarını etkinleştir\n- Tarayıcın destekliyorsa sekmeleri bölünmüş ekranda aç\n- Bilgisayarda yerel sunucu ile ekrana çizim yap",
         "otherUserscriptManagerWarning": "En iyi deneyim için Tampermonkey kullanmanı şiddetle öneririz. Diğer seçenekler çalışabilir, ancak garanti yok.",
         "instanceConnectionTermination": "Bağlantı kesildiği için oyun oturumu durduruldu.\n\nBeklemiyor muydun? A.C.A.S'i yeniden etkinleştirmek için oyun sekmesine dön.",
         "calculationDepth": "Derinlik",

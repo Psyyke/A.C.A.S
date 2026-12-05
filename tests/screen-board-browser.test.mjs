@@ -443,6 +443,48 @@ test('Ghost server reading opens and closes an instance without asking the brows
         assert.deepEqual(await page.evaluate(() => ({ searches: window.screenSearches.length,
             drew: window.AcasInstances[0].instance.CommLink.session.overlay.groups.has('["default","move"]') })),
             { searches: 2, drew: true }, 'confirming the same side keeps the running analysis');
+        await page.locator('input[data-key="concealAssistanceActive"]').evaluate(input => {
+            if(!input.checked) input.click();
+        });
+        await page.waitForFunction(async () => CONCEAL_ASSISTANCE_ACTIVE
+            && (await USERSCRIPT.getValue(USERSCRIPT_SHARED_VARS.gmConfigKey)).global.concealAssistanceActive);
+        await page.evaluate(async () => {
+            const config = await USERSCRIPT.getValue(USERSCRIPT_SHARED_VARS.gmConfigKey);
+            config.global.concealAssistanceAutoDelayMs = 4000;
+            config.global.profiles.default.moveDisplayDelay = 2000;
+            await USERSCRIPT.setValue(USERSCRIPT_SHARED_VARS.gmConfigKey, config);
+            await window.AcasInstances[0].instance.syncDynamicSettings();
+        });
+        const timedPacketsStart = overlays.length;
+        event({ type: 'state', event: 'move', cols: 8, rows: 8,
+            state: [1, 5, 'w', 'w', 'w', next, [[next, null, null, null, null]]] });
+        event({ type: 'geometry', geometry: old.geometry });
+        await page.waitForFunction(fen => CONCEAL_POSITION?.fen === fen && CONCEAL_ASSISTANCE_ACTIVE, next);
+        assert.equal(await page.locator('.chessboard-components.assistance-concealment-active').count(), 1);
+        assert.equal(await page.locator('input[data-key="concealAssistanceActive"]').isChecked(), true);
+        await page.waitForFunction(() => CONCEAL_ASSISTANCE_ACTIVE === false);
+        const revealedAt = await page.evaluate(() => Date.now() - CONCEAL_POSITION.startedAt);
+        assert.ok(revealedAt >= 2000 && revealedAt < 4000, `revealed at ${revealedAt}ms`);
+        assert.equal(await page.locator('input[data-key="concealAssistanceActive"]').isChecked(), false);
+        await page.evaluate(async () => (await import('./assets/js/gui/settings.js')).loopThroughAndUpdateSettingsValues());
+        assert.equal(await page.locator('input[data-key="concealAssistanceActive"]').isChecked(), false,
+            'refreshing settings shows live concealment instead of restoring a hidden master switch');
+        await page.waitForFunction(() => {
+            const instance = window.AcasInstances[0].instance;
+            return !instance.CommLink.session.overlay.concealed
+                && instance.CommLink.session.overlay.groups.has('["default","move"]');
+        });
+        assert.ok(overlays.slice(timedPacketsStart).some(packet => packet.positionId === next && packet.visible),
+            'the timed reveal reaches external screen drawing');
+        await page.waitForFunction(() => CONCEAL_ASSISTANCE_ACTIVE === true);
+        const concealedAt = await page.evaluate(() => Date.now() - CONCEAL_POSITION.startedAt);
+        assert.ok(concealedAt >= 4000 && concealedAt < 5500, `concealed at ${concealedAt}ms`);
+        await page.waitForFunction(() => window.AcasInstances[0].instance.CommLink.session.overlay.concealed);
+        assert.equal(await page.locator('.chessboard-components.assistance-concealment-active').count(), 1);
+        assert.equal(await page.locator('input[data-key="concealAssistanceActive"]').isChecked(), true);
+        assert.equal(await page.evaluate(async () =>
+            Boolean((await USERSCRIPT.getValue(USERSCRIPT_SHARED_VARS.gmConfigKey)).global.concealAssistanceActive)),
+        true, 'automatic timing leaves the saved starting choice alone');
         await page.reload();
         await page.waitForFunction(() => window.AcasInstances?.some(entry =>
             entry.domain === 'Screenshare' && entry.instance?.boardState?.fen?.includes('4P3')));

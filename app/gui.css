@@ -407,6 +407,100 @@ cg-container {
     background-size: 160px 160px, 100% 100%;
     background-repeat: repeat, no-repeat;
 }
+#screen-only-banner {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 8px 20px;
+    flex-shrink: 0;
+    color: rgb(255 255 255 / 90%);
+    background: color-mix(in srgb, var(--background-texture-base, #5f8895) 25%, rgb(0 0 0 / 80%));
+    border-bottom: 2px solid rgb(0 0 0 / 25%);
+    font-size: 13px;
+    line-height: 1.4;
+}
+#screen-only-banner[hidden],
+.screen-only-mode #see-supported-sites-btn {
+    display: none;
+}
+#screen-only-banner > span {
+    flex: 1 1 160px;
+    min-width: 0;
+    font-weight: 600;
+}
+#screen-only-banner > span i {
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1;
+    vertical-align: -0.125em;
+    margin-inline-end: 5px;
+}
+#screen-only-banner > span a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+#screen-only-banner > span a:hover {
+    color: #fff;
+}
+.screen-only-mode .tos-description {
+    white-space: pre-line;
+}
+#screen-only-banner button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 5px 10px;
+    border-width: var(--settings-input-border-width);
+    border-style: var(--settings-input-border-style);
+    border-color: var(--settings-input-border-color);
+    border-radius: var(--settings-input-border-radius);
+    background-color: var(--settings-input-main-bg-color);
+    color: rgb(255 255 255 / 90%);
+    font: inherit;
+    cursor: pointer;
+}
+#screen-only-banner button:hover {
+    background-color: rgb(255 255 255 / 20%);
+    color: #fff;
+}
+#screen-only-banner a:focus-visible,
+#screen-only-banner button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+#screen-only-banner button {
+    width: 36px;
+    padding: 0;
+}
+#screen-only-banner button i {
+    -webkit-text-stroke: 0.5px currentColor;
+}
+@media (max-width: 600px) {
+    #screen-only-banner {
+        gap: 6px 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+        line-height: 1.3;
+    }
+}
+[data-screen-only-welcome] {
+    white-space: pre-line;
+}
+.screen-only-unavailable {
+    filter: blur(2px);
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+}
 #acas-logo {
 	font-size: 30px;
 	font-weight: 600;
@@ -725,10 +819,6 @@ cg-container {
 .instance-buttons .acas-fancy-button:hover {
 	background-color: rgb(255 255 255 / 10%);
 }
-.instance-header .acas-fancy-button:active {
-    border-bottom-width: 5px !important;
-    margin-top: 0 !important;
-}
 .instance-variant {
 	font-stretch: semi-expanded;
 	text-transform: capitalize;
@@ -976,7 +1066,6 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
     height: 30px;
 }
 .install-notification-btn:active {
-	border: 2px solid white;
 	transform: translateY(3px);
 }
 .install-footer {
@@ -1129,8 +1218,6 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
     text-shadow: 0px 2px 0px #000;
 }
 #tos-continue-button:active {
-	border-bottom-width: 5px !important;
-	margin-top: 10px !important;
 	transform: translateY(3px) !important;
 }
 #tos-continue-button:hover {
@@ -1202,6 +1289,18 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	filter: blur(1px);
 	opacity: 0.15;
 	pointer-events: none;
+	cursor: not-allowed;
+}
+.custom-input {
+    cursor: default;
+}
+/* Inert and pointer-disabled settings pass hit testing to their parent. */
+:has(> :is(.blurred, .disabled, .screen-only-unavailable, .disable-elo, [inert][aria-disabled="true"])),
+.custom-input:has(> input:disabled, > textarea:disabled, > .checkbox-container > input:disabled,
+    > .dropdown-input-container > input:disabled, > .range-control > input:disabled),
+:disabled,
+.custom-input[aria-disabled="true"],
+.custom-input[aria-disabled="true"] * {
 	cursor: not-allowed;
 }
 .force-hidden {
@@ -1682,9 +1781,16 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 #screen-board-btn.hidden {
 	display: none;
 }
+#screen-board-btn {
+	font-family: inherit;
+}
 #screen-board-btn.busy {
 	opacity: 0.6;
 	cursor: progress;
+}
+#screen-board-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
 }
 @media (max-width: 280px) {
 	#see-supported-sites-btn, #screen-board-btn {
@@ -1692,12 +1798,9 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 		padding: 8px;
 	}
 }
-#see-supported-sites-btn:hover, #screen-board-btn:hover {
+#see-supported-sites-btn:hover, #screen-board-btn:hover:not(:disabled) {
 	background-color: rgb(255 255 255 / 20%);
 	color: white;
-}
-#see-supported-sites-btn:active, #screen-board-btn:active {
-	margin-top: 3px;
 }
 #screen-board-status {
 	position: fixed;
@@ -1780,6 +1883,14 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	text-decoration: underline;
 	color: rgb(255 255 255 / 35%);
 }
+button.footer-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
 #acas-is-free-reminder {
 	display: flex;
 	flex-direction: column;
@@ -1817,6 +1928,9 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	#acas-is-free-reminder .greasyfork-button {
 		display: none !important;
 	}
+    .screen-only-dismissed #acas-is-free-reminder .greasyfork-button {
+        display: flex !important;
+    }
 }
 @media (max-width: 328px) {
 	#acas-is-free-reminder .github-button {
@@ -1889,6 +2003,9 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 }
 .greasyfork-button:hover {
 	background-color: #ffffff28;
+}
+.greasyfork-button .bi-download {
+    -webkit-text-stroke: 0.5px currentColor;
 }
 .affiliate-button {
     border-radius: var(--settings-input-border-radius);
@@ -1982,6 +2099,9 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	padding-left: 10px;
     margin-left: 10px;
     border-left: 2px solid rgba(255, 255, 255, 0.05);
+}
+#hide-assist-keybind-dropdown input {
+    width: calc(7ch - 30px);
 }
 #add-engine-button {
     width: fit-content;
@@ -2315,9 +2435,6 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
     display: flex;
     justify-content: center;
 }
-.acas-offer .get-deal-btn:active {
-	margin-top: 13px !important;
-}
 .product-container {
 	display: none;
 }
@@ -2481,11 +2598,6 @@ input[disabled] {
 #server-update-floaty .server-update-actions > :hover {
     border-color: rgb(255 255 255 / 55%);
 }
-#server-update-floaty .server-update-actions > :active {
-    margin: 0 !important;
-    /* Replace the pressed border's lost height without moving the layout. */
-    padding-bottom: 13px;
-}
 #server-update-floaty .server-update-actions > :active::after {
     inset: -3px 0 0;
 }
@@ -2641,6 +2753,11 @@ input[disabled] {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+}
+#dynamic-engine-settings.blurred:has(> #des-no-result-text:not(.hidden)) {
+    filter: none;
+    pointer-events: auto;
+    cursor: auto;
 }
 input[type="number"] {
     appearance: textfield;

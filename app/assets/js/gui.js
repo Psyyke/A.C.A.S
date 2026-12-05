@@ -4,7 +4,7 @@ import { acasInstanceContainer, settingsNavbarGlobalElem, importSettingsBtn, exp
     settingsContainerElem, settingsHeaderElem, settingsPanelsElem, settingContainerElem,
     webhookMessageTemplateInput, webhookTemplateHighlightElem, themeColorInput,
     backgroundTextureInput, customBackgroundBlurInput, customBackgroundDimInput, getActivityLogElements } from './gui/elementDeclarations.js';
-import { importSettings, exportSettings, resetSettings, migrateFeedbackSettings, migratePipSettings, migrateSuggestionMixSettings } from './gui/settings.js';
+import { importSettings, exportSettings, resetSettings, migrateFeedbackSettings, migratePipSettings, migrateSuggestionMixSettings, queueConfigUpdate } from './gui/settings.js';
 import { initializeDropdowns, addDropdownItem } from './gui/domDropdown.js';
 import { monitorInstances, monitorInstanceTabs, toggleSelectedNavbarItem } from './gui/instances.js';
 import { initializeInputElems, setInputValue, getInputValue } from './gui/domInputs.js';
@@ -29,6 +29,7 @@ import { initializePenaSettings } from '../engines/pena-v2/app-settings.js';
 import { initializePena } from '../engines/pena-v2/service.js';
 import { initializeScreenBoard } from './gui/screenBoard.js';
 import { migrateLegacyPenaSettings, migrateLegacyPenaStorage } from '../engines/pena-v2/migrate.js';
+import { removeOldExternalEngineSettings } from './gui/externalEngine.js';
 
 export const guiBroadcastChannel = new BroadcastChannel(GUI_BROADCAST_NAME);
 let initialized = false;
@@ -329,15 +330,15 @@ function updateSabRequiringElems() {
 export async function initGUI() {
     if(initialized) return;
 
-    const config = await USERSCRIPT.getValue(USERSCRIPT_SHARED_VARS.gmConfigKey);
-    const hintsMigrated = migrateHintSettings(config);
-    const feedbackMigrated = migrateFeedbackSettings(config);
-    const pipMigrated = migratePipSettings(config);
-    const mixMigrated = migrateSuggestionMixSettings(config);
-    const penaMigrated = migrateLegacyPenaSettings(config);
+    await queueConfigUpdate(config => {
+        removeOldExternalEngineSettings(config);
+        migrateHintSettings(config);
+        migrateFeedbackSettings(config);
+        migratePipSettings(config);
+        migrateSuggestionMixSettings(config);
+        migrateLegacyPenaSettings(config);
+    });
     migrateLegacyPenaStorage();
-
-    if(hintsMigrated || feedbackMigrated || pipMigrated || mixMigrated || penaMigrated) await USERSCRIPT.setValue(USERSCRIPT_SHARED_VARS.gmConfigKey, config);
 
     initializeBackgroundGrain();
     initializeStarfield();
@@ -362,7 +363,9 @@ export async function initGUI() {
     increaseInstanceSizeBtn.onclick = () => { changeBoardSizeModifier(0.1); }
     seeSupportedSitesBtn.onclick = () => { noInstancesSitesElem.classList.toggle('hidden'); }
     initializeScreenBoard();
-    addNewProfileBtn.onclick = () => { createNewProfile(); }
+    addNewProfileBtn.onclick = () => {
+        createNewProfile().catch(error => console.error('Could not create profile:', error));
+    }
     beggingFloaty.onclick = e => {
         if(e.target === beggingFloaty) beggingFloaty.close();
     };
@@ -373,13 +376,22 @@ export async function initGUI() {
         }
     });
 
-    guiBroadcastChannel.onmessage = e => {
+    guiBroadcastChannel.onmessage = async e => {
         const msg = e.data;
 
         const type = msg.type;
         const data = msg.data;
 
         switch(type) {
+            case 'profilesChanged':
+                await fillProfileTabs();
+                break;
+            case 'settingSave':
+                if(data?.key === CONCEAL_ASSISTANCE_ACTIVE_KEY)
+                    await SET_CONCEAL_ASSISTANCE(data.value, false);
+                else if(data?.key === CONCEAL_ASSISTANCE_DELAY_KEY || data?.key === 'moveDisplayDelay')
+                    await RUN_CONCEAL_ASSISTANCE_AUTO_DELAY();
+                break;
             case 'updateChessVariants':
                 fillChessVariantDropdowns(data);
                 break;
@@ -409,7 +421,7 @@ export async function initGUI() {
     monitorInstances();
     monitorInstanceTabs();
 
-    fillProfileTabs();
+    await fillProfileTabs();
     fillTextToSpeechVoices();
 
     updateSabRequiringElems();

@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Bu profilin nəyi süzgəcdən keçirməsini seçin"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Köməyi gizlət", "Təhlili dayandırmadan ipuclarını gizlət və səsləndirməni saxla"],
+        "mediaKeepAlive": ["Arxa plan səsi", "Üzən panel bağlı olanda tətbiqi aktiv saxlamağa çalışır"],
         "ghostScreenCapture": ["Ekranı serverlə oxu", "Brauzerdə ekranı paylaşmadan yerli serverə lövhəni tapıb oxumağa icazə ver"],
         "advancedSearchMode": ["Axtarış rejimi","Axtarış həddini seçin"],
         "advancedSearchMovetime": ["Mühərrikin gediş vaxtı (ms)","Hər gediş üçün vaxt"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Avtomatik Gizlət (ms)", "Bu vaxtdan sonra avtomatik olaraq yardım xüsusiyyətlərini gizlət"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Ekran paylaşma rejimi",
+            "title": "Şahmat təhlili",
+            "banner": "(Telefonda da) daha sürətli və sabit gedişlər üçün {userscript} və ya kompüterdə daha təhlükəsiz xarici seçim üçün {server} seç",
+            "install": "Skripti yüklə",
+            "dismiss": "Bağla",
+            "welcome": "Görünür, A.C.A.S-dən userscript olmadan istifadə edirsən. Taxtada xətlər görmək üçün {userscript} və ya {server} quraşdır.",
+            "userscript": "istifadəçi skriptini",
+            "server": "yerli serveri",
+            "tos": "Burada olmağına sevindik! Görünür, userscript quraşdırılmayıb, buna görə hələlik bu tətbiqdə yalnız gedişləri və təhlili göstərə bilirik.\n\nBaşlamaq üçün şahmat taxtası görünən ekranı paylaş. Saytda əlavə imkanlardan istifadə etmək üçün userscript-i istədiyin vaxt quraşdıra bilərsən <𝟑 .ᐟ",
+            "waitingTitle": "Şahmat taxtanı paylaş",
+            "waitingSubtitle": "Başlamaq üçün ekran pəncərə və ya vərəq seç",
+            "captureGesture": "Taxtanı seçmək üçün Ekran paylaş düyməsinə bas",
+            "storageError": "Ayarlar yadda saxlanmadı\nBrauzer yaddaşını yoxla və yenidən cəhd et"
+        },
         "screenBoard": {
             "serverSearching": "Yerli server lövhə axtarır...",
             "serverReading": "Yerli server lövhəni oxuyur.",
@@ -276,7 +293,7 @@
             "crashed": "Ekranın oxunması gözlənilmədən dayandı.",
             "stopped": "Paylaşılan ekranın oxunması dayandırıldı.",
             "setupFailed": "Ekranın oxunmasını başlatmaq mümkün olmadı.",
-            "started": "Ekranınız oxunur. Şahmat taxtası açın, o, burada görünəcək.",
+            "started": "A.C.A.S şahmat taxtasını tapmaq üçün paylaşdığın ekranı oxuyur. Bütün emal öz cihazında yerli olaraq aparılır, buna görə ekranındakı məlumatlar gizli qalır.",
             "overlayUpdate": "Ekran paylaşımı təsvirlərini yerləşdirmək üçün yerli serveri yeniləyin.",
             "overlayLimit": "Ekran görüntülərinin uyğunlaşdırılması limitinə çatıldı.",
             "overlayNoMatch": "Paylaşılan taxta gizlidir və ya ekranda yeganə uyğunluğu yoxdur.",
@@ -740,7 +757,7 @@
         "revisitReconnect": "Yenidən qoşulmaq üçün səhifəni ziyarət edin",
         "winning": "Qalib gəlirsiniz",
         "losing": "Məğlub olursunuz",
-        "excessiveTabChangeWarning": "Xəbərdarlıq: Artıq tab dəyişməsi aşkar edildi. Davamlı dəyişmə qadağan olunmağa səbəb ola bilər.\n\nTablar arasında dəyişmək ehtiyacını aradan qaldırmaq üçün aşağıdakilərdən birini edin,\n- İki ayrı pəncərə yaradın\n- Hərəkətləri səhifədə göstərin (bu asanlıqla aşkar edilir)\n- TTS (Text to Speech) aktiv edin\n- Üzən panel parametrini aktiv edin",
+        "excessiveTabChangeWarning": "Xəbərdarlıq: Artıq tab dəyişməsi aşkar edildi. Davamlı dəyişmə qadağan olunmağa səbəb ola bilər.\n\nTablar arasında dəyişmək ehtiyacını aradan qaldırmaq üçün aşağıdakilərdən birini edin,\n- İki ayrı pəncərə yaradın\n- Hərəkətləri səhifədə göstərin (bu asanlıqla aşkar edilir)\n- TTS (Text to Speech) aktiv edin\n- Üzən panel parametrini aktiv edin\n- Brauzer dəstəkləyirsə, bölünmüş ekranlı vərəqlərdən istifadə et\n- Kompüterdə yerli serverlə ekrana çək",
         "otherUserscriptManagerWarning": "Ən yaxşı təcrübə üçün Tampermonkey-dən istifadə etmək tövsiyə olunur. Digər variantlar işləyə bilər, lakin zəmanət yoxdur.",
         "instanceConnectionTermination": "İnstansiya bağlantı itirilməsi səbəbindən dayandırıldı.\n\nGözlənilməz? A.C.A.S-ı yenidən aktivləşdirmək üçün tabı ziyarət edin.",
         "calculationDepth": "Dərinlik",

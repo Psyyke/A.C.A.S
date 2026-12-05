@@ -12,6 +12,8 @@ export default async function updateSettings(updateObj) {
     const isDirectlyCausedByUser = updateObj.data.isDirectlyCausedByUser;
     const isDynamicUciSetting = settingKey.startsWith('DYNAMIC_');
 
+    if(settingKey === 'concealAssistanceActive') return;
+
     if(settingKey === 'personality') {
         const revision = this.personalityUpdateRevision = (this.personalityUpdateRevision || 0) + 1;
         // A broken value in one profile must not block the others.

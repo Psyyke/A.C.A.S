@@ -28,7 +28,7 @@ function harness(external = {}, timers = { setTimeout, clearTimeout }, navigator
     }
     const ghost = input(), overlay = input(), capture = input(), offsetX = input(), offsetY = input(),
         status = { textContent: '' }, title = { textContent: '' },
-        subtitle = { textContent: '' }, sockets = [], logs = [], versions = [], documentListeners = new Map();
+        subtitle = { textContent: '' }, sockets = [], logs = [], versions = [], documentListeners = new Map(), windowListeners = new Map();
     class Socket {
         static CONNECTING = 0;
         static OPEN = 1;
@@ -57,21 +57,84 @@ function harness(external = {}, timers = { setTimeout, clearTimeout }, navigator
         serverPortInput: null, WebSocket: Socket, navigator: { userAgent: '', ...navigator },
         reportServerVersion: version => versions.push(version),
         localStorage: { getItem: () => null, setItem() {} },
-        window: {}, IS_EXTERNAL_ENGINE_SETTING_ACTIVE: external, SERVER_INPUT_ACTIONS: new Set(),
+        window: { addEventListener(name, callback) { windowListeners.set(name, callback); } },
+        IS_EXTERNAL_ENGINE_SETTING_ACTIVE: external, SERVER_INPUT_ACTIONS: new Set(),
+        GET_GM_CFG_VALUE: async () => '', GET_EXTERNAL_PARAM_DB_KEY: id => id,
         BroadcastChannel: class { postMessage() {} },
         EXTERNAL_UCI_BROADCAST_NAME: 'uci', EXTERNAL_STATUS_BROADCAST_NAME: 'status',
         TRANS_OBJ: null, FULL_TRANS_OBJ: null, toast: { success() {}, message() {} },
         console: { warn: (...args) => logs.push(args), error: (...args) => logs.push(args) }, TextEncoder,
         setTimeout: timers.setTimeout, clearTimeout: timers.clearTimeout, setInterval, clearInterval, queueMicrotask
     };
-    vm.runInNewContext(`${source}\nglobalThis.api = { AcasWebSocketClient, sendScreenOverlay, clearScreenOverlay, connectAcasToServer, disconnectAcasFromServer, CaptureOverlay };`, context);
+    vm.runInNewContext(`${source}\nglobalThis.api = { AcasWebSocketClient, sendScreenOverlay, clearScreenOverlay, connectAcasToServer, disconnectAcasFromServer, CaptureOverlay, sendUciToExternalEngine, closeAllExternalEnginesWithId };`, context);
     return { ghost, overlay, capture, offsetX, offsetY, status, title, subtitle, sockets, logs, versions, api: context.api,
+        context, leave: () => windowListeners.get('pagehide')({ persisted: false }),
         translate(translations, configTranslations) {
             context.TRANS_OBJ = translations;
             context.FULL_TRANS_OBJ = { configTranslations };
             documentListeners.get('acas-translations-updated')();
         } };
 }
+
+test('external engine replacement waits for old queued commands and closes before restarting the same identity', async () => {
+    const h = harness({ default: true });
+    h.api.connectAcasToServer();
+    const socket = h.sockets[0];
+    socket.open();
+    await h.api.sendUciToExternalEngine('uci', 'native', 'default', 'screen-one');
+    let release, started;
+    const reading = new Promise(resolve => { started = resolve; });
+    h.context.GET_GM_CFG_VALUE = () => new Promise(resolve => { release = resolve; started(); });
+    let current = true;
+    const old = h.api.sendUciToExternalEngine('uci', 'native', 'default', 'screen-one', () => current);
+    await reading;
+    current = false;
+    const closed = h.api.closeAllExternalEnginesWithId('screen-one', 'instanceId');
+    const replacement = h.api.sendUciToExternalEngine('uci', 'native', 'default', 'screen-one');
+    h.context.GET_GM_CFG_VALUE = async () => '';
+    release('');
+    assert.equal(await old, false);
+    assert.equal(await closed, true);
+    assert.equal(await replacement, true);
+    const work = socket.messages.filter(packet => ['uci', 'closeEnginesByIdentifier'].includes(packet.type));
+    assert.deepEqual(work.map(packet => packet.type), ['uci', 'closeEnginesByIdentifier', 'uci']);
+});
+
+test('last screen engine closes before disconnect and does not close another screen session', async () => {
+    const external = { default: true };
+    const h = harness(external);
+    h.api.connectAcasToServer();
+    const socket = h.sockets[0];
+    socket.open();
+    for(const id of ['screen-one', 'screen-two'])
+        await h.api.sendUciToExternalEngine('uci', 'native', 'default', id);
+    await h.api.closeAllExternalEnginesWithId('screen-one', 'instanceId');
+    assert.deepEqual(socket.messages.filter(packet => packet.type === 'closeEnginesByIdentifier').map(packet => packet.msg.identifier),
+        ['screen-one']);
+    external.default = false;
+    await h.api.closeAllExternalEnginesWithId('screen-two', 'instanceId');
+    assert.equal(socket.readyState, 3);
+    assert.deepEqual(socket.messages.filter(packet => packet.type === 'closeEnginesByIdentifier').map(packet => packet.msg.identifier),
+        ['screen-one', 'screen-two']);
+    const local = harness();
+    await local.api.closeAllExternalEnginesWithId('local-board', 'instanceId');
+    assert.equal(local.sockets.length, 0, 'local engines do not open a websocket just to close');
+});
+
+test('leaving the page closes only external engine identities owned by this page', async () => {
+    const h = harness({ default: true });
+    h.api.connectAcasToServer();
+    const socket = h.sockets[0];
+    socket.open();
+    await h.api.sendUciToExternalEngine('uci', 'native', 'default', 'screen-one');
+    h.leave();
+    const closes = socket.messages.filter(packet => packet.type === 'closeEnginesByIdentifier');
+    assert.equal(closes.length, 1);
+    assert.equal(closes[0].msg.type, 'identifierKey');
+    assert.equal(closes[0].msg.identifier, JSON.stringify(['native', 'default', 'screen-one']));
+    h.leave();
+    assert.equal(socket.messages.filter(packet => packet.type === 'closeEnginesByIdentifier').length, 1);
+});
 
 test('engine connections report versions, recognize legacy replies and ignore replaced sockets', () => {
     const h = harness();

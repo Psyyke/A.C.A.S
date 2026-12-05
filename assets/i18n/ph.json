@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Piliin kung ano ang ibubunot ng profile na ito"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Itago ang tulong", "Itago ang mga pahiwatig at ihinto muna ang boses habang tuloy ang pagsusuri"],
+        "mediaKeepAlive": ["Audio sa background", "Sinusubukang panatilihing aktibo ang app kapag sarado ang floating panel"],
         "ghostScreenCapture": ["Basahin ang screen gamit ang server", "Hayaan ang lokal na server na hanapin at basahin ang board nang hindi nagbabahagi ng screen sa browser"],
         "advancedSearchMode": ["Mode ng paghahanap","Piliin ang limitasyon ng paghahanap"],
         "advancedSearchMovetime": ["Oras ng engine (ms)","Oras bawat tira"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Awtomatikong Itago (ms)", "Awtomatikong itago ang mga feature ng tulong pagkatapos ng oras na ito"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Screen sharing mode",
+            "title": "Pagsusuri ng chess",
+            "banner": "{userscript} para sa mas mabilis at matatag na tira (pati sa phone) o gamitin ang {server} bilang mas ligtas na panlabas na opsyon sa desktop",
+            "install": "Kunin ang userscript",
+            "dismiss": "Isara",
+            "welcome": "Mukhang ginagamit mo ang A.C.A.S nang walang userscript. Para makapag-drawing sa board, i-install ang {userscript} o {server}.",
+            "userscript": "userscript",
+            "server": "lokal na server",
+            "tos": "Masaya kaming nandito ka! Mukhang wala ka pang naka-install na userscript, kaya sa app na ito lang muna namin maipapakita ang mga tira at pagsusuri.\n\nPara makapagsimula, i-share ang screen kung saan kita ang chessboard. I-install ang userscript anumang oras para magamit ang mga feature mismo sa chess site <𝟑 .ᐟ",
+            "waitingTitle": "I-share ang chessboard",
+            "waitingSubtitle": "Pumili ng screen window o tab para magsimula",
+            "captureGesture": "Pindutin ang Screenshare para piliin ang board",
+            "storageError": "Hindi na-save ang settings mo\nTingnan ang browser storage at subukan ulit"
+        },
         "screenBoard": {
             "serverSearching": "Naghahanap ng board ang lokal na server...",
             "serverReading": "Binabasa ng lokal na server ang board.",
@@ -276,7 +293,7 @@
             "crashed": "Hindi inaasahang huminto ang pagbabasa ng screen.",
             "stopped": "Itinigil ang pagbabasa ng ibinahaging screen.",
             "setupFailed": "Hindi masimulan ang pagbabasa ng screen.",
-            "started": "Binabasa ang iyong screen. Magbukas ng chessboard at lalabas ito rito.",
+            "started": "Binabasa ng A.C.A.S ang screen na ibinahagi mo para hanapin ang chessboard. Sa sarili mong device pinoproseso ang lahat, kaya nananatiling pribado ang laman ng screen mo.",
             "overlayUpdate": "I-update ang lokal na server upang maipuwesto ang mga guhit sa ibinahaging screen.",
             "overlayLimit": "Naabot ang limitasyon sa pagtutugma ng mga kuha ng screen.",
             "overlayNoMatch": "Nakatago ang ibinahaging chessboard o wala itong natatanging katugma sa screen.",
@@ -732,7 +749,7 @@
         "revisitReconnect": "Bumisita muli sa pahina upang muling kumonekta",
         "winning": "Panalo",
         "losing": "Talo",
-        "excessiveTabChangeWarning": "Babala: Napansin ang labis na pagbabago ng tab. Ang patuloy na pagbabago ay maaaring humantong sa pagbabawal.\n\nUpang maiwasan ang pangangailangan na lumipat sa pagitan ng mga tab, gawin ang isa sa mga sumusunod,\n- Lumikha ng dalawang hiwalay na bintana na magkatabi\n- Ipakita ang mga galaw sa pahina (madaling matutukoy ito)\n- I-enable ang TTS (Text to Speech)\n- I-enable ang setting ng floating panel",
+        "excessiveTabChangeWarning": "Babala: Napansin ang labis na pagbabago ng tab. Ang patuloy na pagbabago ay maaaring humantong sa pagbabawal.\n\nUpang maiwasan ang pangangailangan na lumipat sa pagitan ng mga tab, gawin ang isa sa mga sumusunod,\n- Lumikha ng dalawang hiwalay na bintana na magkatabi\n- Ipakita ang mga galaw sa pahina (madaling matutukoy ito)\n- I-enable ang TTS (Text to Speech)\n- I-enable ang setting ng floating panel\n- Gamitin ang split-screen na mga tab kung suportado ng browser\n- Gamitin ang lokal na server para mag-drawing sa screen ng computer",
         "otherUserscriptManagerWarning": "Lubos na inirerekomenda ang Tampermonkey para sa pinakamagandang karanasan. Maaaring gumana ang ibang opsyon, ngunit walang garantiya.",
         "instanceConnectionTermination": "Ang instance ay tinapos dahil sa pagkawala ng koneksyon.\n\nHindi inaasahan? Bisitahin ang tab upang muling i-activate ang A.C.A.S.",
         "calculationDepth": "Lalim",

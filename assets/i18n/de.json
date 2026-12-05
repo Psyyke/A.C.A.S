@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Wählen Sie, was dieses Profil bündelt"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Hilfen ausblenden", "Hinweise ausblenden und Sprachausgabe pausieren während die Analyse weiterläuft"],
+        "mediaKeepAlive": ["Hintergrundaudio", "Versucht die App bei geschlossenem schwebendem Fenster aktiv zu halten"],
         "ghostScreenCapture": ["Bildschirm über den Server lesen", "Den lokalen Server das Brett ohne Bildschirmfreigabe im Browser finden und lesen lassen"],
         "advancedSearchMode": ["Suchmodus","Suchlimit wählen"],
         "advancedSearchMovetime": ["Engine-Bedenkzeit (ms)","Zeit pro Zug"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Automatisches Verbergen (ms)", "Hilfsfunktionen nach dieser Zeit automatisch verbergen"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Bildschirmfreigabe",
+            "title": "Schachanalyse",
+            "banner": "{userscript} für schnellere und stabilere Züge (auch am Handy) oder den {server} als sicherere externe Desktop-Lösung",
+            "install": "Nutzerskript installieren",
+            "dismiss": "Schließen",
+            "welcome": "Es sieht so aus, als würdest du A.C.A.S ohne Userscript nutzen. Für Zeichnungen auf dem Brett installiere das {userscript} oder den {server}.",
+            "userscript": "Nutzerskript",
+            "server": "lokalen Server",
+            "tos": "Schön, dass du da bist! Es sieht so aus, als wäre kein Userscript installiert. Deshalb können wir Züge und Analysen vorerst nur in dieser App anzeigen.\n\nTeile zum Start den Bildschirm mit deinem Schachbrett. Du kannst das Userscript jederzeit installieren, um die Funktionen direkt auf der Schachseite zu nutzen <𝟑 .ᐟ",
+            "waitingTitle": "Teile ein Schachbrett",
+            "waitingSubtitle": "Wähle einen Bildschirm ein Fenster oder einen Tab zum Starten",
+            "captureGesture": "Klicke auf Bildschirmfreigabe um dein Brett auszuwählen",
+            "storageError": "Deine Einstellungen konnten nicht gespeichert werden\nPrüfe den Browserspeicher und versuche es noch mal"
+        },
         "screenBoard": {
             "serverSearching": "Der lokale Server sucht nach einem Brett...",
             "serverReading": "Der lokale Server liest das Brett.",
@@ -276,7 +293,7 @@
             "crashed": "Das Lesen des Bildschirms wurde unerwartet beendet.",
             "stopped": "Das Lesen des geteilten Bildschirms wurde gestoppt.",
             "setupFailed": "Das Lesen des Bildschirms konnte nicht gestartet werden.",
-            "started": "Dein Bildschirm wird gelesen. Öffne ein Schachbrett, dann erscheint es hier.",
+            "started": "A.C.A.S liest deinen geteilten Bildschirm, um das Schachbrett zu finden. Alles wird lokal auf deinem Gerät verarbeitet, sodass der Inhalt deines Bildschirms privat bleibt.",
             "overlayUpdate": "Aktualisiere den lokalen Server, um Zeichnungen auf dem geteilten Bildschirm zu positionieren.",
             "overlayLimit": "Das Limit für den Abgleich von Bildschirmaufnahmen wurde erreicht.",
             "overlayNoMatch": "Das geteilte Brett ist verdeckt oder lässt sich keinem eindeutigen Bildschirmbereich zuordnen.",
@@ -754,7 +771,7 @@
         "revisitReconnect": "Besuche die Seite erneut, um die Verbindung wiederherzustellen",
         "winning": "Gewinnend",
         "losing": "Verlierend",
-        "excessiveTabChangeWarning": "Warnung: Zu häufiges Wechseln zwischen Tabs erkannt. Weiteres Wechseln kann zu einer Sperrung führen.\n\nUm dies zu vermeiden, tue eines der folgenden,\n- Öffne zwei Fenster nebeneinander\n- Zeige Züge auf der Seite an (dies ist leicht erkennbar)\n- Aktiviere TTS (Text-to-Speech)\n- Aktiviere die Einstellung für schwebendes Panel",
+        "excessiveTabChangeWarning": "Warnung: Zu häufiges Wechseln zwischen Tabs erkannt. Weiteres Wechseln kann zu einer Sperrung führen.\n\nUm dies zu vermeiden, tue eines der folgenden,\n- Öffne zwei Fenster nebeneinander\n- Zeige Züge auf der Seite an (dies ist leicht erkennbar)\n- Aktiviere TTS (Text-to-Speech)\n- Aktiviere die Einstellung für schwebendes Panel\n- Nutze geteilte Tabs, wenn dein Browser das unterstützt\n- Nutze den lokalen Server zum Zeichnen auf dem Desktop",
         "otherUserscriptManagerWarning": "Für die beste Erfahrung wird Tampermonkey dringend empfohlen. Andere Optionen funktionieren eventuell, aber ohne Garantie.",
         "instanceConnectionTermination": "Instanz aufgrund verlorener Verbindung beendet.\n\nUnerwartet? Besuche den Tab, um A.C.A.S. zu reaktivieren.",
         "calculationDepth": "Tiefe",

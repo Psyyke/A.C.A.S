@@ -148,6 +148,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Vyberte, co má tento profil zúžit"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Skrýt nápovědu", "Skryje nápovědu a pozastaví řeč bez zastavení analýzy"],
+        "mediaKeepAlive": ["Zvuk na pozadí", "Pokusí se udržet aplikaci aktivní při zavřeném plovoucím panelu"],
         "ghostScreenCapture": ["Číst obrazovku pomocí serveru", "Umožnit místnímu serveru najít a přečíst šachovnici bez sdílení obrazovky v prohlížeči"],
         "advancedSearchMode": ["Režim hledání","Vyberte limit hledání"],
         "advancedSearchMovetime": ["Čas enginu na tah (ms)","Čas na každý tah"],
@@ -258,6 +260,21 @@
         "concealAssistanceAutoDelayMs": ["Automatické skrytí (ms)", "Automaticky skrýt funkce pomoci po této době"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Režim sdílení obrazovky",
+            "title": "Šachová analýza",
+            "banner": "{userscript} pro rychlejší a stabilnější tahy (i na mobilu) nebo {server} jako bezpečnější externí řešení pro počítač",
+            "install": "Nainstalovat skript",
+            "dismiss": "Zavřít",
+            "welcome": "Vypadá to, že používáš A.C.A.S bez userscriptu. Pokud chceš kreslit na šachovnici, nainstaluj si {userscript} nebo {server}.",
+            "userscript": "uživatelský skript",
+            "server": "místní server",
+            "tos": "Jsme rádi, že jsi tu! Vypadá to, že nemáš nainstalovaný userscript, takže zatím můžeme zobrazovat tahy a analýzu jen v této aplikaci.\n\nZačni sdílením obrazovky se šachovnicí. Userscript si můžeš kdykoli nainstalovat a používat další funkce přímo na šachovém webu <𝟑 .ᐟ",
+            "waitingTitle": "Sdílej šachovnici",
+            "waitingSubtitle": "Vyber obrazovku okno nebo kartu a můžeme začít",
+            "captureGesture": "Stiskni Sdílení obrazovky a vyber šachovnici",
+            "storageError": "Nastavení se nepodařilo uložit\nZkontroluj úložiště prohlížeče a zkus to znovu"
+        },
         "screenBoard": {
             "serverSearching": "Místní server hledá šachovnici...",
             "serverReading": "Místní server čte šachovnici.",
@@ -274,7 +291,7 @@
             "crashed": "Čtení obrazovky se neočekávaně zastavilo.",
             "stopped": "Čtení sdílené obrazovky bylo zastaveno.",
             "setupFailed": "Čtení obrazovky se nepodařilo spustit.",
-            "started": "Čtu vaši obrazovku. Otevřete šachovnici a objeví se zde.",
+            "started": "A.C.A.S prohlíží sdílenou obrazovku, aby našel šachovnici. Všechno se zpracovává přímo na tvém zařízení, takže obsah obrazovky zůstává v soukromí.",
             "overlayUpdate": "Aktualizujte místní server pro umísťování kreseb na sdílené obrazovce.",
             "overlayLimit": "Byl dosažen limit porovnávání snímků obrazovky.",
             "overlayNoMatch": "Sdílená šachovnice je skrytá nebo pro ni na obrazovce není jednoznačná shoda.",
@@ -744,7 +761,7 @@
         "revisitReconnect": "Navštivte stránku znovu, abyste se znovu připojili",
         "winning": "Vyhrává",
         "losing": "Prohrává",
-        "excessiveTabChangeWarning": "Varování: Bylo detekováno nadměrné přepínání mezi kartami. Pokračující přepínání může vést k zákazu.\n\nAby se předešlo potřebě přepínat mezi kartami, udělejte jednu z následujících věcí,\n- Udělejte dvě samostatné okna vedle sebe\n- Zobrazte tahy na stránce (to je snadno detekovatelné)\n- Aktivujte TTS (Text-to-Speech)\n- Aktivujte nastavení plovoucího panelu",
+        "excessiveTabChangeWarning": "Varování: Bylo detekováno nadměrné přepínání mezi kartami. Pokračující přepínání může vést k zákazu.\n\nAby se předešlo potřebě přepínat mezi kartami, udělejte jednu z následujících věcí,\n- Udělejte dvě samostatné okna vedle sebe\n- Zobrazte tahy na stránce (to je snadno detekovatelné)\n- Aktivujte TTS (Text-to-Speech)\n- Aktivujte nastavení plovoucího panelu\n- Použijte rozdělené karty, pokud je prohlížeč podporuje\n- Na počítači použijte místní server pro kreslení na obrazovku",
         "otherUserscriptManagerWarning": "Pro nejlepší zážitek vřele doporučujeme Tampermonkey. Jiné možnosti mohou fungovat, ale bez záruky.",
         "instanceConnectionTermination": "Instance byla ukončena kvůli ztrátě připojení.\n\nNečekané? Vrať se na kartu s partií a A.C.A.S se znovu aktivuje.",
         "calculationDepth": "Hloubka",

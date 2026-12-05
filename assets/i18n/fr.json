@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Choisissez ce que ce profil canalise"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Masquer les aides", "Masque les indices et coupe la voix sans arrêter l’analyse"],
+        "mediaKeepAlive": ["Audio en arrière-plan", "Essaie de garder l’application active quand le panneau flottant est fermé"],
         "ghostScreenCapture": ["Lire l’écran avec le serveur", "Laisser le serveur local trouver et lire l’échiquier sans partage d’écran dans le navigateur"],
         "advancedSearchMode": ["Mode de recherche","Choisir la limite de recherche"],
         "advancedSearchMovetime": ["Temps du moteur (ms)","Temps par coup"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Dissimulation automatique (ms)", "Dissimuler automatiquement les fonctionnalités après ce délai"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Mode partage d’écran",
+            "title": "Analyse d’échecs",
+            "banner": "{userscript} pour des coups plus rapides et stables (sur mobile aussi) ou le {server} comme solution externe plus sûre sur ordinateur",
+            "install": "Installer le script",
+            "dismiss": "Fermer",
+            "welcome": "On dirait que tu utilises A.C.A.S sans le userscript. Pour dessiner sur ton échiquier, installe {userscript} ou {server}.",
+            "userscript": "script",
+            "server": "serveur local",
+            "tos": "Ravi de te retrouver ici ! On dirait que le userscript n’est pas installé, donc pour l’instant on peut afficher les coups et l’analyse uniquement dans cette appli.\n\nPour commencer, partage l’écran où se trouve l’échiquier. Tu peux installer le userscript quand tu veux pour profiter des fonctions directement sur le site d’échecs <𝟑 .ᐟ",
+            "waitingTitle": "Partage un échiquier",
+            "waitingSubtitle": "Choisis un écran une fenêtre ou un onglet pour commencer",
+            "captureGesture": "Appuie sur Partage d’écran pour choisir ton plateau",
+            "storageError": "Impossible d’enregistrer tes réglages\nVérifie le stockage du navigateur et réessaie"
+        },
         "screenBoard": {
             "serverSearching": "Le serveur local recherche un échiquier...",
             "serverReading": "Le serveur local lit l’échiquier.",
@@ -276,7 +293,7 @@
             "crashed": "La lecture de l’écran s’est arrêtée de façon inattendue.",
             "stopped": "La lecture de l’écran partagé a été arrêtée.",
             "setupFailed": "Impossible de démarrer la lecture de l’écran.",
-            "started": "Lecture de votre écran. Ouvrez un échiquier et il apparaîtra ici.",
+            "started": "A.C.A.S lit l’écran que tu partages pour trouver l’échiquier. Tout est traité localement sur ton appareil, donc le contenu de ton écran reste privé.",
             "overlayUpdate": "Mettez à jour le serveur local pour positionner les dessins du partage d’écran.",
             "overlayLimit": "La limite de recherches de correspondances des captures est atteinte.",
             "overlayNoMatch": "L’échiquier partagé est masqué ou n’a pas de correspondance unique à l’écran.",
@@ -767,7 +784,7 @@
         "revisitReconnect": "Retourner sur la page pour se reconnecter",
         "winning": "Gagnant",
         "losing": "Perdant",
-        "excessiveTabChangeWarning": "Avertissement : Changement excessif d'onglets détecté. Un changement continu peut entraîner une interdiction.\n\nPour éviter d'avoir à passer d'un onglet à l'autre, faites l'une des choses suivantes,\n- Ouvrez deux fenêtres séparées côte à côte\n- Affichez les coups sur la page (C'est facilement détectable)\n- Activez le TTS (Texte à voix)\n- Activez le paramètre du panneau flottant",
+        "excessiveTabChangeWarning": "Avertissement : Changement excessif d'onglets détecté. Un changement continu peut entraîner une interdiction.\n\nPour éviter d'avoir à passer d'un onglet à l'autre, faites l'une des choses suivantes,\n- Ouvrez deux fenêtres séparées côte à côte\n- Affichez les coups sur la page (C'est facilement détectable)\n- Activez le TTS (Texte à voix)\n- Activez le paramètre du panneau flottant\n- Utilise les onglets côte à côte si ton navigateur le permet\n- Utilise le serveur local pour dessiner sur l’écran de ton ordinateur",
         "otherUserscriptManagerWarning": "Tampermonkey est vivement recommandé pour une expérience optimale. D'autres options peuvent fonctionner, mais sans garantie.",
         "instanceConnectionTermination": "Instance terminée en raison d'une perte de connexion.",
         "calculationDepth": "Profondeur",

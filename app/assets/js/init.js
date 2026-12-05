@@ -7,10 +7,17 @@ import { startEloEyeSessions } from './eloeyeSessions.js';
 import { loopThroughAndUpdateSettingsValues } from './gui/settings.js';
 import { isUpstreamLc0 } from './instance/lc0Engines.js';
 import { prepareGhostWelcome, showGhostWelcome } from './gui/ghostWelcome.js';
+import { initializeStorage, requestPersistentStorage } from './misc/browserStorage.js';
+import { isScreenBoardSupported } from './screenBoard/index.js';
+import { initializeScreenOnlyMode } from './gui/screenOnlyMode.js';
+import { offerScreenBoard } from './gui/screenBoard.js';
+import { updateConfig, initializeSettingDefaults } from './misc/configStorage.js';
 
 initializeActivityLogging();
 
 let started = false;
+const eloEyeMode = new URLSearchParams(location.search).has('eloeye');
+const skipScreenShareKey = 'acasSkipScreenShareAfterTos';
 
 function displayNoUserscriptNotification(isEnable) {
     if(isEnable)
@@ -35,37 +42,36 @@ function displayTOS() {
         }
     }
 
-    tosContinueBtnElem.onclick = function() {
+    tosContinueBtnElem.onclick = async function() {
         if(tosCheckboxElem.checked) {
-            USERSCRIPT.setValue(TOS_ACCEPTED_DB_KEY, true);
-            
-            setTimeout(() => location.search = '?t=' + Date.now(), 250);
+            if(window.ACAS_SCREENSHARE_ONLY) requestPersistentStorage();
+            try {
+                await USERSCRIPT.setValue(TOS_ACCEPTED_DB_KEY, true);
+                if(window.ACAS_SCREENSHARE_ONLY) sessionStorage.setItem(skipScreenShareKey, 'true');
+                location.search = `?${eloEyeMode ? 'eloeye&' : ''}t=${Date.now()}`;
+            } catch(error) {
+                console.error('Could not save terms acceptance', error);
+                toast.error(TRANS_OBJ?.screenOnly?.storageError ?? 'Could not save your settings\nCheck browser storage and try again', 8000);
+            }
         }
     }
 
     tosContainerElem.classList.remove('hidden');
 }
 
-async function initDbValue(name, value) {
-    const dbValue = await USERSCRIPT.getValue(name);
-
-    if(dbValue === undefined) {
-        USERSCRIPT.setValue(name, value);
-    }
-
-    return true;
-}
-
 async function initializeDatabase() {
-    const gmConfigKey = USERSCRIPT_SHARED_VARS.gmConfigKey;
     const tempValueIndicator = USERSCRIPT_SHARED_VARS.tempValueIndicator;
 
     await prepareGhostWelcome();
 
-    // add AcasConfig value if it doesn't exist already
-    await initDbValue(gmConfigKey, { 'global': { 'chessEngineProfile': 'default' } });
-
-    await MIGRATE_OUTDATED_PROFILE_KEYS(); // migrates old profile keys to new format if necessary
+    initializeSettingDefaults();
+    await updateConfig(config => {
+        config.global ??= {};
+        config.global.chessEngineProfile ??= 'default';
+        config.global.profiles ??= {};
+        config.global.profiles.default ??= {};
+        MIGRATE_OUTDATED_PROFILE_KEYS(config);
+    });
 
     // Older userscripts stored the board state as temp values, it now travels inside CommLink packets
     const legacyTempValueKeys = (await USERSCRIPT.listValues() || []).filter(key => key.includes(tempValueIndicator));
@@ -79,18 +85,13 @@ const guiStartTime = Date.now();
 // Per instance setting overrides (config.instance) are kept while the instance's tab lives.
 // Background tabs can be throttled for minutes, so an instance only counts as gone after 10 minutes without keep-alives.
 async function removeStaleInstanceConfigs() {
-    const gmConfigKey = USERSCRIPT_SHARED_VARS.gmConfigKey;
-    const config = await USERSCRIPT.getValue(gmConfigKey);
     const maxIdleMs = 10 * 6e4;
-
-    const staleIDs = Object.keys(config?.instance || {})
-        .filter(id => Date.now() - (instanceLastSeen.get(id) ?? guiStartTime) > maxIdleMs);
-
-    if(!staleIDs.length) return;
-
-    staleIDs.forEach(id => delete config.instance[id]);
-
-    USERSCRIPT.setValue(gmConfigKey, config);
+    await updateConfig(config => {
+        for(const id of Object.keys(config.instance ?? {})) {
+            if(Date.now() - (instanceLastSeen.get(id) ?? guiStartTime) > maxIdleMs)
+                delete config.instance[id];
+        }
+    });
 }
 
 async function processUrlParams() {
@@ -153,7 +154,7 @@ async function processUrlParams() {
 
     if(urlParams.get('hidden') === 'true')
         hiddenSettingPanel.classList.remove('hidden');
-    else if(autoMoveCheckbox?.checked)
+    else if(!window.ACAS_SCREENSHARE_ONLY && autoMoveCheckbox?.checked)
         autoMoveCheckbox.click();
 }
 
@@ -172,7 +173,7 @@ function startCommLink() {
         }
     });
 
-    setInterval(() => removeStaleInstanceConfigs().catch(() => {}), 6e4);
+    setInterval(() => removeStaleInstanceConfigs().catch(error => console.error('Could not remove stale instance settings:', error)), 6e4);
 
     MainCommLink.registerListener('mum', packet => {
         try {
@@ -206,23 +207,28 @@ async function attemptStarting() {
         return;
 
     window.ACAS_LOADING?.setStage(20);
-    const isUserscriptActive = window.isUserscriptActive;
-    const isTosAccepted = isUserscriptActive
-        ? await USERSCRIPT.getValue(TOS_ACCEPTED_DB_KEY)
-        : false;
-
-    if(isUserscriptActive) {
-        started = true;
-
-        displayNoUserscriptNotification(true);
-    }
-        
-    if(!isUserscriptActive) {
+    if(!window.isUserscriptActive && !eloEyeMode && !isScreenBoardSupported()) {
         displayNoUserscriptNotification();
         window.ACAS_LOADING?.setStage(70);
         window.ACAS_LOADING?.markReady('startup');
+        return;
+    }
 
-    } else if(!isTosAccepted) {
+    started = true;
+    displayNoUserscriptNotification(true);
+    let isTosAccepted;
+    try {
+        await initializeStorage();
+        await initializeScreenOnlyMode();
+        isTosAccepted = await USERSCRIPT.getValue(TOS_ACCEPTED_DB_KEY);
+    } catch(error) {
+        console.error('Could not initialize app storage', error);
+        toast.error(TRANS_OBJ?.screenOnly?.storageError ?? 'Could not load your settings\nCheck browser storage and reload', Infinity);
+        window.ACAS_LOADING?.markReady('startup');
+        return;
+    }
+
+    if(!isTosAccepted) {
         displayNoUserscriptNotification(true); // failsafe
         started = true; // failsafe
 
@@ -249,14 +255,19 @@ async function attemptStarting() {
         window.ACAS_LOADING?.setStage(75);
         await initGUI();
         processUrlParams();
-        startCommLink();
+        if(window.ACAS_SCREENSHARE_ONLY) requestPersistentStorage();
+        else startCommLink();
         startEloEyeSessions();
 
         window.ACAS_LOADING?.setStage(95);
         window.ACAS_LOADING?.markReady('startup');
         console.log('Userscript ready! Listening to instance calls...');
 
-        showGhostWelcome(highlightSettingElem).catch(error => {
+        const skipScreenShare = window.ACAS_SCREENSHARE_ONLY && sessionStorage.getItem(skipScreenShareKey) === 'true';
+        if(skipScreenShare) sessionStorage.removeItem(skipScreenShareKey);
+        showGhostWelcome(highlightSettingElem).then(() => {
+            if(window.ACAS_SCREENSHARE_ONLY && !eloEyeMode && !skipScreenShare) offerScreenBoard();
+        }).catch(error => {
             console.error('Could not open Ghost Script welcome:', error);
             toast.error('Could not open the welcome tip. Reload and try again.', 8000);
         });
@@ -266,6 +277,10 @@ async function attemptStarting() {
 await attemptStarting();
 
 const userscriptSearchInterval = SET_INTERVAL_ASYNC(async () => {
+    if(window.ACAS_SCREENSHARE_ONLY) {
+        if(window.isUserscriptActive) location.reload();
+        return;
+    }
     if(!started) await attemptStarting();
     else userscriptSearchInterval.stop();
 }, 250);

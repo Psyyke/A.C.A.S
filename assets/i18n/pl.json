@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Wybierz, co ten profil zawęża"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Ukryj pomoc", "Ukrywa podpowiedzi i wstrzymuje mowę bez zatrzymywania analizy"],
+        "mediaKeepAlive": ["Dźwięk w tle", "Próbuje utrzymać aplikację aktywną gdy pływający panel jest zamknięty"],
         "ghostScreenCapture": ["Odczytuj ekran przez serwer", "Pozwól lokalnemu serwerowi znaleźć i odczytać szachownicę bez udostępniania ekranu w przeglądarce"],
         "advancedSearchMode": ["Tryb wyszukiwania","Wybierz limit wyszukiwania"],
         "advancedSearchMovetime": ["Czas silnika na ruch (ms)","Czas na każdy ruch"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Automatyczne ukrywanie (ms)", "Automatycznie ukryj funkcje wsparcia po tym czasie"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Tryb udostępniania ekranu",
+            "title": "Analiza szachowa",
+            "banner": "{userscript} dla szybszych i stabilniejszych ruchów (także na telefonie) lub {server} jako bezpieczniejszą zewnętrzną opcję na komputer",
+            "install": "Pobierz skrypt",
+            "dismiss": "Zamknij",
+            "welcome": "Wygląda na to, że używasz A.C.A.S bez userscriptu. Aby rysować na szachownicy, zainstaluj {userscript} lub {server}.",
+            "userscript": "skrypt użytkownika",
+            "server": "lokalny serwer",
+            "tos": "Miło, że tu jesteś! Wygląda na to, że nie masz zainstalowanego userscriptu, więc na razie możemy pokazywać ruchy i analizę tylko w tej aplikacji.\n\nAby zacząć, udostępnij ekran z widoczną szachownicą. Userscript możesz zainstalować w dowolnej chwili, aby korzystać z funkcji bezpośrednio na stronie szachowej <𝟑 .ᐟ",
+            "waitingTitle": "Udostępnij szachownicę",
+            "waitingSubtitle": "Wybierz ekran okno lub kartę aby zacząć",
+            "captureGesture": "Naciśnij Udostępnij ekran aby wybrać szachownicę",
+            "storageError": "Nie udało się zapisać ustawień\nSprawdź pamięć przeglądarki i spróbuj ponownie"
+        },
         "screenBoard": {
             "serverSearching": "Lokalny serwer szuka szachownicy...",
             "serverReading": "Lokalny serwer odczytuje szachownicę.",
@@ -276,7 +293,7 @@
             "crashed": "Odczyt ekranu został nieoczekiwanie zatrzymany.",
             "stopped": "Zatrzymano odczyt udostępnionego ekranu.",
             "setupFailed": "Nie udało się rozpocząć odczytu ekranu.",
-            "started": "Odczytywanie ekranu. Otwórz szachownicę, a pojawi się tutaj.",
+            "started": "A.C.A.S odczytuje udostępniony ekran, aby znaleźć szachownicę. Wszystko jest przetwarzane lokalnie na Twoim urządzeniu, więc zawartość ekranu pozostaje prywatna.",
             "overlayUpdate": "Zaktualizuj lokalny serwer, aby ustawiać położenie rysunków na udostępnionym ekranie.",
             "overlayLimit": "Osiągnięto limit dopasowywania przechwyconych obrazów.",
             "overlayNoMatch": "Udostępniona szachownica jest ukryta lub nie ma jednoznacznego dopasowania na ekranie.",
@@ -739,7 +756,7 @@
         "revisitReconnect": "Odśwież stronę, aby ponownie się połączyć",
         "winning": "Wygrywasz",
         "losing": "Przegrywasz",
-        "excessiveTabChangeWarning": "Ostrzeżenie: Wykryto nadmierną zmianę zakładek. Kontynuowanie może skutkować zakazem.\n\nAby uniknąć konieczności zmiany zakładek, zrób jedno z poniższych,\n- Otwórz dwie osobne okna obok siebie\n- Wyświetlaj ruchy na stronie (Łatwe do wykrycia)\n- Włącz TTS (Tekst na mowę)\n- Włącz ustawienie pływającego panelu",
+        "excessiveTabChangeWarning": "Ostrzeżenie: Wykryto nadmierną zmianę zakładek. Kontynuowanie może skutkować zakazem.\n\nAby uniknąć konieczności zmiany zakładek, zrób jedno z poniższych,\n- Otwórz dwie osobne okna obok siebie\n- Wyświetlaj ruchy na stronie (Łatwe do wykrycia)\n- Włącz TTS (Tekst na mowę)\n- Włącz ustawienie pływającego panelu\n- Użyj podzielonych kart, jeśli przeglądarka to obsługuje\n- Użyj lokalnego serwera do rysowania na ekranie komputera",
         "otherUserscriptManagerWarning": "Dla najlepszych wrażeń zdecydowanie zalecamy Tampermonkey. Inne opcje mogą działać, ale bez gwarancji.",
         "instanceConnectionTermination": "Instancja zakończona z powodu utraty połączenia.\n\nNieoczekiwane? Odwiedź zakładkę, aby ponownie aktywować A.C.A.S.",
         "calculationDepth": "Głębokość obliczeń",

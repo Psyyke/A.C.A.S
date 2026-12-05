@@ -4,6 +4,7 @@ const audioInteractionEvents = ['click', 'keydown', 'touchstart'];
 const mediaSessionActions = ['play', 'pause', 'stop', 'previoustrack', 'nexttrack', 'seekbackward', 'seekforward', 'seekto'];
 
 let mediaSessionEnabled = false;
+let mediaKeepAliveEnabled = false;
 let mediaPlaybackVersion = 0;
 let latestMediaMetadata = null;
 
@@ -19,7 +20,7 @@ function removeAudioInteractionListeners() {
 export function setMediaMetadata(metadata) {
     latestMediaMetadata = metadata;
 
-    if(mediaSessionEnabled && !isFloatingPanelVisible() && 'mediaSession' in navigator) {
+    if(mediaSessionEnabled && !silenceAudioElem?.paused && !isFloatingPanelVisible() && 'mediaSession' in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
             album: 'Chess',
             artwork: [{ src: '../assets/images/logo.png', sizes: '192x192', type: 'image/png' }],
@@ -35,6 +36,10 @@ export function stopMediaSession() {
     mediaPlaybackVersion++;
     removeAudioInteractionListeners();
     silenceAudioElem?.pause();
+    if(silenceAudioElem?.hasAttribute('src')) {
+        silenceAudioElem.removeAttribute('src');
+        silenceAudioElem.load();
+    }
 
     if('mediaSession' in navigator) {
         navigator.mediaSession.metadata = null;
@@ -53,6 +58,7 @@ async function startAudio(event) {
     const version = ++mediaPlaybackVersion;
 
     try {
+        if(!audio.hasAttribute('src')) audio.src = audio.dataset.src;
         await audio.play();
 
         if(version !== mediaPlaybackVersion) return;
@@ -64,18 +70,25 @@ async function startAudio(event) {
         }
 
         removeAudioInteractionListeners();
+        setMediaMetadata(latestMediaMetadata);
         if(event) {
             toast.message(TRANS_OBJ?.playingSilentAudio ?? 'Playing a silent audiotrack for stability!', 1500);
         }
     } catch(error) {
         if(version === mediaPlaybackVersion && mediaSessionEnabled && error.name !== 'AbortError') {
-            console.log('Autoplay blocked, waiting for user gesture...');
+            if(error.name === 'NotAllowedError') console.log('Autoplay blocked, waiting for user gesture...');
+            else console.error('[Media] Could not start background audio:', error);
         }
     }
 }
 
+export function setMediaKeepAliveEnabled(enabled) {
+    mediaKeepAliveEnabled = Boolean(enabled);
+    initMediaSession();
+}
+
 export function initMediaSession() {
-    if(isFloatingPanelVisible()) {
+    if(!mediaKeepAliveEnabled || isFloatingPanelVisible()) {
         stopMediaSession();
         return;
     }
@@ -91,3 +104,5 @@ export function initMediaSession() {
     });
     startAudio();
 }
+
+floatingFloaty?.addEventListener('close', initMediaSession);

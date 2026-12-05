@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Scegli cosa convoglia questo profilo"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Nascondi gli aiuti", "Nasconde i suggerimenti e mette in pausa la voce senza fermare l’analisi"],
+        "mediaKeepAlive": ["Audio in sottofondo", "Prova a mantenere attiva l’app quando il pannello flottante è chiuso"],
         "ghostScreenCapture": ["Leggi lo schermo con il server", "Consenti al server locale di trovare e leggere la scacchiera senza condividere lo schermo nel browser"],
         "advancedSearchMode": ["Modalità di ricerca","Scegli il limite di ricerca"],
         "advancedSearchMovetime": ["Tempo del motore (ms)","Tempo per mossa"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Occultamento automatico (ms)", "Nascondi automaticamente le funzioni di assistenza dopo questo tempo"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Modalità condivisione schermo",
+            "title": "Analisi degli scacchi",
+            "banner": "{userscript} per mosse più rapide e stabili (anche su telefono) oppure il {server} come soluzione esterna più sicura su computer",
+            "install": "Scarica lo script",
+            "dismiss": "Chiudi",
+            "welcome": "Sembra che tu stia usando A.C.A.S senza userscript. Per disegnare sulla scacchiera, installa {userscript} o {server}.",
+            "userscript": "script",
+            "server": "server locale",
+            "tos": "Ci fa piacere che tu sia qui! Sembra che lo userscript non sia installato, quindi per ora possiamo mostrare mosse e analisi solo in questa app.\n\nPer iniziare, condividi lo schermo con la scacchiera. Puoi installare lo userscript quando vuoi per usare le funzioni direttamente sul sito di scacchi <𝟑 .ᐟ",
+            "waitingTitle": "Condividi una scacchiera",
+            "waitingSubtitle": "Scegli uno schermo una finestra o una scheda per iniziare",
+            "captureGesture": "Premi Condividi schermo per scegliere la scacchiera",
+            "storageError": "Non è stato possibile salvare le impostazioni\nControlla lo spazio del browser e riprova"
+        },
         "screenBoard": {
             "serverSearching": "Il server locale sta cercando una scacchiera...",
             "serverReading": "Il server locale sta leggendo la scacchiera.",
@@ -276,7 +293,7 @@
             "crashed": "La lettura dello schermo si è interrotta in modo imprevisto.",
             "stopped": "La lettura dello schermo condiviso è stata interrotta.",
             "setupFailed": "Impossibile avviare la lettura dello schermo.",
-            "started": "Lettura dello schermo in corso. Apri una scacchiera e apparirà qui.",
+            "started": "A.C.A.S legge lo schermo condiviso per trovare la scacchiera. Tutto viene elaborato localmente sul tuo dispositivo, quindi il contenuto dello schermo rimane privato.",
             "overlayUpdate": "Aggiorna il server locale per posizionare i disegni sullo schermo condiviso.",
             "overlayLimit": "Raggiunto il limite di ricerche delle corrispondenze delle catture.",
             "overlayNoMatch": "La scacchiera condivisa è nascosta o non ha una corrispondenza univoca sullo schermo.",
@@ -743,7 +760,7 @@
         "revisitReconnect": "Visita la pagina per riconnetterti",
         "winning": "In vantaggio",
         "losing": "In svantaggio",
-        "excessiveTabChangeWarning": "Attenzione: rilevato un cambio eccessivo di schede. Il continuo cambio potrebbe portare a un ban.\n\nPer evitare di dover cambiare scheda frequentemente, fai una delle seguenti azioni,\n- Usa due finestre separate affiancate\n- Mostra le mosse sulla pagina (Questo è facilmente rilevabile)\n- Abilita TTS (Text to Speech)\n- Abilita l'impostazione del pannello fluttuante",
+        "excessiveTabChangeWarning": "Attenzione: rilevato un cambio eccessivo di schede. Il continuo cambio potrebbe portare a un ban.\n\nPer evitare di dover cambiare scheda frequentemente, fai una delle seguenti azioni,\n- Usa due finestre separate affiancate\n- Mostra le mosse sulla pagina (Questo è facilmente rilevabile)\n- Abilita TTS (Text to Speech)\n- Abilita l'impostazione del pannello fluttuante\n- Usa le schede divise se il browser lo permette\n- Usa il server locale per disegnare sullo schermo del computer",
         "otherUserscriptManagerWarning": "Per la migliore esperienza si consiglia vivamente Tampermonkey. Altre opzioni potrebbero funzionare, ma senza garanzie.",
         "instanceConnectionTermination": "Istanza chiusa perché la connessione è stata persa.\n\nNon te l'aspettavi? Torna alla scheda della partita per riattivare A.C.A.S.",
         "calculationDepth": "Profondità",

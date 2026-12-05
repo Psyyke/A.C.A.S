@@ -148,6 +148,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Alegeți ce reunifică acest profil"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Ascunde ajutorul", "Ascunde indiciile și întrerupe vocea fără a opri analiza"],
+        "mediaKeepAlive": ["Audio în fundal", "Încearcă să mențină aplicația activă când panoul flotant este închis"],
         "ghostScreenCapture": ["Citește ecranul cu serverul", "Permite serverului local să găsească și să citească tabla fără partajarea ecranului în browser"],
         "advancedSearchMode": ["Mod de căutare","Alege limita de căutare"],
         "advancedSearchMovetime": ["Timpul motorului (ms)","Timp pentru fiecare mutare"],
@@ -258,6 +260,21 @@
         "concealAssistanceAutoDelayMs": ["Ascundere automată (ms)", "Ascunde automat funcțiile de asistență după acest timp"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Mod de partajare a ecranului",
+            "title": "Analiză de șah",
+            "banner": "{userscript} pentru mutări mai rapide și stabile (inclusiv pe telefon) sau folosește {server} ca opțiune externă mai sigură pe calculator",
+            "install": "Descarcă scriptul",
+            "dismiss": "Închide",
+            "welcome": "Se pare că folosești A.C.A.S fără userscript. Instalează {userscript} sau {server} pentru desene pe tablă.",
+            "userscript": "scriptul de utilizator",
+            "server": "serverul local",
+            "tos": "Ne bucurăm că ești aici! Se pare că nu ai instalat userscriptul, așa că momentan putem afișa mutările și analiza doar în această aplicație.\n\nCa să începi, partajează ecranul pe care se vede tabla de șah. Poți instala userscriptul oricând pentru a folosi funcțiile direct pe site-ul de șah <𝟑 .ᐟ",
+            "waitingTitle": "Partajează o tablă de șah",
+            "waitingSubtitle": "Alege un ecran o fereastră sau o filă ca să începi",
+            "captureGesture": "Apasă Partajare ecran ca să alegi tabla",
+            "storageError": "Setările nu au putut fi salvate\nVerifică stocarea browserului și încearcă din nou"
+        },
         "screenBoard": {
             "serverSearching": "Serverul local caută o tablă...",
             "serverReading": "Serverul local citește tabla.",
@@ -274,7 +291,7 @@
             "crashed": "Citirea ecranului s-a oprit în mod neașteptat.",
             "stopped": "Citirea ecranului partajat a fost oprită.",
             "setupFailed": "Nu s-a putut porni citirea ecranului.",
-            "started": "Se citește ecranul. Deschide o tablă de șah și va apărea aici.",
+            "started": "A.C.A.S citește ecranul partajat pentru a găsi tabla de șah. Totul este procesat local pe dispozitivul tău, așa că ceea ce apare pe ecran rămâne privat.",
             "overlayUpdate": "Actualizează serverul local pentru a poziționa desenele pe ecranul partajat.",
             "overlayLimit": "S-a atins limita de potrivire a capturilor de ecran.",
             "overlayNoMatch": "Tabla partajată este ascunsă sau nu are o potrivire unică pe ecran.",
@@ -736,7 +753,7 @@
         "revisitReconnect": "Vizitează pagina pentru a te reconecta",
         "winning": "Câștigând",
         "losing": "Pierzând",
-        "excessiveTabChangeWarning": "Atenție: schimbi prea des filele. Dacă o faci în continuare, riști să primești ban.\n\nCa să nu mai fie nevoie să schimbi filele, poți:\n- Deschide două ferestre separate, una lângă alta\n- Afișa mutările pe pagină (acest lucru este ușor de detectat)\n- Activa TTS (citirea textului cu voce)\n- Activa panoul plutitor",
+        "excessiveTabChangeWarning": "Atenție: schimbi prea des filele. Dacă o faci în continuare, riști să primești ban.\n\nCa să nu mai fie nevoie să schimbi filele, poți:\n- Deschide două ferestre separate, una lângă alta\n- Afișa mutările pe pagină (acest lucru este ușor de detectat)\n- Activa TTS (citirea textului cu voce)\n- Activa panoul plutitor\n- Folosește file împărțite dacă browserul permite\n- Folosește serverul local pentru a desena pe ecranul calculatorului",
         "otherUserscriptManagerWarning": "Tampermonkey este foarte recomandat pentru cea mai bună experiență. Alte opțiuni ar putea funcționa, dar fără garanții.",
         "instanceConnectionTermination": "Instanța a fost terminată din cauza pierderii conexiunii.\n\nNeașteptat? Vizitează tab-ul pentru a reactiva A.C.A.S.",
         "calculationDepth": "Adâncime",

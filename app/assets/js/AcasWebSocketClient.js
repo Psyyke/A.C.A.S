@@ -92,7 +92,7 @@ function syncNativeShortcuts() {
 }
 
 function isDesktopCaptureEnabled() {
-    return Boolean(ghostInput?.checked && desktopCaptureInput?.checked);
+    return Boolean((window.ACAS_SCREENSHARE_ONLY || ghostInput?.checked) && desktopCaptureInput?.checked);
 }
 
 function stopDesktopCaptureSession() {
@@ -163,7 +163,7 @@ function syncDesktopCapture() {
 }
 
 function isScreenOverlayEnabled() {
-    return Boolean(ghostInput?.checked && screenOverlayInput?.checked);
+    return Boolean((window.ACAS_SCREENSHARE_ONLY || ghostInput?.checked) && screenOverlayInput?.checked);
 }
 
 function getScreenOverlayOffset() {
@@ -221,14 +221,19 @@ function setScreenOverlayStatus(key, fallback, detail = '') {
 document.addEventListener('acas-translations-updated', renderScreenOverlayTranslations);
 document.addEventListener('visibilitychange', () => updateDesktopCaptureExclusion());
 
+function externalEnginesNeeded() {
+    return Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean)
+        || Boolean(window.AcasInstances?.some(({ instance }) => !instance?.instanceClosed
+            && Object.values(instance?.pV ?? {}).some(profile => profile.useExternalChessEngine)));
+}
+
 function externalServerNeeded() {
-    return isScreenOverlayEnabled() || isDesktopCaptureEnabled() || isNativeShortcutsWanted()
-        || Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean);
+    return externalClosePending > 0 || isScreenOverlayEnabled() || isDesktopCaptureEnabled() || externalEnginesNeeded();
 }
 
 function isOverlayOnlyConnection() {
-    return (isScreenOverlayEnabled() || isDesktopCaptureEnabled() || isNativeShortcutsWanted())
-        && !Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean);
+    return (isScreenOverlayEnabled() || isDesktopCaptureEnabled())
+        && !externalEnginesNeeded();
 }
 
 function updateScreenOverlayStatus() {
@@ -300,6 +305,7 @@ class AcasWebSocketClient {
         if(this.socket && (this.socket.readyState === WebSocket.CONNECTING || this.socket.readyState === WebSocket.OPEN))
             return;
 
+        if(this === ws && !externalServerNeeded()) return;
         clearTimeout(this.reconnectTimer);
         const socket = this.socket = new WebSocket(this.url);
         let versionReported = false;
@@ -323,6 +329,14 @@ class AcasWebSocketClient {
                 payload = JSON.parse(event.data);
             } catch (e) {
                 payload = event.data;
+            }
+            if(this === ws && !versionReported && ['serverInfo', 'enginesList'].includes(payload?.type)) {
+                try {
+                    localStorage.setItem('acasLocalServerConnected', 'true');
+                } catch(error) {
+                    console.warn('Could not remember the local server connection', error);
+                }
+                document.dispatchEvent(new Event('acas-local-server-connected'));
             }
             if(payload?.type === 'serverInfo') {
                 versionReported = true;
@@ -367,7 +381,8 @@ class AcasWebSocketClient {
     }
 
     async send(data, isCurrent = () => true) {
-        if(!isCurrent()) return false;
+        const closingEngines = data?.type === 'closeEnginesByIdentifier' && this.socket?.readyState === WebSocket.OPEN;
+        if(!isCurrent() || (this === ws && !externalServerNeeded() && !closingEngines)) return false;
         let socket = this.socket;
         if(!socket || socket.readyState !== WebSocket.OPEN) {
             console.warn("Connection missing. Attempting quick reconnect...");
@@ -418,6 +433,7 @@ class AcasWebSocketClient {
     }
 
     disconnect() {
+        if(this === ws) flushExternalEngineCloses(this.socket);
         if(this === ws) { stopDesktopCaptureSession(); resetNativeShortcuts(); }
         clearTimeout(this.reconnectTimer);
         externalLaunchParams.clear();
@@ -433,6 +449,23 @@ const uciChannel = new BroadcastChannel(EXTERNAL_UCI_BROADCAST_NAME);
 const statusChannel = new BroadcastChannel(EXTERNAL_STATUS_BROADCAST_NAME);
 const externalCommandQueues = new Map();
 const externalLaunchParams = new Map();
+const externalEngineKeys = new Set();
+let externalClosePending = 0;
+let externalCloseQueue = Promise.resolve();
+
+function flushExternalEngineCloses(socket) {
+    if(socket?.readyState !== WebSocket.OPEN) return;
+    for(const key of externalEngineKeys) {
+        try {
+            socket.send(JSON.stringify({
+                type: 'closeEnginesByIdentifier', msg: { identifier: key, type: 'identifierKey' }
+            }));
+            externalEngineKeys.delete(key);
+        } catch(error) {
+            console.error('Could not close external engine before disconnect:', error);
+        }
+    }
+}
 
 const ws = new AcasWebSocketClient((type, data) => {
     const openText = TRANS_OBJ?.serverOpen ?? 'Connected to the server!';
@@ -470,8 +503,7 @@ const ws = new AcasWebSocketClient((type, data) => {
             screenOverlayCapabilitiesRequested = false;
             clearTimeout(screenOverlayStatusTimer);
             if(isScreenOverlayEnabled()) setScreenOverlayStatus('connecting', 'Connecting to the local server...');
-            if(isScreenOverlayEnabled() || isDesktopCaptureEnabled()
-                || Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean)) toast.message(closeText, 10000);
+            if(externalServerNeeded()) toast.message(closeText, 10000);
             break;
         case 'error':
             if(isOverlayOnlyConnection())
@@ -625,10 +657,8 @@ function updateScreenOverlayConnection() {
         if(ws.socket?.readyState === WebSocket.OPEN) requestScreenOverlayCapabilities();
         else ws.connect();
     }
-    if(isNativeShortcutsWanted()) {
-        if(ws.socket?.readyState === WebSocket.OPEN) requestScreenOverlayCapabilities();
-        else ws.connect();
-    }
+    // Sharing alone doesn't need the server, but can use shortcuts while another feature connects it.
+    if(isNativeShortcutsWanted() && ws.socket?.readyState === WebSocket.OPEN) requestScreenOverlayCapabilities();
     syncNativeShortcuts();
     syncDesktopCapture();
 }
@@ -695,16 +725,13 @@ export function clearScreenOverlay(instanceId) {
 }
 
 export function connectAcasToServer() {
-    if(ws.socket && ws.socket.readyState === WebSocket.OPEN) {
-        //console.warn("Already connected to A.C.A.S server.");
-        return;
-    }
-
-    ws.connect();
+    // A profile switching to external engines needs the list to pick its engine.
+    if(ws.socket?.readyState === WebSocket.OPEN) ws.askEngines();
+    else ws.connect();
 }
 
 export function disconnectAcasFromServer() {
-    if(!isScreenOverlayEnabled() && !isDesktopCaptureEnabled() && !isNativeShortcutsWanted()) ws.disconnect();
+    if(!externalServerNeeded()) ws.disconnect();
 }
 
 export function sendUciToExternalEngine(command, engineId, profileName, instanceId, isCurrent = () => true,
@@ -712,9 +739,11 @@ export function sendUciToExternalEngine(command, engineId, profileName, instance
     if(typeof engineId !== 'string' || !engineId.trim()) return Promise.resolve(false);
 
     const key = JSON.stringify([engineId, profileName, instanceId]);
+    const closing = externalCloseQueue;
 
     // Storage lookups/reconnection must not reorder position, go and stop.
     const operation = (externalCommandQueues.get(key) ?? Promise.resolve()).then(async () => {
+        await closing;
         const shouldLoadLaunchParams = !externalLaunchParams.has(key) || command.trim() === 'uci';
 
         if(!isCurrent()) return false;
@@ -732,7 +761,7 @@ export function sendUciToExternalEngine(command, engineId, profileName, instance
 
         if(!isCurrent()) return false;
 
-        return await ws.send({
+        const sent = await ws.send({
             'type': 'uci',
             // Fresh starts use the GUI profile; replacements restore only the
             // options actually sent to this engine/profile/instance in this session.
@@ -741,6 +770,8 @@ export function sendUciToExternalEngine(command, engineId, profileName, instance
                 clientManagesOptions: true, resumeEngineOptions, optionsInitialized
             }
         }, isCurrent);
+        if(sent) externalEngineKeys.add(key);
+        return sent;
     }).catch(error => {
         console.error('Could not send external engine input:', error);
         return false;
@@ -754,23 +785,43 @@ export function sendUciToExternalEngine(command, engineId, profileName, instance
 }
 
 export async function closeAllExternalEnginesWithId(identifier, type) {
-    // Let already-sent work drain before close; invalidated queued commands will be skipped.
     const fields = ['engineId', 'profileName', 'instanceId'];
-    const pending = [...externalCommandQueues.entries()].filter(([key]) =>
-        type === 'identifierKey' ? key === identifier : JSON.parse(key)[fields.indexOf(type)] === identifier);
-    const data = {
-        'type': 'closeEnginesByIdentifier',
-        'msg': { identifier, type }
-    };
-
-    await Promise.all(pending.map(([, operation]) => operation));
-
-    for(const key of externalLaunchParams.keys()) {
-        const matchesIdentifier = type === 'identifierKey'
-            ? key === identifier : JSON.parse(key)[fields.indexOf(type)] === identifier;
-
-        if(matchesIdentifier) externalLaunchParams.delete(key);
+    if(type !== 'identifierKey' && !fields.includes(type)) {
+        console.error('Invalid external engine close identifier:', type);
+        return false;
     }
+    const matches = key => type === 'identifierKey'
+        ? key === identifier : JSON.parse(key)[fields.indexOf(type)] === identifier;
+    const pending = [...externalCommandQueues.entries()].filter(([key]) =>
+        matches(key));
+    if(!pending.length && ![...externalEngineKeys].some(matches)) return true;
 
-    return ws.send(data);
+    externalClosePending++;
+    // New UCI commands wait behind this close, including replacements using the same identity.
+    const operation = externalCloseQueue.then(async () => {
+        await Promise.all(pending.map(([, command]) => command));
+        if(![...externalEngineKeys].some(matches)) return true;
+        const sent = await ws.send({ type: 'closeEnginesByIdentifier', msg: { identifier, type } });
+        if(sent) {
+            for(const key of externalEngineKeys) {
+                if(matches(key)) externalEngineKeys.delete(key);
+            }
+            for(const key of externalLaunchParams.keys()) {
+                if(matches(key)) externalLaunchParams.delete(key);
+            }
+        }
+        return sent;
+    }).catch(error => {
+        console.error('Could not close external engines:', error);
+        return false;
+    }).finally(() => {
+        externalClosePending--;
+        disconnectAcasFromServer();
+    });
+    externalCloseQueue = operation;
+    return operation;
 }
+
+window.addEventListener('pagehide', event => {
+    if(!event.persisted) flushExternalEngineCloses(ws.socket);
+});

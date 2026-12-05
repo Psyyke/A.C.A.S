@@ -58,7 +58,8 @@ export async function showGhostWelcome(highlightSetting) {
     dialog.querySelector('[data-ghost-welcome-settings]').onclick = () => {
         dialog.close();
         highlightSetting(setting);
-        ghostInput.focus({ preventScroll: true });
+        const target = window.ACAS_SCREENSHARE_ONLY ? setting.querySelector('.open-floaty-btn') : ghostInput;
+        target.focus({ preventScroll: true });
     };
     dialog.addEventListener('close', async () => {
         document.body.style.overflow = document.querySelector('dialog:modal') ? 'hidden' : '';
@@ -72,4 +73,5 @@ export async function showGhostWelcome(highlightSetting) {
 
     dialog.showModal();
     document.body.style.overflow = 'hidden';
+    await new Promise(resolve => dialog.addEventListener('close', resolve, { once: true }));
 }

@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Välj vad den här profilen samlar"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Dölj hjälpen", "Dölj tips och pausa tal utan att stoppa analysen"],
+        "mediaKeepAlive": ["Bakgrundsljud", "Försöker hålla appen aktiv när den flytande panelen är stängd"],
         "ghostScreenCapture": ["Läs skärmen med servern", "Låt den lokala servern hitta och läsa brädet utan skärmdelning i webbläsaren"],
         "advancedSearchMode": ["Sökläge","Välj sökgräns"],
         "advancedSearchMovetime": ["Motorns betänketid (ms)","Tid per drag"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Dölj automatiskt (ms)", "Dölj hjälpfunktionerna automatiskt efter denna tid"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Skärmdelningsläge",
+            "title": "Schackanalys",
+            "banner": "{userscript} för snabbare och stabilare drag (även på mobilen) eller {server} som ett säkrare externt alternativ för datorn",
+            "install": "Hämta användarskript",
+            "dismiss": "Stäng",
+            "welcome": "Det verkar som att du använder A.C.A.S utan userscript. Installera {userscript} eller {server} för att rita på brädet.",
+            "userscript": "användarskriptet",
+            "server": "den lokala servern",
+            "tos": "Kul att du är här! Det verkar som att du inte har installerat userscriptet, så just nu kan vi bara visa drag och analys i den här appen.\n\nDela skärmen där schackbrädet syns för att komma igång. Du kan installera userscriptet när som helst för att använda funktionerna direkt på schacksidan <𝟑 .ᐟ",
+            "waitingTitle": "Dela ett schackbräde",
+            "waitingSubtitle": "Välj en skärm ett fönster eller en flik för att börja",
+            "captureGesture": "Tryck på Skärmdelning för att välja bräde",
+            "storageError": "Dina inställningar kunde inte sparas\nKontrollera webbläsarens lagring och försök igen"
+        },
         "screenBoard": {
             "serverSearching": "Den lokala servern söker efter ett bräde...",
             "serverReading": "Den lokala servern läser brädet.",
@@ -276,7 +293,7 @@
             "crashed": "Avläsningen av skärmen stoppades oväntat.",
             "stopped": "Avläsningen av den delade skärmen stoppades.",
             "setupFailed": "Det gick inte att börja läsa av skärmen.",
-            "started": "Läser av din skärm. Öppna ett schackbräde så visas det här.",
+            "started": "A.C.A.S läser av skärmen du delar för att hitta schackbrädet. Allt bearbetas lokalt på din egen enhet, så innehållet på skärmen förblir privat.",
             "overlayUpdate": "Uppdatera den lokala servern för att placera ritningar på den delade skärmen.",
             "overlayLimit": "Gränsen för matchning av skärmbilder har nåtts.",
             "overlayNoMatch": "Det delade brädet är dolt eller har ingen entydig matchning på skärmen.",
@@ -732,7 +749,7 @@
         "revisitReconnect": "Besök sidan igen för att återansluta",
         "winning": "Vinnande",
         "losing": "Förlorande",
-        "excessiveTabChangeWarning": "Varning: Överdriven flikväxling upptäckt. Fortsatt växling kan leda till ett ban.\n\nFör att undvika att behöva växla mellan flikar, gör något av följande,\n- Gör två separata fönster bredvid varandra\n- Visa drag på sidan (Detta är lätt att upptäcka)\n- Aktivera TTS (Text till tal)\n- Aktivera inställningen för flytande panel",
+        "excessiveTabChangeWarning": "Varning: Överdriven flikväxling upptäckt. Fortsatt växling kan leda till ett ban.\n\nFör att undvika att behöva växla mellan flikar, gör något av följande,\n- Gör två separata fönster bredvid varandra\n- Visa drag på sidan (Detta är lätt att upptäcka)\n- Aktivera TTS (Text till tal)\n- Aktivera inställningen för flytande panel\n- Använd delade flikar om webbläsaren stöder det\n- Använd den lokala servern för att rita på skärmen på datorn",
         "otherUserscriptManagerWarning": "Tampermonkey rekommenderas starkt för bästa upplevelse. Andra alternativ kanske fungerar, men utan garantier.",
         "instanceConnectionTermination": "Instans avbruten på grund av förlorad anslutning.\n\nOväntat? Besök fliken för att återaktivera A.C.A.S.",
         "calculationDepth": "Djup",

@@ -8,11 +8,13 @@ import { ensureOneDynamicEngineSettingVisible } from './dynamicEngineOptions.js'
 import { setIsExternalEngineSettingActive } from './externalEngine.js';
 import { setProfileBubbleStatus } from './profiles.js';
 import { syncPictureInPicture } from './pip.js';
+import { setMediaKeepAliveEnabled } from './media.js';
 import { getInputValue } from './domInputs.js';
 import { setThemeColorHex } from '../gui.js';
 import { isLc0Engine } from '../instance/lc0Engines.js';
 import { updateCustomBackgroundControls, setCustomBackgroundBlur, setCustomBackgroundDim } from './customBackground.js';
 import { maiaLearningWarning } from '../misc/feedbackText.js';
+import { applyScreenOnlySettingAvailability } from './screenOnlyMode.js';
 
 const processedValues = new WeakMap();
 
@@ -39,7 +41,7 @@ function updateSearchModeControls() {
     }
 }
 
-function setAdvancedEloCheckboxChecked(isChecked) {
+function setAdvancedEloCheckboxChecked(isChecked, persist) {
     const isUsingExternalEngine = IS_EXTERNAL_ENGINE_SETTING_ACTIVE[SETTING_FILTER_OBJ.profileID];
 
     if(isUsingExternalEngine) return;
@@ -49,17 +51,17 @@ function setAdvancedEloCheckboxChecked(isChecked) {
     advancedEloEnableInput.checked = isChecked;
     advancedEloEnableInput.disabled = true;
 
-    if(shouldDispatchEvent) {
+    if(shouldDispatchEvent && persist) {
         advancedEloEnableInput.dispatchEvent(new Event('change', { bubbles: true }));
     }
 }
 
 export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpdateLoop) {
-    const scheduledProfileID = SETTING_FILTER_OBJ.profileID;
+    const scheduledFilter = { ...SETTING_FILTER_OBJ };
 
     setTimeout(async () => {
     // The update loop for the newly selected profile runs its own observers.
-    if(wasCalledByUpdateLoop && scheduledProfileID !== SETTING_FILTER_OBJ.profileID) return;
+    if(Object.keys(scheduledFilter).some(key => scheduledFilter[key] !== SETTING_FILTER_OBJ[key])) return;
 
     const value = getInputValue(inputElem);
     const valueExists = typeof value === 'boolean' || value;
@@ -82,6 +84,7 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
                 input.disabled = Boolean(value);
                 setting.inert = Boolean(value);
                 setting.setAttribute('aria-disabled', String(Boolean(value)));
+                applyScreenOnlySettingAvailability(input);
             }
             break;
         }
@@ -188,14 +191,20 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
         case 'ttsVoiceEnabled':
         case 'ttsAnnounceEnemyMoves':
         case 'ttsAnnounceEvaluation':
-            if(['ttsVoiceEnabled', 'ttsAnnounceEnemyMoves', 'ttsAnnounceEvaluation']
-                .some(key => document.querySelector(`input[data-key="${key}"]`)?.checked)) {
-                ttsNameDropdownElem.classList.remove('disabled-input');
-                ttsSpeedRangeElem.classList.remove('disabled-input');
-            } else {
-                ttsNameDropdownElem.classList.add('disabled-input');
-                ttsSpeedRangeElem.classList.add('disabled-input');
+        case 'ttsTranslateAudio': {
+            const disabled = !['ttsVoiceEnabled', 'ttsAnnounceEnemyMoves', 'ttsAnnounceEvaluation']
+                .some(key => document.querySelector(`input[data-key="${key}"]`)?.checked);
+            const translationSetting = document.querySelector('input[data-key="ttsTranslateAudio"]')?.closest('.custom-input');
+            for(const setting of [ttsNameDropdownElem, ttsSpeedRangeElem, translationSetting]) {
+                if(!setting) continue;
+                setting.classList.toggle('disabled-input', disabled);
+                setting.setAttribute('aria-disabled', String(disabled));
+                setting.querySelectorAll('input').forEach(input => { input.disabled = disabled; });
             }
+            break;
+        }
+        case 'mediaKeepAlive':
+            setMediaKeepAliveEnabled(value);
             break;
         case 'chessEngine':
             const eloInput = engineEloInput.querySelector('input[data-key="engineElo"]');
@@ -238,7 +247,7 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
                 document.getElementById('modern-lc0-weights')?.classList.toggle('hidden', value === 'lc0');
                 chess960Checkbox.classList.toggle('hidden', value === 'lc0');
                 
-                setAdvancedEloCheckboxChecked(true);
+                setAdvancedEloCheckboxChecked(true, !wasCalledByUpdateLoop);
             } else {
                 eloInput.classList.remove('disable-elo');
                 lc0WeightDropdown.classList.add('hidden');
@@ -246,7 +255,7 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
             }
 
             if(enginesWithoutAdvancedElo.includes(value)) {
-                setAdvancedEloCheckboxChecked(false);
+                setAdvancedEloCheckboxChecked(false, !wasCalledByUpdateLoop);
                 normalEloInput.removeAttribute('disabled');
             } else if(!isLc0Engine(value)) {
                 advancedEloEnableInput.removeAttribute('disabled');
@@ -264,13 +273,16 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
 
             if(value) advancedEloEnableInput.removeAttribute('disabled');
 
-            const isAnyProfileUsingExternal = Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE)
-                .find(v => v) ? true : false;
+            if(Object.values(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).some(Boolean)) connectAcasToServer();
+            else disconnectAcasFromServer();
 
-            if(!wasCalledByUpdateLoop) location.reload();
-            else {
-                if(isAnyProfileUsingExternal) connectAcasToServer();
-                else disconnectAcasFromServer();
+            if(!wasCalledByUpdateLoop) {
+                // Built-in engines can force Advanced Elo on screen, so restore the saved choice before reapplying them.
+                const savedAdvancedElo = await GET_GM_CFG_BASE_VALUE('enableAdvancedElo', scheduledFilter.instanceID, scheduledFilter.profileID);
+                if(Object.keys(scheduledFilter).some(key => scheduledFilter[key] !== SETTING_FILTER_OBJ[key])) return;
+                advancedEloEnableInput.checked = Boolean(savedAdvancedElo);
+                runSettingChangeObserver(chessEngineInput, 0, true);
+                runSettingChangeObserver(advancedEloEnableInput, 0, true);
             }
 
             break;
@@ -285,7 +297,7 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
         case 'alwaysMyTurn':
             const inputValue = reverseSideInput;
 
-            if(value) inputValue.removeAttribute('disabled');
+            if(value || window.ACAS_SCREENSHARE_ONLY) inputValue.removeAttribute('disabled');
             else inputValue.setAttribute('disabled', 'true');
 
             break;
@@ -338,32 +350,38 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
 
             break;
         case 'instanceRestartTriggerCode':
-            if(wasCalledByUpdateLoop) return;
-            
             CREATE_INPUT_LISTENER(
                 'instanceRestart',
                 value,
                 FORCE_CLOSE_ALL_INSTANCES
             );
 
-            window.AcasInstances.forEach(iObj => {
-                iObj.instance.CommLink.commands.updateRestartListener(value);
+            window.AcasInstances.forEach(({ instance }) => {
+                if(!alreadyProcessed && !instance?.instanceClosed)
+                    instance?.CommLink?.commands?.updateRestartListener?.(value);
             });
 
             break;
         case 'concealAssistanceTriggerCode':
-            if(wasCalledByUpdateLoop) return;
-
             CREATE_INPUT_LISTENER(
                 'concealAssistance',
                 value,
                 TOGGLE_CONCEAL_ASSISTANCE
             );
 
-            window.AcasInstances.forEach(iObj => {
-                iObj.instance.CommLink.commands.updateConcealAssistanceListener(value);
+            window.AcasInstances.forEach(({ instance }) => {
+                if(!alreadyProcessed && !instance?.instanceClosed)
+                    instance?.CommLink?.commands?.updateConcealAssistanceListener?.(value);
             });
 
+            break;
+        case 'concealAssistanceActive':
+            if(wasCalledByUpdateLoop) await SYNC_ASSISTANCE_CONCEALMENT();
+            else await SET_CONCEAL_ASSISTANCE(value, false);
+            break;
+        case 'concealAssistanceAutoDelayMs':
+        case 'moveDisplayDelay':
+            await RUN_CONCEAL_ASSISTANCE_AUTO_DELAY();
             break;
         case 'engineNodes':
             if(value === '0') {
@@ -377,5 +395,9 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
             break;
     }
 
+    applyScreenOnlySettingAvailability(inputElem);
+    if(window.ACAS_SCREENSHARE_ONLY) {
+        applyScreenOnlySettingAvailability(document.querySelector('[data-key="feedbackOnExternalSite"]'));
+    }
     processedValues.set(inputElem, value);
 }, delayMs); }

@@ -6,9 +6,11 @@ import { guiBroadcastChannel } from '../gui.js';
 import { logActivity, formatLogValue } from '../misc/activityLog.js';
 import { clearCustomBackgroundImage } from './customBackground.js';
 import { pipSettingKeys } from './pip.js';
+import { updateConfig } from '../misc/configStorage.js';
 
 let dynamicOptionThrottleSettingUpdate = null;
 let settingsUpdateVersion = 0;
+export const queueConfigUpdate = updateConfig;
 
 export function migrateFeedbackSettings(config) {
     let changed = false;
@@ -154,7 +156,7 @@ export function importSettings() {
 
         const reader = new FileReader();
 
-        reader.onload = event => {
+        reader.onload = async event => {
             try {
                 const jsonString = event.target.result;
                 const jsonData = JSON.parse(jsonString);
@@ -173,11 +175,12 @@ export function importSettings() {
                 migrateFeedbackSettings(jsonData);
                 migratePipSettings(jsonData);
                 migrateSuggestionMixSettings(jsonData);
-                USERSCRIPT.setValue(USERSCRIPT_SHARED_VARS.gmConfigKey, jsonData);
+                await updateConfig(config => {
+                    for(const key of Object.keys(config)) delete config[key];
+                    Object.assign(config, jsonData);
+                });
 
                 console.log(jsonData);
-
-                loopThroughAndUpdateSettingsValues(true);
 
                 console.log('Successfully imported settings from a config file!');
 
@@ -211,9 +214,10 @@ export async function resetSettings() {
     const warningText = TRANS_OBJ?.settingsResetWarning ?? 'Are you sure you want to reset settings?\n\nDANGER: This action is irreversable and will reset your whole config!';
 
     if(confirm(warningText)) {
-        const gmConfigKey = USERSCRIPT_SHARED_VARS.gmConfigKey;
-
-        USERSCRIPT.setValue(gmConfigKey, { 'global': { 'chessEngineProfile': 'default' } });
+        await updateConfig(config => {
+            for(const key of Object.keys(config)) delete config[key];
+            config.global = { chessEngineProfile: 'default', profiles: { default: {} } };
+        });
 
         try {
             if('indexedDB' in window) {
@@ -252,62 +256,62 @@ export async function resetSettings() {
 }
 
 export async function saveSetting(settingElem, isDirectlyCausedByUser = false, settingFilter = getSettingFilter(settingElem)) {
+    ++settingsUpdateVersion;
     // Capture the owner before storage awaits, so switching tabs cannot redirect a save.
+    return persistSetting({ ...settingElem.dataset }, readSetting(settingElem), { ...settingFilter }, isDirectlyCausedByUser);
+}
+
+function readSetting(settingElem) {
     const elemValue = getInputValue(settingElem);
     const preserveText = settingElem.dataset.uciOptionType === 'string' || settingElem.dataset.dynamicValueType === 'text';
+    return { 'key': settingElem.dataset.key, 'value': preserveText ? String(elemValue) : VAR_TO_CORRECT_TYPE(elemValue) };
+}
 
-    const settingObj = { 'key': settingElem.dataset.key,
-        'value': preserveText ? String(elemValue) : VAR_TO_CORRECT_TYPE(elemValue) };
+function writeSetting(config, dataset, settingObj, settingFilter, onlyIfMissing = false) {
+    const noProfile = dataset.noProfile;
+    const instance = settingFilter.instanceID;
+    const profileKey = GET_PROFILE_STORAGE_KEY(settingFilter.profileID);
+    const exists = name => Boolean(config.global?.profiles?.[name] || config.instance?.[instance]?.profiles?.[name]);
+    if(!noProfile && !exists(profileKey)) return false;
+    if(settingObj.key === 'chessEngineProfile' && !exists(GET_PROFILE_STORAGE_KEY(settingObj.value))) return false;
+    const path = instance ? [settingFilter.type, instance] : [settingFilter.type];
+    INIT_NESTED_OBJECT(config, path);
+    let scope = path.reduce((object, key) => object[key], config);
+    if(!noProfile) {
+        INIT_NESTED_OBJECT(scope, ['profiles', profileKey]);
+        scope = scope.profiles[profileKey];
+    }
+    if(onlyIfMissing && scope[settingObj.key] !== undefined) return false;
+    scope[settingObj.key] = settingObj.key === 'chessEngineProfile'
+        ? GET_PROFILE_STORAGE_KEY(settingObj.value) : settingObj.value;
+    return true;
+}
 
-    const gmConfigKey = USERSCRIPT_SHARED_VARS.gmConfigKey;
-    const config = await USERSCRIPT.getValue(gmConfigKey);
+function storedScope(config, dataset, settingFilter) {
+    const scope = settingFilter.instanceID
+        ? config?.[settingFilter.type]?.[settingFilter.instanceID] : config?.[settingFilter.type];
+    return dataset.noProfile ? scope : scope?.profiles?.[GET_PROFILE_STORAGE_KEY(settingFilter.profileID)];
+}
 
-    const noProfile = settingElem.dataset.noProfile;
+// The userscript reads the stored config without knowing the GUI defaults, so they are stored once.
+async function storeMissingDefaults(settings) {
+    if(!settings.length) return;
+    await updateConfig(config => {
+        for(const [dataset, settingObj, settingFilter] of settings)
+            writeSetting(config, dataset, settingObj, settingFilter, true);
+    });
+}
+
+async function persistSetting(dataset, settingObj, settingFilter, isDirectlyCausedByUser) {
+    const noProfile = dataset.noProfile;
 
     if(!noProfile && !settingFilter.profileID) return;
 
-    const profileKey = GET_PROFILE_STORAGE_KEY(settingFilter.profileID);
-
-    if(settingFilter.instanceID) {
-        // Initialize the type object first
-        INIT_NESTED_OBJECT(config, [settingFilter.type]);
-        let base = config[settingFilter.type];
-        
-        // Initialize the instanceID object
-        INIT_NESTED_OBJECT(base, [settingFilter.instanceID]);
-    
-        if (noProfile) {
-            const valueToSave = settingObj.key === 'chessEngineProfile'
-                ? GET_PROFILE_STORAGE_KEY(settingObj.value)
-                : settingObj.value;
-
-            config[settingFilter.type][settingFilter.instanceID][settingObj.key] = valueToSave;
-        } else {
-            // Initialize profiles and profileID objects
-            INIT_NESTED_OBJECT(base[settingFilter.instanceID], ['profiles', profileKey]);
-    
-            config[settingFilter.type][settingFilter.instanceID]['profiles'][profileKey][settingObj.key] = settingObj.value;
-        }
-    } else {
-        // Initialize the type object first so `base` is always defined
-        INIT_NESTED_OBJECT(config, [settingFilter.type]);
-        let base = config[settingFilter.type];
-
-        if (noProfile) {
-            const valueToSave = settingObj.key === 'chessEngineProfile'
-                ? GET_PROFILE_STORAGE_KEY(settingObj.value)
-                : settingObj.value;
-
-            config[settingFilter.type][settingObj.key] = valueToSave;
-        } else {
-            // Initialize profiles and profileID objects
-            INIT_NESTED_OBJECT(base, ['profiles', profileKey]);
-
-            config[settingFilter.type]['profiles'][profileKey][settingObj.key] = settingObj.value;
-        }
+    const saved = await updateConfig(config => writeSetting(config, dataset, settingObj, settingFilter));
+    if(!saved) {
+        console.info('Skipped a setting save for a removed profile:', settingFilter.profileID, settingObj.key);
+        return false;
     }
-
-    await USERSCRIPT.setValue(gmConfigKey, config);
 
     if(pipSettingKeys.includes(settingObj.key)) {
         window.REFRESH_PIP_DISPLAY?.();
@@ -337,37 +341,24 @@ export async function saveSetting(settingElem, isDirectlyCausedByUser = false, s
         }
     });
     
-    console.log(`[Setting Handler] Added config key ${settingObj.key} with value ${settingObj.value}\n-> Instance ${settingFilter.instanceID ? settingFilter.instanceID : '(No instance)'}, Profile ${noProfile ? '(No profile)' : settingFilter.profileID}`);
+    return true;
 }
 
 export async function removeSetting(settingElem) {
-    const settingFilter = getSettingFilter(settingElem);
+    ++settingsUpdateVersion;
+    const settingFilter = { ...getSettingFilter(settingElem) };
     const elemValue  = getInputValue(settingElem);
 
     const settingObj = { 'key': settingElem.dataset.key, 'value': VAR_TO_CORRECT_TYPE(elemValue) };
 
-    const gmConfigKey = USERSCRIPT_SHARED_VARS.gmConfigKey;
-    const config = await USERSCRIPT.getValue(gmConfigKey);
-
     const noProfile = settingElem.dataset.noProfile;
-
     const profileKey = GET_PROFILE_STORAGE_KEY(settingFilter.profileID);
 
-    if(settingFilter.instanceID) {
-        if(noProfile) {
-            delete config?.[settingFilter.type]?.[settingFilter.instanceID]?.[settingObj.key];
-        } else {
-            delete config?.[settingFilter.type]?.[settingFilter.instanceID]?.['profiles']?.[profileKey]?.[settingObj.key];
-        }
-    } else {
-        if(noProfile) {
-            delete config?.[settingFilter.type]?.[settingObj.key];
-        } else {
-            delete config?.[settingFilter.type]?.['profiles']?.[profileKey]?.[settingObj.key];
-        }
-    }
-
-    USERSCRIPT.setValue(gmConfigKey, config);
+    await updateConfig(config => {
+        const scope = settingFilter.instanceID ? config?.[settingFilter.type]?.[settingFilter.instanceID] : config?.[settingFilter.type];
+        if(noProfile) delete scope?.[settingObj.key];
+        else delete scope?.profiles?.[profileKey]?.[settingObj.key];
+    });
 
     runSettingChangeObserver(settingElem);
 
@@ -379,7 +370,10 @@ export async function loopThroughAndUpdateSettingsValues(isDirectlyCausedByUser)
     const settingFilter = { ...SETTING_FILTER_OBJ };
     const profileKey = GET_PROFILE_STORAGE_KEY(settingFilter.profileID);
     const inputElements = [...document.querySelectorAll('input[data-key], textarea[data-key]')];
+    const config = await USERSCRIPT.getValue(USERSCRIPT_SHARED_VARS.gmConfigKey);
+    if(version !== settingsUpdateVersion || Object.keys(settingFilter).some(key => settingFilter[key] !== SETTING_FILTER_OBJ[key])) return;
 
+    const missingDefaults = [];
     for(const inputElem of inputElements) {
         const dynamicContainer = inputElem.closest('.dynamic-setting-profile-container');
         // Hidden profiles have their own inputs, not shared controls for the selected profile.
@@ -389,33 +383,32 @@ export async function loopThroughAndUpdateSettingsValues(isDirectlyCausedByUser)
         const noProfile = inputElem.dataset.noProfile;
 
         const instanceID = inputElem.dataset.globalOnly ? null : settingFilter.instanceID;
-        const value = noProfile
-            ? await GET_GM_CFG_BASE_VALUE(key, instanceID, false)
-            : await GET_GM_CFG_BASE_VALUE(key, settingFilter.instanceID, settingFilter.profileID);
+        const value = RESOLVE_GM_CFG_BASE_VALUE(config, key, instanceID, noProfile ? false : settingFilter.profileID);
 
         if(version !== settingsUpdateVersion || Object.keys(settingFilter).some(key => settingFilter[key] !== SETTING_FILTER_OBJ[key])) return;
 
         if(typeof value === 'boolean' || value || value === 0
             || value === '' && (inputElem.dataset.uciOptionType === 'string' || inputElem.dataset.dynamicValueType === 'text')) {
-            setInputValue(inputElem, value);
-            if(['ghostScreenOverlay', 'ghostScreenCapture'].includes(key) && value === true && inputElem.disabled && !inputElem.checked) {
-                await saveSetting(inputElem, isDirectlyCausedByUser);
-                if(version !== settingsUpdateVersion || Object.keys(settingFilter).some(key => settingFilter[key] !== SETTING_FILTER_OBJ[key])) return;
-            }
+            setInputValue(inputElem, key === CONCEAL_ASSISTANCE_ACTIVE_KEY && CONCEAL_ASSISTANCE_ACTIVE !== null
+                ? CONCEAL_ASSISTANCE_ACTIVE : value);
             runSettingChangeObserver(inputElem, 50, true);
         } else {
             activateInputDefaultValue(inputElem);
-            // Engine defaults are display fallbacks, not user overrides. Saving
-            // them here used to turn simply opening the panel into setoptions.
-            if(!key.startsWith('DYNAMIC_')) {
-                await saveSetting(inputElem, isDirectlyCausedByUser);
-                if(version !== settingsUpdateVersion || Object.keys(settingFilter).some(key => settingFilter[key] !== SETTING_FILTER_OBJ[key])) return;
-            }
             runSettingChangeObserver(inputElem, 5, true);
+        }
+
+        // Engine defaults are display fallbacks, not user overrides, so they never become setoptions.
+        const filter = getSettingFilter(inputElem);
+        if(!key.startsWith('DYNAMIC_') && !filter.instanceID && !dynamicContainer
+            && storedScope(config, inputElem.dataset, filter)?.[key] === undefined) {
+            const setting = value === null || value === undefined ? readSetting(inputElem) : { key, value };
+            missingDefaults.push([{ ...inputElem.dataset }, setting, { ...filter }]);
         }
     }
 
     document.dispatchEvent(new Event('acas-settings-updated'));
+    // Stored values are never replaced, only keys the config is still missing get written.
+    await storeMissingDefaults(missingDefaults);
 }
 
 export function scheduleSettingsUpdate(waitTime = 50) {

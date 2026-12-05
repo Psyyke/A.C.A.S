@@ -58,14 +58,7 @@
             },
             // NON-ASYNC
             deleteValue: (key) => messageUserscript('USERSCRIPT_deleteValue', [key]),
-            setValue: (key, value) => {
-                window.postMessage({ 
-                    sender: 'GUI',
-                    type: 'USERSCRIPT_setValue',
-                    messageId: null,
-                    args: [key, value]
-                }, '*');
-            }
+            setValue: (key, value) => messageUserscript('USERSCRIPT_setValue', [key, value])
         };
     } else {
         window.isUserscriptActive = true;

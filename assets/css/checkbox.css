@@ -6,16 +6,30 @@
     width: 40px;
     height: 40px;
     border-radius: var(--settings-input-border-radius);
-    background-color: var(--settings-input-main-bg-color);
     cursor: pointer;
     color: transparent;
     border-width: var(--settings-input-border-width);
     border-style: var(--settings-input-border-style);
-    border-color: var(--settings-input-border-color);
+    /* Reserve the full border while the separate face presses inside it. */
+    border-color: transparent;
     font-family: "Mona Sans";
+}
+.checkbox-container::before {
+    content: "";
+    position: absolute;
+    inset: var(--checkbox-face-inset, 0 0 -4px);
+    margin-top: var(--checkbox-press, 0px);
+    border-radius: inherit;
+    background-color: var(--settings-input-main-bg-color);
+    border-width: inherit;
+    border-bottom-width: calc(4px - var(--checkbox-press, 0px));
+    border-style: inherit;
+    border-color: var(--settings-input-border-color);
+    pointer-events: none;
 }
 .checkbox-container input[type="checkbox"] {
     position: absolute;
+    z-index: 1;
     opacity: 0;
     cursor: pointer;
     width: 100%;
@@ -23,6 +37,12 @@
 }
 .checkbox-container input[type="checkbox"]:disabled {
     cursor: not-allowed;
+}
+.checkbox-container:has(> input[type="checkbox"]:enabled:active) {
+    --checkbox-press: 2px;
+}
+.checkbox-container > .checkbox-fill {
+    transform: translateY(var(--checkbox-press, 0px));
 }
 .checkbox-fill {
     user-select: none;

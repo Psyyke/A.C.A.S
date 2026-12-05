@@ -117,7 +117,14 @@ class POLYGLOT_BOOK {
                     }
                 };
 
-                request.onsuccess = () => resolve(request.result);
+                request.onsuccess = () => {
+                    const db = request.result;
+                    db.onversionchange = () => {
+                        db.close();
+                        POLYGLOT_BOOK.DB_PROMISE = null;
+                    };
+                    resolve(db);
+                };
                 request.onerror = () => reject(request.error);
             });
         }

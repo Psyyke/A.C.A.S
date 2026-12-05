@@ -3,6 +3,8 @@ import { chessEngineDropdown, externalChessEngineDropdown, externalChessEngineIn
 import { setInputValue, initializeSettingInputElem } from './domInputs.js';
 import { saveSetting } from './settings.js';
 
+let engineListVersion = 0;
+
 export function updateExternalEngineDropdownState() {
     const hasEngines = !!externalChessEngineDropdown.querySelector('.dropdown-list-container .dropdown-item');
     const isEnabled = !!IS_EXTERNAL_ENGINE_SETTING_ACTIVE[SETTING_FILTER_OBJ.profileID];
@@ -14,11 +16,16 @@ export function updateExternalEngineDropdownState() {
 }
 
 export async function updateEnginesList(engines) {
+    const version = ++engineListVersion;
+    const owner = { ...SETTING_FILTER_OBJ };
     const installText = installAcasServerTextElem;
     const dropdownListContainer = externalEngineDropdownListElem;
     const input = externalChessEngineInput;
 
-    const selectedEngineID = await GET_GM_CFG_VALUE('externalChessEngine', SETTING_FILTER_OBJ.instanceID, SETTING_FILTER_OBJ.profileID);
+    const config = await USERSCRIPT.getValue(USERSCRIPT_SHARED_VARS.gmConfigKey);
+    if(version !== engineListVersion) return;
+    if(Object.keys(owner).some(key => owner[key] !== SETTING_FILTER_OBJ[key])) return updateEnginesList(engines);
+    const selectedEngineID = RESOLVE_GM_CFG_VALUE(config, 'externalChessEngine', owner.instanceID, owner.profileID);
 
     function toggleDropdown() {
         if(engines?.length !== 0) {
@@ -50,9 +57,9 @@ export async function updateEnginesList(engines) {
 
     let foundSelectedEngineID = false;
     
-    const createParamsInput = async (titleText, engineId) => {
+    const createParamsInput = (titleText, engineId) => {
         const dbKey = GET_EXTERNAL_PARAM_DB_KEY(engineId);
-        const existingDbValue = await GET_GM_CFG_VALUE(dbKey, SETTING_FILTER_OBJ.instanceID, SETTING_FILTER_OBJ.profileID);
+        const existingDbValue = RESOLVE_GM_CFG_VALUE(config, dbKey, owner.instanceID, owner.profileID);
 
         const container = document.createElement('div');
         const input = document.createElement('input');
@@ -127,7 +134,7 @@ export async function updateEnginesList(engines) {
         const engineSettingsContainer = document.createElement('div');
         engineSettingsContainer.className = 'direct-engine-settings-container';
         
-        const paramsInputContainer = await createParamsInput('Launch parameters', engineId);
+        const paramsInputContainer = createParamsInput('Launch parameters', engineId);
         const paramsInput = paramsInputContainer.querySelector('input');
 
         engineSettingsContainer.appendChild(paramsInputContainer);
@@ -151,7 +158,7 @@ export async function updateEnginesList(engines) {
         setInputValue(input, firstEngine?.dataset.value || '');
         if(firstEngine) {
             input.dispatchEvent(new Event('input'));
-            await saveSetting(input);
+            await saveSetting(input, false, owner);
         }
     } else {
         // Restoring the selection is not a setting change and must not reload engines.
@@ -168,15 +175,16 @@ export function setIsExternalEngineSettingActive(value) {
     localStorage.setItem(EE_ACTIVE_STORAGE_KEY, JSON.stringify(IS_EXTERNAL_ENGINE_SETTING_ACTIVE));
 }
 
-async function removeOldExternalEngineSettings() {
-    const profileNamesAtLaunchTime = await GET_PROFILE_NAMES();
-
-    if(!profileNamesAtLaunchTime) return;
+export function removeOldExternalEngineSettings(config) {
+    const profileNamesAtLaunchTime = Object.keys(config?.global?.profiles ?? {});
 
     Object.keys(IS_EXTERNAL_ENGINE_SETTING_ACTIVE).forEach(profileName => {
         if(!profileNamesAtLaunchTime.includes(profileName))
             delete IS_EXTERNAL_ENGINE_SETTING_ACTIVE[profileName];
     });
-}
 
-removeOldExternalEngineSettings();
+    for(const profileName of profileNamesAtLaunchTime) {
+        IS_EXTERNAL_ENGINE_SETTING_ACTIVE[profileName] = Boolean(
+            config.global.profiles[profileName]?.useExternalChessEngine ?? config.global.useExternalChessEngine);
+    }
+}

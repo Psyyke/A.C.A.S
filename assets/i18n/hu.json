@@ -150,6 +150,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Válassza ki, mit válogat össze ez a profil"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Segítség elrejtése", "Elrejti a tippeket és szünetelteti a beszédet az elemzés leállítása nélkül"],
+        "mediaKeepAlive": ["Háttérhang", "Megpróbálja aktívan tartani az alkalmazást ha a lebegő panel zárva van"],
         "ghostScreenCapture": ["Képernyő olvasása a szerverrel", "Engedélyezze, hogy a helyi szerver megkeresse és beolvassa a táblát a böngésző képernyőmegosztása nélkül"],
         "advancedSearchMode": ["Keresési mód","Válasszon keresési korlátot"],
         "advancedSearchMovetime": ["Motor lépésideje (ms)","Lépésenkénti idő"],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Automatikus elrejtés (ms)", "Rejtse el automatikusan a segítségfunkciókat ezen idő után"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Képernyőmegosztás mód",
+            "title": "Sakkelemzés",
+            "banner": "{userscript} a gyorsabb és stabilabb lépésekhez (telefonon is) vagy használd a {server} biztonságosabb külső megoldásként gépen",
+            "install": "Szkript letöltése",
+            "dismiss": "Bezárás",
+            "welcome": "Úgy tűnik, userscript nélkül használod az A.C.A.S-t. A táblára rajzoláshoz válaszd a {userscript} vagy a {server} lehetőséget.",
+            "userscript": "felhasználói szkriptet",
+            "server": "helyi szervert",
+            "tos": "Örülünk, hogy itt vagy! Úgy tűnik, nincs telepítve userscript, ezért egyelőre csak ebben az alkalmazásban tudjuk megjeleníteni a lépéseket és az elemzést.\n\nKezdésként oszd meg a képernyőt, amelyen látszik a sakktábla. Bármikor telepítheted a userscriptet, ha közvetlenül a sakkoldalon is szeretnéd használni a funkciókat <𝟑 .ᐟ",
+            "waitingTitle": "Oszd meg a sakktáblát",
+            "waitingSubtitle": "A kezdéshez válassz képernyőt ablakot vagy lapot",
+            "captureGesture": "A tábla kiválasztásához nyomd meg a Képernyőmegosztás gombot",
+            "storageError": "Nem sikerült menteni a beállításokat\nEllenőrizd a böngésző tárhelyét és próbáld újra"
+        },
         "screenBoard": {
             "serverSearching": "A helyi szerver táblát keres...",
             "serverReading": "A helyi szerver beolvassa a táblát.",
@@ -276,7 +293,7 @@
             "crashed": "A képernyő beolvasása váratlanul leállt.",
             "stopped": "A megosztott képernyő beolvasása leállt.",
             "setupFailed": "Nem sikerült elindítani a képernyő beolvasását.",
-            "started": "A képernyőd beolvasása folyamatban. Nyiss meg egy sakktáblát, és itt megjelenik.",
+            "started": "Az A.C.A.S a megosztott képernyőn keresi a sakktáblát. Minden feldolgozás helyben, a saját eszközödön történik, így a képernyőd tartalma nem kerül ki máshová.",
             "overlayUpdate": "Frissítsd a helyi szervert a megosztott képernyő rajzainak elhelyezéséhez.",
             "overlayLimit": "Elérted a képernyőképek egyeztetési korlátját.",
             "overlayNoMatch": "A megosztott tábla rejtve van, vagy nincs egyértelmű egyezése a képernyőn.",
@@ -739,7 +756,7 @@
         "revisitReconnect": "Látogass vissza az oldalra a kapcsolódáshoz",
         "winning": "Nyerő",
         "losing": "Vesztes",
-        "excessiveTabChangeWarning": "Figyelmeztetés: Túlzott lapváltás észlelve. A folytatás tilalmat eredményezhet.\n\nA lapok közötti váltás elkerüléséhez tedd az alábbiakat,\n- Készíts két külön ablakot egymás mellett\n- Mutasd a lépéseket az oldalon (ez könnyen észlelhető)\n- Engedélyezd a TTS-t (Text to Speech)\n- Engedélyezd a lebegő panel beállítást",
+        "excessiveTabChangeWarning": "Figyelmeztetés: Túlzott lapváltás észlelve. A folytatás tilalmat eredményezhet.\n\nA lapok közötti váltás elkerüléséhez tedd az alábbiakat,\n- Készíts két külön ablakot egymás mellett\n- Mutasd a lépéseket az oldalon (ez könnyen észlelhető)\n- Engedélyezd a TTS-t (Text to Speech)\n- Engedélyezd a lebegő panel beállítást\n- Használj osztott lapokat, ha a böngésződ támogatja\n- Gépen a helyi szerverrel rajzolj a képernyőre",
         "otherUserscriptManagerWarning": "A legjobb élményhez a Tampermonkey használata erősen ajánlott. Más lehetőségek is működhetnek, de garancia nincs.",
         "instanceConnectionTermination": "Az instanciát megszüntették a kapcsolat elvesztése miatt.\n\nVáratlan? Látogass el a fülre, hogy újraaktiváld az A.C.A.S-t.",
         "calculationDepth": "Mélység",

@@ -148,6 +148,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "Escolha o que este perfil canaliza"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Ocultar ajuda", "Oculta as dicas e pausa a voz sem parar a análise"],
+        "mediaKeepAlive": ["Áudio em segundo plano", "Tenta manter a aplicação ativa quando o painel flutuante está fechado"],
         "ghostScreenCapture": ["Ler a tela com o servidor", "Permitir que o servidor local encontre e leia o tabuleiro sem compartilhar a tela pelo navegador"],
         "advancedSearchMode": ["Modo de busca","Escolha o limite de busca"],
         "advancedSearchMovetime": ["Tempo do motor (ms)","Tempo por jogada"],
@@ -258,6 +260,21 @@
         "concealAssistanceAutoDelayMs": ["Ocultação automática (ms)", "Ocultar automaticamente os recursos de assistência após este tempo"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Modo de compartilhamento de tela",
+            "title": "Análise de xadrez",
+            "banner": "{userscript} para lances mais rápidos e estáveis (até no celular) ou o {server} como opção externa mais segura no computador",
+            "install": "Instalar o script",
+            "dismiss": "Fechar",
+            "welcome": "Parece que você está usando o A.C.A.S sem userscript. Para desenhar no tabuleiro, instale o {userscript} ou o {server}.",
+            "userscript": "script",
+            "server": "servidor local",
+            "tos": "Que bom ter você aqui! Parece que você ainda não instalou o userscript, então por enquanto só podemos mostrar lances e análises neste app.\n\nPara começar, compartilhe a tela com o tabuleiro de xadrez. Instale o userscript quando quiser para usar os recursos direto no site de xadrez <𝟑 .ᐟ",
+            "waitingTitle": "Compartilhe um tabuleiro",
+            "waitingSubtitle": "Escolha uma tela janela ou aba para começar",
+            "captureGesture": "Clique em Compartilhar tela para escolher o tabuleiro",
+            "storageError": "Não foi possível salvar suas configurações\nConfira o armazenamento do navegador e tente de novo"
+        },
         "screenBoard": {
             "serverSearching": "O servidor local está procurando um tabuleiro...",
             "serverReading": "O servidor local está lendo o tabuleiro.",
@@ -274,7 +291,7 @@
             "crashed": "A leitura da tela parou inesperadamente.",
             "stopped": "A leitura da tela compartilhada foi interrompida.",
             "setupFailed": "Não foi possível iniciar a leitura da tela.",
-            "started": "Lendo sua tela. Abra um tabuleiro de xadrez e ele aparecerá aqui.",
+            "started": "O A.C.A.S lê a tela que você compartilhou para encontrar o tabuleiro. Tudo é processado localmente no seu dispositivo, então o conteúdo da tela continua privado.",
             "overlayUpdate": "Atualize o servidor local para posicionar os desenhos do compartilhamento de tela.",
             "overlayLimit": "O limite de buscas por correspondências de capturas foi atingido.",
             "overlayNoMatch": "O tabuleiro compartilhado está oculto ou não há uma correspondência única na tela.",
@@ -738,7 +755,7 @@
         "revisitReconnect": "Revisite a página para reconectar",
         "winning": "Vencendo",
         "losing": "Perdendo",
-        "excessiveTabChangeWarning": "Aviso: Detecção de mudança excessiva de abas. Trocas contínuas podem resultar em banimento.\n\nPara evitar a necessidade de trocar entre as abas, faça uma das seguintes opções,\n- Abra duas janelas separadas lado a lado\n- Exiba os movimentos na página (Isso é facilmente detectável)\n- Habilite o TTS (Texto para Fala)\n- Ative a configuração do Painel Flutuante",
+        "excessiveTabChangeWarning": "Aviso: Detecção de mudança excessiva de abas. Trocas contínuas podem resultar em banimento.\n\nPara evitar a necessidade de trocar entre as abas, faça uma das seguintes opções,\n- Abra duas janelas separadas lado a lado\n- Exiba os movimentos na página (Isso é facilmente detectável)\n- Habilite o TTS (Texto para Fala)\n- Ative a configuração do Painel Flutuante\n- Use abas divididas se o navegador permitir\n- Use o servidor local para desenhar na tela do computador",
         "otherUserscriptManagerWarning": "O Tampermonkey é altamente recomendado para a melhor experiência. Outras opções podem funcionar, mas sem garantias.",
         "instanceConnectionTermination": "Instância terminada devido à perda de conexão.\n\nInesperado? Visite a aba para reativar o A.C.A.S.",
         "calculationDepth": "Profundidade",

@@ -18,6 +18,9 @@ async function openApp(t, { existing = false, accepted = true, mobile = false, u
     const context = await browser.newContext(mobile ? devices['iPhone 13'] : { viewport: { width: 1280, height: 900 } });
     t.after(() => context.close());
     await context.routeWebSocket('ws://localhost:2800/', socket => socket.onMessage(() => {}));
+    if(!userscript) await context.addInitScript(() => {
+        Object.defineProperty(navigator.mediaDevices, 'getDisplayMedia', { value: undefined });
+    });
     if(userscript) await context.addInitScript(({ existing, accepted, language }) => {
         if(language && !localStorage.getItem('selectedLanguage')) localStorage.setItem('selectedLanguage', language);
         const prefix = 'ghost-welcome-test:';
@@ -79,7 +82,7 @@ test('translations follow the selected language and fit a narrow screen', { time
         assert.equal(await dialog.locator('[data-ghost-welcome-explanation]').textContent(), text.explanation, code);
         assert.equal(await dialog.locator('[data-ghost-welcome-server]').textContent(),
             text.server.replace('{link}', text.link), code);
-        assert.equal(await dialog.locator('a').getAttribute('href'), 'https://github.com/Psyyke/A.C.A.S/releases');
+        assert.equal(await dialog.locator('[data-ghost-welcome-server] a').getAttribute('href'), 'https://github.com/Psyyke/A.C.A.S/releases');
         assert.equal(await dialog.locator('[data-ghost-welcome-settings]').textContent(), text.settings, code);
         assert.equal(await dialog.locator('[data-ghost-welcome-dismiss]').textContent(), text.dismiss, code);
         assert.equal(await dialog.getAttribute('aria-label'), text.label, code);

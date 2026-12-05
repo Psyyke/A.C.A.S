@@ -168,6 +168,7 @@ test('site metadata travels with UCI commands without changing engine identity',
             clientSource.indexOf('export async function closeAllExternalEnginesWithId('))
             .replace('export function', 'function') + '\nsendUciToExternalEngine;',
         { externalCommandQueues: new Map(), externalLaunchParams: new Map(),
+            externalEngineKeys: new Set(), externalCloseQueue: Promise.resolve(),
             GET_GM_CFG_VALUE: async () => '', GET_EXTERNAL_PARAM_DB_KEY: id => id,
             ws: { send: async data => { packet = data; return true; } }, console });
     assert.equal(await client('uci', identifier.engineId, identifier.profileName, identifier.instanceId,

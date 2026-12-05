@@ -148,6 +148,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "选择此配置要汇总的内容"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["隐藏辅助", "隐藏提示并暂停语音但继续分析"],
+        "mediaKeepAlive": ["后台音频", "悬浮面板关闭时尝试让应用保持运行"],
         "ghostScreenCapture": ["使用服务器读取屏幕", "让本地服务器查找并读取棋盘，无需浏览器屏幕共享"],
         "advancedSearchMode": ["搜索模式","选择搜索限制"],
         "advancedSearchMovetime": ["引擎走棋时间（毫秒）","每步用时"],
@@ -258,6 +260,21 @@
         "concealAssistanceAutoDelayMs": ["自动隐藏（毫秒）", "此时间后自动隐藏辅助功能"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "屏幕共享模式",
+            "title": "国际象棋分析",
+            "banner": "{userscript}让你（在手机上也能）更快更稳定地更新棋步 或使用{server}在电脑上更安全地外部运行",
+            "install": "安装用户脚本",
+            "dismiss": "关闭",
+            "welcome": "看起来你在没有用户脚本的情况下使用 A.C.A.S。想在棋盘上显示标记，请安装{userscript}或{server}。",
+            "userscript": "用户脚本",
+            "server": "本地服务器",
+            "tos": "很高兴你来了！看起来你还没有安装用户脚本，所以目前我们只能在这个应用里显示棋步和分析。\n\n开始使用时，请分享显示着棋盘的屏幕。你随时可以安装用户脚本，在棋类网站上直接使用更多功能 <𝟑 .ᐟ",
+            "waitingTitle": "共享棋盘",
+            "waitingSubtitle": "选择屏幕 窗口或标签页即可开始",
+            "captureGesture": "点击屏幕共享来选择棋盘",
+            "storageError": "设置未能保存\n请检查浏览器存储后重试"
+        },
         "screenBoard": {            "serverSearching": "本地服务器正在查找棋盘...",
             "serverReading": "本地服务器正在读取棋盘。",
             "serverUpdate": "请更新本地服务器以读取屏幕。",
@@ -273,7 +290,7 @@
             "crashed": "屏幕读取意外停止。",
             "stopped": "已停止读取共享屏幕。",
             "setupFailed": "无法启动屏幕读取。",
-            "started": "正在读取屏幕。打开棋盘后，它就会显示在这里。",
+            "started": "A.C.A.S 会读取你共享的屏幕以查找棋盘。所有处理都在你的设备本地完成，因此屏幕内容不会外传。",
             "overlayUpdate": "请更新本地服务器，以定位屏幕共享的绘图。",
             "overlayLimit": "已达到画面匹配数量上限。",
             "overlayNoMatch": "共享的棋盘已隐藏，或无法在屏幕上找到唯一匹配。",
@@ -738,7 +755,7 @@
         "revisitReconnect": "请重新访问该页面以重新连接",
         "winning": "占优",
         "losing": "处于劣势",
-        "excessiveTabChangeWarning": "警告：检测到频繁切换标签。继续切换可能会导致封禁。\n\n为了避免频繁切换标签，请采取以下措施之一，\n- 将两个窗口并排显示\n- 在页面上显示走法（这很容易被检测到）\n- 启用 TTS（文本转语音）\n- 启用浮动面板设置",
+        "excessiveTabChangeWarning": "警告：检测到频繁切换标签。继续切换可能会导致封禁。\n\n为了避免频繁切换标签，请采取以下措施之一，\n- 将两个窗口并排显示\n- 在页面上显示走法（这很容易被检测到）\n- 启用 TTS（文本转语音）\n- 启用浮动面板设置\n- 如果浏览器支持，可以分屏显示标签页\n- 在电脑上使用本地服务器绘制屏幕提示",
         "otherUserscriptManagerWarning": "为获得最佳体验，强烈推荐使用 Tampermonkey。其他选项也许可用，但不作任何保证。",
         "instanceConnectionTermination": "由于连接丢失，实例已终止。\n\n是否意外？请访问该标签重新激活 A.C.A.S。",
         "calculationDepth": "深度",

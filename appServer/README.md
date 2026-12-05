@@ -185,8 +185,8 @@ vision-based clearing still works.
 
 ### Keyboard triggers
 
-With Ghost Script, Screenshare or external engines active, the GUI can use the
-server for the existing restart and concealment keyboard triggers. They work
+When connected for screen drawing, screen reading or external engines, the GUI
+can also use the server for the existing restart and concealment keyboard triggers. They work
 across desktop apps without a userscript on the focused page. Mouse and touch
 trigger gestures stay page-local. Native keys ignore Ctrl, Alt and Meta chords.
 Choose your keys with global typing in mind.

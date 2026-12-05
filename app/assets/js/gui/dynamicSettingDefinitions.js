@@ -2,7 +2,8 @@
 import { dynamicText as text } from '../misc/featureTranslations.js';
 
 export function describeSettingInput(input, parseBounds, translate = text) {
-    if(!input || input.dataset.noProfile) return null;
+    if(!input || input.dataset.noProfile && input.dataset.key !== 'concealAssistanceActive'
+        || input.closest('.screen-only-unavailable')) return null;
 
     if(input.getAttribute('additional-type') === 'dropdown' || input.tagName === 'SELECT') {
         const items = input.tagName === 'SELECT' ? [...input.options]

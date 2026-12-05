@@ -34,6 +34,7 @@ export function createActivityLog(limit = ACTIVITY_LOG_LIMIT, storageKey = null)
     let sequence = 0;
     let storageErrorReported = false;
     let persistTimer = null;
+    let persistenceStopped = false;
 
     const reportPersistenceError = error => {
         if(storageErrorReported) return;
@@ -84,7 +85,7 @@ export function createActivityLog(limit = ACTIVITY_LOG_LIMIT, storageKey = null)
     restoreEntries();
 
     const flushPersistence = () => {
-        if(!persistenceKey) return;
+        if(!persistenceKey || persistenceStopped) return;
 
         if(persistTimer !== null) {
             clearTimeout(persistTimer);
@@ -100,7 +101,7 @@ export function createActivityLog(limit = ACTIVITY_LOG_LIMIT, storageKey = null)
     };
 
     const persist = () => {
-        if(!persistenceKey) return;
+        if(!persistenceKey || persistenceStopped) return;
         if(persistTimer !== null) clearTimeout(persistTimer);
         persistTimer = setTimeout(flushPersistence, 250);
     };
@@ -136,6 +137,11 @@ export function createActivityLog(limit = ACTIVITY_LOG_LIMIT, storageKey = null)
             entries.length = 0;
             persist();
             notify();
+        },
+        stopPersistence() {
+            persistenceStopped = true;
+            if(persistTimer !== null) clearTimeout(persistTimer);
+            if(typeof window !== 'undefined') window.removeEventListener('pagehide', flushPersistence);
         },
         subscribe(listener) {
             listeners.add(listener);

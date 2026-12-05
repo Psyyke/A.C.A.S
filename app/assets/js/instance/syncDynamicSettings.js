@@ -110,6 +110,7 @@ export default function syncDynamicSettings(forcedProfile, forcedKeys = [], isDi
                         key, value: current[key], profile: { ...profile, config: current },
                         isDirectlyCausedByUser: isUserSave, isDynamicChange: true
                     } });
+                    if(this.instanceClosed || this.pV[name] !== profileVariables) return;
                     if(result === false) {
                         const curve = current.dynamicSettings?.[key];
                         if(curve?.enabled && key.startsWith('DYNAMIC_')) {
@@ -156,6 +157,7 @@ export default function syncDynamicSettings(forcedProfile, forcedKeys = [], isDi
         }
         if(Boolean(this.learningMode) !== Object.values(this.pV).some(variables => variables.learningMode))
             await this.Interface.updateLearningBoard();
+        if(typeof SYNC_ASSISTANCE_CONCEALMENT === 'function') await SYNC_ASSISTANCE_CONCEALMENT();
         // Rendering must not delay engine settings or fail their application.
         syncPictureInPicture().catch(error => console.warn('[PiP] Could not update profiles:', error));
     };

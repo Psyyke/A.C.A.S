@@ -3,6 +3,7 @@ import { runSettingChangeObserver } from './settingChangeObserver.js';
 import { doesDropdownItemExist } from './domDropdown.js';
 import { initializeRangeInput } from './rangeInputs.js';
 import { normalizeLc0Engine } from '../instance/lc0Engines.js';
+import { applyScreenOnlySettingAvailability } from './screenOnlyMode.js';
 
 export function setInputValue(elem, val, min, max) {
     if(elem.dataset.key === 'chessEngine') val = normalizeLc0Engine(val);
@@ -93,6 +94,15 @@ export function initializeSettingInputElem(elem, skipDefaultValueSet) {
             elem.style.width = `${(String(defaultVal).length + 0.45) * 25}px`;
         }
     }
+    if(isRange || elem.type === 'number' || elem.dataset.dynamicValueType === 'number') {
+        const lowest = min ?? (elem.min !== '' && elem.min !== undefined ? Number(elem.min) : elem.dataset.spin ? -Infinity : 0);
+        const decimal = elem.step === 'any' || elem.dataset.uciOptionType === 'string' || Number(elem.step) % 1 !== 0
+            || typeof defaultVal === 'number' && defaultVal % 1 !== 0
+            || [min, max].some(value => value !== null && value % 1 !== 0);
+        // Mobile digit keypads have no minus key, so signed values keep the regular keyboard.
+        if(lowest < 0) elem.removeAttribute('inputmode');
+        else elem.inputMode = decimal ? 'decimal' : 'numeric';
+    }
 
     elem.oninput = e => runSettingChangeObserver(e.target);
 
@@ -104,19 +114,19 @@ export function initializeSettingInputElem(elem, skipDefaultValueSet) {
         }
 
         if(!(e.target.value || e.target.checked || e.target.value === '')) {
-            removeSetting(elem);
+            removeSetting(elem).catch(error => console.error('Could not remove setting:', error));
             return;
         }
 
-        saveSetting(elem, true);
+        saveSetting(elem, true).catch(error => console.error('Could not save setting:', error));
 
-        if(
+        if(!window.ACAS_SCREENSHARE_ONLY && (
             e?.target?.dataset?.key === 'displayMovesOnExternalSite' ||
             e?.target?.dataset?.key === 'renderOnExternalSite' ||
             e?.target?.dataset?.key === 'movesOnDemand' ||
             e?.target?.dataset?.key === 'isUserscriptGhost' ||
             e?.target?.dataset?.key === 'ghostScreenOverlay'
-        ) {
+        )) {
             const msg = TRANS_OBJ?.refreshSiteNotification ?? 'Refresh the external site to see changes!';
 
             toast.create('message', '👀', msg, 3000);
@@ -130,4 +140,5 @@ export function initializeInputElems() {
     document.querySelectorAll('input[type="range"]').forEach(initializeRangeInput);
     [...document.querySelectorAll('input[data-key], textarea[data-key]')]
         .forEach(elem => initializeSettingInputElem(elem));
+    document.querySelectorAll('input[data-key]').forEach(applyScreenOnlySettingAvailability);
 }

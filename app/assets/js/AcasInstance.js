@@ -22,6 +22,7 @@ import { hintSettingKeys, getHintSettings, filterHintMoves, presentHintMove } fr
 import SuggestionMix, { suggestionMixKeys } from './instance/suggestionMix.js';
 import { removeMetricShapes } from './instance/metricShapes.js';
 import { hasPersonalityBias, parsePersonalitySetting, rankProfileMoves } from './personality/profile.js';
+import { watchPieceTheme } from './misc/pieceThemes.js';
 
 const logEngineMessages = false,
       debugLogsEnabled = false;
@@ -326,6 +327,10 @@ export default class AcasInstance {
                 case 'settingSave': {
                     const isFirstTime = msg?.data?.isFirstTime;
                     if(msg.data?.instanceID != null && String(msg.data.instanceID) !== String(this.instanceID)) break;
+                    if(msg.data?.key === CONCEAL_ASSISTANCE_ACTIVE_KEY) {
+                        await SYNC_ASSISTANCE_CONCEALMENT();
+                        break;
+                    }
                     if(['isUserscriptGhost', 'ghostScreenOverlay', 'ghostScreenCapture', 'ghostScreenOffsetX', 'ghostScreenOffsetY'].includes(msg.data?.key)) break;
                     if(!isFirstTime && !msg.data?.noProfile && msg.data?.profile?.name)
                         await this.syncDynamicSettings(msg.data.profile.name, [msg.data.key], msg.data.isDirectlyCausedByUser);
@@ -336,7 +341,8 @@ export default class AcasInstance {
                     const data = msg.data;
                     if(data?.instanceID != null && String(data.instanceID) !== String(this.instanceID)) break;
                     if(!data?.profile || !data?.key) break;
-                    const isPresentationSetting = hintSettingKeys.includes(data.key) || data.key === this.configKeys.renderSquareAsDots;
+                    const isPresentationSetting = hintSettingKeys.includes(data.key) || data.key === this.configKeys.renderSquareAsDots
+                        || data.key === CONCEAL_ASSISTANCE_ACTIVE_KEY;
                     if(isPresentationSetting) {
                         await this.syncDynamicSettings(data.profile, [data.key]);
                         break;
@@ -351,9 +357,22 @@ export default class AcasInstance {
                     }
                     break;
                 }
+                case 'profilesChanged': {
+                    if(msg.data?.instanceID != null && String(msg.data.instanceID) !== String(this.instanceID)) break;
+                    const profiles = await GET_PROFILES(this.instanceID);
+                    if(this.instanceClosed) break;
+                    const names = new Set(profiles.filter(Boolean).map(profile => profile.name));
+                    for(const name of Object.keys(this.pV)) {
+                        if(!names.has(name)) this.killEngine(name);
+                    }
+                    await this.suggestionMix?.configure();
+                    break;
+                }
                 case 'newProfileMade':
+                    if(msg.data?.instanceID != null && String(msg.data.instanceID) !== String(this.instanceID)) break;
                     const profileName = msg?.data?.profileName;
-                    await this.createAndLoadSpecificEngine(profileName);
+                    if(await GET_PROFILE_FOR_INSTANCE(profileName, this.instanceID))
+                        await this.createAndLoadSpecificEngine(profileName);
 
                     break;
             }
@@ -732,7 +751,11 @@ export default class AcasInstance {
     }
 
     setChessFont(chessFontStr) {
-        chessFontStr = FORMAT_CHESS_FONT(chessFontStr);
+        // setupEnvironment applies the saved font once the board exists.
+        if(!this.instanceElem) return;
+        chessFontStr = RESOLVE_CHESS_FONT(chessFontStr);
+        // Staunty has no fairy pieces.
+        if(chessFontStr === 'staunty' && this.fairyPiecesOnBoard) chessFontStr = 'merida';
 
         const chessboardElems = [
             this.instanceElem.querySelector('.chessboard-components'),
@@ -748,6 +771,8 @@ export default class AcasInstance {
                 chessboardElems.forEach(x => x?.classList?.remove(str));
             }
         });
+        const container = chessboardElems[0];
+        if(container) watchPieceTheme(container, chessFontStr);
     }
 
     async getEngineName(profile) {
@@ -1219,7 +1244,7 @@ export default class AcasInstance {
     async getAndDisplayBookMoves(fen = this.currentFen, profile) {
         const liveFen = this.currentFen;
         const variables = this.pV[profile];
-        if(!fen || !variables || this.instanceClosed || this.screenTurnUnknown) return;
+        if(!fen || !variables || !this.BoardDrawer || this.instanceClosed || this.screenTurnUnknown) return;
         if(this.isLearningProfile(profile) && (!this.learningReviewFen || fen !== this.displayFen)) return;
         if(this.domain === 'Screenshare' && !this.isLearningProfile(profile) && fen !== liveFen) return;
         if(this.suggestionMix?.filtersBooks(profile)) {
@@ -1535,6 +1560,12 @@ export default class AcasInstance {
             clearTimeout(this.pV[i]?.currentStopTimeout);
             const variables = this.pV[i];
             if(variables) {
+                if(variables.useExternalChessEngine) {
+                    variables.externalRecoveryCancelled = true;
+                    variables.externalCommandGeneration = (variables.externalCommandGeneration ?? 0) + 1;
+                    const key = JSON.stringify([variables.externalChessEngine, this.getProfileName(i), this.instanceID]);
+                    closeAllExternalEnginesWithId(key, 'identifierKey').catch(console.error);
+                }
                 variables.feedbackRequest = (variables.feedbackRequest || 0) + 1;
                 clearFeedback.call(this, i);
                 removeMetricShapes(this.BoardDrawer, variables.activeMetrics);
@@ -1599,6 +1630,7 @@ export default class AcasInstance {
     close() {
         if(!this.instanceClosed) logActivity('instance', 'Instance closed.', { instanceID: this.instanceID });
         this.instanceClosed = true;
+        SYNC_ASSISTANCE_CONCEALMENT().catch(console.error);
         clearScreenOverlay(this.instanceID);
         updatePipHints(this);
         removeDynamicSettingsContext(this.instanceID);
@@ -1663,7 +1695,7 @@ export default class AcasInstance {
         this?.BoardDrawer?.terminate();
         this?.instanceElem?.remove();
 
-        closeAllExternalEnginesWithId(this.instanceID, 'instanceId');
+        closeAllExternalEnginesWithId(this.instanceID, 'instanceId').catch(console.error);
 
         removeInstance(this);
     }

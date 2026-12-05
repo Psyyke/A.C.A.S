@@ -597,7 +597,6 @@ export async function startPictureInPicture() {
         video.controls = !(document.pictureInPictureEnabled && video.requestPictureInPicture);
         video.addEventListener('enterpictureinpicture', stopMediaSession);
         video.addEventListener('leavepictureinpicture', initMediaSession);
-        floatingFloaty.addEventListener('close', initMediaSession);
         floatingPanelVideoElem.replaceChildren(video);
     }
 
@@ -605,6 +604,7 @@ export async function startPictureInPicture() {
         await refreshPanels();
         if(!visibleRenderers().length) return;
         if(!video.srcObject) return;
+        stopMediaSession();
         await video.play();
         if(!visibleRenderers().length) return;
         if(document.pictureInPictureEnabled && video.requestPictureInPicture) {

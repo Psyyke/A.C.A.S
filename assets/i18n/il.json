@@ -52,6 +52,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "בחרו אילו הצעות הפרופיל הזה מרכז"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["הסתרת עזרה", "הסתרת רמזים והשהיית הדיבור בלי לעצור את הניתוח"],
+        "mediaKeepAlive": ["שמע ברקע", "מנסה להשאיר את האפליקציה פעילה כשהחלונית הצפה סגורה"],
         "ghostScreenCapture": ["קריאת המסך באמצעות השרת", "לאפשר לשרת המקומי למצוא ולקרוא את הלוח בלי לשתף את המסך בדפדפן"],
         "advancedSearchMode": ["מצב חיפוש","בחירת מגבלת החיפוש"],
         "advancedSearchMovetime": ["זמן מנוע למהלך (מילישניות)","זמן לכל מהלך"],
@@ -87,6 +89,21 @@
         "ghostScreenOffsetY": ["Y: היסט (px)",""], "useExternalChessEngine": ["מופעל", "האם המנוע החיצוני מופעל"], "instanceRestartTriggerCode": ["מקש להפעלה מחדש", "הפעלה מחדש של כל המופעים; שימושי במקרה של קריסה"], "concealAssistanceTriggerCode": ["מקש הסתרה", "הסתרה או הצגה של אפשרויות הסיוע (למשל חצי מסעים)"], "engineEnemyElo": ["דירוג Elo של היריב", "סיוע למנוע לשחק באופן אנושי יותר"], "concealAssistanceAutoDelayMs": ["הסתרה אוטומטית (ms)", "הסתרה אוטומטית לאחר פרק הזמן הזה"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "מצב שיתוף מסך",
+            "title": "ניתוח שחמט",
+            "banner": "{userscript} למהלכים מהירים ויציבים יותר (גם בטלפון) או {server} כאפשרות חיצונית ובטוחה יותר למחשב",
+            "install": "הורדת הסקריפט",
+            "dismiss": "סגירה",
+            "welcome": "נראה שאת משתמשת ב-A.C.A.S בלי userscript. כדי להציג ציורים על הלוח, התקיני {userscript} או {server}.",
+            "userscript": "סקריפט המשתמש",
+            "server": "השרת המקומי",
+            "tos": "כיף שאת כאן! נראה שלא התקנת userscript, אז בינתיים אנחנו יכולים להציג מהלכים וניתוח רק באפליקציה הזו.\n\nכדי להתחיל, שתפי את המסך שבו מופיע לוח השחמט. אפשר להתקין userscript בכל זמן כדי להשתמש בתכונות ישירות באתר השחמט.",
+            "waitingTitle": "שיתוף לוח שחמט",
+            "waitingSubtitle": "בוחרים מסך חלון או כרטיסייה ומתחילים",
+            "captureGesture": "כדי לבחור לוח יש ללחוץ על שיתוף מסך",
+            "storageError": "לא הצלחנו לשמור את ההגדרות\nכדאי לבדוק את אחסון הדפדפן ולנסות שוב"
+        },
         "screenBoard": {
             "serverSearching": "השרת המקומי מחפש לוח...",
             "serverReading": "השרת המקומי קורא את הלוח.",
@@ -103,7 +120,7 @@
             "crashed": "קריאת המסך נעצרה באופן בלתי צפוי.",
             "stopped": "קריאת המסך המשותף הופסקה.",
             "setupFailed": "לא ניתן להתחיל בקריאת המסך.",
-            "started": "קוראים את המסך שלכם. פתחו לוח שחמט והוא יופיע כאן.",
+            "started": "A.C.A.S קורא את המסך המשותף כדי למצוא את לוח השחמט. כל העיבוד מתבצע מקומית במכשיר שלך, כך שתוכן המסך נשאר פרטי.",
             "overlayUpdate": "עדכנו את השרת המקומי כדי למקם את הציורים בשיתוף המסך.",
             "overlayLimit": "הגעתם למגבלת התאמת צילומי המסך.",
             "overlayNoMatch": "הלוח המשותף מוסתר או שלא נמצאה לו התאמה יחידה במסך.",
@@ -478,7 +495,7 @@
         "activityLog": {"showMilliseconds": "הצגת שניות ואלפיות השנייה בלבד", "hideMilliseconds": "הצגת חותמות זמן מלאות", "copyLog": "העתקת הרשומות הגלויות", "copiedLog": "הועתק", "copiedEntries": "הועתקו {count} רשומות", "copyFailed": "ההעתקה נכשלה: {error}", "profile": "פרופיל", "engine": "מנוע", "site": "אתר", "externalEngine": "מנוע חיצוני", "title": "יומן פעילות", "subtitle": "הודעות מנוע, שינויים דינמיים, אזהרות ושגיאות", "show": "הצגה", "search": "חיפוש", "searchPlaceholder": "חיפוש ברשומות היומן...", "discordMessagePlaceholder": "כתבו כאן את הודעת ה־Discord שלכם...", "clear": "ניקוי היומן", "filter": "סינון פעילות לפי סוג", "all": "כל הפעילות", "close": "סגירת יומן הפעילות", "instance": "מופע", "empty": "עדיין אין רשומות ביומן.", "enableLogging": "רישום הפעילות כבוי - לחצו להפעלה", "disableLogging": "רישום הפעילות פועל - לחצו לכיבוי", "status": "מוצגות {shown} · סך הכול {total}", "types": {"engine-input": "קלט מנוע", "engine-output": "פלט מנוע", "dynamic-change": "שינויים דינמיים", "setting-change": "שינויי הגדרות", "engine": "מחזור חיי המנוע", "instance": "מחזור חיי המופע", "game": "אירועי משחק", "site": "הודעות אתר", "warning": "אזהרות", "error": "שגיאות", "app": "אירועי יישום"}},
         "profileRemovalWarning": "האם להסיר את הפרופיל הזה?\n\nלא ניתן לבטל את הפעולה הזאת.", "settingsResetWarning": "האם לאפס את ההגדרות?\n\nאזהרה: כל התצורה תאופס ולא ניתן יהיה לבטל זאת!", "refreshSiteNotification": "רעננו את האתר החיצוני כדי לראות את השינויים!", "configImportSuccess": "ההגדרות יובאו בהצלחה מקובץ התצורה!", "configInvalidError": "קובץ תצורה לא תקין: חסרים המפתחות \"global\" או \"instance\"!", "configUnknownError": "שגיאה בטעינת ההגדרות!", "configInvalidFiletype": "סוג קובץ שגוי. בחרו קובץ תצורה מסוג .json.", "profileNamePrompt": "הזינו את שם הפרופיל:", "profileNameExists": "השם הזה כבר קיים!", "newInstanceRequest": "נמצא משחק חדש!", "dependingOnNetworkSpeed": "בשימוש הראשון טעינת המנוע עשויה להימשך זמן רב יותר, בהתאם למהירות הרשת. אם זה אינו השימוש הראשון, או שהטעינה נראית תקועה ואינה מסתיימת, נסו לרענן את הדף.", "engineSkillLevel": "רמת המיומנות של המנוע", "engineSearchDepth": "עומק חיפוש", "engineNotLimitedSkillLevel": "רמת המיומנות של המנוע אינה מוגבלת", "engineNoLimitations": "עוצמת המנוע אינה מוגבלת; פועל ללא מגבלת עומק!", "maiaNodeWarning": "משקלי Maia פועלים בצורה הטובה ביותר ללא חיפוש. השתמשו בצומת חיפוש אחד (1) בלבד!", "failedToEnableBuffer": "שגיאה קריטית: COI לא הצליח להפעיל את SharedArrayBuffer. דווחו על הבעיה ב־GitHub!", "ownTurnMightNotWorkVariants": "ייתכן שההגדרה „רק בתורי” לא תפעל בווריאנטים מסוימים!", "emptyBoardChesscomWarning": "נראה שהלוח ריק. כנראה האתר מציג אותו כתמונה ש־A.C.A.S אינו יכול לקרוא.\n\nבהגדרות Chess.com, כבו את „Piece Animations: Arcade” ובחרו „None”!", "engineWord": "מנוע", "enginesWord": "מנועים", "variantNotSupported": "הווריאנט אינו נתמך", "showFenBtn": "הצגת FEN", "hideFenBtn": "הסתרת FEN", "instanceVariant": "וריאנט השחמט של המופע", "instanceDomain": "הדומיין של המופע", "instanceFen": "FEN של המופע", "openInstanceSettingsBtn": "פתיחת הגדרות המופע", "losingConnection": "החיבור מתנתק", "revisitReconnect": "חזרו לדף כדי להתחבר מחדש", "winning": "ביתרון", "losing": "בפיגור",
         "otherUserscriptManagerWarning": "מומלץ בחום להשתמש ב-Tampermonkey לחוויה הטובה ביותר. אפשרויות אחרות אולי יעבדו, אך ללא התחייבות.",
-        "excessiveTabChangeWarning": "אזהרה: זוהה מעבר תכוף מדי בין לשוניות. המשך המעברים עלול להוביל לחסימה.\n\nכדי להימנע מהצורך לעבור בין לשוניות:\n- פתחו שני חלונות זה לצד זה\n- הציגו מסעים בדף (קל לזהות זאת)\n- הפעילו הקראת מסעים (TTS)\n- הפעילו את החלונית הצפה", "instanceConnectionTermination": "המופע הופסק עקב אובדן חיבור.\n\nזה לא היה צפוי? חזרו ללשונית כדי להפעיל מחדש את A.C.A.S.", "calculationDepth": "עומק", "thankYouTranslator": "תודה למתרגמים", "serverOpen": "מחובר לשרת!", "serverClose": "לא ניתן להתחבר לשרת המנוע החיצוני!\n\nודאו שהשרת מותקן ופועל. מתבצע ניסיון להתחבר מחדש...", "websocketError": "שגיאת WebSocket:", "unknownWebsocketError": "שגיאה לא ידועה. ייתכן שהחיבור נותק.", "noExternalEngineAnymore": "המנוע החיצוני שנבחר קודם אינו זמין עוד. בחרו מנוע חדש.", "oldUserscriptWarning": "אתם משתמשים בגרסה ישנה או לא תואמת של A.C.A.S. עדכנו את סקריפט המשתמש.", "dynamicButtonPressParseError": "לא ניתן להפעיל את הלחיצה על הכפתור: פענוח האפשרות נכשל.", "ttsVoiceNotFound": "לא נמצא קול להקראה!", "webSpeechUnsupported": "הדפדפן הזה אינו תומך ב־Web Speech API!", "openingBookAdded": "נוסף ספר פתיחות: {fileName}", "openingBookMissingProfile": "חסר ספר פתיחות לפרופיל \"{profile}\". ייבאו אותו מחדש.", "openingBookSaveFailed": "לא ניתן לשמור את ספר הפתיחות באחסון.", "concealmentActive": "ההסתרה פעילה!", "playingSilentAudio": "מושמע שמע שקט כדי לשמור על פעולה תקינה של A.C.A.S.", "desInputSubtitle": "הגדרה שנוספה באופן דינמי",
+        "excessiveTabChangeWarning": "אזהרה: זוהה מעבר תכוף מדי בין לשוניות. המשך המעברים עלול להוביל לחסימה.\n\nכדי להימנע מהצורך לעבור בין לשוניות:\n- פתחו שני חלונות זה לצד זה\n- הציגו מסעים בדף (קל לזהות זאת)\n- הפעילו הקראת מסעים (TTS)\n- הפעילו את החלונית הצפה\n- השתמש בפיצול כרטיסיות אם הדפדפן תומך בכך\n- במחשב אפשר לצייר על המסך בעזרת השרת המקומי", "instanceConnectionTermination": "המופע הופסק עקב אובדן חיבור.\n\nזה לא היה צפוי? חזרו ללשונית כדי להפעיל מחדש את A.C.A.S.", "calculationDepth": "עומק", "thankYouTranslator": "תודה למתרגמים", "serverOpen": "מחובר לשרת!", "serverClose": "לא ניתן להתחבר לשרת המנוע החיצוני!\n\nודאו שהשרת מותקן ופועל. מתבצע ניסיון להתחבר מחדש...", "websocketError": "שגיאת WebSocket:", "unknownWebsocketError": "שגיאה לא ידועה. ייתכן שהחיבור נותק.", "noExternalEngineAnymore": "המנוע החיצוני שנבחר קודם אינו זמין עוד. בחרו מנוע חדש.", "oldUserscriptWarning": "אתם משתמשים בגרסה ישנה או לא תואמת של A.C.A.S. עדכנו את סקריפט המשתמש.", "dynamicButtonPressParseError": "לא ניתן להפעיל את הלחיצה על הכפתור: פענוח האפשרות נכשל.", "ttsVoiceNotFound": "לא נמצא קול להקראה!", "webSpeechUnsupported": "הדפדפן הזה אינו תומך ב־Web Speech API!", "openingBookAdded": "נוסף ספר פתיחות: {fileName}", "openingBookMissingProfile": "חסר ספר פתיחות לפרופיל \"{profile}\". ייבאו אותו מחדש.", "openingBookSaveFailed": "לא ניתן לשמור את ספר הפתיחות באחסון.", "concealmentActive": "ההסתרה פעילה!", "playingSilentAudio": "מושמע שמע שקט כדי לשמור על פעולה תקינה של A.C.A.S.", "desInputSubtitle": "הגדרה שנוספה באופן דינמי",
         "engineTextFileHint": "הדביקו את התוכן, לא נתיב. השאירו ריק כדי להשתמש בברירות המחדל. שינויים יפעילו מחדש את המנוע."
     },
     "contributors": ["ChatGPT"]

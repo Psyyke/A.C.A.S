@@ -150,6 +150,7 @@
         "#des-no-result-text": "Some settings are parsed dynamically from the engine's UCI output. Please open a chess board to start your engine and load the dynamic settings."
     },
     "configTranslations": {
+        "concealAssistanceActive": ["Conceal Assistance", "Hide hints and pause speech without stopping analysis"],
         "ghostScreenCapture": ["Read screen with server", "Read the board locally, without browser sharing"],
         "advancedSearchMode": ["Search mode","Choose search limit"],
         "advancedSearchMovetime": ["Engine movetime (ms)","Time per move"],
@@ -243,6 +244,7 @@
         "enableMoveRatings": ["Move Ratings", "Compare your moves with the engine’s best"],
         "feedbackOnExternalSite": ["Feedback On External Site", "Show move ratings on the external board"],
         "pip": ["Floating Panel","Important! Stops A.C.A.S from freezing!"],
+        "mediaKeepAlive": ["Background Audio", "Tries to keep the app active when the panel is closed"],
         "pipBoard": ["Display Board", "Instead of just text, display the entire board"],
         "pipSharedBoard": ["Share Board", "Share one board with other profiles"],
         "pipQuality": ["PiP Quality","Lower resolution might be faster. Default: 50%."],
@@ -260,6 +262,21 @@
         "concealAssistanceAutoDelayMs": ["Auto Conceal (ms)", "Automatically conceal after this time"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "Screen sharing mode",
+            "title": "Chess Analysis with A.C.A.S",
+            "banner": "{userscript} for faster and steadier moves (on phones too) or the {server} for a safer external desktop setup",
+            "install": "Get the userscript",
+            "dismiss": "Dismiss",
+            "welcome": "It looks like you're using A.C.A.S without the userscript. To draw over your board, install the {userscript} or the {server}.",
+            "userscript": "userscript",
+            "server": "local server",
+            "tos": "Glad you're here! It looks like you don't have a userscript installed, so for now we can only show moves and analysis in this app.\n\nTo get started, share your screen with the chessboard on it. Install the userscript anytime to use features right on the chess site <𝟑 .ᐟ",
+            "waitingTitle": "Share a chessboard",
+            "waitingSubtitle": "Choose a screen window or tab to get started",
+            "captureGesture": "Press Screenshare to choose your board",
+            "storageError": "Could not save your settings\nCheck browser storage and try again"
+        },
         "screenBoard": {
             "serverSearching": "Local server is looking for a board...",
             "serverReading": "Local server is reading the board.",
@@ -276,7 +293,7 @@
             "crashed": "The screen reader stopped unexpectedly.",
             "stopped": "Stopped reading the shared screen.",
             "setupFailed": "The screen reader could not start.",
-            "started": "Reading your screen. Open a chess board and it will show up here.",
+            "started": "A.C.A.S reads your shared screen to find the chessboard. Everything is processed locally on your device, so your screen content stays private.",
             "overlayUpdate": "Update the local server to position Screenshare drawings.",
             "overlayLimit": "Capture matching limit reached.",
             "overlayNoMatch": "Screenshare board is hidden or has no unique screen match.",
@@ -718,7 +735,7 @@
         "revisitReconnect": "Revisit the page to reconnect",
         "winning": "Winning",
         "losing": "Losing",
-        "excessiveTabChangeWarning": "Warning: Excessive tab switching detected. Continued switching may result in a ban.\n\nTo avoid needing to switch between tabs, do one of the following,\n- Make two separate windows side by side\n- Display moves on the page (This is easily detectable)\n- Enable TTS (Text to Speech)\n- Enable the Floating Panel setting",
+        "excessiveTabChangeWarning": "Warning: Excessive tab switching detected. Continued switching may result in a ban.\n\nTo avoid needing to switch between tabs, do one of the following,\n- Make two separate windows side by side\n- Display moves on the page (This is easily detectable)\n- Enable TTS (Text to Speech)\n- Enable the Floating Panel setting\n- Use split-screen tabs if your browser supports them\n- Use the local server with Draw on screen (desktop)",
         "otherUserscriptManagerWarning": "Tampermonkey is highly recommended for the best experience. Other options might work, but there are no guarantees.",
         "instanceConnectionTermination": "Terminated instance due to lost connection.\n\nUnexpected? Visit the tab to reactivate A.C.A.S.",
         "calculationDepth": "Depth",

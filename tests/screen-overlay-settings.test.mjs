@@ -28,7 +28,7 @@ test('Ghost offset saves do not update engine settings', async () => {
     const start = instanceSource.indexOf('this.guiBroadcastChannel.onmessage = async e => {');
     const end = instanceSource.indexOf('\n        };', start);
     assert.ok(start >= 0 && end > start);
-    const setup = new Function(`${instanceSource.slice(start, end + '\n        };'.length)}\nreturn this.guiBroadcastChannel.onmessage;`);
+    const setup = new Function(`const CONCEAL_ASSISTANCE_ACTIVE_KEY = 'concealAssistanceActive';\n${instanceSource.slice(start, end + '\n        };'.length)}\nreturn this.guiBroadcastChannel.onmessage;`);
     const updates = [];
     const instance = {
         instanceReady: true, instanceClosed: false, instanceID: 'board', guiBroadcastChannel: {},
@@ -49,6 +49,7 @@ test('global-only Ghost settings stay global when an instance and profile are se
     const reads = [], broadcasts = [], profileReads = [];
     const context = {
         SETTING_FILTER_OBJ: { type: 'instance', instanceID: 'board', profileID: 'default' },
+        CONCEAL_ASSISTANCE_ACTIVE_KEY: 'concealAssistanceActive', CONCEAL_ASSISTANCE_ACTIVE: null,
         getInputValue: element => element.type === 'number' ? element.value : element.checked,
         setInputValue: (element, value) => {
             if(element.type === 'number') element.value = value;
@@ -65,10 +66,11 @@ test('global-only Ghost settings stay global when an instance and profile are se
             return false;
         },
         INIT_NESTED_OBJECT: (object, keys) => keys.forEach(key => { object[key] ??= {}; }),
-        GET_GM_CFG_BASE_VALUE: async (key, instanceID) => {
+        RESOLVE_GM_CFG_BASE_VALUE: (snapshot, key, instanceID) => {
             reads.push(instanceID);
             return config.instance?.[instanceID]?.[key] ?? config.global[key];
         },
+        updateConfig: async update => update(config),
         guiBroadcastChannel: { postMessage: value => broadcasts.push(value) },
         pipSettingKeys: [], window: {}, logActivity() {}, formatLogValue: String,
         runSettingChangeObserver() {}, document: {
@@ -96,7 +98,7 @@ test('global-only Ghost settings stay global when an instance and profile are se
     assert.equal(input.value, -14);
 });
 
-for(const key of ['ghostScreenOverlay', 'ghostScreenCapture']) test(`saved mobile ${key} is turned off in shared settings`, async () => {
+for(const key of ['ghostScreenOverlay', 'ghostScreenCapture']) test(`loading an unavailable mobile ${key} preserves the saved choice`, async () => {
     const config = { global: { [key]: true } };
     const input = {
         dataset: { key, noProfile: 'true', globalOnly: 'true', defaultValue: 'false' },
@@ -105,6 +107,7 @@ for(const key of ['ghostScreenOverlay', 'ghostScreenCapture']) test(`saved mobil
     const broadcasts = [];
     const context = {
         SETTING_FILTER_OBJ: { type: 'global', instanceID: null, profileID: 'default' },
+        CONCEAL_ASSISTANCE_ACTIVE_KEY: 'concealAssistanceActive', CONCEAL_ASSISTANCE_ACTIVE: null,
         getInputValue: element => element.checked,
         setInputValue: (element, value) => { element.checked = element.disabled ? false : value; },
         activateInputDefaultValue: element => { element.checked = false; },
@@ -115,7 +118,8 @@ for(const key of ['ghostScreenOverlay', 'ghostScreenCapture']) test(`saved mobil
         GET_HUMAN_READABLE_PROFILE_NAME: value => value,
         GET_PROFILE_FOR_INSTANCE: async () => false,
         INIT_NESTED_OBJECT: (object, keys) => keys.forEach(key => { object[key] ??= {}; }),
-        GET_GM_CFG_BASE_VALUE: async key => config.global[key],
+        RESOLVE_GM_CFG_BASE_VALUE: (snapshot, key) => config.global[key],
+        updateConfig: async update => update(config),
         guiBroadcastChannel: { postMessage: value => broadcasts.push(value) },
         pipSettingKeys: [], window: {}, logActivity() {}, formatLogValue: String,
         runSettingChangeObserver() {}, document: {
@@ -125,6 +129,6 @@ for(const key of ['ghostScreenOverlay', 'ghostScreenCapture']) test(`saved mobil
     };
     vm.runInNewContext(`${source}\nglobalThis.api = { loopThroughAndUpdateSettingsValues };`, context);
     await context.api.loopThroughAndUpdateSettingsValues();
-    assert.equal(config.global[key], false);
-    assert.equal(broadcasts[0].data.value, false);
+    assert.equal(config.global[key], true);
+    assert.deepEqual(broadcasts, []);
 });

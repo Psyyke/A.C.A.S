@@ -149,6 +149,8 @@
         "[data-translation-suggestion-mix-profile-hint]": "이 프로필이 모을 내용을 선택하세요"
     },
     "configTranslations": {
+        "concealAssistanceActive": ["도움 숨기기", "분석은 계속하면서 힌트를 숨기고 음성을 일시 정지"],
+        "mediaKeepAlive": ["백그라운드 오디오", "플로팅 패널을 닫아도 앱이 계속 작동하도록 시도"],
         "ghostScreenCapture": ["서버로 화면 읽기", "브라우저 화면 공유 없이 로컬 서버가 체스판을 찾아 읽도록 허용합니다"],
         "advancedSearchMode": ["탐색 모드","탐색 제한 선택"],
         "advancedSearchMovetime": ["엔진 수당 시간 (밀리초)","한 수당 시간"],
@@ -259,6 +261,21 @@
         "concealAssistanceAutoDelayMs": ["자동 숨김 (ms)", "이 시간 이후 자동으로 지원 기능을 숨김"]
     },
     "translations": {
+        "screenOnly": {
+            "name": "화면 공유 모드",
+            "title": "체스 분석",
+            "banner": "{userscript} 후 (휴대폰에서도) 빠르고 안정적인 수 업데이트를 받거나 PC에서는 더 안전한 외부 방식인 {server}를 사용해 보세요",
+            "install": "유저스크립트 받기",
+            "dismiss": "닫기",
+            "welcome": "유저스크립트 없이 A.C.A.S를 사용 중인 것 같아요. 보드 위에 표시하려면 {userscript}나 {server}를 설치해 주세요.",
+            "userscript": "유저스크립트",
+            "server": "로컬 서버",
+            "tos": "여기까지 와줘서 반가워요! 유저스크립트가 설치되지 않은 것 같아 지금은 이 앱에서만 수와 분석을 보여드릴 수 있어요.\n\n시작하려면 체스판이 보이는 화면을 공유해 주세요. 체스 사이트에서 더 많은 기능을 쓰고 싶다면 언제든 유저스크립트를 설치할 수 있어요 <𝟑 .ᐟ",
+            "waitingTitle": "체스 보드를 공유해 주세요",
+            "waitingSubtitle": "화면 창 또는 탭을 고르면 시작할 수 있어요",
+            "captureGesture": "화면 공유를 눌러 보드를 골라 주세요",
+            "storageError": "설정을 저장하지 못했어요\n브라우저 저장 공간을 확인하고 다시 시도해 주세요"
+        },
         "screenBoard": {
             "serverSearching": "로컬 서버가 체스판을 찾고 있습니다...",
             "serverReading": "로컬 서버가 체스판을 읽고 있습니다.",
@@ -275,7 +292,7 @@
             "crashed": "화면 읽기가 예기치 않게 중지되었습니다.",
             "stopped": "공유 화면 읽기를 중지했습니다.",
             "setupFailed": "화면 읽기를 시작하지 못했습니다.",
-            "started": "화면을 읽는 중입니다. 체스판을 열면 여기에 표시됩니다.",
+            "started": "A.C.A.S가 공유한 화면에서 체스판을 찾아요. 모든 처리는 기기 안에서 이루어지므로 화면 내용은 외부로 전송되지 않아요.",
             "overlayUpdate": "공유 화면의 그림 위치를 맞추려면 로컬 서버를 업데이트하세요.",
             "overlayLimit": "화면 캡처 일치 검색 한도에 도달했습니다.",
             "overlayNoMatch": "공유된 체스판이 가려져 있거나 화면에서 유일한 일치 항목을 찾을 수 없습니다.",
@@ -739,7 +756,7 @@
         "revisitReconnect": "페이지를 다시 방문하여 재연결하세요",
         "winning": "승리 중",
         "losing": "패배 중",
-        "excessiveTabChangeWarning": "경고: 과도한 탭 전환이 감지되었습니다. 계속 전환하면 금지될 수 있습니다.\n\n탭을 전환할 필요가 없도록 하려면 다음 중 하나를 하세요,\n- 두 개의 별도 창을 나란히 열기\n- 페이지에 이동 표시하기 (이것은 쉽게 감지됩니다)\n- TTS(음성으로 텍스트 읽기) 활성화하기\n- 플로팅 패널 설정 활성화하기",
+        "excessiveTabChangeWarning": "경고: 과도한 탭 전환이 감지되었습니다. 계속 전환하면 금지될 수 있습니다.\n\n탭을 전환할 필요가 없도록 하려면 다음 중 하나를 하세요,\n- 두 개의 별도 창을 나란히 열기\n- 페이지에 이동 표시하기 (이것은 쉽게 감지됩니다)\n- TTS(음성으로 텍스트 읽기) 활성화하기\n- 플로팅 패널 설정 활성화하기\n- 브라우저가 지원하면 탭을 분할 화면으로 표시하세요\n- PC에서는 로컬 서버로 화면에 표시하세요",
         "otherUserscriptManagerWarning": "최상의 경험을 위해 Tampermonkey 사용을 강력히 권장합니다. 다른 옵션도 작동할 수 있지만 보장되지는 않습니다.",
         "instanceConnectionTermination": "연결 끊어짐으로 인해 인스턴스가 종료되었습니다.\n\n예상치 못한 상황인가요? 탭을 방문하여 A.C.A.S를 재활성화하세요.",
         "calculationDepth": "깊이",
