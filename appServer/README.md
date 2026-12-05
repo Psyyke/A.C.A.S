@@ -94,7 +94,7 @@ floaty when an older server connects, including legacy servers that do not repor
 their version. The warning links to the latest release and appears only once per
 page visit. It closes automatically when a compatible server connects.
 
-The window title shows the full release version, like **v1.3.2**. The header logo
+The window title shows the full release version, like **v1.3.3**. The header logo
 keeps the shorter **v1.3** badge.
 
 On Windows and Linux, closing the main window stops the server and its Ghost
