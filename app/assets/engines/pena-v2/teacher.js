@@ -538,14 +538,15 @@ export function boardReferences(text, fen, context = text) {
         moves.push(...arrows);
         arrows.flat().forEach(square => squares.add(square));
     }
-    // A bare piece name is only useful if it identifies one current piece.
-    for(const match of text.matchAll(/\b(?:(white|black)\s+)?(king|queen|rook|bishop|knight|pawn)\b/gi)) {
+    // Names like "the queen" or "your knight" often mean a piece we can't pin down, so only
+    // "White queen" style names that match exactly one piece get marked.
+    for(const match of text.matchAll(/\b(white|black)(?:['\u2019]s)?\s+(king|queen|rook|bishop|knight|pawn)\b/gi)) {
         const type = { king: 'k', queen: 'q', rook: 'r', bishop: 'b', knight: 'n', pawn: 'p' }[match[2].toLowerCase()];
-        const color = { white: 'w', black: 'b' }[match[1]?.toLowerCase()];
+        const color = match[1].toLowerCase()[0];
         const original = new Chess(discussedFen);
         const candidates = SQUARES.filter(square => {
             const piece = original.get(square);
-            return piece?.type === type && (!color || piece.color === color);
+            return piece?.type === type && piece.color === color;
         });
         if(candidates.length === 1) squares.add(candidates[0]);
     }

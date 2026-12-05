@@ -5,6 +5,10 @@ import { currentClaim, gamePlies, historyNotes, pastMention, timeQuestion } from
 import { answerQuestion } from '../thought-questions.js';
 import { Chess } from '../../libraries/chessjs/chess.js';
 import { parseSearch } from '../verdict-engine.js';
+import { factThought, questionThought, unseenMoveLead } from '../fact-thought.js';
+import { answerCheck } from '../answer-patch.js';
+import { lineIdeas } from '../line-ideas.js';
+import { SentenceGate } from '../thought-injection.js';
 
 const FEN = 'r1b1k2r/pp1pbppp/8/2p1q2n/2Q5/2N1B3/PPP2PPP/2KR1B1R b kq - 3 11';
 const AFTER_BF8 = 'r1b1kb1r/pp1p1ppp/8/2p1q2n/2Q5/2N1B3/PPP2PPP/2KR1B1R w kq - 4 12';
@@ -134,9 +138,35 @@ test('an imagined move gets a rule-checked note in the thinking and the thought 
         thinkBudget: 300, answerBudget: 100, room: 4000, onCheck: note => checks.push(note) });
     assert.equal(checks.length, 1);
     assert.match(checks[0], /Black's queen is now on e6\. From e6 it now attacks the queen on c4/);
-    assert.match(prompts[1], /Maybe Qe6\s*\n\[Rule-checked future board/);
+    assert.match(prompts[1], /Maybe Qe6\.\n\[Rule-checked future board/);
     assert.match(prompts[2], /<\|content_text\|>$/);
     assert.equal(result.answer, 'Qe6 hits the queen on c4.');
+});
+
+test('an opening thought is private groundwork: in the prompt, never shown and never checked as a claim', async () => {
+    const prompts = [], shown = [], checks = [];
+    const complete = async ({ prompt, onData }) => {
+        prompts.push(prompt);
+        onData(prompts.length === 1 ? { content: 'Fine.', tokens: [200010] } : { content: 'Answer.', tokens: [1], stop: true });
+    };
+    await liveThinking({ complete, prompt: 'P', rootFen: FEN, seed: 'Qe6 is their queen going to e6.', thinkBudget: 300, answerBudget: 100,
+        room: 4000, onThought: text => shown.push(text), onCheck: note => checks.push(note) });
+    assert.match(prompts[0], /<\|content_thinking\|>Qe6 is their queen going to e6\.\n$/);
+    assert.doesNotMatch(shown.join(''), /Qe6/);
+    assert.deepEqual(checks, []);
+});
+
+test('a fixed answer lead is streamed first and the model carries on from it', async () => {
+    const prompts = [], streamed = [];
+    const complete = async ({ prompt, onData }) => {
+        prompts.push(prompt);
+        onData(prompts.length === 1 ? { content: 'Fine.', tokens: [200010] } : { content: 'the queen is loose.', tokens: [1], stop: true });
+    };
+    const result = await liveThinking({ complete, prompt: 'P', rootFen: FEN, lead: 'As the board stands, ', thinkBudget: 300, answerBudget: 100,
+        room: 4000, onAnswer: delta => streamed.push(delta) });
+    assert.match(prompts[1], /As the board stands, $/);
+    assert.equal(streamed.join(''), 'As the board stands, the queen is loose.');
+    assert.equal(result.answer, 'As the board stands, the queen is loose.');
 });
 
 // Past, current and future boards. 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6, the real board is after ...a6.
@@ -312,4 +342,95 @@ test('bare evidence ids are cleaned out of answers', () => {
     assert.equal(cleanEvidenceTalk('The rook pins it (F7, F11'), 'The rook pins it');
     assert.equal(cleanEvidenceTalk('Play Rf1 and then e4.'), 'Play Rf1 and then e4.');
     assert.equal(cleanEvidenceTalk('The outcome is not proven by the supplied lines.'), 'The outcome is not proven by the engine lines.');
+});
+
+test('the fact thought reads named moves and squares from the coached side and drops the unchecked line', () => {
+    const thought = factThought({ fen: '3qk3/3n2p1/5Q2/8/8/8/8/4K3 b - - 0 1', playerColor: 'w',
+        keyPoint: 'Their most likely answer is Nxf6, removing your queen on f6, line 9...Nxf6 10.Bd3 b5. Nxf6 takes back the queen on f6, so the trade comes out even.' });
+    const lines = thought.split('\n');
+    assert.equal(lines[0], `I'm coaching White, so White's pieces are "your" and Black's are "their".`);
+    assert.ok(lines.includes('Nxf6 is their knight on d7 going to f6, taking your queen on f6.'));
+    assert.ok(lines.includes('Your queen on f6: attacked by their knight on d7, their pawn on g7 and their queen on d8, not defended.'));
+    assert.ok(lines.includes('Nothing is pinned.'));
+    assert.doesNotMatch(thought, /Bd3|\bb5\b|\bline\b/);
+    assert.match(lines.at(-1), /^The point to make: Their most likely answer is Nxf6, removing your queen on f6\. Nxf6 takes back/);
+});
+
+test('the fact thought explains castling, pins and missing queens for Black', () => {
+    const lines = factThought({ fen: 'r3k2r/8/2n5/1B6/8/8/8/4K3 b kq - 0 1', beforeFen: 'r3k2r/8/2n5/8/8/3B4/8/4K3 w kq - 0 1',
+        playerColor: 'b', keyPoint: 'The strongest plan starts with O-O, with the line 8...O-O 9.e4' }).split('\n');
+    assert.ok(lines.includes('O-O castles your king to g8, with the rook beside it.'));
+    assert.ok(lines.includes('Your knight on c6 is pinned by their bishop on b5 to the king on e8.'));
+    assert.ok(lines.includes('Both queens are already off the board.'));
+    assert.equal(lines.at(-1), "The point to make: The strongest plan starts with O-O. I'll say that with only these facts and stop.");
+});
+
+test('a typed question thought knows the last move, or says it cannot see it instead of guessing', () => {
+    const before = 'r2q3k/8/8/8/8/8/8/2R3K1 w - - 0 1', after = 'r2q3k/8/8/8/8/8/2R5/6K1 b - - 1 1';
+    const known = questionThought({ fen: after, beforeFen: before, playerColor: 'b', question: 'why was that a good move?',
+        previous: 'Keep your rook on a8. It holds the file. Then push.' }).split('\n');
+    assert.ok(known.includes('The last move was their Rc2, their rook from c1 to c2.'));
+    assert.ok(known.includes('I already told them here: "Keep your rook on a8. It holds the file."'));
+    assert.equal(known.at(-2), 'Now they ask: "why was that a good move?"');
+    assert.match(known.at(-1), /^I answer exactly that, head-on.*don't say it again/);
+    const blind = questionThought({ fen: after, playerColor: 'b', question: 'Why was this move brilliant?' });
+    assert.match(blind, /I can't see which one\. I won't guess it/);
+    assert.doesNotMatch(blind, /already told them/);
+    assert.match(unseenMoveLead({ fen: after, question: 'Why was this move brilliant?' }), /^I can't see which move you mean/);
+    assert.equal(unseenMoveLead({ fen: after, beforeFen: before, question: 'Why was this move brilliant?' }), '');
+    assert.equal(unseenMoveLead({ fen: after, question: 'Why was Rc2 brilliant?' }), '');
+    // A named move that already stands on the board reads as the move just made.
+    assert.match(questionThought({ fen: after, playerColor: 'b', question: 'why is Rc2 good?' }),
+        /Rc2 can't be played now, their rook on c2 already stands there, so Rc2 is most likely the move that was just made\./);
+});
+
+const ITALIAN = 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3';
+
+test('a wrong answer sentence is sent back once with the board facts, true ones pass', () => {
+    const check = answerCheck({ fen: ITALIAN, beforeFen: '', playerColor: 'w' });
+    assert.equal(check('Your knight on f3 hits the pawn on e5.', ''), null);
+    assert.match(check('Their knight on c6 is pinned to the king.', ''), /wrong on this board.*Nothing is pinned/);
+    const castled = answerCheck({ fen: 'r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7', playerColor: 'w' });
+    assert.ok(castled('The weak point is the bishop on c4, which is pinned by their bishop on c5.', ''));
+    assert.ok(castled('Your knight on c3 is also a bit loose.', ''));
+    assert.equal(castled('Your pawn on f2, which is pinned, is the soft spot.', ''), null);
+    // "She" is the queen named earlier, so a wrong square is caught and the note says where she really is.
+    assert.match(check('She sits on a7 now.', 'Watch their queen. '), /Their queen is on d8\./);
+    assert.equal(check('She sits on d8 and eyes the d-file.', 'Watch their queen. '), null);
+    assert.ok(check("It's on e5.", 'Look at your knight. '));
+    assert.equal(check('It is on you to find a plan.', 'The idea is simple. '), null);
+    const gate = new SentenceGate(check, { patches: 1 });
+    const text = 'White is fine. Their knight on c6 is pinned to the king. ';
+    assert.deepEqual(gate.push(text).out, 'White is fine. ');
+    assert.equal(gate.push(text).patch, null, 'out of rewrites, the wrong sentence is only held back');
+    assert.equal(gate.push(text + 'Keep developing.', true).out, 'Keep developing.');
+    assert.equal(gate.patched, 1);
+});
+
+test('live answers rewrite a wrong sentence from a correction note in the thinking', async () => {
+    const prompts = [];
+    const script = [[{ content: 'They want a plan.', tokens: [1] }, { content: '', tokens: [200010] }],
+        [{ content: 'White is fine. ', tokens: [2] }, { content: 'Their knight on c6 is pinned to the king. ', tokens: [3] }, { content: 'Ignored', tokens: [4] }],
+        [{ content: ' Their knight on c6 is free, so keep developing.', tokens: [5], stop: true }]];
+    const complete = async ({ prompt, onData }) => { prompts.push(prompt); for(const event of script[prompts.length - 1] || []) onData(event); };
+    let streamed = '';
+    const result = await liveThinking({ complete, prompt: 'P', rootFen: ITALIAN, question: 'What is the plan?', playerColor: 'w',
+        thinkBudget: 300, answerBudget: 100, room: 4000, checkAnswer: answerCheck({ fen: ITALIAN, beforeFen: '', playerColor: 'w' }),
+        onAnswer: text => { streamed += text; } });
+    assert.match(prompts[2], /\[Rule-checked, current board\. I was about to write "Their knight on c6 is pinned/);
+    assert.match(prompts[2], /<\|content_text\|>White is fine\.$/);
+    assert.equal(streamed, 'White is fine. Their knight on c6 is free, so keep developing.');
+    assert.equal(result.answer, 'White is fine. Their knight on c6 is free, so keep developing.');
+    assert.equal(result.patches, 1);
+});
+
+test('the best line comes as ideas, without repeating squares already explained', () => {
+    const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 3';
+    const ideas = lineIdeas({ fen, moves: ['f3g5', 'd7d5', 'e4d5'], playerColor: 'w' });
+    assert.match(ideas[0], /Ng5, is about this: it piles up on their pawn on f7/);
+    assert.match(ideas[1], /\.\.\.d5, which newly hits your pawn on e4 and your bishop on c4/);
+    assert.ok(!lineIdeas({ fen, moves: ['f3g5', 'd7d5'], playerColor: 'w', said: 'Ng5 eyes f7.' }).some(line => /f7/.test(line)));
+    assert.deepEqual(lineIdeas({ fen, moves: ['f3g5'], playerColor: 'w', nameMoves: false }), []);
+    const thought = questionThought({ fen: ITALIAN, playerColor: 'w', question: 'Why was this move brilliant?', ideas: ['IDEA'] });
+    assert.ok(!thought.includes('IDEA'), 'with the asked move unknown, the top move is not offered as the answer');
 });

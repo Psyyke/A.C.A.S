@@ -118,10 +118,13 @@ export class Facts {
     }
 
     // Pins and skewers: a slider hits an enemy piece with a more (pin) or less (skewer) valuable enemy piece behind it.
+    // Short of the king, the piece behind only counts when the slider could really win it: it is worth more or undefended.
     lines() {
         const found = [];
         for(const { slider, front, back } of this.rays()) {
                 if(!front || !back || front.color === slider.color || back.color === slider.color) continue;
+                const winnable = back.type === 'k' || values[back.type] > values[slider.type] || !this.attackers(back.square, back.color).length;
+                if(!winnable) continue;
                 if(values[back.type] > values[front.type] && ['r', 'q', 'k'].includes(back.type))
                     found.push({ kind: 'pin', slider: slider.square, front: front.square, back: back.square, color: slider.color });
                 else if(values[front.type] > values[back.type] && ['q', 'k'].includes(front.type))

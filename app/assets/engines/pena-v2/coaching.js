@@ -31,7 +31,8 @@ export function moveMechanism(frame, { rationaleOnly = false } = {}) {
         return `moving the king away from the center and bringing the rook toward the center`;
     const targets = after.find(null, other(frame.color)).filter(target => target.type !== 'k'
         && after.attackers(target.square, frame.color).includes(frame.to)
-        && !before.attackers(target.square, frame.color).includes(frame.from));
+        && !before.attackers(target.square, frame.color).includes(frame.from))
+        .sort((a, b) => values[b.type] - values[a.type]);
     if(frame.check && targets.length)
         return `giving check while the ${piece} also attacks the ${names[targets[0].type]} on ${targets[0].square}`;
     if(frame.captured && !rationaleOnly) return `removing the ${names[frame.captured]} on ${frame.flags.includes('e') ? frame.to[0] + frame.from[1] : frame.to}${frame.check ? ' with check' : ''}`;

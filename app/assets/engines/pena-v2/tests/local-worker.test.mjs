@@ -614,3 +614,58 @@ test('plain Inkling thinks through the live evidence path and its answer drops e
     assert.match(result.raw.at(-1), /The bishop can take h3\..*<\|content_text\|>$/s);
     assert.equal(result.text, 'The h-pawn is loose.');
 });
+
+test('automatic Inkling comments answer after a rule-checked fact thought', async t => {
+    const { chromium } = await import('../../lc0/node_modules/playwright/index.mjs');
+    const { startServer } = await import('../../../../../tests/maia-elo/serve.mjs');
+    const { server, url } = await startServer({ outFile: process.platform === 'win32' ? 'NUL' : '/dev/null' });
+    t.after(() => new Promise(resolve => server.close(resolve)));
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.route('**/pena-v2/local-ai.js', route => route.fulfill({ contentType: 'text/javascript', body: `
+        export class LocalAI {
+            constructor({ onStatus }) { this.onStatus = onStatus; }
+            connect() { this.onStatus({ state: 'ready', model: 'Inkling.gguf', context: 8192 }); }
+            close() {}
+            async promptInfo(messages, kwargs, signal, effort, extra) { return { tokens: 1000, prompt: extra?.includePrompt ? 'TEMPLATE' : undefined }; }
+            async createChatCompletion(options) { options.onData({ choices: [{ delta: { content: 'fallback' }, finish_reason: 'stop' }] }); }
+            async createCompletion({ prompt, onData }) {
+                self.postMessage({ type: 'raw', prompt });
+                onData({ content: 'Their bishop on f5 is eyeing your pawn on h3.', tokens: [3] });
+                onData({ content: '', tokens: [200010] });
+            }
+        }` }));
+    await page.goto(`${url}/app/index.html`);
+    const result = await page.evaluate(async () => {
+        const { rebuildCoachingNotes, liveCoachingInput } = await import('./assets/engines/pena-v2/app-input.js');
+        const { engineCoachingEvidence } = await import('./assets/engines/pena-v2/engine-coaching-input.js');
+        const fen = 'k7/8/8/5b2/8/7P/8/7K b - - 0 1', history = ['k7/8/8/5b2/8/8/7P/7K w - - 0 1'], question = '(position after White played h3)';
+        const record = { fen, engine: { depth: 12, lines: [{ pv: ['a8b8', 'h3h4'], move: 'a8b8', score: { cp: 0, mate: null } }] }, recent: [] };
+        const engineEvidence = engineCoachingEvidence({ snapshot: { schema: 'pena-v2-search/1', fen, history,
+            perspective: 'root-side-to-move', budget: { nodes: 128, moves: [] },
+            engine: { networkSha256: 'a'.repeat(64), precision: 'f32', backend: 'webgpu' }, bestMove: 'a8b8',
+            lines: [{ pv: ['a8b8', 'h3h4'] }], candidates: [{ move: 'a8b8', visits: 100, policyPrior: 0.3, search: { q: 0.2 } }] } });
+        const prepared = rebuildCoachingNotes({ schema: 'pena-live-notes-source/1', fen, history, record, playerColor: 'w', question });
+        const input = await liveCoachingInput({ prepared, fen, history, playerColor: 'w', question, engineEvidence });
+        return await new Promise((resolve, reject) => {
+            const worker = new Worker('./assets/engines/pena-v2/app-worker.js', { type: 'module' });
+            const raw = [], sentences = [];
+            const timeout = setTimeout(() => { worker.terminate(); reject(new Error('Worker timed out.')); }, 20000);
+            worker.onmessage = ({ data }) => {
+                if(data.type === 'raw') raw.push(data.prompt);
+                if(data.phase === 'sentence') sentences.push(data.text);
+                if(data.type === 'ready') worker.postMessage({ type: 'converse', chatId: 'facts', input, history, playerColor: 'w', automatic: true });
+                if(data.phase === 'failed') { clearTimeout(timeout); worker.terminate(); reject(new Error(data.message)); }
+                if(data.phase === 'complete') { clearTimeout(timeout); worker.terminate(); resolve({ raw, sentences, text: data.raw, keyPoint: data.keyPoint }); }
+            };
+            worker.postMessage({ type: 'initialize', port: 2800 });
+        });
+    });
+    assert.equal(result.raw.length, 1);
+    assert.match(result.raw[0], /^TEMPLATE<\|message_model\|><\|content_thinking\|>I'm coaching White, so White's pieces are "your"/);
+    assert.match(result.raw[0], /\nThe point to make: [^\n]+ I'll say that with only these facts and stop\.<\|end_message\|><\|message_model\|><\|content_text\|>$/);
+    assert.ok(result.keyPoint);
+    assert.deepEqual(result.sentences, ['Their bishop on f5 is eyeing your pawn on h3.']);
+    assert.equal(result.text, 'Their bishop on f5 is eyeing your pawn on h3.');
+});

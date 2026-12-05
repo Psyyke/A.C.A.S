@@ -806,7 +806,7 @@ function coachingScreenOptions(response) {
         hideMoves: response.hideMoves, playedSan: played?.san,
         previous: (pena.saidBefore || []).filter(item => !sameSquares(item.fen, response.fen)).map(item => item.text),
         descriptionHistory: response.prepared?.history?.map(turn => turn.pena) || [],
-        recent: pena.recentVoice || [] };
+        recent: pena.recentVoice || [], keyPoint: response.hideMoves ? '' : response.keyPoint || '' };
 }
 
 function thoughtCheckAssessments(response) {
@@ -826,6 +826,7 @@ function streamGroundedSentence(response, data) {
     if(response.raw || response.idle || !Array.isArray(data.definedIds)
         || !['pena-v2-pcf-coaching-input/3', 'pena-v2-english-coaching-input/1'].includes(data.inputSchema)) return;
     response.streamRaw = [response.streamRaw, data.text].filter(Boolean).join(' ');
+    response.keyPoint = data.keyPoint || '';
     const known = new Set(data.definedIds);
     const raw = presentComparisonAnswer(response.streamRaw).replace(/\[([^\]\n]+)\]\([^\s)]+\)/g, '$1')
         .replace(/[ \t]*\[([^\]\n]+)\]/g, (match, id) => known.has(id) || citationLike(id) ? '' : match);
@@ -862,6 +863,7 @@ function finishGroundedChat(response, data) {
         return;
     }
     if(boardFen() !== response.fen || concealed()) return;
+    response.keyPoint = data.keyPoint || response.keyPoint || '';
     // Markdown links keep only their words, so they aren't mistaken for evidence tags.
     const raw = presentComparisonAnswer(String(data.raw || '')).replace(/\[([^\]\n]+)\]\([^\s)]+\)/g, '$1');
     if(/<\|(?:im_start|im_end|endoftext)\|>|<\/?think>/.test(raw))

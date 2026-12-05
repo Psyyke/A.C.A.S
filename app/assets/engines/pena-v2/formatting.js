@@ -163,14 +163,18 @@ const announcedIdea = new RegExp(String.raw`${sentenceLead}(${adviceWrapper})([^
 const importancePredicate = new RegExp(String.raw`(\b(?:is|was|are|were|be|been|being|remains?|seems?)\s+|['\u2019]s\s+)(?:(?:really|actually|still|just)\s+)*(\*\*|__)?${vagueImportance}\2(?=(?:\s|[\uE000-\uF8FF])*(?:[:.!?,]|$|(?:because|since|and|but|here|now)\b))`, 'gi');
 const importanceAside = new RegExp(String.raw`,\s*${vagueImportance}\s*,\s*`, 'gi');
 const proposedIdea = /(^|[.!?]["')\]\uE000-\uF8FF]*\s+|\n\s*)(the\s+(?:(?:real|main|key|actual|true|important|central|essential)\s+)+(?:ideas?|plans?)\s+(?:is|was|are|were)\s+)(?!(?:not|never|that|to)\b)([^.!?\n]+)/gi;
-const attentionFrame = new RegExp(String.raw`(?:${sentenceLead}|([,;]\s+))(?:(so|and|but)\s+)?([^.!?;,\n:]+?)(?:\s+(?:is|are|remains?)|['\u2019](?:s|re))\s+(?:the\s+(?:(?:main|key|important|next)\s+)*(?:things?|issues?|points?|concerns?)\s+to|what\s+you\s+(?:need\s+to|should|must))\s+(watch(?:\s+out\s+for|\s+for)?|focus\s+on|pay\s+attention\s+to|keep\s+an?\s+eye\s+on|deal\s+with|respond\s+to|address|remember|consider)(?=(?:\s|[\uE000-\uF8FF])*(?:[.!?;,:]|$|(?:before|after|while|if|unless|when)\b))`, 'gi');
-const progressiveWrapper = /(\b(?:is|was|are|were)|['\u2019](?:s|re))\s+(the\s+(?:one\s+(?:piece|unit)|ones?)(?:\s+(?:that|which)\s+(is|was|are|were))?\s+)(?=(?:(?:[a-z]+ly|still|now|just)\s+)*[a-z]+ing\b)/gi;
+const attentionFrame = new RegExp(String.raw`(?:${sentenceLead}|([,;]\s+))(?:(so|and|but)\s+)?([^.!?;,\n:]+?)(?:\s+(?:is|are|remains?)|['\u2019](?:s|re))\s+(?:the\s+(?:(?:main|key|important|next|one|first|immediate|real|big|biggest)\s+)*(?:things?|issues?|points?|concerns?|problems?|pressure|threats?|danger)\s+to|what\s+you\s+(?:need\s+to|should|must))\s+(watch(?:\s+out\s+for|\s+for(?!\s+now\b))?|focus\s+on|pay\s+attention\s+to|keep\s+an?\s+eye\s+on|deal\s+with|respond\s+to|address|remember|consider)(?=(?:\s+(?:for\s+now|right\s+now|now|here|first))?(?:\s|[\uE000-\uF8FF])*(?:[.!?;,:]|$|(?:before|after|while|if|unless|when)\b))`, 'gi');
+const progressiveWrapper = /(\b(?:is|was|are|were)|['\u2019](?:s|re))\s+(the\s+(?:one\s+(?:piece|unit)|ones?)(?:\s+(?:that|which)\s+(is|was|are|were))?\s+)(?=(?:(?:[a-z]+ly|still|now|just)\s+)*(?!(?:some|any|no|every)?thing\b)[a-z]+ing\b)/gi;
 const relevanceWrapper = /(\b(?:is|are|was|were)|['\u2019](?:s|re))\s+(\*\*|__)?(the\s+(?:ones?|things?|pieces?|pawns?)\s+(?:that|which)\s+|what\s+)((?:(?:[a-z]+ly|still|now|just)\s+)*)(matters?|mattered|counts?|counted|makes?\s+(?:a|the)\s+difference|made\s+(?:a|the)\s+difference)\b\2/gi;
 const recommendationWrapper = /(\b(?:is|was|are|were|be|been|being)|['\u2019](?:s|re))(\s+)(\*\*|__)?the\s+(\*\*|__)?(?:(things?)\s+to\s+do|(moves?)\s+to\s+make|(steps?)\s+to\s+take|(ways?)\s+to\s+go)\b\4\3/gi;
-const abstractPressure = String.raw`(?:(?:the|this|that|your|their)\s+)?(?:pressure|danger|risk|tension|threats?)`;
-const emptySummary = String.raw`${abstractPressure}\s+(?:(?:is|are|remains?)\s+(?:(?:clearly|really|definitely|certainly|very)\s+)*(?:real|there|present)|matters?)`
+const abstractPressure = String.raw`(?:(?:the|this|that|your|their)\s+)?(?:pressure|danger|risk|tension|threats?|attack|initiative)(?:\s+(?:there|here|now))?`;
+// Any short subject, like "the pin", "that kingside play" or "the pressure around h8", said to be real or serious.
+const fluffSubject = String.raw`(?:(?:the|this|that|your|their|his|her)\s+)?(?:(?!(?:is|are|it|not|never|no)\b)[a-z][a-z0-9+#-]*\s+){0,4}(?!(?:is|are|it)\b)[a-z][a-z0-9+#-]*(?:\s+(?:there|here|now))?`;
+const fluffVerdict = String.raw`(?:is|are|remains?|feels?|looks?|seems?|['\u2019]s)\s+(?:(?:clearly|really|definitely|certainly|very|quite|pretty|still|absolutely|totally)\s+)*(?:real|serious|genuine|legit|no\s+joke)(?:\s+(?:too|as\s+well))?`;
+const emptySummary = String.raw`${abstractPressure}\s+(?:(?:is|are|remains?)\s+(?:(?:clearly|really|definitely|certainly|very)\s+)*(?:there|present)|matters?)`
+    + String.raw`|${fluffSubject}\s+${fluffVerdict}`
     + String.raw`|(?:this|that|it)(?:\s+is|['\u2019]s)\s+(?:important|worth\s+(?:noting|remembering)|something\s+to\s+(?:remember|keep\s+in\s+mind)|the\s+(?:(?:main|real|key)\s+)?(?:point|idea|story))`;
-const summaryEnding = new RegExp(String.raw`([,;]\s+(?:(?:and\s+)?so|and)\s+|[.!?]\s+(?:(?:so|and)\s+)?)(${emptySummary})([\uE000-\uF8FF]*)(?=$|[.!?](?:\s|$))([.!?]?)`, 'gi');
+const summaryEnding = new RegExp(String.raw`([,;]\s+(?:(?:and\s+)?so|and|but)\s+|[.!?]\s+(?:(?:so|and|but)\s+)?)(${emptySummary})([\uE000-\uF8FF]*)(?=$|[.!?](?:\s|$))([.!?]?)`, 'gi');
 
 const descriptiveHead = String.raw`(?:weakness|vulnerability|target|spot|point|problem|issue|liability|asset|advantage|disadvantage|mistake|error|inaccuracy|opportunity|chance|resource|option|possibility|idea|plan|threat|concern|factor|motif|pattern|bottleneck)`;
 const descriptivePhrase = String.raw`(?:(?!(?:is|are|was|were|not|that|which|who|whose|of|for|to|in|on|at|and|but|because|since)\b)[a-z][a-z0-9-]*\s+)*${descriptiveHead}\b`;
@@ -197,7 +201,9 @@ export function introduceDescriptions(text, { previous = [], question = '' } = {
     const changed = [];
     const result = String(text || '').replace(definiteDescription, (all, verb, outer, inner, phrase, offset, source) => {
         const words = phrase.toLowerCase().split(/\s+/);
-        if(words.some(word => /^(?:only|sole|one|single|unique|main|key|primary|principal|first|second|third|fourth|last|next|final|same|other|right|correct|chosen|selected|best|worst|most|least|forced)$/.test(word)
+        // "Ra4# is the idea" names the one idea in play. Only a description with its own words is one of many.
+        if(words.length === 1 && /^(?:plan|idea|threat|point)$/.test(words[0])) return all;
+        if(words.some(word => /^(?:only|sole|one|single|unique|main|key|primary|principal|first|second|third|fourth|last|next|final|same|other|right|correct|chosen|selected|best|worst|most|least|forced|whole|entire|very)$/.test(word)
             || /est$/.test(word) && !/^(?:honest|modest)$/.test(word))) return all;
         const label = words.join(' '), subject = descriptionSubject(source, offset);
         const asked = new RegExp(String.raw`\bthe\s+${words.join('\\s+')}\b`, 'i').test(markdownPlain(question));

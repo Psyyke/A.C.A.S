@@ -1,4 +1,5 @@
 import { Chess, SQUARES } from '../libraries/chessjs/chess.js';
+import CaptureExchange from '../../js/misc/captureExchange.js';
 import { Facts } from './concepts.js';
 import { checkedLine, moveMechanism } from './coaching.js';
 import { parseQuestionMoves } from './questions.js';
@@ -520,19 +521,35 @@ function mechanism(fen, uci) {
     } catch { return ''; }
 }
 
-function lineOutcome(fen, uciMoves, color) {
+// baseFen is the board before a capture that was just made, so taking a piece back counts as a trade, not a win.
+function lineOutcome(fen, uciMoves, color, baseFen = fen) {
     try {
-        const line = checkedLine(fen, uciMoves, 8);
+        // A line cut off between a capture and its recapture would report a trade as a win.
+        const full = checkedLine(fen, uciMoves, 12);
+        let length = Math.min(8, full.length);
+        while(length < full.length && full[length - 1]?.captured) length++;
+        const line = full.slice(0, length);
         if(line.at(-1)?.mate) return `, ending in checkmate by ${sides[line.at(-1).color]}`;
+        // A line that stops on a capture the other side can still answer says nothing reliable about material.
+        const last = line.at(-1);
+        if(last?.captured && length === full.length && new Facts(last.fen).attackers(last.to, other(last.color)).length) return '';
+        // Nor does one that stops with a piece still free to take, wherever it stands.
+        const endFen = last?.fen || fen;
+        const exchange = new CaptureExchange(endFen), endBoard = new Chess(endFen);
+        if(SQUARES.some(square => endBoard.get(square) && endBoard.get(square).color !== endBoard.turn()
+            && (exchange.captureLoss(square) ?? 0) > 0)) return '';
         const count = board => board.board().flat().filter(Boolean)
             .reduce((sum, item) => sum + values[item.type] * (item.color === color ? 1 : -1), 0);
-        const change = line.length ? count(new Chess(line.at(-1).fen)) - count(new Chess(fen)) : 0;
-        return change >= 2 ? `, ${sides[color]} wins ${change} points of material in this line`
-            : change <= -2 ? `, ${sides[color]} gives up ${-change} points of material in this line` : '';
+        const end = line.length ? count(new Chess(line.at(-1).fen)) : count(new Chess(fen));
+        // A claim has to hold against both boards, so a recapture isn't a win and a piece already lost isn't given up.
+        const changes = [fen, baseFen].map(start => end - count(new Chess(start)));
+        const won = Math.min(...changes), lost = Math.max(...changes);
+        return won >= 2 ? `, ${sides[color]} wins ${won} points of material in this line`
+            : lost <= -2 ? `, ${sides[color]} gives up ${-lost} points of material in this line` : '';
     } catch { return ''; }
 }
 
-function engineFacts(fen, engine, turn) {
+function engineFacts(fen, engine, turn, baseFen = fen) {
     const found = [];
     for(const [index, line] of (engine?.lines || []).slice(0, 3).entries()) {
         const pv = line.pv?.length ? line.pv : [line.move];
@@ -540,7 +557,7 @@ function engineFacts(fen, engine, turn) {
         if(!moves.length) continue;
         const does = mechanism(fen, pv[0]);
         found.push({ id: `L${index + 1}`, kind: index ? 'engine alternative' : 'engine best', side: turn, weight: 20 - index,
-            text: `${moves[0].san}${line.score ? ` (${scoreText(line.score, turn)})` : ''}${does ? `, ${does}` : ''}, line ${numberedLine(fen, moves)}${lineOutcome(fen, pv, turn)}`,
+            text: `${moves[0].san}${line.score ? ` (${scoreText(line.score, turn)})` : ''}${does ? `, ${does}` : ''}, line ${numberedLine(fen, moves)}${lineOutcome(fen, pv, turn, baseFen)}`,
             line: moves, score: line.score,
             references: references({ moves: [[moves[0].from, moves[0].to]] }) });
     }
@@ -563,7 +580,7 @@ function threatFact(fen, threat, turn, playerColor = null) {
 }
 
 // Tested answers to a real threat, from defence.js. Holds keeps the balance, fails loses material or worse.
-function defenceFacts(fen, threat, turn) {
+function defenceFacts(fen, threat, turn, baseFen = fen) {
     return (threat?.defences || []).slice(0, 3).map((item, index) => {
         const line = sanLine(fen, item.pv, 4);
         if(!line.length) return null;
@@ -576,7 +593,7 @@ function defenceFacts(fen, threat, turn) {
         return { id: `R${index + 1}`, kind: item.verdict === 'holds' ? 'defence that holds' : 'defence that fails', side: turn, weight: 14 - index, line,
             text: `${line[0].san}${does ? `, ${does}` : ''}${engine}${verdict}${still}`
                 + `${engine ? '' : `${item.score ? ` (${scoreText(item.score, turn)})` : ''}${line.length > 1 ? `, line ${numberedLine(fen, line)}` : ''}`}`
-                + `${item.verdict === 'fails' ? lineOutcome(fen, item.pv, turn) : ''}`,
+                + `${item.verdict === 'fails' ? lineOutcome(fen, item.pv, turn, baseFen) : ''}`,
             references: references({ moves: [[line[0].from, line[0].to]] }) };
     }).filter(Boolean);
 }
@@ -600,6 +617,15 @@ function askedFact(fen, asked, turn, id = 'A1') {
         references: references({ moves: [[move.from, move.to]] }) };
 }
 
+// The board before the last move when that move captured and led to this exact position.
+function lastCaptureBase(fen, last) {
+    if(!last?.uci || !last.fen) return fen;
+    try {
+        const [frame] = checkedLine(last.fen, [last.uci], 1);
+        return frame?.captured && frame.fen.split(' ').slice(0, 4).join(' ') === fen.split(' ').slice(0, 4).join(' ') ? last.fen : fen;
+    } catch { return fen; }
+}
+
 function lastFact(last) {
     if(!last?.uci || !last.fen) return null;
     const [move] = sanLine(last.fen, [last.uci], 1);
@@ -607,10 +633,11 @@ function lastFact(last) {
     const best = last.bestUci && last.bestUci !== last.uci ? sanLine(last.fen, [last.bestUci], 1)[0] : null;
     const bestLine = best && last.pv?.[0] === last.bestUci ? sanLine(last.fen, last.pv, 5) : [];
     const label = numberedLine(last.fen, [move]);
+    const missed = best ? mechanism(last.fen, last.bestUci) : '';
     return { id: 'M', kind: 'last move', side: move.color, weight: 25, line: [move],
         alternative: best ? { fen: last.fen, line: bestLine.length ? bestLine : [best] } : null,
         text: `${sides[move.color]} just played ${label}, rated ${last.label}${last.reason ? ` (${last.reason.replace(/\.$/, '').replace(/’/g, "'")})` : ''}`
-            + `${best ? `, ${best.san} was the engine choice${bestLine.length > 1 ? ` with the line ${numberedLine(last.fen, bestLine)}` : ''}` : ''}`,
+            + `${best ? `, ${best.san} was the engine choice${missed ? `, ${missed}` : ''}${bestLine.length > 1 ? `, with the line ${numberedLine(last.fen, bestLine)}` : ''}` : ''}`,
         references: references({ moves: [[move.from, move.to]] }) };
 }
 
@@ -629,6 +656,14 @@ export function formatFactLine(item, playerColor = null) {
     return `[${item.id}] ${item.kind}${owner}: ${item.text}.`;
 }
 
+// Reads lines written by formatFactLine back into { id: { kind, owner, text } }, first line per id.
+export function readFactLines(text) {
+    const facts = {};
+    for(const [, id, kind, owner = '', body] of String(text || '').matchAll(/^\[([A-Z]+\d*)\] ([a-z][a-z ]*?)(?: \(([^)]*)\))?: (.*)\.$/gm))
+        facts[id] ??= { kind, owner, text: body };
+    return facts;
+}
+
 export function factSheet(fen, { playerColor = null, engine = null, threat = null, asked = [], last = null, recent = [], penaMove = null, question = '', limit = 14 } = {}) {
     const board = legal(fen);
     if(!board) throw new Error('Pena needs a legal position for chat.');
@@ -640,8 +675,9 @@ export function factSheet(fen, { playerColor = null, engine = null, threat = nul
     const balance = material(facts);
     const focus = questionFocus(question, playerColor, turn);
     const askedList = (Array.isArray(asked) ? asked : [asked]).filter(Boolean).slice(-3);
+    const baseFen = lastCaptureBase(fen, last);
     const special = [...askedList.map((item, index) => askedFact(fen, item, turn, item.inputAlias || `A${index + 1}`)), lastFact(last),
-        ...engineFacts(fen, engine, turn), threatFact(fen, threat, turn, playerColor), ...defenceFacts(fen, threat, turn)].filter(Boolean);
+        ...engineFacts(fen, engine, turn, baseFen), threatFact(fen, threat, turn, playerColor), ...defenceFacts(fen, threat, turn, baseFen)].filter(Boolean);
     const board_ = [
         ...loosePieces(facts), ...forks(facts), ...pinsAndSkewers(facts),
         kingSafety(facts, 'w', fen, phase), kingSafety(facts, 'b', fen, phase),

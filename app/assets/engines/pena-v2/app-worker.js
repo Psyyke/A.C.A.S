@@ -3,11 +3,15 @@ import { englishCoachingInput, pcfCoachingInput } from './pcf-input.js';
 import { inklingPrompt } from './inkling-layout.js';
 import { defaultPenaPrompt, hasPromptOverrides, penaChatVoice, personaPrompt } from './prompt-overrides.js';
 import { boardGroundingNotes, hypotheticalKnightNotes } from './coaching-policy.js';
-import { styleCoachingMessages, coachStyleName, opensWithStockOpener, openerDecided, retryOpenerMessages } from './coach-style.js';
+import { styleCoachingMessages, coachingKeyPoint, coachStyleName, opensWithStockOpener, openerDecided, retryOpenerMessages,
+    asksToRepeat, repeatsEarlier, repeatRetryNote } from './coach-style.js';
 import { penaDefaults } from './preferences.js';
 import { planEffort, escalation, ThoughtSplitter, SentenceChunker, CoachNotes, acknowledgement,
     ESCALATION_NOTE, STILL_READING, STILL_READING_AFTER_MS } from './inkling-effort.js';
-import { cleanCoachAnswer, cleanEvidenceTalk, liveThinking, stripRefs } from './thought-injection.js';
+import { ANSWER_PREFIX, END_MESSAGE, END_TURN, THINK_PREFIX, SentenceGate, cleanCoachAnswer, cleanEvidenceTalk, liveThinking, stripRefs } from './thought-injection.js';
+import { factThought, questionThought, unseenMoveLead } from './fact-thought.js';
+import { answerCheck, thoughtClaimNote } from './answer-patch.js';
+import { lineIdeas } from './line-ideas.js';
 import { createVerdictEngine } from './verdict-engine.js';
 import { dropAnnouncedLabels } from './formatting.js';
 
@@ -112,13 +116,15 @@ function prepareInput(message, maxPromptTokens) {
         : boardGroundingNotes(root.fen, message.input.question);
     let input = buildInput(message, maxPromptTokens);
     const custom = hasPromptOverrides(overrides);
-    const restyle = messages => styleCoachingMessages(messages, { style: message.style, english, overrides, custom,
-        automatic: Boolean(message.automatic), question: String(message.input.question || ''), hideMoves: Boolean(message.hideMoves),
-        moveRequested: Boolean(message.moveRequested), reminder, fen: root.fen, previousFen: message.history?.at(-1) || '',
-        moveGrade: String(message.moveGrade || ''), focus: String(message.focus || ''), recent: Array.isArray(message.recent) ? message.recent : [],
+    const context = { style: message.style, english, automatic: Boolean(message.automatic), question: String(message.input.question || ''),
+        hideMoves: Boolean(message.hideMoves), fen: root.fen, previousFen: message.history?.at(-1) || '', earlierFen: message.history?.at(-2) || '',
+        moveGrade: String(message.moveGrade || '') };
+    const restyle = messages => styleCoachingMessages(messages, { ...context, overrides, custom,
+        moveRequested: Boolean(message.moveRequested), reminder, focus: String(message.focus || ''), recent: Array.isArray(message.recent) ? message.recent : [],
         avoid: Array.isArray(message.avoid) ? message.avoid.map(String).slice(0, 3) : [],
         pattern: String(message.pattern || '') });
-    const apply = built => ({ ...built, messages: restyle(built.messages) });
+    // The reply checks fall back to this point when they cut the model's version of it.
+    const apply = built => ({ ...built, messages: restyle(built.messages), keyPoint: coachingKeyPoint(built.messages, context) });
     let styled = apply(input);
     const extra = Math.ceil((promptText(styled.messages).length - promptText(input.messages).length) / charsPerToken);
     if(extra > 0) styled = apply(buildInput(message, maxPromptTokens - extra));
@@ -184,6 +190,7 @@ async function converse(message) {
     const live = () => active?.controller === controller && !controller.signal.aborted;
     let input;
     const post = data => { if(live()) self.postMessage({ type: 'pena', mode: 'grounded', chatId, ...data,
+        ...(data.phase === 'sentence' || data.phase === 'complete' ? { keyPoint: input?.keyPoint || '' } : {}),
         ...(data.phase === 'sentence' ? { inputSchema: input.schema,
             definedIds: [...input.references.map(ref => ref.id), ...input.legacyReferenceIds] } : {}) }); };
     const timers = [];
@@ -237,12 +244,16 @@ async function converse(message) {
             post({ phase: 'prefill', processed: 0, total: measuredTokens });
             const openerCheck = automatic && !message.plain && !message.raw && coachStyleName(message.style) === 'natural'
                 && !hasPromptOverrides(message.prompt || {});
+            const repeatCheck = !automatic && !message.plain && !message.raw && !asksToRepeat(question)
+                ? repeatsEarlier(input.messages.findLast(item => item.role === 'assistant')?.content) : null;
             result = await respond(message, input, plan, { post, controller, state, maxPromptTokens, measuredTokens, calibrate,
-                temperature: temperatureOf(message.temperature), restartOn: openerCheck ? opensWithStockOpener : null });
+                temperature: temperatureOf(message.temperature), restartOn: openerCheck ? opensWithStockOpener : repeatCheck });
             if(result.restart) {
-                // Nothing was posted yet, so the listener only hears the second try.
+                // Nothing was posted yet, so the listener only hears the second try. A repeated answer is asked
+                // again without thinking, so the thoughts already shown aren't followed by a second set.
                 const first = result;
-                result = await respond(message, { ...input, messages: retryOpenerMessages(input.messages) }, plan,
+                if(repeatCheck) plan = planEffort(question, 'none', limits);
+                result = await respond(message, { ...input, messages: retryOpenerMessages(input.messages, repeatCheck ? repeatRetryNote : undefined) }, plan,
                     { post, controller, state, maxPromptTokens, measuredTokens, calibrate, temperature: temperatureOf(message.temperature) });
                 result.tokens = (result.tokens || 0) + (first.tokens || 0);
                 result.openerRetry = true;
@@ -288,12 +299,16 @@ async function converse(message) {
 }
 
 // Inkling on the English board thinks with live evidence: rule-checked facts and engine reasons
-// about the moves it imagines are added to its thinking as it goes. Anything else streams as before.
+// about the moves it imagines are added to its thinking as it goes. Automatic comments skip thinking,
+// so a short fact thought stands in for it. Anything else streams as before.
 async function respond(message, input, plan, context) {
-    const live = liveSupported && inkling && plan.effort !== 'none' && message.liveEvidence !== false
+    const rawCompletion = liveSupported && inkling && message.liveEvidence !== false
         && input.schema === 'pena-v2-english-coaching-input/1' && typeof runtime.createCompletion === 'function';
-    if(!live) return generate(input, plan, { ...context, raw: Boolean(message.raw) });
-    try { return await liveGenerate(message, input, plan, context); }
+    const live = rawCompletion && plan.effort !== 'none';
+    const facts = rawCompletion && plan.effort === 'none' && (!message.automatic || Boolean(input.keyPoint))
+        && !hasPromptOverrides(message.prompt || {});
+    if(!live && !facts) return generate(input, plan, { ...context, raw: Boolean(message.raw) });
+    try { return await (live ? liveGenerate : factGenerate)(message, input, plan, context); }
     catch(error) {
         if(context.controller.signal.aborted || context.state.firstToken
             || !/Unknown AI action|Unsupported completion option|returned no prompt/i.test(String(error?.message || error))) throw error;
@@ -302,15 +317,48 @@ async function respond(message, input, plan, context) {
     }
 }
 
-async function liveGenerate(message, input, plan, { post, controller, state, measuredTokens, temperature = 0 }) {
-    const signal = controller.signal;
+// A typed question starts its thinking from rule-checked facts about what it names, the last move,
+// what the best line is for, and what Pena already said at this position, so it answers the new question from the real board.
+function typedQuestionThought(message, messages, fen) {
+    const previous = messages.findLast(item => item.role === 'assistant')?.content || '';
+    const lines = (message.input.references || []).filter(ref => ref.kind === 'lc0-line' && Array.isArray(ref.data?.moves));
+    const best = lines.find(ref => ref.data.preferred) || lines[0];
+    const ideas = lineIdeas({ fen, moves: best?.data.moves || [], playerColor: message.playerColor, said: previous,
+        nameMoves: !message.hideMoves || Boolean(message.moveRequested) });
+    return questionThought({ fen, beforeFen: message.history?.at(-1) || '', playerColor: message.playerColor,
+        question: String(message.input?.question || ''), previous, ideas });
+}
+
+// What the answer checks need to read a sentence against the right boards.
+const claimOptions = (message, fen) => ({ fen, beforeFen: message.history?.at(-1) || '', playerColor: message.playerColor,
+    question: String(message.input?.question || '') });
+
+const typedAnswerLead = (message, fen) => message.automatic ? ''
+    : unseenMoveLead({ fen, beforeFen: message.history?.at(-1) || '', question: String(message.input?.question || '') });
+
+async function liveGenerate(message, input, plan, { post, controller, state, measuredTokens, temperature = 0, restartOn = null }) {
+    const done = new AbortController();
+    const signal = AbortSignal.any([controller.signal, done.signal]);
     const messages = templateMessages(input.messages).map(({ role, content }) => ({ role, content }));
     const template = await runtime.promptInfo(messages, { enable_thinking: true }, signal, plan.effort, { includePrompt: true });
     if(typeof template?.prompt !== 'string' || !template.prompt) throw new Error('The local server returned no prompt for live evidence.');
     verdictEngine ??= createVerdictEngine();
     const root = message.input.frames.find(frame => frame.id === 'root');
     const visible = new SentenceChunker(), answerSentences = new SentenceChunker(), notes = new CoachNotes();
-    let answerText = '', streaming = true;
+    const lead = typedAnswerLead(message, root.fen);
+    let answerText = '', streaming = true, opening = '', openingChecked = !restartOn || Boolean(lead);
+    // The first sentence waits until it is known not to restate the last reply.
+    const answerDelta = delta => {
+        if(!openingChecked) {
+            opening += delta;
+            if(!(restartOn.decided || openerDecided)(opening.trimStart())) return;
+            openingChecked = true;
+            if(restartOn(opening.trimStart())) { done.abort(); return; }
+            delta = opening;
+        }
+        answerText += delta;
+        sentences();
+    };
     const thought = text => {
         post({ phase: 'thought', text });
         for(const sentence of visible.push(text)) {
@@ -327,29 +375,121 @@ async function liveGenerate(message, input, plan, { post, controller, state, mea
         }
         answerText = '';
     };
-    const result = await liveThinking({
+    let result;
+    try { result = await liveThinking({
         complete: options => runtime.createCompletion({ ...options, cache_prompt: true, return_tokens: true }),
         prompt: template.prompt, rootFen: root.fen, question: String(message.input?.question || ''),
         history: message.history || [], promptText: messages.map(item => item.content).join('\n'),
+        seed: message.automatic ? '' : typedQuestionThought(message, messages, root.fen), lead,
         engine: verdictEngine, thinkBudget: plan.reasoningBudget,
         answerBudget: Math.max(256, plan.maxTokens - plan.reasoningBudget), room: CONTEXT - measuredTokens - 8,
         temperature, seed: temperature > 0 ? Math.floor(Math.random() * 2147480000) : 42,
         nameMoves: !message.hideMoves || Boolean(message.moveRequested), signal,
+        checkAnswer: answerCheck(claimOptions(message, root.fen)),
+        checkThought: sentence => thoughtClaimNote(sentence, claimOptions(message, root.fen)),
         onFirstToken: () => {
             state.firstToken = true;
             if(measuredTokens > 0) post({ phase: 'prefill', processed: measuredTokens, total: measuredTokens });
         },
         onThought: thought,
         onCheck: note => post({ phase: 'check', text: note }),
-        onAnswer: delta => { answerText += delta; sentences(); }
-    });
+        onAnswer: answerDelta
+    }); } catch(error) {
+        if(done.signal.aborted && !controller.signal.aborted) return { restart: true, answer: '', tokens: 0 };
+        throw error;
+    }
+    if(!openingChecked && opening.trim()) {
+        if(restartOn(opening.trimStart())) return { restart: true, answer: '', tokens: result.tokens };
+        openingChecked = true;
+        answerText += opening;
+    }
     for(const sentence of visible.push('', true)) {
         const note = notes.push(sentence);
         if(note) post({ phase: 'note', text: note });
     }
     sentences(true);
     return { answer: cleanAnswerPunctuation(result.answer), finishReason: result.finishReason, promptTokens: measuredTokens,
-        tokens: result.tokens, checks: result.checks, cancelled: signal.aborted };
+        tokens: result.tokens, checks: result.checks, cancelled: controller.signal.aborted };
+}
+
+// The model only writes the answer. Its thinking block already holds rule-checked facts about the
+// squares and moves in the key point, read from the player's side. A sentence that still gets the board
+// wrong is cut and written again with a correction added to that thinking.
+async function factGenerate(message, input, plan, { post, controller, state, measuredTokens, temperature = 0, restartOn = null }) {
+    const signal = controller.signal;
+    const messages = templateMessages(input.messages).map(({ role, content }) => ({ role, content }));
+    const template = await runtime.promptInfo(messages, { enable_thinking: false }, signal, 'none', { includePrompt: true });
+    if(typeof template?.prompt !== 'string' || !template.prompt) throw new Error('The local server returned no prompt for the fact thought.');
+    const root = message.input.frames.find(frame => frame.id === 'root');
+    let thought = message.automatic
+        ? factThought({ fen: root.fen, beforeFen: message.history?.at(-1) || '', playerColor: message.playerColor, keyPoint: input.keyPoint })
+        : typedQuestionThought(message, messages, root.fen);
+    const lead = typedAnswerLead(message, root.fen);
+    const gate = new SentenceGate(answerCheck(claimOptions(message, root.fen)), { from: lead.length });
+    const answerSentences = new SentenceChunker();
+    let text = lead, shown = lead, unsent = lead, tokens = 0, finishReason = 'stop', streaming = true, restart = false,
+        openerChecked = !restartOn || Boolean(lead);
+    // Posts the sentences that passed the board checks, or returns the wrong one to rewrite.
+    const release = (final = false) => {
+        const { out, patch } = gate.push(text, final);
+        shown += out;
+        for(const sentence of answerSentences.push(unsent + out, final && !patch)) {
+            if(!streaming) break;
+            if(/\[[^\]\n]+\]/.test(stripRefs(sentence))) { streaming = false; break; }
+            const clean = cleanAnswerPunctuation(cleanCoachAnswer(sentence));
+            if(clean) post({ phase: 'sentence', text: clean });
+        }
+        unsent = '';
+        return patch;
+    };
+    const seed = temperature > 0 ? Math.floor(Math.random() * 2147480000) : 42;
+    while(true) {
+        const done = new AbortController();
+        let patch = null;
+        const onData = event => {
+            if(done.signal.aborted) return;
+            if(!state.firstToken) {
+                state.firstToken = true;
+                if(measuredTokens > 0) post({ phase: 'prefill', processed: measuredTokens, total: measuredTokens });
+            }
+            const ids = event.tokens || [];
+            tokens += Math.max(1, ids.length);
+            if(ids.includes(END_MESSAGE) || ids.includes(END_TURN)) { done.abort(); return; }
+            text += event.content || '';
+            const at = text.search(chatMarkup);
+            if(at >= 0) { text = text.slice(0, at); done.abort(); }
+            if(event.stop && event.stop_type === 'limit') finishReason = 'length';
+            if(!openerChecked) {
+                const start = text.trimStart();
+                if(!done.signal.aborted && !event.stop && !(restartOn.decided || openerDecided)(start)) return;
+                openerChecked = true;
+                // Nothing was spoken yet, so a stock opener can still be retried quietly.
+                if(restartOn(start)) { restart = true; done.abort(); return; }
+            }
+            patch = release();
+            if(patch) done.abort();
+        };
+        try {
+            await runtime.createCompletion({ prompt: template.prompt + THINK_PREFIX + thought + ANSWER_PREFIX + text,
+                n_predict: Math.max(16, Math.min(plan.maxTokens, CONTEXT - measuredTokens - Math.ceil((thought.length + text.length) / 2) - 16)),
+                temperature, seed, cache_prompt: true, return_tokens: true,
+                signal: AbortSignal.any([signal, done.signal]), onData });
+        } catch(error) {
+            if(signal.aborted) return { cancelled: true, answer: cleanAnswerPunctuation(shown), tokens };
+            if(!done.signal.aborted) throw error;
+        }
+        if(!openerChecked) {
+            if(restartOn(text.trimStart())) restart = true;
+            openerChecked = true;
+        }
+        if(restart) return { restart: true, answer: '', tokens };
+        patch ??= release(true);
+        if(!patch) break;
+        text = text.slice(0, patch.at);
+        thought += `\n[Rule-checked, current board. ${patch.note}]`;
+    }
+    return { answer: cleanAnswerPunctuation(cleanCoachAnswer(shown.trim())), finishReason, promptTokens: measuredTokens, tokens,
+        patches: gate.patched, cancelled: false };
 }
 
 async function generate(input, plan, { post, controller, state, maxPromptTokens, measuredTokens, calibrate = true, temperature = 0, raw = false, restartOn = null }) {
@@ -431,7 +571,7 @@ async function generate(input, plan, { post, controller, state, maxPromptTokens,
                     const at = text.search(chatMarkup);
                     if(!openerChecked && !visible.hidden) {
                         const start = (at >= 0 ? text.slice(0, at) : text).trimStart();
-                        if(at >= 0 || openerDecided(start)) {
+                        if(at >= 0 || (restartOn.decided || openerDecided)(start)) {
                             openerChecked = true;
                             if(restartOn(start)) { restart.abort(); return; }
                         }

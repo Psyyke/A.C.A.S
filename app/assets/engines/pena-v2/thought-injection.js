@@ -455,8 +455,46 @@ export function cleanCoachAnswer(text) {
         .filter(sentence => !LEAK.test(sentence)).join('').trim()).filter((p, i, all) => p || (i && all[i - 1])).join('\n').trim();
 }
 
+// "...Nf6" is not a sentence end, a stop followed by space or a line break is. The space goes with the sentence,
+// so whatever shows sentences can tell it is complete.
+const SENTENCE_END = /[.!?]+["')\]]*(?=\s)[^\S\n]*|\n+/;
+
+/**
+ * Releases answer text one checked sentence at a time. push(text) takes the whole answer so far and returns
+ * { out, patch }: `out` is newly cleared text, and `patch` ({ at, note }) asks for the text from `at` to be
+ * written again with the note added to the thinking. After `patches` rewrites, wrong sentences are only held back.
+ */
+export class SentenceGate {
+    constructor(check, { from = 0, patches = 2 } = {}) {
+        this.check = check; this.from = from; this.checked = from; this.left = patches; this.patched = 0;
+    }
+    push(text, final = false) {
+        let out = '';
+        while(this.checked < text.length) {
+            const end = text.slice(this.checked).match(SENTENCE_END);
+            const stop = end ? this.checked + end.index + end[0].length : final ? text.length : -1;
+            if(stop < 0) break;
+            const sentence = text.slice(this.checked, stop);
+            const note = sentence.trim() ? this.check(sentence, text.slice(0, this.checked)) : null;
+            if(note && this.left > 0) {
+                this.left--; this.patched++;
+                // The rewrite starts right after the last full stop, so the model picks its own space,
+                // but the space already shown is kept and the model's own is dropped from the next release.
+                while(this.checked > this.from && text[this.checked - 1] === ' ') { this.checked--; this.spaced = true; }
+                return { out, patch: { at: this.checked, note } };
+            }
+            if(!note) {
+                out += this.spaced ? sentence.replace(/^[^\S\n]+/, '') : sentence;
+                this.spaced = false;
+            }
+            this.checked = stop;
+        }
+        return { out, patch: null };
+    }
+}
+
 // ---------- the live loop ----------
-const ANSWER_PREFIX = '<|end_message|><|message_model|><|content_text|>';
+export const ANSWER_PREFIX = '<|end_message|><|message_model|><|content_text|>';
 export const THINK_PREFIX = '<|message_model|><|content_thinking|>';
 const MAX_NOTES = 5, MAX_ANSWERS = 4, MAX_FORGERIES = 3, VISIBLE_LAG = 40;
 
@@ -466,8 +504,8 @@ const MAX_NOTES = 5, MAX_ANSWERS = 4, MAX_FORGERIES = 3, VISIBLE_LAG = 40;
  * ({ content, tokens, stop, stop_type }) and settles when the stream ends or is aborted.
  * Callbacks: onThought(text) for visible thinking, onCheck(note), onAnswer(delta), onFirstToken().
  */
-export async function liveThinking({ complete, prompt, rootFen, question = '', history = [], promptText = '', engine = null,
-    thinkBudget, answerBudget, room, temperature = 0.3, seed = 42, nameMoves = true, signal,
+export async function liveThinking({ complete, prompt, rootFen, question = '', history = [], promptText = '', engine = null, seed: opening = '', lead = '',
+    thinkBudget, answerBudget, room, temperature = 0.3, seed = 42, nameMoves = true, signal, checkAnswer = null, checkThought = null,
     onThought = () => {}, onCheck = () => {}, onAnswer = () => {}, onFirstToken = () => {} }) {
     const targets = questionMoves(rootFen, question);
     const plies = gamePlies(history, rootFen);
@@ -484,8 +522,12 @@ export async function liveThinking({ complete, prompt, rootFen, question = '', h
     }
     const claimed = new Set(), given = new Set(), moved = new Set();
     const base = prompt + THINK_PREFIX;
-    let thought = '', answer = '', phase = 'think', thinkTokens = 0, answerTokens = 0, extraChars = 0, notes = 0, answered = 0, forged = 0;
-    let scanFrom = 0, guardFrom = 0, questionFrom = 0, claimFrom = 0, moveFrom = 0, posted = 0, finalChecked = false, firstToken = false, finishReason = 'stop';
+    // A rule-checked opening thought is private groundwork: never shown, never scanned as the model's own claims.
+    let thought = opening ? `${opening}\n` : '', answer = '', phase = 'think', thinkTokens = 0, answerTokens = 0, extraChars = thought.length, notes = 0, answered = 0, forged = 0;
+    let scanFrom = thought.length, guardFrom = thought.length, questionFrom = thought.length, claimFrom = thought.length, moveFrom = thought.length,
+        pieceFrom = thought.length, posted = thought.length, finalChecked = false, firstToken = false, finishReason = 'stop';
+    // Answer sentences pass checkAnswer before they are shown. A wrong one is written again from a correction note.
+    let gate = null, shown = '';
     const wrappers = [], checks = [];
     const used = () => thinkTokens + answerTokens + Math.ceil(extraChars / 3);
     const showThought = (all = false) => {
@@ -494,6 +536,8 @@ export async function liveThinking({ complete, prompt, rootFen, question = '', h
     };
     const addNote = (note, { end = thought.length, trigger, question: isQuestion = false, past = false, final = false } = {}) => {
         thought = thought.slice(0, Math.max(end, posted));
+        // A note cut in right after a move name would teach the answer to break lines after moves too.
+        if(/[\w+#]$/.test(thought)) thought += '.';
         showThought(true);
         const wrapper = trigger === 'threat' ? `Rule-checked, current board. ${note}]` : past ? `Rule-checked, real game history. ${note}]`
             : isQuestion ? `Rule-checked, ${note}]` : `${WRAPPER} ${note}]`;
@@ -503,7 +547,7 @@ export async function liveThinking({ complete, prompt, rootFen, question = '', h
         wrappers.push(wrapper);
         checks.push({ trigger, note, question: isQuestion, past, final });
         onCheck(note);
-        scanFrom = guardFrom = questionFrom = claimFrom = moveFrom = thought.length;
+        scanFrom = guardFrom = questionFrom = claimFrom = moveFrom = pieceFrom = thought.length;
         if(!isQuestion && !past) spotter.notedAt = thought.length;
     };
     const closeThinking = () => {
@@ -513,6 +557,21 @@ export async function liveThinking({ complete, prompt, rootFen, question = '', h
             const reminder = PRIVATE + flaggedReminder(checks);
             thought += reminder; posted = thought.length; extraChars += reminder.length;
         }
+        // A fixed lead is part of the answer, and the model carries on from it.
+        if(lead && !answer) { answer = lead; extraChars += lead.length; onAnswer(lead); }
+        shown = answer;
+        if(checkAnswer) gate = new SentenceGate(checkAnswer, { from: answer.length });
+    };
+    // Sends the sentences that passed, or cuts the answer back to a wrong one and puts its correction in the thinking.
+    const release = (final = false) => {
+        if(!gate) return false;
+        const { out, patch } = gate.push(answer, final);
+        if(out) { shown += out; onAnswer(out); }
+        if(!patch) return false;
+        answer = answer.slice(0, patch.at);
+        const note = `\n[Rule-checked, current board. ${patch.note}]\n`;
+        thought += note; extraChars += note.length;
+        return true;
     };
 
     while(true) {
@@ -546,7 +605,8 @@ export async function liveThinking({ complete, prompt, rootFen, question = '', h
                 if(tokens.includes(END_MESSAGE) || tokens.includes(END_TURN)) { stop = { done: true }; break; }
                 const delta = event.content || '';
                 answer += delta;
-                if(delta) onAnswer(delta);
+                if(gate) { if(release()) { stop = { patched: true }; break; } }
+                else if(delta) onAnswer(delta);
                 if(event.stop) { stop = { done: true }; if(event.stop_type === 'limit') finishReason = 'length'; }
                 continue;
             }
@@ -595,6 +655,13 @@ export async function liveThinking({ complete, prompt, rootFen, question = '', h
                 moveFrom = thought.length;
                 if(hit && !given.has(hit.text)) { given.add(hit.text); answered++; stop = { note: hit.text, end: hit.end, trigger: hit.trigger, question: true }; break; }
             }
+            // "Their knight is pinned" or "Nd5 forks them" about a board where it isn't so.
+            if(checkThought && answered < MAX_ANSWERS && used() + 200 < room && /[.!?]\s$|\n$/.test(thought)) {
+                const sentence = thought.slice(pieceFrom).trim().split(/(?<=[.!?])\s+|\n+/).filter(Boolean).at(-1) || '';
+                pieceFrom = thought.length;
+                const note = sentence && checkThought(sentence);
+                if(note && !given.has(note)) { given.add(note); answered++; stop = { note, end: thought.length, trigger: sentence, question: true }; break; }
+            }
             if(event.stop || thinkTokens >= thinkBudget) { stop = { end: true }; break; }
             showThought();
         }
@@ -604,7 +671,10 @@ export async function liveThinking({ complete, prompt, rootFen, question = '', h
         if(failure) throw failure;
 
         if(!thinking) {
+            if(stop?.patched) continue;
             if(stop?.done || answerTokens >= answerBudget || used() >= room || queue.length === 0 && ended) {
+                // The last sentence has no space after it yet, so it is checked once the answer ends.
+                if(release(true)) continue;
                 if(!stop?.done) finishReason = 'length';
                 break;
             }
@@ -641,6 +711,7 @@ export async function liveThinking({ complete, prompt, rootFen, question = '', h
         }
         closeThinking();
     }
-    return { thought, answer: wrappers.length ? cleanCoachAnswer(answer.trim()) : cleanEvidenceTalk(answer.trim()), raw: answer.trim(),
-        checks, thinkTokens, answerTokens, tokens: thinkTokens + answerTokens, finishReason };
+    const final = gate ? shown : answer;
+    return { thought, answer: wrappers.length ? cleanCoachAnswer(final.trim()) : cleanEvidenceTalk(final.trim()), raw: final.trim(),
+        checks, patches: gate?.patched || 0, thinkTokens, answerTokens, tokens: thinkTokens + answerTokens, finishReason };
 }

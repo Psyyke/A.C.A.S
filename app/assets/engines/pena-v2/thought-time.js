@@ -185,6 +185,8 @@ export function asksLastMove(question, plies, rootFen) {
     const text = String(question || '');
     if(/^\(played \S+\)$/.test(text.trim())) return true;
     if(/\b(?:just\s+(?:played|moved)|(?:last|previous)\s+move|why\s+did\s+(?:white|black|they|he|she|the opponent|my opponent|it)\s+(?:play|move|go))\b/i.test(text)) return true;
+    // "Why was this move brilliant?" and "was that a good move?" point at the move on the board, not at a plan.
+    if(/\b(?:was|is)\s+(?:this|that)\s+(?:move\b|a\s+(?:good|bad|great|brilliant|strong|weak)\s+move\b)|\b(?:this|that)\s+move\s+(?:was|is)\b|\bwas\s+(?:this|that|it)\s+(?:a\s+)?(?:good|bad|brilliant|great|best|blunder|mistake)\b/i.test(text)) return true;
     return [...text.matchAll(new RegExp(String.raw`(?<![A-Za-z0-9])(?:\.\.\.)?(${MOVE})`, 'g'))]
         .some(m => /^[KQRBNa-h]/.test(m[1]) && sameMove(last, m[1]) && !play(rootFen, m[1]));
 }

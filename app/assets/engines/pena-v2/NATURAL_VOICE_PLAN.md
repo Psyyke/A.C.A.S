@@ -12,11 +12,11 @@ measurements later in this document are not acceptance results for this revision
 - Default chat and natural coaching share direct voice rules: no rhetorical throat-clearing or hollow choice summaries, a supported recommendation with its trade-off, contractions and varied sentence lengths. Saved unchanged defaults adopt these rules, while custom prompts keep their voice. This prompt update has regression coverage but has not had a fresh whole-game model study.
 - The voice rules give positive instructions and direct examples instead of listing unwanted phrases for the model to imitate. New ideas are introduced as possibilities, with definite descriptions reserved for established subjects. Shared speech and display cleanup handles importance framing as a family of clauses: introductory wrappers, predicates after any subject, contractions, past tense and appositive labels. It preserves negation, concrete descriptions and attributed ideas. Assistant history is screened before it goes back into default coaching and plain-chat prompts, so old phrasing is not repeatedly offered as an example. Player messages and board evidence stay untouched. These rules cover tested grammatical families, not every possible model paraphrase, and still need fresh model and listening checks.
 - Empty advice wrappers now unwrap by clause type, including noun-led instructions, "what matters" clauses, "what you need to do" clauses and observation preambles. Nested wrappers are removed until the actual advice is reached, including in lists. Past-tense plans, negation, conditions and the opponent's intentions are not converted into commands for the player.
-- Attention frames are also inverted into direct advice: "X is the thing to watch" becomes "Watch X", with the same treatment for focusing on, paying attention to, keeping an eye on, dealing with and responding to a subject. Contractions and pronoun objects are handled too, so "it's the thing to deal with" becomes "deal with it". Clause connectors, timing conditions and citation markers are retained. This does not turn uncertainty, negation, historical descriptions or an opponent's intentions into player instructions.
+- Attention frames are also inverted into direct advice: "X is the thing to watch" becomes "Watch X", with the same treatment for focusing on, paying attention to, keeping an eye on, dealing with and responding to a subject. Contractions and pronoun objects are handled too, so "it's the thing to deal with" becomes "deal with it". "The pressure to deal with" and "the one thing to watch for now" get the same rewrite, keeping the "for now" or "right now". Clause connectors, timing conditions and citation markers are retained. This does not turn uncertainty, negation, historical descriptions or an opponent's intentions into player instructions.
 - Progressive action frames such as "is the one piece doing" become "is doing" for arbitrary following actions, including adverbs, contractions, plural and past-tense forms. The same cleanup reaches chat, speech and reused assistant history. Explicit "only" claims, tactical ability clauses, negation and different relative-clause tenses are left intact.
 - Relevance frames are shortened to their actual predicate: "your pawns are the ones that matter" becomes "your pawns matter". The shared pass also handles singular forms, contractions, past tense, "what matters", "count" and "make a difference", preserving modifiers, citations and Markdown. It leaves negation, uncertainty, explicit exclusivity, tense distinctions and factual identifying clauses intact.
 - Recommendation frames such as "is the thing to do" become ordinary suggestions such as "is a good idea". Parallel move, step and approach wording follows the same policy, including plurals, contractions and past tense. Timing, conditions, uncertainty, citations and Markdown are kept. Explicit "only" or "best" claims and negative recommendations are not weakened by this cleanup.
-- Content-free conclusion clauses are removed after substantive text, whether attached with a connector or written as a separate sentence. This covers generic affirmations of pressure, danger or threats and empty reminders of importance. Concrete consequences, new targets, explanations, negation and standalone answers are retained, along with citation markers and following advice. No replacement slogan is added.
+- Content-free conclusion clauses are removed after substantive text, whether attached with a connector or written as a separate sentence. This covers generic affirmations of pressure, danger, threats or an attack (including "so pressure there is real") and empty reminders of importance. Concrete consequences, new targets, explanations, negation and standalone answers are retained, along with citation markers and following advice. No replacement slogan is added.
 - A runtime article pass introduces new countable judgements with "a" or "an", for example "Your e5 pawn is a soft spot:". It recognizes evaluative noun phrases with varying modifiers, rather than replacing every "the". Matching descriptions already introduced for the same subject, descriptions explicitly asked about, factual occupants, unique/superlative qualifications, negation and restrictive references stay definite. The pass retains Markdown, punctuation and citation markers, and runs consistently on streamed replies, final replies and reused history without depending on the system prompt.
 - The shared default generation prompt now leads with a supported recommendation and its concrete reason, using a short castling-versus-pawn-push example to show the intended tone. It no longer tells the model to introduce every new idea as merely one possibility. A separate move-hidden example and an explicit precedence rule keep that tone instruction from overriding move hiding. Saved defaults migrate, custom prompts remain custom, and natural phrasing is retained by output screening. This prompt change has not yet had fresh model or listening qualification.
 - Quiet, normal and chatty automatic commentary is a Pena preference. Quiet speaks for mistakes or worse, real threats and rare critical good finds verified by move comparison, not every opponent probe. Normal also responds to checks, exchanges and hanging pieces, alternating comments with silence on otherwise calm good/neutral moves. Chatty considers every position.
@@ -289,7 +289,7 @@ Everything about how Pena sounds while coaching sits in [coach-style.js](coach-s
 1. The board changes. `onPosition` in [service.js](service.js) creates `positionEvent` after the opponent moves or `moveEvent(san)` after your move.
 2. `converse` prepares the record, records eligible player patterns and applies the frequency gate before asking the model. It sends the selected focus, grade and recent openings in the request.
 3. In [app-worker.js](app-worker.js), `prepareInput` builds the evidence and calls `styleCoachingMessages`.
-4. `generate` streams complete sentences with their evidence schema and IDs, retaining the bounded loop recovery below. Live thought checks are reported as separate check events, never as spoken coaching.
+4. `generate` streams complete sentences with their evidence schema and IDs, retaining the bounded loop recovery below. Live thought checks are reported as separate check events, never as spoken coaching. When the server supports raw completions and Inkling is reading the English board, `factGenerate` runs instead. It fills the thinking block with the fact thought from [fact-thought.js](fact-thought.js) and lets the model write only the answer. Older servers drop back to `generate`.
 5. `streamGroundedSentence` runs `screenCoachReply` before presentation and speech. `finishGroundedChat` uses the same gate, keeps citations and full reply checks, and only queues the unspoken remainder. Raw model output remains separate from the filtered advice.
 
 ## What changed and how much
@@ -399,6 +399,148 @@ These were tried on the same 40 events with the same seeds, so they're worth kno
 | Earlier | A prompt line asking for no colon lead-ins | Not enough on its own. That's why `dropAnnouncedLabels` in [formatting.js](formatting.js) exists as a filter. |
 
 The lesson is that small models follow "do this" much better than "don't say that". Fixing variety and verdicts will probably take code that decides things before the model talks, not longer prompts.
+
+## The key point study
+
+To check that lesson, 20 hard positions went through the real app path with Stockfish 8 at depth 14 and the shipped Inkling model. The set had traps like the Fried Liver, Legal's mate, Noah's Ark, Petrov's Nc6+, the Elephant gambit and a Greek gift that doesn't work, plus Lucena, opposition, an isolated pawn and a few quiet moves. Each reply was graded by hand as correct and actually useful.
+
+| Try | What it was | Good out of 20 |
+|---|---|---|
+| base | The old automatic comment with a vague focus like "what the move sets up" | about 7 |
+| key | Code picks the one fact to make, like "Nc6 allows Bxf7+, Kxf7 Ng5+", and the model only says it | about 16 |
+| lean | key, minus the piece table | about 16 |
+| terse | A shorter, stricter prompt rewrite | about 13, with new made up claims |
+
+The refutation was almost always sitting in the evidence already. A vague focus and a long table just let the model drift into "pressure is real" talk. So `commentKeyPoint` in [coach-style.js](coach-style.js) now picks the point from the evidence lines and `eventInstruction` hands it over as "The point to make". Hidden moves only ever get a hint. The piece table stays because typed questions still lean on it.
+
+Two cleanups came out of reading those replies. Any short "the pin feels pretty serious" or "that fork is no joke" ending goes, not just the pressure wording. A closing nudge with nothing on the board in it, like "Keep the pressure on." or ", so stay alert.", also goes after a concrete point, which is `dropVagueAdvice`.
+
+Still a bit weak are pure endgame ideas like opposition, and "X is the move" shows up a lot.
+
+The same 20 positions with the key setup also went through the optional Gemma 4 12B model. It scored about 14. It named the right move almost every time and sounded plainer, but it made up a queen loss in the Elephant line, muddled the Greek gift and missed what h6 was for. That's why Inkling stays the default.
+
+## The real games study
+
+Twenty hand picked positions flatter the coach, so the next round used 400 automatic comments from real arena games, both "your move" and "after you played" events. A dev slice of 120 was graded strictly by hand. Good means correct and useful. A made up reason, a wrong claim, a fluff tail, a leaked prompt label or a broken fragment all count as bad.
+
+| Round | Good out of 120 |
+|---|---|
+| Baseline | about 77 (64%) |
+| Mid-trade guard, `[M]` mechanism text, missed-move point, wider fluff filter | about 74 (62%) |
+| Swap-off landing note, verdict and hedge repairs, firmer prompt, back reference drop | about 78 (65%) |
+
+What changed along the way:
+
+- `landingNote` swaps off the whole exchange on the landing square (`exchangeNet`) instead of guessing. It says "wins X and keeps it", "trades for X" or "after Qd3 the pawn on e4 can take the queen". When the engine plays into a losing swap there is a tactic behind it, so the note only says who can take back and never calls it a loss. Pawn and king moves get no note, since a pawn offered on purpose read to the model like a blunder.
+- Cutting an unasked verdict like "leaves you better" now takes the whole predicate with it, and a stranded "if their queen takes back" goes too. So "It wins a pawn and if their queen takes back, Nxe5 still leaves you ahead." becomes "It wins a pawn."
+- Severity hedges like "Small slip, not a blunder, since the bishop pins the knight." keep the reason and drop the hedge.
+- When a filter drops the opening sentence, a follow-up like "Watch for that, and don't get greedy." goes with it, since it has nothing left to point at.
+- The quiet move hint no longer says "call it a quiet move", because the model kept reading it back as "Quiet move:". The position prompt only asks "why" when there is no checked point to give.
+- In the live board teaching, only "White's queen" style mentions that match exactly one piece get highlighted. A bare "queen" stays plain text, because guessing picked the wrong piece too often.
+
+### All 400, graded by hand
+
+After that every one of the 400 comments got read and graded, not just the dev slice. Then each bad one got a pattern name so fixes could go after the shared cause instead of one wording.
+
+| Round | Good out of 400 |
+|---|---|
+| First full pass | 275 (69%) |
+| First fixes, fresh run | 265 (66%) |
+| Fixes below, fresh run | 328 (82%) |
+| Filters below, replayed over that run's raw replies | 362 (90.5%) |
+
+The second run fixed a lot of the first run's misses but also wandered into new ones, since the model never says the same thing twice. That's why every later round was graded on all 400 again. The last row replays the exact raw replies from the 328 run through the newer filters with `--repolish`, so it measures the filters alone. Every reply the filters changed was read again, the ones that were good before too, to catch anything they broke.
+
+The bad answers from the 82% run sorted like this:
+
+| Pattern | Count | Example |
+|---|---|---|
+| Made up tail | 27 | "and the c2 pawn is still sitting there loose" |
+| Muddled | 13 | "keeps some material, even if the line gives up 3 points" |
+| Fluff | 11 | "keeps your pawn structure ready to breathe" |
+| Wrong geometry | 9 | "g6 kicks the bishop off h6" |
+| Prompt or engine leak | 6 | "and it's the engine's top line", "ending in checkmate by White" |
+| Cut too far | 4 | "Push d4 now." |
+| Made up reason for a quiet move | 2 | "a5, opening the a-file for the rook" |
+
+What fixed them, all checked against the board or the key point, never against a fixed wording:
+
+- `dropUnnamedPoints` cuts a clause that brings in a piece move, a square or a file the key point never stands on. The key point's ground is the squares it names, where its moves and lines start and land, and the move just played. "The rook on the b-file" is fine when a key square is on that file. "Opens the d-file" is only fine when a key move really steps off it. "Opening the a1 rook's line" is never in a key point, so it goes too.
+- When the made up part opens a sentence, a whole clause after it can still be said, like "..., so you can play d4 and hit e5." It is dropped instead if it points back at what went, like "take it with Rxb5" or "out of that attack". If nothing true is left, the key point is said instead.
+- Read out lines go whole, including "and the line runs 32.Rd3+ Bd7 into mate", two numbered moves, and glued ones like "...Rab8...c4...Rc1".
+- "And it's the engine's top choice" goes. The key point no longer ends a mate with "ending in checkmate by White", and it skips "the trade comes out even" when the whole line wins material.
+- A made up "don't just sit there" or "don't get fancy" goes like the other needless cautions.
+
+What's still left is mostly the model reading the board wrong. It sees the wrong side's pawn, a pin that isn't there or a queen trade that doesn't happen, with no square or move to check it against. A bigger or less squeezed model is still the next real lever for those.
+
+### A fact thought before each automatic comment
+
+Automatic comments run with thinking off, so the model used to go straight from the prompt to the answer and read the board on its own. Now `factThought` in [fact-thought.js](fact-thought.js) writes a short first-person thought into the thinking block, and the model only writes the answer after it. Every line in it is checked on the real board and said from the player's side, "your" and "their":
+
+- Who is being coached, so "your" and "their" never flip.
+- Each move the key point names, read on the board it belongs to. "Nxf6 is their knight on d7 going to f6, taking your queen on f6." Castling says where the king lands.
+- Each other square it names, and who attacks and defends every piece on those squares.
+- Real pins, or "Nothing is pinned."
+- "Both queens are already off the board" or "Neither queen can take the other right now" when that's true.
+- What is attacked and short of cover, or "Nothing is hanging right now."
+- The key point without its engine line, since those moves can't be checked on this board.
+
+It was tested on 160 fresh positions from 40 real Lichess games, same seeds, every answer read by hand next to the board:
+
+| Run | Bad out of 119 | Good | Average words |
+|---|---|---|---|
+| No thought | 12 | 89.9% | 24.6 |
+| First fact thought | 8 | 93.3% | 23.7 |
+| Fact thought as shipped | 5 | 95.8% | 25.5 |
+
+Board misreads went from about 9 to 2, and the answers didn't get shorter or blander, so the gain is real reading and not just saying less. What's left is one made up tail, one queen line read wrong, one knight sent to the wrong square, one muddled "the pawn lost there" and one answer cut mid-sentence. The thought only goes in for automatic comments on the English board with no custom prompt, and the stock opener retry still works on top of it.
+
+### Typed questions get a fact thought too
+
+Typed questions used to take a different road. With effort on auto they think, and the live checks step in mid-thought, but the thought itself started empty, so the model read the board on its own before any check fired. Now `questionThought` in [fact-thought.js](fact-thought.js) seeds that thought with the same rule-checked lines, plus a few made for questions:
+
+- The last move, read off the real boards, like "The last move was their ...Qc8, their queen from g8 to c8."
+- A move the question names that already stands on the board reads as the move just made, so "why is a4 good?" is about the pawn that just went there.
+- What Pena already said at this position, and a nudge to answer the new question head-on instead of saying the old point again.
+- The question itself goes last, so it's the freshest thing in mind.
+
+The seed is private. It's never shown and the live checks never treat it as the model's own claim. Typed questions on effort none get it too, through the same thinking block automatic comments use.
+
+When a board comes in mid-game with no moves before it, "why was this move brilliant?" can't be answered honestly, since nobody knows which move it was. The model kept naming a move of its own there, so that answer now starts with a fixed line from `unseenMoveLead`: it says it can't see the move, asks for it, and the model carries on with a short read of the board as it stands. Once the next move comes in, the history is there and this goes away.
+
+One more screen: a sentence that only says part of an earlier sentence in the same reply again gets dropped. And a piece you "lose" or "win" in a line has to be standing on that square now, unless a named move brings it there, so "after Nxe2+ you lose the bishop on a1" goes when a1 holds a rook.
+
+Tested on 25 real Lichess games with 56 typed questions: follow-ups after a comment, chains of three questions, and boards loaded mid-game with and without a move before them. Every answer was read next to the board:
+
+| Run | Good |
+|---|---|
+| Before | about 82% |
+| Question thought | about 86% |
+| Plus the fixed lead and the lose-or-win screen | about 93% |
+
+All five "why was this move brilliant?" questions on a board with no history now say so honestly instead of inventing a move. Bare "why?" follow-ups give the reason instead of the same claim again. What's left is one tactic that isn't there, one "you lose the exchange" in an even rook trade, and one follow-up that says its earlier answer again almost word for word.
+
+Those three got their own small fixes, all in plain code:
+
+- A fork claim needs a piece that really hits both targets, on this board or after a move the sentence names. Sentences that just talk about forks in general are left alone.
+- "You lose the exchange" needs a rook that can actually be traded for a minor piece. "Up" or "down the exchange" has to match the rook and minor counts.
+- A follow-up whose first sentence mostly says the last reply again is quietly asked once more, without thinking, before anything shows. If you ask Pena to repeat or sum up, it's allowed to.
+
+A quick check on the real model with 16 follow-ups ("why?" and "what else should I watch out for?") had every answer pick up the new question. The quiet retry fired three times and each retry came back fresh. The full 56-question study hasn't been run again yet.
+
+### Fixing a sentence instead of deleting it
+
+Before, a sentence that got the board wrong was just cut from the finished answer. That kept things honest, but sometimes the cut sentence was the whole point and the answer came out thin. Now answers are checked one sentence at a time while they're written, before anything shows. When a sentence says a piece is pinned, hanging or loose and the board disagrees, Pena drops just that sentence and writes it again. The thinking above it gets a short note with the real facts for those squares. It's the same idea for live thinking. A wrong "their knight is pinned" in the thinking gets the board facts right there, so the answer never builds on it. Each answer gets up to two rewrites. After that a wrong sentence is just held back, like before. The code is in [answer-patch.js](answer-patch.js), and `SentenceGate` lives in [thought-injection.js](thought-injection.js).
+
+The checks also read a few more ways of saying things now, like "the bishop on c4, which is pinned" and "your knight is also a bit loose". Where a piece stands gets checked when it's said with a verb too ("the queen is on a7", "she sits on a7"). "She" means the queen named earlier, and "he" or "it" means the last piece named, in the same sentence or the one before. The correction note then says where those pieces really are.
+
+These checks only know the claim shapes they've been taught: where a piece stands, pins, hanging or loose pieces, forks and the exchange. Something said in a way they don't read, or a claim of another kind, can still slip through. So it's a big cut in board mistakes, not a promise of none.
+
+### Real ideas from the best line
+
+Typed questions now get a few plain lines on what the engine's best line is for, worked out from the boards in [line-ideas.js](line-ideas.js). Things like "it piles up on their pawn on f7, now attacked more times than it is defended" or "their best answer is ...d5, which hits your pawn on e4 and your bishop on c4". You can already see the engine lines, so these are the why behind them and not moves to read out. Anything the last answer already covered is left out, so follow-ups find something new to say. A mating move just says it mates. When Pena can't tell which move you mean, the ideas stay out, so the engine's top move never gets passed off as your move.
+
+A quick run on the real model with 24 answers over 8 positions rewrote 3 sentences. No rewrite copied the wrong claim back, and the ideas showed up as reasons ("h3 kicks their bishop off g4, where it was pinning your f3 knight") instead of move lists. One wrong square, "she sits on a7", got through in that run because the checks didn't follow "she" back to the queen. That case is caught now.
 
 ## How to experiment
 

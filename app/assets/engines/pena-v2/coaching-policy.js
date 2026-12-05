@@ -4,6 +4,7 @@ import { markdownPlain } from './formatting.js';
 import { Chess, SQUARES } from '../libraries/chessjs/chess.js';
 import { withTurn } from './factsheet.js';
 import { wrongMoveClaim } from './move-claims.js';
+import { wrongPieceClaim } from './piece-claims.js';
 
 export const coachingPolicy = 'Explain the purpose behind an idea, its tradeoffs and possible counterplay in natural language rather than listing evidence. '
     + 'Use chess knowledge to reason from the position, but distinguish inference from verified board facts and avoid claiming uncertain outcomes as certain. '
@@ -230,7 +231,9 @@ const pieceTypes = { pawn: 'p', knight: 'n', bishop: 'b', rook: 'r', queen: 'q',
 const squareList = String.raw`[a-h][1-8](?:(?:\s*,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+)[a-h][1-8](?![a-z0-9-]))*`;
 const ownerWord = String.raw`a|an|any|the|your|my|our|their|(?:the\s+)?opponent's|white's|black's|white|black`;
 const adjective = String.raw`(?:own|other|light-squared|dark-squared|remaining|last|lone|extra|passed|isolated|doubled|backward|loose|undefended|unprotected|pinned|trapped|bad|good|active|passive|hanging|advanced|central|queenside|kingside|[a-h]-)`;
-const placementPattern = new RegExp(String.raw`\b(?:(${ownerWord})\s+)?(?:${adjective}\s*)*(pawn|knight|bishop|rook|queen|king)(s)?\s+(?:on|at|(?:still|sitting|standing|sat)\s+on)\s+(${squareList})`
+// "the queen on a7", "the queen is on a7", "the queen still sits on a7".
+const placementVerb = String.raw`(?:(?:is|are|'s|sits|sit|stands|stand|sitting|standing|sat|still|now|already)\s+)*(?:on|at)`;
+const placementPattern = new RegExp(String.raw`\b(?:(${ownerWord})\s+)?(?:${adjective}\s*)*(pawn|knight|bishop|rook|queen|king)(s)?\s+${placementVerb}\s+(${squareList})`
     + String.raw`|\b(?:(${ownerWord})\s+)?([a-h][1-8])[- ](pawn|knight|bishop|rook|queen|king)\b`, 'gi');
 // A placement after these words is about a later or imagined board, not the one on screen.
 const elsewhere = /\b(?:if|after|once|when|whenever|following|would|imagine|suppose|instead|then|later|eventually|next|push\w*|playing|plays?|moving)\b|\b(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|O-O)|\.\.\.\s*[a-h][1-8]/i;
@@ -238,6 +241,7 @@ const wishes = /\b(?:put|puts|putting|bring|brings|bringing|get|gets|getting|pla
 const denied = /\b(?:no|not|never|isn't|aren't|wasn't|nor)\s+(?:\w+\s+){0,2}$/i;
 const hypothetical = /^\s*(?:would|will|could|might|break|breaks|push|lever)\b/i;
 const past = /\b(?:was|were|had|used to|moved|left|went|came|gone|captured|took|taken|traded|lost|missing|played|started|began|hung|picked|opened|just|no longer|anymore|on move \d+)\b/i;
+const atStake = /\b(?:lose|loses|losing|win|wins|winning|drop|drops|dropping)\s+(?:(?:the|your|their|a|and|then|also|both|too|queen|rook|bishop|knight|pawn|exchange),?\s+){0,6}$/i;
 
 function ownerColor(word, playerColor, inherited) {
     const owner = String(word || '').toLowerCase().replace(/\s+/g, ' ');
@@ -288,17 +292,55 @@ function misplaced(plain, boards, playerColor, imagined = new Set()) {
         if(color && !hypotheticalOwner && !historicalOwner && squares.some(at => {
             const piece = pieceAt(boards.now, at);
             return piece?.type === type && piece.color !== color && !imagined.has(type + at);
-        })) return true;
-        if(elsewhere.test(before)) continue;
+        })) return { placement: match[0], owner: word };
         const holds = board => squares.every(at => {
             const piece = pieceAt(board, at);
             return piece?.type === type && (!color || piece.color === color);
         });
-        if(holds(boards.now) || squares.every(at => imagined.has(type + at))) continue;
+        const moved = squares.every(at => imagined.has(type + at));
+        // A piece that gets lost or won has to be standing there already, even in a line about later moves.
+        if(atStake.test(before) && !holds(boards.now) && !moved) return true;
+        if(elsewhere.test(before)) continue;
+        if(holds(boards.now) || moved) continue;
         if(past.test(plain) && (!boards.before || holds(boards.before))) continue;
         return true;
     }
     return false;
+}
+
+const pieceMention = new RegExp(String.raw`\b(?:(your|my|our|their|(?:the\s+)?opponent's|white's|black's|white|black)\s+)?(?:${adjective}\s*)*(pawn|knight|bishop|rook|queen|king)\b`, 'gi');
+const pronounPlacement = new RegExp(String.raw`\b(she|he|it)('s\s+|\s+)(?=${placementVerb}\s+[a-h][1-8]\b)`, 'gi');
+
+/** "She sits on a7" read as the piece it points back to, so placement checks can judge it. Only for checking, never shown. */
+export function namePronouns(sentence, earlier = []) {
+    return String(sentence).replace(pronounPlacement, (whole, pronoun, gap, offset) => {
+        const so = String(sentence).slice(0, offset);
+        // In chess talk "she" is the queen, named anywhere before. "He" and "it" point at the last piece in this or the previous sentence.
+        const she = /^she$/i.test(pronoun);
+        const mentions = [...`${she ? earlier.join(' ') : earlier.at(-1) || ''} ${so}`.matchAll(pieceMention)];
+        const found = she ? mentions.filter(match => /queen/i.test(match[2])).at(-1) : mentions.at(-1);
+        if(!found && !she) return whole;
+        const name = `${found?.[1] || 'the'} ${found ? found[2].toLowerCase() : 'queen'}${gap.startsWith("'") ? ' is' : ''} `;
+        return /^[A-Z]/.test(pronoun) ? name[0].toUpperCase() + name.slice(1) : name;
+    });
+}
+
+const swappedOwners = { your: 'their', my: 'their', our: 'their', their: 'your', "white's": "Black's", "black's": "White's", white: 'Black', black: 'White' };
+const sideWords = { your: /\b(?:you|your|yours|yourself)\b/gi, their: /\b(?:they|their|theirs|them)\b/gi };
+// Only a piece under attack keeps its meaning when the owner flips. "Hangs your rook" turns into a different claim.
+const attackLead = /\b(?:eyes|eyeing|hits|hitting|attacks|attacking|targets|targeting|pressures|pressuring|threatens|threatening|x-rays|watches|watching|(?:looks|looking|aims|aiming) at)\s+$/i;
+
+// "Bg7 eyes your knight on d4" when that knight is the opponent's: one owner word slipped, so swap it
+// when nothing else in the sentence speaks to the same side.
+function repairedOwner(sentence, { placement, owner }) {
+    const key = owner.toLowerCase().replace(/\s+/g, ' ');
+    const swapped = swappedOwners[key];
+    const at = sentence.indexOf(placement);
+    if(!swapped || at < 0 || !attackLead.test(sentence.slice(0, at))) return null;
+    const side = /^(?:your|my|our)$/.test(key) ? 'your' : key === 'their' ? 'their' : null;
+    if(side && (sentence.match(sideWords[side]) || []).length > 1) return null;
+    const word = /^[A-Z]/.test(owner) ? swapped[0].toUpperCase() + swapped.slice(1) : swapped;
+    return sentence.replace(placement, placement.replace(owner, word));
 }
 
 export function dropMisplacedPieces(text, { fen = '', beforeFen = '', playerColor = '', question = '' } = {}) {
@@ -306,13 +348,25 @@ export function dropMisplacedPieces(text, { fen = '', beforeFen = '', playerColo
     try { now = new Chess(fen); } catch { return { text, removed: [] }; }
     try { if(beforeFen) before = new Chess(beforeFen); } catch {}
     const removed = [];
+    let repaired = false;
     const imagined = imaginedPlacements(question, text);
-    const kept = sourceSentences(text).filter(({ text: sentence }) => {
-        if(!misplaced(markdownPlain(sentence), { now, before }, playerColor, imagined)) return true;
+    const boards = { now, before };
+    const earlier = [];
+    const kept = sourceSentences(text).map(({ text: sentence }) => {
+        const plain = markdownPlain(sentence);
+        const read = namePronouns(plain, earlier);
+        earlier.push(plain);
+        const wrong = misplaced(read, boards, playerColor, imagined);
+        if(!wrong) return sentence;
+        const fixed = wrong.owner && read === plain && repairedOwner(sentence, wrong);
+        if(fixed && !misplaced(markdownPlain(fixed), boards, playerColor, imagined)) {
+            repaired = true;
+            return fixed;
+        }
         removed.push(sentence);
-        return false;
-    }).map(({ text: sentence }) => sentence);
-    return { text: removed.length ? kept.join(' ') : text, removed };
+        return null;
+    }).filter(sentence => sentence !== null);
+    return { text: removed.length || repaired ? kept.join(' ') : text, removed };
 }
 
 const wordsOf = sentence => markdownPlain(sentence).toLowerCase().replace(/\[[^\]\n]*\]/g, ' ').match(/[a-z0-9]+/g) || [];
@@ -321,28 +375,28 @@ const wordsOf = sentence => markdownPlain(sentence).toLowerCase().replace(/\[[^\
 export function dropRepeatedSentences(text, earlier = []) {
     const old = earlier.flatMap(reply => sourceSentences(String(reply || '')).map(({ text: sentence }) => wordsOf(sentence)))
         .filter(words => words.length >= 5);
-    if(!old.length) return { text, removed: [] };
     const squares = words => words.filter(word => /^[a-h][1-8]$/.test(word)).sort().join(' ');
-    const copied = words => words.length >= 5 && old.some(previous => {
-        // Same wording about different squares is news, like a fresh check from another piece.
-        if(squares(words) !== squares(previous)) return false;
-        const seen = new Set(previous);
-        const shared = words.filter(word => seen.has(word)).length;
-        return shared / Math.max(words.length, previous.length) >= 0.85;
-    });
-    const removed = [];
-    const kept = sourceSentences(text).filter(({ text: sentence }) => {
-        if(!copied(wordsOf(sentence))) return true;
-        removed.push(sentence);
-        return false;
-    }).map(({ text: sentence }) => sentence);
+    const shared = (words, previous) => { const seen = new Set(previous); return words.filter(word => seen.has(word)).length; };
+    // Same wording about different squares is news, like a fresh check from another piece.
+    const copied = words => words.length >= 5 && old.some(previous => squares(words) === squares(previous)
+        && shared(words, previous) / Math.max(words.length, previous.length) >= 0.85);
+    // Within one reply, a sentence that only says part of an earlier one again adds nothing.
+    const said = [];
+    const echoed = words => words.length >= 5 && said.some(previous => shared(words, previous) / words.length >= 0.9);
+    const removed = [], kept = [];
+    for(const { text: sentence } of sourceSentences(text)) {
+        const words = wordsOf(sentence);
+        if(copied(words) || echoed(words)) { removed.push(sentence); continue; }
+        kept.push(sentence);
+        said.push(words);
+    }
     return { text: removed.length ? kept.join(' ') : text, removed };
 }
 
 const side = String.raw`(?:white|black|you|you're|your opponent|your side|the opponent|he|she|they|we|it|things|the position|this position|this|that|the game)`;
 const degree = String.raw`(?:(?:a\s+)?(?:bit|little|lot|touch)\s+|slightly\s+|clearly\s+|much\s+|way\s+|far\s+|still\s+|now\s+|just\s+|probably\s+|definitely\s+|already\s+|comfortably\s+|completely\s+|totally\s+|only\s+|objectively\s+|technically\s+)*`;
 const verdicts = [
-    new RegExp(String.raw`(?<!\b(?:does|do|did|doing|handles?|handled|makes?|made|plays?|played|puts?|says?|said|times?|timed)\s)\b${side}\s*(?:is|are|'s|'re|stands?|looks?|seems?|feels?|remains?|stays?)?\s+${degree}(?:better|worse|winning|losing|ahead|behind|on top|in control|for choice|in the driver's seat|in great shape|in trouble|lost|won|fine|okay|ok|comfortable|level|equal|even|balanced)\b(?!\s+(?:at|for\s+(?:the|a|an|\w+ing)|to|on|in\s+(?:development|space|the cent(?:er|re)|material|time|the race)|of|by\s+(?:a|an|one|two)\s+(?:pawn|piece|tempo|move)|a|an|the|your|his|her|their|its|that|this|material|time|tempo|tempi|development|space|placed|off|square|squares|bishop|knight|rook|queen|pawn|pawns|piece|pieces|move|moves|exchange|trade)\b)`, 'i'),
+    new RegExp(String.raw`(?<!\b(?:does|do|did|doing|handles?|handled|makes?|made|plays?|played|puts?|says?|said|times?|timed)\s)\b${side}\s*(?:is|are|'s|'re|stands?|looks?|seems?|feels?|remains?|stays?)?\s+${degree}(?:better|worse|winning|losing|ahead|behind|on top|in control|for choice|in the driver's seat|in great shape|in trouble|lost|won|fine|okay|ok|comfortable|level|equal|even|balanced)\b(?!['\u2019]|\s+(?:at|for\s+(?:the|a|an|\w+ing)|to|on|in\s+(?:development|space|the cent(?:er|re)|material|time|the race)|of|by\s+(?:a|an|one|two)\s+(?:pawn|piece|tempo|move)|a|an|the|your|his|her|their|its|that|this|material|time|tempo|tempi|development|space|placed|off|square|squares|bishop|knight|rook|queen|pawn|pawns|piece|pieces|move|moves|exchange|trade)\b)`, 'i'),
     new RegExp(String.raw`\b${side}\s+(?:has|have|holds?|keeps?|got|gets?)\s+(?:a|an|the)\s+${degree}(?:small\s+|slight\s+|big\s+|clear\s+|real\s+|nice\s+|comfortable\s+|decisive\s+|winning\s+)*(?:edge|advantage|upper hand|plus|lead)\b`, 'i'),
     /\b(?:about|roughly|basically|pretty much|dead|more or less|close to|near|totally|completely|fairly|kind of)\s+(?:equal|level|even|balanced)\b/i,
     /\b(?:eval|evaluation|engine score)\b/i,
@@ -358,8 +412,11 @@ const clauseBody = String.raw`(?:though|but|although|while|and|so|with|in|keep(?
 const markers = String.raw`(?:\s|[\uE000-\uF8FF]|\[[^\]\n]*\])*`;
 // Only a verdict that ends the sentence, or sits between commas, comes out without breaking the grammar.
 const verdictClause = new RegExp(String.raw`(?:,\s*|\s+)${clauseBody}(?=${markers}(?:[.!?;]|$))|,\s*${clauseBody}(?=${markers},)`, 'gi');
+// "and Kb7 leaves you worse" loses its subject along with the verb, so that clause goes back to its comma.
+const predicateVerdict = /^\s+(?:keeps?|leaves?|retains?|reach(?:es)?|stays?|remains?|gives?)\b/i;
 const verdictLead = new RegExp(String.raw`^\s*(?:honestly,\s*)?(?:(?:white|black|you|it|the position|things)(?:'s|'re)?(?:\s+(?:is|are|stays?|remains?))?(?:\s+${filler})*\s+${outcome}|it's\s+(?:about|roughly)\s+(?:equal|level))(?:\s+(?:here|now|overall))?\s*,\s*(?:but|and|so)\s+`, 'i');
 const dangling = /\b(?:that|which|the|is|are|was|be|and|to|a|an|it|its|your|with|in|of|but|though|so|still|also|just|now|then|really|remains?|stays?|keeps?|looks?|seems?|feels?|you|we|they|he|she|white|black|leaves?|gives?|while|whereas|although)\s*$/i;
+const strandedCondition = /(?:,\s*|\s+(?:and|but|so)\s+)(?:if|when|once|unless|after|before|since|because)\b[^,]*$/i;
 
 // Who is winning is already on screen elsewhere, so Pena leaves verdicts out unless the player asks.
 // A verdict tacked onto real advice loses only its clause. A sentence that is nothing but a verdict goes.
@@ -383,7 +440,11 @@ export function dropUnaskedVerdicts(text, question = '') {
             body = body.replace(/[.!?]+[^.!?]*$/, '').replace(/[\s,;]+$/, '');
             if(/^[a-z]/.test(body) && !/^(?:[a-h]x?[a-h]?[1-8]|O-O)/.test(body)) body = body.charAt(0).toUpperCase() + body.slice(1);
             // "the position is still" lost its point, so the sentence ends at the last clause that still stands.
-            if(dangling.test(markdownPlain(body))) body = body.replace(/,\s*(?:(?:and|but|so|though|while)\s+)?[^,]*$/, '');
+            if([...sentence.matchAll(verdictClause)].some(match => predicateVerdict.test(match[0])))
+                body = body.includes(',') ? body.replace(/,\s*(?:(?:and|but|so|though|while)\s+)?[^,]*$/, '') : '';
+            else if(dangling.test(markdownPlain(body))) body = body.replace(/,\s*(?:(?:and|but|so|though|while)\s+)?[^,]*$/, '');
+            // "It wins a pawn and if their queen takes back" lost the main clause its condition was for.
+            body = body.replace(strandedCondition, '');
             // A lone move left after the last full stop, like "a4", lost the sentence it started.
             body = body.replace(/([.!?])\s+\S+$/, '$1');
             const words = markdownPlain(body).match(/[A-Za-z0-9]+/g) || [];
@@ -572,7 +633,7 @@ function inventedLastMove(plain, played) {
     }
     return false;
 }
-export function dropFalseGeometry(text, { fen = '', beforeFen = '', question = '' } = {}) {
+export function dropFalseGeometry(text, { fen = '', beforeFen = '', question = '', playerColor = '' } = {}) {
     let board;
     try { board = new Chess(fen); } catch { return { text, removed: [] }; }
     const removed = [];
@@ -582,7 +643,7 @@ export function dropFalseGeometry(text, { fen = '', beforeFen = '', question = '
     const kept = sourceSentences(text).filter(({ text: sentence }) => {
         const plain = markdownPlain(sentence);
         const wrong = falseGeometry(plain, board, fen, context, imagined) || inventedLastMove(plain, played)
-            || wrongMoveClaim(plain, { rootFen: fen, context });
+            || wrongMoveClaim(plain, { rootFen: fen, context }) || wrongPieceClaim(plain, { fen, playerColor });
         context += plain + ' ';
         if(!wrong) return true;
         removed.push(sentence);

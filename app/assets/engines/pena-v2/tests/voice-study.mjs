@@ -206,7 +206,7 @@ export function finishTurn(state, event, turn, answer) {
     if(turn.patternComment && answer.includes(turn.patternComment)) state.patterns.markMentioned(state.gameIndex);
 }
 
-async function engineAdapter() {
+export async function engineAdapter() {
     // Stockfish 8 runs in Node once it is loaded as CommonJS.
     const copy = new URL('sf8.cjs', directory);
     if(!existsSync(copy)) copyFileSync(new URL('../../stockfish-8/stockfish-8.js', import.meta.url), copy);
@@ -284,32 +284,39 @@ async function prepare(positionsPath, ...options) {
     engine.quit();
 }
 
-// The messages the worker sends for an automatic comment, from the shared source through the English board.
-export async function buildMessages(event, { hideMoves, conversation = [], focus, recent = [], patternComment = '', avoid = [] }) {
+// The messages the worker sends for an automatic comment, from the shared source through the English board,
+// and the key point the reply checks fall back to.
+export async function buildStudyInput(event, { hideMoves, conversation = [], focus, recent = [], patternComment = '', avoid = [], inkling = true }) {
     const { fen, history, playerColor, question, record } = event;
     const { args: source } = await compileAppCoachingSource({ schema: 'pena-live-notes-source/1', fen, history, record, playerColor, question,
         conversation: conversation.slice(-conversationLimit) });
     const compact = compactCoachingInput(source);
     const input = { ...compact, messages: packGroundedMessages(compact.messages, question) };
-    const english = englishCoachingInput(input, { history, playerColor, inkling: true });
-    const messages = style.styleCoachingMessages(english.messages, { style: process.env.PENA_STUDY_STYLE, english: true, automatic: true,
-        question, hideMoves, moveRequested: false, fen, previousFen: history.at(-1) || '',
-        moveGrade: record.last?.label || '', focus: focus || style.chooseCommentFocus(record, -1, { playerColor }).focus,
+    const english = englishCoachingInput(input, { history, playerColor, inkling });
+    const context = { style: process.env.PENA_STUDY_STYLE, english: true, automatic: true, question, hideMoves, fen,
+        previousFen: history.at(-1) || '', earlierFen: history.at(-2) || '', moveGrade: record.last?.label || '' };
+    const keyPoint = style.coachingKeyPoint(english.messages, context);
+    const messages = style.styleCoachingMessages(english.messages, { ...context, moveRequested: false,
+        focus: focus || style.chooseCommentFocus(record, -1, { playerColor }).focus,
         recent, avoid, pattern: patternComment ? style.patternPresentationNote : '' });
     const system = style.coachStyle(process.env.PENA_STUDY_STYLE).system;
-    if(!candidateSystem || !system) return messages;
-    return messages.map((message, index) => index === 0 ? { ...message, content: message.content.replace(system, () => candidateSystem) } : message);
+    if(!candidateSystem || !system) return { messages, keyPoint };
+    return { messages: messages.map((message, index) => index === 0 ? { ...message, content: message.content.replace(system, () => candidateSystem) } : message), keyPoint };
+}
+
+export async function buildMessages(event, options) {
+    return (await buildStudyInput(event, options)).messages;
 }
 
 // What the player finally hears, in the order service.js applies its checks.
-export function polish(raw, event, { hideMoves, previous = [], recent = [], patternComment = '' }) {
+export function polish(raw, event, { hideMoves, previous = [], recent = [], patternComment = '', keyPoint = '' }) {
     const cut = raw.search(chatMarkup);
     let text = cleanEvidenceTalk(cut >= 0 ? raw.slice(0, cut) : raw).replace(/\s*—\s*/g, ', ').replace(/(^|[.!?])\s*,\s*/g, '$1 ')
         .replace(/,\s*([.!?;:]|$)/g, '$1').replace(/ {2,}/g, ' ').trim();
     text = presentComparisonAnswer(text).replace(/\[([^\]\n]+)\]\([^\s)]+\)/g, '$1').replace(/[ \t]*\[([^\]\n]+)\]/g, '');
     text = style.screenCoachReply(text, { fen: event.fen, beforeFen: event.beforeFen || event.history.at(-1),
         playerColor: event.playerColor, question: '', playedSan: event.playedSan, hideMoves,
-        style: process.env.PENA_STUDY_STYLE, event: true, previous, recent, patternComment,
+        style: process.env.PENA_STUDY_STYLE, event: true, previous, recent, patternComment, keyPoint: hideMoves ? '' : keyPoint,
         moveGrade: event.record?.last?.label || '',
         urgent: style.shouldSpeakAutomatic(event.record, 'quiet', { playerColor: event.playerColor }) }).text;
     return formatting.markdownPlain(text).trim();
@@ -412,7 +419,7 @@ async function run(label, ...options) {
     // Both modes persist an ordered prefix; game mode additionally carries state across turns.
     for(const [index, event] of events.entries()) {
         const turn = game ? planTurn(state, event, chattiness) : { speak: true };
-        const messages = turn.speak ? await buildMessages(event, { hideMoves, ...turn }) : [];
+        const { messages, keyPoint } = turn.speak ? await buildStudyInput(event, { hideMoves, ...turn }) : { messages: [], keyPoint: '' };
         if(index < saved.length) {
             if(saved[index].promptHash !== sha(messages) || saved[index].requested !== turn.speak)
                 throw new Error(`Resume conversation/state mismatch at ${event.id}; use a fresh label.`);
@@ -429,7 +436,7 @@ async function run(label, ...options) {
                 const again = await ask(style.retryOpenerMessages(messages), seedFor(event.id) + candidate * 2000 + 2000, nativeModel.info);
                 result = { ...again, openerRetry: true, openerFirstRaw: result.raw, openerFirstTokens: result.tokens };
             }
-            const answer = result.failed ? '' : polish(result.raw, event, { hideMoves, previous: game ? state.recent : [], recent: game ? state.recent : [], patternComment: turn.patternComment });
+            const answer = result.failed ? '' : polish(result.raw, event, { hideMoves, previous: game ? state.recent : [], recent: game ? state.recent : [], patternComment: turn.patternComment, keyPoint });
             candidates.push({ ...result, answer });
         }
         const selected = selectCandidate(candidates, game ? state.recent : [], { urgent: style.shouldSpeakAutomatic(event.record, 'quiet', { playerColor: event.playerColor }) });

@@ -23,13 +23,15 @@ import { CoachingChecks, checkedLine, moveMechanism } from '../coaching.js';
 import { answerChat } from '../chat-reply.js';
 import { assessChatReply } from '../chat-reply.js';
 import { chatSheet, citationSteps, chatPhrases, conceptVisuals } from '../conversation.js';
-import { moveArrowConfig } from '../../../js/misc/arrowStyle.js';
+import { computeArrowScale, moveArrowConfig } from '../../../js/misc/arrowStyle.js';
 import { moveMentions } from '../teacher.js';
 import { asksForMove, boardGroundingNotes, coachingPolicy, dropFalseGeometry, dropMisplacedPieces, dropRepeatedSentences, dropUnaskedVerdicts, hideMoveSuggestions } from '../coaching-policy.js';
 import { positionEvent } from '../chat.js';
 import { penaVoice, promptOverridesFrom, directVoiceRules } from '../prompt-overrides.js';
-import { chooseCommentFocus, dropClosingOffers, dropTurnStatements, eventInstruction, moveGradeKind, naturalCoachSystem,
-    polishCoaching, shouldSpeakAutomatic, styleCoachingMessages, screenCoachReply, limitVoiceRepetition, voicePhrases, leanedPhrases } from '../coach-style.js';
+import { chooseCommentFocus, commentKeyPoint, dropClosingOffers, dropTurnStatements, dropVagueAdvice, eventInstruction, landingNote, moveGradeKind, naturalCoachSystem,
+    polishCoaching, shouldSpeakAutomatic, styleCoachingMessages, screenCoachReply, limitVoiceRepetition, voicePhrases, leanedPhrases, spokenKeyPoint,
+    asksToRepeat, repeatsEarlier } from '../coach-style.js';
+import { formatFactLine, readFactLines } from '../factsheet.js';
 
 const start = new Chess().fen();
 function settle() { return new Promise(resolve => setImmediate(resolve)); }
@@ -307,6 +309,12 @@ test('a sentence naming a piece on a square it already left is dropped', () => {
     assert.equal(dropMisplacedPieces(asked, { ...start, question: 'What happens if I play Qd5?' }).text, asked);
     assert.equal(dropMisplacedPieces(asked, start).text, '');
     assert.equal(dropMisplacedPieces('Your queen on c3 is loose.', { ...start, question: 'What happens if I play Qd5?' }).text, '');
+    // A piece you lose in a line has to stand there now, unless a named move brings it.
+    const lost = { fen: 'r1br2k1/pp2qpb1/2p3pp/P3p3/1PN5/2nn1NP1/B3QP1P/R1B2RK1 w - - 0 1', playerColor: 'w' };
+    assert.equal(dropMisplacedPieces('After Nxe2+ you lose the queen and then the bishop on a1.', lost).text, '');
+    assert.equal(dropMisplacedPieces('After Nxe2+ you lose the queen and then the bishop on c1.', lost).text,
+        'After Nxe2+ you lose the queen and then the bishop on c1.');
+    assert.equal(dropMisplacedPieces('After Be3 Nxe3 you lose the bishop on e3.', lost).text, 'After Be3 Nxe3 you lose the bishop on e3.');
 });
 
 test('a sentence whose guard, line or pin claim misreads the board is dropped', () => {
@@ -337,6 +345,8 @@ test('a sentence copied from a reply at an older position is dropped', () => {
     assert.equal(dropRepeatedSentences(fresh, earlier).text, fresh);
     const newCheck = 'You\'re in check from the queen on f2, so the move has to deal with that.';
     assert.equal(dropRepeatedSentences(newCheck, ['You\'re in check from the bishop on c3, so the move has to deal with that.']).text, newCheck);
+    const echo = 'If Black ignores it, White can take f7 or h7 and the knight is doing real work. If Black ignores it, White can take f7 or h7.';
+    assert.equal(dropRepeatedSentences(echo).text, 'If Black ignores it, White can take f7 or h7 and the knight is doing real work.');
 });
 
 test('hypothetical knight claims keep their exact geometry and target identities', () => {
@@ -505,7 +515,10 @@ test('attention framing becomes a direct action without changing its target or c
             'Their knight on e6 is hitting your queen, bishop and g7 pawn at once, so deal with it.'],
         ['It\u2019s the thing to deal with.', 'Deal with it.'],
         ["They're the things to watch.", 'Watch them.'],
-        ['The pressure is what you need to respond to.', 'Respond to the pressure.']
+        ['The pressure is what you need to respond to.', 'Respond to the pressure.'],
+        ['The pin on your knight is the pressure to deal with.', 'Deal with the pin on your knight.'],
+        ['The open h-file is the thing to watch for now.', 'Watch the open h-file for now.'],
+        ['The loose rook is the one thing to deal with right now.', 'Deal with the loose rook right now.']
     ]) {
         assert.equal(dropAnnouncedLabels(text).text, expected, text);
         assert.equal(dropAnnouncedLabels(expected).text, expected, 'The result stays stable through repeated screening');
@@ -514,7 +527,8 @@ test('attention framing becomes a direct action without changing its target or c
     for(const text of ['The king is not the thing to watch.', 'The king might be the thing to watch.',
         'If your king is the thing to watch, keep the rook nearby.',
         'The queen was the thing to watch.', 'The bishop is the piece to trade.',
-        'The pressure is what White should focus on.'])
+        'The pressure is what White should focus on.', 'The pressure there is real.',
+        'The bishop is the piece to trade for now.'])
         assert.equal(dropAnnouncedLabels(text).text, text, 'Keep uncertainty, conditions, history and the opponent\'s intentions');
 });
 
@@ -612,7 +626,9 @@ test('content-free summary endings drop out without removing consequences or rea
         [`${core}, so that\u2019s something to keep in mind.`, `${core}.`],
         [`${core}, so this is worth remembering.`, `${core}.`],
         [`${core}, so the pressure is real\uE000.`, `${core}\uE000.`],
-        [`${core}, so the pressure is real`, `${core}.`]
+        [`${core}, so the pressure is real`, `${core}.`],
+        [`${core}, so pressure there is real.`, `${core}.`],
+        [`${core}, so the attack is very real.`, `${core}.`]
     ]) {
         assert.equal(dropAnnouncedLabels(text).text, expected, text);
         assert.equal(dropAnnouncedLabels(expected).text, expected, 'The retained explanation stays stable');
@@ -623,6 +639,67 @@ test('content-free summary endings drop out without removing consequences or rea
         `${core}, so the threat is not real.`, 'The pressure is real.',
         'The bishop attacks f7, so White threatens mate.'])
         assert.equal(dropAnnouncedLabels(text).text, text, 'Keep concrete consequences, explanations, negation and standalone answers');
+});
+
+test('the key move note swaps off the exchange instead of guessing who comes out ahead', () => {
+    for(const [fen, san, expected] of [
+        ['4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1', 'exd5', 'exd5 wins the pawn on d5 for free, nothing can take back'],
+        ['4k3/8/2p5/3p4/2P1P3/8/8/4K3 w - - 0 1', 'exd5', 'exd5 wins the pawn on d5 and keeps it, the pawn on c4 guards d5'],
+        ['r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4', 'Bxc6', 'Bxc6 trades for the knight on c6, the pawn on b7 can take back'],
+        // An engine move that loses the plain swap has a tactic behind it, so the note does not call it a loss.
+        ['r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', 'Nxe5', 'Nxe5 takes the pawn on e5, the knight on c6 can take the knight back'],
+        ['4k3/8/8/8/4p3/8/8/3QK3 w - - 0 1', 'Qd3', 'after Qd3 the pawn on e4 can take the queen on d3, nothing guards it'],
+        ['4k3/8/8/8/4p3/8/8/3QK3 w - - 0 1', 'Qe2', ''],
+        [start, 'e4', '']
+    ]) assert.equal(landingNote(fen, san), expected, `${san} on ${fen}`);
+    // Taking back on the square the last move captured on is a trade, weighed against what was lost there.
+    const recapture = 'r2qkbnr/ppp2ppp/8/3p4/6b1/2N1Pn2/PPP1BPPP/R1BQK2R w KQkq - 0 7';
+    assert.equal(landingNote(recapture, 'Bxf3', { taken: { square: 'f3', type: 'n' } }), 'Bxf3 takes back the knight on f3, so the trade comes out even');
+    assert.equal(landingNote(recapture, 'Bxf3', { taken: { square: 'f3', type: 'r' } }),
+        'Bxf3 takes back the knight on f3, but that does not make up for the rook lost there');
+    assert.equal(landingNote(recapture, 'Bxf3', { taken: { square: 'f3', type: 'p' } }), 'Bxf3 takes back on f3 and comes out ahead in the trade');
+});
+
+test('cut verdicts and severity hedges leave whole sentences, and a back reference goes with what it pointed at', () => {
+    for(const [text, expected] of [
+        ['It wins a pawn and if their queen takes back, Nxe5 still leaves you ahead.', 'It wins a pawn.'],
+        ['The knight on f3 guards e5, leaving you better.', 'The knight on f3 guards e5.']
+    ]) assert.equal(dropUnaskedVerdicts(text, '').text, expected, text);
+    assert.equal(polishCoaching('Small slip, not a blunder, since the bishop on b5 now pins the knight.', { style: 'natural', event: true }).text,
+        'The bishop on b5 now pins the knight.');
+    const fen = '4k3/8/8/8/4p3/8/8/3QK3 w - - 0 1';
+    assert.equal(screenCoachReply('The rook on a1 hits h8. Watch for that, and keep the queen near the king.', { event: true, fen, style: 'natural' }).text, '',
+        'Nothing to point back at once the misplaced rook goes');
+    for(const text of ['That pawn on e4 has no guard. It can be taken.', 'It wins a pawn on e4.'])
+        assert.equal(screenCoachReply(text, { event: true, fen, style: 'natural' }).text, text, 'An opening reference keeps its sentence');
+    const wont = 'Be3 hits the queen, so they won\'t get the knight in.';
+    assert.equal(dropUnaskedVerdicts(wont, '').text, wont, '"won\'t" is not the verdict "won"');
+});
+
+test('"X is real" fluff and vague closing nudges drop out whatever their wording', () => {
+    for(const [text, expected] of [
+        ['Qh5 hits f7. The kingside threat is very real.', 'Qh5 hits f7.'],
+        ['Bb5 pins the knight to the king. That pin feels pretty serious.', 'Bb5 pins the knight to the king.'],
+        ['Nd5 forks c7 and e7, so the fork is no joke.', 'Nd5 forks c7 and e7.'],
+        ['Qh5 hits f7, but the threat is real too.', 'Qh5 hits f7.'],
+        ['Rxe6 opens the file. The Bc4+ idea is very real.', 'Rxe6 opens the file.']
+    ]) assert.equal(dropAnnouncedLabels(text).text, expected, text);
+    for(const text of ['Their attack on g7 is no joke.', 'The danger is real because Qxh7 is mate.', 'The pin is not real.'])
+        assert.equal(dropAnnouncedLabels(text).text, text, 'A square, a reason, negation or a lone sentence stays');
+    for(const [text, expected] of [
+        ['Bxf7+ wins a pawn and drags the king out. Keep the pressure on.', 'Bxf7+ wins a pawn and drags the king out.'],
+        ['Qd1 defends d4, so stay alert.', 'Qd1 defends d4.'],
+        ['Nf3 covers h4. Don\'t let them drift back in.', 'Nf3 covers h4.'],
+        // Telling them to slow down or skip other moves adds a plan the point never had, even with squares in it.
+        ['d5 hits e4 and opens the center, so don\'t waste time on slow development.', 'd5 hits e4 and opens the center.'],
+        ['Kc4 hits the bishop on c5. Don\'t waste time on f3 or Qf3, both worse.', 'Kc4 hits the bishop on c5.'],
+        ['Qxg7 takes the pawn. Don\'t just grab the knight on c3, that leaves g7 soft.', 'Qxg7 takes the pawn.']
+    ]) {
+        assert.equal(dropVagueAdvice(text).text, expected, text);
+        assert.equal(polishCoaching(text, { style: 'natural', event: true }).text, expected, 'Automatic comments lose the nudge');
+    }
+    for(const text of ['Keep the pressure on.', 'Re1 pins the knight. Watch for Bg5 next.', 'Don\'t rush Qe2.', 'Don\'t let Nd5 land, Rc1 covers c7.'])
+        assert.equal(dropVagueAdvice(text).text, text, 'Concrete advice or a lone nudge stays');
 });
 
 test('direct recommendation-and-reason phrasing survives cleanup while move hiding still applies', () => {
@@ -674,7 +751,7 @@ test('definite descriptions remain definite when established, uniquely qualified
     for(const source of ['That piece is the king.', 'The rook is the only defender.', 'Your pawn is the only target:',
         'Your pawn is the weakest point:', 'This is the best option.', 'This is the first opportunity.',
         'The rook is the target of the fork.', 'This is the problem we discussed.', 'This is the pressure.',
-        'Your e5 pawn is not the soft spot.', 'Your e5 pawn is a soft spot.'])
+        'Your e5 pawn is not the soft spot.', 'Your e5 pawn is a soft spot.', 'Bg3 is the plan.', 'Ra4# is the idea.'])
         assert.equal(introduceDescriptions(source).text, source, 'Preserve identification, uniqueness, references and negation');
 });
 
@@ -736,11 +813,147 @@ test('automatic comments use move grades, quiet modes and rotating focuses', () 
     assert.match(opponent, /Do not copy these recent openings: Your knight on/,
         'Opponent-move comments must use the selected focus and recent openings too');
     assert.match(eventInstruction('(played Nc6)', { moveGrade: 'Neutral' }), /playable, not a mistake/);
-    assert.match(eventInstruction('(played Nc6)', { moveGrade: 'Inaccuracy' }), /small concession, not a major mistake/);
+    assert.match(eventInstruction('(played Nc6)', { moveGrade: 'Inaccuracy' }), /gave a little away\. Say concretely what it gave away/);
     const leaned = leanedPhrases(['Take it and keep the rook active.', 'Push e4 and keep the centre.', 'Your king leaves the corner.']);
     assert.deepEqual(leaned, ['and keep the'], 'Only phrases said twice recently, longest form, without repeating their parts');
     assert.match(eventInstruction(positionEvent, { avoid: leaned }), /already leaned on "and keep the", so word it differently/);
     assert.doesNotMatch(eventInstruction(positionEvent, {}), /leaned on/);
+});
+
+test('automatic comments get the key fact from the evidence instead of a vague focus', () => {
+    const facts = readFactLines([
+        formatFactLine({ id: 'L1', kind: 'engine line', text: 'Bxf7+ (+3.1), engine best, Kxf7 Ng5+, White wins 3 points of material in this line' }),
+        formatFactLine({ id: 'T', kind: 'opponent threat', text: 'if Black could move now they would play Qh4, attacking f2, a real threat' }),
+        formatFactLine({ id: 'R1', kind: 'defence that holds', text: 'g3 (0.0), blocks the queen' }),
+        'Some other line.'
+    ].join('\n'));
+    assert.equal(facts.L1.kind, 'engine line');
+    assert.equal(facts.R1.text, 'g3 (0.0), blocks the queen');
+    const played = commentKeyPoint(facts, { played: 'Nc6', moveGrade: 'Blunder' });
+    assert.match(played, /^Nc6 allows Bxf7\+, Kxf7 Ng5\+/);
+    assert.doesNotMatch(played, /\+3\.1|engine best/, 'Scores and engine ranks stay out');
+    assert.match(commentKeyPoint(facts, {}), /^You have a shot: Bxf7\+/);
+    const { L1, ...quiet } = facts;
+    assert.equal(commentKeyPoint(quiet, {}), 'Their threat: Qh4, attacking f2. A defence that holds: g3, blocks the queen.');
+    assert.equal(commentKeyPoint(quiet, { hideMoves: true }), 'Their threat: Qh4, attacking f2.', 'Hidden moves keep the defence back');
+    const hint = commentKeyPoint(facts, { hideMoves: true });
+    assert.match(hint, /wins material/);
+    assert.doesNotMatch(hint, /Bxf7/, 'Hidden moves only hint at the shot');
+    const instruction = eventInstruction('(played Nc6)', { moveGrade: 'Blunder', focus: 'what the mistake allowed', facts });
+    assert.match(instruction, /The point to make: Nc6 allows Bxf7\+/);
+    assert.doesNotMatch(instruction, /Focus on/);
+});
+
+test('the key point follows whose mate or material it is, and what the last moves already took', () => {
+    const lines = (...items) => readFactLines(items.map(([id, kind, text]) => formatFactLine({ id, kind, text })).join('\n'));
+    // Black to move, and every line ends in White mating, so the best move is not a shot.
+    const mated = lines(['L1', 'engine best', 'Kh8 (White mates in 1), moving the king out of the bishop\'s attack from h6, line 32...Kh8 33.Bf8#, ending in checkmate by White']);
+    const lostFen = '5rk1/5p1p/6pB/8/8/8/5PPP/6K1 b - - 0 32';
+    const hopeless = commentKeyPoint(mated, { fen: lostFen });
+    assert.match(hopeless, /^Every defence runs into checkmate now\. The longest try is Kh8/);
+    assert.doesNotMatch(hopeless, /You have a shot/);
+    assert.match(commentKeyPoint(mated, { fen: lostFen, hideMoves: true }), /no way out of the mating attack/);
+    const mating = lines(['L1', 'engine best', 'Qa2+ (Black mates in 3), giving check, line 21...Qa2+ 22.Kc1 Qc2#, ending in checkmate by Black']);
+    assert.match(commentKeyPoint(mating, { fen: lostFen }), /^You can force checkmate, starting with Qa2\+/);
+    assert.doesNotMatch(commentKeyPoint(mating, { fen: lostFen }), /checkmate by/, 'The mate is said once, not again as a tail');
+    const crushed = lines(['L1', 'engine best', 'Qxg1 (-22.1, Black winning), removing the knight on g1, line 20.Qxg1 Qxd4+']);
+    assert.match(commentKeyPoint(crushed, { fen: '6k1/8/8/8/8/8/8/3Q2nK w - - 0 20' }), /^The position is lost now, and the most stubborn try is Qxg1/);
+    // Stepping a piece out of an attack is not a threat the other side has to answer.
+    const retreat = lines(['L1', 'engine best', 'Be7, line 17...Be7 18.b3'],
+        ['T', 'opponent threat', 'if Black could move now they would play Nc6, moving the knight out of the pawn\'s attack from c3, a real threat to deal with']);
+    assert.doesNotMatch(commentKeyPoint(retreat, { played: 'Qxc4', moveGrade: 'Best Move' }), /threat/);
+    // The opponent took the knight on f3, so taking back is a trade, not a win.
+    const back = lines(['L1', 'engine best', 'Bxf3 (+0.3, equal), removing the knight on f3, line 7.Bxf3 Bxf3 8.Qxf3']);
+    const traded = { fen: 'r2qkbnr/ppp2ppp/8/3p4/6b1/2N1Pn2/PPP1BPPP/R1BQK2R w KQkq - 0 7',
+        previousFen: 'r2qkbnr/ppp2ppp/8/3pn3/6b1/2N1PN2/PPP1BPPP/R1BQK2R b KQkq - 1 6' };
+    assert.match(commentKeyPoint(back, traded), /Bxf3 takes back the knight on f3, so the trade comes out even/);
+    // When the whole line wins material, "the trade comes out even" would contradict it.
+    const won = lines(['L1', 'engine best', 'Bxf3 (+3.1, White winning), removing the knight on f3, line 7.Bxf3 Bxf3 8.Qxf3, White wins 3 points of material in this line']);
+    assert.doesNotMatch(commentKeyPoint(won, traded), /comes out even/);
+    // A move that was the only legal one is not blamed for what follows.
+    const forced = commentKeyPoint(lines(['L1', 'engine best', 'Qg3+, giving check, line 1...Qg3+ 2.Kf1']), { played: 'Kg1', moveGrade: 'Blunder',
+        fen: '4k3/8/8/8/8/7q/8/6K1 b - - 1 1', previousFen: '4k3/8/8/8/8/7q/8/7K w - - 0 1' });
+    assert.match(forced, /^Kg1 was the only legal move\. Their most likely answer is Qg3\+/);
+});
+
+test('the key point says whose piece it is and gives a quiet move an honest description', () => {
+    const lines = (...items) => readFactLines(items.map(([id, kind, text]) => formatFactLine({ id, kind, text })).join('\n'));
+    const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
+    const plan = text => commentKeyPoint(lines(['L1', 'engine best', text]), { fen });
+    assert.match(plan('d4 (+0.4), attacking the pawn on e5 with the pawn, line 3.d4 exd4'), /attacking their pawn on e5/);
+    assert.match(plan('Bb5 (+0.4), attacking the knight on c6 with the bishop, line 3.Bb5 a6'), /attacking their knight on c6/);
+    assert.match(plan('Nxe5 (+0.4), defending the pawn on e4, line 3.Nxe5 Nxe5'), /defending your pawn on e4/);
+    assert.match(plan('d4 (+0.4), attacking the knight on e5 with the pawn, line 3.d4 exd4'), /attacking the knight on e5/,
+        'A square holding some other piece keeps the plain wording');
+    // Right after the player's own move, the side not to move is the player.
+    const after = 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3';
+    const threat = commentKeyPoint(lines(['L1', 'engine best', 'Nf6 (+0.3), line 3...Nf6 4.d3'],
+        ['T', 'opponent threat', 'if White could move now they would play Bxf7+, attacking the pawn on f7 with the bishop, a real threat']),
+    { fen: after, played: 'Bc4', moveGrade: 'Best Move' });
+    assert.equal(threat, 'With Bc4 you now threaten Bxf7+, attacking their pawn on f7 with the bishop.');
+    const quiet = commentKeyPoint(lines(['L1', 'engine best', 'Nf6 (+0.3), line 3...Nf6 4.d3'],
+        ['T', 'opponent threat', 'if White could move now they would play Ng5, a real threat']), { fen: after, played: 'Bc4', moveGrade: 'Best Move' });
+    assert.match(quiet, /^Their most likely answer is Nf6, line .*? It is a calm, steady move/, 'A threat with no checked reason is left out');
+    assert.doesNotMatch(quiet, /quiet|tactic/, 'Nothing the model could repeat as "it is quiet, no tactic"');
+});
+
+test('the spoken key point keeps the coaching and drops engine lines and notes meant for the model', () => {
+    assert.equal(spokenKeyPoint('The strongest plan starts with d4, attacking their pawn on e5 with the pawn, line 9.d4 exd4 10.Nxd4 Nxd4 11.Qxd4 c5.'),
+        'The strongest plan starts with d4, attacking their pawn on e5 with the pawn.');
+    assert.equal(spokenKeyPoint('Their threat: Qf6, attacking your pawn on f2 with the queen. A defence that holds: Qxg7, removing their pawn on g7, the threat is no longer dangerous after it.'),
+        'Their threat is Qf6, attacking your pawn on f2 with the queen. Qxg7 holds, removing their pawn on g7, and the threat is no longer dangerous.');
+    assert.equal(spokenKeyPoint('You have a shot: Bxf7+, line 9.Bxf7+ Kxf7 10.Ng5+, White wins 3 points of material in this line.'),
+        'You have a shot with Bxf7+, and White comes out ahead in material.');
+    assert.equal(spokenKeyPoint('The position is lost now, and the most stubborn try is Kc4, attacking their bishop on c5 with the king, line 11.Kc4 Bxf2 12.d3, White gives up 3 points of material in this line. Do not call it a shot or a save.'),
+        'The position is lost now, and the most stubborn try is Kc4, attacking their bishop on c5 with the king.');
+    assert.equal(spokenKeyPoint('Nc6 allows Bxf7+, line 5.Bxf7+ Kxf7. Say what Nc6 allowed.'), 'Nc6 allows Bxf7+.');
+    assert.equal(spokenKeyPoint('Their most likely answer is Nf6, line 3...Nf6 4.d3. It is a calm, steady move with nothing sharp behind it. Just name it as that, with no other reason or follow-up.'),
+        'Their most likely answer is Nf6.');
+    assert.equal(spokenKeyPoint('The position is lost now. Say so kindly, without naming a move.'), '', 'An instruction with no move is not a comment');
+});
+
+test('automatic replies fall back to the key point when the checks cut what it was about', () => {
+    const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3';
+    const keyPoint = 'The strongest plan starts with d4, attacking their pawn on e5 with the pawn, line 3.d4 exd4 4.Nxd4.';
+    const screen = (text, extra = {}) => screenCoachReply(text, { event: true, fen, playerColor: 'w', style: 'natural', keyPoint, ...extra }).text;
+    assert.equal(screen('d4.'), 'The strongest plan starts with d4, attacking their pawn on e5 with the pawn.', 'A bare move gets its point back');
+    // The rook claim is false, so the sentence with d4 goes and only an unrelated sentence would be left.
+    assert.equal(screen('d4 lets the rook on a1 hit e5. Your king is safe.'), 'The strongest plan starts with d4, attacking their pawn on e5 with the pawn.');
+    const kept = 'd4 hits e5 and opens the center for your pieces.';
+    assert.equal(screen(kept), kept, 'A reply that keeps its point stays in the model\'s own words');
+    assert.equal(screen('d4.', { hideMoves: true }), '', 'Hidden moves never fall back to a move');
+    assert.equal(screen('d4.', { event: false }), 'd4.', 'A typed question has no key point');
+    // A read-out engine line is dropped, the rest of the comment stays.
+    assert.equal(screen('d4 hits e5. After d4 exd4 Nxd4 Nxd4 Qxd4 you are fine.'), 'd4 hits e5.');
+    assert.equal(screen('Watch d4, e5 and f3.'), 'Watch d4, e5 and f3.', 'A list of squares is not a line');
+    assert.equal(screen('Play d4. It hits e5, and it fits the line 3.d4 exd4 4.Nxd4 Nxd4.'), 'Play d4. It hits e5.', 'A clause that only pointed at a line goes with it');
+    assert.equal(screen('Play d4. It hits e5, and the line runs 3.d4 exd4 into a good game.'), 'Play d4. It hits e5.', 'Two numbered moves are a line too');
+    assert.equal(screen('d4 hits e5 and fits the plan of ...exd4...Nxd4...Nxd4.'), 'd4 hits e5.', 'So are moves glued together with dots');
+    assert.equal(screen('d4 hits e5, and it\'s the engine\'s top choice.'), 'd4 hits e5.', 'The engine\'s ranking is not a reason');
+    assert.equal(screen('d4 hits e5. Don\'t just wait for them.'), 'd4 hits e5.', 'A made-up "don\'t just" goes');
+    // A piece move the point never names is an invented alternative or follow-up.
+    assert.equal(screen('d4 hits e5 and opens the center before they can settle with Bc5 or Qe7.'), 'd4 hits e5 and opens the center.');
+    assert.equal(screen('d4 hits e5. Bc4 would have been slower.'), 'd4 hits e5.');
+    assert.equal(screen('d4 hits e5. If they take, Bc4 keeps it simple.'), 'd4 hits e5.', 'Half a sentence is not kept');
+    assert.equal(screen('d4 hits e5, and after Nxd4 your knight is central.'), 'd4 hits e5, and after Nxd4 your knight is central.', 'Moves from the line stay');
+    assert.equal(screen('After Bc4 you can play d4, hitting e5.', { playedSan: 'Bc4' }), 'After Bc4 you can play d4, hitting e5.', 'The played move stays');
+    assert.equal(screen('d4 hits e5. Just that, no more.'), 'd4 hits e5.', 'An echoed instruction goes');
+    // A square, file or opened line the point never stands on is made up too.
+    assert.equal(screen('d4 hits e5. Their bishop on f8 is still asleep.'), 'd4 hits e5.');
+    assert.equal(screen('d4 hits e5, opening the c-file.'), 'd4 hits e5.');
+    assert.equal(screen('d4 hits e5, opening the e-file.'), 'd4 hits e5, opening the e-file.', 'exd4 really steps off the e-file');
+    assert.equal(screen('d4 hits e5, opening the rook\'s line.'), 'd4 hits e5.');
+    // A true clause after a made-up one is kept, unless it points back at what went.
+    assert.equal(screen('Their bishop on f8 is asleep, so you can play d4 and hit e5.'), 'You can play d4 and hit e5.');
+    assert.equal(screen('Their bishop on f8 is loose, so hit it with d4 now.'), 'The strongest plan starts with d4, attacking their pawn on e5 with the pawn.');
+    // The key move only in a later sentence still counts as what the comment was about.
+    const quiet = 'Their most likely answer is Nf6, line 3...Nf6 4.d3. It is a calm, steady move with nothing sharp behind it.';
+    assert.equal(screen('Steady move, nothing sharp. Their likely answer is Nf6, and then 3...Nf6 4.d3 Nc6 5.Nc3 Bc5.', { keyPoint: quiet }),
+        'Their most likely answer is Nf6.');
+    // When the point is that the game is lost, saying so is not an unasked verdict.
+    const lost = 'The position is lost now, and the most stubborn try is Kh1, line 30.Kh1 Qh3. Do not call it a shot or a save.';
+    const said = 'The position is lost now, so Kh1 is the most stubborn try.';
+    assert.equal(screenCoachReply(said, { event: true, fen: '6k1/8/8/8/8/8/5q2/6K1 w - - 0 30', playerColor: 'w', style: 'natural', keyPoint: lost }).text, said);
 });
 
 test('quiet automatic comments require a serious mistake or a verified threat', () => {
@@ -808,6 +1021,59 @@ test('saved whole-game factual errors cannot bypass checks with a SAN lead-in', 
         'The adverb just must not turn a current ownership claim into a historical one');
     const actual = 'Bf1 leaves their rook on h3 active.';
     assert.equal(dropMisplacedPieces(actual, rook).text, actual);
+});
+
+test('hanging and pin claims about the wrong piece are dropped, and a swapped owner after an attack verb is repaired', () => {
+    for(const [fen, playerColor, text, wrong] of [
+        // The knight on g5 is White's own piece, so Black's f6 cannot hang it.
+        ['r1bqr3/pp1n2k1/2pp1pp1/4p1N1/2B1P3/3P4/PPPQ1PPP/R3K2R w KQ - 0 15', 'b', 'f6 just hangs the knight on g5 to the pawn.', true],
+        ['r1bqk1nr/pp2ppbp/2np2p1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 2 7', 'b', 'The knight on d4 is pinned to the queen.', true],
+        ['r1b1k1nr/2pp1ppp/p2q4/2p5/4P3/5N2/PPP2PPP/R1BQ1RK1 b kq - 1 11', 'w', 'Nf3 just hangs your queen to Qxd1.', true],
+        ['5r1k/1p3q2/2p4p/Q7/3PRp2/1P4P1/P7/6K1 w - - 0 36', 'b', 'That gxf4 hangs the f4 pawn to Qe5+.', false],
+        ['r1bqk2r/pppp1ppp/2n5/8/4n1Q1/2B5/PPP2PPP/R3KBNR b KQkq - 1 8', 'w', 'the g7 pawn is pinned to the rook.', false]
+    ]) assert.equal(dropFalseGeometry(text, { fen, playerColor }).text, wrong ? '' : text, text);
+    const knight = { fen: 'r1bqk1nr/pp2ppbp/2np2p1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 2 7', playerColor: 'b' };
+    assert.equal(dropMisplacedPieces('The bishop on g7 eyes your knight on d4.', knight).text, 'The bishop on g7 eyes their knight on d4.');
+    const pawn = { fen: 'r1bqk2r/pppp1pbp/2n2np1/1B6/3NP3/4B3/PPP2PPP/RN1QK2R w KQkq - 3 7', playerColor: 'b' };
+    assert.equal(dropMisplacedPieces('The knight on f6 hits your e4 pawn. Keep your knight on d4 guarded.', pawn).text,
+        'The knight on f6 hits their e4 pawn.', 'Only a target after an attack verb is repaired, advice about the wrong piece still goes');
+});
+
+test('fork and exchange claims need a piece that really does it on this board or after a named move', () => {
+    const fork = { fen: 'r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1', playerColor: 'w' };
+    for(const [text, wrong] of [
+        ['Nc7+ forks the king and the rook on a8.', false],
+        ['Nc7 threatens a fork of the king and rook.', false],
+        ['Nf6+ forks the king and the rook on a8.', true],
+        ['Your knight forks their king and rook.', true],
+        ['A fork is a double attack.', false]
+    ]) assert.equal(dropFalseGeometry(text, fork).text, wrong ? '' : text, text);
+    const rookTrade = { fen: '3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', playerColor: 'w' };
+    assert.equal(dropFalseGeometry('After Rxd8+ you lose the exchange.', rookTrade).text, '', 'An even rook trade loses nothing');
+    const bishop = { fen: '6k1/5ppp/8/8/8/2b5/5PPP/R5K1 w - - 0 1', playerColor: 'w' };
+    for(const [text, wrong] of [['You lose the exchange here.', false], ['They win the exchange.', false], ['You win the exchange.', true]])
+        assert.equal(dropFalseGeometry(text, bishop).text, wrong ? '' : text, text);
+    const up = { fen: '6k1/5ppp/2n5/8/8/8/5PPP/R5K1 w - - 0 1', playerColor: 'w' };
+    assert.equal(dropFalseGeometry('You are up the exchange.', up).text, 'You are up the exchange.');
+    assert.equal(dropFalseGeometry('You are down the exchange.', up).text, '');
+});
+
+test('a follow-up that opens by restating the last answer is caught before it is shown', () => {
+    const repeats = repeatsEarlier('Your knight on f3 is pinned to the queen by their bishop on g4. Break it with h3.');
+    assert.equal(repeats('The knight on f3 is pinned to your queen by the bishop on g4, so be careful.'), true);
+    assert.equal(repeats('h3 asks the bishop a question right away, and it has to pick a side.'), false);
+    assert.equal(repeats.decided('The knight'), false);
+    assert.equal(repeats.decided('The knight is pinned.'), true);
+    assert.equal(repeatsEarlier(''), null);
+    assert.equal(asksToRepeat('Can you say that again?'), true);
+    assert.equal(asksToRepeat('Why not Bd3?'), false);
+});
+
+test('a suggestion stripped down to a bare move gets its checked board effect back', () => {
+    const options = { fen: '4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1', playerColor: 'w', event: true };
+    assert.equal(screenCoachReply('exd5 is the move. Your queen on d1 backs it up.', options).text, 'exd5 is the move, removing the pawn on d5.');
+    assert.equal(screenCoachReply('exd5 is the move.', options).text, 'exd5 is the move.', 'A reply the checks left alone stays as written');
+    assert.equal(screenCoachReply('exd5 is the move. Your queen on d1 backs it up.', { ...options, playerColor: 'b' }).text, 'exd5 is the move.');
 });
 
 test('automatic comments introduce a newly identified mistake without implying an earlier discussion', () => {
@@ -2958,8 +3224,7 @@ test('Pena preserves historical alternatives through visual enrichment and narra
 test('Pena uses regular engine arrow geometry and ghost styling, with stronger square and region highlights', async () => {
     const source = await readFile(new URL('../../../js/instance/Interface.js', import.meta.url), 'utf8');
     const method = source.slice(source.indexOf('    getMoveVisualSettings('), source.indexOf('    getMoveShapes('));
-    const scale = source.slice(source.indexOf('function computeArrowScale('), source.indexOf('export default class'));
-    const visuals = vm.runInNewContext(`${scale}\n({${method}})`, { moveArrowConfig });
+    const visuals = vm.runInNewContext(`({${method}})`, { computeArrowScale, moveArrowConfig });
     const current = visuals.getMoveVisualSettings({ player: ['g1', 'f3'] }, 0, 1,
         { primaryArrowColorHex: '#ffd166', arrowOpacity: 0.85 }).shapeConfig;
     const future = visuals.getMoveVisualSettings({ player: ['f3', 'd4'], isFuture: true }, 0, 1,
@@ -3378,6 +3643,9 @@ test('Pena teaching resolves legal lines and exact squares without inventing arr
     assert.deepEqual(boardReferences('1. e4, then 1... d5, then exd5.', start).moves,
         [['e2', 'e4'], ['d7', 'd5'], ['e4', 'd5']]);
     assert.deepEqual(boardReferences('Look at e2 and e4, or e2 e4.', start).moves, []);
+    const oneQueen = '4k3/8/8/3q4/8/8/8/4K2R w - - 0 1';
+    assert.deepEqual(boardReferences('Watch the queen, your queen trade idea and the rook.', oneQueen).squares, []);
+    assert.deepEqual(boardReferences("Black's queen is loose.", oneQueen).squares, ['d5']);
 });
 
 test('Pena teaching clears only its own shapes and never draws stale or concealed positions', () => {
