@@ -4,6 +4,7 @@
 import { dropFalseGeometry, dropMisplacedPieces, namePronouns } from './coaching-policy.js';
 import { wrongPieceClaim } from './piece-claims.js';
 import { claimFacts } from './fact-thought.js';
+import { restatesEarlier } from './coach-style.js';
 import { Chess } from '../libraries/chessjs/chess.js';
 
 const words = text => String(text).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -42,8 +43,18 @@ export function correctionNote(sentence, options, before = '') {
         + 'I write that part again so it matches these facts, and leave the claim out if they don\'t support it.';
 }
 
-/** The check for answer sentences: a correction note, or null when the sentence is fine. Feeds SentenceGate in thought-injection.js. */
-export const answerCheck = options => (sentence, before) => wrongSentence(before, sentence, options) ? correctionNote(sentence, options, before) : null;
+/** The check for answer sentences: a correction note, or null when the sentence is fine. Feeds SentenceGate in thought-injection.js.
+ * With the earlier reply of a follow-up, a sentence that only says it again is rewritten too. */
+export const answerCheck = (options, earlier = '') => {
+    const restated = restatesEarlier(earlier);
+    return (sentence, before) => {
+        if(wrongSentence(before, sentence, options)) return correctionNote(sentence, options, before);
+        return restated?.(sentence) ? restateNote(sentence) : null;
+    };
+};
+
+export const restateNote = sentence => `I was about to write "${sentence.trim()}", but I already said that in my last reply. `
+    + 'I answer the new question with something I haven\'t said yet.';
 
 /** A note for a thinking sentence that calls a piece hanging, pinned, forking or losing the exchange when it isn't. */
 export function thoughtClaimNote(sentence, options) {

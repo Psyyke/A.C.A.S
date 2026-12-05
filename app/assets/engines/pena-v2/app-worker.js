@@ -333,6 +333,10 @@ function typedQuestionThought(message, messages, fen) {
 const claimOptions = (message, fen) => ({ fen, beforeFen: message.history?.at(-1) || '', playerColor: message.playerColor,
     question: String(message.input?.question || '') });
 
+// The reply a typed follow-up must not say again. Asking for a repeat or recap is the exception.
+const followUpEarlier = (message, messages) => message.automatic || asksToRepeat(String(message.input?.question || '')) ? ''
+    : messages.findLast(item => item.role === 'assistant')?.content || '';
+
 const typedAnswerLead = (message, fen) => message.automatic ? ''
     : unseenMoveLead({ fen, beforeFen: message.history?.at(-1) || '', question: String(message.input?.question || '') });
 
@@ -385,7 +389,7 @@ async function liveGenerate(message, input, plan, { post, controller, state, mea
         answerBudget: Math.max(256, plan.maxTokens - plan.reasoningBudget), room: CONTEXT - measuredTokens - 8,
         temperature, seed: temperature > 0 ? Math.floor(Math.random() * 2147480000) : 42,
         nameMoves: !message.hideMoves || Boolean(message.moveRequested), signal,
-        checkAnswer: answerCheck(claimOptions(message, root.fen)),
+        checkAnswer: answerCheck(claimOptions(message, root.fen), followUpEarlier(message, messages)),
         checkThought: sentence => thoughtClaimNote(sentence, claimOptions(message, root.fen)),
         onFirstToken: () => {
             state.firstToken = true;
@@ -425,7 +429,7 @@ async function factGenerate(message, input, plan, { post, controller, state, mea
         ? factThought({ fen: root.fen, beforeFen: message.history?.at(-1) || '', playerColor: message.playerColor, keyPoint: input.keyPoint })
         : typedQuestionThought(message, messages, root.fen);
     const lead = typedAnswerLead(message, root.fen);
-    const gate = new SentenceGate(answerCheck(claimOptions(message, root.fen)), { from: lead.length });
+    const gate = new SentenceGate(answerCheck(claimOptions(message, root.fen), followUpEarlier(message, messages)), { from: lead.length });
     const answerSentences = new SentenceChunker();
     let text = lead, shown = lead, unsent = lead, tokens = 0, finishReason = 'stop', streaming = true, restart = false,
         openerChecked = !restartOn || Boolean(lead);

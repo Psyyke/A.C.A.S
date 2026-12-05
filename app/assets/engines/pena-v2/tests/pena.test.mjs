@@ -30,7 +30,7 @@ import { positionEvent } from '../chat.js';
 import { penaVoice, promptOverridesFrom, directVoiceRules } from '../prompt-overrides.js';
 import { chooseCommentFocus, commentKeyPoint, dropClosingOffers, dropTurnStatements, dropVagueAdvice, eventInstruction, landingNote, moveGradeKind, naturalCoachSystem,
     polishCoaching, shouldSpeakAutomatic, styleCoachingMessages, screenCoachReply, limitVoiceRepetition, voicePhrases, leanedPhrases, spokenKeyPoint,
-    asksToRepeat, repeatsEarlier } from '../coach-style.js';
+    asksToRepeat, repeatsEarlier, plainImportance } from '../coach-style.js';
 import { formatFactLine, readFactLines } from '../factsheet.js';
 
 const start = new Chess().fen();
@@ -1067,6 +1067,37 @@ test('a follow-up that opens by restating the last answer is caught before it is
     assert.equal(repeatsEarlier(''), null);
     assert.equal(asksToRepeat('Can you say that again?'), true);
     assert.equal(asksToRepeat('Why not Bd3?'), false);
+});
+
+test('a follow-up that says the last reply again in new words is caught, and only the new part is kept', () => {
+    const earlier = 'The center is where the game starts, so the pawn move that reaches d5 or d4 is the thing to think about.';
+    const why = 'Because the center is where the game is decided, and a pawn that can reach d5 or d4 is the one that starts it. '
+        + 'e4 puts your pawn in reach of d5 and opens the center for your knight and bishop. e3 is fine but more passive. '
+        + 'That\'s the one thing worth thinking about right now.';
+    assert.equal(repeatsEarlier(earlier)(why), true);
+    const options = { fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', playerColor: 'w', style: 'natural', descriptionHistory: [earlier] };
+    assert.equal(screenCoachReply(why, { ...options, question: 'Why?' }).text,
+        'e4 puts your pawn in reach of d5 and opens the center for your knight and bishop. e3 is fine but more passive.');
+    // Asked for a recap, saying it again is the answer.
+    assert.match(screenCoachReply(why, { ...options, question: 'Can you say that again?' }).text, /^Because the center/);
+    // A sentence about a square the last reply never named is news.
+    assert.equal(repeatsEarlier(earlier)('The pawn move that reaches c5 starts the game in the center.'), false);
+});
+
+test('announcing a point is said plainly, and a sentence that only points back is dropped', () => {
+    const plain = text => plainImportance(text).text;
+    assert.equal(plain('The center is where the game starts, so the pawn move that reaches d5 or d4 is the thing to think about.'),
+        'The center is where the game starts, so think about the pawn move that reaches d5 or d4.');
+    assert.equal(plain('Your king safety is what you need to think about.'), 'Think about your king safety.');
+    assert.equal(plain('So the d5 pawn is the main thing to watch.'), 'So watch the d5 pawn.');
+    assert.equal(plain('It\'s the thing to deal with first.'), 'Deal with it first.');
+    assert.equal(plain('The weak f7 square is the real thing worth worrying about.'), 'Worry about the weak f7 square.');
+    assert.equal(plain('Castle soon, and the open e-file is the thing to keep in mind.'), 'Castle soon, and keep the open e-file in mind.');
+    assert.equal(plain('Develop, take the center, keep the king safe. That is the thing to aim for.'), 'Develop, take the center, keep the king safe.');
+    assert.equal(plain('Nf3 develops. That\'s the one thing worth thinking about right now.'), 'Nf3 develops.');
+    // Plain chess talk stays as it is.
+    for(const text of ['Their bishop on b4 is the piece to trade.', 'The knight on f3 is worth watching.', 'That\'s the thing to think about.'])
+        assert.equal(plain(text), text);
 });
 
 test('a suggestion stripped down to a bare move gets its checked board effect back', () => {

@@ -62,25 +62,78 @@ export function retryOpenerMessages(messages, note = openerRetryNote) {
     return messages.map((message, index) => index === last ? { ...message, content: `${message.content} ${note}` } : message);
 }
 
-// A follow-up that opens by saying the last answer again ignores the new question. Its first sentence is
-// compared with the earlier reply before anything is shown, so the worker can quietly ask once more.
-const contentWords = text => (markdownPlain(String(text || '')).toLowerCase().match(/[a-z0-9]+(?:'[a-z]+)?/g) || [])
-    .filter(word => word.length > 2 || /^[a-h][1-8]$/.test(word));
+// A follow-up that says the last answer again ignores the new question. Sentences are compared by their
+// meaning words, so "the pawn move that reaches d5 is the thing" and "a pawn that can reach d5 starts it" match.
+const FILLER_WORDS = new Set(('the and but that this these those then than with from into onto for about what which where when why how '
+    + 'because just also still really very can could would should will shall must might may has have had was were are its it\'s '
+    + 'you your you\'re they their them there here one thing things now right way some any all more most much only even so too '
+    + 'not don\'t doesn\'t isn\'t that\'s what\'s who whose been being does did get gets got make makes made').split(' '));
+const stem = word => {
+    if(/^[a-h][1-8]$/.test(word) || word.length <= 3) return word;
+    const root = word.replace(/(?:ing|ed|es|s)$/, '').replace(/([^aeiou])\1$/, '$1').replace(/e$/, '');
+    return root.length >= 3 ? root : word;
+};
+export const meaningWords = text => (markdownPlain(String(text || '').replace(/\[[A-Za-z]{1,3}\d{1,3}\]/g, '')).toLowerCase().match(/[a-z0-9]+(?:'[a-z]+)?/g) || [])
+    .filter(word => (word.length > 2 || /^[a-h][1-8]$/.test(word)) && !FILLER_WORDS.has(word)).map(stem);
 export const asksToRepeat = question => /\b(?:repeat|again|say that|what did you (?:say|mean)|come again|rephrase|summari[sz]e|recap)\b/i.test(String(question || ''));
 export const repeatRetryNote = 'This is a new question. Answer exactly what it asks, with something you haven\'t said yet, and don\'t restate your last reply.';
-export function repeatsEarlier(previous) {
-    const earlier = segments(String(previous || '')).map(contentWords).filter(words => words.length >= 4);
+// Sentences, also split before a pawn move like "e4 opens the center." that the segmenter keeps glued on.
+const spokenSentences = text => segments(String(text || '')).flatMap(part => part.split(/(?<=[a-z0-9)'"][.!?]\s+)(?=[a-h](?:[1-8]|x[a-h])\b)/));
+/** A test for one sentence: does it only say a sentence of the earlier reply again? Null when there's nothing to compare with. */
+export function restatesEarlier(previous) {
+    const earlier = spokenSentences(previous).map(meaningWords).filter(words => words.length >= 3).map(words => new Set(words));
     if(!earlier.length) return null;
-    const check = text => {
-        const first = contentWords(segments(String(text || '')).find(hasWords) || '');
-        if(first.length < 4) return false;
-        return earlier.some(words => {
-            const seen = new Set(words);
-            return first.filter(word => seen.has(word)).length / first.length >= 0.7;
-        });
+    return sentence => {
+        const words = meaningWords(sentence);
+        if(words.length < 4) return false;
+        // A square the earlier reply never named is news.
+        return earlier.some(seen => words.every(word => !/^[a-h][1-8]$/.test(word) || seen.has(word))
+            && words.filter(word => seen.has(word)).length / words.length >= 0.7);
     };
+}
+export function repeatsEarlier(previous) {
+    const restated = restatesEarlier(previous);
+    if(!restated) return null;
+    const check = text => restated(spokenSentences(text).find(hasWords) || '');
     check.decided = text => /[.!?](?:\s|$)/.test(String(text || '')) || String(text || '').trim().split(/\s+/).length >= 18;
     return check;
+}
+/** Drops follow-up sentences that only restate the earlier reply, as long as something new is left. */
+export function dropRestatedSentences(text, previous) {
+    const restated = restatesEarlier(previous);
+    if(!restated) return { text, removed: [] };
+    const parts = spokenSentences(text), removed = parts.filter(part => hasWords(part) && restated(part));
+    if(!removed.length || parts.every(part => !hasWords(part) || removed.includes(part))) return { text, removed: [] };
+    return { text: capitalize(parts.filter(part => !removed.includes(part)).join('').trim()), removed };
+}
+
+// "X is the thing to think about" announces a point instead of making it. Said plainly it's "Think about X".
+// A whole sentence like "That's the one thing worth thinking about right now." says nothing at all.
+const ING_BASE = { making: 'make', taking: 'take', having: 'have', giving: 'give', using: 'use', moving: 'move', saving: 'save',
+    trading: 'trade', getting: 'get', putting: 'put', stopping: 'stop', hitting: 'hit', cutting: 'cut', letting: 'let', setting: 'set' };
+const baseVerb = word => ING_BASE[word.toLowerCase()] || word.replace(/ing$/i, '');
+const announcedSubject = String.raw`(?:that|this|it|which)(?:'s|\s+is|\s+was)`;
+const importance = String.raw`(?:really\s+)?(?:the|all)\s+(?:(?:one|main|key|real|only|big|first|whole)\s+)*(?:thing|things|point|idea|part)\s+(?:(?:to|you\s+(?:need|want|have)\s+to)\s+(?:think\s+about|focus\s+on|remember|keep\s+in\s+mind|know|consider|notice|note|watch|worry\s+about|care\s+about)|worth\s+(?:thinking\s+about|focusing\s+on|remembering|knowing|considering|noticing|watching|worrying\s+about|caring\s+about))`;
+const fillerSentence = new RegExp(String.raw`^\W*${announcedSubject}\s+(?:${importance}|what\s+(?:really\s+)?(?:matters|counts)|the\s+(?:(?:whole|main|real|big)\s+)?(?:key|point|idea))(?:\s+(?:here|now|right\s+now|in\s+this\s+position|at\s+the\s+moment|most))*\s*[.!]?\s*$`, 'i');
+// "That's the thing to aim for." only points back at what was just said, whatever the verb.
+const pointerSentence = /^\W*(?:that|this)(?:'s|\s+is)\s+(?:really\s+)?(?:the\s+(?:(?:one|main|key|real|only|big|first)\s+)*(?:thing|things|point|idea)|what)\s+(?:to|worth|you\s+(?:need|want|have)\s+to)\s+[a-z]+(?:\s+(?:about|on|for|with|out\s+for|in\s+mind))?(?:\s+(?:here|now|right\s+now|first|next))?\s*[.!]?\s*$/i;
+const isFiller = sentence => fillerSentence.test(sentence) || pointerSentence.test(sentence);
+const IMPORTANCE_FRAME = new RegExp(String.raw`(^|[.!?]\s+|,\s+(?:so|and|but)\s+)((?:(?!\b(?:is|are|was)\b)[^.!?,;:])+?)\s*(?:'s|\s+is|\s+are)\s+(?:really\s+)?(?:the\s+(?:(?:one|main|key|real|only|big|first)\s+)*things?|what)\s+(?:to|worth|you\s+(?:need|want|have)\s+to)\s+([a-z]+)(\s+(?:about|on|for|with|out\s+for|in\s+mind))?(?:\s+(?:here|now|right\s+now))?(\s+(?:first|next|soon))?(?=\s*[.!?]|\s*$)`, 'gi');
+const lowerLead = phrase => phrase.replace(/^(?:The|Your|Their|This|That|These|Those|A|An|His|Her|Its|It|Our|My|Getting|Keeping|Making|Taking)\b/, word => word.toLowerCase());
+export function plainImportance(text) {
+    const parts = spokenSentences(text);
+    const kept = parts.filter(part => !isFiller(part));
+    const removed = parts.filter(part => !kept.includes(part));
+    if(!kept.some(hasWords)) return { text, removed: [] };
+    const joined = removed.length ? kept.join('').trim() : String(text || '');
+    const result = joined.replace(IMPORTANCE_FRAME, (match, lead, subject, verb, particle = '', when = '') => {
+        const [, connector = '', rest] = subject.trim().match(/^((?:so|and|but|now|then|honestly|really)\b,?\s+)?([\s\S]*)$/i);
+        if(rest.split(/\s+/).length > 14 || /^(?:what|which|who|where|there)\b/i.test(rest)) return match;
+        const doing = baseVerb(verb.toLowerCase()), tail = particle.trim().toLowerCase().replace(/\s+/g, ' ');
+        const phrase = connector + (tail === 'in mind' ? `${doing} ${lowerLead(rest)} in mind` : `${doing}${tail ? ` ${tail}` : ''} ${lowerLead(rest)}`) + when;
+        return `${lead}${/[.!?]\s+$|^$/.test(lead) ? capitalize(phrase) : phrase}`;
+    });
+    return { text: result, removed };
 }
 
 export function moveGradeKind(label) {
@@ -864,9 +917,12 @@ export function screenCoachReply(text, options = {}) {
     const placed = dropMisplacedPieces(hidden.text, options);
     const geometry = dropFalseGeometry(placed.text, options);
     const repeated = options.urgent ? { text: geometry.text, removed: [] } : dropRepeatedSentences(geometry.text, previous);
+    // A follow-up about the same position answers the new question, it doesn't say the last reply again.
+    const lastReply = !event && !asksToRepeat(options.question) ? options.descriptionHistory?.at(-1) : '';
+    const restated = dropRestatedSentences(repeated.text, lastReply);
     // When the point itself is that the game is lost, saying so is the comment, not an unasked verdict.
     const verdictIsPoint = event && /position is lost now|runs into checkmate now|no way out of the mating attack/.test(keyPoint);
-    const verdict = verdictIsPoint ? { text: repeated.text } : dropUnaskedVerdicts(repeated.text, event ? '' : options.question || '');
+    const verdict = verdictIsPoint ? { text: restated.text } : dropUnaskedVerdicts(restated.text, event ? '' : options.question || '');
     const labelled = dropAnnouncedLabels(verdict.text, { previous: options.descriptionHistory || previous, question: options.question });
     const focused = event ? dropReadOutLines(labelled.text) : labelled.text;
     const polished = polishCoaching(event && keyPoint ? dropUnnamedPoints(focused, keyPoint, options) : focused, options);
@@ -894,11 +950,12 @@ export function polishCoaching(text, { style, event = false, question = '', move
     if(!coachStyle(style).cleanup) return { text, removed: [] };
     const turns = dropTurnStatements(text, { question });
     const closing = dropClosingOffers(turns.text, { event });
-    const advice = event ? dropVagueAdvice(closing.text) : { text: closing.text, removed: [] };
+    const plainer = plainImportance(closing.text);
+    const advice = event ? dropVagueAdvice(plainer.text) : { text: plainer.text, removed: [] };
     const hedges = event ? dropSeverityHedges(advice.text) : { text: advice.text, removed: [] };
     let introduced = event ? hedges.text.replace(
         /^(\s*(?:(?:That|This|Your)\s+)?(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x?[a-h]?[1-8])(?:=[QRBN])?[+#]?\s+(?:is|was)) the mistake\b/i,
-        '$1 a mistake') : closing.text;
+        '$1 a mistake') : plainer.text;
     if(event && (moveGradeKind(moveGrade) === 'good' || /neutral/i.test(moveGrade))) {
         const lead = introduced.match(/^((?:(?:That|Your)\s+)?(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x?[a-h]?[1-8])[+#]?)\s+(?:is|was)\s+(?:fine|good|solid|okay|ok)(?:\s+move)?(?:,\s*(?:(?:but|and)\s+)?|\s+(?:but|and|because)\s+)/i);
         if(lead) {
@@ -906,5 +963,5 @@ export function polishCoaching(text, { style, event = false, question = '', move
             introduced = /^it\s+/i.test(tail) ? `${lead[1]} ${tail.replace(/^it\s+/i, '')}` : capitalize(tail);
         } else introduced = introduced.replace(/^(?:(?:That|Your)\s+)?(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x?[a-h]?[1-8])[+#]?\s+(?:is|was)\s+(?:fine|good|solid|okay|ok)(?:\s+move)?[.!]\s*/i, '');
     }
-    return { text: introduced, removed: [...turns.removed, ...closing.removed, ...advice.removed, ...hedges.removed] };
+    return { text: introduced, removed: [...turns.removed, ...closing.removed, ...plainer.removed, ...advice.removed, ...hedges.removed] };
 }

@@ -386,6 +386,13 @@ test('a typed question thought knows the last move, or says it cannot see it ins
 
 const ITALIAN = 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3';
 
+test('a follow-up sentence that only says the last reply again is sent back to be written fresh', () => {
+    const check = answerCheck({ fen: ITALIAN, beforeFen: '', playerColor: 'w' },
+        'Your bishop on c4 aims at f7, so the weak f7 square is the thing to watch.');
+    assert.match(check('Because the bishop on c4 is aimed at the weak square on f7.', ''), /already said that/);
+    assert.equal(check('Nothing guards f7 except their king, so Ng5 adds a second attacker.', ''), null);
+});
+
 test('a wrong answer sentence is sent back once with the board facts, true ones pass', () => {
     const check = answerCheck({ fen: ITALIAN, beforeFen: '', playerColor: 'w' });
     assert.equal(check('Your knight on f3 hits the pawn on e5.', ''), null);
