@@ -36,6 +36,8 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
     let shortcutOpener = null;
     let previousBodyOverflow = null;
     let loadedInstanceID;
+    let renderFrame = null;
+    let viewportRenderOnly = true;
 
     const lineId = line => `${line.profile}\u0000${line.key}`;
     const canEditLine = line => Boolean(line) && (!restrictToActiveProfile || line.profile === profileName(filter.profileID));
@@ -358,9 +360,25 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
         return definition?.categorical ? definition.labels[y] ?? String(y) : String(y);
     }
 
-    function render() {
+    function scheduleRender(viewportOnly = false) {
+        viewportRenderOnly = viewportRenderOnly && viewportOnly;
+        if(renderFrame !== null) return;
+        renderFrame = requestAnimationFrame(() => {
+            const viewportOnly = viewportRenderOnly;
+            renderFrame = null;
+            viewportRenderOnly = true;
+            if(dialog.open) render(viewportOnly);
+        });
+    }
+
+    function render(viewportOnly = false) {
+        if(renderFrame !== null) {
+            cancelAnimationFrame(renderFrame);
+            renderFrame = null;
+            viewportOnly = viewportOnly && viewportRenderOnly;
+            viewportRenderOnly = true;
+        }
         if(!graph || !core) return;
-        graph.replaceChildren();
         const domain = graphDomain();
         const height = plot.bottom - plot.top;
         const activeLine = selectedLine();
@@ -388,6 +406,7 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
         const width = plot.right - plot.left;
         const xToPixel = x => plot.left + (x - domain.min) / (domain.max - domain.min || 1) * width;
         const yToPixel = (y, range) => plot.bottom - (y - range.min) / (range.max - range.min) * height;
+        graph.replaceChildren();
         const defs = createSvg('defs');
         const clip = createSvg('clipPath', { id: 'dynamic-plot-clip' });
         clip.appendChild(createSvg('rect', { x: plot.left, y: plot.top, width, height }));
@@ -526,11 +545,13 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
                 graph.appendChild(tooltip);
             }
         }
-        syncSelectedLine();
-        updateSettingToolbar();
-        renderCurrentValues();
-        renderLinesList();
-        updateUnavailableCurveButtons();
+        if(!viewportOnly) {
+            syncSelectedLine();
+            updateSettingToolbar();
+            renderCurrentValues();
+            renderLinesList();
+            updateUnavailableCurveButtons();
+        }
     }
 
     function updateUnavailableCurveButtons() {
@@ -1091,15 +1112,16 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
         };
     }
 
-    function zoomGraph(factor, anchor = { x: 0.5, y: 0.5 }, axes = ['x', 'y']) {
+    function zoomGraph(factor, anchor = { x: 0.5, y: 0.5 }, axes = ['x', 'y'], deferred = false) {
         fitted = false;
         axes.forEach(axis => {
             viewport[axis] = zoomViewportAxis(axis, viewport[axis], factor, clamp(anchor[axis], 0, 1));
         });
-        render();
+        if(deferred) scheduleRender(true);
+        else render(true);
     }
 
-    function setPointPosition(x, y) {
+    function setPointPosition(x, y, deferred = false) {
         const line = selectedLine();
         const definition = getSettingDefinition(line?.key);
         if(!definition || !line.curve.points[selectedPointIndex] || !Number.isFinite(x) || !Number.isFinite(y)) return;
@@ -1115,7 +1137,8 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
         const domain = graphDomain();
         ++loadVersion;
         selectedPointIndex = moveCurvePoint(line.curve.points, selectedPointIndex, x, y, domain.absoluteMin, domain.absoluteMax, definition.decimal);
-        render();
+        if(deferred) scheduleRender();
+        else render();
     }
 
     function applyPointText() {
@@ -1245,12 +1268,13 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
             const stepX = snapStep(x), stepY = definition.boolean || definition.categorical ? 1 : snapStep(y, definition.decimal);
             setPointPosition(
                 Math.round((x.min + position.x * (x.max - x.min)) / stepX) * stepX,
-                Number((Math.round((y.min + position.y * (y.max - y.min)) / stepY) * stepY).toPrecision(12))
+                Number((Math.round((y.min + position.y * (y.max - y.min)) / stepY) * stepY).toPrecision(12)),
+                true
             );
             drag.changed = true;
             return;
         }
-        render();
+        scheduleRender(true);
     }
 
     function onGraphPointerUp(event) {
@@ -1454,7 +1478,7 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
             event.preventDefault();
             const position = eventPosition(event);
             const delta = (event.deltaY || event.deltaX) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? graph.clientHeight : 1);
-            zoomGraph(Math.exp(clamp(-delta * 0.002, -1, 1)), position, modifierAxes(event));
+            zoomGraph(Math.exp(clamp(-delta * 0.002, -1, 1)), position, modifierAxes(event), true);
         }, { passive: false });
         graph.addEventListener('pointerdown', onGraphPointerDown);
         graph.addEventListener('pointermove', onGraphPointerMove);
@@ -1486,6 +1510,9 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
         // Attribute observation also works in browsers without dialog toggle events.
         new MutationObserver(onOpen).observe(dialog, { attributes: true, attributeFilter: ['open'] });
         dialog.addEventListener('close', () => {
+            if(renderFrame !== null) cancelAnimationFrame(renderFrame);
+            renderFrame = null;
+            viewportRenderOnly = true;
             if(previousBodyOverflow !== null) document.body.style.overflow = previousBodyOverflow;
             previousBodyOverflow = null;
             const line = selectedLine();

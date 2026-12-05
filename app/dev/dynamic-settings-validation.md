@@ -2,6 +2,10 @@
 
 ## Runtime behavior
 
+- Graph panning, pinching, wheel zoom and point dragging redraw at most once per
+  animation frame. Navigation leaves the surrounding controls alone. The plot has
+  its own paint layer and a see-through theme tint, so the floaty's glass shows
+  through without a second blur that would re-run on every frame.
 - Live board variable values appear as dashed vertical lines with instance details
   on hover. The value overlay stays visible without extra dots above the lines.
 - Touch-sized graph shortcuts sit beside the whole setting description, so the

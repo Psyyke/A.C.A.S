@@ -11,6 +11,7 @@ import { createLogRow, initializeActivityLog, filterLogEntries } from '../assets
 import { otherVariableLines, createVariableLinks, confirmLineRemoval } from '../assets/js/gui/dynamicSettingActions.js';
 import { evaluationForPlayer } from '../assets/js/misc/evaluation.js';
 import { finishPendingSettingChanges } from '../assets/js/misc/settingActivity.js';
+import { createDynamicSettingsEditor } from '../assets/js/gui/dynamicSettingsEditor.js';
 
 const results = [];
 const assert = (condition, message) => { if(!condition) throw new Error(message); };
@@ -1361,6 +1362,130 @@ try {
 } catch(error) {
     test('Regression markup and styles can be loaded', () => { throw error; });
 }
+
+await testAsync('Graph navigation batches redraws without touching controls, and dragging saves the final point', async () => {
+    const settings = document.createElement('div');
+    settings.id = 'graph-render-regression';
+    settings.hidden = true;
+    settings.innerHTML = '<div class="custom-input"><span class="input-title">Regression value</span><input type="number" data-key="graphRenderRegression" data-default-value="10" min="0" max="100" value="10"></div>';
+    document.body.appendChild(settings);
+    const script = document.createElement('script');
+    script.src = '../assets/js/gui/dynamicSettingsTemplate.js';
+    await new Promise((resolve, reject) => {
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Could not load graph test template'));
+        document.body.appendChild(script);
+    });
+    const wrapper = script.previousElementSibling;
+    const dialog = wrapper.querySelector('dialog');
+    const graph = dialog.querySelector('#dynamic-settings-graph');
+    const ui = Object.fromEntries([...dialog.querySelectorAll('[id]')].map(element => [element.id, element]));
+    const profiles = [{ name: 'default', config: { graphRenderRegression: 10 }, curves: {
+        graphRenderRegression: { enabled: true, variable: 'pieceCount', interpolation: 'linear',
+            points: [{ x: 0, y: 10 }, { x: 32, y: 40 }] }
+    } }];
+    const errors = [];
+    const editor = createDynamicSettingsEditor({
+        core: DynamicSettingsCore, graph, ui, dialog,
+        dynamicSettingsBodyElem: dialog.querySelector('.dynamic-settings-body'),
+        dynamicGraphPanelElem: ui['dynamic-graph-panel'], dynamicEvaluationTabElem: ui['dynamic-tab-evaluation'],
+        filter: { profileID: 'default' }, profileName: value => value,
+        readProfiles: async () => profiles,
+        writeCurve: async ({ key, curve }) => { profiles[0].curves[key] = structuredClone(curve); },
+        coerceValue: Number, parseBounds: input => ({ min: Number(input.min), max: Number(input.max) }),
+        channel: { addEventListener() {}, postMessage() {} },
+        toast: { error: message => errors.push(message), warning: message => errors.push(message) },
+        shortcutRoot: '#graph-render-regression'
+    });
+    const nextFrame = () => new Promise(requestAnimationFrame);
+    const pointer = (type, x, y, target = graph) => target.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, cancelable: true, pointerId: 1, pointerType: 'mouse', clientX: x, clientY: y
+    }));
+    // Synthetic pointers have no browser-managed capture.
+    graph.setPointerCapture = () => {};
+    let renders = 0;
+    const replaceChildren = graph.replaceChildren.bind(graph);
+    graph.replaceChildren = (...children) => { renders++; replaceChildren(...children); };
+    const mutations = [];
+    const observer = new MutationObserver(records => mutations.push(...records));
+    try {
+        editor.initialize();
+        await editor.open('graphRenderRegression');
+        await nextFrame();
+        await nextFrame();
+        const rect = graph.getBoundingClientRect();
+        const x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;
+        pointer('pointerdown', x, y);
+        observer.observe(dialog.querySelector('.dynamic-graph-toolbar'), {
+            subtree: true, attributes: true, childList: true, characterData: true
+        });
+        const beforePan = graph.querySelector('.dynamic-curve-line').getAttribute('d');
+        renders = 0;
+        for(let i = 0; i < 100; i++) pointer('pointermove', x + i, y);
+        assert(renders === 0, 'Pointer events redraw synchronously');
+        await nextFrame();
+        assert(renders === 1, 'Pointer burst did not coalesce into one redraw');
+        assert(graph.querySelector('.dynamic-curve-line').getAttribute('d') !== beforePan, 'Pan did not update the plot');
+        assert(mutations.length === 0, 'Panning mutates surrounding controls');
+        pointer('pointerup', x + 99, y);
+        await nextFrame();
+        const beforeZoom = graph.querySelector('.dynamic-curve-line').getAttribute('d');
+        renders = 0;
+        mutations.length = 0;
+        for(let i = 0; i < 20; i++) graph.dispatchEvent(new WheelEvent('wheel', {
+            bubbles: true, cancelable: true, clientX: x, clientY: y, deltaY: -1
+        }));
+        assert(renders === 0, 'Wheel events redraw synchronously');
+        await nextFrame();
+        assert(renders === 1 && graph.querySelector('.dynamic-curve-line').getAttribute('d') !== beforeZoom, 'Wheel zoom is not batched or does not change the plot');
+        assert(mutations.length === 0, 'Zooming mutates surrounding controls');
+        pointer('pointerdown', x, y);
+        graph.dispatchEvent(new PointerEvent('pointerdown', {
+            bubbles: true, cancelable: true, pointerId: 2, pointerType: 'touch', clientX: x + 40, clientY: y
+        }));
+        await nextFrame();
+        const beforePinch = graph.querySelector('.dynamic-curve-line').getAttribute('d');
+        renders = 0;
+        mutations.length = 0;
+        for(let i = 0; i < 20; i++) graph.dispatchEvent(new PointerEvent('pointermove', {
+            bubbles: true, cancelable: true, pointerId: 2, pointerType: 'touch', clientX: x + 40 + i, clientY: y
+        }));
+        assert(renders === 0, 'Pinch events redraw synchronously');
+        await nextFrame();
+        assert(renders === 1 && graph.querySelector('.dynamic-curve-line').getAttribute('d') !== beforePinch, 'Pinch did not coalesce or update the plot');
+        assert(mutations.length === 0, 'Pinching mutates surrounding controls');
+        graph.dispatchEvent(new PointerEvent('pointerup', { pointerId: 2 }));
+        pointer('pointerup', x, y);
+        observer.disconnect();
+        ui['dynamic-fit-graph'].click();
+        const point = graph.querySelector('.dynamic-curve-point:not(.dynamic-curve-hit)');
+        const pointRect = point.getBoundingClientRect();
+        const px = pointRect.x + pointRect.width / 2, py = pointRect.y + pointRect.height / 2;
+        pointer('pointerdown', px, py, point);
+        renders = 0;
+        for(let i = 0; i < 100; i++) pointer('pointermove', px, py - i);
+        assert(renders === 0, 'Point moves redraw synchronously');
+        pointer('pointerup', px, py - 99);
+        assert(renders > 0 && !ui['dynamic-point-y'].disabled, 'Release did not flush the pending point redraw');
+        await editor.flush();
+        const saved = profiles[0].curves.graphRenderRegression.points[0];
+        assert(saved.y !== 10 && saved.y === Number(ui['dynamic-point-y'].value), 'Final dragged coordinates were lost or not saved');
+        const afterRelease = renders;
+        await nextFrame();
+        assert(renders === afterRelease, 'A stale redraw runs after pointer release');
+        graph.dispatchEvent(new WheelEvent('wheel', { cancelable: true, clientX: x, clientY: y, deltaY: -1 }));
+        await editor.close();
+        await nextFrame();
+        assert(renders === afterRelease, 'A pending navigation redraw runs after closing');
+        assert(errors.length === 0, errors.join(', '));
+    } finally {
+        observer.disconnect();
+        await editor.close();
+        wrapper.remove();
+        script.remove();
+        settings.remove();
+    }
+});
 
 const list = document.getElementById('results');
 results.forEach(result => {
