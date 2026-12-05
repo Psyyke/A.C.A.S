@@ -615,6 +615,109 @@ cg-container {
 	background-color: rgb(0 0 0 / 26%);
 	padding: 10px 20px 20px 20px;
 }
+#future-move-count { flex: 0 0 auto; }
+#future-move-count input { width: 60px; }
+.future-line-board.cg-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+.future-line-live-overlay { visibility: hidden !important; }
+.future-line-actions {
+    position: absolute;
+    top: calc(100% + 4px);
+    inset-inline: 12px;
+    z-index: 502;
+    max-width: 420px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    color: white;
+    background: rgb(25 25 25 / 90%);
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
+    backdrop-filter: blur(12px);
+}
+.future-line-actions button {
+    box-sizing: border-box;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    color: rgb(255 255 255 / 85%);
+    background: rgb(255 255 255 / 5%);
+    border: 2px solid rgb(255 255 255 / 10%);
+    border-radius: 3px;
+    font: inherit;
+    cursor: pointer;
+}
+.future-line-actions button:hover:not(:disabled) { background: rgb(255 255 255 / 10%); }
+.future-line-actions button[aria-pressed="true"] {
+    background: rgb(255 255 255 / 15%);
+    border-color: rgb(255 255 255 / 35%);
+}
+.future-line-actions button:disabled { opacity: 0.45; cursor: default; }
+.future-line-actions svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.future-line-actions [hidden] { display: none; }
+.future-line-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: safe center;
+    gap: 4px;
+    /* Fixed so the chips' scrollbar and the caption keep the bar the same height. */
+    box-sizing: border-box;
+    height: 36px;
+    min-width: 0;
+    overflow: auto hidden;
+    font-size: 13px;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 25%) transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+    /* The standard properties would replace these with the native bar and its arrows. */
+    .future-line-body { scrollbar-width: auto; scrollbar-color: auto; }
+    .future-line-body::-webkit-scrollbar { height: 3px; }
+    .future-line-body::-webkit-scrollbar-track { background: transparent; }
+    .future-line-body::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 25%); border-radius: 3px; }
+    .future-line-body::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / 40%); }
+    .future-line-body::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+}
+.future-line-actions .future-line-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: auto;
+    padding: 0 8px;
+}
+.future-line-pick small { font-size: 11px; opacity: 0.6; }
+.future-line-pick::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--move-color, currentColor);
+}
+.future-line-caption { margin-inline: auto; overflow: hidden; text-overflow: ellipsis; }
+.assistance-concealment-active :is(.future-line-actions, .future-line-board) { display: none; }
 .instance-opening-container {
     display: flex;
     align-items: center;

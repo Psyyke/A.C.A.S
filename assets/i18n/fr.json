@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Coups futurs",
+        "pick": "Choisis un coup à explorer",
+        "previous": "Coup précédent",
+        "next": "Coup suivant",
+        "close": "Fermer et revenir au plateau en direct"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Créer ou fusionner des livres",
         "[data-translation-search-standard]": "Profondeur / nœuds",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Choisissez ce que ce profil canalise"
     },
     "configTranslations": {
+        "showFutureMoves": ["Coups futurs","Coups attendus par le moteur"],
+        "futureMoveCount": ["Nombre de coups futurs"],
+        "futureMovesOnHover": ["Seulement au survol","Les afficher en survolant la pièce"],
         "concealAssistanceActive": ["Masquer les aides", "Masque les indices et coupe la voix sans arrêter l’analyse"],
         "mediaKeepAlive": ["Audio en arrière-plan", "Essaie de garder l’application active quand le panneau flottant est fermé"],
         "ghostScreenCapture": ["Lire l’écran avec le serveur", "Laisser le serveur local trouver et lire l’échiquier sans partage d’écran dans le navigateur"],
@@ -207,8 +217,6 @@
         "markBlunderMoves": ["Gaffes", "Marquer les gaffes"],
         "markMissMoves": ["Occasions manquées", "Marquer les mats manqués"],
         "secondaryArrowColorHex": ["Couleur des flèches de mouvement secondaires", "Couleur des flèches des autres mouvements"],
-        "showOpponentMoveGuess": ["Prédiction du coup adverse", "Afficher la supposition du moteur sur le coup que l'adversaire fera probablement après votre coup suggéré"],
-        "showOpponentMoveGuessConstantly": ["Toujours afficher", "Toujours afficher la prédiction du coup adverse"],
         "ttsVoiceEnabled": ["Voix TTS pour les coups", "Annonce des meilleurs coups"],
         "ttsVoiceSpeed": ["Vitesse de la voix TTS (1 - 100)", "Plus haut = plus rapide"],
         "themeColorHex": ["Couleur du thème"],

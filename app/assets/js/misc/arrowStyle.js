@@ -19,7 +19,22 @@ export function getArrowStyle(type, fill, opacity) {
             'fill: rgb(255 255 255 / 20%);',
             `opacity: ${opacity};`
         ].join('\n');
+        // A faint dashed arrow in the mover's color for Future Moves lines.
+        case 'futureTinted': return [
+            'stroke: rgb(0 0 0 / 40%);',
+            'stroke-width: 0.3%;',
+            'stroke-linejoin: round;',
+            'stroke-dasharray: 2;',
+            `fill: ${fill};`,
+            'fill-opacity: 0.35;',
+            `opacity: ${opacity};`
+        ].join('\n');
     }
+}
+
+export function computeArrowScale(index, total) {
+    const maxScale = 1, minScale = 0.5;
+    return maxScale - minScale * (index / Math.max(total - 1, 2));
 }
 
 export function moveArrowConfig(type, color, opacity, scale = 1) {

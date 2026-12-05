@@ -216,7 +216,8 @@ export default async function calculateBestMoves(currentFen, config = {}) {
         if(!learning && alwaysMyTurn && profileFen.split(' ')[1] !== playerColor) profileFen = REVERSE_FEN_TURN(profileFen);
         if(!learning && alwaysMyTurn && reverseSide && !specificMovesObj) reversedFen = REVERSE_FEN_TURN(profileFen);
 
-        if(specificMovesObj?.isOpponent && !screenshare) reversedFen = REVERSE_FEN_TURN(profileFen);
+        // In Screenshare, isOpponent means the pressed piece isn't the side to move.
+        if(specificMovesObj?.isOpponent) reversedFen = REVERSE_FEN_TURN(profileFen);
 
         calculation.analyzedFen = reversedFen || profileFen;
         calculation.analyzedColor = calculation.analyzedFen.split(' ')[1];

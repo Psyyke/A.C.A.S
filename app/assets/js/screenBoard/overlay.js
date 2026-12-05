@@ -122,15 +122,17 @@ export class CaptureOverlay {
                 && (!entry.expiresAt || entry.expiresAt > now))
             .map(entry => ({
                 id: entry.id, type: entry.shapeType, positions: entry.shapeSquare, config: entry.shapeConfig,
-                // There is no DOM pointer on the captured board, so hover-only hints stay hidden.
-                display: entry.forceHoverOnly ? 'none' : '', animations: [],
+                // There is no DOM pointer here, so the server shows hover-only hints under its cursor.
+                display: entry.forceHoverOnly && !entry.from ? 'none' : '', animations: [],
+                ...(entry.forceHoverOnly && entry.from ? { hoverSquare: entry.from } : {}),
                 // A move gesture only retires the move suggestions. Everything else stays put.
                 ...(SUGGESTION_CATEGORIES.has(entry.category) ? {} : { persist: true }),
                 ...(entry.pixelArt ? { pixelArt: entry.pixelArt } : {}),
                 ...(entry.feedbackDescription ? { ariaLabel: entry.feedbackDescription, title: entry.feedbackDescription } : {})
             }));
         sendScreenOverlay({
-            instanceId: session.id, visible: shapes.length > 0, geometry, positionId: fen,
+            // Moves On Demand needs the board to stay a press target before any shapes exist.
+            instanceId: session.id, visible: shapes.length > 0 || Boolean(session.movesOnDemand), geometry, positionId: fen,
             orientation: session.state[3], dimensions: session.dims.split('x').map(Number), shapes
         });
     }

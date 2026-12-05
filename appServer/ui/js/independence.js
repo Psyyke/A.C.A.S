@@ -234,9 +234,14 @@ const independentReady = (() => {
     // Settings that cannot take effect with the current choices are disabled instead of silently ignored.
     // Each check returns the control in the way, or null when the setting can be used.
     const setting = key => dialog.querySelector(`[data-setting="${key}"]`);
+    const flag = key => dialog.querySelector(`[data-flag="${key}"]`);
     const file = kind => dialog.querySelector(`[data-file="${kind}"]`);
     const blockers = [];
+    const futureMovesBlocker = () => flag('moveAsFilledSquares').checked ? flag('moveAsFilledSquares')
+        : hintDetail.value === 'piece' || hintDetail.value.endsWith('destination') ? hintDetail : null;
     const REQUIREMENTS = {
+        futureMoves: futureMovesBlocker,
+        futureMovesOnHover: () => futureMovesBlocker() ?? (!flag('showFutureMoves').checked ? flag('showFutureMoves') : null),
         pixelVision: () => !document.getElementById('server-overlay-dither').checked
             ? document.getElementById('server-overlay-dither') : null,
         depth: current => current.searchMode !== 'standard' ? searchMode : current.nodes > 0 ? setting('nodes') : null,
@@ -421,6 +426,7 @@ const independentReady = (() => {
 
     weightInputs.forEach(input => input.addEventListener('change', () => rebalanceWeights(input)));
     [searchMode, funnel, habitsInput, ...settingInputs].forEach(input => input.addEventListener('input', refreshControls));
+    [hintDetail, flag('moveAsFilledSquares'), flag('showFutureMoves')].forEach(input => input.addEventListener('change', refreshControls));
 
     // Simple mode splits moves into best and alternative. Alternative types split the rest by kind, like the GUI.
     function showWeightMode() {

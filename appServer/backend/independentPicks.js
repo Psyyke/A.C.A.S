@@ -16,6 +16,7 @@ const { Chess } = await load('app/assets/engines/libraries/chessjs/chess.js');
 const { moveArrowConfig } = await load('app/assets/js/misc/arrowStyle.js');
 const { evaluationForPlayer } = await load('app/assets/js/misc/evaluation.js');
 const { parseVariantMove, parseVariantFen } = await load('app/assets/js/misc/variantPosition.js');
+const { replayPv } = await load('app/assets/js/misc/moveNotation.js');
 const wide = app.isPackaged ? path.join(process.resourcesPath, 'screen-board', 'js', 'screenBoard', 'wideMoves.js')
     : path.join(root, 'app', 'assets', 'js', 'screenBoard', 'wideMoves.js');
 const { screenVariant, wideRoots, wideMove } = await import(pathToFileURL(wide).href);
@@ -96,6 +97,21 @@ export function confirmedGameResult(previous, state, event, playerColor) {
     }
     if(board.turn() !== state[4] || !board.in_checkmate()) return null;
     return board.turn() === playerColor ? 'loss' : 'win';
+}
+
+// Could this click pair be a real move? Either side may move, since a screen reader's turn can still be a guess.
+export function screenMoveFits(fen, from, to) {
+    const fields = String(fen).split(' ');
+    const board = new Chess();
+    let read = false;
+    for(const side of fields[1] === 'b' ? ['b', 'w'] : ['w', 'b']) {
+        const swapped = side !== fields[1];
+        if(!board.load([fields[0], side, fields[2] || '-', swapped ? '-' : fields[3] || '-', fields[4] || '0', fields[5] || '1'].join(' ')))
+            continue;
+        read = true;
+        if(board.moves({ square: from, verbose: true }).some(move => move.to === to)) return true;
+    }
+    return !read;
 }
 
 export function screenRoots(fen, variant) {
@@ -214,9 +230,24 @@ export async function arrangeMoves({ lines, books, fen, settings, personality, k
     return move ? [{ ...ranked[moves.indexOf(move)], kind: kindOf(ranked[moves.indexOf(move)], 0) }] : [];
 }
 
-export function moveShapes(moves, settings, opponent = false) {
+// Future Moves gets the reply and our next move from each suggestion's line, like the GUI's live board.
+// The reply respects the enemy piece filters, and the line stops at the first illegal or filtered move.
+export async function futureLines(moves, { fen, variant, settings }) {
+    if(!settings.showFutureMoves || settings.moveAsFilledSquares) return [];
+    const { filterHintMoves } = await modules();
+    const hints = { ...settings, detail: 'full', playerColor: settings.playerColor ?? fen.split(' ')[1] };
+    const allowMove = move => filterHintMoves([move], hints, move.fen).length > 0;
+    const config = { fen, pvLimit: 3, chessVariant: variant };
+    return moves.map(move => move.kind !== 'book' && (move.detail ?? 'full') === 'full' && move.pv?.length > 1
+        ? replayPv(move.pv, config, allowMove).slice(1).map(frame => frame.lastMove) : []);
+}
+
+export function moveShapes(moves, settings, opponent = false, futures = []) {
     if(settings.opacity === 0) return [];
     const marked = new Set(), opacity = settings.opacity / 100;
+    // Future arrows never repeat a suggestion or each other.
+    const drawn = new Set(moves.map(({ code }) => parseVariantMove(code)).filter(Boolean).map(move => move.from + move.to));
+    let futureId = 0;
     return moves.flatMap(({ code, kind, detail }, index) => {
         const move = parseVariantMove(code);
         if(!move?.from || !move.to) return [];
@@ -233,7 +264,17 @@ export function moveShapes(moves, settings, opponent = false) {
         if(detail && detail !== 'full') return square(detail === 'piece' ? move.from : move.to, detail === 'destination');
         if(settings.moveAsFilledSquares) return [...square(move.from, false), ...square(move.to, true, 1)];
         const scale = 1 - 0.5 * (index / Math.max(moves.length - 1, 2));
-        return [shape('arrow', [move.from, move.to], moveArrowConfig(opponent ? 'opponent' : kind === 'book' ? 'book' : 'best',
-            color, opacity, scale))];
+        const arrow = shape('arrow', [move.from, move.to], moveArrowConfig(opponent ? 'opponent' : kind === 'book' ? 'book' : 'best',
+            color, opacity, scale));
+        // On the opponent's turn the reply is ours.
+        const replyColor = opponent ? settings.colors.best : settings.colors.opponent;
+        // Faint dashed arrows in the mover's color and the suggestion's size, numbered after the regular ids.
+        const future = (futures[index] ?? []).flatMap(([from, to], step) => {
+            if(drawn.has(from + to)) return [];
+            drawn.add(from + to);
+            return [{ ...shape('arrow', [from, to], moveArrowConfig('futureTinted', step % 2 ? color : replyColor, opacity, scale)),
+                id: 1000 + ++futureId, ...(settings.futureMovesOnHover ? { hoverSquare: move.from } : {}) }];
+        });
+        return [arrow, ...future];
     });
 }

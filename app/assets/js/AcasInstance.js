@@ -23,6 +23,8 @@ import SuggestionMix, { suggestionMixKeys } from './instance/suggestionMix.js';
 import { removeMetricShapes } from './instance/metricShapes.js';
 import { hasPersonalityBias, parsePersonalitySetting, rankProfileMoves } from './personality/profile.js';
 import { watchPieceTheme } from './misc/pieceThemes.js';
+import { collectFutureMoves, futureMoveKeys } from './instance/futureMoves.js';
+import FutureLine from './instance/futureLine.js';
 
 const logEngineMessages = false,
       debugLogsEnabled = false;
@@ -31,8 +33,7 @@ const ALL_MOVES_MULTIPV = 200;
 
 const configKeys = Object.freeze([
     'engineElo', 'engineEnemyElo', 'moveSuggestionAmount', 'arrowOpacity',
-    'displayMovesOnExternalSite', 'showMoveGhost', 'showOpponentMoveGuess',
-    'showOpponentMoveGuessConstantly', 'onlyShowTopMoves', 'maxMovetime',
+    'displayMovesOnExternalSite', 'showMoveGhost', 'onlyShowTopMoves', 'maxMovetime',
     'chessVariant', 'chessEngine', 'useExternalChessEngine', 'lc0Weight', 'modernLc0Weight', 'maia3Model', 'maia3Provider',
     'engineNodes', 'chessFont', 'useChess960', 'alwaysMyTurn', 'openingBookName', 'personality',
     'onlyCalculateOwnTurn', 'ttsVoiceEnabled', 'ttsVoiceName',
@@ -48,7 +49,7 @@ const configKeys = Object.freeze([
     'enableMoveRatings', 'enableEnemyFeedback', 'feedbackEngineDepth', 'learningMode', 'learningPvAnimation',
     'learningPvAnimationStopOnEnemyMove', 'feedbackInPip', 'feedbackMoveCounts', 'feedbackEloEstimate', 'feedbackEmojis',
     'enableAdvancedElo', 'advancedEloDepth', 'advancedSearchMode', 'advancedSearchMovetime', 'moveAsFilledSquares',
-    'movesOnDemand', ...hintSettingKeys, ...pipSettingKeys, ...suggestionMixKeys, 'externalChessEngine'
+    'movesOnDemand', ...hintSettingKeys, ...pipSettingKeys, ...suggestionMixKeys, ...futureMoveKeys, 'externalChessEngine'
 ].reduce((o, k) => (o[k] = k, o), {}));
 
 export default class AcasInstance {
@@ -1401,32 +1402,17 @@ export default class AcasInstance {
         }
         moveObjects = normalMoves;
 
-        const validFutureMoves = (!review && !mixCurrent && hints.detail === 'full' ? this.pV[profile].futureMoves : [])
-            // Filter out future moves that don't start from same square as parent move ends
-            .filter(futureMove => {
-                const parent = futureMove.parentMove;
-                const futureStart = futureMove.player?.[0];
-
-                if(!parent || !futureStart) return false;
-
-                return normalMoves.some(normalMove =>
-                    !normalMove.playerHidden && normalMove.hintDetail === 'full' &&
-                    normalMove.player?.[0] === parent.from &&
-                    normalMove.player?.[1] === parent.to &&
-                    (!futureMove.positionFen || futureMove.positionFen === fen && normalMove.playerUci === parent.uci
-                        && normalMove.opponentUci === futureMove.afterReply) &&
-                    (!parent.shot || normalMove.playerUci === parent.uci) &&
-                    normalMove.player?.[1] === futureStart
-                );
-            })
-            // Filter out duplicates
-            .filter((move, index, moves) =>
-                index === moves.findIndex(m =>
-                    m.player?.[0] === move.player?.[0] &&
-                    m.player?.[1] === move.player?.[1] &&
-                    m.playerUci === move.playerUci
-                )
-            );
+        const futureSettings = await this.getConfigValues([...futureMoveKeys, 'moveAsFilledSquares',
+            'primaryArrowColorHex', 'secondaryArrowColorHex', 'opponentArrowColorHex'], profile);
+        if(!isCurrent()) return;
+        const futureAllowed = !review && hints.detail === 'full' && !futureSettings.moveAsFilledSquares;
+        const { moves: validFutureMoves, lines } = await collectFutureMoves(
+            futureAllowed ? normalMoves : [],
+            futureAllowed && !mixCurrent ? variables.futureMoves : [],
+            { enabled: futureAllowed && futureSettings.showFutureMoves, count: futureSettings.futureMoveCount,
+                fen, hints, isCurrent }
+        );
+        if(!isCurrent()) return;
 
         // Remove normal moves completely when opacity is <= 1 (1 - 100)
         // Only remove moves belonging to the current profile.
@@ -1441,6 +1427,15 @@ export default class AcasInstance {
 
         await this.Interface.markMoves(moveObjects, profile, hints, isCurrent, silent);
         if(!isCurrent()) return;
+        const visibleLines = variables.onlyShowWarningMoves
+            ? lines.filter(line => variables.pipWarningMoves?.includes(line.move)) : lines;
+        if(futureAllowed && futureSettings.showFutureMoves && futureSettings.futureMoveCount > 3 && visibleLines.length
+            && normalMoveOpacity > 1) {
+            this.futureLine ??= new FutureLine(this);
+            this.futureLine.update(visibleLines, profile, futureSettings.futureMoveCount, {
+                player: futureSettings.primaryArrowColorHex, secondary: futureSettings.secondaryArrowColorHex,
+                opponent: futureSettings.opponentArrowColorHex, opacity: normalMoveOpacity / 100 });
+        } else if(!this.futureLine?.active) this.futureLine?.clear(profile);
         if(!silent) variables.pastMoveObjects = [];
 
         const presentedMoves = moveObjects.filter(move => !move.isFuture && !move.playerHidden)
@@ -1544,6 +1539,7 @@ export default class AcasInstance {
     killEngine(i) {
         if(this.debugLogsEnabled) console.warn('Killing engine', i);
         const removedProfile = typeof i === 'string' ? i : this.engines[i]?.profileName;
+        if(!this.freezeEngineKilling?.[removedProfile]) this.futureLine?.clear(removedProfile);
 
         if(typeof i === 'string') {
             if(this.freezeEngineKilling?.[i]) return;
@@ -1630,6 +1626,7 @@ export default class AcasInstance {
     close() {
         if(!this.instanceClosed) logActivity('instance', 'Instance closed.', { instanceID: this.instanceID });
         this.instanceClosed = true;
+        this.futureLine?.destroy();
         SYNC_ASSISTANCE_CONCEALMENT().catch(console.error);
         clearScreenOverlay(this.instanceID);
         updatePipHints(this);

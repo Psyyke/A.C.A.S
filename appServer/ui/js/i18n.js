@@ -2907,7 +2907,8 @@
         'suggestQueen', 'suggestKing', 'suggestOtherPieces', 'suggestEnemyPawn', 'suggestEnemyKnight',
         'suggestEnemyBishop', 'suggestEnemyRook', 'suggestEnemyQueen', 'suggestEnemyKing', 'suggestEnemyOtherPieces',
         'alwaysMyTurn', 'onlyCalculateOwnTurn', 'reverseSide', 'onlyShowWarningMoves', 'markMistakeMoves',
-        'markBlunderMoves', 'markMissMoves', 'moveAsFilledSquares', 'webhookEnabled', 'webhookUrl',
+        'markBlunderMoves', 'markMissMoves', 'moveAsFilledSquares', 'showFutureMoves', 'futureMovesOnHover', 'movesOnDemand',
+        'webhookEnabled', 'webhookUrl',
         'webhookMessageTemplate'];
     const independentDomKeys = {
         visionSettings: '*[data-translation-rendering-title]',
@@ -3223,7 +3224,8 @@
         renderVisionSide: 'Vision overlay side', alwaysMyTurn: 'Always my turn', onlyCalculateOwnTurn: 'Only own turn',
         reverseSide: 'Reverse side', autoConceal: 'Auto conceal (ms)', onlyShowWarningMoves: 'Only warning moves',
         markMistakeMoves: 'Mistakes', markBlunderMoves: 'Blunders', markMissMoves: 'Misses',
-        moveAsFilledSquares: 'Use colored squares', webhookEnabled: 'Enabled', webhookUrl: 'Discord webhook URL',
+        moveAsFilledSquares: 'Use colored squares', showFutureMoves: 'Future moves', futureMovesOnHover: 'Only on hover', movesOnDemand: 'Moves On Demand',
+        webhookEnabled: 'Enabled', webhookUrl: 'Discord webhook URL',
         sendMoveHistory: 'Send move history',
         webhookMessageTemplate: 'Message template',
         visionSettings: 'Rendering settings', filterPieces: 'Filter shown pieces', ownPieces: 'Own pieces',

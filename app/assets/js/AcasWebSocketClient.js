@@ -19,6 +19,9 @@ const mobileDevice = navigator.userAgentData?.mobile === true
 let screenOverlaySupported = null;
 let screenOverlayOffsetsSupported = false;
 let screenOverlayCaptureSupported = false;
+let screenOverlayHoverSupported = false;
+let screenBoardPressesSupported = false;
+let screenBoardPressesSent = false;
 let screenOverlayStatusMessage = '';
 let screenOverlayStatusCode = null;
 let screenOverlayStatusDetail = '';
@@ -89,6 +92,15 @@ function syncNativeShortcuts() {
     if(key === nativeShortcutKey || !nativeShortcutsSupported) return;
     nativeShortcutKey = key;
     ws.socket.send(JSON.stringify({ type: 'screenShortcutControl', msg: bindings }));
+}
+
+// Screen boards have no page pointer, so Moves On Demand asks the server for their square presses.
+function syncScreenBoardPresses() {
+    if(ws.socket?.readyState !== WebSocket.OPEN || !screenBoardPressesSupported) return;
+    const enabled = isNativeShortcutsWanted();
+    if(enabled === screenBoardPressesSent) return;
+    screenBoardPressesSent = enabled;
+    ws.socket.send(JSON.stringify({ type: 'screenPressControl', msg: { enabled } }));
 }
 
 function isDesktopCaptureEnabled() {
@@ -484,6 +496,9 @@ const ws = new AcasWebSocketClient((type, data) => {
             screenOverlaySupported = null;
             screenOverlayOffsetsSupported = false;
             screenOverlayCaptureSupported = false;
+            screenOverlayHoverSupported = false;
+            screenBoardPressesSupported = false;
+            screenBoardPressesSent = false;
             screenOverlayStatusMessage = '';
             screenOverlayStatusCode = null;
             screenOverlayStatusDetail = '';
@@ -500,6 +515,9 @@ const ws = new AcasWebSocketClient((type, data) => {
             screenOverlaySupported = null;
             screenOverlayOffsetsSupported = false;
             screenOverlayCaptureSupported = false;
+            screenOverlayHoverSupported = false;
+            screenBoardPressesSupported = false;
+            screenBoardPressesSent = false;
             screenOverlayCapabilitiesRequested = false;
             clearTimeout(screenOverlayStatusTimer);
             if(isScreenOverlayEnabled()) setScreenOverlayStatus('connecting', 'Connecting to the local server...');
@@ -529,6 +547,9 @@ const ws = new AcasWebSocketClient((type, data) => {
                     if(typeof msg?.offsets === 'boolean') screenOverlayOffsetsSupported = msg.offsets;
                     if(typeof msg?.capture === 'boolean') screenOverlayCaptureSupported = msg.capture;
                     if(typeof msg?.offsets === 'boolean') {
+                        screenOverlayHoverSupported = msg.hover === true;
+                        screenBoardPressesSupported = msg.presses === true;
+                        syncScreenBoardPresses();
                         nativeShortcutsSupported = msg.shortcuts === true;
                         syncNativeShortcuts();
                         clearTimeout(desktopCaptureTimer);
@@ -575,6 +596,11 @@ const ws = new AcasWebSocketClient((type, data) => {
                     if(document.hasFocus() && (document.activeElement?.isContentEditable
                         || document.activeElement?.matches?.('input, textarea, select'))) break;
                     HANDLE_INPUT_ACTION(msg.action, 'server');
+                    break;
+                case 'screenBoardPress':
+                    if(typeof msg?.positionId === 'string' && /^[a-z]\d{1,2}$/.test(msg?.square))
+                        document.dispatchEvent(new CustomEvent('acas-screen-board-press',
+                            { detail: { positionId: msg.positionId, square: msg.square } }));
                     break;
             }
 
@@ -660,6 +686,7 @@ function updateScreenOverlayConnection() {
     // Sharing alone doesn't need the server, but can use shortcuts while another feature connects it.
     if(isNativeShortcutsWanted() && ws.socket?.readyState === WebSocket.OPEN) requestScreenOverlayCapabilities();
     syncNativeShortcuts();
+    syncScreenBoardPresses();
     syncDesktopCapture();
 }
 
@@ -702,7 +729,11 @@ export function sendScreenOverlay(snapshot) {
         return false;
     }
     const message = JSON.stringify({ type: 'screenOverlay', msg: {
-        ...snapshot, ...(screenOverlayOffsetsSupported ? { offset } : {})
+        ...snapshot, ...(screenOverlayOffsetsSupported ? { offset } : {}),
+        // Older servers reject hoverSquare, so those hints simply stay hidden there.
+        ...(screenOverlayHoverSupported || !snapshot.shapes?.some(shape => shape.hoverSquare) ? {} : {
+            shapes: snapshot.shapes.map(({ hoverSquare, ...shape }) => hoverSquare ? { ...shape, display: 'none' } : shape)
+        })
     } });
     if(new TextEncoder().encode(message).byteLength > 512 * 1024 || ws.socket.bufferedAmount > 512 * 1024) {
         clearScreenOverlay(snapshot.instanceId);

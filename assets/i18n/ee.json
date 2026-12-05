@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Tulevased käigud",
+        "pick": "Vali käik uurimiseks",
+        "previous": "Eelmine käik",
+        "next": "Järgmine käik",
+        "close": "Sulge ja naase reaalajas lauale"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Loo või ühenda avanguraamatuid",
         "[data-translation-search-standard]": "Sügavus / sõlmed",
@@ -148,6 +155,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Vali, mida see profiil filtreerib"
     },
     "configTranslations": {
+        "showFutureMoves": ["Tulevased käigud","Käigud, mida mootor ootab"],
+        "futureMoveCount": ["Tulevaste käikude arv"],
+        "futureMovesOnHover": ["Ainult hõljutamisel","Näita nupu kohal hõljutamisel"],
         "concealAssistanceActive": ["Peida abi", "Peida vihjed ja peata kõne analüüsi katkestamata"],
         "mediaKeepAlive": ["Taustaheli", "Proovib hoida rakendust aktiivsena kui hõljuv paneel on suletud"],
         "ghostScreenCapture": ["Loe ekraani serveriga", "Luba kohalikul serveril mängulaud leida ja seda lugeda ilma brauseris ekraani jagamata"],
@@ -205,8 +215,6 @@
         "markBlunderMoves": ["Jämedad vead", "Märgi jämedad vead"],
         "markMissMoves": ["Kasutamata võimalused", "Märgi kasutamata jäänud matid"],
         "secondaryArrowColorHex": ["Teisejärgulise käikude noole värv", "Muude käikude noolte värv"],
-        "showOpponentMoveGuess": ["Vastase käigu oletus", "Kuva mootori oletus selle kohta, millise käigu vastane tõenäoliselt teeb pärast seda, kui teete soovitatud käigu"],
-        "showOpponentMoveGuessConstantly": ["Pidevalt nähtav", "Vastase käigu oletus on pidevalt nähtav"],
         "ttsVoiceEnabled": ["Käikude ettelugemine", "Kuula parimaid käike"],
         "ttsVoiceSpeed": ["Kõne kiirus (1 - 100)", "Suurem arv tähendab kiiremat kõnet"],
         "themeColorHex": ["Teema värv"],

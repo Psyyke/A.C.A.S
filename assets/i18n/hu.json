@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Jövőbeli lépések",
+        "pick": "Válassz egy lépést a felfedezéshez",
+        "previous": "Előző lépés",
+        "next": "Következő lépés",
+        "close": "Bezárás és vissza az élő táblához"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Könyvek készítése vagy egyesítése",
         "[data-translation-search-standard]": "Mélység / csomópontok",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Válassza ki, mit válogat össze ez a profil"
     },
     "configTranslations": {
+        "showFutureMoves": ["Jövőbeli lépések","A motor által várt lépések"],
+        "futureMoveCount": ["Jövőbeli lépések száma"],
+        "futureMovesOnHover": ["Csak ráhúzáskor","Mutasd, ha a bábura húzod az egeret"],
         "concealAssistanceActive": ["Segítség elrejtése", "Elrejti a tippeket és szünetelteti a beszédet az elemzés leállítása nélkül"],
         "mediaKeepAlive": ["Háttérhang", "Megpróbálja aktívan tartani az alkalmazást ha a lebegő panel zárva van"],
         "ghostScreenCapture": ["Képernyő olvasása a szerverrel", "Engedélyezze, hogy a helyi szerver megkeresse és beolvassa a táblát a böngésző képernyőmegosztása nélkül"],
@@ -207,8 +217,6 @@
         "markBlunderMoves": ["Súlyos hibák", "Súlyos hibák jelölése"],
         "markMissMoves": ["Kihagyott lehetőségek", "Elszalasztott mattok jelölése"],
         "secondaryArrowColorHex": ["Másodlagos lépésnyíl színe", "Más lépések nyilainak színe"],
-        "showOpponentMoveGuess": ["Ellenfél lépés becslés", "Mutasd a motor becslését, hogy milyen lépést valószínűleg tesz az ellenfél, miután a javasolt lépést játszottad"],
-        "showOpponentMoveGuessConstantly": ["Folyamatosan látható", "Ellenfél lépés becslés folyamatosan látható"],
         "ttsVoiceEnabled": ["TTS hang aktiválása", "Hallgasd a legjobb lépéseket"],
         "ttsVoiceSpeed": ["TTS hang sebessége (1 - 100)", "Magasabb szám, gyorsabb sebesség"],
         "themeColorHex": ["Téma színe"],

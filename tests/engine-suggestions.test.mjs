@@ -108,12 +108,27 @@ test('root moves are unique irrespective of predicted replies, retaining the new
     const create = (root, reply, rank = 1) => CREATE_MOVE_OBJ({
         playerMove: parseVariantMove(root), opponentMove: parseVariantMove(reply), profile: 'main', ranking: rank
     });
+
     const [moves, removed] = GET_UNIQUE_MOVES([create('f3h3', null), create('f3h3', 'f8c5')]);
     assert.equal(removed, 1);
     assert.equal(moves.length, 1);
     assert.equal(moves[0].opponentUci, 'f8c5');
     assert.equal(GET_UNIQUE_MOVES([create('a7a8q', null), create('a7a8n', null)])[0].length, 2);
     assert.equal(GET_UNIQUE_MOVES([create('f3h3', null, 1), create('f3h3', 'f8c5', 2)])[0][0].ranking, 1);
+});
+
+test('streamed suggestions retain a long legal PV and discard an illegal tail beyond the old ghost', async () => {
+    const { instance, profile, displays } = harness({ amount: 1 });
+    const calc = profile.pendingCalculations[0];
+    instance.currentFen = calc.fen = calc.analyzedFen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    calc.legalRootMoves = legalRootMoves(calc.fen);
+    const pv = ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6', 'b5a4', 'g8f6'];
+    await engineMessageProcessor.call(instance, `info depth 8 score cp 20 pv ${pv.join(' ')}`, 'main');
+    assert.deepEqual(displays.at(-1).moves[0].pv, pv);
+    await engineMessageProcessor.call(instance, `info depth 9 score cp 20 pv ${[...pv.slice(0, 4), 'f1f5', ...pv.slice(5)].join(' ')}`, 'main');
+    assert.deepEqual(displays.at(-1).moves[0].pv, pv.slice(0, 4));
+    await engineMessageProcessor.call(instance, 'bestmove e2e4', 'main');
+    assert.deepEqual(displays.at(-1).moves[0].pv, pv.slice(0, 4));
 });
 
 for(const options of [{}, { onlyTop: true }, { mix: true }]) {

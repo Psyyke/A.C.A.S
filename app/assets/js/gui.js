@@ -5,6 +5,7 @@ import { acasInstanceContainer, settingsNavbarGlobalElem, importSettingsBtn, exp
     webhookMessageTemplateInput, webhookTemplateHighlightElem, themeColorInput,
     backgroundTextureInput, customBackgroundBlurInput, customBackgroundDimInput, getActivityLogElements } from './gui/elementDeclarations.js';
 import { importSettings, exportSettings, resetSettings, migrateFeedbackSettings, migratePipSettings, migrateSuggestionMixSettings, queueConfigUpdate } from './gui/settings.js';
+import { migrateFutureMoveSettings } from './instance/futureMoves.js';
 import { initializeDropdowns, addDropdownItem } from './gui/domDropdown.js';
 import { monitorInstances, monitorInstanceTabs, toggleSelectedNavbarItem } from './gui/instances.js';
 import { initializeInputElems, setInputValue, getInputValue } from './gui/domInputs.js';
@@ -336,6 +337,7 @@ export async function initGUI() {
         migrateFeedbackSettings(config);
         migratePipSettings(config);
         migrateSuggestionMixSettings(config);
+        migrateFutureMoveSettings(config);
         migrateLegacyPenaSettings(config);
     });
     migrateLegacyPenaStorage();

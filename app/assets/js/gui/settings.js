@@ -7,6 +7,7 @@ import { logActivity, formatLogValue } from '../misc/activityLog.js';
 import { clearCustomBackgroundImage } from './customBackground.js';
 import { pipSettingKeys } from './pip.js';
 import { updateConfig } from '../misc/configStorage.js';
+import { migrateFutureMoveSettings } from '../instance/futureMoves.js';
 
 let dynamicOptionThrottleSettingUpdate = null;
 let settingsUpdateVersion = 0;
@@ -175,6 +176,7 @@ export function importSettings() {
                 migrateFeedbackSettings(jsonData);
                 migratePipSettings(jsonData);
                 migrateSuggestionMixSettings(jsonData);
+                migrateFutureMoveSettings(jsonData);
                 await updateConfig(config => {
                     for(const key of Object.keys(config)) delete config[key];
                     Object.assign(config, jsonData);

@@ -168,7 +168,8 @@ function APPLY_ASSISTANCE_CONCEALMENT(isConcealed, scheduleAutoConceal = true) {
             if('speechSynthesis' in window) window.speechSynthesis.cancel();
 
             if(BoardDrawerSvg && isConcealed) BoardDrawerSvg.style.display = 'none';
-            else if(BoardDrawerSvg) {
+            if(isConcealed) instance.futureLine?.clear();
+            if(BoardDrawerSvg && !isConcealed) {
                 BoardDrawerSvg.style.display = 'block';
 
                 for(const profileName of Object.keys(instance.pV)) {
@@ -1089,8 +1090,14 @@ async function GET_PROFILE_FOR_INSTANCE(profileName, instanceID) {
             profile.config.chessEngine, profile.config.useExternalChessEngine, profile.config.enableAdvancedElo);
     }
 
-    if(window.ACAS_SCREENSHARE_ONLY) profile.config.movesOnDemand = false;
+    if(SCREEN_ONLY_BLOCKS_DEMAND()) profile.config.movesOnDemand = false;
     return profile;
+}
+
+// Without the userscript, piece presses can only come from the server's screen overlay.
+function SCREEN_ONLY_BLOCKS_DEMAND() {
+    return Boolean(window.ACAS_SCREENSHARE_ONLY)
+        && !document.querySelector('input[data-key="ghostScreenOverlay"]')?.checked;
 }
 
 async function GET_PROFILE_NAMES(instanceID = SETTING_FILTER_OBJ.instanceID) {
@@ -1139,7 +1146,7 @@ async function GET_ACTIVE_ENGINE_NAME(profileName) {
 
 function RESOLVE_GM_CFG_VALUE(config, key, instanceID, profileID) {
     if(profileID === null) return null;
-    if(window.ACAS_SCREENSHARE_ONLY && key === 'movesOnDemand') return false;
+    if(key === 'movesOnDemand' && SCREEN_ONLY_BLOCKS_DEMAND()) return false;
     if(typeof profileID === 'object') {
         profileID = profileID.name;
     }

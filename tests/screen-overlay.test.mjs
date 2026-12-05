@@ -76,7 +76,7 @@ test('unsupported or unsafe drawing fields produce explicit status errors, even 
         [s => { s.config.existingElem = {}; }, /Unsupported shape config field: existingElem/],
         [s => { s.pixelArt = 'unknown'; }, /Invalid pixel art shape/],
         [s => { s.type = 'rectangle'; s.pixelArt = 'knight'; }, /Invalid pixel art shape/],
-        [s => { s.hoverSquare = 'd5'; }, /Invalid defensive hover square/],
+        [s => { s.hoverSquare = 'z9'; }, /Invalid hover square/],
         [s => { s.pixelArt = 'thread'; s.positions = ['a1', 'a1']; }, /distinct squares/],
         [s => { s.config.style = 'background-image:url(https://evil);'; }, /Unsupported shape style: background-image/],
         [s => { s.config.style = 'fill:url(https://evil);'; }, /shape style value: fill/],
@@ -713,6 +713,22 @@ test('click-through native hover maps display coordinates and stops polling when
     assert.equal(manager.hoverTimer, null);
     manager.disconnect(client);
     assert.equal(manager.hoverTimer, null);
+});
+
+test('hover-only drawings track the cursor without solid pixels', t => {
+    const win = new FakeWindow(), client = {}, cursor = { x: -100, y: -100 };
+    win.autoPaint = false;
+    const manager = new ScreenOverlayManager({ createWindow: () => win, screen: { ...screen, getCursorScreenPoint: () => cursor } });
+    t.after(() => manager.close());
+    const data = { ...snapshot(), shapes: [{ ...shape(), hoverSquare: 'e2' }] };
+    manager.receive(client, data);
+    win.webContents.emit('did-finish-load');
+    const bounds = manager.clients.get(client).get(data.instanceId).bounds;
+    cursor.x = bounds.x + bounds.width * 4.5 / 8;
+    cursor.y = bounds.y + bounds.height * 6.5 / 8;
+    manager.syncHover();
+    assert.ok(manager.hoverTimer);
+    assert.equal(win.messages.filter(message => message[0] === 'screenOverlayPointer').at(-1)?.[1], 'e2');
 });
 
 test('plain evaluation bars animate only changed scores, retarget without jumps and respect reduced motion', async t => {

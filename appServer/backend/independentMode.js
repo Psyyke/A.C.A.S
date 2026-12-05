@@ -5,7 +5,7 @@ import { startEngine, sendToProcess, findAliveEngineObj, killAllBy, savedEngines
     clearSavedEngineOptions, getSavedEngineOptions, saveEngineOptions, replaceSavedEngineOptions } from './engine.js';
 import { findUciOption, formatSetOption, getSavedUciOptionsToReplay } from './engineOptions.js';
 import { desktopBoardReader, screenOverlayInput, screenOverlays } from './screenOverlay.js';
-import { arrangeMoves, moveShapes, bookCode, legalBookMoves, screenVariant, screenRoots, screenEnginePosition, loadBook, loadPersonality, evaluationBar, confirmedGameResult, parseSpeechMove, recoverScreenMove } from './independentPicks.js';
+import { arrangeMoves, moveShapes, futureLines, bookCode, legalBookMoves, screenVariant, screenRoots, screenEnginePosition, loadBook, loadPersonality, evaluationBar, confirmedGameResult, parseSpeechMove, recoverScreenMove } from './independentPicks.js';
 import { toast, createEngineID } from './util.js';
 import { createEngineConfig, readEngineConfig } from './independentConfig.js';
 import { mainWindow } from './main.js';
@@ -81,6 +81,8 @@ class IndependentRunner {
         this.openedEngines = parent?.openedEngines ?? new Set();
         this.files = new Map();
         this.lines = [];
+        this.fallbackLines = [];
+        this.recentLines = new Map();
         this.books = [];
         this.engineId = engineId ?? store.get(ENGINE_KEY, null);
         this.hidden = store.get(HIDDEN_KEY, false) === true && Boolean(this.shortcuts().concealAssistance);
@@ -156,6 +158,7 @@ class IndependentRunner {
         else runner.ensureEngine(savedEngines.find(engine => engine.engineId === engineId))
             .catch(error => toast('error', `Independence mode could not start the engine: ${error.message}`, 8000));
         runner.scheduleConceal();
+        this.syncPresses();
         return { engineId, alreadyActive: false };
     }
 
@@ -374,9 +377,11 @@ class IndependentRunner {
             this.publish();
             return;
         }
+        if(previous.movesOnDemand !== settings.movesOnDemand) this.syncPresses();
         if(engineId !== this.analysisEngineId()) return;
+        this.recentLines.clear();
         const turnChanged = turnFlags.some(key => previous[key] !== settings[key]);
-        const searchChanged = ['searchMode', 'depth', 'nodes', 'movetime', 'suggestions', 'onlyShowWarningMoves', 'sendMoveHistory']
+        const searchChanged = ['searchMode', 'depth', 'nodes', 'movetime', 'suggestions', 'onlyShowWarningMoves', 'sendMoveHistory', 'movesOnDemand']
             .some(key => previous[key] !== settings[key]);
         const policyChanged = Object.keys(settings).some(key => !['searchMode', 'depth', 'nodes', 'movetime'].includes(key)
             && JSON.stringify(previous[key]) !== JSON.stringify(settings[key]));
@@ -501,7 +506,42 @@ class IndependentRunner {
         this.sweepTimer.unref?.();
         desktopBoardReader.control(client, { enabled: true });
         this.configureShortcuts();
+        this.syncPresses();
         this.scheduleConceal();
+    }
+
+    // Moves On Demand hears clicks on the real board. The server maps the click to a square of the read position.
+    pressesWanted() {
+        const root = this.parent ?? this;
+        return [root, ...root.runners.values()].some(runner => runner.settings(runner.analysisEngineId()).movesOnDemand);
+    }
+
+    syncPresses() {
+        const root = this.parent ?? this;
+        if(!root.client) return;
+        screenOverlayInput.configurePresses(root.client, this.pressesWanted());
+    }
+
+    demandFor(engineId) {
+        if(!this.settings(engineId).movesOnDemand) return undefined;
+        return this.demand?.fen === this.analysis?.fen ? this.demand : null;
+    }
+
+    press({ positionId, square } = {}) {
+        if(!this.parent) for(const runner of this.runners.values())
+            if(this.openedEngines.has(runner.analysisEngineId())) runner.press({ positionId, square });
+        const state = this.state, fen = this.analysis?.fen;
+        if(!state || !fen || positionId !== state[5] || !this.settings(this.analysisEngineId()).movesOnDemand) return;
+        // legalMoves already belong to the analyzed side, so only those pieces answer a press.
+        const moves = [...this.legalMoves].filter(code => code.startsWith(square) && !/\d/.test(code[square.length]));
+        if(!moves.length || this.demand?.fen === fen && this.demand.square === square) return;
+        this.rememberLines();
+        this.demand = { fen, square, moves };
+        // The old arrows stay up until this piece's own results replace them.
+        this.keepCandidates();
+        this.recallLines();
+        this.publish();
+        void this.search();
     }
 
     stop() {
@@ -526,7 +566,9 @@ class IndependentRunner {
         this.metrics?.close();
         this.metrics = this.metricKey = null;
         this.metricShapes = [];
+        this.demand = null;
         if(!this.parent) {
+            screenOverlayInput.configurePresses(client, false);
             screenOverlayInput.disconnectShortcuts(client);
             desktopBoardReader.disconnect(client);
             screenOverlays.disconnect(client);
@@ -565,6 +607,7 @@ class IndependentRunner {
             if(msg.error && msg.error !== this.overlayError) toast('warning', msg.error, 8000);
             this.overlayError = msg.error;
         }
+        else if(type === 'screenBoardPress') this.press(msg);
         else if(type === 'screenShortcut') this.shortcut(msg.action);
         else if(type === 'screenShortcutStatus') this.shortcutStatus(msg);
         else if(type !== 'screenBoardEvent') return;
@@ -575,6 +618,9 @@ class IndependentRunner {
                 screenOverlays.receive(this.client, { ...this.lastDrawing, geometry: this.geometry },
                     this.drawingOptions(this.lastDrawing));
             else this.publish();
+        }
+        else if(msg.type === 'lost' && msg.held && this.pressesWanted()) {
+            // Holding a piece for Moves On Demand pauses reading until release, but its arrows stay up.
         }
         else if(msg.type === 'lost') {
             this.pauseDynamicContext();
@@ -748,6 +794,8 @@ class IndependentRunner {
                 opponentMoveTime: this.opponentMoveTime };
         }
         this.syncDynamicContext();
+        const previousFen = this.analysis?.fen;
+        this.rememberLines();
         this.updateAnalysis({ retainMetrics, boardChanged: true });
         const result = canConfirmResult && this.variant === 'chess'
             ? confirmedGameResult(previous, state, sourceEvent, this.analysis.playerColor) : null;
@@ -766,7 +814,11 @@ class IndependentRunner {
         }
         // Another board (a different tab, video or window) is another game for the engine too.
         this.newGame = this.newGame || (!resuming && (event === 'new' || event === 'resync')) || !previous;
-        this.clearCandidates();
+        // Selecting or hovering a piece can change site highlights without changing the position.
+        // Keep those drawings up until the new search replaces them, instead of blinking.
+        if(previous && previousFen === this.analysis.fen) this.keepCandidates();
+        else this.clearCandidates({ keepRecent: true });
+        this.recallLines();
         void this.refreshBooks().then(() => this.publish());
         this.publish();
         void this.search();
@@ -803,7 +855,36 @@ class IndependentRunner {
             source: 'appServer', version: app.getVersion(), bestMove: 'Test message', fen: this.analysis?.fen || '' });
     }
 
-    clearCandidates() {
+    keepCandidates() {
+        const shown = this.lines.filter(Boolean);
+        if(shown.length) this.fallbackLines = shown;
+        this.lines = [];
+        this.done = false;
+    }
+
+    // A brief misread, like a click highlight flipping the turn, can return to a position that was just shown.
+    // Its last results come straight back while the engine checks them again.
+    linesKey() {
+        return `${this.analysis?.fen}|${this.demandFor(this.analysisEngineId())?.square ?? ''}`;
+    }
+
+    rememberLines() {
+        const shown = this.lines.filter(Boolean);
+        const lines = shown.length ? shown : this.fallbackLines;
+        if(!this.analysis || !lines.length) return;
+        const key = this.linesKey();
+        this.recentLines.delete(key);
+        this.recentLines.set(key, lines);
+        if(this.recentLines.size > 16) this.recentLines.delete(this.recentLines.keys().next().value);
+    }
+
+    recallLines() {
+        const lines = this.analysis && this.recentLines.get(this.linesKey());
+        if(lines) this.fallbackLines = lines;
+    }
+
+    clearCandidates({ keepRecent = false } = {}) {
+        if(!keepRecent) this.recentLines.clear();
         this.notifySpeech(null);
         this.lines = [];
         this.fallbackLines = [];
@@ -897,7 +978,13 @@ class IndependentRunner {
         if(!this.client || this.analysisEngineId() !== engineId || !this.state?.[4] || !this.legalMoves.size) return;
         const state = this.state;
         toast('error', `Independence mode could not start the search: ${error.message}`, 8000);
-        if(this.recoveryState === state && this.recoveryEngine === engineId) return;
+        if(this.recoveryState === state && this.recoveryEngine === engineId) {
+            // Out of retries, so nothing remembered for this board is confirmed anymore.
+            this.recentLines.clear();
+            this.fallbackLines = [];
+            this.publish();
+            return;
+        }
         this.recoveryState = state;
         this.recoveryEngine = engineId;
         const token = this.searchToken;
@@ -988,7 +1075,7 @@ class IndependentRunner {
         if(rank > (settings.onlyShowWarningMoves ? 200 : settings.suggestions)) return;
         if(tokens.includes('lowerbound') || tokens.includes('upperbound')) return;
         const value = kind => score !== -1 && tokens[score + 1] === kind ? Number(tokens[score + 2]) : null;
-        const entry = { code, cp: value('cp'), mate: value('mate') };
+        const entry = { code, cp: value('cp'), mate: value('mate'), pv: tokens.slice(pv + 1, pv + 4) };
         if(rank === 1) {
             session.primaryScore = { code, value: completedScore(entry, this.analysis.fen, state[2]),
                 gameVersion: this.dynamicGameVersion };
@@ -999,7 +1086,8 @@ class IndependentRunner {
             session.lastInfo.pv = tokens.slice(pv + 1).join(' ');
         }
         const previous = this.lines[rank - 1];
-        if(previous?.code === entry.code && previous.cp === entry.cp && previous.mate === entry.mate) return;
+        if(previous?.code === entry.code && previous.cp === entry.cp && previous.mate === entry.mate
+            && previous.pv?.join(' ') === entry.pv.join(' ')) return;
         this.lines[rank - 1] = entry;
         if(!settings.onlyTopMoves || settings.searchMode === 'infinite'
             || settings.renderOnExternalSite && settings.renderEvalBar && rank === 1) this.publish();
@@ -1044,7 +1132,8 @@ class IndependentRunner {
         const token = this.searchToken = (this.searchToken || 0) + 1;
         let session;
         try {
-            if(!state[4] || !variant || !this.analysis?.allowed || !this.legalMoves.size || this.awaitingState) {
+            const demand = this.demandFor(engine.engineId);
+            if(!state[4] || !variant || !this.analysis?.allowed || !this.legalMoves.size || this.awaitingState || demand === null) {
                 session = this.sessions.get(identifier(engine.engineId).identifierKey);
                 if(session) await this.stopSearch(session);
                 return;
@@ -1083,7 +1172,8 @@ class IndependentRunner {
                 session.warnedMulti = true;
                 toast('warning', 'This engine only reports one move. Warning moves need MultiPV alternatives.', 6000);
             }
-            const requested = settings.onlyShowWarningMoves ? Math.min(200, this.legalMoves.size) : settings.suggestions;
+            const requested = Math.min(settings.onlyShowWarningMoves ? Math.min(200, this.legalMoves.size) : settings.suggestions,
+                demand?.moves.length ?? Infinity);
             const count = Math.max(multi?.min ?? 1, Math.min(requested, multi?.max ?? requested));
             const changeMulti = multi && session.multiPv !== count;
             if(changeMulti) {
@@ -1108,7 +1198,7 @@ class IndependentRunner {
             session.lastInfo = {};
             session.lastRawInfo = '';
             session.primaryScore = null;
-            this.send(session, goCommand(settings));
+            this.send(session, goCommand(settings) + (demand ? ` searchmoves ${demand.moves.join(' ')}` : ''));
             if(settings.searchMode === 'movetime' && session.searchState === state) {
                 session.deadline = setTimeout(() => {
                     if(session.searchState !== state || this.state !== state || this.sessions.get(session.id.identifierKey) !== session) return;
@@ -1226,10 +1316,12 @@ class IndependentRunner {
             const lines = ready && this.lines.length ? this.lines.filter(Boolean).slice(0, settings.onlyShowWarningMoves ? 200 : settings.suggestions)
                 : this.fallbackLines;
             let moves = [];
-            if(engineVisible && settings.useForSuggestions && this.analysis?.allowed && (lines.length || this.books.length)) {
+            const demand = this.demandFor(this.analysisEngineId());
+            const books = demand === undefined ? this.books : this.books.filter(book => demand?.moves.includes(book.code));
+            if(engineVisible && settings.useForSuggestions && this.analysis?.allowed && (lines.length || books.length)) {
                 const personality = this.variant === 'chess' ? await this.asset('personality', settings.personality) : null;
                 const kept = this.pick?.fen === state[5] ? this.pick.move : null;
-                moves = await arrangeMoves({ lines: ready || lines.length ? lines : null, books: this.books, fen: this.analysis.fen,
+                moves = await arrangeMoves({ lines: ready || lines.length ? lines : null, books, fen: this.analysis.fen,
                     settings: { ...settings, playerColor: this.analysis.playerColor }, personality, kept });
             }
             if(revision !== this.publishRevision || client !== this.client || state !== this.state) return;
@@ -1249,8 +1341,11 @@ class IndependentRunner {
                 style: `opacity: ${boardOpacity};${(shape.config.style || '').replace(
                     /opacity\s*:\s*([\d.]+)\s*;/g, (_match, value) => `opacity: ${Number(value) * boardOpacity};`)}`
             } }));
-            snapshot.shapes = [...metrics, ...moveShapes(moves, settings,
-                this.analysis?.fen.split(' ')[1] !== this.analysis?.playerColor)];
+            const opponentTurn = this.analysis?.fen.split(' ')[1] !== this.analysis?.playerColor;
+            const futures = moves.length ? await futureLines(moves, { fen: this.analysis.fen, variant: this.variant,
+                settings: { ...settings, playerColor: this.analysis.playerColor } }) : [];
+            if(revision !== this.publishRevision || client !== this.client || state !== this.state) return;
+            snapshot.shapes = [...metrics, ...moveShapes(moves, settings, opponentTurn, futures)];
             if(engineVisible && settings.renderEvalBar && settings.renderOnExternalSite && this.analysis?.allowed) {
                 const bar = evaluationBar(this.lines[0], this.analysis.fen, settings.renderingOpacity);
                 if(bar) this.lastEvalBar = bar;

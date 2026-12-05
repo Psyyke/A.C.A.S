@@ -1131,13 +1131,18 @@
 								<input type="checkbox" data-key="onlyShowTopMoves" data-default-value="true"><div class="checkbox-fill">✔</div></div>
 							</div>
 							<div class="input-combination-box">
-								<div class="checkbox-input custom-input"><div><div class="input-title">Opponent move guess</div>
-									<div class="input-subtitle">Show the engine's guess of what move the enemy makes after you play the suggested move</div></div><div class="checkbox-container">
-									<input type="checkbox" data-key="showOpponentMoveGuess" data-default-value="false"><div class="checkbox-fill">✔</div></div>
+								<div class="checkbox-input custom-input"><div><div class="input-title">Future moves</div>
+									<div class="input-subtitle">Moves the engine expects next</div></div>
+									<div id="future-move-count" class="textfield-input custom-input disabled-input">
+										<input type="number" min="1" max="100" step="1" data-between="1-100" data-key="futureMoveCount" data-default-value="3" aria-label="Number of future moves">
+									</div>
+									<div class="checkbox-container">
+										<input type="checkbox" data-key="showFutureMoves" data-default-value="false"><div class="checkbox-fill">✔</div>
+									</div>
 								</div>
-								<div class="checkbox-input sub-input custom-input"><div><div class="input-title">Constantly visible</div>
-									<div class="input-subtitle">Opponent move guess constantly visible</div></div><div class="checkbox-container">
-									<input type="checkbox" data-key="showOpponentMoveGuessConstantly" data-default-value="false"><div class="checkbox-fill">✔</div></div>
+								<div class="checkbox-input sub-input custom-input disabled-input"><div><div class="input-title">Only on hover</div>
+									<div class="input-subtitle">Show them when hovering the piece</div></div><div class="checkbox-container">
+									<input type="checkbox" data-key="futureMovesOnHover" data-default-value="false"><div class="checkbox-fill">✔</div></div>
 								</div>
 							</div>
 						</div>

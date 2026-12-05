@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Budoucí tahy",
+        "pick": "Vyber tah k prozkoumání",
+        "previous": "Předchozí tah",
+        "next": "Další tah",
+        "close": "Zavřít a vrátit se k živé šachovnici"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Vytvořit nebo sloučit knihy",
         "[data-translation-search-standard]": "Hloubka / uzly",
@@ -148,6 +155,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Vyberte, co má tento profil zúžit"
     },
     "configTranslations": {
+        "showFutureMoves": ["Budoucí tahy","Tahy, které motor očekává"],
+        "futureMoveCount": ["Počet budoucích tahů"],
+        "futureMovesOnHover": ["Jen při najetí","Zobrazit při najetí na figuru"],
         "concealAssistanceActive": ["Skrýt nápovědu", "Skryje nápovědu a pozastaví řeč bez zastavení analýzy"],
         "mediaKeepAlive": ["Zvuk na pozadí", "Pokusí se udržet aplikaci aktivní při zavřeném plovoucím panelu"],
         "ghostScreenCapture": ["Číst obrazovku pomocí serveru", "Umožnit místnímu serveru najít a přečíst šachovnici bez sdílení obrazovky v prohlížeči"],
@@ -205,8 +215,6 @@
         "markBlunderMoves": ["Hrubé chyby", "Označovat hrubé chyby"],
         "markMissMoves": ["Promarněné šance", "Označovat minuté maty"],
         "secondaryArrowColorHex": ["Barva sekundární šipky tahu", "Barva šipek ostatních tahů"],
-        "showOpponentMoveGuess": ["Odhad tahu protivníka", "Zobrazit odhad motoru, jaký tah pravděpodobně protivník udělá po vašem doporučeném tahu"],
-        "showOpponentMoveGuessConstantly": ["Stále viditelné", "Odhad tahu protivníka stále viditelný"],
         "ttsVoiceEnabled": ["Hlas TTS", "Slyšet nejlepší tahy"],
         "ttsVoiceSpeed": ["Rychlost TTS (1 - 100)", "Vyšší číslo, rychlejší rychlost"],
         "themeColorHex": ["Barva motivu"],

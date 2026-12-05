@@ -9,7 +9,7 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
     if(specifier === 'electron') return { url: 'data:text/javascript,export const app = { isPackaged: false };', shortCircuit: true };
     return next(specifier, context);
 } });
-const { arrangeMoves, moveShapes, screenRoots, evaluationBar, confirmedGameResult, recoverScreenMove, screenEnginePosition } = await import('../appServer/backend/independentPicks.js');
+const { arrangeMoves, moveShapes, futureLines, screenRoots, screenMoveFits, evaluationBar, confirmedGameResult, recoverScreenMove, screenEnginePosition } = await import('../appServer/backend/independentPicks.js');
 const { Chess } = await import('../app/assets/engines/libraries/chessjs/chess.js');
 hooks.deregister();
 const start = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -211,6 +211,11 @@ test('turn policies select either color, filter the observed turn first, and dis
     assert.ok(screenRoots(inCheck, 'chess').size);
     assert.equal(screenRoots(inCheck.replace(' b ', ' w '), 'chess').size, 0,
         'Always my turn cannot ask an engine to capture the other king');
+    assert.equal(screenMoveFits(start, 'e2', 'e4'), true);
+    assert.equal(screenMoveFits(start, 'e7', 'e5'), true, 'a guessed turn still lets the other side move');
+    assert.equal(screenMoveFits(start, 'e2', 'e5'), false, 'an unreachable empty square plays nothing');
+    assert.equal(screenMoveFits(start, 'e2', 'e7'), false, 'an enemy piece out of reach plays nothing');
+    assert.equal(screenMoveFits('not a fen', 'e2', 'e4'), true, 'unreadable positions keep the old behavior');
 });
 
 test('own and enemy piece filters use the moving root piece, including promotion and compound pieces', async () => {
@@ -255,4 +260,29 @@ test('partial and filled-square hints produce valid native shapes without disclo
                 rect: { left: 100, top: 100, width: 512, height: 512 } } });
         assert.equal(snapshot.shapes.length, shapes.length, 'both alpha and dither use the same validated descriptors');
     }
+});
+
+test('future moves draw the reply and our next move from each line without duplicates or filtered moves', async () => {
+    const settings = normalizeEngineSettings({ showFutureMoves: true });
+    const lines = [{ code: 'e2e4', cp: 30, pv: ['e2e4', 'e7e5', 'g1f3'] }, { code: 'g1f3', cp: 20, pv: ['g1f3', 'd7d5', 'd2d4'] }];
+    const moves = await arrangeMoves({ lines, books: [], fen: start, settings: { ...settings, suggestions: 2 } });
+    const draw = async extra => {
+        const current = { ...settings, ...extra };
+        return moveShapes(moves, current, false, await futureLines(moves, { fen: start, variant: 'chess', settings: current }));
+    };
+    const shapes = await draw();
+    assert.deepEqual(shapes.map(shape => shape.positions.join('')), ['e2e4', 'e7e5', 'g1f3', 'd7d5', 'd2d4'],
+        'Nf3 after e5 is already a suggestion, so it is not drawn twice');
+    assert.equal(new Set(shapes.map(shape => shape.id)).size, shapes.length);
+    assert.ok(shapes.every(shape => !shape.hoverSquare));
+    assert.deepEqual((await draw({ futureMovesOnHover: true })).filter(shape => shape.hoverSquare)
+        .map(shape => [shape.positions.join(''), shape.hoverSquare]), [['e7e5', 'e2'], ['d7d5', 'g1'], ['d2d4', 'g1']]);
+    assert.deepEqual((await draw({ suggestEnemyPawn: false })).map(shape => shape.positions.join('')), ['e2e4', 'g1f3'],
+        'a filtered reply ends the line');
+    assert.equal((await draw({ showFutureMoves: false })).length, 2);
+    assert.equal((await draw({ moveAsFilledSquares: true })).length, 4);
+    const snapshot = normalizeOverlay({ instanceId: 'independent', visible: true, shapes, orientation: 'w', dimensions: [8, 8],
+        geometry: { browser: 'capture', readerId: 'fixture', innerWidth: 1920, innerHeight: 1080,
+            rect: { left: 100, top: 100, width: 512, height: 512 } } });
+    assert.equal(snapshot.shapes.length, shapes.length);
 });

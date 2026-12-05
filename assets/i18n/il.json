@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "מסעים עתידיים",
+        "pick": "בחר מסע לחקור",
+        "previous": "המסע הקודם",
+        "next": "המסע הבא",
+        "close": "סגור וחזור ללוח החי"
+    },
     "textDirection": "rtl",
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "יצירה או מיזוג של ספרי פתיחות",
@@ -52,6 +59,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "בחרו אילו הצעות הפרופיל הזה מרכז"
     },
     "configTranslations": {
+        "showFutureMoves": ["מסעים עתידיים","מסעים שהמנוע מצפה להם"],
+        "futureMoveCount": ["מספר מסעים עתידיים"],
+        "futureMovesOnHover": ["רק במעבר עכבר","הצג במעבר עכבר על הכלי"],
         "concealAssistanceActive": ["הסתרת עזרה", "הסתרת רמזים והשהיית הדיבור בלי לעצור את הניתוח"],
         "mediaKeepAlive": ["שמע ברקע", "מנסה להשאיר את האפליקציה פעילה כשהחלונית הצפה סגורה"],
         "ghostScreenCapture": ["קריאת המסך באמצעות השרת", "לאפשר לשרת המקומי למצוא ולקרוא את הלוח בלי לשתף את המסך בדפדפן"],
@@ -79,7 +89,7 @@
         "markBlunderMoves": ["טעויות חמורות", "סמן טעויות חמורות"],
         "markMissMoves": ["החמצות", "סמן מטים שהוחמצו"],
         "secondaryArrowColorHex": ["צבע מסעים משניים", "הצבעים של מסעים אחרים"],
-        "showOpponentMoveGuess": ["מסע היריב הצפוי", "הצגת התגובה שהמנוע צופה למסע המוצע שלך"], "showOpponentMoveGuessConstantly": ["מוצג תמיד", "מסע היריב הצפוי מוצג תמיד"], "ttsVoiceEnabled": ["הקראת מסעים", "האזינו למסעים הטובים ביותר"], "ttsTranslateAudio": ["תרגום ההקראה", "הקראת המסעים בשפה שנבחרה"], "ttsVoiceSpeed": ["מהירות דיבור (1 - 100)", "מספר גבוה יותר פירושו דיבור מהיר יותר"], "themeColorHex": ["צבע ערכת הנושא"], "boardColorHex": ["צבע הלוח"], "boardColorHex2": ["צבע הלוח 2"], "chessFont": ["סגנון כלי השחמט"], "backgroundTextureClass": ["מרקם רקע"],
+        "ttsVoiceEnabled": ["הקראת מסעים", "האזינו למסעים הטובים ביותר"], "ttsTranslateAudio": ["תרגום ההקראה", "הקראת המסעים בשפה שנבחרה"], "ttsVoiceSpeed": ["מהירות דיבור (1 - 100)", "מספר גבוה יותר פירושו דיבור מהיר יותר"], "themeColorHex": ["צבע ערכת הנושא"], "boardColorHex": ["צבע הלוח"], "boardColorHex2": ["צבע הלוח 2"], "chessFont": ["סגנון כלי השחמט"], "backgroundTextureClass": ["מרקם רקע"],
         "enableAdvancedElo": ["הפעלה", "הפעלת הגדרות Elo מתקדמות"], "advancedElo": ["Elo (1320 - 3190)", "המנוע מנסה לשחק ברמה הזאת"], "advancedEloDepth": ["עומק (1 - 500)", "עד איזה עומק המנוע יחשב"], "advancedEloSkill": ["רמת מיומנות (0 - 40)", "קביעת רמת המיומנות של המנוע"], "advancedEloThreads": ["תהליכונים (1 - 32)", "מספר התהליכונים שבהם ישתמש מנוע מרובה תהליכונים"], "advancedEloHash": ["טבלת גיבוב (1 - 33554432 MB)", "מגבלת הזיכרון של טבלת הגיבוב"], "advancedEloMaxError": ["שגיאה מרבית (0 - 1000)", "(נראה שאף מנוע אינו תומך בכך)"], "advancedEloProbability": ["הסתברות (0 - 1000)", "(נראה שאף מנוע אינו תומך בכך)"],
         "renderOnExternalSite": ["הצגה באתר חיצוני", "הצגה על לוח אתר השחמט (למשל chess.com)"], "renderSquarePlayer": ["שליטת הכלים שלך", "סימון המשבצות שבשליטת הכלים שלך בירוק"], "renderSquareEnemy": ["שליטת כלי היריב", "סימון המשבצות שבשליטת כלי היריב באדום"], "renderSquareContested": ["משבצות במחלוקת", "סימון משבצות שבשליטת שני הצדדים בכתום"], "renderSquareSafe": ["משבצות ללא שליטה", "סימון בתכלת של משבצות שאינן בשליטת הכלים של אף אחד מהצדדים"], "renderPiecePlayerCapture": ["כלים שלך בסכנה", "הצגת 💧 על כלים שנמצאים בסכנת הכאה"], "renderPieceEnemyCapture": ["תקיפת כלי היריב", "הצגת 🩸 על כלים שכדאי לתקוף"], "renderPieceLongRange": ["ראיית אלכסונים","הצגת אלכסונים ארוכי טווח"], "renderPieceLongRangeStraight": ["ראיית טורים ושורות","הצגת טורים ושורות ארוכי טווח"], "renderKnightVision": ["ראיית פרש","הצגת המשבצות שהפרשים רואים"], "renderVisionSide": ["צד הראייה","של מי הכלים שיוצגו"], "enableEveryPieceEvals": ["הצגת תרומת הכלים", "ראו כמה כל כלי תורם לעמדה"], "feedbackEngineDepth": ["עומק חיפוש", "עומק היעד של Fairy Stockfish 14"], "enableEnemyFeedback": ["דירוג היריב", "דירוג מסעי היריב"], "enableMoveRatings": ["דירוג מסעים", "השוואת המסעים שלך למסע הטוב ביותר של המנוע"], "feedbackOnExternalSite": ["משוב באתר חיצוני", "הצגת משוב על לוח אתר השחמט (למשל chess.com)"],
         "pipQuality": ["איכות החלונית הצפה","רזולוציה נמוכה יותר עשויה לפעול מהר יותר. ברירת מחדל: 50%."],

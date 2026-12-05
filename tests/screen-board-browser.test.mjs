@@ -322,7 +322,7 @@ test('Ghost server reading opens and closes an instance without asking the brows
                     chessEngineProfile: 'default', profiles: { default: {
                         engineEnabled: true, chessEngine: 'stockfish-18-lite-single', maxMovetime: 100,
                         alwaysMyTurn: true, onlyCalculateOwnTurn: false,
-                        displayMovesOnExternalSite: true, showOpponentMoveGuess: true, showOpponentMoveGuessConstantly: true
+                        displayMovesOnExternalSite: true, showFutureMoves: true, futureMoveCount: 1, futureMovesOnHover: false
                     } }
                 } }));
             }
@@ -563,7 +563,7 @@ test('linked server searches stationary A-B-A boards independently of drawing se
                         chessEngineProfile: 'default', profiles: { default: {
                             engineEnabled: true, chessEngine: 'stockfish-18-lite-single', maxMovetime: 100,
                             alwaysMyTurn: true, onlyCalculateOwnTurn: false,
-                            displayMovesOnExternalSite: settings.external, showOpponentMoveGuess: false
+                            displayMovesOnExternalSite: settings.external, showFutureMoves: false
                         } }
                     } }));
                     navigator.mediaDevices.getDisplayMedia = () => { throw new Error('Unexpected browser capture'); };

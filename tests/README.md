@@ -2,6 +2,12 @@
 
 ## Settings layout
 
+`node --test tests\future-moves.test.mjs tests\engine-suggestions.test.mjs`
+checks counted continuations, the always-kept same-piece ghost, legal prefixes
+and duplicate arrows. Browser checks pick a line, step with buttons and arrow keys,
+reset on a live position change, scroll overflowing picks, reveal hover-only arrows
+under a resting cursor and exercise narrow layouts.
+
 `node --test tests\floaty-layout.test.mjs`
 checks matching concealment borders and control widths and presses floaty save buttons at narrow
 and desktop widths without changing the dialog size or adding horizontal scrolling
@@ -33,6 +39,7 @@ Live profile checks create and remove screen analysis engines including reusing 
 Pending writes guard refresh and failed transactions leave the previous config intact
 Mobile settings request numeric or decimal keyboards without changing control types
 External screen engines close on restarts engine replacements and stopping capture
+Server board presses ask Moves On Demand profiles for either side's piece on the current FEN
 Capture requests are simulated so these checks never share your desktop
 Piece image checks deliberately fail stylesheet and SVG requests
 They check that pieces become visible again without a reload and that switching
@@ -65,7 +72,11 @@ unchanged frame timestamps. They verify the 150ms multi-scale hunt keeps going
 beyond ten seconds, skips a larger empty board to find a paused middlegame and
 resumes automatically after losing a confirmed board.
 Mouse gesture checks cover two-click moves, drags, same-square deselection,
-outside clicks, variants, changing positions and native listener cleanup.
+switching to another piece of the same side, outside clicks, variants, changing
+positions and native listener cleanup. Opted-in connections get the pressed
+square of their own board for Moves On Demand, in either orientation.
+Hover-only drawings follow the server's cursor without solid pixels, and older
+servers get them hidden instead.
 Connection checks cover ordered external engine replacement and page-owned cleanup
 before disconnecting or leaving the page without touching another session's engines
 `node --test tests\desktop-board-reader.test.mjs` checks opt-in native capture,

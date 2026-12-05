@@ -63,6 +63,9 @@ export const desktopBoardReader = new DesktopBoardReader({
     }
 });
 let nativeKeyCodes;
+// The engine runner loads these rules anyway. Until then every click pair may be a move.
+let screenMoveFits = () => true;
+import('./independentPicks.js').then(picks => { screenMoveFits = picks.screenMoveFits; }).catch(() => {});
 export const screenOverlayInput = new ScreenOverlayInput({
     shouldIgnoreShortcuts: () => BrowserWindow.getFocusedWindow() !== null,
     keepListening: () => Boolean(desktopBoardReader.run),
@@ -89,6 +92,10 @@ export const screenOverlayInput = new ScreenOverlayInput({
     sendShortcut: (client, type, msg) => {
         if(client.readyState === 1) client.send(JSON.stringify({ type, msg }));
     },
+    sendPress: (client, msg) => {
+        try { client.send(JSON.stringify({ type: 'screenBoardPress', msg })); } catch {}
+    },
+    canMove: (fen, from, to) => screenMoveFits(fen, from, to),
     pointForEvent: event => process.platform === 'win32' ? screen.screenToDipPoint({ x: event.x, y: event.y })
         : process.platform === 'darwin' ? { x: event.x, y: event.y } : screen.getCursorScreenPoint(),
     reportError: error => console.error('Ghost Script native input is unavailable:', error.message)
@@ -147,5 +154,7 @@ export function reportOverlayCapabilities(ws) {
         capture: true,
         desktopCapture: !nativeWayland,
         shortcuts: !nativeWayland,
+        hover: true,
+        presses: !nativeWayland,
         ...(screenOverlays.unsupported ? { error: screenOverlays.unsupported } : {}) });
 }

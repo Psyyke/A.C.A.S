@@ -96,6 +96,7 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
         const backgroundHeight = backgroundSize * boardDimensions.width / boardDimensions.height;
 
         const oldInstanceElem = this.instanceElem ? this.instanceElem : null;
+        this.futureLine?.clear();
 
         const instanceWidth = `${Number(localStorage.getItem(INSTANCE_SIZE_KEY)) * Number(localStorage.getItem(BOARD_SIZE_MODIFIER_KEY))}px`;
     

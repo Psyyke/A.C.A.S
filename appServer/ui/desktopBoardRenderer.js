@@ -129,11 +129,16 @@ export async function readDesktopBoards(frames, visionUrl, request, exclusion, g
     if(!selected.state) {
         const unconfirmed = run.lastSelected === selected && run.lastBoundsKey === JSON.stringify(bounds);
         const lost = run.hasState || run.unconfirmed && !unconfirmed;
-        const events = lost ? [unconfirmed ? { type: 'lost', unconfirmed: true } : { type: 'lost' }] : [];
+        // A held press only lifted (or highlighted) one piece. The board itself is still
+        // there, so drawings keep their place until the release is read.
+        const held = unconfirmed && selected.reader.wasHeld;
+        const events = lost ? [unconfirmed ? { type: 'lost', unconfirmed: true, ...(held ? { held } : {}) } : { type: 'lost' }] : [];
         run.unconfirmed = Boolean(unconfirmed && (run.unconfirmed || run.hasState));
         run.hasState = false;
         const retryAt = selected.reader.retryAt;
-        return { events, bounds: null, locked: false,
+        const place = held ? { bounds, readerId: `${generation}:${selected.frame.display.id}`, locked: true }
+            : { bounds: null, locked: false };
+        return { events, ...place,
             ...(Number.isFinite(retryAt) ? { retryIn: Math.max(1, retryAt - performance.now()) } : {}) };
     }
     run.hasState = true;

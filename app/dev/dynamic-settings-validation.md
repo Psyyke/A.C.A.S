@@ -49,7 +49,7 @@
 | `DYNAMIC_*` spin/check/combo | Instance-scoped UCI metadata; apply resolved value on changes and startup, including basic mode; only applies to its matching engine |
 | `maxMovetime`, `moveDisplayDelay` | Read resolved value for each search/display cycle |
 | `arrowOpacity`, `bookMoveOpacity` | Read resolved value by move/book rendering |
-| `displayMovesOnExternalSite`, `showOpponentMoveGuess`, `showOpponentMoveGuessConstantly`, `onlyShowTopMoves`, `moveAsFilledSquares`, `onlySuggestPieces` | Read resolved values by GUI/userscript rendering |
+| `displayMovesOnExternalSite`, `showFutureMoves`, `futureMoveCount`, `futureMovesOnHover`, `onlyShowTopMoves`, `moveAsFilledSquares`, `onlySuggestPieces` | Read resolved values by GUI/userscript rendering |
 | `alwaysMyTurn`, `reverseSide`, `onlyCalculateOwnTurn`, `movesOnDemand` | Read resolved values by profile calculation/site interaction |
 | `renderSquarePlayer`, `renderSquareEnemy`, `renderSquareContested`, `renderSquareSafe`, `renderSquareAsDots`, `renderPiecePlayerCapture`, `renderPieceEnemyCapture`, `renderOnExternalSite`, `enableEveryPieceEvals` | Read resolved values by metric rendering; centered-dot changes redraw without restarting move analysis |
 | `enableMoveRatings`, `enableEnemyFeedback`, `feedbackEngineDepth`, `feedbackOnExternalSite` | Instance-scoped resolved profile and per-move feedback reads |

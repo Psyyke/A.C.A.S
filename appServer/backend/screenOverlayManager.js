@@ -351,8 +351,10 @@ export class ScreenOverlayManager {
 
     syncHover() {
         const entries = [...this.clients.values()].flatMap(items => [...items.values()]);
-        this.hoverTargets = entries.filter(entry => this.dither && entry.visible && entry.ready && !entry.failed
-            && !entry.window.isDestroyed() && entry.snapshot.shapes.some(shape => shape.hoverSquare));
+        // Defender art is only drawn with solid pixels, so it needs no cursor polling otherwise.
+        this.hoverTargets = entries.filter(entry => entry.visible && entry.ready && !entry.failed
+            && !entry.window.isDestroyed() && entry.snapshot.shapes.some(shape => shape.hoverSquare
+                && (this.dither || shape.pixelArt !== 'defender')));
         for(const entry of entries) if(!this.hoverTargets.includes(entry)) entry.pointerSquare = undefined;
         if(!this.hoverTargets.length) {
             clearInterval(this.hoverTimer);
@@ -386,7 +388,7 @@ export class ScreenOverlayManager {
                 this.hoverTimer = null;
                 this.hoverFailed = true;
                 for(const entry of this.hoverTargets)
-                    this.status(entry.client, { supported: true, error: `Cannot update defensive hover: ${error.message}` });
+                    this.status(entry.client, { supported: true, error: `Cannot update hover: ${error.message}` });
             }
         };
         poll();

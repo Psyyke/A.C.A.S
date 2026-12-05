@@ -394,7 +394,7 @@ export default class FairyAnalysis {
     }
 
     replayPv(pv, config = {}, allowMove) {
-        const moves = (Array.isArray(pv) ? pv : String(pv || '').trim().split(/\s+/)).slice(0, 3);
+        const moves = (Array.isArray(pv) ? pv : String(pv || '').trim().split(/\s+/)).slice(0, config.pvLimit ?? 3);
         const context = variantConfig(config);
         // Filter callbacks depend on current settings, so never cache their result.
         const key = JSON.stringify(['pv', context, config.fen, moves]);

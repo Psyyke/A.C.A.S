@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "미래 수",
+        "pick": "살펴볼 수를 고르세요",
+        "previous": "이전 수",
+        "next": "다음 수",
+        "close": "닫고 실시간 보드로 돌아가기"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "북 만들기 또는 병합",
         "[data-translation-search-standard]": "깊이 / 노드",
@@ -149,6 +156,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "이 프로필이 모을 내용을 선택하세요"
     },
     "configTranslations": {
+        "showFutureMoves": ["미래 수","엔진이 예상하는 다음 수"],
+        "futureMoveCount": ["미래 수 개수"],
+        "futureMovesOnHover": ["호버 시에만","기물에 마우스를 올리면 표시"],
         "concealAssistanceActive": ["도움 숨기기", "분석은 계속하면서 힌트를 숨기고 음성을 일시 정지"],
         "mediaKeepAlive": ["백그라운드 오디오", "플로팅 패널을 닫아도 앱이 계속 작동하도록 시도"],
         "ghostScreenCapture": ["서버로 화면 읽기", "브라우저 화면 공유 없이 로컬 서버가 체스판을 찾아 읽도록 허용합니다"],
@@ -206,8 +216,6 @@
         "markBlunderMoves": ["블런더", "블런더 표시"],
         "markMissMoves": ["놓침", "놓친 체크메이트 표시"],
         "secondaryArrowColorHex": ["보조 이동 화살표 색", "다른 이동들의 화살표 색상"],
-        "showOpponentMoveGuess": ["상대방 이동 예측", "제안한 이동을 한 후 상대방이 아마도 할 이동에 대한 엔진의 예측 표시"],
-        "showOpponentMoveGuessConstantly": ["항상 표시", "상대방의 이동 예측을 항상 표시"],
         "ttsVoiceEnabled": ["이동 TTS", "최고의 이동을 음성으로 듣기"],
         "ttsVoiceSpeed": ["TTS 속도 (1 - 100)", "숫자가 높을수록 더 빠른 속도"],
         "themeColorHex": ["테마 색상"],

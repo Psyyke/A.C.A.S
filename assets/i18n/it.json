@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Mosse future",
+        "pick": "Scegli una mossa da esplorare",
+        "previous": "Mossa precedente",
+        "next": "Mossa successiva",
+        "close": "Chiudi e torna alla scacchiera dal vivo"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Crea o unisci libri",
         "[data-translation-search-standard]": "Profondità / nodi",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Scegli cosa convoglia questo profilo"
     },
     "configTranslations": {
+        "showFutureMoves": ["Mosse future","Mosse che il motore si aspetta"],
+        "futureMoveCount": ["Numero di mosse future"],
+        "futureMovesOnHover": ["Solo al passaggio del mouse","Mostrale passando sul pezzo"],
         "concealAssistanceActive": ["Nascondi gli aiuti", "Nasconde i suggerimenti e mette in pausa la voce senza fermare l’analisi"],
         "mediaKeepAlive": ["Audio in sottofondo", "Prova a mantenere attiva l’app quando il pannello flottante è chiuso"],
         "ghostScreenCapture": ["Leggi lo schermo con il server", "Consenti al server locale di trovare e leggere la scacchiera senza condividere lo schermo nel browser"],
@@ -207,8 +217,6 @@
         "markBlunderMoves": ["Gaffe", "Segna le gaffe"],
         "markMissMoves": ["Occasioni mancate", "Segna i matti mancati"],
         "secondaryArrowColorHex": ["Colore freccia di movimento secondaria", "Colore delle frecce di altre mosse"],
-        "showOpponentMoveGuess": ["Indovina mossa avversario", "Mostra la previsione del motore sulla mossa che l'avversario probabilmente farà dopo la tua mossa suggerita"],
-        "showOpponentMoveGuessConstantly": ["Visibile costantemente", "Indovina mossa avversario visibile costantemente"],
         "ttsVoiceEnabled": ["Voce TTS", "Ascolta le mosse migliori"],
         "ttsVoiceSpeed": ["Velocità voce TTS (1 - 100)", "Numero più alto, velocità maggiore"],
         "themeColorHex": ["Colore del tema"],

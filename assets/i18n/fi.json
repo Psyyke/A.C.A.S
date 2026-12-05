@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Tulevat siirrot",
+        "pick": "Valitse siirto tutkittavaksi",
+        "previous": "Edellinen siirto",
+        "next": "Seuraava siirto",
+        "close": "Sulje ja palaa livelaudalle"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Luo tai yhdistä avauskirjoja",
         "[data-translation-search-standard]": "Syvyys / solmut",
@@ -148,6 +155,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Valitse, mitä tämä profiili kerää"
     },
     "configTranslations": {
+        "showFutureMoves": ["Tulevat siirrot","Siirrot, joita moottori odottaa"],
+        "futureMoveCount": ["Tulevien siirtojen määrä"],
+        "futureMovesOnHover": ["Vain hoveroidessa","Näytä kun hiiri on nappulan päällä"],
         "concealAssistanceActive": ["Piilota avustus", "Piilota vihjeet ja keskeytä puhe pysäyttämättä analyysiä"],
         "mediaKeepAlive": ["Taustaääni", "Yrittää pitää sovelluksen käynnissä kun kelluva paneeli on suljettu"],
         "ghostScreenCapture": ["Lue näyttö palvelimella", "Anna paikallisen palvelimen löytää ja lukea pelilauta ilman näytön jakamista selaimessa"],
@@ -205,8 +215,6 @@
         "markMistakeMoves": ["Virheet", "Merkitse virheet"],
         "markBlunderMoves": ["Töppäykset", "Merkitse töppäykset"],
         "markMissMoves": ["Ohitetut matit", "Merkitse ohitetut matit"],
-        "showOpponentMoveGuess": ["Vastustajan siirron arvaus", "Näytä moottorin arvaus siitä, mitä siirtoa vastustaja todennäköisesti tekee, kun pelaat ehdotetun siirron"],
-        "showOpponentMoveGuessConstantly": ["Näytä jatkuvasti", "Näytä vastustajan siirron arvaus jatkuvasti"],
         "ttsVoiceEnabled": ["Siirtojen TTS", "Kuule parhaat siirrot"],
         "ttsVoiceSpeed": ["Puheen nopeus (1 - 100)", "Suurempi luku nopeuttaa puhetta"],
         "themeColorHex": ["Teeman väri"],

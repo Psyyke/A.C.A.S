@@ -82,6 +82,7 @@ function disconnectClient(ws, wss) {
     screenOverlays.disconnect(ws);
     desktopBoardReader.disconnect(ws);
     screenOverlayInput.disconnectShortcuts(ws);
+    screenOverlayInput.configurePresses(ws, false);
     if(clients.size === 0) wss.onClientChange?.(false);
 }
 
@@ -266,6 +267,8 @@ export function startLocalWSS() {
                     desktopBoardReader.control(ws, parsed.msg);
                 } else if(parsed?.type === 'screenShortcutControl') {
                     screenOverlayInput.configureShortcuts(ws, parsed.msg);
+                } else if(parsed?.type === 'screenPressControl') {
+                    screenOverlayInput.configurePresses(ws, parsed.msg?.enabled);
                 } else if(parsed?.type === 'uci') {
                     const key = getIdentifierKey(parsed.msg);
                     commandQueue.run(key, () => onCommandReceived(parsed))

@@ -96,7 +96,7 @@ export function replayPv(pv, config = {}, allowMove) {
     const context = variantConfig(config);
     if(context.variant !== 'chess' || context.useChess960) return [];
 
-    const moves = (Array.isArray(pv) ? pv : String(pv || '').trim().split(/\s+/)).slice(0, 3);
+    const moves = (Array.isArray(pv) ? pv : String(pv || '').trim().split(/\s+/)).slice(0, config.pvLimit ?? 3);
     const line = [];
     try {
         const board = new Chess();

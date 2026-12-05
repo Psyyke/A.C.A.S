@@ -28,7 +28,8 @@ function harness(external = {}, timers = { setTimeout, clearTimeout }, navigator
     }
     const ghost = input(), overlay = input(), capture = input(), offsetX = input(), offsetY = input(),
         status = { textContent: '' }, title = { textContent: '' },
-        subtitle = { textContent: '' }, sockets = [], logs = [], versions = [], documentListeners = new Map(), windowListeners = new Map();
+        subtitle = { textContent: '' }, sockets = [], logs = [], versions = [], documentListeners = new Map(), windowListeners = new Map(),
+        documentEvents = [];
     class Socket {
         static CONNECTING = 0;
         static OPEN = 1;
@@ -53,7 +54,9 @@ function harness(external = {}, timers = { setTimeout, clearTimeout }, navigator
             if(selector.includes('ghost-floaty-title')) return title;
             if(selector.includes('ghost-floaty-subtitle')) return subtitle;
             return null;
-        }, addEventListener(name, callback) { documentListeners.set(name, callback); } },
+        }, addEventListener(name, callback) { documentListeners.set(name, callback); },
+        dispatchEvent(event) { documentEvents.push(event); } },
+        CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail; } },
         serverPortInput: null, WebSocket: Socket, navigator: { userAgent: '', ...navigator },
         reportServerVersion: version => versions.push(version),
         localStorage: { getItem: () => null, setItem() {} },
@@ -68,6 +71,7 @@ function harness(external = {}, timers = { setTimeout, clearTimeout }, navigator
     };
     vm.runInNewContext(`${source}\nglobalThis.api = { AcasWebSocketClient, sendScreenOverlay, clearScreenOverlay, connectAcasToServer, disconnectAcasFromServer, CaptureOverlay, sendUciToExternalEngine, closeAllExternalEnginesWithId };`, context);
     return { ghost, overlay, capture, offsetX, offsetY, status, title, subtitle, sockets, logs, versions, api: context.api,
+        documentEvents, documentListeners,
         context, leave: () => windowListeners.get('pagehide')({ persisted: false }),
         translate(translations, configTranslations) {
             context.TRANS_OBJ = translations;
@@ -308,6 +312,38 @@ test('captured arrow IDs remain stable and old-position hints cannot flash back 
     overlay.render([{ category: 'book', profileID: 'default', positionFen: 'old-fen' }]);
     await Promise.resolve();
     assert.deepEqual(socket.messages.at(-1).msg.shapes.map(shape => shape.positions), [['c2', 'c4'], ['d2', 'd4']]);
+    h.overlay.checked = false;
+    h.overlay.emit('change');
+});
+
+test('hover-only hints and board presses use the server only when it supports them', async () => {
+    const h = harness();
+    h.ghost.checked = h.overlay.checked = true;
+    h.overlay.emit('change');
+    const socket = h.sockets[0];
+    socket.open();
+    const status = msg => socket.onmessage({ data: JSON.stringify({ type: 'screenOverlayStatus',
+        msg: { supported: true, offsets: true, capture: true, ...msg } }) });
+    status({});
+    const session = { id: 'capture', state: [1, 1, 'w', 'w', 'w', 'fen'], dims: '8x8' };
+    const overlay = new h.api.CaptureOverlay(session);
+    overlay.update({ browser: 'capture' });
+    overlay.render([{ profileID: 'default', category: 'move', shapeType: 'arrow', shapeSquare: ['e7', 'e5'],
+        shapeConfig: {}, positionFen: 'fen', from: 'e2', forceHoverOnly: true }]);
+    await Promise.resolve();
+    const shape = () => socket.messages.at(-1).msg.shapes[0];
+    assert.equal(shape().display, 'none', 'older servers keep hover hints hidden');
+    assert.equal('hoverSquare' in shape(), false);
+    status({ hover: true, presses: true });
+    h.documentListeners.get('acas-screen-sessions-changed')({ detail: 1 });
+    assert.deepEqual(socket.messages.filter(message => message.type === 'screenPressControl').map(message => message.msg),
+        [{ enabled: true }]);
+    overlay.publish();
+    assert.equal(shape().display, '');
+    assert.equal(shape().hoverSquare, 'e2');
+    socket.onmessage({ data: JSON.stringify({ type: 'screenBoardPress', msg: { positionId: 'fen', square: 'e2' } }) });
+    assert.equal(JSON.stringify(h.documentEvents.map(event => [event.type, event.detail])),
+        JSON.stringify([['acas-screen-board-press', { positionId: 'fen', square: 'e2' }]]));
     h.overlay.checked = false;
     h.overlay.emit('change');
 });

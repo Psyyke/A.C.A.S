@@ -4,13 +4,43 @@ function squareAt(target, point) {
     return `${Math.floor((point.x - x) * target.dimensions[0] / width)},${Math.floor((point.y - y) * target.dimensions[1] / height)}`;
 }
 
+function boardSquare(target, cell) {
+    const [col, row] = cell.split(',').map(Number);
+    const [cols, rows] = target.dimensions;
+    const flipped = target.orientation === 'b';
+    return String.fromCharCode(97 + (flipped ? cols - 1 - col : col)) + (flipped ? row + 1 : rows - row);
+}
+
+// Targets name their position with a FEN. Anything else simply has no known pieces.
+function pieceAt(target, cell) {
+    const [col, row] = cell.split(',').map(Number);
+    const flipped = target.orientation === 'b';
+    const ranks = String(target.positionId).split(' ')[0].replace(/\[.*\]$/, '').split('/');
+    if(ranks.length !== target.dimensions[1]) return null;
+    const rank = ranks[flipped ? target.dimensions[1] - 1 - row : row];
+    let file = flipped ? target.dimensions[0] - 1 - col : col;
+    for(const [, empty, piece] of rank.matchAll(/(\d+)|([A-Za-z])/g)) {
+        if(empty) file -= Number(empty);
+        else if(!file--) return piece;
+        if(file < 0) return null;
+    }
+    return null;
+}
+
+const sameSide = (target, from, to) => {
+    const a = pieceAt(target, from), b = pieceAt(target, to);
+    return Boolean(a && b) && (a === a.toUpperCase()) === (b === b.toUpperCase());
+};
+
 const targetKey = target => JSON.stringify([target.positionId, target.bounds, target.dimensions, target.orientation]);
 
 export class ScreenOverlayInput {
     constructor({ getTargets, loadHook, pointForEvent, reportError, keepListening = () => false, keycodeForCode = () => null,
-        sendShortcut = () => {}, shortcutsUnsupported = null, shouldIgnoreShortcuts = () => false }) {
+        sendShortcut = () => {}, shortcutsUnsupported = null, shouldIgnoreShortcuts = () => false, sendPress = () => {},
+        canMove = () => true }) {
         Object.assign(this, { getTargets, loadHook, pointForEvent, reportError, keepListening,
-            keycodeForCode, sendShortcut, shortcutsUnsupported, shouldIgnoreShortcuts });
+            keycodeForCode, sendShortcut, shortcutsUnsupported, shouldIgnoreShortcuts, sendPress, canMove });
+        this.pressClients = new Set();
         this.selection = null;
         this.down = null;
         this.onDown = event => this.handleDown(event);
@@ -172,6 +202,12 @@ export class ScreenOverlayInput {
         this.sync();
     }
 
+    // Moves On Demand opts in per connection. Only the pressed square of that client's own board is sent.
+    configurePresses(client, enabled) {
+        if(enabled === true && !this.closed) this.pressClients.add(client);
+        else this.pressClients.delete(client);
+    }
+
     targetAt(point) {
         const targets = this.getTargets().filter(target => squareAt(target, point) !== null);
         return targets.length === 1 ? targets[0] : null;
@@ -186,6 +222,8 @@ export class ScreenOverlayInput {
         const key = targetKey(target);
         if(this.selection?.id !== target.id || this.selection.key !== key) this.selection = null;
         this.down = { target, id: target.id, key, square: squareAt(target, point), point };
+        if(this.pressClients.has(target.client) && target.client.readyState === 1)
+            this.sendPress(target.client, { positionId: target.positionId, square: boardSquare(target, this.down.square) });
     }
 
     handleUp(event) {
@@ -201,7 +239,9 @@ export class ScreenOverlayInput {
         const square = same || !this.getTargets().some(t => squareAt(t, point) !== null) ? squareAt(down.target, point) : null;
         const dragged = square !== null && square !== down.square && Math.hypot(point.x - down.point.x, point.y - down.point.y) >= 4;
         const from = dragged ? down.square : this.selection?.square;
-        if(down.target.readerId && from && square && from !== square) {
+        // Picking up another piece of the same side is a new selection, not a move.
+        const reselected = from && square && from !== square && sameSide(down.target, from, square);
+        if(down.target.readerId && from && square && from !== square && !reselected) {
             const drop = this.drop = { target: down.target, square: from, to: square, at: performance.now() };
             setTimeout(() => { if(this.drop === drop) this.drop = null; }, 250).unref?.();
         }
@@ -210,12 +250,20 @@ export class ScreenOverlayInput {
             this.sync();
             return;
         }
-        if(dragged || this.selection && this.selection.square !== square) {
+        if(reselected) {
+            this.selection = dragged ? null : { id: target.id, key: down.key, square };
+        } else if(dragged || this.selection && this.selection.square !== square) {
             this.selection = null;
-            target.clear?.(this.drop && this.readerGesture(target.client));
+            // Clicking an empty square or an enemy piece the selected piece can't reach plays nothing.
+            if(this.couldMove(target, from, square)) target.clear?.(this.drop && this.readerGesture(target.client));
         } else {
             this.selection = this.selection ? null : { id: target.id, key: down.key, square };
         }
+    }
+
+    couldMove(target, from, to) {
+        if(target.dimensions?.[0] !== 8 || target.dimensions?.[1] !== 8) return true;
+        return this.canMove(target.positionId, boardSquare(target, from), boardSquare(target, to));
     }
 
     readerGesture(client) {
@@ -239,6 +287,7 @@ export class ScreenOverlayInput {
 
     close() {
         this.closed = true;
+        this.pressClients.clear();
         this.forgetReader();
         this.sync();
     }

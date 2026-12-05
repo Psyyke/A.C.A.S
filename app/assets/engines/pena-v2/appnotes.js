@@ -87,7 +87,7 @@ export const engineName = id => engines[id] || String(id || 'an unknown engine')
 const features = [
     ['learningMode', 'Learning Mode'], ['enableMoveRatings', 'Move Ratings'], ['displayMovesOnExternalSite', 'Moves On External Site'],
     ['onlyShowTopMoves', 'Only Top Moves'], ['movesOnDemand', 'Moves On Demand'], ['onlyCalculateOwnTurn', 'Only Own Turn'],
-    ['alwaysMyTurn', 'Always My Turn'], ['reverseSide', 'Reverse Side'], ['showOpponentMoveGuess', 'Opponent Move Guess'],
+    ['alwaysMyTurn', 'Always My Turn'], ['reverseSide', 'Reverse Side'], ['showFutureMoves', 'Future Moves'],
     ['ttsVoiceEnabled', 'Move TTS'], ['pip', 'Floating Panel']
 ];
 const hints = { full: 'Full move', piece: 'Piece only', destination: 'Destination only', captures: 'Captures only', movement: 'Non-captures only',

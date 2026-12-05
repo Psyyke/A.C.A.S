@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Jugadas futuras",
+        "pick": "Elige una jugada para explorar",
+        "previous": "Jugada anterior",
+        "next": "Jugada siguiente",
+        "close": "Cerrar y volver al tablero en vivo"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Crear o combinar libros",
         "[data-translation-search-standard]": "Profundidad / nodos",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Elige qué reúne este perfil"
     },
     "configTranslations": {
+        "showFutureMoves": ["Jugadas futuras","Jugadas que espera el motor"],
+        "futureMoveCount": ["Número de jugadas futuras"],
+        "futureMovesOnHover": ["Solo al pasar el ratón","Mostrarlas al pasar sobre la pieza"],
         "concealAssistanceActive": ["Ocultar ayuda", "Oculta las pistas y pausa la voz sin detener el análisis"],
         "mediaKeepAlive": ["Audio de fondo", "Intenta mantener la aplicación activa cuando el panel flotante está cerrado"],
         "ghostScreenCapture": ["Leer la pantalla con el servidor", "Permite que el servidor local encuentre y lea el tablero sin compartir pantalla en el navegador"],
@@ -207,8 +217,6 @@
         "markBlunderMoves": ["Errores graves", "Marcar errores graves"],
         "markMissMoves": ["Oportunidades perdidas", "Marcar mates perdidos"],
         "secondaryArrowColorHex": ["Color de la flecha de movimiento secundaria", "Color de las flechas de otros movimientos"],
-        "showOpponentMoveGuess": ["Adivinanza del movimiento del oponente", "Mostrar la suposición del motor sobre qué movimiento probablemente hará el oponente después de que hagas el movimiento sugerido"],
-        "showOpponentMoveGuessConstantly": ["Visible constantemente", "Mostrar constantemente la suposición del movimiento del oponente"],
         "ttsVoiceEnabled": ["TTS de Movimiento", "Escuchar los mejores movimientos"],
         "ttsVoiceSpeed": ["Velocidad de TTS (1 - 100)", "Mayor número, mayor velocidad"],
         "themeColorHex": ["Color del tema"],

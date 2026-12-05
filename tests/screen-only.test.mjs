@@ -277,8 +277,12 @@ test('disabled settings preserve imported choices while screen analysis ignores 
     await page.locator('[data-key="ghostScreenOverlay"]').evaluate(element => element.click());
     await page.waitForFunction(() => !document.querySelector('input[data-key="renderOnExternalSite"]').disabled);
     assert.equal(await page.locator('input[data-key="displayMovesOnExternalSite"]').isDisabled(), false);
+    // Server board presses drive Moves On Demand, so drawing on screen makes it usable without the userscript.
+    assert.equal(await demand.isDisabled(), false);
+    assert.equal(await page.evaluate(() => GET_GM_CFG_VALUE('movesOnDemand', 'screen-test', 'default')), true);
     await page.locator('[data-key="ghostScreenOverlay"]').evaluate(element => element.click());
     await page.waitForFunction(() => document.querySelector('input[data-key="renderOnExternalSite"]').disabled);
+    assert.equal(await demand.isDisabled(), true);
 });
 
 test('a standalone screen session analyzes a real position with saved moves on demand enabled', { timeout: 60000 }, async t => {
@@ -950,4 +954,34 @@ test('message bridge handoff keeps the browser copy after a failed migration', {
     assert.equal(gm.get('AcasConfig').global.profiles.default.engineElo, 1222);
     assert.equal(gm.get('isTosAccepted'), true);
     assert.equal(await page.evaluate(() => window.ACAS_SCREENSHARE_ONLY), undefined);
+});
+
+test('server board presses ask Moves On Demand screen profiles for either side', { timeout: 60000 }, async t => {
+    const { page } = await openApp(t);
+    await seedSettings(page, { global: { chessEngineProfile: 'default', profiles: { default: {
+        engineEnabled: true, movesOnDemand: true, chessEngine: 'stockfish-18-lite-single', maxMovetime: 100
+    } } } });
+    const fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    await page.locator('[data-key="ghostScreenOverlay"]').evaluate(element => element.click());
+    await page.evaluate(async fen => {
+        // Screen-only mode has no userscript, the server overlay reports the presses.
+        const { ScreenBoardSession } = await import('./assets/js/screenBoard/session.js');
+        window.modSession = new ScreenBoardSession(() => {});
+        window.modSession.receive({ type: 'state', event: 'new', cols: 8, rows: 8,
+            state: [1, 1, 'w', 'w', 'w', fen, [[fen, null, null, null, null]]] });
+    }, fen);
+    await page.waitForFunction(() => window.modSession.movesOnDemand && window.modSession.instance);
+    const requests = await page.evaluate(fen => {
+        const requests = [], instance = window.modSession.instance;
+        instance.calculateBestMoves = (_fen, config) => requests.push(config.specificMovesObj);
+        for(const detail of [{ positionId: fen, square: 'e7' }, { positionId: fen, square: 'g1' },
+            { positionId: 'old', square: 'e2' }, { positionId: fen, square: 'e4' }])
+            document.dispatchEvent(new CustomEvent('acas-screen-board-press', { detail }));
+        window.modSession.close();
+        return requests;
+    }, fen);
+    assert.deepEqual(requests, [
+        { moves: ['e7e6', 'e7e5'], isOpponent: true },
+        { moves: ['g1f3', 'g1h3'], isOpponent: false }
+    ]);
 });

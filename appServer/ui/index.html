@@ -429,6 +429,21 @@
             <label data-weight-mode="detailed"><span data-i18n="weightOther">Other</span><input type="number" min="0" max="100" step="1" data-weight="other"></label>
     </div>
     <details class="engine-settings-section">
+        <summary data-i18n="moveSettings">Move suggestions</summary>
+        <div class="server-settings-row"><label for="ind-alwaysMyTurn" data-i18n="alwaysMyTurn">Always my turn</label><input id="ind-alwaysMyTurn" type="checkbox" data-flag="alwaysMyTurn"></div>
+        <div class="server-settings-row"><label for="ind-onlyCalculateOwnTurn" data-i18n="onlyCalculateOwnTurn">Only own turn</label><input id="ind-onlyCalculateOwnTurn" type="checkbox" data-flag="onlyCalculateOwnTurn"></div>
+        <div class="server-settings-row"><label for="ind-reverseSide" data-i18n="reverseSide">Reverse side</label><input id="ind-reverseSide" type="checkbox" data-flag="reverseSide"></div>
+        <div class="server-settings-row"><label for="ind-onlyShowWarningMoves" data-i18n="onlyShowWarningMoves">Only warning moves</label><input id="ind-onlyShowWarningMoves" type="checkbox" data-flag="onlyShowWarningMoves"></div>
+        <div class="server-settings-row"><label for="ind-movesOnDemand" data-i18n="movesOnDemand">Moves On Demand</label><input id="ind-movesOnDemand" type="checkbox" data-flag="movesOnDemand"></div>
+        <div class="server-settings-row"><label for="ind-markMistakeMoves" data-i18n="markMistakeMoves">Mistakes</label><input id="ind-markMistakeMoves" type="checkbox" data-flag="markMistakeMoves"></div>
+        <div class="server-settings-row"><label for="ind-markBlunderMoves" data-i18n="markBlunderMoves">Blunders</label><input id="ind-markBlunderMoves" type="checkbox" data-flag="markBlunderMoves"></div>
+        <div class="server-settings-row"><label for="ind-markMissMoves" data-i18n="markMissMoves">Misses</label><input id="ind-markMissMoves" type="checkbox" data-flag="markMissMoves"></div>
+        <div class="server-settings-row"><label for="ind-moveAsFilledSquares" data-i18n="moveAsFilledSquares">Use colored squares</label><input id="ind-moveAsFilledSquares" type="checkbox" data-flag="moveAsFilledSquares"></div>
+        <div class="server-settings-row" data-requires="futureMoves"><label for="ind-showFutureMoves" data-i18n="showFutureMoves">Future moves</label><input id="ind-showFutureMoves" type="checkbox" data-flag="showFutureMoves"></div>
+        <div class="server-settings-row" data-requires="futureMovesOnHover"><label for="ind-futureMovesOnHover" data-i18n="futureMovesOnHover">Only on hover</label><input id="ind-futureMovesOnHover" type="checkbox" data-flag="futureMovesOnHover"></div>
+        <div class="server-settings-row"><label for="ind-autoConceal" data-i18n="autoConceal">Auto conceal (ms)</label><input id="ind-autoConceal" type="number" min="0" max="3600000" step="1" data-setting="autoConceal"></div>
+    </details>
+    <details class="engine-settings-section">
         <summary data-i18n="visionSettings">Board vision</summary>
         <div class="server-settings-row"><label for="ind-renderOnExternalSite" data-i18n="renderOnExternalSite">Enable renderings</label><input id="ind-renderOnExternalSite" type="checkbox" data-flag="renderOnExternalSite"></div>
         <div class="server-settings-row"><label for="ind-renderEvalBar" data-i18n="renderEvalBar">Evaluation bar</label><input id="ind-renderEvalBar" type="checkbox" data-flag="renderEvalBar"></div>
@@ -479,18 +494,6 @@
                 <label><span data-i18n="suggestEnemyOtherPieces">Other pieces</span><input type="checkbox" data-flag="suggestEnemyOtherPieces"></label>
             </fieldset>
         </div>
-    </details>
-    <details class="engine-settings-section">
-        <summary data-i18n="moveSettings">Move suggestions</summary>
-        <div class="server-settings-row"><label for="ind-alwaysMyTurn" data-i18n="alwaysMyTurn">Always my turn</label><input id="ind-alwaysMyTurn" type="checkbox" data-flag="alwaysMyTurn"></div>
-        <div class="server-settings-row"><label for="ind-onlyCalculateOwnTurn" data-i18n="onlyCalculateOwnTurn">Only own turn</label><input id="ind-onlyCalculateOwnTurn" type="checkbox" data-flag="onlyCalculateOwnTurn"></div>
-        <div class="server-settings-row"><label for="ind-reverseSide" data-i18n="reverseSide">Reverse side</label><input id="ind-reverseSide" type="checkbox" data-flag="reverseSide"></div>
-        <div class="server-settings-row"><label for="ind-onlyShowWarningMoves" data-i18n="onlyShowWarningMoves">Only warning moves</label><input id="ind-onlyShowWarningMoves" type="checkbox" data-flag="onlyShowWarningMoves"></div>
-        <div class="server-settings-row"><label for="ind-markMistakeMoves" data-i18n="markMistakeMoves">Mistakes</label><input id="ind-markMistakeMoves" type="checkbox" data-flag="markMistakeMoves"></div>
-        <div class="server-settings-row"><label for="ind-markBlunderMoves" data-i18n="markBlunderMoves">Blunders</label><input id="ind-markBlunderMoves" type="checkbox" data-flag="markBlunderMoves"></div>
-        <div class="server-settings-row"><label for="ind-markMissMoves" data-i18n="markMissMoves">Misses</label><input id="ind-markMissMoves" type="checkbox" data-flag="markMissMoves"></div>
-        <div class="server-settings-row"><label for="ind-moveAsFilledSquares" data-i18n="moveAsFilledSquares">Use colored squares</label><input id="ind-moveAsFilledSquares" type="checkbox" data-flag="moveAsFilledSquares"></div>
-        <div class="server-settings-row"><label for="ind-autoConceal" data-i18n="autoConceal">Auto conceal (ms)</label><input id="ind-autoConceal" type="number" min="0" max="3600000" step="1" data-setting="autoConceal"></div>
     </details>
     <details class="engine-settings-section" id="engineSettingsSpeech">
         <summary data-i18n="speechEnabled">Move TTS</summary>

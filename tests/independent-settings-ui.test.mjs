@@ -1997,13 +1997,17 @@ test('independent settings persist every new control per engine and reject inval
     await page.locator('.engine-settings-section').evaluateAll(sections => sections.forEach(section => { section.open = true; }));
     const flags = await page.locator('#engineSettingsDialog .engine-settings-section [data-flag]').evaluateAll(inputs =>
         inputs.map(input => ({ key: input.dataset.flag, checked: input.checked })));
-    assert.equal(flags.length, 28);
+    assert.equal(flags.length, 31);
+    // Future moves step aside for colored squares, so toggle them before that one.
+    const future = ['showFutureMoves', 'futureMovesOnHover'];
+    flags.sort((a, b) => future.includes(b.key) - future.includes(a.key));
     for(const { key, checked } of flags) {
         const saves = await page.evaluate(() => window.settingsFixture.saves.length);
         await page.locator(`#engineSettingsDialog [data-flag="${key}"]`).setChecked(!checked);
         await page.waitForFunction(count => window.settingsFixture.saves.length > count, saves);
         assert.equal(await page.evaluate(key => window.settingsFixture.settings.e[key], key), !checked, key);
     }
+    assert.equal(await page.locator('#ind-showFutureMoves').isDisabled(), true, 'colored squares have no room for future arrows');
     const edit = async (selector, value) => {
         const saves = await page.evaluate(() => window.settingsFixture.saves.length);
         await page.locator(selector).fill(value);

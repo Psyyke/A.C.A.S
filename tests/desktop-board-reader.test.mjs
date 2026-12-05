@@ -127,6 +127,19 @@ test('force rescan invalidates input immediately and fences in-flight captures w
         fresh.resolve(reading(`${first.id}:1`, 'fresh'));
         await flush();
         assert.equal(reader.inputTarget().positionId, 'fresh');
+        const lost = held => ({ reader: { readerId: `${first.id}:1`, bounds, locked: true,
+            events: [{ type: 'lost', unconfirmed: true, ...(held ? { held } : {}) }] } });
+        clearTimeout(reader.timer);
+        void reader.tick(reader.run);
+        pending.shift().resolve(lost(true));
+        await flush();
+        assert.equal(reader.inputTarget()?.positionId, 'fresh', 'holding a piece keeps the board clickable');
+        assert.deepEqual(reader.boundsFor(owner, { readerId: `${first.id}:1` }), bounds);
+        clearTimeout(reader.timer);
+        void reader.tick(reader.run);
+        pending.shift().resolve(lost(false));
+        await flush();
+        assert.equal(reader.inputTarget(), null);
     } finally { reader.stop(); }
 });
 
@@ -143,6 +156,7 @@ test('native renderer rescans held frames with fresh geometry tokens but keeps t
             this.lastFrameAt = 0;
             this.huntAt = 500;
             this.lock = frame.rect;
+            this.wasHeld = frame.held === true;
             if(this.lock && frame.confirmed !== false)
                 this.emit({ type: 'state', state: [null, 1, 'w', 'w', 'w', 'fen'], cols: 8, rows: 8 });
             else this.emit({ type: 'lost', unconfirmed: Boolean(this.lock) });
@@ -167,10 +181,23 @@ test('native renderer rescans held frames with fresh geometry tokens but keeps t
     const first = await read(frames, 'file:///fixture/', 'session');
     assert.equal(first.readerId, 'session:1');
     const originalRect = frames[0].frame.rect;
+    Object.assign(frames[0].frame, { confirmed: false, held: true });
+    frames[0].frame.timestamp++;
+    const held = await read(frames, 'file:///fixture/', 'session');
+    assert.equal(JSON.stringify(held.events), JSON.stringify([{ type: 'lost', unconfirmed: true, held: true }]));
+    assert.equal(JSON.stringify([held.bounds, held.locked, held.readerId]),
+        JSON.stringify([{ x: 10, y: 20, width: 400, height: 400, scaleFactor: 1 }, true, 'session:1']),
+        'a held piece keeps the board placed so its drawings can stay up');
+    assert.equal((await read(frames, 'file:///fixture/', 'session')).bounds.x, 10, 'the board stays placed for the whole hold');
+    delete frames[0].frame.held;
+    delete frames[0].frame.confirmed;
+    frames[0].frame.timestamp++;
+    assert.equal((await read(frames, 'file:///fixture/', 'session')).events[0].type, 'state');
     frames[0].frame.confirmed = false;
     frames[0].frame.timestamp++;
     const settling = await read(frames, 'file:///fixture/', 'session');
     assert.equal(JSON.stringify(settling.events), JSON.stringify([{ type: 'lost', unconfirmed: true }]));
+    assert.equal(JSON.stringify([settling.bounds, settling.locked]), '[null,false]');
     const stillSettling = await read(frames, 'file:///fixture/', 'session');
     assert.equal(stillSettling.events.length, 0, 'a settling pause is announced only once');
     frames[0].frame.rect = null;

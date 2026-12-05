@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Lances futuros",
+        "pick": "Escolha um lance para explorar",
+        "previous": "Lance anterior",
+        "next": "Próximo lance",
+        "close": "Fechar e voltar ao tabuleiro ao vivo"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Criar ou combinar livros",
         "[data-translation-search-standard]": "Profundidade / nós",
@@ -148,6 +155,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Escolha o que este perfil canaliza"
     },
     "configTranslations": {
+        "showFutureMoves": ["Lances futuros","Lances que o motor espera"],
+        "futureMoveCount": ["Quantidade de lances futuros"],
+        "futureMovesOnHover": ["Só ao passar o mouse","Mostrar ao passar sobre a peça"],
         "concealAssistanceActive": ["Ocultar ajuda", "Oculta as dicas e pausa a voz sem parar a análise"],
         "mediaKeepAlive": ["Áudio em segundo plano", "Tenta manter a aplicação ativa quando o painel flutuante está fechado"],
         "ghostScreenCapture": ["Ler a tela com o servidor", "Permitir que o servidor local encontre e leia o tabuleiro sem compartilhar a tela pelo navegador"],
@@ -210,8 +220,6 @@
         "markBlunderMoves": ["Erros graves", "Marcar erros graves"],
         "markMissMoves": ["Oportunidades perdidas", "Marcar mates perdidos"],
         "secondaryArrowColorHex": ["Cor da seta de movimento secundária", "Cor das outras setas de movimento"],
-        "showOpponentMoveGuess": ["Adivinhação do movimento do oponente", "Mostrar a adivinhação do motor sobre o movimento que o oponente fará após você jogar o movimento sugerido"],
-        "showOpponentMoveGuessConstantly": ["Visível Constantemente", "Adivinhação do movimento do oponente visível constantemente"],
         "ttsVoiceEnabled": ["TTS de Movimento", "Ouça os melhores movimentos"],
         "ttsVoiceSpeed": ["Velocidade TTS (1 - 100)", "Número maior, velocidade mais rápida"],
         "themeColorHex": ["Cor do Tema"],

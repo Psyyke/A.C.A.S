@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Будући потези",
+        "pick": "Изабери потез за истраживање",
+        "previous": "Претходни потез",
+        "next": "Следећи потез",
+        "close": "Затвори и врати се на живу таблу"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Napravi ili spoji knjige",
         "[data-translation-search-standard]": "Дубина / чворови",
@@ -148,6 +155,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Изаберите шта овај профил обједињује"
     },
     "configTranslations": {
+        "showFutureMoves": ["Будући потези","Потези које мотор очекује"],
+        "futureMoveCount": ["Број будућих потеза"],
+        "futureMovesOnHover": ["Само при прелазу мишем","Прикажи при прелазу мишем преко фигуре"],
         "concealAssistanceActive": ["Сакриј помоћ", "Сакриј савете и паузирај говор без заустављања анализе"],
         "mediaKeepAlive": ["Звук у позадини", "Покушава да одржи апликацију активном док је плутајући панел затворен"],
         "ghostScreenCapture": ["Читај екран помоћу сервера", "Дозволи локалном серверу да пронађе и прочита таблу без дељења екрана у прегледачу"],
@@ -210,8 +220,6 @@
         "markBlunderMoves": ["Грубе грешке", "Означи грубе грешке"],
         "markMissMoves": ["Пропуштене прилике", "Означи пропуштене матове"],
         "secondaryArrowColorHex": ["Boja sekundarne strelice poteza", "Boja drugih strelica poteza"],
-        "showOpponentMoveGuess": ["Procena poteza protivnika", "Prikaži procenu motora o tome koji potez će protivnik napraviti nakon što odigraš predloženi potez"],
-        "showOpponentMoveGuessConstantly": ["Stalno vidljivo", "Procena poteza protivnika je stalno vidljiva"],
         "ttsVoiceEnabled": ["TTS glas", "Čuj najbolje poteze"],
         "ttsVoiceSpeed": ["Brzina glasa TTS (1 - 100)", "Viši broj, brža brzina"],
         "themeColorHex": ["Boja teme"],

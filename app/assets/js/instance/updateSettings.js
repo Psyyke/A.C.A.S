@@ -4,6 +4,7 @@ import { isBuiltInFairyEngine, isFairyVariantSetting } from './fairyVariant.js';
 import { suggestionMixKeys } from './suggestionMix.js';
 import { isLc0Engine, isUpstreamLc0 } from './lc0Engines.js';
 import { parsePersonalitySetting } from '../personality/profile.js';
+import { futureMoveKeys } from './futureMoves.js';
 
 export default async function updateSettings(updateObj) {
     const settingKey = updateObj?.data?.key,
@@ -13,6 +14,12 @@ export default async function updateSettings(updateObj) {
     const isDynamicUciSetting = settingKey.startsWith('DYNAMIC_');
 
     if(settingKey === 'concealAssistanceActive') return;
+
+    if(futureMoveKeys.includes(settingKey)) {
+        if(settingKey === 'showFutureMoves' && !settingValue) this.futureLine?.clear(profileName);
+        await Promise.all(Object.keys(this.pV).map(profile => this.refreshHints(profile)));
+        return;
+    }
 
     if(settingKey === 'personality') {
         const revision = this.personalityUpdateRevision = (this.personalityUpdateRevision || 0) + 1;

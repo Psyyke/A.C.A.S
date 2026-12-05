@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Budući potezi",
+        "pick": "Odaberi potez za istraživanje",
+        "previous": "Prethodni potez",
+        "next": "Sljedeći potez",
+        "close": "Zatvori i vrati se na živu ploču"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Izradi ili spoji knjige",
         "[data-translation-search-standard]": "Dubina / čvorovi",
@@ -53,6 +60,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Odaberite što ovaj profil filtrira"
     },
     "configTranslations": {
+        "showFutureMoves": ["Budući potezi","Potezi koje motor očekuje"],
+        "futureMoveCount": ["Broj budućih poteza"],
+        "futureMovesOnHover": ["Samo pri prelasku mišem","Prikaži pri prelasku mišem preko figure"],
         "concealAssistanceActive": ["Sakrij pomoć", "Sakrij savjete i pauziraj govor bez zaustavljanja analize"],
         "mediaKeepAlive": ["Zvuk u pozadini", "Pokušava održati aplikaciju aktivnom dok je plutajuća ploča zatvorena"],
         "ghostScreenCapture": ["Čitaj zaslon pomoću poslužitelja", "Dopusti lokalnom poslužitelju da pronađe i pročita ploču bez dijeljenja zaslona u pregledniku"],
@@ -80,7 +90,7 @@
         "markBlunderMoves": ["Grube pogreške", "Označi grube pogreške"],
         "markMissMoves": ["Propuštene prilike", "Označi propuštene matove"],
         "secondaryArrowColorHex": ["Boja sporednih poteza", "Boje ostalih poteza"],
-        "showOpponentMoveGuess": ["Predviđeni protivnički potez", "Prikaži odgovor koji pogon očekuje nakon predloženog poteza"], "showOpponentMoveGuessConstantly": ["Uvijek vidljivo", "Predviđeni protivnički potez uvijek je vidljiv"], "ttsVoiceEnabled": ["Izgovor poteza", "Poslušajte najbolje poteze"], "ttsTranslateAudio": ["Prevedi izgovor", "Izgovaraj poteze na odabranom jeziku"], "ttsVoiceSpeed": ["Brzina govora (1 - 100)", "Veći broj znači brži govor"], "themeColorHex": ["Boja teme"], "boardColorHex": ["Boja ploče"], "boardColorHex2": ["Boja ploče 2"], "chessFont": ["Stil šahovskih figura"], "backgroundTextureClass": ["Tekstura pozadine"],
+        "ttsVoiceEnabled": ["Izgovor poteza", "Poslušajte najbolje poteze"], "ttsTranslateAudio": ["Prevedi izgovor", "Izgovaraj poteze na odabranom jeziku"], "ttsVoiceSpeed": ["Brzina govora (1 - 100)", "Veći broj znači brži govor"], "themeColorHex": ["Boja teme"], "boardColorHex": ["Boja ploče"], "boardColorHex2": ["Boja ploče 2"], "chessFont": ["Stil šahovskih figura"], "backgroundTextureClass": ["Tekstura pozadine"],
         "enableAdvancedElo": ["Uključi", "Uključi napredne postavke Ela"], "advancedElo": ["Elo (1320 - 3190)", "Pogon pokušava igrati na toj razini"], "advancedEloDepth": ["Dubina (1 - 500)", "Koliko duboko pogon računa"], "advancedEloSkill": ["Razina vještine (0 - 40)", "Postavlja razinu vještine pogona"], "advancedEloThreads": ["Dretve (1 - 32)", "Broj dretvi koje će višedretveni pogon koristiti"], "advancedEloHash": ["Hash (1 - 33554432 MB)", "Ograničenje memorije tablice hash"], "advancedEloMaxError": ["Najveća pogreška (0 - 1000)", "(Čini se da nijedan pogon ovo ne podržava)"], "advancedEloProbability": ["Vjerojatnost (0 - 1000)", "(Čini se da nijedan pogon ovo ne podržava)"],
         "renderOnExternalSite": ["Prikaži na vanjskoj stranici", "Prikaži na ploči šahovske stranice (npr. chess.com)"], "renderSquarePlayer": ["Kontrola vlastitih figura", "Zeleno označi polja koja vaše figure kontroliraju"], "renderSquareEnemy": ["Kontrola protivničkih figura", "Crveno označi polja koja protivničke figure kontroliraju"], "renderSquareContested": ["Osporavana polja", "Narančasto označi polja koja obje strane kontroliraju"], "renderSquareSafe": ["Nekontrolirana polja", "Tirkizno označi polja koja ne kontroliraju figure nijedne strane"], "renderPiecePlayerCapture": ["Ugrožene vlastite figure", "Prikaži 💧 na figurama kojima prijeti uzimanje"], "renderPieceEnemyCapture": ["Napad na protivničke figure", "Prikaži 🩸 na figurama koje biste trebali napasti"], "renderPieceLongRange": ["Dijagonalni vid","Prikaži dalekometne dijagonale"], "renderPieceLongRangeStraight": ["Vid po linijama i redovima","Prikaži dalekometne linije i redove"], "renderKnightVision": ["Vid skakača","Prikaži polja koja skakači vide"], "renderVisionSide": ["Strana prikaza","Čije figure prikazati"], "enableEveryPieceEvals": ["Prikaži doprinos figura", "Pogledajte koliko svaka figura pridonosi poziciji"], "feedbackEngineDepth": ["Dubina pretrage", "Ciljana dubina za Fairy Stockfish 14"], "enableEnemyFeedback": ["Ocijeni protivnika", "Ocjenjuj protivničke poteze"], "enableMoveRatings": ["Ocjene poteza", "Usporedite svoje poteze s najboljim potezom pogona"], "feedbackOnExternalSite": ["Ocjene na vanjskoj stranici", "Prikaži ocjene na ploči šahovske stranice (npr. chess.com)"],
         "pipQuality": ["Kvaliteta plutajuće ploče","Niža razlučivost može biti brža. Zadano: 50%."],

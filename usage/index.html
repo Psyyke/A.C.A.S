@@ -98,7 +98,7 @@
                     <h2 id="screenshare">Screenshare</h2>
                     <h3 id="no-userscript">No userscript? No problem</h3>
                     <p>If your browser can share its screen, the <a target="_blank" href="../app">GUI</a> works without the userscript. Phones work too, as long as the browser supports screen sharing.</p>
-                    <p>It's the lighter version of A.C.A.S though. Nothing gets drawn on the chess site, and stuff like auto move or moves on demand needs the site connection, so those settings are greyed out. Want drawings on your board? Grab the <a href="https://greasyfork.org/en/scripts/459137" target="_blank" rel="noopener noreferrer">userscript</a> or the <a href="#external">local server</a>.</p>
+                    <p>It's the lighter version of A.C.A.S though. Nothing gets drawn on the chess site, and stuff like auto move needs the site connection, so those settings are greyed out. Moves On Demand works once the local server draws on screen. Want drawings on your board? Grab the <a href="https://greasyfork.org/en/scripts/459137" target="_blank" rel="noopener noreferrer">userscript</a> or the <a href="#external">local server</a>.</p>
                     <p>Your settings are saved in the browser, and import and export work like usual. Install the userscript later and they move over by themselves. Changes you make with the userscript get copied back too, so removing it later won't lose anything. Clearing site data wipes them, so export a backup if you care about your config.</p>
 
                     <h3 id="sharing-a-board">Sharing a board</h3>
@@ -124,7 +124,8 @@
                     <ul>
                         <li>Keep the entire board visible on one display. Drawings pause if it's hidden, covered or has no unique match, including identical boards on several displays.</li>
                         <li>On macOS, allow Screen Recording for the server. Optional pixel offsets still apply.</li>
-                        <li>Hover-only hints and native Linux Wayland are not supported here.</li>
+                        <li>Only On Hover hints pop up when your cursor sits on their square, and Moves On Demand hears your clicks on the board. This works with or without the userscript, you just need an up to date server.</li>
+                        <li>Native Linux Wayland is not supported here.</li>
                     </ul>
                 </section>
                 <section>
@@ -430,12 +431,21 @@
                         <li><strong>Captures only</strong> or <strong>Non-captures only</strong> hides suggestions of the other kind. You can combine these with piece-only or destination-only hints.</li>
                     </ul>
                     <p><strong>Filter Shown Pieces</strong> hides suggestions for certain piece types. It has separate lists for <a target="_blank" href="../app?shl=suggestPawn">your pieces</a> and <a target="_blank" href="../app?shl=suggestEnemyPawn">opponent pieces</a>. For example, you can hide queen moves and keep knight suggestions.</p>
-                    <p>Move Detail applies to your move hints. Opponent move guesses have their own piece filters and can still show a full reply, so turn those off too if you don't want that information.</p>
+                    <p>Move Detail applies to your move hints. The Future Moves reply has its own enemy piece filters and can still show in full, so turn those off too if you don't want that information.</p>
                     <p class="tip">These settings filter suggestions the engine already found. They don't make it find another move with an allowed piece, so if everything is filtered out you may see no hint. Moves On Demand uses full move detail outside Learning Mode.</p>
 
                     <h3 id="⚙️-moves-on-demand">⚙️ Moves On Demand</h3>
                     <p><a target="_blank" href="../app?shl=movesOnDemand">Moves On Demand</a> waits until you click or tap a piece on the chess site's board, then asks the engine for moves with that piece instead of suggesting moves for the whole board.</p>
-                    <p>It's useful when you want to choose the piece yourself. Refresh the chess site after changing it if it doesn't respond. With Ghost Script, this needs the optional local screen overlay.</p>
+                    <p>It's useful when you want to choose the piece yourself. Refresh the chess site after changing it if it doesn't respond. With Ghost Script, it goes through the local server, so it works with <strong>Draw on screen</strong> and <strong>Read screen with server</strong>. Older servers don't hear the clicks, so update yours if nothing happens.</p>
+
+                    <h3 id="⚙️-future-moves">⚙️ Future Moves</h3>
+                    <p><a target="_blank" href="../app?shl=showFutureMoves">Future Moves</a> shows the line the engine expects <strong>after you play its suggestion</strong>: the reply, your next move and so on.</p>
+                    <p>The board only gets the reply and your next move, as faint dashed arrows the same size as the suggestion they belong to. Your moves use your arrow color and replies use the opponent color.</p>
+                    <p>The number next to the checkbox sets how deep the line goes, counting both sides. 1 is just the reply, 4 is reply, your move, reply, your move. Above 3 you also get a bar under the board with every suggestion and its eval. Click one to step through its line with the arrow buttons or your arrow keys, and the eval bar follows along. Hit the X or Escape to go back to the live board. When the game moves on, the bar starts over for the new position.</p>
+                    <p>While you step through a line, a small built-in Stockfish scores each position, so the eval changes as you go. If it would play something other than the line, its move shows up as a faint white arrow. It stops after 30 seconds per position, or as soon as you step, close the bar or the game moves on.</p>
+                    <p>Turn on <a target="_blank" href="../app?shl=futureMovesOnHover">Only On Hover</a> to keep the board clean. The future moves then pop up when you hover the square the suggestion starts from. Leave it off on touchscreens so they stay visible.</p>
+                    <p>The reply goes through your enemy piece filters and still shows with piece or destination hints and filled squares. Your own later moves and the bar need full move detail and arrows, because they would give away a hidden suggestion. Some engines (like Maia) give short lines or none at all, so you might see fewer moves than you asked for. With Future Moves off you still get a ghost arrow when the suggested piece moves again, and turning it on never draws that one twice.</p>
+                                        <p>The local server's engine settings have Future Moves and Only On Hover too, so you get the same arrows without the GUI. There's no bar there, and hover works with your real cursor over the game.</p>
 
                     <h3 id="⚙️-turn-settings">⚙️ Only Own Turn, Always My Turn and Reverse Side</h3>
                     <p>These change which side the main engine calculates for. They're easy to mix up.</p>
@@ -484,10 +494,6 @@
                     <p><a target="_blank" href="../app?shl=displayMovesOnExternalSite">Moves On External Site</a> shows move hints directly on the board you're playing on instead of only on the GUI's board.</p>
                     <p>It only controls move hints, including opening book hints. Board metrics and move ratings have their own switches, <a target="_blank" href="../app?shl=renderOnExternalSite">Render On External Site</a> and <a target="_blank" href="../app?shl=feedbackOnExternalSite">Feedback On External Site</a>. Turning off move arrows doesn't turn those off.</p>
                     <p class="tip">Anything added to a chess site's board could be detected. Hiding arrows doesn't make engine use safe or allowed. Follow the site's rules and our <a href="../tos/">ToS</a>.</p>
-
-                    <h3 id="⚙️-opponent-move-guess">⚙️ Opponent Move Guess</h3>
-                    <p><a target="_blank" href="../app?shl=showOpponentMoveGuess">Opponent Move Guess</a> shows the reply the engine expects <strong>after you play its suggested move</strong>. It isn't necessarily what the opponent should play right now, and it doesn't promise what they'll actually play.</p>
-                    <p>The reply normally appears when you hover over the square the suggested move starts from. Enable <a target="_blank" href="../app?shl=showOpponentMoveGuessConstantly">Constantly Visible</a> to keep it showing, which helps on touchscreens. Some engines don't give a reply, so there may be nothing to show.</p>
 
                     <h3 id="pena">🤖 Pena AI</h3>
                     <p>Pena is your local AI chess coach. He explains ideas, checks moves and answers questions about A.C.A.S. Chat and coaching are English-only, with standard chess support. Pena isn't available on phones or tablets.</p>
@@ -590,7 +596,7 @@
                     </ul>
 
                     <h3 id="⚙️-ghost-script">⚙️ Ghost Script</h3>
-                    <p><a target="_blank" href="../app?shl=isUserscriptGhost">Ghost Script</a> stops A.C.A.S from creating its board overlay on the chess site. Without the optional screen overlay, that also turns off external move arrows, rendered metrics, feedback markings and Moves On Demand.</p>
+                    <p><a target="_blank" href="../app?shl=isUserscriptGhost">Ghost Script</a> stops A.C.A.S from creating its board overlay on the chess site. Without the optional screen overlay, that also turns off external move arrows, rendered metrics, feedback markings and Moves On Demand. With it, Only On Hover hints and Moves On Demand keep working, since the server watches your cursor and clicks over the board.</p>
                     <p>To draw outside the page, start the A.C.A.S local server, turn on Ghost Script and choose <strong>Draw on screen</strong> in its settings. This applies to every profile. On mobile devices, this setting is unavailable and automatically switches off. Keep the GUI and server running, then refresh the chess site. If the drawing is a little off, adjust the X and Y offsets in pixels. Positive values move it right or down, and changes apply right away. On userscript-connected sites, the overlay hides when the chess tab loses focus, the board is partly off-screen, the page is pinch-zoomed or the board is inside an iframe. Positioning can vary with browser panels, zoom and display scaling. <a href="#screenshare">Screenshare</a> instead matches the shared board to its visible desktop position and pauses drawings when there is no unique match. Linux Wayland is not supported.</p>
                     <p>The GUI can still receive the board and calculate. If it no longer opens automatically, open it yourself and keep it running. Ghost Script isn't an undetectable mode and doesn't change the rules about using assistance.</p>
 

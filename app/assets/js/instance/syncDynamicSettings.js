@@ -130,7 +130,7 @@ export default function syncDynamicSettings(forcedProfile, forcedKeys = [], isDi
                 const hintRenderKeys = [...hintSettingKeys, 'movesOnDemand', 'moveAsFilledSquares',
                     'onlyCalculateOwnTurn', 'alwaysMyTurn', 'reverseSide',
                     'arrowOpacity', 'primaryArrowColorHex', 'secondaryArrowColorHex', 'opponentArrowColorHex',
-                    'showOpponentMoveGuess', 'showOpponentMoveGuessConstantly', 'displayMovesOnExternalSite',
+                    'showFutureMoves', 'futureMoveCount', 'futureMovesOnHover', 'displayMovesOnExternalSite',
                     'bookMoveOpacity', 'bookMoveColorHex', 'moveSuggestionAmount',
                     'mistakeArrowColorHex', 'blunderArrowColorHex', 'missArrowColorHex',
                     'onlyShowWarningMoves', 'markMistakeMoves', 'markBlunderMoves', 'markMissMoves'];

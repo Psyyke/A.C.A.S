@@ -37,7 +37,7 @@ export async function captureBoardLayers(instanceId, outputSize, boardElement = 
         if(instance?.learningMode && !instance.isLearningProfile(profile) && instance.BoardDrawer) {
             const drawer = Object.create(instance.BoardDrawer);
             for(const shape of instance.pV[profile]?.pipMoveShapes || []) {
-                if(shape.isOpponent && !shape.pipAlwaysVisible) continue;
+                if(shape.forceHoverOnly) continue;
                 const positions = shape.shapeSquare;
                 const config = shape.shapeConfig;
                 const element = shape.shapeType === 'text' ? drawer.createTextOnSquare(positions, config)

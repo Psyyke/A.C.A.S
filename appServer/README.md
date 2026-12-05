@@ -94,7 +94,7 @@ floaty when an older server connects, including legacy servers that do not repor
 their version. The warning links to the latest release and appears only once per
 page visit. It closes automatically when a compatible server connects.
 
-The window title shows the full release version, like **v1.3.1**. The header logo
+The window title shows the full release version, like **v1.3.2**. The header logo
 keeps the shorter **v1.3** badge.
 
 On Windows and Linux, closing the main window stops the server and its Ghost
@@ -432,6 +432,15 @@ There are a few extras too, just like in the GUI:
   chosen text size. Only very narrow panels stack them.
 - **Filled squares** can replace move arrows. Piece-only and destination-only
   hints still reveal just the requested square.
+- **Future moves** adds faint dashed arrows for the expected reply and your
+  next move after it, the same size as the suggestion they belong to. The
+  reply uses the opponent color. It follows the piece filters and stops at the
+  first filtered move, and an arrow is never drawn twice. **Only on hover**
+  shows them while your cursor is on the suggested piece. This needs arrows
+  with full move detail and works in standard chess.
+- **Moves On Demand** waits until you click one of your pieces on the real
+  board. The server maps the click to a square of the read board and only
+  searches that piece's moves. Clicking another piece starts a new search.
 - **Only warning moves** hides good moves and books. It requests up to 200
   legal alternatives, within the engine's MultiPV limit, and shows the enabled
   mistake, blunder and miss categories. An engine that reports only its best

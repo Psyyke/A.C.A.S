@@ -96,20 +96,20 @@ export default async function engineMessageProcessor(msg, profile) {
             if(data.pv) {
                 let prefix;
                 if((movePosition.chessVariant || 'chess') === 'chess' && !movePosition.useChess960) {
-                    if(line.length > 1) prefix = replayPv(line, movePosition);
+                    if(line.length > 1) prefix = replayPv(line, { ...movePosition, pvLimit: 101 });
                 } else {
                     const calc = oldestUnfinishedCalcRequestObj, rank = Number(data.multipv) || 1;
                     calc.pvRequests ??= new Map();
                     calc.pvRequests.set(rank, data);
                     const current = () => !this.instanceClosed && this.pV[profile] === profileObj && this.currentFen === calc.fen
                         && !calc.finished && !calc.stopRequested && calc.pvRequests.get(rank) === data;
-                    if(line.length > 1) prefix = await replayPvAsync(line, movePosition, null, current);
+                    if(line.length > 1) prefix = await replayPvAsync(line, { ...movePosition, pvLimit: 101 }, null, current);
                     if(!current()) return;
                 }
                 // Root legality was checked independently. A bad continuation
                 // must not take away the valid primary suggestion.
                 if(prefix) {
-                    if(prefix.length < Math.min(line.length, 3)) data.pv = line.slice(0, Math.max(1, prefix.length)).join(' ');
+                    data.pv = line.slice(0, Math.max(1, prefix.length)).join(' ');
                     line.length = Math.max(1, prefix.length);
                 }
             }
@@ -127,6 +127,7 @@ export default async function engineMessageProcessor(msg, profile) {
             });
 
             Object.assign(parsedMove, movePosition, { playerUci: playerMove.uci });
+            if(data.pv) parsedMove.pv = line.slice(0, 101);
             if(oldestUnfinishedCalcRequestObj?.legalRootMoves) parsedMove.positionFen = oldestUnfinishedCalcRequestObj.fen;
             // Policy engines such as Maia 3 report move probability as a percentage.
             if(typeof data.prob === 'number' && data.prob >= 0 && data.prob <= 100) parsedMove.policy = data.prob / 100;

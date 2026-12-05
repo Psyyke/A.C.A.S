@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Framtida drag",
+        "pick": "Välj ett drag att utforska",
+        "previous": "Föregående drag",
+        "next": "Nästa drag",
+        "close": "Stäng och gå tillbaka till livebrädet"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Skapa eller slå ihop böcker",
         "[data-translation-search-standard]": "Djup / noder",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Välj vad den här profilen samlar"
     },
     "configTranslations": {
+        "showFutureMoves": ["Framtida drag","Drag som motorn förväntar sig"],
+        "futureMoveCount": ["Antal framtida drag"],
+        "futureMovesOnHover": ["Bara vid hovring","Visa när du hovrar över pjäsen"],
         "concealAssistanceActive": ["Dölj hjälpen", "Dölj tips och pausa tal utan att stoppa analysen"],
         "mediaKeepAlive": ["Bakgrundsljud", "Försöker hålla appen aktiv när den flytande panelen är stängd"],
         "ghostScreenCapture": ["Läs skärmen med servern", "Låt den lokala servern hitta och läsa brädet utan skärmdelning i webbläsaren"],
@@ -212,8 +222,6 @@
         "markBlunderMoves": ["Grova misstag", "Markera grova misstag"],
         "markMissMoves": ["Missade chanser", "Markera missade mattar"],
         "secondaryArrowColorHex": ["Sekundär Dragpilfärg", "Färg för andra dragpilar"],
-        "showOpponentMoveGuess": ["Motståndarens Draggissning", "Visa motorns gissning om vilket drag motståndaren kommer att göra efter att du har spelat det föreslagna draget"],
-        "showOpponentMoveGuessConstantly": ["Ständigt Synlig", "Motståndarens draggissning ständigt synlig"],
         "ttsVoiceEnabled": ["Drag TTS", "Hör bästa draget"],
         "ttsVoiceSpeed": ["TTS Hastighet (1 - 100)", "Högre tal, snabbare hastighet"],
         "themeColorHex": ["Temafärg"],

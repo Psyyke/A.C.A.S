@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Kelgusi yurishlar",
+        "pick": "Ko‘rish uchun yurish tanlang",
+        "previous": "Oldingi yurish",
+        "next": "Keyingi yurish",
+        "close": "Yopish va jonli taxtaga qaytish"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Kitob yaratish yoki birlashtirish",
         "[data-translation-search-standard]": "Chuqurlik / tugunlar",
@@ -115,6 +122,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Bu profil nimani birlashtirishini tanlang"
     },
     "configTranslations": {
+        "showFutureMoves": ["Kelgusi yurishlar","Dvigatel kutayotgan yurishlar"],
+        "futureMoveCount": ["Kelgusi yurishlar soni"],
+        "futureMovesOnHover": ["Faqat ustiga kelganda","Dona ustiga kelganda ko‘rsatish"],
         "concealAssistanceActive": ["Yordamni yashirish", "Tahlilni to‘xtatmasdan maslahatlarni yashiring va ovozni to‘xtatib turing"],
         "mediaKeepAlive": ["Fon ovozi", "Suzuvchi panel yopiq bo‘lganda ilovani faol saqlashga urinadi"],
         "ghostScreenCapture": ["Ekranni server orqali o‘qish", "Brauzerda ekran ulashmasdan mahalliy serverga taxtani topish va o‘qishga ruxsat bering"],
@@ -160,7 +170,6 @@
         "markBlunderMoves": ["Qo‘pol xatolar", "Qo‘pol xatolarni belgilash"],
         "markMissMoves": ["Boy berilganlar", "Boy berilgan matlarni belgilash"],
         "secondaryArrowColorHex": ["Qo‘shimcha yurish rangi", "Boshqa yurishlar ranglari"],
-        "showOpponentMoveGuess": ["Raqibning taxminiy yurishi", "Tavsiya etilgan yurishingizga dvijok kutayotgan javobni ko‘rsatish"], "showOpponentMoveGuessConstantly": ["Doim ko‘rsatish", "Raqibning taxminiy yurishi doim ko‘rinadi"],
         "ttsVoiceEnabled": ["Yurishlarni ovozli aytish", "Eng yaxshi yurishlarni eshiting"], "ttsTranslateAudio": ["Ovozni tarjima qilish", "Yurishlarni tanlangan tilda aytish"], "ttsVoiceSpeed": ["Ovoz tezligi (1 - 100)", "Son qancha katta bo‘lsa, ovoz shuncha tez"],
         "themeColorHex": ["Mavzu rangi"], "boardColorHex": ["Taxta rangi"], "boardColorHex2": ["Taxta rangi 2"], "chessFont": ["Shaxmat donalari uslubi"], "backgroundTextureClass": ["Fon teksturasi"],
         "enableAdvancedElo": ["Yoqish", "Kengaytirilgan Elo sozlamalarini yoqish"], "advancedElo": ["Elo (1320 - 3190)", "Dvijok shu darajada o‘ynashga harakat qiladi"],

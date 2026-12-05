@@ -169,10 +169,11 @@ export async function initializeScreenOnlyMode() {
 }
 
 const unavailable = new Set([
-    'movesOnDemand', 'alwaysMyTurn', 'autoMove', 'autoMoveLegit', 'legitModeType',
+    'alwaysMyTurn', 'autoMove', 'autoMoveLegit', 'legitModeType',
     'autoMoveRandom', 'autoMoveAfterUser'
 ]);
-const drawingKeys = ['displayMovesOnExternalSite', 'renderOnExternalSite', 'feedbackOnExternalSite'];
+// These work through the server's screen overlay, so they follow Draw on screen.
+const drawingKeys = ['displayMovesOnExternalSite', 'renderOnExternalSite', 'feedbackOnExternalSite', 'movesOnDemand'];
 
 export function applyScreenOnlySettingAvailability(input) {
     if(!window.ACAS_SCREENSHARE_ONLY || !input) return;

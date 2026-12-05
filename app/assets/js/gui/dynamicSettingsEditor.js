@@ -1461,19 +1461,21 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
             viewport = fitGraphViewport();
             render();
         };
-        const graphToolbar = ui['dynamic-fit-graph'].closest('.dynamic-graph-toolbar');
-        graphToolbar?.addEventListener('wheel', event => {
-            if(graphToolbar.scrollWidth <= graphToolbar.clientWidth || event.ctrlKey) return;
+        // Desktop wheels scroll these overflowing rows sideways.
+        const scrollSideways = row => row?.addEventListener('wheel', event => {
+            if(row.scrollWidth <= row.clientWidth || event.ctrlKey) return;
             if(event.target.closest('option, select')) return;
             if(event.target.closest('select, input, textarea')?.matches(':focus')) return;
 
             const delta = Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
             if(!delta) return;
 
-            const before = graphToolbar.scrollLeft;
-            graphToolbar.scrollLeft += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? graphToolbar.clientWidth : 1);
-            if(graphToolbar.scrollLeft !== before) event.preventDefault();
+            const before = row.scrollLeft;
+            row.scrollLeft += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? row.clientWidth : 1);
+            if(row.scrollLeft !== before) event.preventDefault();
         }, { passive: false });
+        scrollSideways(ui['dynamic-fit-graph'].closest('.dynamic-graph-toolbar'));
+        scrollSideways(ui['dynamic-variable-control'].querySelector('.dynamic-variable-tabs'));
         graph.addEventListener('wheel', event => {
             event.preventDefault();
             const position = eventPosition(event);

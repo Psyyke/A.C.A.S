@@ -179,16 +179,32 @@ visible. Two completed clicks on different squares or a drag between squares
 clear the move suggestions immediately on release. Shapes marked `persist`
 (vision, feedback, teaching and other non-suggestion layers) stay. Hit testing uses the matched board,
 not the optional drawing offset, and respects rectangular variant dimensions.
-Clicks outside the board, right clicks, same-square deselection and gestures
-spanning a board move or position change do not clear drawings.
+Clicks outside the board, right clicks, same-square deselection, picking up
+another piece of the same side and gestures spanning a board move or position
+change do not clear drawings.
 After a gesture, snapshots and pending matching results for that position
 cannot show suggestions again. A new position restores normal drawing. This is
 best effort and does not validate whether a move was legal.
 The listener is shared and stops when neither eligible drawings nor keyboard
 bindings remain. Keyboard listeners are attached only while keys are configured.
-Mouse events are never stored or transmitted. macOS needs Accessibility
+Mouse events are never stored. macOS needs Accessibility
 permission. Listener load/start errors are logged without disabling vision.
 Older snapshots without `positionId` retain vision-only clearing.
+
+### Hover and board presses
+
+Capabilities include `hover: true` and, off native Wayland, `presses: true`.
+With `hover`, any shape may carry a `hoverSquare`. The server polls its cursor
+while such shapes are visible and only shows them while the cursor is on that
+square. Older servers reject the field, so the GUI sends those shapes hidden.
+
+For Moves On Demand the GUI sends `{type:"screenPressControl",msg:{enabled:true}}`
+while a Screenshare or server reading session runs, and `enabled:false` to stop.
+Each left mouse down on one of that connection's own boards then sends only
+`{type:"screenBoardPress",msg:{positionId,square}}` back to it, with an
+algebraic square. Nothing else about the mouse leaves the server, and other
+connections never get the presses. Disconnects unregister it. A board kept up
+just for presses may be sent with `visible: true` and no shapes.
 
 The local server defaults to software rendering for its Electron windows on all
 platforms. You can enable GPU acceleration in local server settings and restart

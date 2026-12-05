@@ -1,9 +1,29 @@
+import { Chess } from '../../engines/libraries/chessjs/chess.js';
 import { createInstance } from '../instanceManager.js';
 import { CaptureOverlay } from './overlay.js';
 import { screenBoardText } from './translations.js';
 import { screenVariant } from './wideMoves.js';
 
 let sessionCount = 0;
+
+// Moves On Demand for a pressed piece. Either side's piece works, like on a site board.
+export function pressedPieceMoves(fen, square) {
+    try {
+        const board = new Chess(fen);
+        const piece = board.get(square);
+        if(!piece) return null;
+        if(piece.color !== board.turn()) {
+            const fields = fen.split(' ');
+            fields[1] = piece.color;
+            fields[3] = '-';
+            board.load(fields.join(' '));
+        }
+        const moves = board.moves({ square, verbose: true }).map(move => move.from + move.to + (move.promotion || ''));
+        return moves.length ? { moves, isOpponent: piece.color !== fen.split(' ')[1] } : null;
+    } catch {
+        return null;
+    }
+}
 
 class ScreenTransport {
     constructor(session) { this.session = session; this.commands = {}; }
@@ -36,13 +56,32 @@ export class ScreenBoardSession {
     constructor(onClose) {
         this.onClose = onClose;
         this.overlay = new CaptureOverlay(this);
+        this.onPress = event => this.press(event.detail);
+        document.addEventListener('acas-screen-board-press', this.onPress);
         this.timer = setInterval(() => {
             const entry = window.AcasInstances?.find(entry => entry.id === this.id);
             if(entry) entry.date = Date.now();
             if(this.instance?.instanceClosed) onClose('stopped');
             else this.ensureInstance();
+            this.syncMovesOnDemand();
         }, 1000);
         document.dispatchEvent(new CustomEvent('acas-screen-sessions-changed', { detail: ++sessionCount }));
+    }
+
+    async syncMovesOnDemand() {
+        if(!this.instance || typeof GET_PROFILES !== 'function') return;
+        const profiles = await GET_PROFILES(this.id).catch(() => []);
+        const enabled = profiles.some(({ config }) => config.engineEnabled && config.movesOnDemand && !config.learningMode);
+        if(this.closed || enabled === Boolean(this.movesOnDemand)) return;
+        this.movesOnDemand = enabled;
+        this.overlay.publish();
+    }
+
+    press({ positionId, square } = {}) {
+        const fen = this.state?.[5];
+        if(this.closed || !this.movesOnDemand || !this.instance || positionId !== fen || this.dims !== '8x8') return;
+        const request = pressedPieceMoves(fen, square);
+        if(request) this.transport?.receiver?.({ command: 'calculateSpecificMoves', data: request });
     }
 
     reset() {
@@ -56,6 +95,7 @@ export class ScreenBoardSession {
         if(this.closed) return;
         this.closed = true;
         clearInterval(this.timer);
+        document.removeEventListener('acas-screen-board-press', this.onPress);
         this.reset();
         document.dispatchEvent(new CustomEvent('acas-screen-sessions-changed', { detail: --sessionCount }));
     }

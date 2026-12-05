@@ -243,3 +243,44 @@ test('pending hook loads cannot start after close and unavailable hooks report o
     assert.deepEqual(errors, ['Permission denied']);
     failed.close();
 });
+
+test('Moves On Demand gets board-square presses only after its client opts in', async t => {
+    const h = harness(t), client = { readyState: 1 }, presses = [];
+    Object.assign(h.target, { client, dimensions: [8, 8], bounds: { x: 0, y: 0, width: 800, height: 800 },
+        positionId: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1' });
+    h.input.sendPress = (to, msg) => { assert.equal(to, client); presses.push(msg.square); };
+    h.input.sync();
+    await flush();
+    h.click(450, 650);
+    assert.deepEqual(presses, [], 'nothing is sent without opting in');
+    h.input.configurePresses(client, true);
+    h.click(450, 650);
+    h.target.orientation = 'b';
+    h.click(450, 650);
+    h.input.configurePresses(client, false);
+    h.click(450, 650);
+    assert.deepEqual(presses, ['e2', 'd7']);
+});
+
+test('picking up another piece of the same side is a new selection, not a move', async t => {
+    const h = harness(t);
+    Object.assign(h.target, { dimensions: [8, 8], bounds: { x: 0, y: 0, width: 800, height: 800 },
+        positionId: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1' });
+    h.input.sync();
+    await flush();
+    h.click(450, 650);
+    h.click(350, 650);
+    assert.equal(h.clears(), 0, 'e2 then d2 only switches the selected pawn');
+    h.click(350, 450);
+    assert.equal(h.clears(), 1, 'd2 to d4 is a move');
+    h.input.canMove = (fen, from, to) => from === 'e2' && ['e3', 'e4'].includes(to);
+    h.click(450, 650);
+    h.click(450, 350);
+    assert.equal(h.clears(), 1, 'e2 then an empty e5 plays nothing, so the arrows stay');
+    h.click(450, 650);
+    h.click(450, 50);
+    assert.equal(h.clears(), 1, 'e2 then the enemy e8 king plays nothing either');
+    h.click(450, 650);
+    h.click(450, 450);
+    assert.equal(h.clears(), 2, 'e2 to e4 still clears');
+});

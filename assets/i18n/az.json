@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Gələcək gedişlər",
+        "pick": "Araşdırmaq üçün gediş seç",
+        "previous": "Əvvəlki gediş",
+        "next": "Növbəti gediş",
+        "close": "Bağla və canlı taxtaya qayıt"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Kitab yarat və ya birləşdir",
         "[data-translation-search-standard]": "Dərinlik / düyünlər",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Bu profilin nəyi süzgəcdən keçirməsini seçin"
     },
     "configTranslations": {
+        "showFutureMoves": ["Gələcək gedişlər","Mühərrikin gözlədiyi gedişlər"],
+        "futureMoveCount": ["Gələcək gedişlərin sayı"],
+        "futureMovesOnHover": ["Yalnız üzərinə gələndə","Fiqurun üzərinə gələndə göstər"],
         "concealAssistanceActive": ["Köməyi gizlət", "Təhlili dayandırmadan ipuclarını gizlət və səsləndirməni saxla"],
         "mediaKeepAlive": ["Arxa plan səsi", "Üzən panel bağlı olanda tətbiqi aktiv saxlamağa çalışır"],
         "ghostScreenCapture": ["Ekranı serverlə oxu", "Brauzerdə ekranı paylaşmadan yerli serverə lövhəni tapıb oxumağa icazə ver"],
@@ -207,8 +217,6 @@
         "markBlunderMoves": ["Kobud səhvlər", "Kobud səhvləri işarələ"],
         "markMissMoves": ["Qaçırmalar", "Qaçırılan matları işarələ"],
         "secondaryArrowColorHex": ["İkincil hərəkət oxunun rəngi", "Digər hərəkətlərin oxlarının rəngi"],
-        "showOpponentMoveGuess": ["Rəqibin hərəkətini təxmin etmə", "Siz təklif etdiyiniz hərəkətdən sonra rəqibin ehtimal ki, hansı hərəkəti edəcəyini mühərrikin təxminini göstərin"],
-        "showOpponentMoveGuessConstantly": ["Daimi görünən", "Rəqibin hərəkətini təxmin etmə daim görünür"],
         "ttsVoiceEnabled": ["TTS səsi", "Ən yaxşı hərəkətləri dinləyin"],
         "ttsVoiceSpeed": ["TTS səsi sürəti (1 - 100)", "Daha yüksək rəqəm, daha sürətli səs"],
         "themeColorHex": ["Mövzu rəngi"],

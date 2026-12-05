@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Mga susunod na tira",
+        "pick": "Pumili ng tira na susuriin",
+        "previous": "Nakaraang tira",
+        "next": "Susunod na tira",
+        "close": "Isara at bumalik sa live na board"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Gumawa o pagsamahin ang mga libro",
         "[data-translation-search-standard]": "Lalim / mga node",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Piliin kung ano ang ibubunot ng profile na ito"
     },
     "configTranslations": {
+        "showFutureMoves": ["Mga susunod na tira","Mga tirang inaasahan ng engine"],
+        "futureMoveCount": ["Bilang ng susunod na tira"],
+        "futureMovesOnHover": ["Kapag naka-hover lang","Ipakita kapag naka-hover sa piyesa"],
         "concealAssistanceActive": ["Itago ang tulong", "Itago ang mga pahiwatig at ihinto muna ang boses habang tuloy ang pagsusuri"],
         "mediaKeepAlive": ["Audio sa background", "Sinusubukang panatilihing aktibo ang app kapag sarado ang floating panel"],
         "ghostScreenCapture": ["Basahin ang screen gamit ang server", "Hayaan ang lokal na server na hanapin at basahin ang board nang hindi nagbabahagi ng screen sa browser"],
@@ -207,8 +217,6 @@
         "markBlunderMoves": ["Mga malaking pagkakamali", "Markahan ang mga malaking pagkakamali"],
         "markMissMoves": ["Mga namiss", "Markahan ang mga namiss na mate"],
         "secondaryArrowColorHex": ["Kulay ng Sekundaryong Arrow ng Galaw", "Kulay ng ibang mga arrow ng galaw"],
-        "showOpponentMoveGuess": ["Hula sa Galaw ng Kalaban", "Ipakita ang hula ng engine tungkol sa galaw na gagawin ng kalaban pagkatapos mong gawin ang inirekomendang galaw"],
-        "showOpponentMoveGuessConstantly": ["Palaging Nakikita", "Ang hula sa galaw ng kalaban ay palaging nakikita"],
         "ttsVoiceEnabled": ["TTS Voice", "Pakinggan ang pinakamahusay na mga galaw"],
         "ttsVoiceSpeed": ["Bilis ng TTS (1 - 100)", "Mas mataas na numero, mas mabilis na bilis"],
         "themeColorHex": ["Kulay ng Tema"],

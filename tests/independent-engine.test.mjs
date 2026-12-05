@@ -22,6 +22,7 @@ function isolateBackend() {
             if(specifier === './screenOverlay.js') return mock(`export const desktopBoardReader = { disconnect(){},
                 rescan(client){ return globalThis.uciRescan?.(client) ?? true; },
                 control(client, message){ globalThis.uciReaderControl?.(client, message); } }, screenOverlayInput = { disconnectShortcuts(){},
+                configurePresses(client, enabled){ globalThis.uciPresses?.(client, enabled); },
                 configureShortcuts(client, bindings, options){ globalThis.uciShortcutConfig?.(client, bindings, options); } },
                 screenOverlays = { touch(){}, sweep(){}, disconnect(){}, receive(client, frame, options){ globalThis.uciFrames.push(frame);
                     globalThis.uciOverlayReceive?.(client, frame, options); } };`);
@@ -588,6 +589,88 @@ test('native searches switch between current FEN and verified move history on th
     runner.saveSettings(engine.engineId, { ...runner.savedSettings(engine.engineId), sendMoveHistory: false });
     await wait(4);
     assert.equal((await positions()).at(-1), `position fen ${fen}`);
+});
+
+test('Moves On Demand waits for a press on the read board and searches only that piece', { timeout: 10000 }, async t => {
+    const hooks = isolateBackend();
+    const directory = await mkdtemp(path.join(tmpdir(), 'acas demand uci '));
+    const file = path.join(directory, 'fixture.cjs'), log = path.join(directory, 'commands');
+    const nodeOptions = process.env.NODE_OPTIONS;
+    const engines = await import('../appServer/backend/engine.js');
+    const { independentRunner: runner } = await import('../appServer/backend/independentMode.js');
+    const previous = { ...runner }, frames = globalThis.uciFrames, presses = [];
+    const engine = { engineId: 'demand-real-fixture', path: process.execPath, name: 'fixture' };
+    t.after(async () => {
+        runner.stop();
+        engines.savedEngines.splice(engines.savedEngines.indexOf(engine), 1);
+        for(const key of Object.keys(runner)) if(!Object.hasOwn(previous, key)) delete runner[key];
+        Object.assign(runner, previous);
+        if(nodeOptions === undefined) delete process.env.NODE_OPTIONS;
+        else process.env.NODE_OPTIONS = nodeOptions;
+        globalThis.uciFrames = frames;
+        delete globalThis.uciPresses;
+        hooks.deregister();
+        await rm(directory, { recursive: true, force: true });
+    });
+    await writeFile(file, `const fs=require('node:fs');
+        require('node:readline').createInterface({input:process.stdin}).on('line',line=>{
+            fs.appendFileSync(${JSON.stringify(log)},line+'\\n');
+            if(line==='uci') console.log('uciok');
+            else if(line==='isready') console.log('readyok');
+            else if(line.startsWith('go ')) {
+                const move=line.split(' searchmoves ')[1]?.split(' ')[0] ?? 'e2e4';
+                console.log('info depth 1 score cp 20 pv '+move+'\\nbestmove '+move);
+            }
+        });`);
+    process.env.NODE_OPTIONS = `--require=${JSON.stringify(file)}`;
+    globalThis.uciFrames = [];
+    globalThis.uciPresses = (client, enabled) => presses.push(enabled);
+    engines.savedEngines.push(engine);
+    Object.assign(runner, { engineId: engine.engineId, client: { readyState: 1 }, state: null, runners: new Map(),
+        sessions: new Map(), dynamicCurves: new Map(), completedEvaluations: new Map(),
+        dynamicContext: {}, geometry: null, metrics: null });
+    runner.saveSettings(engine.engineId, { ...runner.savedSettings(engine.engineId), depth: 4, movesOnDemand: true });
+    assert.equal(presses.at(-1), true);
+    const fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    runner.position({ state: [1, 0, 'w', 'w', 'w', fen, [[fen]]], cols: 8, rows: 8, event: 'new' });
+    const goes = async () => (await readFile(log, 'utf8').catch(() => '')).match(/^go .*$/gm) ?? [];
+    await sleep(300);
+    assert.deepEqual(await goes(), [], 'no search before a piece is pressed');
+    runner.receive({ type: 'screenBoardPress', msg: { positionId: 'stale', square: 'g1' } });
+    runner.receive({ type: 'screenBoardPress', msg: { positionId: fen, square: 'e7' } });
+    await sleep(100);
+    assert.deepEqual(await goes(), [], 'stale positions and opponent pieces are ignored');
+    runner.receive({ type: 'screenBoardPress', msg: { positionId: fen, square: 'g1' } });
+    const end = Date.now() + 4000;
+    while(!runner.done && Date.now() < end) await sleep(10);
+    const [go] = await goes();
+    assert.match(go, /^go depth 4 searchmoves /);
+    assert.deepEqual(go.split(' searchmoves ')[1].split(' ').sort(), ['g1f3', 'g1h3']);
+    // Site highlights can make the reader send the same position again.
+    runner.position({ state: [1, 0, 'w', 'w', 'w', fen, [[fen]]], cols: 8, rows: 8, event: 'new' });
+    assert.ok(runner.fallbackLines.length, 'the drawn moves stay up while the search repeats');
+    const again = Date.now() + 4000;
+    while((await goes()).length < 2 && Date.now() < again) await sleep(10);
+    assert.match((await goes())[1], / searchmoves /, 'the pressed piece is kept');
+    const waitDone = async () => { const until = Date.now() + 4000; while(!runner.done && Date.now() < until) await sleep(10); };
+    await waitDone();
+    runner.receive({ type: 'screenBoardPress', msg: { positionId: fen, square: 'b1' } });
+    assert.match(JSON.stringify(runner.fallbackLines), /g1/, 'holding a new piece keeps the old arrows until its own arrive');
+    await waitDone();
+    assert.match(JSON.stringify(runner.lines), /b1/);
+    // A click highlight can briefly flip the read turn. The way back shows the knight's moves right away.
+    const flipped = fen.replace(' w ', ' b ');
+    runner.position({ state: [1, 0, 'w', 'w', 'b', flipped, [[flipped]]], cols: 8, rows: 8, event: 'resync' });
+    runner.position({ state: [1, 0, 'w', 'w', 'w', fen, [[fen]]], cols: 8, rows: 8, event: 'resync' });
+    assert.match(JSON.stringify(runner.fallbackLines), /b1/);
+    const geometry = { browser: 'capture' };
+    runner.geometry = geometry;
+    runner.receive({ type: 'screenBoardEvent', msg: { type: 'lost', unconfirmed: true, held: true } });
+    assert.ok(runner.geometry === geometry && !runner.awaitingState, 'holding a piece down keeps its arrows up');
+    runner.saveSettings(engine.engineId, { ...runner.savedSettings(engine.engineId), movesOnDemand: false });
+    runner.receive({ type: 'screenBoardEvent', msg: { type: 'lost', unconfirmed: true, held: true } });
+    assert.equal(runner.geometry, null, 'without Moves On Demand a lifted piece still pauses the drawings');
+    assert.equal(presses.at(-1), false);
 });
 
 test('webhook settings can be enabled before a URL is configured', async () => {

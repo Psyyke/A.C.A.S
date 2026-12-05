@@ -142,8 +142,8 @@ export function normalizeOverlay(input) {
             'clasp', 'forkMark', 'chain', 'step', 'crown', 'gate'].includes(shape.pixelArt)
             || shape.type !== (pixelArrows.includes(shape.pixelArt) ? 'arrow' : 'text')))
             throw new Error('Invalid pixel art shape');
-        if(shape.hoverSquare !== undefined && (shape.pixelArt !== 'defender' || !square(shape.hoverSquare)))
-            throw new Error('Invalid defensive hover square');
+        if(shape.hoverSquare !== undefined && !square(shape.hoverSquare))
+            throw new Error('Invalid hover square');
         rejectUnsupportedFields(shape.config,
             ['style', 'lineWidth', 'arrowheadWidth', 'arrowheadHeight', 'startOffset', 'size', 'text', 'position'], 'shape config');
         ids.add(shape.id);

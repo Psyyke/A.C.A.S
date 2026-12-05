@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Nước đi tương lai",
+        "pick": "Chọn một nước để khám phá",
+        "previous": "Nước trước",
+        "next": "Nước sau",
+        "close": "Đóng và quay lại bàn cờ trực tiếp"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Tạo hoặc gộp sổ khai cuộc",
         "[data-translation-search-standard]": "Độ sâu / nút",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Chọn nội dung hồ sơ này muốn gộp lại"
     },
     "configTranslations": {
+        "showFutureMoves": ["Nước đi tương lai","Các nước engine dự đoán"],
+        "futureMoveCount": ["Số nước đi tương lai"],
+        "futureMovesOnHover": ["Chỉ khi rê chuột","Hiện khi rê chuột lên quân cờ"],
         "concealAssistanceActive": ["Ẩn trợ giúp", "Ẩn gợi ý và tạm dừng giọng nói mà không dừng phân tích"],
         "mediaKeepAlive": ["Âm thanh nền", "Cố gắng giữ ứng dụng hoạt động khi bảng nổi đóng"],
         "ghostScreenCapture": ["Đọc màn hình bằng máy chủ", "Cho phép máy chủ cục bộ tìm và đọc bàn cờ mà không cần chia sẻ màn hình qua trình duyệt"],
@@ -212,8 +222,6 @@
         "markBlunderMoves": ["Sai lầm nghiêm trọng", "Đánh dấu sai lầm nghiêm trọng"],
         "markMissMoves": ["Bỏ lỡ", "Đánh dấu chiếu hết bị bỏ lỡ"],
         "secondaryArrowColorHex": ["Màu nước đi phụ", "Màu cho các nước đi gợi ý còn lại"],
-        "showOpponentMoveGuess": ["Dự đoán nước đi đối thủ", "Hiển thị dự đoán của engine về nước đi của đối thủ sau khi bạn chơi nước được gợi ý"],
-        "showOpponentMoveGuessConstantly": ["Luôn hiển thị", "Luôn hiển thị dự đoán nước đi của đối thủ"],
         "ttsVoiceEnabled": ["Đọc nước đi (TTS)", "Đọc thành tiếng các nước đi tốt nhất"],
         "ttsVoiceSpeed": ["Tốc độ TTS (1 - 100)", "Số càng cao, đọc càng nhanh"],
         "themeColorHex": ["Màu giao diện"],

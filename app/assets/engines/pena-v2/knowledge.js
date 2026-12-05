@@ -2,15 +2,57 @@
 export const knowledge = [
  {
   "page": "usage guide",
-  "title": "Supported Chess Sites",
-  "part": 1,
-  "text": "Battletested (Should work flawlessly) Chess.com. Lichess.org. Playstrategy.org. Pychess.org. Chess.net. Stable (Works fine, but might have some minor bugs) EdChess.io. Chess.org. Papergames.io. Coolmathgames.com. Uncertain (Might work fine, be buggy, or not work at all) Worldchess.com. Gameknot.com. Immortal.game. Freechess.club. Chessclub.com. This list might be outdated. Click see all supported sites in the GUI for the current one."
- },
- {
-  "page": "usage guide",
   "title": "Languages",
   "part": 1,
   "text": "Change the language with the flag dropdown at the top right of the GUI."
+ },
+ {
+  "page": "usage guide",
+  "title": "Screenshare, No userscript? No problem",
+  "part": 1,
+  "text": "If your browser can share its screen, the GUI works without the userscript. Phones work too, as long as the browser supports screen sharing. It's the lighter version of A.C.A.S though. Nothing gets drawn on the chess site, and stuff like auto move needs the site connection, so those settings are greyed out. Moves On Demand works once the local server draws on screen. Want drawings on your board? Grab the userscript or the local server. Your settings are saved in the browser, and import and export work like usual. Install the userscript later and they move over by themselves. Changes you make with the userscript get copied back too, so removing it later won't lose anything."
+ },
+ {
+  "page": "usage guide",
+  "title": "Screenshare, No userscript? No problem",
+  "part": 2,
+  "text": "Clearing site data wipes them, so export a backup if you care about your config."
+ },
+ {
+  "page": "usage guide",
+  "title": "Screenshare, Sharing a board",
+  "part": 1,
+  "text": "Open the GUI and accept the terms if you haven't already. Click Screenshare on the waiting screen and choose a screen, window or browser tab. Keep a checkered chessboard visible. A.C.A.S will try to read it, even without a supported site's board integration. If you're using A.C.A.S without the userscript, the app tries to open the share picker by itself on later visits. Some browsers still need a click on Screenshare. Use Stop to end the capture."
+ },
+ {
+  "page": "usage guide",
+  "title": "Screenshare, Reading the board",
+  "part": 1,
+  "text": "You can start from a clear, settled mid-game board. The side to move is a best-effort guess until a visible move helps establish it. Unusual pieces or blurry squares can make the reader wait for a clearer look. Show PGN saves moves from the first recovered FEN with the appropriate setup headers. If moves go missing later and cannot be recovered, the PGN starts from the latest recovered position instead. It won't invent earlier moves, their original numbering or hidden position history. Once the board is found, A.C.A.S mostly focuses on its crop, with periodic full-view checks or another search if tracking is lost. Everything is processed locally to find and read the board, not to inspect other screen content."
+ },
+ {
+  "page": "usage guide",
+  "title": "Screenshare, Reading the board",
+  "part": 2,
+  "text": "Captured images are not uploaded or saved. Sharing a tab can slightly change the site's viewport size, which its code may detect. Sharing the whole screen avoids that particular signal, but neither method guarantees undetectability. Board-reading performance should be similar, though capture costs vary by browser and screen size."
+ },
+ {
+  "page": "usage guide",
+  "title": "Screenshare, Reading with the local server",
+  "part": 1,
+  "text": "Using the local Calculation Server? Enable Read screen with server in the Ghost Script settings instead. Keep Ghost Script, the GUI and the server running. The server reads the largest visible chessboard without a browser sharing picker or server confirmation prompt. It uses the same local recognition and board-focused tracking. Only chess states and board geometry go to the GUI, never screenshots or image crops. Turn the checkbox off or close the detected instance to stop. On macOS, allow Screen Recording for the server. Draw on screen is a separate choice."
+ },
+ {
+  "page": "usage guide",
+  "title": "Screenshare, Drawing over the board",
+  "part": 1,
+  "text": "For arrows over the shared board, start the local Calculation Server and enable Draw on screen in the Ghost Script settings. The server matches a small board reference against local display images, so tab sharing and whole-screen sharing don't depend on where the GUI is. Images stay in memory on your computer and are not uploaded or saved. Keep the entire board visible on one display. Drawings pause if it's hidden, covered or has no unique match, including identical boards on several displays. On macOS, allow Screen Recording for the server. Optional pixel offsets still apply. Only On Hover hints pop up when your cursor sits on their square, and Moves On Demand hears your clicks on the board."
+ },
+ {
+  "page": "usage guide",
+  "title": "Screenshare, Drawing over the board",
+  "part": 2,
+  "text": "This works with or without the userscript, you just need an up to date server. Native Linux Wayland is not supported here."
  },
  {
   "page": "usage guide",
@@ -20,37 +62,67 @@ export const knowledge = [
  },
  {
   "page": "usage guide",
-  "title": "Running External Engines",
-  "part": 1,
-  "text": "External engines can be less stable and a bit slower than the built-in WASM engines, depending on your hardware and the engine. Not every engine has been tested, so please report any bugs you run into. The server runs on Windows, macOS and Linux. Windows gets the most testing."
- },
- {
-  "page": "usage guide",
-  "title": "Running External Engines, Getting started with the server",
+  "title": "Calculation Server (Local A.C.A.S), Getting started with the server",
   "part": 1,
   "text": "Download Calculation Server (Or compile it yourself, then open it) Click \"Add Engine Binary\" to add your chess engine. (On Windows, look for a .exe) Enable External Chess Engine in the GUI. (Otherwise A.C.A.S uses a built-in engine) Your engines appear as a list in the GUI. Click the one you want. (Add engines in step 2 first) If the server is running but the GUI won't connect, check Server Port in Engine Settings. It must match the port shown in the Calculation Server. The GUI starts with 2800. The icon beside the server's port shows its status: spinning ring means it is waiting for the web GUI to connect, a checkmark in a circle means the web GUI is connected, and a warning triangle means an unauthorized connection was blocked."
  },
  {
   "page": "usage guide",
-  "title": "Running External Engines, Getting started with the server",
+  "title": "Calculation Server (Local A.C.A.S), Getting started with the server",
   "part": 2,
   "text": "Hover over the port for details, or click it to change the port."
  },
  {
   "page": "usage guide",
-  "title": "Running External Engines, Connection status circle",
+  "title": "Calculation Server (Local A.C.A.S), Independence mode",
   "part": 1,
-  "text": "The server could not start or crashed. The server is up but not connected. Connected to the GUI."
+  "text": "Want to skip the web GUI? Turn on Independence mode in the Calculation Server's Settings, add an engine, then open its settings with the sliders button on its card. Choose Use this engine. The server reads the largest visible chess board and draws right over it. Keep the whole board visible on one display. Board recognition stays on your computer. On macOS, allow Screen Recording. Native Linux Wayland is not supported. Dynamic settings work here too. Click the small curve button beside a supported setting to open the graph editor. Each engine keeps its own curves for search settings, rendering, toggles, menus and supported UCI options. Edits save automatically."
  },
  {
   "page": "usage guide",
-  "title": "Running External Engines, Risks of hosting a server",
+  "title": "Calculation Server (Local A.C.A.S), Independence mode",
+  "part": 2,
+  "text": "The normal input keeps your saved default, and hovering or focusing its curve button shows the effective value. Curves can follow piece count, move number, your evaluation, material balance or the opponent's observed move time. Game-driven values update when the position changes. Evaluation uses the latest completed score, and opponent move time waits for a full observed turn. UCI changes apply between searches. Disable or remove a curve to return to the saved default. Upload and Backup sit beside Reset settings. Save an engine's defaults, curves and UCI values as JSON, then load them for the same engine on another setup. The executable's SHA-256 must match. Other engines, local books, personalities and webhook addresses stay unchanged."
+ },
+ {
+  "page": "usage guide",
+  "title": "Calculation Server (Local A.C.A.S), Independence mode",
+  "part": 3,
+  "text": "Check UCI text values and message templates before sharing a config. Move TTS speaks chess moves in your selected app language, including captures, castling and promotion. Pick a voice and speed in the engine's settings, then try Test voice. All 42 languages have translated move phrases. Audio needs a matching system voice installed through your operating system's language settings. Hiding assistance or losing the board stops speech, and partial hints stay partial. Open Board vision in that engine's settings to pick your overlays. The five pixel tactics below work with standard chess and Chess960, with Solid drawing pixels on in the main Settings. Clicking a disabled pixel tactic takes you straight to that setting and highlights it."
+ },
+ {
+  "page": "usage guide",
+  "title": "Calculation Server (Local A.C.A.S), Independence mode",
+  "part": 4,
+  "text": "Each tactic starts off, so just enable the ones you like. Vision overlay side chooses whose hints you see. Jade is your side, coral is the other side. Rendering opacity controls how visible they are. New marks briefly assemble from pixels, while unchanged ones stay still. Reduced motion skips the assembly. Pins and x-rays A lock-like clasp marks the piece in the middle of a broken thread. For a pin, an enemy piece is shielding a more valuable piece behind it. For an x-ray, the attacker's own piece is blocking the line. Fork indicators The branching badge marks a piece already attacking at least two enemy minor pieces, rooks, queens or kings. Hollow pixel chevrons point at the targets."
+ },
+ {
+  "page": "usage guide",
+  "title": "Calculation Server (Local A.C.A.S), Independence mode",
+  "part": 5,
+  "text": "Overloaded defenders A chain badge marks a defender holding together at least two attacked pieces. Removing it would leave both losing material in a static exchange check. Hover over the defender's square to see its connections. The overlay stays click-through. Passed-pawn runways Little stepping stones lead ahead of a passed pawn, stopping at the first occupied square. A crown appears on the promotion square only when the path reaches it. A passed pawn has no enemy pawn ahead on its file or either neighboring file. King escape routes Small gates mark adjacent squares the king can safely step to, including safe captures. The check uses the board after the king moves, so opening a rook or bishop line matters too."
+ },
+ {
+  "page": "usage guide",
+  "title": "Independence mode, Try the pixel tactics",
+  "part": 1,
+  "text": "Paste one of these FENs into a board editor or analysis board, then keep it visible with Independent mode running. Enable the matching overlay and use Both for Vision overlay side. These are small diagrams to make the marks easy to spot. Pin: e7's knight shields the king on e8 from the rook on e1. Look for the clasp on e7 and the broken e-file thread. 4k3/4n3/8/8/8/8/8/4R1K1 w - - 0 1 X-ray: the bishop on e4 sits between its rook on e1 and the enemy queen on e7. 7k/4q3/8/8/4B3/8/8/4R1K1 w - - 0 1 Fork: the knight on d4 attacks the rook on c6 and queen on e6. 7k/8/2r1q3/8/3N4/8/8/K7 w - - 0 1 Overloaded defender: the bishop on d5 protects both rooks on b3 and f3. The d3 pawn blocks the rooks from protecting each other."
+ },
+ {
+  "page": "usage guide",
+  "title": "Independence mode, Try the pixel tactics",
+  "part": 2,
+  "text": "Hover over d5 for the connections. 1r3r1k/8/8/3B4/8/1R1P1R2/8/6K1 w - - 0 1 Passed pawn: the a4 pawn gets stones on a5, a6 and a7, then a crown on a8. 7k/8/8/8/P7/8/8/6K1 w - - 0 1 King escapes: White is in check along the e-file. Look for gates on d1, f1, d2 and f2. 4k3/8/8/8/4r3/8/8/4K3 w - - 0 1"
+ },
+ {
+  "page": "usage guide",
+  "title": "Calculation Server (Local A.C.A.S), Risks of hosting a server",
   "part": 1,
   "text": "External engines work through a WebSocket server on localhost. Running a server is never risk free, and this one might have vulnerabilities despite our best efforts. Never expose it to the public internet. Any website you visit might also try to connect to the server. The server cuts off connections from unknown domains and alerts you. Most modern browsers limit requests to localhost, so only allow it for the A.C.A.S GUI."
  },
  {
   "page": "usage guide",
-  "title": "Running External Engines, Having issues with the external server?",
+  "title": "Calculation Server (Local A.C.A.S), Having issues with the external server?",
   "part": 1,
   "text": "Keep the Calculation Server on the same computer as the GUI. If your browser asks to connect to apps on your device or local network, allow it for the GUI. Permission names vary by browser and version. Google Chrome / Edge. Click the icon beside the address, then Site settings. Allow access to apps on this device or the local network if listed, then reload the GUI. Mozilla Firefox. Open Firefox Settings and find Permissions. Check Device apps and services and Local network devices if listed. Allow the GUI's site, then reload it."
  },
@@ -68,6 +140,12 @@ export const knowledge = [
  },
  {
   "page": "usage guide",
+  "title": "Import, Export and Reset",
+  "part": 2,
+  "text": "Opening settings leaves your saved choices alone Your browser may ask you to stay if you refresh or close the page while a save is still running"
+ },
+ {
+  "page": "usage guide",
   "title": "Activity Log",
   "part": 1,
   "text": "Click above the settings to open the Activity Log. Logging is off by default, so turn it on with its power button before reproducing an issue. It records engine messages, setting changes, warnings and errors. Use the filters and search to find entries, then the copy button to copy the visible results when reporting a bug. The latest 2000 entries are kept in this browser. Check them for private information before sharing."
@@ -82,25 +160,25 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Floating Panel",
   "part": 1,
-  "text": "The Floating Panel is a small Picture-in-Picture window that stays on top of other windows and shows key info about the current match. You can resize it smaller. Keep it open. It stops the browser from putting A.C.A.S to sleep when you're on another tab. If suggestions freeze when you switch tabs, this is why. With the panel disabled, A.C.A.S plays a silent audio loop instead to stay active. This may help in some browsers like Chrome but isn't guaranteed. You also need to interact with the GUI each time you open it so the browser allows audio. Without the panel, you can also keep two browser windows side by side so A.C.A.S stays at least partly visible. The panel header shows the chess site's domain with a latency in ms on its left."
+  "text": "The Floating Panel is a small Picture-in-Picture window that stays on top of other windows and shows key info about the current match. You can resize it smaller. Keep it open. It stops the browser from putting A.C.A.S to sleep when you're on another tab. If suggestions freeze when you switch tabs, this is why. With the panel closed, A.C.A.S plays a silent audio loop instead to stay active. This may help in some browsers like Chrome but isn't guaranteed. You also need to interact with the GUI each time you open it so the browser allows audio. Without the panel, you can also keep two browser windows side by side so A.C.A.S stays at least partly visible. The panel header shows the chess site's domain with a latency in ms on its left."
  },
  {
   "page": "usage guide",
   "title": "Floating Panel",
   "part": 2,
-  "text": "This is the connection delay between the userscript on the chess site and the GUI, measured from a keep-alive message the userscript stamps. It's not a network ping to a server. The ms next to Depth in each profile is the calculation time of that profile's engine. It counts from the start of the calculation to the latest engine update, or the final move. The two values are measured separately. Roughly, the time from a board change to the move appearing on the site is the connection delay, plus the calculation time, plus the connection delay again on the way back, plus any move display delay you set. The return delay is assumed to match the first one."
+  "text": "This is the connection delay between the userscript on the chess site and the GUI, measured using a keep-alive message from the userscript. A separate network ping to a server measures a different connection. The ms next to Depth in each profile is the calculation time of that profile's engine. It counts from the start of the calculation to the latest engine update, or the final move. The two values are measured separately. Roughly, the time from a board change to the move appearing on the site is the connection delay, plus the calculation time, plus the connection delay again on the way back, plus any move display delay you set. The return delay is assumed to match the first one."
  },
  {
   "page": "usage guide",
   "title": "Floating Panel",
   "part": 3,
-  "text": "Click the settings button next to Floating Panel to find these: Display Board shows the board instead of just text, including in Learning Mode. Share Board combines move overlays from several profiles on one board. Enable Display Board and Share Board for every profile you want to combine. They must show the same position and orientation. Animated Learning Mode boards stay separate. Each profile keeps its own status, evaluation and feedback. Display Evaluation shows the evaluation bar and score in every panel mode, independent of Display Board. PiP Quality changes the picture resolution, not the engine's strength. Lower it if the panel is slow or your tablet gets warm. The default is 70%."
+  "text": "Click the settings button next to Floating Panel to find these: Background Audio tries to keep the app active while the panel is closed Turn it off to stop the silent loop and its media controls. Display Board shows the board instead of just text, including in Learning Mode. Share Board combines move overlays from several profiles on one board. Enable Display Board and Share Board for every profile you want to combine. They must show the same position and orientation. Animated Learning Mode boards stay separate. Each profile keeps its own status, evaluation and feedback. Display Evaluation shows the evaluation bar and score in every panel mode, independent of Display Board."
  },
  {
   "page": "usage guide",
   "title": "Floating Panel",
   "part": 4,
-  "text": "SAN Move Notation shows moves like Nf3 instead of g1f3. It also applies to Move TTS."
+  "text": "PiP Quality changes the panel's picture resolution while the engine plays at the same strength. Lower it if the panel is slow or your tablet gets warm. The default is 70%. SAN Move Notation shows moves like Nf3 instead of g1f3. It also applies to Move TTS."
  },
  {
   "page": "usage guide",
@@ -124,7 +202,7 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Engine Elo",
   "part": 1,
-  "text": "The Engine Elo setting controls how strong the engine plays, from 600 to 3200 ELO. Treat it as a rough strength setting, not a promise that the engine plays exactly like someone with that rating. Stockfish at low ELO can behave oddly, and Maia is better for suggestions based on lower-rated human play. Standalone Maia 3 uses 600 to 2600 Elo in A.C.A.S and Maia 2 uses 1100 to 2000. The shared inputs allow 600 to 3200. If your saved rating is outside a Maia engine's range, A.C.A.S warns you and limits the applied value without changing your saved choice. Fusion accepts 600 to 3200, but values above 2600 are uncalibrated guesses. For Stockfish-style engines, 3200 removes the usual strength and depth limits."
+  "text": "The Engine Elo setting controls how strong the engine plays, from 600 to 3200 ELO. It's a rough guide to strength, and an engine can still play quite differently from a person at the same rating. Stockfish at low ELO can behave oddly, and Maia is better for suggestions based on lower-rated human play. Standalone Maia 3 uses 600 to 2600 Elo in A.C.A.S and Maia 2 uses 1100 to 2000. The shared inputs allow 600 to 3200. If your saved rating is outside a Maia engine's range, A.C.A.S warns you and limits the applied value without changing your saved choice. Fusion accepts 600 to 3200, but values above 2600 are uncalibrated guesses. For Stockfish-style engines, 3200 removes the usual strength and depth limits."
  },
  {
   "page": "usage guide",
@@ -142,7 +220,7 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Engine Elo, Advanced Elo",
   "part": 1,
-  "text": "The chart above shows how A.C.A.S adjusts depth and skill level for the basic Engine Elo setting. It doesn't apply to Maia's rating inputs. To set the limits yourself, click the settings button next to Engine Elo and enable Advanced Elo. Just opening the panel doesn't enable it. Depth controls how far the engine searches. Larger numbers generally take longer. It isn't a number of full turns and the engine doesn't look at every line equally. Search Nodes limits how much search work the engine does. In the default search mode, a positive node limit replaces the depth limit; 0 means use depth instead. Search mode defaults to depth/nodes."
+  "text": "The chart above shows how A.C.A.S adjusts depth and skill level for the basic Engine Elo setting. It doesn't apply to Maia's rating inputs. To set the limits yourself, click the settings button next to Engine Elo and enable Advanced Elo. Just opening the panel doesn't enable it. Depth controls how far the engine searches. Larger numbers generally take longer. The engine explores some lines more deeply than others, so depth isn't a count of full turns. Search Nodes limits how much search work the engine does. In the default search mode, a positive node limit replaces the depth limit; 0 means use depth instead. Search mode defaults to depth/nodes."
  },
  {
   "page": "usage guide",
@@ -196,25 +274,25 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Fusion Engine, Personalities",
   "part": 1,
-  "text": "A personality adds small bonuses or penalties to moves with certain traits, like giving check, capturing or castling. It also scales two other settings. Temperature multiplies Maia Temperature, so higher means more varied choices. Tolerance multiplies Max Centipawn Loss, so lower means Fusion accepts fewer worse moves. Personality Strength scales the bonuses from 0% (none) to 200% (double). These are handcrafted rules, not trained models or real player profiles. A style can shift the odds but can't replace Maia's policy or make a bad move good. Balanced: No style bonuses. The neutral default. Human: No style bonuses, but more varied choices and a looser loss limit, so it makes human-like slips more often."
+  "text": "A personality adds small bonuses or penalties to moves with certain traits, like giving check, capturing or castling. It also scales two other settings. Temperature multiplies Maia Temperature, so higher means more varied choices. Tolerance multiplies Max Centipawn Loss, so lower means Fusion accepts fewer worse moves. Personality Strength scales the bonuses from 0% (none) to 200% (double). The built-in styles are created by hand around general ways to play. Each preset has its own set of rules, chosen for Fusion to nudge Maia's choices toward that style while keeping Stockfish's evaluations intact. A move can still be weak even when a style favors it. Balanced: No style bonuses. The neutral default."
  },
  {
   "page": "usage guide",
   "title": "Fusion Engine, Personalities",
   "part": 2,
-  "text": "Solid: Favors king safety, pawn cover, saving attacked pieces and castling. Strict loss limit. Aggressive: Favors checks, captures, advancing pieces and pawn storms toward the enemy king. Positional: Favors developing pieces and central squares. Avoids bringing the queen out early. Tactical: Favors checks, captures and saving attacked pieces. Sticks closely to Maia's top picks with a strict loss limit. Bunker Goblin: Heavily favors king safety, pawn cover and castling. Avoids pawn storms and early queen moves. Porcupine Accountant: Strongly favors saving attacked pieces and trading material. Plays safely and avoids giving check. Strict loss limit. Paranoid Turtle: Extreme king safety, retreating and saving attacked pieces."
+  "text": "Human: No style bonuses, but more varied choices and a looser loss limit, so it makes human-like slips more often. Solid: Favors king safety, pawn cover, saving attacked pieces and castling. Strict loss limit. Aggressive: Favors checks, captures, advancing pieces and pawn storms toward the enemy king. Positional: Favors developing pieces and central squares. Avoids bringing the queen out early. Tactical: Favors checks, captures and saving attacked pieces. Sticks closely to Maia's top picks with a strict loss limit. Bunker Goblin: Heavily favors king safety, pawn cover and castling. Avoids pawn storms and early queen moves. Porcupine Accountant: Strongly favors saving attacked pieces and trading material."
  },
  {
   "page": "usage guide",
   "title": "Fusion Engine, Personalities",
   "part": 3,
-  "text": "Dislikes advancing and giving check. Caffeinated Squirrel: Chaotic. Loves checks, development, advancing and pawn storms, and avoids trades. Very varied choices with a loose loss limit. Queen Retirement Club: Favors trading pieces, especially queens. Avoids early queen moves."
+  "text": "Plays safely and avoids giving check. Strict loss limit. Paranoid Turtle: Extreme king safety, retreating and saving attacked pieces. Dislikes advancing and giving check. Caffeinated Squirrel: Chaotic. Loves checks, development, advancing and pawn storms, and avoids trades. Very varied choices with a loose loss limit. Queen Retirement Club: Favors trading pieces, especially queens. Avoids early queen moves."
  },
  {
   "page": "usage guide",
   "title": "Fusion Engine, Ratings and depth",
   "part": 1,
-  "text": "In Advanced Elo, UCI_Elo and Enemy_Elo set the ratings Maia assumes, from 600 to 3200. Values above 2600 are uncalibrated. Depth and Search Nodes control Stockfish, not Maia, so a high Elo can't make up for a shallow search. Learning Mode turns off random sampling and uses Stockfish's evaluation for grading, while keeping the Maia and personality preferences. Fusion doesn't guarantee a particular playing strength or human-like play. Follow the chess site's rules and our Terms of Service."
+  "text": "In Advanced Elo, UCI_Elo and Enemy_Elo set the ratings Maia assumes, from 600 to 3200. Values above 2600 are uncalibrated. Depth and Search Nodes control Stockfish's search, while Maia uses the rating inputs. A high Elo can't make up for a shallow Stockfish search. Learning Mode turns off random sampling and uses Stockfish's evaluation for grading, while keeping the Maia and personality preferences. Fusion doesn't guarantee a particular playing strength or human-like play. Follow the chess site's rules and our Terms of Service."
  },
  {
   "page": "usage guide",
@@ -226,7 +304,7 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Rodent V",
   "part": 2,
-  "text": "Clear the textarea to return to the preset and your individual controls. You can also tune hceWeight, nnueWeight, OwnSafety, OppSafety, mobility and other UCI settings there. Saved style edits override the selected base personality, including after reload. Use a fresh profile for an untouched preset. Unedited fields show engine defaults, not the preset's live values. Enable OwnBook if you want the preset's opening books too. Style and strength are separate. Normal Engine ELO uses Rodent's 800-3000 limiter, with 3200 meaning full strength. In Advanced Elo, turn on UCI_LimitStrength and choose UCI_Elo. Search Nodes overrides its rating-based node budget. These ratings are approximate, not a guarantee of human playing strength."
+  "text": "Clear the textarea to return to the preset and your individual controls. You can also tune hceWeight, nnueWeight, OwnSafety, OppSafety, mobility and other UCI settings there. Saved style edits override the selected base personality, including after reload. Use a fresh profile for an untouched preset. Unedited fields show engine defaults, while the preset may use different values. Enable OwnBook if you want the preset's opening books too. Style and strength are separate. Normal Engine ELO uses Rodent's 800-3000 limiter, with 3200 meaning full strength. In Advanced Elo, turn on UCI_LimitStrength and choose UCI_Elo. Search Nodes overrides its rating-based node budget. Treat these ratings as a rough guide to strength."
  },
  {
   "page": "usage guide",
@@ -244,13 +322,13 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Move Suggestions and Only Top Moves",
   "part": 1,
-  "text": "Move Suggestions sets how many candidate moves the engine tries to give. For example, 3 asks for up to three different moves, not the next three moves of one line. Some engines may give fewer, and more suggestions mean more work for the engine. Only Top Moves mainly changes when suggestions appear. When enabled, A.C.A.S waits until the search finishes instead of showing suggestions that keep changing. It doesn't reduce Move Suggestions to 1. Searches without a normal stopping limit can still show updates while thinking. For a single arrow, set Move Suggestions to 1. Setting it to 0 hides the suggestions but doesn't turn off the engine."
+  "text": "Move Suggestions sets how many candidate moves the engine tries to give. For example, 3 asks for up to three different moves to choose from. Some engines may give fewer, and more suggestions mean more work for the engine. Only Top Moves mainly changes when suggestions appear. When enabled, A.C.A.S waits until the search finishes instead of showing suggestions that keep changing. It doesn't reduce Move Suggestions to 1. Searches without a normal stopping limit can still show updates while thinking. For a single arrow, set Move Suggestions to 1. Setting it to 0 hides the suggestions but doesn't turn off the engine."
  },
  {
   "page": "usage guide",
   "title": "Move Delay and Max Movetime",
   "part": 1,
-  "text": "These sound similar but do different things. Both use milliseconds, so 1000ms is 1 second. Move Delay holds back suggestions until at least this much time has passed since the calculation started. It doesn't give the engine more thinking time. If the search takes longer, you still wait for it. Max Movetime stops the search after roughly this much time. The engine can finish earlier if it reaches its depth or node limit. 0 means no extra time limit, not instant results. For example, with Max Movetime at 1000 and Move Delay at 3000, the engine can stop after about a second, but suggestions only appear after about three. Max Movetime can also follow the opponent's latest thinking time. See Opponent Move Time under Dynamic Settings."
+  "text": "These sound similar but do different things. Both use milliseconds, so 1000ms is 1 second. Move Delay holds back suggestions until at least this much time has passed since the calculation started. It doesn't give the engine more thinking time. If the search takes longer, you still wait for it. Max Movetime stops the search after roughly this much time. The engine can finish earlier if it reaches its depth or node limit. At 0, the search runs with no extra time limit. For example, with Max Movetime at 1000 and Move Delay at 3000, the engine can stop after about a second, but suggestions only appear after about three. Max Movetime can also follow the opponent's latest thinking time. See Opponent Move Time under Dynamic Settings."
  },
  {
   "page": "usage guide",
@@ -268,7 +346,7 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Learning Mode",
   "part": 1,
-  "text": "Learning Mode reviews a move after you've played it instead of telling you what to play. The GUI shows the position before your last move, the profile's engine suggestions and a rating of the move you played. The board being one move behind is intentional! It uses the engine selected in that profile with its Elo and search settings, so a Maia review can differ from a Stockfish review. Ordinary Move Ratings use a separate Fairy Stockfish engine instead. Keep A.C.A.S connected while playing, because it needs the recorded positions. Learning Mode may not work well with Maia 2 or 3. Their ratings are approximate outcome estimates, not deep tactical analysis. Use Stockfish for more reliable reviews."
+  "text": "Learning Mode reviews a move after you've played it instead of telling you what to play. The GUI shows the position before your last move, the profile's engine suggestions and a rating of the move you played. The board being one move behind is intentional! It uses the engine selected in that profile with its Elo and search settings, so a Maia review can differ from a Stockfish review. Ordinary Move Ratings use a separate Fairy Stockfish engine instead. Keep A.C.A.S connected while playing, because it needs the recorded positions. Learning Mode may not work well with Maia 2 or 3. Their ratings give an approximate idea of the likely outcome. Try Stockfish for more reliable tactical reviews."
  },
  {
   "page": "usage guide",
@@ -292,13 +370,13 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Move Ratings and Feedback",
   "part": 1,
-  "text": "Move Ratings compare your played move with the best move found by a separate Fairy Stockfish engine. Opponent Ratings do the same for the other player. These review moves already played and don't predict the next one. Search Depth in Feedback Settings controls this separate engine, not your main one. Higher depth gives a better look at the position but takes longer and uses more processing power. In Learning Mode, the selected profile's engine does the review instead. Ratings consider how much worse the played move is than the engine's best, including evaluation changes and forced mates. They don't use the chess site's own rating system, so labels won't match exactly. Shallow analysis can also miss things."
+  "text": "Move Ratings compare your played move with the best move found by a separate Fairy Stockfish engine. Opponent Ratings do the same for the other player. These review moves already played and don't predict the next one. Search Depth in Feedback Settings controls the separate review engine. Higher depth gives a better look at the position but takes longer and uses more processing power. Your main engine keeps its own search settings. In Learning Mode, the selected profile's engine does the review instead. Ratings consider how much worse the played move is than the engine's best, including evaluation changes and forced mates. They don't use the chess site's own rating system, so labels won't match exactly."
  },
  {
   "page": "usage guide",
   "title": "Move Ratings and Feedback",
   "part": 2,
-  "text": "Feedback On External Site puts the rating on the chess site's board. It's separate from Moves On External Site and Render On External Site. Feedback Emojis controls the rating emojis beside moves. is the engine's best move, is a move that evaluates better than the engine's pick, is excellent, is good, is neutral or forced, is weak, is an inaccuracy, is a mistake, is a blunder, is catastrophic and is a book move. Turning them off doesn't stop the review. Feedback In Floating Panel shows a compact version of the feedback in the panel. Move Counts In Floating Panel adds totals for each move rating outside Learning Mode. Enable the ratings you want counted and Feedback In Floating Panel too."
+  "text": "Shallow analysis can also miss things. Feedback On External Site puts the rating on the chess site's board. It's separate from Moves On External Site and Render On External Site. Feedback Emojis controls the rating emojis beside moves. is the engine's best move, is a move that evaluates better than the engine's pick, is excellent, is good, is neutral or forced, is weak, is an inaccuracy, is a mistake, is a blunder, is catastrophic and is a book move. Turning them off doesn't stop the review. Feedback In Floating Panel shows a compact version of the feedback in the panel. Move Counts In Floating Panel adds totals for each move rating outside Learning Mode. Enable the ratings you want counted and Feedback In Floating Panel too."
  },
  {
   "page": "usage guide",
@@ -316,13 +394,13 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Move Ratings and Feedback",
   "part": 5,
-  "text": "That fallback starts after 2 eligible reviewed moves and skips opening book moves and forced moves. Accuracy uses those same losses even when Elo comes from Maia, so the two numbers don't have to tell exactly the same story. Outside Learning Mode, the move review and accuracy come from a separate Fairy Stockfish engine. In Learning Mode, your profile's engine does that review instead. Maia's Elo estimate uses recorded moves from standard chess games without Chess960. Other variants use the loss-based fallback. If you connect partway through a game, earlier recorded moves are reviewed in the background when possible. Think of the Elo as a little clue about the moves in this game, not a new official rating."
+  "text": "That fallback starts after 2 eligible reviewed moves and skips opening book moves and forced moves. Accuracy uses those same losses even when Elo comes from Maia, so the two numbers don't have to tell exactly the same story. Outside Learning Mode, the move review and accuracy come from a separate Fairy Stockfish engine. In Learning Mode, your profile's engine does that review instead. Maia's Elo estimate uses recorded moves from standard chess games without Chess960. Other variants use the loss-based fallback. If you connect partway through a game, earlier recorded moves are reviewed in the background when possible. Think of the Elo as a little clue about the moves in this game. Your official rating is tracked separately."
  },
  {
   "page": "usage guide",
   "title": "Move Ratings and Feedback",
   "part": 6,
-  "text": "One game can be noisy, and bots don't always play like humans at their advertised rating. Winning doesn't guarantee a higher estimate either. You can play well for most of a game and still lose to one big mistake. The move feedback is usually the better place to find something useful to practice. Engine critiques compare your move to the engine's idea of best. They aren't a judgement of you as a player. Use them to find things worth reviewing, not to worry about every small inaccuracy."
+  "text": "One game can be noisy, and bots don't always play like humans at their advertised rating. Winning doesn't guarantee a higher estimate either. You can play well for most of a game and still lose to one big mistake. The move feedback is usually the better place to find something useful to practice. Engine critiques compare your move to the engine's idea of best. Use them to find things worth reviewing, and don't worry about every small inaccuracy."
  },
  {
   "page": "usage guide",
@@ -334,13 +412,31 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Move Detail and Filter Shown Pieces",
   "part": 2,
-  "text": "Opponent move guesses have their own piece filters and can still show a full reply, so turn those off too if you don't want that information. These settings filter suggestions the engine already found. They don't make it find another move with an allowed piece, so if everything is filtered out you may see no hint. Moves On Demand uses full move detail outside Learning Mode."
+  "text": "The Future Moves reply has its own enemy piece filters and can still show in full, so turn those off too if you don't want that information. These settings filter suggestions the engine already found. They don't make it find another move with an allowed piece, so if everything is filtered out you may see no hint. Moves On Demand uses full move detail outside Learning Mode."
  },
  {
   "page": "usage guide",
   "title": "Moves On Demand",
   "part": 1,
-  "text": "Moves On Demand waits until you click or tap a piece on the chess site's board, then asks the engine for moves with that piece instead of suggesting moves for the whole board. It's useful when you want to choose the piece yourself. Refresh the chess site after changing it if it doesn't respond. With Ghost Script, this needs the optional local screen overlay."
+  "text": "Moves On Demand waits until you click or tap a piece on the chess site's board, then asks the engine for moves with that piece instead of suggesting moves for the whole board. It's useful when you want to choose the piece yourself. Refresh the chess site after changing it if it doesn't respond. With Ghost Script, it goes through the local server, so it works with Draw on screen and Read screen with server. Older servers don't hear the clicks, so update yours if nothing happens."
+ },
+ {
+  "page": "usage guide",
+  "title": "Future Moves",
+  "part": 1,
+  "text": "Future Moves shows the line the engine expects after you play its suggestion: the reply, your next move and so on. The board only gets the reply and your next move, as faint dashed arrows the same size as the suggestion they belong to. Your moves use your arrow color and replies use the opponent color. The number next to the checkbox sets how deep the line goes, counting both sides. 1 is just the reply, 4 is reply, your move, reply, your move. Above 3 you also get a bar under the board with every suggestion and its eval. Click one to step through its line with the arrow buttons or your arrow keys, and the eval bar follows along. Hit the X or Escape to go back to the live board."
+ },
+ {
+  "page": "usage guide",
+  "title": "Future Moves",
+  "part": 2,
+  "text": "When the game moves on, the bar starts over for the new position. While you step through a line, a small built-in Stockfish scores each position, so the eval changes as you go. If it would play something other than the line, its move shows up as a faint white arrow. It stops after 30 seconds per position, or as soon as you step, close the bar or the game moves on. Turn on Only On Hover to keep the board clean. The future moves then pop up when you hover the square the suggestion starts from. Leave it off on touchscreens so they stay visible. The reply goes through your enemy piece filters and still shows with piece or destination hints and filled squares."
+ },
+ {
+  "page": "usage guide",
+  "title": "Future Moves",
+  "part": 3,
+  "text": "Your own later moves and the bar need full move detail and arrows, because they would give away a hidden suggestion. Some engines (like Maia) give short lines or none at all, so you might see fewer moves than you asked for. With Future Moves off you still get a ghost arrow when the suggested piece moves again, and turning it on never draws that one twice. The local server's engine settings have Future Moves and Only On Hover too, so you get the same arrows without the GUI. There's no bar there, and hover works with your real cursor over the game."
  },
  {
   "page": "usage guide",
@@ -352,31 +448,31 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Dynamic Settings",
   "part": 1,
-  "text": "Dynamic Settings lets a setting change as the game goes on. Click the small curve button beside a supported setting to open its graph. It's optional, so use the normal setting if you want one value for the whole game. The horizontal axis (X) is what you're watching and the vertical axis (Y) is the setting's value. Piece Count counts all pieces and pawns from both sides, including kings. Ordinary chess starts at 32. Move Number is the full move number. It goes up by one after both White and Black have played. Evaluation is your advantage from the latest completed primary engine evaluation. Negative means you're losing, positive means you're winning and 0 is equal."
+  "text": "Dynamic Settings lets a setting change as the game goes on. Click the small curve button beside a supported setting to open its graph. It's optional, so use the normal setting if you want one value for the whole game. The horizontal axis (X) is what you're watching and the vertical axis (Y) is the setting's value. Piece Count counts all pieces and pawns from both sides, including kings. Ordinary chess starts at 32. Move Number is the full move number. It goes up by one after both White and Black have played. Evaluation is your advantage from the latest completed primary engine evaluation. Negative means you're losing, positive means you're winning and 0 is equal. It's in centipawns, so +100 means roughly the value of a one pawn advantage."
  },
  {
   "page": "usage guide",
   "title": "Dynamic Settings",
   "part": 2,
-  "text": "It's in centipawns, so +100 means roughly a one pawn advantage, not necessarily an extra pawn on the board. Opponent Move Time (ms) is how long the opponent's latest fully observed turn took. Use it to adapt a setting to their pace. Material Balance (cp) is your remaining material minus theirs, using fixed piece values. It updates from the board without waiting for the engine. Choose a variable and a setting, then click ＋ Line for the profile you're editing. Drag the points, or select one and type its X and Y values. Click ＋ Point to add more. Changes save as you edit. For example, choose Move Number and Engine Elo. Put one point at X 1, Y 1200 and another at X 40, Y 1800."
+  "text": "That advantage can come from the position as well as material. Opponent Move Time (ms) is how long the opponent's latest fully observed turn took. Use it to adapt a setting to their pace. Material Balance (cp) is your remaining material minus theirs, using fixed piece values. It updates from the board without waiting for the engine. Choose a variable and a setting, then click ＋ Line for the profile you're editing. Drag the points, or select one and type its X and Y values. Click ＋ Point to add more. Changes save as you edit. For example, choose Move Number and Engine Elo. Put one point at X 1, Y 1200 and another at X 40, Y 1800. With a Linear curve, the Elo gradually rises from 1200 to 1800 over those moves."
  },
  {
   "page": "usage guide",
   "title": "Dynamic Settings",
   "part": 3,
-  "text": "With a Linear curve, the Elo gradually rises from 1200 to 1800 over those moves. After move 40 it goes back to your saved Elo unless you extend the line. Step holds a value until the next point. Linear changes evenly between points. Smooth follows a curved transition between points. Checkboxes and dropdowns always use Step because they need a definite choice. For dropdowns, Saved default means use the value from the normal setting. Each setting has one curve per profile, so you can't use separate Piece Count and Move Number curves on it at once. A graph still follows the setting's normal rules. For example, an Engine Elo curve won't apply while Advanced Elo is enabled."
+  "text": "After move 40 it goes back to your saved Elo unless you extend the line. Step holds a value until the next point. Linear changes evenly between points. Smooth follows a curved transition between points. Checkboxes and dropdowns always use Step because they need a definite choice. For dropdowns, Saved default means use the value from the normal setting. Each setting has one curve per profile, so you can't use separate Piece Count and Move Number curves on it at once. A graph still follows the setting's normal rules. For example, an Engine Elo curve won't apply while Advanced Elo is enabled. If you graph Chess Engine itself, it goes back to your saved engine at the start of a new game."
  },
  {
   "page": "usage guide",
   "title": "Dynamic Settings",
   "part": 4,
-  "text": "If you graph Chess Engine itself, it goes back to your saved engine at the start of a new game. The normal input keeps showing your saved value even while a graph overrides it. Check the curve button's live value if the engine seems to use something else. Outside the line's range, or before its variable is available, the saved value is used. Remove the line to go back to a fixed setting."
+  "text": "The normal input keeps showing your saved value even while a graph overrides it. Check the curve button's live value if the engine seems to use something else. Outside the line's range, or before its variable is available, the saved value is used. Remove the line to go back to a fixed setting."
  },
  {
   "page": "usage guide",
   "title": "Dynamic Settings, Opponent Move Time (ms)",
   "part": 1,
-  "text": "This is the time between the userscript seeing your move and seeing the opponent's reply. It is not the chess site's clock time. Network delays, board animations and late move detection can affect it. It uses the real player's side, not a profile's Reverse Side setting. To make Max Movetime match the latest sample, open its curve editor, choose Opponent Move Time, add a line for your profile and select Linear. Set the endpoints to X 1, Y 1 and X 100000, Y 100000. For example, a reply that took 2400ms sets Max Movetime to 2400ms. This changes the search budget, not when an automatic move is played, and depth or node limits can still end the search earlier."
+  "text": "This measures the time between the userscript seeing your move and seeing the opponent's reply. Network delays, board animations and late move detection can make it differ from the chess site's clock. It follows the real player's side, even if a profile uses Reverse Side. To make Max Movetime match the latest sample, open its curve editor, choose Opponent Move Time, add a line for your profile and select Linear. Set the endpoints to X 1, Y 1 and X 100000, Y 100000. For example, a reply that took 2400ms sets Max Movetime to 2400ms. This changes the search budget, not when an automatic move is played, and depth or node limits can still end the search earlier."
  },
  {
   "page": "usage guide",
@@ -388,25 +484,19 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Dynamic Settings, Material Balance vs. Evaluation",
   "part": 1,
-  "text": "Both use centipawns (cp), where 100 cp is one pawn, but they answer different questions. Material Balance: how much material you have compared with the opponent. It adds pawn 100, knight 320, bishop 330, rook 500 and queen 900, then subtracts their total from yours. Kings count as 0. Positive means extra material, negative means less and 0 means equal. Evaluation / Your Advantage: how good the engine thinks your position is. It looks at threats, king safety, piece activity and material, not just a piece count. It depends on the engine and the analysis available. For example, after sacrificing a rook for a winning attack, your Material Balance could be -500 cp while Evaluation is +800 cp."
+  "text": "Both use centipawns (cp), where 100 cp is one pawn, but they answer different questions. Material Balance: how much material you have compared with the opponent. It adds pawn 100, knight 320, bishop 330, rook 500 and queen 900, then subtracts their total from yours. Kings count as 0. Positive means extra material, negative means less and 0 means equal. Evaluation / Your Advantage: how good the engine thinks your position is. It considers threats, king safety and piece activity alongside material. It depends on the engine and the analysis available. For example, after sacrificing a rook for a winning attack, your Material Balance could be -500 cp while Evaluation is +800 cp."
  },
  {
   "page": "usage guide",
   "title": "Dynamic Settings, Material Balance vs. Evaluation",
   "part": 2,
-  "text": "You're down material but the engine thinks you're winning, so Material Balance isn't another win/loss estimate. Use Evaluation to follow the engine's overall assessment. Use Material Balance for predictable rules that don't depend on an engine, like giving more hints when you're down a piece. Unlike Piece Count, it tells losing a queen from losing a pawn. It assumes standard pieces on an 8x8 board and has no variant-specific values."
+  "text": "You're down material, but the engine thinks your position is winning. Use Evaluation to follow the engine's overall assessment. Use Material Balance for predictable rules that don't depend on an engine, like giving more hints when you're down a piece. Unlike Piece Count, it tells losing a queen from losing a pawn. It assumes standard pieces on an 8x8 board and has no variant-specific values."
  },
  {
   "page": "usage guide",
   "title": "Moves On External Site",
   "part": 1,
   "text": "Moves On External Site shows move hints directly on the board you're playing on instead of only on the GUI's board. It only controls move hints, including opening book hints. Board metrics and move ratings have their own switches, Render On External Site and Feedback On External Site. Turning off move arrows doesn't turn those off. Anything added to a chess site's board could be detected. Hiding arrows doesn't make engine use safe or allowed. Follow the site's rules and our ToS."
- },
- {
-  "page": "usage guide",
-  "title": "Opponent Move Guess",
-  "part": 1,
-  "text": "Opponent Move Guess shows the reply the engine expects after you play its suggested move. It isn't necessarily what the opponent should play right now, and it doesn't promise what they'll actually play. The reply normally appears when you hover over the square the suggested move starts from. Enable Constantly Visible to keep it showing, which helps on touchscreens. Some engines don't give a reply, so there may be nothing to show."
  },
  {
   "page": "usage guide",
@@ -442,7 +532,7 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Pena AI, Privacy and limits",
   "part": 1,
-  "text": "AI replies run on your computer, not an online AI service. A.C.A.S doesn't save or log chats; refreshing clears them. Your settings and voice clips stay in the browser. Stop the AI server to release its in-memory prompt cache; this doesn't guarantee erasure from OS or third-party tools. Move checks and board filters catch some mistakes, not every incorrect explanation. Treat Pena's advice as a second opinion. For setup or connection problems, see the help page."
+  "text": "Pena generates replies locally on your computer. A.C.A.S doesn't save or log chats, and refreshing clears them. Your settings and voice clips stay in the browser. Stop the AI server to release its in-memory prompt cache. The operating system or other tools may still retain data. Move checks and board filters help catch mistakes, though an explanation can still be wrong. Treat Pena's advice as a second opinion. For setup or connection problems, see the help page."
  },
  {
   "page": "usage guide",
@@ -454,13 +544,13 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Colors, Custom Background",
   "part": 1,
-  "text": "Choose Custom Image under Bg Texture, then click the filename box to upload an image. PNG, JPEG, WebP, GIF and AVIF work, up to 10 MB. Use Image Blur to soften it, Image Dimming to darken it, or × to remove it. The image stays in this browser and isn't included in settings exports."
+  "text": "Choose Custom Image under Bg Texture, then click the filename box to upload an image. PNG, JPEG, WebP, GIF and AVIF work, up to 10 MB. Use Image Blur to soften it or × to remove it. The image stays in this browser and isn't included in settings exports."
  },
  {
   "page": "usage guide",
   "title": "Move Colors",
   "part": 1,
-  "text": "Best Move, Secondary Move, Enemy Move These are the default move colors, not the square colors explained further down. Accessibility Settings has separate controls for move colors and opacity. Colored Squares replaces arrows with highlighted squares if you find them easier to read."
+  "text": "Best Move, Secondary Move, Enemy Move These are the default colors for move suggestions. Accessibility Settings has separate controls for move colors and opacity, and the square colors are explained further down. Colored Squares replaces arrows with highlighted squares if you find them easier to read."
  },
  {
   "page": "usage guide",
@@ -478,7 +568,7 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Move TTS and Spoken Announcements",
   "part": 1,
-  "text": "Move TTS reads suggested moves aloud. TTS means text-to-speech. Choose a voice and speed in the Audible settings. Available voices depend on your browser and device. Announce Opponent Moves reads the move the opponent just played, not the engine's guess. Announce Advantage Changes tells you when the position shifts between states like equal, winning or losing instead of reading every small update. Both have their own switches, so you can hear them without spoken move suggestions. Translate Audio uses your selected GUI language where translations exist. Pick a voice for that language too. In Learning Mode, speech is limited to the move's rating."
+  "text": "Move TTS reads suggested moves aloud. TTS means text-to-speech. Choose a voice and speed in the Audible settings. Available voices depend on your browser and device. Announce Opponent Moves reads the move the opponent just played. Announce Advantage Changes tells you when the position shifts between states like equal, winning or losing instead of reading every small update. Both have their own switches, so you can hear them without spoken move suggestions. Translate Audio uses your selected GUI language where translations exist. Pick a voice for that language too. In Learning Mode, speech is limited to the move's rating."
  },
  {
   "page": "usage guide",
@@ -502,13 +592,19 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Funneling, Sharing a pool",
   "part": 1,
-  "text": "Turn on Share pool across profiles in the profiles you want to combine. Books only and All suggestions can join the same pool. You get one pooled pick, not a separate pick for each mode. Without book preference, each profile with available full moves gets an equal chance to supply the pick. Two profiles means 50/50. Three means about one third each. Offering more moves doesn't give a profile more chances. After a profile wins, its own settings decide the move. Books only uses its book weights. All suggestions uses book weights for a book pick and engine percentages for an engine pick. If that All profile has both sources available, it gives books and engines a 50/50 chance first. Prefer book moves changes that order."
+  "text": "Turn on Share pool across profiles in the profiles you want to combine. Books only and All suggestions can join the same pool, which gives you one pick across the combined profiles. Without book preference, each profile with available full moves gets an equal chance to supply the pick. Two profiles means 50/50. Three means about one third each. Offering more moves doesn't give a profile more chances. After a profile wins, its own settings decide the move. Books only uses its book weights. All suggestions uses book weights for a book pick and engine percentages for an engine pick. If that All profile has both sources available, it gives books and engines a 50/50 chance first. Prefer book moves changes that order."
  },
  {
   "page": "usage guide",
   "title": "Funneling, Sharing a pool",
   "part": 2,
-  "text": "Turn it on in any shared All profile and available book moves from the whole pool take priority, including Books-only profiles. The contributing book profiles get equal chances, then the winning book's weights apply. When no book move is available, the engine mix takes over. Books-only mode doesn't grant priority on its own."
+  "text": "Turn it on in any shared All profile and available book moves from the whole pool take priority, including Books-only profiles. The contributing book profiles get equal chances, then the winning book's weights apply. When no book move is available, the engine mix takes over. Books-only mode doesn't grant priority on its own. Follow personality habits swaps the engine percentages for the mistake and blunder rates a PGN-built personality learned in BookSmith. Those rates shift with the move number and pieces left, so slips get likelier later in the game, just like the real player. The percentage controls are disabled while learned habits are in use. Without learned habits, the option is disabled and the percentages apply as usual."
+ },
+ {
+  "page": "usage guide",
+  "title": "Funneling, Sharing a pool",
+  "part": 3,
+  "text": "The option's saved choice returns when a personality with learned habits is loaded."
  },
  {
   "page": "usage guide",
@@ -544,13 +640,13 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Funneling, Book weights and engine percentages",
   "part": 1,
-  "text": "These are separate. A book with two available moves weighted 75/25 uses those odds for its book pick. Best 90% and Any alternative 10% only describe the engine mix, not the book. You don't need to change one to match the other. Changing an engine percentage adjusts the others for you. Choose alternative types reveals more options, like safe secondary moves, mistakes and blunders. Switching modes keeps your saved choices."
+  "text": "These are separate. A book with two available moves weighted 75/25 uses those odds for its book pick. Best 90% and Any alternative 10% set the odds for engine moves. Each can have its own mix. Changing an engine percentage adjusts the others for you. Choose alternative types reveals more options, like safe secondary moves, mistakes and blunders. Switching modes keeps your saved choices."
  },
  {
   "page": "usage guide",
   "title": "Funneling, Good to know",
   "part": 1,
-  "text": "Only profiles with sharing turned on and Funneling enabled join the pool. Others can still show their own arrows. Books-only engine suggestions stay outside the pool too. For one full arrow overall, use All suggestions and sharing in every profile supplying full moves. Funneling uses available moves, not invented ones. If your selected engine types aren't available, it picks another shown move and gives a short warning. These percentages describe chances over many fresh picks, not a fixed rotation. Redrawing the same position doesn't reroll a valid pick. If books and engines suggest the same move, that move can win through either source."
+  "text": "Only profiles with sharing turned on and Funneling enabled join the pool. Others can still show their own arrows. Books-only engine suggestions stay outside the pool too. For one full arrow overall, use All suggestions and sharing in every profile supplying full moves. Funneling chooses from the moves currently available. If your selected engine types aren't available, it picks another shown move and gives a short warning. These percentages describe chances over many fresh picks. The order can vary, and redrawing the same position doesn't reroll a valid pick. If books and engines suggest the same move, that move can win through either source."
  },
  {
   "page": "usage guide",
@@ -562,19 +658,37 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Ghost Script",
   "part": 1,
-  "text": "Ghost Script stops A.C.A.S from creating its board overlay on the chess site. Without the optional screen overlay, that also turns off external move arrows, rendered metrics, feedback markings and Moves On Demand. To draw outside the page, start the A.C.A.S local server, turn on Ghost Script and choose Draw on screen in its settings. This applies to every profile. On mobile devices, this setting is unavailable and automatically switches off. Keep the GUI and server running, then refresh the chess site. If the drawing is a little off, adjust the X and Y offsets in pixels. Positive values move it right or down, and changes apply right away."
+  "text": "Ghost Script stops A.C.A.S from creating its board overlay on the chess site. Without the optional screen overlay, that also turns off external move arrows, rendered metrics, feedback markings and Moves On Demand. With it, Only On Hover hints and Moves On Demand keep working, since the server watches your cursor and clicks over the board. To draw outside the page, start the A.C.A.S local server, turn on Ghost Script and choose Draw on screen in its settings. This applies to every profile. On mobile devices, this setting is unavailable and automatically switches off. Keep the GUI and server running, then refresh the chess site. If the drawing is a little off, adjust the X and Y offsets in pixels."
  },
  {
   "page": "usage guide",
   "title": "Ghost Script",
   "part": 2,
-  "text": "The overlay hides when the chess tab loses focus, the board is partly off-screen, the page is pinch-zoomed or the board is inside an iframe. Positioning can vary with browser panels, zoom and display scaling. Linux Wayland is not supported. The GUI can still receive the board and calculate. If it no longer opens automatically, open it yourself and keep it running. Ghost Script isn't an undetectable mode and doesn't change the rules about using assistance."
+  "text": "Positive values move it right or down, and changes apply right away. On userscript-connected sites, the overlay hides when the chess tab loses focus, the board is partly off-screen, the page is pinch-zoomed or the board is inside an iframe. Positioning can vary with browser panels, zoom and display scaling. Screenshare instead matches the shared board to its visible desktop position and pauses drawings when there is no unique match. Linux Wayland is not supported. The GUI can still receive the board and calculate. If it no longer opens automatically, open it yourself and keep it running. Ghost Script isn't an undetectable mode and doesn't change the rules about using assistance."
  },
  {
   "page": "usage guide",
   "title": "Concealment and Restart Triggers",
   "part": 1,
-  "text": "The Concealment Trigger temporarily hides assistance like arrows and feedback, including in the Floating Panel, and stops current speech. Use the trigger again to show it. It doesn't stop engine calculations or unload the userscript. Auto Conceal hides assistance again after the chosen time whenever you reveal it. For example, 3000 gives you about three seconds to look. 0 disables the timer. The Restart Trigger restarts connected instances if they get stuck. It doesn't reset your saved settings. Both triggers accept a key or one of the listed mouse gestures, so check them if assistance keeps disappearing or restarting. Keyboard triggers are paused while typing in an input."
+  "text": "Conceal Assistance hides hints and pauses speech while analysis keeps running Dynamic rules work per profile and any enabled profile can hide assistance across the app The checkbox trigger and timers all control the same concealment state The Concealment Trigger temporarily hides assistance like arrows and feedback, including in the Floating Panel, and stops current speech. Use the trigger again to show it. It doesn't stop engine calculations or unload the userscript."
+ },
+ {
+  "page": "usage guide",
+  "title": "Concealment and Restart Triggers",
+  "part": 2,
+  "text": "Auto Conceal works with Move Delay to give you a short look at each new position Set Move Delay to 2000 and Auto Conceal to 4000 to show hints after two seconds and hide them after four so you get two seconds to look Both timers start with the new position and a slow engine does not extend the window so keep Auto Conceal longer than Move Delay Each enabled profile keeps its own Move Delay and concealment stays shared across the app so the newest position starts the window Manual changes take effect right away and the next timed reveal or hide still happens Without Auto Conceal, Move Delay only holds back the suggested moves and leaves everything else visible Auto Conceal can hide hints without a reveal delay Set both timers to 0 to leave concealment to the checkbox trigger and dynamic settings The Restart Trigger restarts connected instances if they get stuck."
+ },
+ {
+  "page": "usage guide",
+  "title": "Concealment and Restart Triggers",
+  "part": 3,
+  "text": "It doesn't reset your saved settings or end an active Screenshare capture. Both triggers accept a key or one of the listed mouse gestures, so check them if assistance keeps disappearing or restarting. Page-local keyboard triggers are paused while typing in an input. With Draw on screen, Read screen or external engines active, a supporting local Calculation Server can handle the two keyboard triggers across apps, even where the userscript doesn't run. It allows only two keys for one GUI, with cooldowns, and sends only restart or concealment actions, never typed text or unrelated keystrokes. These keys are global, so choose them with typing in mind. Duplicate GUI and userscript triggers are ignored while server handling is active."
+ },
+ {
+  "page": "usage guide",
+  "title": "Concealment and Restart Triggers",
+  "part": 4,
+  "text": "Mouse and touch trigger gestures stay page-local."
  },
  {
   "page": "usage guide",
@@ -610,25 +724,25 @@ export const knowledge = [
   "page": "usage guide",
   "title": "Render Settings, Own Piece Capture",
   "part": 1,
-  "text": "Own Piece Capture puts on your pieces when the opponent could win material by capturing them. In ordinary chess it checks captures and recaptures on that square, not just attacker and defender counts. For example, a queen taking your protected rook might lose the queen in return, so your rook isn't marked."
+  "text": "Own Piece Capture puts on your pieces when the opponent could win material by capturing them. In ordinary chess it checks possible captures and recaptures on that square to estimate the material involved. For example, a queen taking your protected rook might lose the queen in return, so your rook isn't marked."
  },
  {
   "page": "usage guide",
   "title": "Render Settings, Enemy Piece Capture",
   "part": 1,
-  "text": "Enemy Piece Capture does the same for enemy pieces with when you could gain material from a capture. Equal exchanges aren't marked just because a capture is available. These warnings only look at the exchange, not the whole game. They don't tell you if taking the piece allows mate elsewhere or if a sacrifice is worth it. Chess variants use a rougher attack and defence estimate."
+  "text": "Enemy Piece Capture does the same for enemy pieces with when you could gain material from a capture. Equal exchanges aren't marked just because a capture is available. These warnings focus on the exchange on that square. Look at the rest of the position too, since a capture could allow mate elsewhere or a sacrifice might be worthwhile. Chess variants use a rougher attack and defence estimate."
  },
  {
   "page": "usage guide",
   "title": "Render Settings, Show Piece Contributions",
   "part": 1,
-  "text": "Show Piece Contributions puts an estimated contribution beside each piece. A.C.A.S uses Fairy Stockfish to compare the position with and without that piece. A larger positive number means the piece seems to help its side more in that position. The numbers use pawn units but aren't fixed material values. A rook doesn't always get 5 and a pawn doesn't always get 1. The number reflects how the position changes without the piece and can even be negative. Ordinary kings get no contribution. This is experimental and runs a shallow search on many modified positions, so it can be slow and give odd numbers. Leave it off to save battery or keep the board cleaner. Didn't find what you were looking for? The help page might help. Want to learn more?"
+  "text": "Show Piece Contributions puts an estimated contribution beside each piece. A.C.A.S uses Fairy Stockfish to compare the position with and without that piece. A larger positive number means the piece seems to help its side more in that position. The numbers use pawn units and reflect how the position changes without each piece. A rook won't always get 5 and a pawn won't always get 1. A contribution can even be negative. Ordinary kings get no contribution. This is experimental and runs a shallow search on many modified positions, so it can be slow and give odd numbers. Leave it off to save battery or keep the board cleaner. Didn't find what you were looking for? The help page might help. Want to learn more? Visit the blog. A.C.A."
  },
  {
   "page": "usage guide",
   "title": "Render Settings, Show Piece Contributions",
   "part": 2,
-  "text": "Visit the blog. A.C.A.S Free, open-source chess assistance. Licensed with GPLv3"
+  "text": "S Free, open-source chess assistance. Licensed with GPLv3"
  },
  {
   "page": "help page",

@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "先の手",
+        "pick": "調べる手を選んでください",
+        "previous": "前の手",
+        "next": "次の手",
+        "close": "閉じてライブ盤面に戻る"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "ブックを作成・統合",
         "[data-translation-search-standard]": "深さ / ノード数",
@@ -148,6 +155,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "このプロファイルで絞り込む内容を選択"
     },
     "configTranslations": {
+        "showFutureMoves": ["先の手","エンジンが予想する次の手"],
+        "futureMoveCount": ["先の手の数"],
+        "futureMovesOnHover": ["ホバー時のみ","駒にホバーしたときに表示"],
         "concealAssistanceActive": ["アシストを隠す", "解析を続けたままヒントを隠し音声を一時停止"],
         "mediaKeepAlive": ["バックグラウンド音声", "フローティングパネルを閉じている間もアプリの動作維持を試みる"],
         "ghostScreenCapture": ["サーバーで画面を読み取る", "ブラウザーで画面を共有せずに、ローカルサーバーで盤面を探して読み取ります"],
@@ -205,8 +215,6 @@
         "markBlunderMoves": ["大悪手", "大悪手をマーク"],
         "markMissMoves": ["見逃し", "見逃した詰みをマーク"],
         "secondaryArrowColorHex": ["二次的な手の矢印色", "その他の手の矢印の色"],
-        "showOpponentMoveGuess": ["対戦相手の手予測表示", "提案した手を動かした後、対戦相手がおそらく動かす手についてのエンジンの予測を表示"],
-        "showOpponentMoveGuessConstantly": ["常に表示", "対戦相手の手予測を常に表示"],
         "ttsVoiceEnabled": ["手音声合成", "最良手を音声で聞く"],
         "ttsVoiceSpeed": ["音声速度 (1 - 100)", "数値が高いほど速度が速くなります"],
         "themeColorHex": ["テーマ色"],

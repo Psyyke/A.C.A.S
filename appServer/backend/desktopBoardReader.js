@@ -114,7 +114,7 @@ export class DesktopBoardReader {
                     if(drop && (readerId !== drop.readerId || event.state[5] !== drop.positionId || event.state[3] !== drop.orientation))
                         run.blockedDrop = null;
                 }
-                else if(event.type === 'lost') run.stateEvent = null;
+                else if(event.type === 'lost' && !event.held) run.stateEvent = null;
                 this.send(run.client, 'screenBoardEvent', event);
             }
             if(run.locked !== locked || run.recovering) {

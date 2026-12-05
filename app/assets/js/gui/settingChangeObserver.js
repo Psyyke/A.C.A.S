@@ -77,6 +77,18 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
     }
 
     switch(inputElem.dataset.key) {
+        case 'showFutureMoves': {
+            ['futureMoveCount', 'futureMovesOnHover'].forEach(key => {
+                const input = document.querySelector(`input[data-key="${key}"]`);
+                const setting = input?.closest('.custom-input');
+                if(!setting) return;
+                input.disabled = !value;
+                setting.inert = !value;
+                setting.classList.toggle('disabled-input', !value);
+                setting.setAttribute('aria-disabled', String(!value));
+            });
+            break;
+        }
         case 'isUserscriptGhost': {
             const input = document.querySelector('input[data-key="displayMovesOnExternalSite"]');
             const setting = input?.closest('.custom-input');
@@ -208,8 +220,8 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
             break;
         case 'chessEngine':
             const eloInput = engineEloInput.querySelector('input[data-key="engineElo"]');
-            const oppMoveGuessInputContainer = document.querySelector('input[data-key="showOpponentMoveGuess"]')
-                ?.parentElement?.parentElement?.parentElement;
+            const futureMovesContainer = document.querySelector('input[data-key="showFutureMoves"]')
+                ?.closest('.input-combination-box');
             const isMaiaEngine = value && value.includes('maia');
             const isFusionEngine = value === 'acas-fusion';
             const enginesWithoutAdvancedElo = ['maia2', 'maia3'];
@@ -234,11 +246,11 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
             if(isMaiaEngine || isFusionEngine) {
                 chess960Checkbox.classList.add('hidden');
                 enemyEloInputContainer.classList.remove('hidden');
-                oppMoveGuessInputContainer?.classList?.toggle('disabled', isMaiaEngine);
+                futureMovesContainer?.classList?.toggle('disabled', isMaiaEngine);
             } else {
                 chess960Checkbox.classList.remove('hidden');
                 enemyEloInputContainer.classList.add('hidden');
-                oppMoveGuessInputContainer?.classList?.remove('disabled');
+                futureMovesContainer?.classList?.remove('disabled');
             }
 
             if(isLc0Engine(value)) {

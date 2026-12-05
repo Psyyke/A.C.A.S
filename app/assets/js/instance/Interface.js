@@ -1,7 +1,7 @@
 import { updatePipData, resetPipHints, updatePipFeedback, updatePipOpening, updatePipEvaluation } from '../gui/pip.js';
 import { setDynamicSettingsContext } from '../gui/dynamicSettings.js';
 import { logActivity } from '../misc/activityLog.js';
-import { evaluationForPlayer } from '../misc/evaluation.js';
+import { evaluationForPlayer, lineEvaluation } from '../misc/evaluation.js';
 import { prepareFeedbackPosition, renderLearningFeedback } from './renderFeedback.js';
 import { annotateOpponentMove } from './annotate.js';
 import { getHintSettings, filterHintMoves } from '../misc/learningHints.js';
@@ -9,7 +9,7 @@ import { getVariantPgn } from '../misc/moveNotation.js';
 import { variantConfig, getAmazonsShot } from '../misc/variantPosition.js';
 import MoveEvaluator from '../MoveEvaluator.js';
 import { getMoveWarning as classifyMoveWarning, moveSelection } from '../misc/moveSelection.js';
-import { getArrowStyle, moveArrowConfig } from '../misc/arrowStyle.js';
+import { computeArrowScale, getArrowStyle, moveArrowConfig } from '../misc/arrowStyle.js';
 
 const moveEvaluator = new MoveEvaluator(false);
 const WARNING_TYPES = ['mistake', 'blunder', 'miss'];
@@ -47,11 +47,6 @@ function getShotShapes(shot, color, opacity, scale, filledSquares = false) {
         shapeConfig: { text: '×', size: 1.1, position: [0, 0],
             style: `${style} font-family:Arial,sans-serif; font-weight:900; paint-order:stroke;` }
     }].filter(Boolean).map(shape => ({ ...shape, isFuture: true }));
-}
-
-function computeArrowScale(index, total) {
-    const maxScale = 1, minScale = 0.5;
-    return maxScale - minScale * (index / Math.max(total - 1, 2));
 }
 
 export default class Interface {
@@ -95,11 +90,13 @@ export default class Interface {
     getMoveVisualSettings(move, index, totalRanks, options = {}) {
         if(!move?.player?.[0] || !move?.player?.[1]) return null;
 
-        const { arrowOpacity, primaryArrowColorHex, secondaryArrowColorHex } = options;
+        const { arrowOpacity, primaryArrowColorHex, secondaryArrowColorHex, opponentArrowColorHex } = options;
 
         const isFuture = !!move.isFuture;
         const fillColor = index === 0 ? primaryArrowColorHex : secondaryArrowColorHex;
-        const scale = isFuture ? 1 : computeArrowScale(index, totalRanks);
+        // Future Moves arrows take their parent suggestion's rank, so they match its size.
+        const scale = isFuture && !move.futureLine ? 1 : computeArrowScale(index, totalRanks);
+        const arrowType = move.futureLine ? 'futureTinted' : isFuture ? 'future' : 'best';
         if(/^[a-zA-Z]@$/.test(move.player[0]))
             return getDropShape(move.player[0], move.player[1], fillColor, arrowOpacity);
         if(!move.player.every(square => /^[a-z]\d+$/.test(square))) return null;
@@ -107,7 +104,7 @@ export default class Interface {
         return {
             shapeType: 'arrow',
             shapeSquare: [move.player[0], move.player[1]],
-            shapeConfig: moveArrowConfig(isFuture ? 'future' : 'best', fillColor, arrowOpacity, scale)
+            shapeConfig: moveArrowConfig(arrowType, fillColor, arrowOpacity, scale)
         };
     }
 
@@ -115,7 +112,7 @@ export default class Interface {
         const {
             totalRanks, arrowOpacity, primaryArrowColorHex, secondaryArrowColorHex,
             opponentArrowColorHex, hintDetail = 'full', moveAsFilledSquares,
-            showOpponentMoveGuess, showOpponentMoveGuessConstantly, markedSquares, hintSquares
+            showFutureMoves, futureMovesOnHover, markedSquares, hintSquares
         } = ctx;
 
         const [from, to] = mObj.player, [oppFrom, oppTo] = mObj.opponent;
@@ -123,7 +120,7 @@ export default class Interface {
         const fillColor = fillType ? primaryArrowColorHex : secondaryArrowColorHex;
         const detail = mObj.hintDetail ?? hintDetail;
         const shapes = [];
-        const visual = this.getMoveVisualSettings(mObj, idx, totalRanks, { arrowOpacity, primaryArrowColorHex, secondaryArrowColorHex });
+        const visual = this.getMoveVisualSettings(mObj, idx, totalRanks, { arrowOpacity, primaryArrowColorHex, secondaryArrowColorHex, opponentArrowColorHex });
 
         if(!mObj.playerHidden && detail !== 'full') {
             const square = detail === 'destination' ? to : from;
@@ -132,7 +129,7 @@ export default class Interface {
             if(playerShape) shapes.push(playerShape);
             hintSquares?.add(square);
         } else if(!mObj.playerHidden && /^[a-zA-Z]@$/.test(from)) {
-            if(visual) shapes.push({ ...visual, bringToFront: idx === 0 });
+            if(visual) shapes.push({ ...visual, bringToFront: idx === 0 && !mObj.isFuture });
         } else if(!mObj.playerHidden && moveAsFilledSquares) {
             const styleBase = `opacity:${arrowOpacity}; stroke-width:0.5%; stroke:black; rx:2; ry:2; fill:${fillColor};`;
             const fromStyle = styleBase + (markedSquares[fillType].includes(from) ? 'opacity:0;' : '');
@@ -145,23 +142,24 @@ export default class Interface {
                 { shapeType: 'rectangle', shapeSquare: to, shapeConfig: { style: toStyle } }
             );
         } else if(!mObj.playerHidden && visual) {
-            shapes.push({ ...visual, bringToFront: idx === 0 });
+            shapes.push({ ...visual, bringToFront: idx === 0 && !mObj.isFuture });
         }
 
         if(!mObj.playerHidden && detail === 'full') {
             const shot = getAmazonsShot({ ...mObj, hintDetail: detail });
             shapes.push(...getShotShapes(shot, fillColor, arrowOpacity,
-                mObj.isFuture ? 1 : computeArrowScale(idx, totalRanks), moveAsFilledSquares));
+                mObj.isFuture && !mObj.futureLine ? 1 : computeArrowScale(idx, totalRanks), moveAsFilledSquares));
         }
 
-        if(oppFrom && oppTo && !mObj.opponentHidden && showOpponentMoveGuess) {
+        // The engine's expected reply is the first step of Future Moves.
+        if(oppFrom && oppTo && !mObj.opponentHidden && showFutureMoves) {
             const opponentDetail = mObj.opponentHintDetail ?? 'full';
             // Hidden/destination-only own moves must not be disclosed by hover.
             const ownHover = mObj.playerHidden || detail === 'destination' ? oppFrom : from;
             const hoverSquare = /^[a-z]\d+$/.test(ownHover) ? ownHover
                 : mObj.playerHidden || detail === 'piece'
                     ? (/^[a-z]\d+$/.test(oppFrom) ? oppFrom : oppTo) : to;
-            const opponentStyle = getArrowStyle('opponent', opponentArrowColorHex, arrowOpacity);
+            const opponentStyle = getArrowStyle('futureTinted', opponentArrowColorHex, arrowOpacity);
             const opponentShapes = [];
             if(opponentDetail !== 'full') {
                 const shape = getHintSquareShape(opponentDetail === 'piece' ? oppFrom : oppTo, opponentArrowColorHex, arrowOpacity, opponentDetail === 'destination');
@@ -185,9 +183,14 @@ export default class Interface {
                     arrowOpacity, computeArrowScale(idx, totalRanks), moveAsFilledSquares));
             }
             opponentShapes.forEach(shape => {
-                if(!showOpponentMoveGuessConstantly) shape.shapeConfig.style += ' display:none;';
-                shapes.push({ ...shape, from: hoverSquare, isOpponent: true, forceHoverOnly: !showOpponentMoveGuessConstantly });
+                if(futureMovesOnHover) shape.shapeConfig.style += ' display:none;';
+                shapes.push({ ...shape, from: hoverSquare, isOpponent: true, forceHoverOnly: !!futureMovesOnHover });
             });
+        }
+
+        if(mObj.futureLine && futureMovesOnHover && mObj.parentMove?.from) {
+            return shapes.map(shape => ({ ...shape, from: mObj.parentMove.from, forceHoverOnly: true,
+                shapeConfig: { ...shape.shapeConfig, style: `${shape.shapeConfig?.style ?? ''} display:none;` } }));
         }
 
         return shapes;
@@ -297,8 +300,8 @@ export default class Interface {
 
         const [
             arrowOpacity,
-            showOpponentMoveGuess,
-            showOpponentMoveGuessConstantly,
+            showFutureMoves,
+            futureMovesOnHover,
             primaryArrowColorHex,
             secondaryArrowColorHex,
             opponentArrowColorHex,
@@ -307,8 +310,8 @@ export default class Interface {
             selectionEngine
         ] = await Promise.all([
             this.AcasInstance.getConfigValue(cfgKeys.arrowOpacity, profile).then(v => v/100),
-            this.AcasInstance.getConfigValue(cfgKeys.showOpponentMoveGuess, profile),
-            this.AcasInstance.getConfigValue(cfgKeys.showOpponentMoveGuessConstantly, profile),
+            this.AcasInstance.getConfigValue(cfgKeys.showFutureMoves, profile),
+            this.AcasInstance.getConfigValue(cfgKeys.futureMovesOnHover, profile),
             this.AcasInstance.getConfigValue(cfgKeys.primaryArrowColorHex, profile),
             this.AcasInstance.getConfigValue(cfgKeys.secondaryArrowColorHex, profile),
             this.AcasInstance.getConfigValue(cfgKeys.opponentArrowColorHex, profile),
@@ -352,13 +355,17 @@ export default class Interface {
         const shapeCtx = {
             totalRanks, arrowOpacity, primaryArrowColorHex, secondaryArrowColorHex,
             opponentArrowColorHex, hintDetail: hints.detail, moveAsFilledSquares,
-            showOpponentMoveGuess, showOpponentMoveGuessConstantly, markedSquares, hintSquares: new Set()
+            showFutureMoves, futureMovesOnHover, markedSquares, hintSquares: new Set()
         };
 
         const squareListeners = [];
 
-        const handleOpponentDisplay = (square, elem) => {
+        const hoverPosition = BoardDrawer.lastInputPosition;
+        const hoveredSquare = hoverPosition?.[0] != null ? BoardDrawer.coordinateToFen?.(hoverPosition) : null;
+        const revealOnHover = (square, elem) => {
             if(!elem) return;
+            // Engine updates redraw while the cursor rests on the piece, so new shapes start revealed there.
+            if(square === hoveredSquare) elem.style.display = 'inherit';
 
             const listener = BoardDrawer.addSquareListener(square, type => {
                 elem.style.display = type === 'enter' ? 'inherit' : 'none';
@@ -367,23 +374,17 @@ export default class Interface {
             squareListeners.push(listener);
         };
 
-        const revealOpponent = (fromSquare, elem) => {
-            if(showOpponentMoveGuessConstantly) {
-                elem.style.display = 'block';
-            } else {
-                elem.style.display = 'none';
-                handleOpponentDisplay(fromSquare, elem);
-            }
-        };
-
         const siteMoveShapes = [];
         const pipMoveShapes = [];
+        const parentStyles = new Map();
         let visibleMoveIndex = 0;
 
         moveObjArr.forEach((mObj, idx) => {
             const shouldHideFuture = (hints.detail !== 'full' || moveAsFilledSquares) && mObj.isFuture;
             if(shouldHideFuture) return;
             if(mObj.isFuture && hiddenMoves.has(mObj.parentMove?.uci)) return;
+            const parentStyle = mObj.futureLine ? parentStyles.get(mObj.parentMove?.uci) : null;
+            if(mObj.futureLine && !parentStyle) return;
 
             const isCandidate = !mObj.isFuture && !mObj.playerHidden;
             const warning = warningOf(mObj);
@@ -398,15 +399,20 @@ export default class Interface {
             // Warning-only mode sizes arrows by badness instead of engine rank.
             const shapeIndex = onlyShowWarningMoves && warningRank !== -1 ? warningRank
                 : mObj.playerHidden || onlyShowWarningMoves ? idx : visibleMoveIndex++;
-            const shapes = this.getMoveShapes(mObj, mObj.suggestionMix ? 0 : shapeIndex, mObj.suggestionMix ? {
-                ...shapeCtx, totalRanks: 1, moveAsFilledSquares: false, showOpponentMoveGuess: false
+            const moveIndex = mObj.suggestionMix ? 0 : shapeIndex;
+            const moveCtx = mObj.suggestionMix ? {
+                ...shapeCtx, totalRanks: 1, moveAsFilledSquares: false, showFutureMoves: false
             } : !warning ? shapeCtx : {
                 ...shapeCtx,
                 primaryArrowColorHex: warningColors[warning],
                 secondaryArrowColorHex: warningColors[warning],
                 ...(onlyShowWarningMoves ? { totalRanks: keptWarnings.length } : {})
-            });
-            pipMoveShapes.push(...shapes.map(shape => ({ ...shape, pipAlwaysVisible: showOpponentMoveGuessConstantly })));
+            };
+            if(isCandidate && !parentStyles.has(mObj.playerUci))
+                parentStyles.set(mObj.playerUci, { index: moveIndex, ctx: moveCtx });
+            const shapes = parentStyle ? this.getMoveShapes(mObj, parentStyle.index, parentStyle.ctx)
+                : this.getMoveShapes(mObj, moveIndex, moveCtx);
+            pipMoveShapes.push(...shapes);
             if(!shapes.length) return;
 
             const [from] = mObj.player;
@@ -418,13 +424,7 @@ export default class Interface {
                     elem.dataset.profileId = profile;
 
                     const shape = shapes[i];
-                    if(shape.isOpponent) {
-                        if(shape.forceHoverOnly && !showOpponentMoveGuessConstantly) {
-                            handleOpponentDisplay(shape.from ?? from, elem);
-                        } else {
-                            revealOpponent(shape.from ?? from, elem);
-                        }
-                    }
+                    if(shape.forceHoverOnly) revealOnHover(shape.from ?? from, elem);
 
                     return elem;
                 })
@@ -875,7 +875,10 @@ export default class Interface {
             delete variables.pipEvaluationData;
         });
         const evalFill = this.AcasInstance.instanceElem?.querySelector('.eval-fill');
-        if(evalFill) evalFill.style.height = '50%';
+        if(evalFill) {
+            evalFill.style.height = '50%';
+            evalFill.parentElement.title = '';
+        }
         updatePipEvaluation(this.AcasInstance);
     }
 
@@ -912,6 +915,7 @@ export default class Interface {
 
         variables.pipEvaluationData = {
             eval: evaluation.whiteAdvantage, playerColor, centipawnEval: evaluation.whiteEvaluation,
+            text: lineEvaluation(mate ? null : centipawnEval, mate ? centipawnEval : null, analyzedColor, 0, 2)?.text ?? '',
             mate: mate ? Number(centipawnEval) * (analyzedColor === 'w' ? 1 : -1) : null,
             fen, postFen, profile, variables, review, depth
         };
@@ -923,7 +927,10 @@ export default class Interface {
             && this.liveEvaluationProfile !== profile) return;
         if(!review) this.liveEvaluationProfile = profile;
         this.evaluationData = variables.pipEvaluationData;
+        // An open future line owns the bar until it closes, then shows this score.
+        if(instance.futureLine?.board) return;
         evalFill.style.height = `${evaluation.whiteAdvantage * 100}%`;
+        evalFill.parentElement.title = this.evaluationData.text;
     }
 
     displayConnectionIssueWarning() {

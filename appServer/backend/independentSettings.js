@@ -11,6 +11,7 @@ const details = ['full', 'piece', 'destination', 'captures', 'movement', 'captur
 const defaults = {
     searchMode: 'standard', depth: 10, nodes: 0, movetime: 1000, suggestions: 2, opacity: 50,
     useForSuggestions: true, sendMoveHistory: false, onlyTopMoves: true, funnel: 'off', hintDetail: 'full', preferBook: false, habits: false, book: '', personality: '',
+    showFutureMoves: false, futureMovesOnHover: false, movesOnDemand: false,
     ...Object.fromEntries([...metricFlags, ...turnFlags].map(key => [key, false])),
     ...Object.fromEntries(pieceFlags.map(key => [key, true])),
     renderOnExternalSite: false, renderEvalBar: true, evalBarSide: 'left',

@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Przyszłe ruchy",
+        "pick": "Wybierz ruch do sprawdzenia",
+        "previous": "Poprzedni ruch",
+        "next": "Następny ruch",
+        "close": "Zamknij i wróć do planszy na żywo"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Twórz lub łącz książki",
         "[data-translation-search-standard]": "Głębokość / węzły",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Wybierz, co ten profil zawęża"
     },
     "configTranslations": {
+        "showFutureMoves": ["Przyszłe ruchy","Ruchy, których spodziewa się silnik"],
+        "futureMoveCount": ["Liczba przyszłych ruchów"],
+        "futureMovesOnHover": ["Tylko po najechaniu","Pokaż po najechaniu na bierkę"],
         "concealAssistanceActive": ["Ukryj pomoc", "Ukrywa podpowiedzi i wstrzymuje mowę bez zatrzymywania analizy"],
         "mediaKeepAlive": ["Dźwięk w tle", "Próbuje utrzymać aplikację aktywną gdy pływający panel jest zamknięty"],
         "ghostScreenCapture": ["Odczytuj ekran przez serwer", "Pozwól lokalnemu serwerowi znaleźć i odczytać szachownicę bez udostępniania ekranu w przeglądarce"],
@@ -212,8 +222,6 @@
         "markBlunderMoves": ["Poważne błędy", "Oznaczaj poważne błędy"],
         "markMissMoves": ["Przeoczenia", "Oznaczaj przeoczone maty"],
         "secondaryArrowColorHex": ["Kolor drugorzędnej strzałki ruchu", "Kolor innych strzałek ruchu"],
-        "showOpponentMoveGuess": ["Przewidywanie ruchu przeciwnika", "Pokaż przewidywanie ruchu przez silnik po tym, jak wykonasz sugerowany ruch"],
-        "showOpponentMoveGuessConstantly": ["Widoczność ciągła", "Ciągle widoczny przewidywany ruch przeciwnika"],
         "ttsVoiceEnabled": ["TTS ruchów", "Słuchaj najlepszych ruchów"],
         "ttsVoiceSpeed": ["Prędkość TTS (1 - 100)", "Im wyższa liczba, tym szybsza prędkość"],
         "themeColorHex": ["Kolor motywu"],

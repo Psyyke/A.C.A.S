@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Toekomstige zetten",
+        "pick": "Kies een zet om te verkennen",
+        "previous": "Vorige zet",
+        "next": "Volgende zet",
+        "close": "Sluiten en terug naar het live bord"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Boeken maken of samenvoegen",
         "[data-translation-search-standard]": "Diepte / knopen",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Kies wat dit profiel bundelt"
     },
     "configTranslations": {
+        "showFutureMoves": ["Toekomstige zetten","Zetten die de engine verwacht"],
+        "futureMoveCount": ["Aantal toekomstige zetten"],
+        "futureMovesOnHover": ["Alleen bij hoveren","Toon ze bij hoveren over het stuk"],
         "concealAssistanceActive": ["Hulp verbergen", "Verberg hints en pauzeer spraak zonder de analyse te stoppen"],
         "mediaKeepAlive": ["Achtergrondaudio", "Probeert de app actief te houden wanneer het zwevende paneel gesloten is"],
         "ghostScreenCapture": ["Scherm lezen met server", "Laat de lokale server het bord zoeken en lezen zonder schermdeling in de browser"],
@@ -207,8 +217,6 @@
         "markBlunderMoves": ["Blunders", "Blunders markeren"],
         "markMissMoves": ["Gemiste kansen", "Gemiste matten markeren"],
         "secondaryArrowColorHex": ["Secundaire Zetpijl Kleur", "Andere zetpijl kleur"],
-        "showOpponentMoveGuess": ["Tegenstander Zet Gok", "Toon de gok van de engine voor welke zet de tegenstander maakt nadat je de voorgestelde zet speelt"],
-        "showOpponentMoveGuessConstantly": ["Constant Zichtbaar", "Tegenstander zet gok constant zichtbaar"],
         "ttsVoiceEnabled": ["Zet TTS In", "Hoor de beste zetten"],
         "ttsVoiceSpeed": ["TTS Snelheid (1 - 100)", "Hoger getal, snellere snelheid"],
         "themeColorHex": ["Thema Kleur"],

@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Future moves",
+        "pick": "Pick a move to explore",
+        "previous": "Previous move",
+        "next": "Next move",
+        "close": "Close line and return to live board"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Build or merge books",
         "[data-translation-search-standard]": "Depth / nodes",
@@ -204,8 +211,9 @@
         "markMistakeMoves": ["Mistakes", "Mark mistakes"],
         "markBlunderMoves": ["Blunders", "Mark blunders"],
         "markMissMoves": ["Misses", "Mark missed mates"],
-        "showOpponentMoveGuess": ["Predicted Opponent Move", "Show the engine's predicted reply to your suggested move"],
-        "showOpponentMoveGuessConstantly": ["Constantly Visible", "Opponent move guess constantly visible"],
+        "showFutureMoves": ["Future moves", "Moves the engine expects next"],
+        "futureMoveCount": ["Future move count"],
+        "futureMovesOnHover": ["Only on hover", "Show them when hovering the piece"],
         "ttsVoiceEnabled": ["Move TTS", "Hear best moves"],
         "ttsTranslateAudio": ["Translate Audio", "Speak moves in your selected language"],
         "ttsVoiceSpeed": ["TTS Speed (1 - 100)", "Higher number, faster speed"],

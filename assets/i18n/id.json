@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Langkah berikutnya",
+        "pick": "Pilih langkah untuk dijelajahi",
+        "previous": "Langkah sebelumnya",
+        "next": "Langkah berikutnya",
+        "close": "Tutup dan kembali ke papan langsung"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Buat atau gabungkan buku",
         "[data-translation-search-standard]": "Kedalaman / simpul",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Pilih apa yang dikumpulkan profil ini"
     },
     "configTranslations": {
+        "showFutureMoves": ["Langkah berikutnya","Langkah yang diperkirakan mesin"],
+        "futureMoveCount": ["Jumlah langkah berikutnya"],
+        "futureMovesOnHover": ["Hanya saat hover","Tampilkan saat hover di bidak"],
         "concealAssistanceActive": ["Sembunyikan bantuan", "Sembunyikan petunjuk dan jeda suara tanpa menghentikan analisis"],
         "mediaKeepAlive": ["Audio latar belakang", "Mencoba menjaga aplikasi tetap aktif saat panel mengambang ditutup"],
         "ghostScreenCapture": ["Baca layar dengan server", "Biarkan server lokal mencari dan membaca papan tanpa berbagi layar melalui peramban"],
@@ -207,8 +217,6 @@
         "markBlunderMoves": ["Blunder", "Tandai blunder"],
         "markMissMoves": ["Terlewat", "Tandai skakmat yang terlewat"],
         "secondaryArrowColorHex": ["Warna Panah Gerakan Sekunder", "Warna panah gerakan lainnya"],
-        "showOpponentMoveGuess": ["Tebakan Gerakan Lawan", "Tampilkan tebakan mesin tentang gerakan apa yang kemungkinan dilakukan lawan setelah Anda bermain gerakan yang disarankan"],
-        "showOpponentMoveGuessConstantly": ["Selalu Terlihat", "Tebakan gerakan lawan selalu terlihat"],
         "ttsVoiceEnabled": ["Aktifkan TTS", "Dengarkan gerakan terbaik"],
         "ttsVoiceSpeed": ["Kecepatan TTS (1 - 100)", "Semakin tinggi angka, semakin cepat kecepatan"],
         "themeColorHex": ["Warna Tema"],

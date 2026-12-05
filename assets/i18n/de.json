@@ -1,4 +1,11 @@
 {
+    "futureLine": {
+        "title": "Zukünftige Züge",
+        "pick": "Wähle einen Zug zum Erkunden",
+        "previous": "Vorheriger Zug",
+        "next": "Nächster Zug",
+        "close": "Schließen und zum Live-Brett zurück"
+    },
     "domTranslations": {
         "#polyglot-book-input .input-subtitle-link": "Bücher erstellen oder zusammenführen",
         "[data-translation-search-standard]": "Tiefe / Knoten",
@@ -150,6 +157,9 @@
         "[data-translation-suggestion-mix-profile-hint]": "Wählen Sie, was dieses Profil bündelt"
     },
     "configTranslations": {
+        "showFutureMoves": ["Zukünftige Züge","Züge, die die Engine erwartet"],
+        "futureMoveCount": ["Anzahl zukünftiger Züge"],
+        "futureMovesOnHover": ["Nur beim Hovern","Beim Hovern über die Figur zeigen"],
         "concealAssistanceActive": ["Hilfen ausblenden", "Hinweise ausblenden und Sprachausgabe pausieren während die Analyse weiterläuft"],
         "mediaKeepAlive": ["Hintergrundaudio", "Versucht die App bei geschlossenem schwebendem Fenster aktiv zu halten"],
         "ghostScreenCapture": ["Bildschirm über den Server lesen", "Den lokalen Server das Brett ohne Bildschirmfreigabe im Browser finden und lesen lassen"],
@@ -207,8 +217,6 @@
         "markBlunderMoves": ["Patzer", "Patzer markieren"],
         "markMissMoves": ["Verpasste Chancen", "Verpasste Mattführungen markieren"],
         "secondaryArrowColorHex": ["Sekundäre Zugpfeilfarbe", "Farbe der Zugpfeile der anderen Züge"],
-        "showOpponentMoveGuess": ["Gegnerzug-Vermutung", "Zeige die Vermutung der Engine, welchen Zug der Gegner wahrscheinlich nach deinem vorgeschlagenen Zug machen wird"],
-        "showOpponentMoveGuessConstantly": ["Immer sichtbar", "Gegnerzug-Vermutung ständig sichtbar"],
         "ttsVoiceEnabled": ["Zug TTS", "Höre die besten Züge"],
         "ttsVoiceSpeed": ["TTS Geschwindigkeit (1 - 100)", "Höhere Zahl, schnellere Geschwindigkeit"],
         "themeColorHex": ["Themenfarbe"],

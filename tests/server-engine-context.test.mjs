@@ -47,7 +47,7 @@ test('Pena and engine sockets from one GUI do not announce duplicate connections
         WebSocketServer: SocketServer, WebSocket: { OPEN: 1 }, http: { createServer: () => httpServer },
         getServerPort: () => 2800, mainWindow: null, ALLOWED_ORIGIN: [],
         setInterval: () => ({ unref() {} }), screenOverlays: { disconnect() {}, sweep() {} },
-        desktopBoardReader: { disconnect() {} }, screenOverlayInput: { disconnectShortcuts() {} },
+        desktopBoardReader: { disconnect() {} }, screenOverlayInput: { disconnectShortcuts() {}, configurePresses() {} },
         attachAIClient: () => async () => {}, localAIHost: {}, localAISetup: {},
         CommandQueue: class {}, parseClientMessage: JSON.parse,
         onCommandReceived: async () => {}, reportCommandFailure: error => { throw error; },
@@ -95,19 +95,19 @@ test('server update floaty checks the exact minimum, translates all languages an
     await page.goto(`${url}/app/index.html`);
     const packageInfo = JSON.parse(read('../appServer/package.json'));
     const lock = JSON.parse(read('../appServer/package-lock.json'));
-    assert.equal(packageInfo.version, '1.3.1');
+    assert.equal(packageInfo.version, '1.3.2');
     assert.equal(lock.version, packageInfo.version);
     assert.equal(lock.packages[''].version, packageInfo.version);
     assert.match(read('../appServer/ui/index.html'), /id="acas-version-tag">v1\.3</);
-    const versions = ['1.2.1', '1.2.2', '1.3.0-rc.1', '1.3.0', 'v1.3.0+build.2', '1.3.1-rc.1',
-        '1.3.1', 'v1.3.1+build.2', '1.3.10', '1.10.0', '2.0.0', null, 'invalid'];
+    const versions = ['1.2.1', '1.2.2', '1.3.0-rc.1', '1.3.1', 'v1.3.1+build.2', '1.3.2-rc.1',
+        '1.3.2', 'v1.3.2+build.2', '1.3.10', '1.10.0', '2.0.0', null, 'invalid'];
     const results = await page.evaluate(async versions => {
         const api = await import('./assets/js/gui/serverVersion.js');
-        api.reportServerVersion('1.3.1');
+        api.reportServerVersion('1.3.2');
         return { minimum: api.MINIMUM_SERVER_VERSION, checks: versions.map(api.serverNeedsUpdate),
             open: document.getElementById('server-update-floaty').open };
     }, versions);
-    assert.deepEqual(results, { minimum: '1.3.1',
+    assert.deepEqual(results, { minimum: '1.3.2',
         checks: [true, true, true, true, true, true, false, false, false, false, false, true, true], open: false });
     await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion('1.3.0'));
     const dialog = page.locator('#server-update-floaty');
@@ -127,7 +127,7 @@ test('server update floaty checks the exact minimum, translates all languages an
         }, data);
         for(const key of ['message', 'download', 'close'])
             assert.equal(await dialog.locator(`[data-server-update="${key}"]`).textContent(),
-                strings[key].replace('{version}', '1.3.1'), `${language}: ${key}`);
+                strings[key].replace('{version}', '1.3.2'), `${language}: ${key}`);
         const layout = await dialog.evaluate(element => {
             const bounds = element.getBoundingClientRect();
             const close = element.querySelector('[data-server-update="close"]').getBoundingClientRect();
@@ -156,7 +156,7 @@ test('server update floaty checks the exact minimum, translates all languages an
     await page.reload();
     await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion(null));
     assert.equal(await dialog.isVisible(), true, 'Legacy servers without a version warn');
-    await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion('1.3.1'));
+    await page.evaluate(async () => (await import('./assets/js/gui/serverVersion.js')).reportServerVersion('1.3.2'));
     assert.equal(await dialog.isVisible(), false, 'Connecting an updated server closes the warning');
 });
 

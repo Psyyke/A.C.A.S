@@ -23,7 +23,7 @@ export const hintSettingKeys = Object.freeze([
 ]);
 
 export async function getHintSettings(instance, profile) {
-    const keys = [...hintSettingKeys, 'movesOnDemand', 'showOpponentMoveGuess'];
+    const keys = [...hintSettingKeys, 'movesOnDemand', 'showFutureMoves'];
     const [values, playerColor] = await Promise.all([
         Promise.all(keys.map(key => instance.getConfigValue(key, profile))),
         instance.getPlayerColor?.() ?? 'w'
@@ -121,7 +121,7 @@ export function filterHintMoves(moves, settings, fallbackFen, includeOpponent = 
 
         const [oppFrom, oppTo] = move.opponent ?? [];
         const opponent = oppFrom && oppTo ? describeMove(oppFrom, oppTo, fen, true, move) : null;
-        const opponentEnabled = Boolean(opponent?.enabled && settings.showOpponentMoveGuess);
+        const opponentEnabled = Boolean(opponent?.enabled && settings.showFutureMoves);
         if(!player.enabled && !opponentEnabled) return [];
 
         return [{ ...move, playerHidden: !player.enabled, opponentHidden: !opponentEnabled,

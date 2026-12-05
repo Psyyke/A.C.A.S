@@ -507,8 +507,8 @@ test('GUI migrates global funneling and supports profile scopes and shared engin
                 engineEnabled: true, chessEngine: 'stockfish-18-lite-single',
                 displayMovesOnExternalSite: true, onlyCalculateOwnTurn: true,
                 maxMovetime: 150, moveSuggestionAmount: 3, hintDetail: 'full',
-                arrowOpacity: 90, moveAsFilledSquares: true, showOpponentMoveGuess: true,
-                showOpponentMoveGuessConstantly: true, primaryArrowColorHex: '#123456',
+                arrowOpacity: 90, moveAsFilledSquares: true, showFutureMoves: true,
+                futureMoveCount: 1, futureMovesOnHover: false, primaryArrowColorHex: '#123456',
                 ttsVoiceEnabled: true, ttsVoiceName: 'Default', ttsVoiceSpeed: 12,
                 ttsTranslateAudio: false, pipSan: true,
                 pip: true, pipBoard: false, pipEval: false
