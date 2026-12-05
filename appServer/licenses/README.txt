@@ -91,6 +91,14 @@ the entire model stack unrestricted or GPL-compatible. The uncensored
 variant does not remove upstream legal obligations.
 https://thinkingmachines.ai/model-acceptable-use-policy/
 
+Optional Pena model, picked in the Pena Advanced settings: Gemma 4 12B
+by Google, with an uncensored GGUF by TrevorJS. Declared Apache License
+2.0, the same full licence text as above. A.C.A.S does not modify the
+downloaded GGUF.
+https://huggingface.co/TrevorJS/gemma-4-12B-it-uncensored-GGUF/tree/d878d412b001a720b9a62eaac432d00aac9d1b4f
+Original provider's model:
+https://huggingface.co/google/gemma-4-12B-it
+
 The Windows NVIDIA option downloads CUDA runtime/cuBLAS libraries from
 the official llama.cpp release. These are proprietary NVIDIA components,
 NOT MIT or GPL. Merely fetching them separately does not settle licence

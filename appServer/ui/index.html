@@ -556,6 +556,7 @@
             <div class="ai-file-row"><label for="ai-model" data-i18n="model">Model</label><input id="ai-model" readonly placeholder="Pena's download" data-i18n-placeholder="defaultDownload" /><button class="acas-fancy-button" type="button" data-ai-file="modelPath" data-i18n="choose">Choose</button></div>
             <div class="ai-file-row"><label for="ai-lora">LoRA</label><input id="ai-lora" readonly placeholder="Optional, must match the model" data-i18n-placeholder="optionalLora" /><button class="acas-fancy-button" type="button" data-ai-file="loraPath" data-i18n="choose">Choose</button></div>
             <div class="ai-options">
+                <label><span data-i18n="model">Model</span><select id="ai-pena-model"><option value="inkling">Inkling 2 Mini (8.7 GB)</option><option value="gemma">Gemma 4 12B (7.4 GB)</option></select></label>
                 <label><span data-i18n="backend">Backend</span><select id="ai-backend"><option value="auto" data-i18n="automatic">Automatic</option><option value="cuda">CUDA (NVIDIA)</option><option value="vulkan">Vulkan (AMD, Intel, NVIDIA)</option><option value="metal">Metal (Mac)</option><option value="cpu" data-i18n="cpuOnly">CPU only</option></select></label>
                 <label><span data-i18n="context">Context</span><input id="ai-context" type="number" min="512" max="131072" step="1" value="8192" required /></label>
                 <label><span data-i18n="gpuLayers">GPU layers</span><input id="ai-gpu-layers" type="number" min="0" max="999" step="1" value="99" required /></label>

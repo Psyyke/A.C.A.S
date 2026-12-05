@@ -67,6 +67,10 @@ runtime project's name, not the model's licence.
 * [AtomicChat's uncensored Inkling GGUF](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/tree/82b34b9b0e5bc2e3e7b6d617ec8cc3e0f9692ee2):
   the managed default, run with no adapter. Its pinned repository declares
   Apache-2.0. A.C.A.S downloads the GGUF unchanged.
+* [TrevorJS's uncensored Gemma 4 12B GGUF](https://huggingface.co/TrevorJS/gemma-4-12B-it-uncensored-GGUF/tree/d878d412b001a720b9a62eaac432d00aac9d1b4f):
+  optional, only downloaded when you pick Gemma 4 12B under **Model** in the
+  Pena Advanced settings. Its pinned repository and GGUF metadata declare
+  Apache-2.0, like Google's Gemma 4. A.C.A.S downloads the GGUF unchanged.
 * [AtomicChat's plain Inkling GGUF](https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/tree/4f0c56af7e0c242e620be6394983d245b8c3fd27):
   the base for Pena's optional LoRA. Its pinned repository has an
   Apache-2.0 `LICENSE` and no separate `NOTICE` file. It is not downloaded

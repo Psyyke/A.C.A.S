@@ -6,7 +6,7 @@ import { mkdtemp, readFile, rm, stat, writeFile, mkdir } from 'node:fs/promises'
 import os from 'node:os';
 import path from 'node:path';
 import { PenaSetup, chooseRuntime, PENA_RELEASE, PENA_LORA, LORA_BASE_MODEL } from '../appServer/backend/aiSetup.js';
-import { attachAIClient, AI_DEFAULTS, buildLlamaArgs } from '../appServer/backend/nativeAI.js';
+import { attachAIClient, AI_DEFAULTS, buildLlamaArgs, normalizeAISettings } from '../appServer/backend/nativeAI.js';
 import { browserModel, browserModelFileUrl, penaLora } from '../app/assets/engines/pena-v2/models.js';
 import { setupView } from '../app/assets/engines/pena-v2/setup-view.js';
 
@@ -129,15 +129,17 @@ test('a published LoRA is downloaded with its base model and passed to the serve
 test('a fresh user gets uncensored Inkling with no LoRA and without selecting any local files', async t => {
     assert.equal(PENA_RELEASE.model.url, browserModelFileUrl);
     assert.equal(PENA_RELEASE.model.sha256, browserModel.sha256);
+    assert.equal(PENA_RELEASE.models.inkling, PENA_RELEASE.model, 'Inkling stays the default pick');
     assert.equal(PENA_RELEASE.lora, null);
     assert.equal(PENA_LORA.url, penaLora.url);
     assert.equal(LORA_BASE_MODEL.url, penaLora.base.url);
     assert.notEqual(LORA_BASE_MODEL.sha256, PENA_RELEASE.model.sha256);
     const runtime = PENA_RELEASE.builds['win32-x64-vulkan'];
+    const publicModel = { ...PENA_RELEASE.model, bytes: modelData.length, sha256: sha(modelData) };
     const publicRelease = { ...PENA_RELEASE,
         builds: { 'win32-x64-vulkan': { ...runtime, files: [
             { ...runtime.files[0], bytes: runtimeZip.length, sha256: sha(runtimeZip) }] } },
-        model: { ...PENA_RELEASE.model, bytes: modelData.length, sha256: sha(modelData) }
+        model: publicModel, models: { ...PENA_RELEASE.models, inkling: publicModel }
     };
     const downloads = new Map([
         [runtime.files[0].url, runtimeZip],
@@ -160,6 +162,40 @@ test('a fresh user gets uncensored Inkling with no LoRA and without selecting an
     assert.equal(launch.modelPath, path.join(root, 'models', 'Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf'));
     assert.equal(launch.loraPath, '');
     assert.equal(buildLlamaArgs(launch, 49152, 'test-key').includes('--lora'), false);
+});
+
+test('the model picked in settings downloads once, and switching back needs no download', async t => {
+    const gemmaData = bytes('gemma-weights');
+    files['https://example.test/gemma.gguf'] = gemmaData;
+    const gemma = { name: 'gemma.gguf', url: 'https://example.test/gemma.gguf', bytes: gemmaData.length, sha256: sha(gemmaData) };
+    const { setup, host, root, requests } = await makeSetup(t, { release: { ...release, models: { inkling: release.model, gemma } } });
+    let model = 'inkling';
+    setup.getSettings = () => ({ backend: 'auto', context: 8192, model });
+    await setup.run();
+    model = 'gemma';
+    assert.equal(setup.status().installed, false);
+    assert.equal(setup.status().downloadBytes, gemmaData.length);
+    await host.stop();
+    await setup.run();
+    assert.equal(host.starts[1].modelPath, path.join(root, 'models', 'gemma.gguf'));
+    assert.deepEqual(requests.slice(2).map(request => request.url), ['https://example.test/gemma.gguf'], 'Only the new model downloads');
+    model = 'inkling';
+    await host.stop();
+    await setup.run({ allowDownload: false });
+    assert.equal(host.starts[2].modelPath, path.join(root, 'models', 'pena.gguf'));
+    assert.equal(requests.length, 3);
+    assert.throws(() => normalizeAISettings({ model: 'llama' }), /Unknown Pena model/);
+    assert.equal(normalizeAISettings({}).model, 'inkling');
+});
+
+test('an install recorded before model choice still counts as installed', async t => {
+    const { setup, root } = await makeSetup(t);
+    await setup.run();
+    const manifest = JSON.parse(await readFile(path.join(root, 'installed.json'), 'utf8'));
+    const { models, ...old } = manifest;
+    await writeFile(path.join(root, 'installed.json'), JSON.stringify({ ...old, model: { name: 'pena.gguf', sha256: models['pena.gguf'] } }));
+    await setup.configure({ root, getSettings: () => ({ backend: 'auto' }) });
+    assert.equal(setup.status().installed, true);
 });
 
 test('runtime choice covers NVIDIA drivers, AMD and other systems', () => {

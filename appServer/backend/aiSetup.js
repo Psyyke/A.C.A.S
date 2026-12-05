@@ -29,6 +29,13 @@ const UNCENSORED_MODEL = Object.freeze({
     sha256: 'fca99d488bff5d401c8bc6b0110c5377c743f0ffb3a6d19c1ae4a3b9071fa2cd',
     url: 'https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/resolve/82b34b9b0e5bc2e3e7b6d617ec8cc3e0f9692ee2/Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf'
 });
+// Opt-in through Advanced: a dense Gemma 4 12B with its refusals abliterated. Thinking stays off like Inkling.
+const GEMMA_MODEL = Object.freeze({
+    name: 'gemma-4-12B-it-uncensored-Q4_K_M.gguf', bytes: 7381382208,
+    sha256: '6f78e675eddd0f1ec8079ba4f66193880e14dfcb42002b6bd72c18ad7c365494',
+    url: 'https://huggingface.co/TrevorJS/gemma-4-12B-it-uncensored-GGUF/resolve/d878d412b001a720b9a62eaac432d00aac9d1b4f/gemma-4-12B-it-uncensored-Q4_K_M.gguf'
+});
+export const PENA_MODELS = Object.freeze({ inkling: UNCENSORED_MODEL, gemma: GEMMA_MODEL });
 
 export const PENA_RELEASE = Object.freeze({
     runtimeTag: RUNTIME_TAG,
@@ -61,6 +68,7 @@ export const PENA_RELEASE = Object.freeze({
             asset('llama-b12633-bin-macos-x64.tar.gz', 12382012, '42e69b4d89531197ec0551f288347a71856c4613e52030196486b888c82b8892')] }
     }),
     model: UNCENSORED_MODEL,
+    models: PENA_MODELS,
     lora: null
 });
 
@@ -154,6 +162,9 @@ export class PenaSetup extends EventEmitter {
         await mkdir(root, { recursive: true });
         try { this.manifest = JSON.parse(await readFile(this.file('installed.json'), 'utf8')) || {}; }
         catch { this.manifest = {}; }
+        // Older installs recorded a single model.
+        const { model, ...rest } = this.manifest;
+        if(model && !rest.models) this.manifest = { ...rest, models: { [model.name]: model.sha256 } };
         this.emitStatus(true);
     }
 
@@ -161,26 +172,33 @@ export class PenaSetup extends EventEmitter {
 
     customMode(settings = this.getSettings()) { return Boolean(settings.executablePath && settings.modelPath); }
 
+    // The release with the model picked in settings, falling back to the release's own default.
+    chosenRelease(settings = this.getSettings()) {
+        const model = this.release.models?.[settings.model] || this.release.model;
+        return model === this.release.model ? this.release : { ...this.release, model };
+    }
+
     // Only paths this class recorded after a verified install count as installed.
-    installed() {
-        const { runtime, model, lora } = this.manifest;
-        const wantLora = this.release.lora;
-        return Boolean(runtime?.tag === this.release.runtimeTag && runtime.executable
-            && model?.sha256 === this.release.model.sha256
-            && (!wantLora || lora?.sha256 === wantLora.sha256));
+    installed(settings = this.getSettings()) {
+        const { runtime, models, lora } = this.manifest;
+        const release = this.chosenRelease(settings);
+        return Boolean(runtime?.tag === release.runtimeTag && runtime.executable
+            && models?.[release.model.name] === release.model.sha256
+            && (!release.lora || lora?.sha256 === release.lora.sha256));
     }
 
     status() {
         const settings = this.getSettings();
         const custom = this.customMode(settings);
+        const release = this.chosenRelease(settings);
         const { busy, phase, item, received, total, error } = this.progress;
         return {
             mode: custom ? 'custom' : 'managed',
-            installed: custom || this.installed(),
+            installed: custom || this.installed(settings),
             busy, phase, item, received, total, error,
             progress: total ? Math.min(1, received / total) : 0,
-            downloadBytes: this.release.model.bytes + (this.release.lora?.bytes || 0),
-            loraAvailable: Boolean(this.release.lora),
+            downloadBytes: release.model.bytes + (release.lora?.bytes || 0),
+            loraAvailable: Boolean(release.lora),
             runtime: this.manifest.runtime?.key || null
         };
     }
@@ -216,7 +234,7 @@ export class PenaSetup extends EventEmitter {
             try {
                 let launch = settings;
                 if(!this.customMode(settings)) {
-                    if(!this.installed() && !allowDownload) return this.fullStatus();
+                    if(!this.installed(settings) && !allowDownload) return this.fullStatus();
                     launch = { ...settings, ...await this.install(settings, controller.signal) };
                 }
                 this.setProgress({ busy: true, phase: 'starting', item: null, error: null });
@@ -261,7 +279,7 @@ export class PenaSetup extends EventEmitter {
     }
 
     async install(settings, signal) {
-        const { release } = this;
+        const release = this.chosenRelease(settings);
         this.setProgress({ busy: true, phase: 'checking', item: null, error: null, received: 0, total: 0 });
         const nvidiaDriver = settings.backend === 'auto' || settings.backend === 'cuda'
             ? await this.dependencies.detectNvidia() : 0;
@@ -271,7 +289,7 @@ export class PenaSetup extends EventEmitter {
         const runtimeReady = this.manifest.runtime?.key === key && this.manifest.runtime.tag === release.runtimeTag
             && await stat(this.manifest.runtime.executable).then(s => s.isFile(), () => false);
         const modelPath = this.file('models', release.model.name);
-        const modelReady = this.manifest.model?.sha256 === release.model.sha256
+        const modelReady = this.manifest.models?.[release.model.name] === release.model.sha256
             && await stat(modelPath).then(s => s.size === release.model.bytes, () => false);
         const loraPath = release.lora ? this.file('models', release.lora.name) : '';
         const loraReady = !release.lora || this.manifest.lora?.sha256 === release.lora.sha256
@@ -329,11 +347,19 @@ export class PenaSetup extends EventEmitter {
             ['lora', release.lora, loraReady, loraPath]]) {
             if(!file || ready) continue;
             await rename(this.downloadPath(file), target);
-            this.manifest[item] = { name: file.name, sha256: file.sha256 };
+            if(item === 'model') this.manifest.models = { ...this.manifest.models, [file.name]: file.sha256 };
+            else this.manifest.lora = { name: file.name, sha256: file.sha256 };
             await this.saveManifest();
         }
         if(!release.lora && this.manifest.lora) { delete this.manifest.lora; await this.saveManifest(); }
-        const keep = new Set([release.model.name, release.lora?.name].filter(Boolean));
+        // Every model you can pick stays on disk, so switching back doesn't download it again.
+        const keep = new Set([...Object.values(this.release.models || {}), release.model, release.lora]
+            .filter(Boolean).map(file => file.name));
+        const models = Object.fromEntries(Object.entries(this.manifest.models || {}).filter(([name]) => keep.has(name)));
+        if(Object.keys(models).length !== Object.keys(this.manifest.models || {}).length) {
+            this.manifest.models = models;
+            await this.saveManifest();
+        }
         for(const entry of await readdir(this.file('models')).catch(() => []))
             if(!keep.has(entry)) await rm(this.file('models', entry), { force: true }).catch(() => {});
 

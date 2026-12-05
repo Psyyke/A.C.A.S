@@ -646,6 +646,17 @@ them again. Context, GPU layers, threads and the backend choice apply to both.
 For Pena's download, the backend decides which build gets downloaded (pick
 **CPU only** if your GPU driver cannot run it).
 
+**Model** picks what Pena's download runs. Inkling 2 Mini is the default.
+Gemma 4 12B (7.38 GB, the uncensored Q4_K_M from
+[TrevorJS](https://huggingface.co/TrevorJS/gemma-4-12B-it-uncensored-GGUF))
+is a dense model. Its comments come out shorter and plainer, but in our tests
+it explained tactics a little less accurately than Inkling, so Inkling stays
+the default. Thinking stays off for both,
+so neither spends time reasoning before it answers. Each pick downloads once
+and stays on disk, so switching back and forth is quick. Gemma isn't trimmed
+by the Graphics memory modes, so give it a card with about 10 GB or more,
+or lower GPU layers.
+
 **Graphics memory** is Automatic by default, so there's nothing to set up. Pena
 asks llama-server how much memory your graphics card has and picks a mode for
 Inkling. Cards with 14 GB or more run at full speed with no extra flags. 12, 10, 8

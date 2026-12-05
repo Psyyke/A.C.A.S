@@ -5,9 +5,10 @@ import { constants } from 'node:fs';
 import { createServer } from 'node:net';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
+import { PENA_MODELS } from './aiSetup.js';
 
 export const AI_DEFAULTS = Object.freeze({
-    executablePath: '', modelPath: '', loraPath: '', backend: 'auto',
+    executablePath: '', modelPath: '', loraPath: '', backend: 'auto', model: 'inkling',
     context: 8192, gpuLayers: 99, threads: 0, vramMode: 'auto'
 });
 
@@ -74,6 +75,8 @@ export function normalizeAISettings(settings) {
     if(settings.backend !== undefined) result.backend = settings.backend;
     if(!['auto', 'cpu', 'cuda', 'vulkan', 'metal'].includes(result.backend))
         throw new Error('Unknown AI backend.');
+    if(settings.model !== undefined) result.model = settings.model;
+    if(!Object.hasOwn(PENA_MODELS, result.model)) throw new Error('Unknown Pena model.');
     for(const [key, min, max] of [['context', 512, 131072], ['gpuLayers', 0, 999], ['threads', 0, 256]]) {
         if(settings[key] !== undefined) result[key] = settings[key];
         if(!Number.isInteger(result[key]) || result[key] < min || result[key] > max)

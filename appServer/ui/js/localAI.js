@@ -15,6 +15,7 @@
         modelPath: document.getElementById('ai-model'),
         loraPath: document.getElementById('ai-lora'),
         backend: document.getElementById('ai-backend'),
+        model: document.getElementById('ai-pena-model'),
         context: document.getElementById('ai-context'),
         gpuLayers: document.getElementById('ai-gpu-layers'),
         threads: document.getElementById('ai-threads'),

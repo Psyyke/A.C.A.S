@@ -116,6 +116,10 @@ async function prepareLicenses(appDir = path.resolve(__dirname, '..')) {
             source: PENA_RELEASE.model.url.replace('/resolve/', '/blob/'),
             terms: 'https://thinkingmachines.ai/model-acceptable-use-policy/',
             licenseText: licenseTexts['Inkling-LICENSE.txt'] },
+        ...(PENA_RELEASE.models?.gemma ? [{ name: PENA_RELEASE.models.gemma.name, license: 'Apache-2.0',
+            description: 'Gemma 4 12B by Google, uncensored GGUF by TrevorJS. An optional Pena model.',
+            source: PENA_RELEASE.models.gemma.url.replace('/resolve/', '/blob/'),
+            licenseText: licenseTexts['Inkling-LICENSE.txt'] }] : []),
         { name: 'NVIDIA CUDA', version: cudaVersions.join(' / '), license: 'NVIDIA',
             source: 'https://developer.nvidia.com/cuda-toolkit',
             terms: 'https://docs.nvidia.com/cuda/eula/index.html' }
