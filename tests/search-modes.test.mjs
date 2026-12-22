@@ -272,3 +272,43 @@ test('own-turn filtering uses the requested FEN, not a newer packet turn during 
     assert.equal(commands[1], 'go movetime 5000');
     clearTimeout(instance.pV.default.currentMovetimeTimeout);
 });
+
+test('king-attack guard checks the analyzed turn so opponent replies to check are still analyzed', async () => {
+    const globalsSource = readFileSync(new URL('../app/assets/js/globals.js', import.meta.url), 'utf8');
+    const fnStart = globalsSource.indexOf('function IS_PLAYER_ATTACKING_KING(');
+    const fnEnd = globalsSource.indexOf('\nfunction ', fnStart + 1);
+    const isAttackingKing = new Function(`${globalsSource.slice(fnStart, fnEnd)}; return IS_PLAYER_ATTACKING_KING;`)();
+
+    // 1. e4 f6 2. Qh5+ — White just delivered check, so Black is to move.
+    const checkFen = 'rnbqkbnr/ppppp1pp/5p2/7Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2';
+
+    const oppTurn = fixture({ onlyCalculateOwnTurn: false, alwaysMyTurn: false });
+    globalThis.IS_PLAYER_ATTACKING_KING = isAttackingKing;
+    oppTurn.instance.currentFen = checkFen;
+    oppTurn.instance.gameStateHistory = [{ fen: { full: checkFen } }];
+    await oppTurn.instance.calculateBestMoves(checkFen);
+    assert.equal(oppTurn.commands[1], 'go movetime 5000', 'legal opponent turn after our check must still be analyzed');
+
+    const forcedOwnTurn = fixture({ onlyCalculateOwnTurn: false, alwaysMyTurn: true });
+    globalThis.IS_PLAYER_ATTACKING_KING = isAttackingKing;
+    globalThis.REVERSE_FEN_TURN = fen => fen.replace(' b ', ' w ');
+    forcedOwnTurn.instance.currentFen = checkFen;
+    forcedOwnTurn.instance.gameStateHistory = [{ fen: { full: checkFen } }];
+    await forcedOwnTurn.instance.calculateBestMoves(checkFen);
+    assert.deepEqual(forcedOwnTurn.commands, [], 'alwaysMyTurn flipping turn onto the checking side must still bail out');
+
+    const reverseForced = fixture({ onlyCalculateOwnTurn: false, alwaysMyTurn: true, reverseSide: true });
+    globalThis.IS_PLAYER_ATTACKING_KING = isAttackingKing;
+    reverseForced.instance.currentFen = checkFen;
+    reverseForced.instance.gameStateHistory = [{ fen: { full: checkFen } }];
+    await reverseForced.instance.calculateBestMoves(checkFen);
+    assert.equal(reverseForced.commands[1], 'go movetime 5000', 'alwaysMyTurn + reverseSide analyzing Black is still legal');
+
+    const illegalFen = 'rnbqkbnr/ppppp1pp/5p2/7Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 1 2';
+    const illegal = fixture({ onlyCalculateOwnTurn: false, alwaysMyTurn: false });
+    globalThis.IS_PLAYER_ATTACKING_KING = isAttackingKing;
+    illegal.instance.currentFen = illegalFen;
+    illegal.instance.gameStateHistory = [{ fen: { full: illegalFen } }];
+    await illegal.instance.calculateBestMoves(illegalFen);
+    assert.deepEqual(illegal.commands, [], 'truly illegal FEN where side to move attacks enemy king must bail out');
+});

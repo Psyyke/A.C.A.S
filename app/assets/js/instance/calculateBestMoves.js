@@ -146,9 +146,13 @@ export default async function calculateBestMoves(currentFen, config = {}) {
         if(!isCurrentCalculation()) return;
         const isCustomVariant = variant && variant !== 'chess';
 
-        // Don't continue if player is attacking king and the variant is 'chess' (not custom)
-        // Otherwise some engines crash! Some variants have such situations legally though.
-        if(!isCustomVariant && IS_PLAYER_ATTACKING_KING(currentFen, learning || screenshare ? currentFen.split(' ')[1] : isAttackingPlayerColor))
+        // Reject FENs where the side being analyzed already attacks the enemy king (illegal for chess engines).
+        let analyzedTurn = currentFen.split(' ')[1];
+        if(!learning && alwaysMyTurn && analyzedTurn !== playerColor) analyzedTurn = playerColor;
+        if(!learning && alwaysMyTurn && reverseSide && !specificMovesObj) analyzedTurn = analyzedTurn === 'w' ? 'b' : 'w';
+        if(specificMovesObj?.isOpponent) analyzedTurn = analyzedTurn === 'w' ? 'b' : 'w';
+
+        if(!isCustomVariant && IS_PLAYER_ATTACKING_KING(currentFen, analyzedTurn))
             return;
 
         const engineName = await this.getEngineName(profileName);
