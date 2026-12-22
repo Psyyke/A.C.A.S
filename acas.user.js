@@ -504,6 +504,7 @@ let keepAliveLoop = null;
 let backendReadyLoop = null;
 let matchFirstSuggestionGiven = false;
 let isUserMouseDown = false;
+let windowPointerResetBound = false;
 let modListeners = [];
 let modDrawerListeners = [];
 let modLastEnteredSquare = { 'squareIndex': null, 'squareFen': null, 'pieceFen': null };
@@ -2411,6 +2412,21 @@ async function determineBoardPositionValidity() {
     await checkBoardOrientationChange();
     if(chessBoardElem !== observedBoardElem || !observedBoardElem.isConnected || getBoardElem() !== observedBoardElem) return;
 
+    const premoveState = determineBoardPositionValidity._premoveState
+        ??= { active: false, awaitingClockSync: false, mismatchSince: 0 };
+    // Chess.com visually relocates .piece nodes to queued premove squares while red premove highlights are active.
+    if(getSiteData('hasPendingPremove')) {
+        premoveState.active = true;
+        premoveState.awaitingClockSync = false;
+        premoveState.mismatchSince = 0;
+        return;
+    }
+    if(premoveState.active) {
+        premoveState.active = false;
+        premoveState.awaitingClockSync = true;
+        premoveState.mismatchSince = 0;
+    }
+
     const history = gameStateHistory.get();
     const currentBasicFen = getFen(true);
     // Rejected or still-settling positions return before processBoardPosition,
@@ -2442,7 +2458,31 @@ async function determineBoardPositionValidity() {
     }
 
     // Do not continue if FEN did not change!
-    if(currentBasicFen === lastAllowedFen || lastRejectedFen === currentBasicFen) return;
+    if(currentBasicFen === lastAllowedFen) {
+        if(rejectedFenStreak.size) clearRejectedFenStreak();
+        if(premoveState.awaitingClockSync && ['w', 'b'].includes(observedTurn) && history[0]?.turn) {
+            if(observedTurn === history[0].turn) {
+                premoveState.awaitingClockSync = false;
+                premoveState.mismatchSince = 0;
+            } else if(!premoveState.mismatchSince) {
+                premoveState.mismatchSince = Date.now();
+            } else if(Date.now() - premoveState.mismatchSince >= 150) {
+                premoveState.awaitingClockSync = false;
+                premoveState.mismatchSince = 0;
+                const corrected = {
+                    ...history[0],
+                    turn: observedTurn,
+                    fen: { basic: currentBasicFen, full: getFen(false, observedTurn, currentBasicFen, history[0]) }
+                };
+                Object.assign(gameState, corrected);
+                gameStateHistory.set([corrected, ...history.slice(1)]);
+                await processBoardPosition();
+            }
+        }
+        return;
+    }
+    premoveState.mismatchSince = 0;
+    if(lastRejectedFen === currentBasicFen) return;
 
     const boardChanges = getBoardChanges(lastAllowedFen, currentBasicFen, lastTurn, {
         castlingRights: history[0]?.castlingRights,
@@ -2480,9 +2520,10 @@ async function determineBoardPositionValidity() {
             }
             const additions = { w: 0, b: 0 };
             for(const change of boardChanges.added) additions[getFenPieceColor(change.piece)]++;
-            recoveryTurn = additions.w > additions.b ? 'b'
+            recoveryTurn = ['w', 'b'].includes(observedTurn) ? observedTurn
+                : additions.w > additions.b ? 'b'
                 : additions.b > additions.w ? 'w' : lastTurn || 'w';
-            boardChanges.recovery = { ...verified.recovery, turnGuessed: true };
+            boardChanges.recovery = { ...verified.recovery, turnGuessed: !['w', 'b'].includes(observedTurn) };
         }
         if(verified.recovery?.status === 'unresolved' && knownGapTurn && !startingPosition)
             boardChanges.recovery = verified.recovery;
@@ -3061,6 +3102,43 @@ addSupportedChessSite('chess.com', {
         }
     },
 
+    'lastMoveSquares': obj => {
+        if(obj.pathname?.includes('/variants')) return null;
+        const boardElem = getBoardElem();
+        if(!boardElem) return null;
+        const isRedHighlight = bg => {
+            if(!bg) return false;
+            const norm = bg.replace(/\s+/g, '').toLowerCase();
+            return norm.includes('244,42,50') || norm.includes('235,97,80') || norm.includes('213,45,45');
+        };
+        const squares = [...boardElem.querySelectorAll('.highlight')]
+            .filter(el => !isRedHighlight(el.style?.backgroundColor))
+            .map(el => el.className?.toString().match(/square-(\d)(\d)/))
+            .filter(Boolean)
+            .map(m => `${String.fromCharCode(96 + Number(m[1]))}${m[2]}`);
+        const unique = [...new Set(squares)];
+        return unique.length === 2 ? unique : null;
+    },
+
+    'turn': obj => {
+        if(obj.pathname?.includes('/variants')) return null;
+        const whiteActive = document.querySelector('.clock-white.clock-player-turn, [class*="clock-white"][class*="clock-player-turn"]');
+        const blackActive = document.querySelector('.clock-black.clock-player-turn, [class*="clock-black"][class*="clock-player-turn"]');
+        if(whiteActive && !blackActive) return 'w';
+        if(blackActive && !whiteActive) return 'b';
+        return null;
+    },
+
+    'hasPendingPremove': obj => {
+        if(obj.pathname?.includes('/variants')) return false;
+        const boardElem = getBoardElem();
+        if(!boardElem) return false;
+        return [...boardElem.querySelectorAll('.highlight')].some(el => {
+            const bg = el.style?.backgroundColor?.replace(/\s+/g, '').toLowerCase() || '';
+            return bg.includes('244,42,50');
+        });
+    },
+
     'isMutationNewMove': obj => {
         const pathname = obj.pathname;
         const mutationArr = obj.mutationArr;
@@ -3071,7 +3149,24 @@ addSupportedChessSite('chess.com', {
             return true; // allow everything
         }
 
-        // Not a variant board, processing differently...
+        // Trigger immediately on any piece change or highlight clear, even if a premove highlight clears in the same batch.
+        const hasPieceOrHighlightClear = mutationArr.some(m => {
+            if(m?.target?.classList?.contains('piece')) return true;
+            for(const list of [m?.addedNodes, m?.removedNodes]) {
+                if(!list) continue;
+                for(const node of list) {
+                    if(node?.nodeType === 1 && (node.classList?.contains('piece') || node.querySelector?.('.piece')))
+                        return true;
+                }
+            }
+            if(m?.removedNodes) {
+                for(const node of m.removedNodes) {
+                    if(node?.nodeType === 1 && node.classList?.contains('highlight')) return true;
+                }
+            }
+            return false;
+        });
+        if(hasPieceOrHighlightClear) return true;
 
         if(mutationArr.length === 1)
             return false;
@@ -4132,9 +4227,16 @@ function initializeIfSiteReady() {
         lastBoardMatrix = null;
         isUserMouseDown = false;
         chessBoardElem.addEventListener('mousedown', () => { isUserMouseDown = true; });
-        chessBoardElem.addEventListener('mouseup', () => { isUserMouseDown = false; });
         chessBoardElem.addEventListener('touchstart', () => { isUserMouseDown = true; });
-        chessBoardElem.addEventListener('touchend', () => { isUserMouseDown = false; });
+        if(!windowPointerResetBound) {
+            windowPointerResetBound = true;
+            const clearUserMouseDown = () => { isUserMouseDown = false; };
+            window.addEventListener('mouseup', clearUserMouseDown, true);
+            window.addEventListener('touchend', clearUserMouseDown, true);
+            window.addEventListener('touchcancel', clearUserMouseDown, true);
+            window.addEventListener('pointercancel', clearUserMouseDown, true);
+            window.addEventListener('blur', clearUserMouseDown);
+        }
 
         if(!blacklistedURLs.includes(window.location.href)) {
             startWhenBackendReady();
