@@ -1476,7 +1476,8 @@
         "openingBookSaveFailed": "Não foi possível salvar o livro de aberturas no armazenamento.",
         "ttsVoiceNotFound": "Voz de TTS não encontrada!",
         "webSpeechUnsupported": "Este navegador não oferece suporte à Web Speech API!",
-        "engineTextFileHint": "Cole o conteúdo, não um caminho. Deixe vazio para usar os valores padrão. Alterações reiniciam o motor."
+        "engineTextFileHint": "Cole o conteúdo, não um caminho. Deixe vazio para usar os valores padrão. Alterações reiniciam o motor.",
+        "noOpeningDetected": "Nenhuma abertura detectada"
     },
     "contributors": [
         "Inteligência Artificial"

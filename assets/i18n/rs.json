@@ -1482,7 +1482,8 @@
         "websocketError": "WebSocket greška:",
         "ttsVoiceNotFound": "TTS glas nije pronađen!",
         "webSpeechUnsupported": "Ovaj pregledač ne podržava Web Speech API!",
-        "engineTextFileHint": "Nalepite sadržaj, ne putanju. Ostavite prazno za podrazumevane vrednosti. Izmene ponovo pokreću engine."
+        "engineTextFileHint": "Nalepite sadržaj, ne putanju. Ostavite prazno za podrazumevane vrednosti. Izmene ponovo pokreću engine.",
+        "noOpeningDetected": "Није препознато отварање"
     },
     "contributors": [
         "Veštačka inteligencija"

@@ -1476,7 +1476,8 @@
         "concealmentActive": "Skrivanje je aktivno!",
         "playingSilentAudio": "Reproducira se nečujni zvuk kako bi A.C.A.S radio nesmetano.",
         "desInputSubtitle": "Dinamički dodana postavka",
-        "engineTextFileHint": "Zalijepite sadržaj, ne putanju. Ostavite prazno za zadane vrijednosti. Promjene ponovno pokreću engine."
+        "engineTextFileHint": "Zalijepite sadržaj, ne putanju. Ostavite prazno za zadane vrijednosti. Promjene ponovno pokreću engine.",
+        "noOpeningDetected": "Otvaranje nije prepoznato"
     },
     "contributors": [
         "ChatGPT"

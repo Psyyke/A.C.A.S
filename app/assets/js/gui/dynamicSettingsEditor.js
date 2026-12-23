@@ -1381,6 +1381,15 @@ export function createDynamicSettingsEditor({ core, graph, ui, dialog,
         window.addEventListener('resize', updateVariableLayout);
         ui['dynamic-add-line'].onclick = addLine;
         ui['dynamic-add-setting'].onchange = selectSetting;
+        window.addEventListener('pointerdown', event => {
+            if(!dialog.open) return;
+            const select = ui['dynamic-add-setting'];
+            if(!select || select.contains(event.target)) return;
+            if(select.contains(document.activeElement)) {
+                document.activeElement?.blur?.();
+                select.blur();
+            }
+        }, true);
         ui['dynamic-fullscreen-toggle'].onclick = () => {
             setGraphFullscreen(!dialog.classList.contains('is-graph-fullscreen'));
         };

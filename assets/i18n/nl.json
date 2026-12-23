@@ -1476,7 +1476,8 @@
         "playingSilentAudio": "Een stille audiotrack wordt afgespeeld voor stabiliteit!",
         "dependingOnNetworkSpeed": "Afhankelijk van je netwerksnelheid kan het de eerste keer langer duren voordat de engine is geladen. Als dit niet de eerste keer is en het lijkt vast te lopen of niet laadt na een tijdje, probeer de pagina opnieuw te laden.",
         "desInputSubtitle": "Dynamisch toegevoegde instelling",
-        "engineTextFileHint": "Plak de inhoud, geen pad. Laat leeg voor standaardwaarden. Wijzigingen starten de engine opnieuw."
+        "engineTextFileHint": "Plak de inhoud, geen pad. Laat leeg voor standaardwaarden. Wijzigingen starten de engine opnieuw.",
+        "noOpeningDetected": "Geen opening gedetecteerd"
     },
     "contributors": [
         "Kunstmatige intelligentie"

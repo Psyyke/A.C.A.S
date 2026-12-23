@@ -1476,7 +1476,8 @@
         "playingSilentAudio": "Stille Audiospur wird zur Stabilität abgespielt!",
         "dependingOnNetworkSpeed": "Je nach Netzwerk kann das Laden der Engine beim ersten Mal länger dauern. Wenn es nicht dein erster Versuch ist und es hängen bleibt oder nach einer Weile nicht lädt, versuche die Seite neu zu laden.",
         "desInputSubtitle": "Dynamisch hinzugefügte Einstellung",
-        "engineTextFileHint": "Inhalt einfügen, keinen Pfad. Leer lassen für Standardwerte. Änderungen starten die Engine neu."
+        "engineTextFileHint": "Inhalt einfügen, keinen Pfad. Leer lassen für Standardwerte. Änderungen starten die Engine neu.",
+        "noOpeningDetected": "Keine Eröffnung erkannt"
     },
     "contributors": [
         "Künstliche Intelligenz"

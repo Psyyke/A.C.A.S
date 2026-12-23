@@ -1410,7 +1410,8 @@
         "concealmentActive": "Concealment active!",
         "playingSilentAudio": "Playing a silent audio track to keep A.C.A.S running smoothly.",
         "desInputSubtitle": "Dynamically added setting",
-        "engineTextFileHint": "Paste contents, not a path. Leave empty for defaults. Changes restart the engine."
+        "engineTextFileHint": "Paste contents, not a path. Leave empty for defaults. Changes restart the engine.",
+        "noOpeningDetected": "No opening detected"
     },
     "contributors": [
         "Haka"

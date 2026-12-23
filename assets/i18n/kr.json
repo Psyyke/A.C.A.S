@@ -1487,7 +1487,8 @@
         "playingSilentAudio": "안정성을 위해 무음 오디오 트랙을 재생 중입니다!",
         "dependingOnNetworkSpeed": "네트워크 속도에 따라 처음 사용할 때 엔진 로딩에 시간이 더 걸릴 수 있습니다. 처음이 아닌데 멈춘 것처럼 보이거나 한동안 로드되지 않으면 페이지를 새로고침해 보세요.",
         "desInputSubtitle": "동적으로 추가된 설정",
-        "engineTextFileHint": "파일 경로가 아닌 내용을 붙여 넣으세요. 기본값을 사용하려면 비워 두세요. 변경하면 엔진이 다시 시작됩니다."
+        "engineTextFileHint": "파일 경로가 아닌 내용을 붙여 넣으세요. 기본값을 사용하려면 비워 두세요. 변경하면 엔진이 다시 시작됩니다.",
+        "noOpeningDetected": "오프닝이 감지되지 않았습니다"
     },
     "contributors": [
         "인공지능"

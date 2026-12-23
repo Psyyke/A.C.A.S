@@ -1476,7 +1476,8 @@
         "playingSilentAudio": "Memutar trek audio senyap demi stabilitas!",
         "dependingOnNetworkSpeed": "Bergantung pada kecepatan jaringan Anda, mesin mungkin memerlukan waktu lebih lama untuk dimuat saat pertama kali digunakan. Jika ini bukan pertama kalinya dan terlihat macet atau tidak memuat setelah beberapa saat, coba muat ulang halaman.",
         "desInputSubtitle": "Pengaturan yang ditambahkan secara dinamis",
-        "engineTextFileHint": "Tempel isi file, bukan lokasinya. Kosongkan untuk memakai nilai bawaan. Perubahan akan memulai ulang mesin."
+        "engineTextFileHint": "Tempel isi file, bukan lokasinya. Kosongkan untuk memakai nilai bawaan. Perubahan akan memulai ulang mesin.",
+        "noOpeningDetected": "Pembukaan tidak terdeteksi"
     },
     "contributors": [
         "Kecerdasan Buatan"

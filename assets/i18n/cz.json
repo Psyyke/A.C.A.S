@@ -1483,7 +1483,8 @@
         "playingSilentAudio": "Přehrávání tiché audio stopy pro stabilitu!",
         "dependingOnNetworkSpeed": "V závislosti na rychlosti sítě může první načtení enginu trvat déle. Pokud to není poprvé a zdá se, že se zasekl nebo se po chvíli nenačítá, zkuste stránku znovu načíst.",
         "desInputSubtitle": "Dynamicky přidané nastavení",
-        "engineTextFileHint": "Vložte obsah, ne cestu k souboru. Pro výchozí hodnoty ponechte prázdné. Změny restartují engine."
+        "engineTextFileHint": "Vložte obsah, ne cestu k souboru. Pro výchozí hodnoty ponechte prázdné. Změny restartují engine.",
+        "noOpeningDetected": "Žádné zahájení nerozpoznáno"
     },
     "contributors": [
         "Umělá inteligence"

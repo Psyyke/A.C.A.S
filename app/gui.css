@@ -172,6 +172,33 @@ body:has(dialog:modal)::before {
         width: calc(100% - 20px);
         max-width: calc(100% - 20px) !important;
     }
+    #engine-floaty > .floaty-container {
+        padding-bottom: 0;
+    }
+    #engine-floaty > .floaty-container > .floaty-body {
+        margin-top: 0;
+        padding-block: 0;
+        row-gap: 0;
+    }
+    #engine-floaty .floaty-body > .setting-panel + .setting-panel {
+        margin-top: 10px;
+    }
+    #engine-floaty .floaty-body > a[data-translation-learn-more-here] {
+        box-sizing: border-box;
+        min-height: 60px;
+        margin: 0;
+        padding: 6px 12px;
+        text-align: center;
+    }
+    #engine-floaty .setting-panel:has(> #chess-engine-dropdown) {
+        margin-top: 0;
+        margin-bottom: 0;
+        padding-block: 0;
+        border: 0;
+    }
+    #engine-floaty .setting-panel:has(> #chess-engine-dropdown) > .setting-panel-title {
+        display: none;
+    }
 }
 @media (pointer: coarse) {
     .external-engine-setting-panel {
@@ -757,6 +784,12 @@ cg-container {
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+.instance-opening-container > span:empty::before {
+    content: attr(data-empty-text);
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.42;
+}
 .acas-instance:not(.learning-mode):not(.has-feedback) .instance-opening-container:has(+ .instance-feedback-container:empty) {
     border-radius: 0 0 6px 6px;
 }
@@ -1012,6 +1045,9 @@ cg-container {
 	min-height: 1.25em;
 	line-height: 1.25;
 	white-space: nowrap;
+}
+.floaty-header .title h1 {
+	font-size: 1.5em;
 }
 @media (max-width: 700px), (pointer: coarse) and (max-width: 1100px) {
     #acas-settings-container,
@@ -1862,6 +1898,30 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	align-items: center;
 	justify-content: center;
 }
+.custom-input .open-floaty-btn {
+	box-sizing: border-box;
+	flex: 0 0 40px;
+	width: 40px;
+	min-width: 40px;
+	max-width: 40px;
+	height: 43px;
+	padding: 0;
+}
+.custom-input .open-floaty-btn .app-emoji-icon {
+	width: 23px;
+	height: 23px;
+}
+.floaty-header.has-variable-control .floaty-close-btn {
+	box-sizing: border-box;
+	width: 44px;
+	min-width: 44px;
+	height: 44px;
+	padding: 0;
+}
+.floaty-header.has-variable-control .floaty-close-btn .app-emoji-icon {
+	width: 24px;
+	height: 24px;
+}
 .open-floaty-btn .app-emoji-icon,
 .floaty-close-btn .app-emoji-icon,
 .instance-settings-btn .app-emoji-icon {
@@ -1878,21 +1938,17 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	width: 24px;
 	height: 24px;
 }
-.profile-removal-button .app-emoji-icon {
-	width: 18px;
-	height: 18px;
-}
 .acas-toast-icon .app-emoji-icon {
 	width: 28px;
 	height: 28px;
 	display: block;
 	filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.18));
 }
-@media (max-width: 768px) {
+@media (max-width: 360px) {
 	#settings-control-panel .control-panel-btn .app-emoji-icon,
 	#settings-control-panel .open-floaty-btn .app-emoji-icon {
-		width: 23px;
-		height: 23px;
+		width: 24px;
+		height: 24px;
 	}
 }
 .setting-panel {
@@ -2512,6 +2568,23 @@ button.footer-link {
 	cursor: pointer;
 	font-weight: 700;
 }
+#chess-engine-profile-tabs {
+    margin: -10px -10px 10px -10px;
+    width: calc(100% + 20px);
+    max-width: none;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 3px 3px 0 0;
+}
+#chess-engine-profile-tabs .tabs-list-container {
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 3px 3px 0 0;
+}
 #chess-engine-profile-tabs .profile-tab {
     touch-action: auto;
     cursor: grab;
@@ -2577,26 +2650,27 @@ button.footer-link {
 .profile-removal-button {
     box-sizing: border-box;
     position: absolute;
-    top: -2px;
+    top: 1px;
     right: -10px;
-    background: rgb(0 0 0 / 80%);
+    background: #241010;
     border-radius: 4px;
     width: 30px;
     height: 30px;
-    aspect-ratio: 1 / 1;
     padding: 0;
     display: none;
-    color: rgba(255, 255, 255, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    opacity: 0.35;
+    color: #ec3131;
+    border: 1px solid #8c2424;
     border-bottom-width: 5px;
 }
+.profile-removal-button > svg {
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+}
 .profile-removal-button:hover {
-    background: rgb(65, 0, 0);
-	border: 1px solid red;
-	color: red;
-	opacity: 1;
-	border-bottom-width: 5px;
+    background: #410000;
+    border-color: #ec3131;
+    color: #ff4242;
 }
 .dropdown-input-container:hover > .reversed-dropdown-list {
 	display: flex !important;
@@ -3832,6 +3906,9 @@ input[data-key="penaSpeechRate"] {
         padding-left: 4px;
     }
 }
+.floaty-header .title h1 {
+	font-size: 1.5em;
+}
 @media (max-width: 700px), (pointer: coarse) and (max-width: 1100px) {
     #log-floaty .activity-log-engine {
         display: none;
@@ -4031,9 +4108,6 @@ dialog > .floaty-container::before,
     .user-stat p {
         font-size: 14px;
     }
-    #no-instances-container {
-        border-bottom-width: 2px;
-    }
     body {
         --acas-header-height: 75px;
     }
@@ -4044,21 +4118,20 @@ dialog > .floaty-container::before,
         transition: height 180ms ease, padding 180ms ease;
     }
     body.mobile-header-compact #acas-header {
-        height: 48px;
-        padding: 5px 16px;
+        height: 62px;
+        padding: 8px 16px;
     }
     body.mobile-header-compact #acas-is-free-reminder .language-dropdown-input,
     body.mobile-header-compact #acas-is-free-reminder .greasyfork-button {
         display: none;
     }
     body.mobile-header-compact #acas-is-free-reminder .header-social-button {
-        height: 16px;
-        padding: 4px 8px;
-        font-size: 14px;
-        border-bottom-width: 3px;
+        height: 18px;
+        padding: 5px 8px;
+        font-size: 16px;
     }
     body.mobile-header-compact #acas-logo {
-        transform: scale(0.72);
+        transform: scale(0.85);
         transform-origin: left center;
     }
     body.mobile-header-compact #acas-logo-img {
@@ -4111,6 +4184,10 @@ dialog > .floaty-container::before,
         width: 100%;
         border-radius: 0;
     }
+    #no-instances-container {
+        border-color: rgb(255 255 255 / 25%);
+        border-bottom-width: 2px;
+    }
     #acas-instance-container {
 		padding: var(--acas-header-height) 0 var(--settings-header-height);
 		grid-gap: 0;
@@ -4135,38 +4212,69 @@ dialog > .floaty-container::before,
 	}
 	.acas-instance .instance-header,
 	.acas-instance .instance-feedback-container,
-	.acas-instance .instance-opening-container {
+	.acas-instance .instance-opening-container,
+	#dynamic-settings-floaty,
+	#dynamic-settings-floaty > .floaty-container,
+	#dynamic-settings-floaty > .floaty-container > .floaty-header,
+	#dynamic-settings-floaty > .floaty-container > .floaty-body,
+	#dynamic-settings-floaty > .floaty-container > .floaty-footer {
+		border-radius: 0 !important;
+	}
+	#engine-floaty .floaty-body {
+		padding-left: 0;
+		padding-right: 0;
+	}
+	#engine-floaty .setting-panel {
+		width: 100%;
+		box-sizing: border-box;
+		padding-left: 0;
+		padding-right: 0;
+		border-left: 0;
+		border-right: 0;
+		border-radius: 0;
+	}
+	#engine-floaty .setting-panel-title {
+		padding-inline: 14px;
+		margin-bottom: 0;
+	}
+	#engine-floaty #chess-engine-dropdown,
+	#engine-floaty .dropdown-input-container,
+	#engine-floaty .dropdown-list-container {
+		width: 100% !important;
+		max-width: 100% !important;
+		box-sizing: border-box;
 		border-radius: 0 !important;
 	}
 	.acas-instance .chessboard-components {
-		padding: 8px 0 20px 0;
+		padding: 0 0 8px 0;
 		overflow: hidden;
 	}
 	.acas-instance .chessboard-components > .chessground-x {
 		width: 100% !important;
 		max-width: 100% !important;
 		border-radius: 0 !important;
+		border-bottom: 1px solid rgb(0 0 0 / 45%);
 	}
 	.acas-instance .chessboard-components cg-container,
 	.acas-instance .chessboard-components cg-board {
 		border-radius: 0 !important;
 	}
 	.acas-instance .eval-bar {
-		top: 0;
+		top: calc(100% - 8px);
 		left: 100%;
 		bottom: auto;
 		width: 8px;
 		height: 100vw;
-		background-color: rgb(0 0 0 / 55%);
+		background-color: rgb(0 0 0 / 40%);
 		border-radius: 0;
-		box-shadow: inset 1px 0 2px rgb(0 0 0 / 45%), inset -1px 0 1px rgb(255 255 255 / 12%), 1px 0 3px rgb(0 0 0 / 35%);
+		box-shadow: inset 1px 0 2px rgb(0 0 0 / 25%), inset -1px 0 1px rgb(255 255 255 / 12%), 1px 0 3px rgb(0 0 0 / 35%);
 		transform-origin: 0 0;
 		transform: rotate(90deg);
 	}
 	.acas-instance .eval-bar.reversed {
-		top: 8px;
+		top: 100%;
 		left: 0;
-		box-shadow: inset -1px 0 2px rgb(0 0 0 / 45%), inset 1px 0 1px rgb(255 255 255 / 12%), -1px 0 3px rgb(0 0 0 / 35%);
+		box-shadow: inset -1px 0 2px rgb(0 0 0 / 25%), inset 1px 0 1px rgb(255 255 255 / 12%), -1px 0 3px rgb(0 0 0 / 35%);
 		transform-origin: 0 0;
 		transform: rotate(-90deg);
 	}
@@ -4177,23 +4285,62 @@ dialog > .floaty-container::before,
 	.acas-instance .eval-bar.reversed .eval-fill {
 		box-shadow: inset -1px 0 1px rgb(255 255 255 / 65%), inset 1px 0 2px rgb(0 0 0 / 28%);
 	}
-	.acas-instance cg-container coords.ranks {
-		right: 3px !important;
-		left: auto !important;
-		top: 2px !important;
-		width: auto !important;
-		font-size: 10px !important;
+	.acas-instance cg-container coords {
+		z-index: 4 !important;
+		color: #f4efe6 !important;
+		font-size: 12px !important;
 		font-weight: 700 !important;
-		text-shadow: 0 1px 2px rgb(0 0 0 / 75%);
+		line-height: 1 !important;
+		opacity: 0.9 !important;
+		text-shadow: none !important;
 		pointer-events: none;
 	}
-	.acas-instance cg-container coords.ranks coord {
+	.acas-instance .cg-wrap coords.side coord:nth-child(even),
+	.acas-instance .cg-wrap coords.bottom coord:nth-child(even) {
+		color: #5c5040 !important;
+	}
+	.acas-instance .cg-wrap coords.side.black coord:nth-child(odd),
+	.acas-instance .cg-wrap coords.bottom.black coord:nth-child(odd) {
+		color: #5c5040 !important;
+	}
+	.acas-instance .cg-wrap coords.side.black coord:nth-child(even),
+	.acas-instance .cg-wrap coords.bottom.black coord:nth-child(even) {
+		color: #f4efe6 !important;
+	}
+	.acas-instance .cg-wrap coords.side {
+		left: 3px !important;
+		right: auto !important;
+		top: 0 !important;
+		height: 100% !important;
+		width: auto !important;
+	}
+	.acas-instance .cg-wrap coords.side coord {
+		display: flex !important;
+		align-items: flex-start !important;
+		justify-content: flex-start !important;
+		padding-top: 2px;
 		transform: none !important;
-		align-items: flex-end;
-		justify-content: flex-start;
+	}
+	.acas-instance .cg-wrap coords.bottom {
+		bottom: 2px !important;
+		top: auto !important;
+		left: 0 !important;
+		width: 100% !important;
+		height: auto !important;
+		text-transform: uppercase !important;
+	}
+	.acas-instance .cg-wrap coords.bottom coord {
+		display: flex !important;
+		align-items: flex-end !important;
+		justify-content: flex-end !important;
+		padding-right: 3px;
+		transform: none !important;
 	}
 }
 
+.floaty-header .title h1 {
+	font-size: 1.5em;
+}
 @media (max-width: 700px), (pointer: coarse) and (max-width: 1100px) {
 	.floaty-header .title h1 {
 	    font-size: 22px;
@@ -4248,6 +4395,9 @@ dialog > .floaty-container::before,
     flex-wrap: wrap;
 }
 
+.floaty-header .title h1 {
+	font-size: 1.5em;
+}
 @media (max-width: 700px), (pointer: coarse) and (max-width: 1100px) {
     .acas-instance.acas-local-play .instance-buttons {
         flex-wrap: nowrap;

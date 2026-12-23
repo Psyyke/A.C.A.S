@@ -1483,7 +1483,8 @@
         "openingBookSaveFailed": "Nie udało się zapisać książki debiutowej w pamięci.",
         "ttsVoiceNotFound": "Nie znaleziono głosu TTS!",
         "webSpeechUnsupported": "Ta przeglądarka nie obsługuje Web Speech API!",
-        "engineTextFileHint": "Wklej treść, nie ścieżkę. Pozostaw puste, aby użyć wartości domyślnych. Zmiany uruchamiają silnik ponownie."
+        "engineTextFileHint": "Wklej treść, nie ścieżkę. Pozostaw puste, aby użyć wartości domyślnych. Zmiany uruchamiają silnik ponownie.",
+        "noOpeningDetected": "Nie wykryto debiutu"
     },
     "contributors": [
         "Sztuczna inteligencja"

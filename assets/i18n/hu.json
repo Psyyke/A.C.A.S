@@ -1476,7 +1476,8 @@
         "playingSilentAudio": "Néma hangsáv lejátszása a stabilitásért!",
         "dependingOnNetworkSpeed": "A hálózati sebességtől függően az első használatkor a motor betöltése tovább tarthat. Ha nem először használja és úgy tűnik, hogy beragadt vagy egy idő után sem tölt be, próbálja meg újratölteni az oldalt.",
         "desInputSubtitle": "Dinamikusan hozzáadott beállítás",
-        "engineTextFileHint": "A fájl tartalmát illeszd be, ne az elérési útját. Hagyd üresen az alapértelmezett értékekhez. A módosítások újraindítják a motort."
+        "engineTextFileHint": "A fájl tartalmát illeszd be, ne az elérési útját. Hagyd üresen az alapértelmezett értékekhez. A módosítások újraindítják a motort.",
+        "noOpeningDetected": "Nem ismerhető fel megnyitás"
     },
     "contributors": [
         "Mesterséges intelligencia"

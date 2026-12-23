@@ -1476,7 +1476,8 @@
         "playingSilentAudio": "Reproduciendo una pista de audio silenciosa para que A.C.A.S siga funcionando con normalidad.",
         "dependingOnNetworkSpeed": "El motor puede tardar más en cargarse la primera vez según tu conexión. Si no es la primera vez y parece que se ha quedado bloqueado o no carga después de un rato, intenta recargar la página.",
         "desInputSubtitle": "Configuración añadida dinámicamente",
-        "engineTextFileHint": "Pega el contenido, no una ruta. Déjalo vacío para usar los valores predeterminados. Los cambios reinician el motor."
+        "engineTextFileHint": "Pega el contenido, no una ruta. Déjalo vacío para usar los valores predeterminados. Los cambios reinician el motor.",
+        "noOpeningDetected": "No se detectó apertura"
     },
     "contributors": [
         "Inteligencia Artificial"

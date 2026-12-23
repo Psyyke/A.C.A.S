@@ -1478,7 +1478,8 @@
             "repetition": "Hòa (Lặp lại thế cờ)",
             "insufficientMaterial": "Hòa (Không đủ quân chiếu hết)",
             "draw": "Hòa"
-        }
+        },
+        "noOpeningDetected": "Không phát hiện khai cuộc"
     },
     "contributors": [
         "Nghị Phạm",

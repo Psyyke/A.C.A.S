@@ -1476,7 +1476,8 @@
         "playingSilentAudio": "Toistetaan hiljaista ääniraitaa vakauden vuoksi!",
         "dependingOnNetworkSpeed": "Verkkoyhteytesi nopeudesta riippuen moottorin lataaminen voi kestää pidempään ensimmäisellä käyttökerralla. Jos tämä ei ole ensimmäinen kerta ja se näyttää jumittuneen tai ei lataudu hetkeen, kokeile ladata sivu uudelleen.",
         "desInputSubtitle": "Dynaamisesti lisätty asetus",
-        "engineTextFileHint": "Liitä sisältö, älä tiedostopolkua. Jätä tyhjäksi oletusarvoja varten. Muutokset käynnistävät moottorin uudelleen."
+        "engineTextFileHint": "Liitä sisältö, älä tiedostopolkua. Jätä tyhjäksi oletusarvoja varten. Muutokset käynnistävät moottorin uudelleen.",
+        "noOpeningDetected": "Avausta ei tunnistettu"
     },
     "contributors": [
         "Haka"

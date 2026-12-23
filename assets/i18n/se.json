@@ -1476,7 +1476,8 @@
         "openingBookSaveFailed": "Det gick inte att spara öppningsboken i lagringen.",
         "ttsVoiceNotFound": "TTS-röst hittades inte!",
         "webSpeechUnsupported": "Den här webbläsaren stöder inte Web Speech API!",
-        "engineTextFileHint": "Klistra in innehållet, inte en sökväg. Lämna tomt för standardvärden. Ändringar startar om motorn."
+        "engineTextFileHint": "Klistra in innehållet, inte en sökväg. Lämna tomt för standardvärden. Ändringar startar om motorn.",
+        "noOpeningDetected": "Ingen öppning upptäckt"
     },
     "contributors": [
         "Artificiell intelligens"

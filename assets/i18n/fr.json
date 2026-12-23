@@ -1476,7 +1476,8 @@
         "playingSilentAudio": "Lecture d'une piste audio silencieuse pour la stabilité !",
         "dependingOnNetworkSpeed": "Le moteur peut mettre plus de temps à se charger lors de la première utilisation selon votre connexion. Si ce n’est pas votre première fois et qu’il semble bloqué ou ne se charge pas après un moment, essayez de recharger la page.",
         "desInputSubtitle": "Paramètre ajouté dynamiquement",
-        "engineTextFileHint": "Collez le contenu, pas un chemin. Laissez vide pour utiliser les valeurs par défaut. Toute modification redémarre le moteur."
+        "engineTextFileHint": "Collez le contenu, pas un chemin. Laissez vide pour utiliser les valeurs par défaut. Toute modification redémarre le moteur.",
+        "noOpeningDetected": "Aucune ouverture détectée"
     },
     "contributors": [
         "@PikPakPik",

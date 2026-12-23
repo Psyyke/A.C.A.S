@@ -1476,7 +1476,8 @@
         "concealmentActive": "Yashirish faol!",
         "playingSilentAudio": "A.C.A.S barqaror ishlashi uchun ovozsiz audio ijro etilmoqda.",
         "desInputSubtitle": "Dinamik qo‘shilgan sozlama",
-        "engineTextFileHint": "Fayl yo‘lini emas, mazmunini joylang. Standart qiymatlar uchun bo‘sh qoldiring. O‘zgarishlar dvigatelni qayta ishga tushiradi."
+        "engineTextFileHint": "Fayl yo‘lini emas, mazmunini joylang. Standart qiymatlar uchun bo‘sh qoldiring. O‘zgarishlar dvigatelni qayta ishga tushiradi.",
+        "noOpeningDetected": "Debyut aniqlanmadi"
     },
     "contributors": [
         "ChatGPT"

@@ -1487,7 +1487,8 @@
         "concealmentActive": "隐藏已启用！",
         "playingSilentAudio": "正在播放静音音轨以保持稳定！",
         "desInputSubtitle": "动态添加的设置",
-        "engineTextFileHint": "粘贴内容，不要填路径。留空使用默认值。修改后重启引擎。"
+        "engineTextFileHint": "粘贴内容，不要填路径。留空使用默认值。修改后重启引擎。",
+        "noOpeningDetected": "未检测到开局"
     },
     "contributors": [
         "人工智能"

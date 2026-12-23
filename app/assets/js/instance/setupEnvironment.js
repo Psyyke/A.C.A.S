@@ -141,7 +141,7 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
                 </div>
                 <div class="chessground-x"></div>
             </div>
-            <div class="instance-opening-container"><span></span></div>
+            <div class="instance-opening-container"><span data-empty-text="${TRANS_OBJ?.noOpeningDetected ?? 'No opening detected'}"></span></div>
             <div class="instance-feedback-container ${isConcealAssistanceActive ? 'assistance-concealment-active' : ''}"></div>
             <div><div class="pseudoground-x"></div></div>
             `;
@@ -282,6 +282,7 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
         });
 
         chessgroundElem.addEventListener("touchmove", () => {}, { passive: true });
+        chessboardComponentsElem.addEventListener('contextmenu', e => e.preventDefault());
 
         const originalCgSet = this.chessground.set;
         this.chessground.set = (...args) => {

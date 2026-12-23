@@ -1476,7 +1476,8 @@
         "openingBookSaveFailed": "Açılış kitabı depolamaya kaydedilemedi.",
         "ttsVoiceNotFound": "TTS sesi bulunamadı!",
         "webSpeechUnsupported": "Bu tarayıcı Web Speech API'yi desteklemiyor!",
-        "engineTextFileHint": "Dosya yolunu değil, içeriğini yapıştırın. Varsayılanlar için boş bırakın. Değişiklikler motoru yeniden başlatır."
+        "engineTextFileHint": "Dosya yolunu değil, içeriğini yapıştırın. Varsayılanlar için boş bırakın. Değişiklikler motoru yeniden başlatır.",
+        "noOpeningDetected": "Açılış tespit edilmedi"
     },
     "contributors": [
         "Yapay Zeka"

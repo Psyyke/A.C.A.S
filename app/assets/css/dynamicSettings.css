@@ -598,24 +598,15 @@
     white-space: nowrap;
 }
 #dynamic-settings-floaty .dynamic-settings-toolbar > .dynamic-graph-icon-button {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    min-width: 30px;
-    height: 30px;
-    padding: 0;
+    width: var(--dynamic-toolbar-control-size);
+    padding-inline: 0;
 }
 #dynamic-settings-floaty .dynamic-graph-icon-button svg {
     flex-shrink: 0;
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
 }
-#dynamic-settings-floaty #dynamic-fit-graph svg path {
-    stroke-width: 2.4;
-}
-#dynamic-settings-floaty #dynamic-fullscreen-toggle svg path {
+#dynamic-settings-floaty .dynamic-graph-icon-button svg path {
     stroke-width: 2.2;
 }
 #dynamic-settings-floaty #dynamic-fullscreen-toggle[aria-pressed="true"] {
@@ -623,6 +614,7 @@
     border-color: rgb(255 255 255 / 45%);
 }
 #dynamic-settings-floaty .dynamic-graph-toolbar {
+    --dynamic-toolbar-control-size: 32px;
     justify-content: flex-start;
     position: sticky;
     top: 0;
@@ -639,11 +631,6 @@
 #dynamic-settings-floaty .dynamic-graph-toolbar > .dynamic-setting-picker {
     flex: 1 1 240px;
     max-width: 360px;
-}
-#dynamic-settings-floaty .dynamic-graph-toolbar #dynamic-add-line {
-    flex: 0 0 auto;
-    padding-inline: 18px;
-    font-weight: 600;
 }
 #dynamic-settings-floaty .dynamic-graph-toolbar #dynamic-add-line:not(:disabled) {
     border-color: rgb(255 255 255 / 42%);
@@ -706,18 +693,8 @@
     gap: 4px;
 }
 #dynamic-settings-floaty .dynamic-point-inspector input {
-    box-sizing: border-box;
     width: 90px;
-    height: 30px;
-    padding: 4px 6px;
-    border: 1px solid rgb(255 255 255 / 20%);
-    border-radius: 4px;
-    background: rgb(0 0 0 / 30%);
-    color: white;
-    font: 500 var(--dynamic-control-font-size) "Rubik", "IBM Plex Sans", sans-serif;
-}
-#dynamic-settings-floaty .dynamic-point-inspector input:disabled {
-    opacity: 0.4;
+    padding-inline: 6px;
 }
 #dynamic-settings-floaty #dynamic-point-choice {
     width: 200px;
@@ -728,45 +705,42 @@
     max-width: 40vw;
 }
 #dynamic-settings-floaty #dynamic-apply-text {
-    flex: 0 0 auto;
-    padding: 4px 8px;
-    border: 1px solid rgb(255 255 255 / 20%);
-    border-radius: 4px;
-    background: rgb(0 0 0 / 30%);
-    color: white;
-    font: inherit;
+    padding-inline: 8px;
     cursor: pointer;
 }
 #dynamic-settings-floaty #dynamic-apply-text:disabled {
-    opacity: 0.4;
     cursor: not-allowed;
 }
 #dynamic-settings-floaty #dynamic-apply-text:not(:disabled):is(:hover, :focus-visible) {
     border-color: rgb(255 255 255 / 55%);
     background: rgb(255 255 255 / 10%);
 }
-@media (max-width: 700px), (pointer: coarse) and (max-width: 1100px) {
-    #dynamic-settings-floaty #dynamic-point-text {
-        height: 36px;
-    }
-    #dynamic-settings-floaty #dynamic-apply-text {
-        min-height: 36px;
-    }
-}
 /* Unified graph toolbar controls, matching #dynamic-variable-compact (side and top borders thin, thicker bottom). */
 #dynamic-settings-floaty .dynamic-graph-toolbar > button,
 #dynamic-settings-floaty .dynamic-graph-toolbar :is(#dynamic-add-setting, #dynamic-interpolation, #dynamic-point-choice),
 #dynamic-settings-floaty .dynamic-graph-toolbar .dynamic-point-inspector :is(input, button) {
     box-sizing: border-box;
+    height: var(--dynamic-toolbar-control-size);
+    min-height: var(--dynamic-toolbar-control-size);
+    /* Center content on the face of the control, above the bottom bevel. */
+    padding-block: 0;
     border: 2px solid rgb(255 255 255 / 10%);
     border-bottom-width: 4px;
     border-radius: 4px;
     background-color: var(--settings-input-main-bg-color);
     color: white;
-    font: 500 var(--dynamic-control-font-size) "Rubik", "IBM Plex Sans", sans-serif;
+    font: 500 var(--dynamic-control-font-size)/1.25 "Rubik", "IBM Plex Sans", sans-serif;
+}
+#dynamic-settings-floaty .dynamic-graph-toolbar > button,
+#dynamic-settings-floaty #dynamic-apply-text {
+    appearance: none;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
 }
 #dynamic-settings-floaty .dynamic-graph-toolbar :is(#dynamic-add-setting, #dynamic-interpolation) {
-    min-height: 30px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -931,8 +905,20 @@
         min-height: 0;
     }
     #dynamic-settings-floaty .floaty-header.has-variable-control .floaty-close-btn {
-        width: 36px;
-        height: 36px;
+        box-sizing: border-box !important;
+        flex: 0 0 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        max-width: 36px !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        max-height: 36px !important;
+        aspect-ratio: 1 / 1;
+        padding: 0 !important;
+    }
+    #dynamic-settings-floaty .floaty-header.has-variable-control .floaty-close-btn .app-emoji-icon {
+        width: 20px;
+        height: 20px;
     }
     #dynamic-settings-floaty .dynamic-settings-body {
         flex: 1 1 auto;
@@ -989,21 +975,12 @@
         font-size: 13px;
         padding-right: 5px;
     }
-    #dynamic-settings-floaty .dynamic-graph-toolbar #dynamic-add-line {
-        padding: 4px 16px;
-        font-size: var(--dynamic-control-font-size);
-        min-height: 36px;
-    }
     #dynamic-settings-floaty .dynamic-settings-toolbar {
         padding: 6px 8px;
         gap: 8px;
     }
-    #dynamic-settings-floaty .dynamic-settings-toolbar > button,
-    #dynamic-settings-floaty .dynamic-settings-toolbar select {
-        min-height: 36px;
-        height: 36px;
-    }
     #dynamic-settings-floaty .dynamic-graph-toolbar {
+        --dynamic-toolbar-control-size: 36px;
         flex-wrap: nowrap;
         overflow-x: auto;
         overflow-y: hidden;
@@ -1024,13 +1001,6 @@
             scrollbar-width: auto;
             scrollbar-color: auto;
         }
-    }
-    #dynamic-settings-floaty .dynamic-graph-toolbar > button {
-        flex: 0 0 auto;
-        min-width: 36px;
-        padding: 4px 6px;
-        white-space: nowrap;
-        padding: 0 12px;
     }
     #dynamic-settings-floaty .dynamic-lines-list {
         flex-wrap: nowrap;
@@ -1073,10 +1043,7 @@
         min-width: 0;
     }
     #dynamic-settings-floaty .dynamic-point-inspector input {
-        width: 90px;
         min-width: 0;
-        height: 36px;
-        font-size: var(--dynamic-control-font-size);
     }
     #dynamic-settings-floaty .dynamic-settings-toolbar > .dynamic-axis-control {
         flex: 0 0 165px;
@@ -1088,11 +1055,6 @@
         min-height: 36px;
         padding: 8px 16px;
         font-size: var(--dynamic-control-font-size);
-    }
-    #dynamic-settings-floaty .dynamic-settings-toolbar > .dynamic-graph-icon-button {
-        width: 36px;
-        min-width: 36px;
-        height: 36px;
     }
 }
 @media (max-width: 700px) and (max-height: 500px) and (orientation: landscape), (pointer: coarse) and (max-width: 1100px) and (max-height: 500px) and (orientation: landscape) {

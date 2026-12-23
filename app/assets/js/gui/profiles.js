@@ -234,10 +234,12 @@ function addProfileTabItem(tabsElem, profileName, isDefault) {
 
     if(!isDefault) {
         const removalButton = document.createElement('div');
-              removalButton.innerHTML = '<img class="app-emoji-icon" src="assets/images/icons/cross.svg" alt="" aria-hidden="true">';
-              removalButton.classList.add('profile-removal-button');
-              removalButton.classList.add('no-select');
-              removalButton.title = 'Remove profile';
+        removalButton.classList.add('profile-removal-button', 'no-select');
+        removalButton.title = 'Remove profile';
+        removalButton.innerHTML = `
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M3.5 3.5l9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>`;
 
         removalButton.onclick = event => {
             event.stopPropagation();

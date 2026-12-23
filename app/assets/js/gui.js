@@ -65,6 +65,30 @@ function setupSettingsHeaderBackground() {
     new ResizeObserver(updateHeight).observe(settingsHeader);
 }
 
+function setupMobileHeader() {
+    const mobileViewport = window.matchMedia('(max-width: 700px)');
+    const compactClass = 'mobile-header-compact';
+
+    function syncMobileHeader() {
+        const y = window.scrollY;
+
+        if(!mobileViewport.matches || y <= 16) {
+            document.body.classList.remove(compactClass);
+            return;
+        }
+
+        // Separate thresholds keep the header's own height change from flipping its state.
+        if(y > 40 && document.documentElement.scrollHeight - window.innerHeight > 70) {
+            document.body.classList.add(compactClass);
+        }
+    }
+
+    window.addEventListener('scroll', syncMobileHeader, { passive: true });
+    window.addEventListener('pageshow', syncMobileHeader);
+    mobileViewport.addEventListener('change', syncMobileHeader);
+    syncMobileHeader();
+}
+
 function initializeWebhookTemplateEditor() {
     const textarea = webhookMessageTemplateInput;
     const highlight = webhookTemplateHighlightElem;
@@ -423,22 +447,7 @@ export async function initGUI() {
     initializePersonalityLoader();
     initializeDropdowns();
 
-    let compactHeaderLockedUntil = 0;
-    const syncMobileHeader = () => {
-        if(performance.now() < compactHeaderLockedUntil) return;
-        const y = window.scrollY || document.documentElement.scrollTop || 0;
-        const isCompact = document.body.classList.contains('mobile-header-compact');
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        if(!isCompact && y > 40 && scrollable > 70) {
-            document.body.classList.add('mobile-header-compact');
-            compactHeaderLockedUntil = performance.now() + 260;
-        } else if(isCompact && y <= 4) {
-            document.body.classList.remove('mobile-header-compact');
-            compactHeaderLockedUntil = performance.now() + 260;
-        }
-    };
-    window.addEventListener('scroll', syncMobileHeader, { passive: true });
-    syncMobileHeader();
+    setupMobileHeader();
 
     monitorInstances();
     monitorInstanceTabs();

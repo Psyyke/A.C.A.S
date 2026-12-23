@@ -1482,7 +1482,8 @@
         "openingBookSaveFailed": "Cartea de deschideri nu a putut fi salvată în stocare.",
         "ttsVoiceNotFound": "Vocea TTS nu a fost găsită!",
         "webSpeechUnsupported": "Acest browser nu acceptă Web Speech API!",
-        "engineTextFileHint": "Lipește conținutul, nu calea. Lasă gol pentru valorile implicite. Modificările repornesc motorul."
+        "engineTextFileHint": "Lipește conținutul, nu calea. Lasă gol pentru valorile implicite. Modificările repornesc motorul.",
+        "noOpeningDetected": "Nicio deschidere detectată"
     },
     "contributors": [
         "Inteligență Artificială"

@@ -212,6 +212,10 @@
 	}
 
 	function updateTextContent() {
+		const noOpeningText = TRANS_OBJ?.noOpeningDetected ?? 'No opening detected';
+		document.querySelectorAll('.instance-opening-container > span').forEach(el => {
+			el.dataset.emptyText = noOpeningText;
+		});
 		Object.keys(domTranslations).forEach(query => {
 			const elemArr = [...document.querySelectorAll(query)];
 

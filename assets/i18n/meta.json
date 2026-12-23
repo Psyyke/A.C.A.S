@@ -1,46 +1,176 @@
 {
     "availableLanguages": [
-        ["us", "English"],
-        ["cn", "中文"],
-        ["in", "हिन्दी"],
-        ["es", "Español"],
-        ["arab", "العربية"],
-        ["fr", "Français"],
-        ["bd", "বাংলা"],
-        ["pt", "Português"],
-        ["id", "Bahasa Indonesia"],
-        ["ru", "Русский"],
-        ["de", "Deutsch"],
-        ["jp", "日本語"],
-        ["vn", "Tiếng Việt"],
-        ["tr", "Türkçe"],
-        ["ph", "Filipino"],
-        ["ta", "தமிழ்", "in"],
-        ["ir", "فارسی"],
-        ["kr", "한국어"],
-        ["th", "ไทย"],
-        ["it", "Italiano"],
-        ["pl", "Polski"],
-        ["ua", "Українська"],
-        ["uz", "O‘zbekcha"],
-        ["nl", "Nederlands"],
-        ["ro", "Română"],
-        ["kz", "Қазақша"],
-        ["lk", "සිංහල"],
-        ["gr", "Ελληνικά"],
-        ["se", "Svenska"],
-        ["cz", "Čeština"],
-        ["hu", "Magyar"],
-        ["il", "עברית"],
-        ["az", "Azərbaycan dili"],
-        ["rs", "Српски"],
-        ["bg", "Български"],
-        ["sk", "Slovenčina"],
-        ["hr", "Hrvatski"],
-        ["fi", "Suomi"],
-        ["ge", "ქართული"],
-        ["am", "Հայերեն"],
-        ["mn", "Монгол"],
-        ["ee", "Eesti"]
-    ]
+        [
+            "us",
+            "English"
+        ],
+        [
+            "cn",
+            "中文"
+        ],
+        [
+            "in",
+            "हिन्दी"
+        ],
+        [
+            "es",
+            "Español"
+        ],
+        [
+            "arab",
+            "العربية"
+        ],
+        [
+            "fr",
+            "Français"
+        ],
+        [
+            "bd",
+            "বাংলা"
+        ],
+        [
+            "pt",
+            "Português"
+        ],
+        [
+            "id",
+            "Bahasa Indonesia"
+        ],
+        [
+            "ru",
+            "Русский"
+        ],
+        [
+            "de",
+            "Deutsch"
+        ],
+        [
+            "jp",
+            "日本語"
+        ],
+        [
+            "vn",
+            "Tiếng Việt"
+        ],
+        [
+            "tr",
+            "Türkçe"
+        ],
+        [
+            "ph",
+            "Filipino"
+        ],
+        [
+            "ta",
+            "தமிழ்",
+            "in"
+        ],
+        [
+            "ir",
+            "فارسی"
+        ],
+        [
+            "kr",
+            "한국어"
+        ],
+        [
+            "th",
+            "ไทย"
+        ],
+        [
+            "it",
+            "Italiano"
+        ],
+        [
+            "pl",
+            "Polski"
+        ],
+        [
+            "ua",
+            "Українська"
+        ],
+        [
+            "uz",
+            "O‘zbekcha"
+        ],
+        [
+            "nl",
+            "Nederlands"
+        ],
+        [
+            "ro",
+            "Română"
+        ],
+        [
+            "kz",
+            "Қазақша"
+        ],
+        [
+            "lk",
+            "සිංහල"
+        ],
+        [
+            "gr",
+            "Ελληνικά"
+        ],
+        [
+            "se",
+            "Svenska"
+        ],
+        [
+            "cz",
+            "Čeština"
+        ],
+        [
+            "hu",
+            "Magyar"
+        ],
+        [
+            "il",
+            "עברית"
+        ],
+        [
+            "az",
+            "Azərbaycan dili"
+        ],
+        [
+            "rs",
+            "Српски"
+        ],
+        [
+            "bg",
+            "Български"
+        ],
+        [
+            "sk",
+            "Slovenčina"
+        ],
+        [
+            "hr",
+            "Hrvatski"
+        ],
+        [
+            "fi",
+            "Suomi"
+        ],
+        [
+            "ge",
+            "ქართული"
+        ],
+        [
+            "am",
+            "Հայերեն"
+        ],
+        [
+            "mn",
+            "Монгол"
+        ],
+        [
+            "ee",
+            "Eesti"
+        ]
+    ],
+    "translations": {
+        "noOpeningDetected": "No opening detected"
+    }
 }

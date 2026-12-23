@@ -1476,7 +1476,8 @@
         "openingBookSaveFailed": "Hindi na-save sa storage ang opening book.",
         "ttsVoiceNotFound": "Hindi makita ang TTS voice!",
         "webSpeechUnsupported": "Hindi suportado ng browser na ito ang Web Speech API!",
-        "engineTextFileHint": "I-paste ang nilalaman, hindi ang path. Iwanang blangko para sa mga default. Ire-restart ng mga pagbabago ang engine."
+        "engineTextFileHint": "I-paste ang nilalaman, hindi ang path. Iwanang blangko para sa mga default. Ire-restart ng mga pagbabago ang engine.",
+        "noOpeningDetected": "Walang natukoy na opening"
     },
     "contributors": [
         "Artipisyal na Intelihensiya"

@@ -1483,7 +1483,8 @@
         "openingBookSaveFailed": "Knihu otvorení sa nepodarilo uložiť do úložiska.",
         "ttsVoiceNotFound": "Hlas TTS sa nenašiel!",
         "webSpeechUnsupported": "Tento prehliadač nepodporuje Web Speech API!",
-        "engineTextFileHint": "Vložte obsah, nie cestu k súboru. Pre predvolené hodnoty nechajte prázdne. Zmeny reštartujú engine."
+        "engineTextFileHint": "Vložte obsah, nie cestu k súboru. Pre predvolené hodnoty nechajte prázdne. Zmeny reštartujú engine.",
+        "noOpeningDetected": "Žiadne otvorenie nebolo rozpoznané"
     },
     "contributors": [
         "Umelá inteligencia"

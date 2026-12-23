@@ -4,6 +4,9 @@
 }
 .dynamic-setting-copy {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     flex: 1 1 0 !important;
     min-width: 0 !important;
     min-height: var(--dynamic-setting-shortcut-size);
@@ -34,6 +37,7 @@
 }
 .dynamic-setting-copy > .dynamic-setting-title-row {
     position: static;
+    flex: 0 0 auto;
     min-height: 0;
     padding-right: 0;
 }

@@ -1476,7 +1476,8 @@
         "playingSilentAudio": "Riproduzione di una traccia audio silenziosa per stabilità!",
         "dependingOnNetworkSpeed": "Il motore potrebbe richiedere più tempo per caricarsi al primo utilizzo a seconda della tua rete. Se non è la prima volta e sembra bloccato o non si carica dopo un po’, prova a ricaricare la pagina.",
         "desInputSubtitle": "Impostazione aggiunta dinamicamente",
-        "engineTextFileHint": "Incolla il contenuto, non un percorso. Lascia vuoto per usare i valori predefiniti. Le modifiche riavviano il motore."
+        "engineTextFileHint": "Incolla il contenuto, non un percorso. Lascia vuoto per usare i valori predefiniti. Le modifiche riavviano il motore.",
+        "noOpeningDetected": "Nessuna apertura rilevata"
     },
     "contributors": [
         "Intelligenza Artificiale"

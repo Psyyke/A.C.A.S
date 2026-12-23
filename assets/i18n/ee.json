@@ -1476,7 +1476,8 @@
         "playingSilentAudio": "Mängitakse vaikset helirada stabiilsuse tagamiseks!",
         "dependingOnNetworkSpeed": "Sõltuvalt teie võrgu kiirusest võib mootori esmakordne laadimine võtta kauem aega. Kui see pole esimene kord ja tundub, et see on kinni jäänud või ei laadi mõne aja pärast, proovige lehte uuesti laadida.",
         "desInputSubtitle": "Dünaamiliselt lisatud seade",
-        "engineTextFileHint": "Kleebi sisu, mitte failitee. Vaikeväärtuste kasutamiseks jäta tühjaks. Muudatused taaskäivitavad mootori."
+        "engineTextFileHint": "Kleebi sisu, mitte failitee. Vaikeväärtuste kasutamiseks jäta tühjaks. Muudatused taaskäivitavad mootori.",
+        "noOpeningDetected": "Avangut ei tuvastatud"
     },
     "contributors": [
         "Tehisintellekt"

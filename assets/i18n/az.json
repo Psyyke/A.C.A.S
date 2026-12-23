@@ -1476,7 +1476,8 @@
         "serverOpen": "Serverə qoşuldu!",
         "serverClose": "Xarici mühərrik serverinə qoşulmaq mümkün olmadı!\n\nServerin quraşdırıldığını və işlədiyini yoxlayın. Yenidən qoşulmağa çalışırıq...",
         "websocketError": "WebSocket xətası:",
-        "engineTextFileHint": "Fayl yolunu deyil, məzmununu yapışdırın. Standart dəyərlər üçün boş saxlayın. Dəyişikliklər mühərriki yenidən başladır."
+        "engineTextFileHint": "Fayl yolunu deyil, məzmununu yapışdırın. Standart dəyərlər üçün boş saxlayın. Dəyişikliklər mühərriki yenidən başladır.",
+        "noOpeningDetected": "Debüt aşkarlanmadı"
     },
     "contributors": [
         "Süni İntellekt"
