@@ -76,7 +76,7 @@
 // @grant       GM_notification
 // @grant       unsafeWindow
 // @run-at      document-start
-// @version     2.6.1
+// @version     2.6.2
 // @namespace   HKR
 // @author      HKR
 // @license     GPL-3.0
