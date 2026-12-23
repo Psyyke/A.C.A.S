@@ -147,7 +147,7 @@
 				};
 			})();
 		</script>
-		<link rel="stylesheet" type="text/css" href="gui.css?v=mobile-eval-bar-2"/>
+		<link rel="stylesheet" type="text/css" href="gui.css?v=board-area-painting"/>
 		<link rel="stylesheet" href="./assets/css/dynamicSettings.css"/>
         <link rel="stylesheet" href="./assets/engines/pena-v2/pena.css?v=translucent-surface-4">
 		<meta name="description" content="Use A.C.A.S to analyze positions and review your moves while playing chess">
@@ -1778,6 +1778,17 @@
 		</div>
 
 		<div id="board-drawings"></div>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+			<defs>
+				<filter id="acas-drawing-outline" filterUnits="userSpaceOnUse" x="-10" y="-10" width="20" height="20">
+					<feMorphology in="SourceAlpha" operator="dilate" radius="0.02" result="expanded"/>
+					<feComposite in="expanded" in2="SourceAlpha" operator="out" result="edge"/>
+					<feFlood flood-color="#161c20" flood-opacity="0.65" result="ink"/>
+					<feComposite in="ink" in2="edge" operator="in" result="outline"/>
+					<feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+				</filter>
+			</defs>
+		</svg>
 		<div id="screen-board-status" class="hidden">
 			<span class="screen-board-dot"></span>
 			<span data-screen-board-active>Screenshare active</span>

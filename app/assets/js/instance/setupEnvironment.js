@@ -269,11 +269,22 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
         this.boardResizeObserver.observe(chessgroundElem);
         if(instanceButtonsElem) this.boardResizeObserver.observe(instanceButtonsElem);
 
-        this.chessground = window.ChessgroundX(chessgroundElem, { 
+        this.chessground = window.ChessgroundX(chessgroundElem, {
             disableContextMenu: true,
-            selectable: { enabled: false }, 
-            draggable: { enabled: false }, 
-            drawable: { enabled: false, eraseOnClick: false }, 
+            selectable: { enabled: false },
+            draggable: { enabled: false },
+            movable: { free: false, color: undefined },
+            premovable: { enabled: false },
+            drawable: {
+                enabled: true,
+                eraseOnClick: true,
+                paintAreas: this.domain !== LOCAL_PLAY_DOMAIN,
+                repeatBrush: 'danger',
+                brushes: {
+                    green: { key: 'acas-theme', color: 'var(--acas-drawing-color, #7daeb9)', opacity: 1, lineWidth: 9 },
+                    danger: { key: 'acas-danger', color: '#e64b4b', opacity: 1, lineWidth: 9 }
+                }
+            },
             animation: { enabled: false },
             dimensions: boardDimensions, 
             orientation,

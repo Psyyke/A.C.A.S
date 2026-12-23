@@ -70,6 +70,9 @@ const startDragOrDraw = (s) => e => {
         if (s.drawable.enabled)
             draw.start(s, e);
     }
+    else if (s.drawable.enabled && s.drawable.paintAreas && e.button === 0) {
+        draw.start(s, e, true);
+    }
     else if (!s.viewOnly) {
         drag.start(s, e);
     }

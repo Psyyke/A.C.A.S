@@ -68,6 +68,8 @@ export interface Config {
         visible?: boolean;
         defaultSnapToValidMove?: boolean;
         eraseOnClick?: boolean;
+        paintAreas?: boolean;
+        repeatBrush?: string;
         shapes?: DrawShape[];
         autoShapes?: DrawShape[];
         brushes?: DrawBrushes;

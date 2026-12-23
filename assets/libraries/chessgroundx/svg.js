@@ -6,7 +6,7 @@ export function createElement(tagName) {
 export function renderSvg(state, svg, customSvg) {
     const d = state.drawable, curD = d.current, cur = curD && curD.mouseSq ? curD : undefined, arrowDests = new Map(), bounds = state.dom.bounds(), nonPieceAutoShapes = d.autoShapes.filter(autoShape => !autoShape.piece);
     for (const s of d.shapes.concat(nonPieceAutoShapes).concat(cur ? [cur] : [])) {
-        if (s.dest)
+        if (s.dest && !s.area)
             arrowDests.set(s.dest, (arrowDests.get(s.dest) || 0) + 1);
     }
     const shapes = d.shapes.concat(nonPieceAutoShapes).map((s) => {
@@ -30,11 +30,11 @@ export function renderSvg(state, svg, customSvg) {
       -- DOM hierarchy --
       <svg class="cg-shapes">      (<= svg)
         <defs>
-          ...(for brushes)...
+           ...(for brushes)...
         </defs>
-        <g>
-          ...(for arrows and circles)...
-        </g>
+         <g class="cg-areas">...</g>
+         <g class="cg-circles">...</g>
+         <g class="cg-arrows">...</g>
       </svg>
       <svg class="cg-custom-svgs"> (<= customSvg)
         <g>
@@ -43,18 +43,21 @@ export function renderSvg(state, svg, customSvg) {
       </svg>
     */
     const defsEl = svg.querySelector('defs');
-    const shapesEl = svg.querySelector('g');
     const customSvgsEl = customSvg.querySelector('g');
+    const render = shape => renderShape(state, shape, d.brushes, arrowDests, bounds);
     syncDefs(d, shapes, defsEl);
-    syncShapes(shapes.filter(s => !s.shape.customSvg), shapesEl, shape => renderShape(state, shape, d.brushes, arrowDests, bounds));
-    syncShapes(shapes.filter(s => s.shape.customSvg), customSvgsEl, shape => renderShape(state, shape, d.brushes, arrowDests, bounds));
+    const standardShapes = shapes.filter(s => !s.shape.customSvg);
+    syncShapes(standardShapes.filter(s => s.shape.area), svg.querySelector('.cg-areas'), render);
+    syncShapes(standardShapes.filter(s => !s.shape.area && !s.shape.dest), svg.querySelector('.cg-circles'), render);
+    syncShapes(standardShapes.filter(s => !s.shape.area && s.shape.dest), svg.querySelector('.cg-arrows'), render);
+    syncShapes(shapes.filter(s => s.shape.customSvg), customSvgsEl, render);
 }
 // append only. Don't try to update/remove.
 function syncDefs(d, shapes, defsEl) {
     const brushes = new Map();
     let brush;
     for (const s of shapes) {
-        if (s.shape.dest) {
+        if (s.shape.dest && !s.shape.area) {
             brush = d.brushes[s.shape.brush];
             if (s.shape.modifiers)
                 brush = makeCustomBrush(brush, s.shape.modifiers);
@@ -72,7 +75,7 @@ function syncDefs(d, shapes, defsEl) {
             defsEl.appendChild(renderMarker(brush));
     }
 }
-function shapeHash({ orig, dest, brush, piece, modifiers, customSvg }, arrowDests, current, bounds) {
+function shapeHash({ orig, dest, brush, area, piece, modifiers, customSvg }, arrowDests, current, bounds) {
     return [
         bounds.width,
         bounds.height,
@@ -80,7 +83,8 @@ function shapeHash({ orig, dest, brush, piece, modifiers, customSvg }, arrowDest
         orig,
         dest,
         brush,
-        dest && (arrowDests.get(dest) || 0) > 1,
+        area && 'area',
+        !area && dest && (arrowDests.get(dest) || 0) > 1,
         piece && pieceHash(piece),
         modifiers && modifiersHash(modifiers),
         customSvg && customSvgHash(customSvg),
@@ -108,6 +112,10 @@ function renderShape(state, { shape, current, hash }, brushes, arrowDests, bound
     if (shape.customSvg) {
         el = renderCustomSvg(shape.customSvg, orig, bounds, state.dimensions);
     }
+    else if (shape.area) {
+        const dest = orient(key2pos(shape.dest ?? shape.orig), state.orientation, state.dimensions);
+        el = renderArea(brushes[shape.brush], orig, dest, current, bounds, state.dimensions);
+    }
     else {
         if (shape.dest) {
             let brush = brushes[shape.brush];
@@ -130,6 +138,23 @@ function renderCustomSvg(customSvg, pos, bounds, bd) {
     g.appendChild(svg);
     svg.innerHTML = customSvg;
     return g;
+}
+function renderArea(brush, orig, dest, current, bounds, bd) {
+    const [x1, y1] = pos2user(orig, bounds, bd), [x2, y2] = pos2user(dest, bounds, bd);
+    const [squareWidth, squareHeight] = squareScale(bounds, bd);
+    const inset = Math.min(squareWidth, squareHeight) * 0.06;
+    return setAttributes(createElement('rect'), {
+        class: 'cg-painted-area',
+        x: Math.min(x1, x2) - squareWidth / 2 + inset,
+        y: Math.min(y1, y2) - squareHeight / 2 + inset,
+        width: Math.abs(x2 - x1) + squareWidth - 2 * inset,
+        height: Math.abs(y2 - y1) + squareHeight - 2 * inset,
+        rx: 0.12,
+        fill: brush.color,
+        'fill-opacity': current ? 0.28 : 0.38,
+        stroke: brush.color,
+        'stroke-width': 0.045,
+    });
 }
 function renderCircle(brush, pos, current, bounds, bd) {
     const o = pos2user(pos, bounds, bd), widths = circleWidth(), radius = (bounds.width + bounds.height) / (4 * Math.max(bounds.width, bounds.height));
@@ -203,9 +228,12 @@ function opacity(brush, current) {
 function arrowMargin(shorten) {
     return (shorten ? 20 : 10) / 64;
 }
+function squareScale(bounds, bd) {
+    return [Math.min(1, bounds.width / bounds.height) * Math.max(1, bd.height / bd.width),
+        Math.min(1, bounds.height / bounds.width) * Math.max(1, bd.width / bd.height)];
+}
 function pos2user(pos, bounds, bd) {
-    const xScale = Math.min(1, bounds.width / bounds.height) * Math.max(1, bd.height / bd.width);
-    const yScale = Math.min(1, bounds.height / bounds.width) * Math.max(1, bd.width / bd.height);
+    const [xScale, yScale] = squareScale(bounds, bd);
     return [(pos[0] - (bd.width - 1) / 2) * xScale, ((bd.height - 1) / 2 - pos[1]) * yScale];
 }
 //# sourceMappingURL=svg.js.map

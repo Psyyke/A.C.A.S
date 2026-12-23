@@ -134,7 +134,7 @@ export function renderWrap(element, s) {
     //     cg-board
     //     svg.cg-shapes
     //       defs
-    //       g
+    //       g.cg-areas, g.cg-circles, g.cg-arrows
     //     svg.cg-custom-svgs
     //       g
     //     cg-auto-pieces
@@ -179,7 +179,8 @@ export function renderWrap(element, s) {
             preserveAspectRatio: 'xMidYMid slice',
         });
         svg.appendChild(createSVG('defs'));
-        svg.appendChild(createSVG('g'));
+        for (const layer of ['areas', 'circles', 'arrows'])
+            svg.appendChild(setAttributes(createSVG('g'), { class: 'cg-' + layer }));
         customSvg = setAttributes(createSVG('svg'), {
             class: 'cg-custom-svgs',
             viewBox: `${-(width - 1) / 2} ${-(height - 1) / 2} ${width} ${height}`,

@@ -642,6 +642,14 @@ cg-container {
 	background-color: rgb(0 0 0 / 26%);
 	padding: 10px 20px 20px 20px;
 }
+.chessboard-components > .chessground-x > cg-container > .cg-shapes {
+    --acas-drawing-color: color-mix(in srgb, var(--background-texture-base, #5f8895) 55%, white);
+    opacity: 0.95;
+}
+.chessboard-components > .chessground-x > cg-container > .cg-shapes > g > :is(line, circle, .cg-painted-area) {
+    /* Outline each mark separately so crossing strokes don't merge. */
+    filter: url(#acas-drawing-outline);
+}
 #future-move-count { flex: 0 0 auto; }
 #future-move-count input { width: 60px; }
 .future-line-board.cg-wrap {
@@ -787,7 +795,7 @@ cg-container {
 .instance-opening-container > span:empty::before {
     content: attr(data-empty-text);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 500;
     opacity: 0.42;
 }
 .acas-instance:not(.learning-mode):not(.has-feedback) .instance-opening-container:has(+ .instance-feedback-container:empty) {
@@ -2109,6 +2117,7 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 #see-supported-sites-btn, #screen-board-btn, #local-play-btn {
 	width: fit-content;
 	height: fit-content;
+	margin: 0;
 	padding: 10px;
 	border-radius: 8px;
 	font-size: 16px;
@@ -2148,9 +2157,10 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	color: white;
 }
 #see-supported-sites-btn:active, #screen-board-btn:active:not(:disabled), #local-play-btn:active:not(:disabled):not([aria-disabled="true"]) {
+	/* Move down by exactly the amount removed from the bottom border. */
 	border-bottom-width: 2px !important;
-	margin-bottom: 3px;
-	transform: translateY(3px) !important;
+	margin-top: 3px;
+	transform: none !important;
 }
 #screen-board-status {
 	position: fixed;
