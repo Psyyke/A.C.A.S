@@ -608,202 +608,57 @@ One web GUI can open separate engine and Pena connections. The server announces
 the first connection and the final disconnect, and only counts engine or board
 connections toward the multiple-GUI warning.
 
-Open **AI** beside the server status in the Electron window and press **Download Pena**. The web
-GUI has the same button. The server then does everything by itself:
+Open **AI** beside the server status in the Electron window and press **Download Pena** (the web
+GUI has the same button). The server handles setup automatically:
 
-* Picks a pinned official [llama.cpp](https://github.com/ggml-org/llama.cpp/releases)
-  build (`b12633`). Windows NVIDIA gets CUDA 13.5 (driver 580+) or CUDA 12.4
-  (driver 551+), AMD and Intel get Vulkan, Apple Silicon gets Metal, and
-  everything else gets the CPU build. Linux uses Vulkan on every vendor.
-* Downloads the runtime and the uncensored Inkling 2 Mini (8.67 GB) into this
-  computer's app user-data folder under `pena`, and runs it with no LoRA.
-  In local tests the published [Pena chess LoRA](https://huggingface.co/Hakorr/Pena)
-  misread piece geometry far more often than Inkling on its own, so it's
-  opt-in now. To use it, pick its matching plain base
-  (`Inkling-2-Mini-AD-IQ2_M.gguf` from AtomicChat/Inkling-2-Mini-GGUF) and the
-  LoRA in **Advanced**. Never pair the LoRA with the uncensored model, since
-  the adapter already carries the refusal-removal edit.
-  No developer files, Hugging Face account or manually selected
-  model paths are needed for the default.
-  Existing installs fetch only the changed files. Downloads resume after a
-  pause or a dropped connection, and every file is checked against its
-  pinned SHA-256 before use.
-* Unpacks the runtime, starts it and remembers to start Pena on the next launch.
-  Launching never downloads anything by itself.
+* Downloads a pinned official [llama.cpp](https://github.com/ggml-org/llama.cpp/releases)
+  build (`b12633`): CUDA 13.5/12.4 on Windows NVIDIA, Vulkan on AMD/Intel/Linux,
+  Metal on Apple Silicon, or CPU fallback.
+* Downloads the selected Qwen3 GGUF and its matching Pena `LoRA-v5` adapter into the
+  app user-data `pena` folder. Every file is verified by exact byte size and SHA-256,
+  and interrupted downloads resume automatically.
+* Unpacks the runtime, launches `llama-server` on `127.0.0.1` with a per-launch API key
+  and `--reasoning-budget 0` (non-thinking mode), and remembers auto-start for next launch.
 
-Errors show up as toasts in the app server and in the web GUI. The web GUI can
-only ask for this pinned setup or pause it, never choose files.
-**Stop** unloads the model, cancels inference and turns off the automatic start.
-Quit cleans up the owned native process; closing the window on macOS leaves the
-app running.
+**Stop** unloads the model, cancels inference, and disables auto-start. Quitting cleans up
+the owned process (closing the window on macOS keeps the server running).
 
-### Advanced
+### Models & Advanced
 
-**Advanced** lets you run your own **llama-server executable** and GGUF model,
-plus an optional GGUF LoRA trained for that exact base model. Custom files are
-used when both a runtime and a model are chosen. **Use Pena's download** clears
-them again. Context, GPU layers, threads and the backend choice apply to both.
-For Pena's download, the backend decides which build gets downloaded (pick
-**CPU only** if your GPU driver cannot run it).
+* **`qwen3-4b-2507` + LoRA v5 (Default, ~2.5 GB + 70 MB)**: Fast non-thinking default for 4-8 GB GPUs.
+* **`qwen3-8b` + LoRA v5 (~5.0 GB + 93 MB)**: Best depth and warmth for 8-14+ GB GPUs.
+* **`qwen3-14b` (~9.0 GB)**: High-VRAM dense fallback (14+ GB VRAM, no LoRA).
+* **Custom files**: In **Advanced**, pick any local `llama-server` executable, GGUF model,
+  and matching GGUF LoRA. **Use Pena's download** returns to managed defaults.
+* **Graphics memory**: Automatic by default. Defaults use 4,096 context tokens, 99 GPU layers,
+  `--flash-attn auto`, `--jinja`, `--offline`, `--no-webui`, and `--reasoning-budget 0`.
 
-**Model** picks what Pena's download runs. Inkling 2 Mini is the default.
-Gemma 4 12B (7.38 GB, the uncensored Q4_K_M from
-[TrevorJS](https://huggingface.co/TrevorJS/gemma-4-12B-it-uncensored-GGUF))
-is a dense model. Its comments come out shorter and plainer, but in our tests
-it explained tactics a little less accurately than Inkling, so Inkling stays
-the default. Thinking stays off for both,
-so neither spends time reasoning before it answers. Each pick downloads once
-and stays on disk, so switching back and forth is quick. Gemma isn't trimmed
-by the Graphics memory modes, so give it a card with about 10 GB or more,
-or lower GPU layers.
-
-**Graphics memory** is Automatic by default, so there's nothing to set up. Pena
-asks llama-server how much memory your graphics card has and picks a mode for
-Inkling. Cards with 14 GB or more run at full speed with no extra flags. 12, 10, 8
-and 6 GB cards keep part of Inkling in system RAM to leave room for ZONOS3,
-trading speed for lower VRAM use. The 8 GB mode keeps 20 of its 24 expert blocks in RAM to
-leave room for prompt-processing peaks. These are allocation presets, not hard
-VRAM limits: larger contexts, custom models/adapters or other GPU applications
-can still exhaust memory. If the size can't be read, Pena uses the 8 GB
-mode and says so. If llama-server still dies while loading, Pena tries again one
-mode smaller and remembers that until the app restarts. You can pick a mode by
-hand here too. Other models stay at full speed unless you pick one. The numbers
-behind each mode are in `PENA-12GB-PLAN.md`.
-
-For your own build, keep its required libraries beside the executable:
-
-* Windows/Linux NVIDIA: CUDA build plus compatible NVIDIA driver/runtime.
-* Windows/Linux AMD (or other supported GPUs): Vulkan build plus working Vulkan
-  drivers. Actual device/model support depends on that build.
-* macOS: Metal build on supported Apple hardware; select the actual executable,
-  not a `.app` bundle. Unix binaries need execute permission. Signing/quarantine
-  and library issues must be resolved by the user.
-* CPU: select a CPU-compatible executable and **CPU only** (zero GPU layers).
-
-With custom files, **Backend** labels the selected build; it cannot add
-CUDA/Vulkan/Metal support to an executable. **Automatic** infers a label only
-when its path contains a backend name. Defaults request 99 GPU layers, automatic flash
-attention, one inference slot and 8,192 context tokens. Lower context/GPU layers
-if memory is insufficient; threads zero uses the runtime default. Native builds
-supporting `--flash-attn auto`, `--jinja`, `--offline`, `--no-webui` and
-`--log-disable` and `--reasoning-budget` are required. A model's architecture, quantization, chat template
-and LoRA must all be supported by the selected build: “GGUF” alone does **not**
-guarantee compatibility. No cross-platform/model certification
-is implied.
-
-Only the trusted Electron main-frame UI can configure executable/model/adapter
-paths via IPC. The native HTTP server binds
-`127.0.0.1` on an OS-selected free port, with a private per-launch API key.
-Inherited `LLAMA_*` overrides are removed, offline mode is enabled and native
-stdout/stderr are discarded. The existing origin-validated WebSocket server
-proxies inference; browsers need no native HTTP/CORS access. Allowed origins
-are exactly `http://localhost` and `https://acaschess.com`. Origin checks
-are not authentication against programs already running on your computer.
-Older installed servers need rebuilding or updating before the app on
-`https://acaschess.com/app/` can connect. Local development still uses
-`http://localhost/A.C.A.S/app/`.
+Only the trusted Electron UI configures local paths via IPC. The origin-validated WebSocket
+server (`http://localhost` and `https://acaschess.com`) proxies inference to the web GUI.
 
 ### WebSocket AI protocol
 
-Connect to the existing Calculation Server WebSocket port (default 2800).
-Messages use a nonempty string `requestId` (maximum 128 characters):
+Connect to the Calculation Server WebSocket port (default `2800`) using a nonempty `requestId`:
 
 ```js
 {type: 'ai', action: 'status', requestId: 'status-1'}
-{type: 'ai', action: 'setup', requestId: 'setup-1'}        // download if needed, then start
-{type: 'ai', action: 'cancelSetup', requestId: 'setup-2'}  // pause a download
+{type: 'ai', action: 'setup', requestId: 'setup-1'}
+{type: 'ai', action: 'cancelSetup', requestId: 'setup-2'}
 {type: 'ai', action: 'promptInfo', requestId: 'count-1',
  messages: [{role: 'user', content: 'Hello'}],
  chat_template_kwargs: {enable_thinking: false}}
 {type: 'ai', action: 'generate', requestId: 'chat-1',
  options: {messages: [{role: 'user', content: 'Hello'}],
-           max_tokens: 256, temperature: 0.7,
+           max_tokens: 256, temperature: 0.25,
            chat_template_kwargs: {enable_thinking: false}}}
 {type: 'ai', action: 'cancel', requestId: 'chat-1'}
 ```
 
-Replies have `type: 'ai'`, the matching `requestId`, and:
+Replies emit `type: 'ai'` with matching `requestId` and `phase` (`status`, `promptInfo`,
+`chunk`, `complete`, or `error`). Output is capped at `min(8192, context)` tokens, one
+generation runs at a time, and disconnecting aborts active requests.
 
-* `phase: 'status'`: `state`/`status` (`ready`, `loading`, `offline`), `ready`,
-  `error`, `model`/`lora` basenames, `context`, `modelInfo` and `capabilities`.
-  `setup` adds `installed`, `busy`, `phase` (`checking`, `downloading`,
-  `verifying`, `unpacking`, `starting`, `idle`), `progress` (0 to 1),
-  `received`/`total` bytes, `downloadBytes` and the last setup `error`.
-  State changes are also pushed with `requestId: null`. Bounded GGUF metadata
-  inspection identifies architecture/Inkling identity even after renaming the
-  model (for example, `atomic-iq2-m.gguf`); `modelInfo.identitySource` distinguishes
-  metadata from a filename-only fallback hint. Backend/family detection is not
-  proof of runtime support or provenance, and never certifies LoRA compatibility.
-* `phase: 'promptInfo'`: `tokens`, `context`; uses native `/apply-template`
-  with `add_generation_prompt:true`, then `/tokenize` with `add_special:false`.
-  Pass the same messages/template kwargs **and top-level** `reasoning_effort`/
-  `reasoning_budget_tokens` as generation. Alternatively pass the identical
-  generation `options` object on `promptInfo`. These controls can change the
-  rendered prompt even when the messages/kwargs are unchanged. No prompt is returned.
-* `phase: 'chunk'`: `chunk` is unchanged parsed OpenAI SSE JSON, including
-  reasoning deltas, prompt progress, usage and timings when supplied. Consumers
-  must not display/speak `reasoning_content` as the visible answer.
-* `phase: 'complete'`: `text` (content deltas only), `finishReason`, optional
-  `usage`/`timings`; cancellation returns `cancelled:true`, empty `text`, and
-  `finishReason:'cancelled'`. Retain previously received chunks if desired.
-* `phase: 'error'`: `error` and `message` contain a human-readable reason.
-  Empty visible completions fail with `code:'NO_VISIBLE_ANSWER'`, preserving
-  `finishReason`, native `usage` and `timings` when supplied instead of returning
-  a misleading successful empty answer.
-
-Generation accepts text-only `system`/`user`/`assistant` messages, `max_tokens`
-(or `max_completion_tokens`), `temperature`, `top_p`, `top_k`, `min_p`,
-`repeat_penalty`, presence/frequency penalties, `seed`, `stop`,
-`chat_template_kwargs`, `reasoning_effort`, `reasoning_budget_tokens` and
-`return_progress`, `timings_per_token`, and `stream_options.include_usage`
-(default true). `stream`, `model`, `cache_prompt` are tolerated for client
-compatibility, but streaming is always on, the Electron-selected model is used,
-and prompt caching is off. Reasoning options are forwarded, not simulated;
-support depends on the build/template. No arbitrary extra options, file paths,
-URLs, tool calls, grammar files, or native launch configuration are accepted.
-Output is limited to min(8,192, context) tokens; payloads to 512 KiB, 256 messages
-and 450,000 content characters. One generation runs at a time. Cancel uses the
-original request ID and produces that request's terminal response; disconnect
-aborts all requests owned by that socket. Startup has a three-minute health
-timeout and at most three attempts for early native exits/port-bind races.
-
-Native reasoning defaults to a zero-token budget. For metadata-identified
-Inkling, a request for no thinking is normalized to its supported template
-control (`chat_template_kwargs.reasoning_effort:'none'`); the generic
-`enable_thinking:false`/top-level `reasoning_effort` override is removed for that
-family to keep the native template effort intact. Standard `inkling2` retains
-an explicit zero sampler budget. Only `inkling2_loop` receives 16 tokens of
-per-thinking-block headroom even when the client requests zero, matching the
-loop variant's no-thinking requirement. No messages/evidence are changed.
-`capabilities.noThinkingBudgetTokens` reports the effective zero/16 policy.
-The same normalization is applied to
-`promptInfo`, including its top-level messages/kwargs schema. Other models'
-reasoning parameters are forwarded unchanged.
-
-### AtomicChat loop-model validation
-
-AtomicChat's IQ2_M file uses `inkling2_loop`, not the standard `inkling2`
-architecture. A loop-compatible native build is required. Local Windows CUDA
-validation successfully loaded this architecture and returned a real greeting.
-The native sampler treats `-1` as unlimited and zero as immediately forcing a
-thinking-block end; it re-arms for later blocks. Zero is not silently unlimited,
-but repeated immediately closed blocks can consume the entire output budget.
-The loop-only 16-token headroom avoids that no-answer behavior.
-
-The unchanged Italian development-fixture PCF input had exactly 6,397 native
-prompt tokens at context 8,192. With client no-thinking/zero controls normalized
-to the loop policy and `max_tokens:512`, raw SSE returned 16 reasoning chunks
-(54 characters), then 467 visible chunks (1,198 characters), a final `stop`,
-and 490 generated tokens total. Native prefill took 5.97 seconds, generation
-8.21 seconds and the WebSocket request 14.19 seconds overall. This is a verified
-visible final completion, **not** a universal ten-second latency guarantee or
-a coaching-quality study. The fixture used a synthetic test-style search
-snapshot; no engine experiment, training change or evidence modification was
-performed. Any future LoRA must match the exact base and be verified separately.
-No machine-specific runtime is bundled into the app or installer.
-
-Focused native hosting tests (no runtime/model download):
-`node --test tests/server-native-ai.test.mjs`.
+Focused native hosting tests: `node --test tests/server-native-ai.test.mjs`.
 
 ## Developing / Building
 

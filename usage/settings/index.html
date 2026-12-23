@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Profiles, Timing, Dynamic Settings &amp; Funneling / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Set up A.C.A.S profiles, Floating Panel keep-alive, move timing, Future Moves, Dynamic Settings curves, and Funneling.">
+    <meta property="og:title" content="Profiles, Timing, Dynamic Settings &amp; Funneling / A.C.A.S">
+    <meta property="og:description" content="Set up A.C.A.S profiles, Floating Panel keep-alive, move timing, Future Moves, Dynamic Settings curves, and Funneling.">
+    <meta property="og:url" content="https://acaschess.com/usage/settings/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/usage/usage-settings.jpg">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1903">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Profiles, Timing, Dynamic Settings &amp; Funneling / A.C.A.S">
+    <meta name="twitter:description" content="Set up A.C.A.S profiles, Floating Panel keep-alive, move timing, Future Moves, Dynamic Settings curves, and Funneling.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/usage/usage-settings.jpg">
+    <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/usage/settings/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Profiles, Timing, Dynamic Settings & Funneling | A.C.A.S Usage Guide","description":"Configure A.C.A.S profiles, Floating Panel keep-alive, move suggestions, move delay, future moves, dynamic curves, funneling pools, and config backups.","mainEntityOfPage":"https://acaschess.com/usage/settings/","image":"https://acaschess.com/assets/images/main.png","author":{"@type":"Person","name":"Haka"},"about":{"@type":"SoftwareApplication","name":"A.C.A.S","applicationCategory":"GameApplication","operatingSystem":"Web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Usage Guide","item":"https://acaschess.com/usage/"},{"@type":"ListItem","position":3,"name":"Settings & Timing","item":"https://acaschess.com/usage/settings/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/" aria-current="page"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content">
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Usage Guide</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Settings & Timing</span>
+                    </nav>
+                    <h1>Profiles, Timing, Curves &amp; Funneling</h1>
+                    <nav class="usage-subnav" aria-label="Usage sections">
+                        <a href="../">Overview</a>
+                        <a href="../screenshare/">Screenshare</a>
+                        <a href="../calculation-server/">Local Server</a>
+                        <a href="../engines/">Engines & Books</a>
+                        <a href="../settings/" aria-current="page">Settings & Timing</a>
+                        <a href="../learning-and-pena/">Learning & Pena</a>
+                        <a href="../visuals-and-privacy/">Visuals & Privacy</a>
+                    </nav>
+                    <div class="guide-glance">
+                        <div class="guide-glance-item"><span class="guide-glance-label">Most important switch</span><span class="guide-glance-value">Floating Panel keeps the engine alive when you switch browser tabs</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Multi-engine setup</span><span class="guide-glance-value">Profiles let Stockfish and Maia 3 run side by side on the same board</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Adaptive control</span><span class="guide-glance-value">Dynamic Settings curves adjust Elo, timing, or hints automatically mid-game</span></div>
+                    </div>
+                </section>
+                <section id="usage-finder" class="usage-finder" data-search-index="../../assets/data/site-search-index.json" data-site-root="../../" data-current-page="usage/settings/">
+                    <button type="button" class="usage-finder-toggle" aria-expanded="false" aria-controls="usage-finder-panel"><i class="bi bi-search"></i><span>Find on this page</span><i class="bi bi-chevron-up usage-finder-chevron"></i></button>
+                    <div class="usage-finder-panel" id="usage-finder-panel">
+                        <input id="usage-finder-input" type="search" placeholder="Search this guide..." autocomplete="off" spellcheck="false" aria-label="Search this guide">
+                        <div class="usage-finder-list"></div>
+                        <p class="usage-finder-empty" hidden>Nothing here matches that. Try the <a href="../">Usage Guide overview</a> or <a href="../../troubleshoot/">Help</a>.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2 id="⚙️-settings-backups">Import, Export and Reset</h2>
+                    <p>The <a target="_blank" href="../../app?hl=controlPanel">buttons above the settings</a> let you save your setup or start over.</p>
+                    <ul>
+                        <li><strong>Export Settings</strong> saves a <code>config.json</code> with your global settings and profiles. Per-board settings, opening books and custom background images are not included.</li>
+                        <li><strong>Import Settings</strong> loads a saved config and reloads the GUI. It replaces your current config instead of merging, so export a backup first.</li>
+                        <li><strong>Reset Settings</strong> restores defaults after confirmation. It also removes added profiles, imported opening books and your custom background.</li>
+                    </ul>
+                    <p class="tip">Keep your config private if it contains a Discord webhook. Opening books and custom backgrounds don't transfer inside the JSON, so import those separately on another device.</p>
+                    <p>Just opening settings never changes anything. If you try to refresh or close the tab right in the middle of a save, your browser may ask you to wait a second.</p>
+
+                    <h2 id="⚙️-activity-log">Activity Log</h2>
+                    <p>Click the Activity Log button above the settings to open the Activity Log. Logging is off by default, so turn it on with its power button before reproducing an issue. It records engine messages, setting changes, warnings and errors.</p>
+                    <p>Use the filters and search to find entries, then the copy button to copy the visible results when reporting a bug. The latest 2000 entries are kept in this browser. Check them for private information before sharing.</p>
+
+                    <h2 id="⚙️-profiles">Profiles</h2>
+                    <p>A profile is a separate set of engine settings. Click the + next to the profile tabs to add one. For example, you can keep a Stockfish profile and a Maia profile to compare their suggestions.</p>
+                    <p class="tip">Selecting a profile only changes which settings you're editing. Every enabled profile keeps running! Turn off <a target="_blank" href="../../app?shl=engineEnabled">Enabled</a> in profiles you don't need, especially on a slow device.</p>
+                    <p>Global settings apply to all your boards. When instance selection is available, you can change settings for a single board instead. An instance is a board A.C.A.S has connected to. Some settings, like the Floating Panel, are shared by all profiles.</p>
+
+                    <h2 id="⚙️-floating-panel">Floating Panel</h2>
+                    <p>The <a target="_blank" href="../../app?shl=pip">Floating Panel</a> is a small Picture-in-Picture window that stays on top of other windows and shows key info about the current match. You can resize it smaller.</p>
+                    <p class="tip">Keep it open. It stops the browser from putting A.C.A.S to sleep when you're on another tab. If suggestions freeze when you switch tabs, this is why.</p>
+                    <p>With the panel closed, A.C.A.S plays a silent audio loop instead to stay active (you need to interact with the GUI once so the browser allows audio). You can also keep two browser windows side by side so A.C.A.S stays partly visible.</p>
+                    <h3>Latency and calculation time</h3>
+                    <ul>
+                        <li><strong>Connection delay (header <code>ms</code>):</strong> shown left of the chess site's domain. Measures the keep-alive hop between the userscript on the chess site and the GUI.</li>
+                        <li><strong>Calculation time (profile <code>ms</code>):</strong> shown next to <em>Depth</em> in each profile. Counts from the start of the search to the latest update or final move.</li>
+                    </ul>
+                    <p>Rough total time from a board change to an arrow appearing is connection delay + calculation time + return delay + any <em>move display delay</em> you set.</p>
+                    <h3>Floating Panel options</h3>
+                    <p>Click the settings button next to Floating Panel to find these:</p>
+                    <ul>
+                        <li><a target="_blank" href="../../app?shl=mediaKeepAlive">Background Audio</a> tries to keep the app awake while the panel is closed. Turn it off if you don't want the silent audio loop or its media controls showing up.</li>
+                        <li><a target="_blank" href="../../app?shl=pipBoard">Display Board</a> shows the board instead of just text, including in Learning Mode.</li>
+                        <li><a target="_blank" href="../../app?shl=pipSharedBoard">Share Board</a> combines move overlays from several profiles on one board. Enable Display Board and Share Board for every profile you want to combine. They must show the same position and orientation. Animated Learning Mode boards stay separate. Each profile keeps its own status, evaluation and feedback.</li>
+                        <li><a target="_blank" href="../../app?shl=pipEval">Display Evaluation</a> shows the evaluation bar and score in every panel mode, independent of Display Board.</li>
+                        <li><a target="_blank" href="../../app?shl=pipQuality">PiP Quality</a> changes the panel's picture resolution while the engine plays at the same strength. Lower it if the panel is slow or your tablet gets warm. The default is 70%.</li>
+                        <li><a target="_blank" href="../../app?shl=pipSan">SAN Move Notation</a> shows moves like Nf3 instead of g1f3. It also applies to Move TTS.</li>
+                    </ul>
+
+
+                    <h2 id="⚙️-move-suggestions">Move Suggestions and Only Top Moves</h2>
+                    <p><a target="_blank" href="../../app?shl=moveSuggestionAmount">Move Suggestions</a> sets how many candidate moves the engine tries to give. For example, 3 asks for up to three different moves to choose from. Some engines may give fewer, and more suggestions mean more work for the engine.</p>
+                    <p><a target="_blank" href="../../app?shl=onlyShowTopMoves">Only Top Moves</a> mainly changes <strong>when</strong> suggestions appear. When enabled, A.C.A.S waits until the search finishes instead of showing suggestions that keep changing. It doesn't reduce Move Suggestions to 1. Searches without a normal stopping limit can still show updates while thinking.</p>
+                    <p class="tip">For a single arrow, set Move Suggestions to 1. Setting it to 0 hides the suggestions but doesn't turn off the engine.</p>
+
+                    <h2 id="⚙️-move-timing">Move Delay and Max Movetime</h2>
+                    <p>These sound similar but do different things. Both use milliseconds, so <strong>1000ms is 1 second</strong>.</p>
+                    <ul>
+                        <li><a target="_blank" href="../../app?shl=moveDisplayDelay">Move Delay</a> holds back suggestions until at least this much time has passed since the calculation started. It doesn't give the engine more thinking time. If the search takes longer, you still wait for it.</li>
+                        <li><a target="_blank" href="../../app?shl=maxMovetime">Max Movetime</a> stops the search after roughly this much time. The engine can finish earlier if it reaches its depth or node limit. At 0, the search runs with no extra time limit.</li>
+                    </ul>
+                    <p>For example, with Max Movetime at 1000 and Move Delay at 3000, the engine can stop after about a second, but suggestions only appear after about three.</p>
+
+                    <p>Max Movetime can also follow the opponent's latest thinking time. See <a href="#⚙️-opponent-move-time">Opponent Move Time</a> under Dynamic Settings.</p>
+
+
+                    <h2 id="⚙️-move-detail">Move Detail and Filter Shown Pieces</h2>
+                    <p><a target="_blank" href="../../app?shl=hintDetail">Move Detail</a> lets you ask for less help. A.C.A.S can hide part of the move so you figure it out yourself.</p>
+                    <ul>
+                        <li><strong>Full move</strong> shows where the piece starts and where it goes.</li>
+                        <li><strong>Piece only</strong> shows which piece to consider, but not where to move it.</li>
+                        <li><strong>Destination only</strong> shows the target square, but not which piece goes there.</li>
+                        <li><strong>Captures only</strong> or <strong>Non-captures only</strong> hides suggestions of the other kind. You can combine these with piece-only or destination-only hints.</li>
+                    </ul>
+                    <p><strong>Filter Shown Pieces</strong> hides suggestions for certain piece types. It has separate lists for <a target="_blank" href="../../app?shl=suggestPawn">your pieces</a> and <a target="_blank" href="../../app?shl=suggestEnemyPawn">opponent pieces</a>. For example, you can hide queen moves and keep knight suggestions.</p>
+                    <p>Move Detail applies to your move hints. The Future Moves reply has its own enemy piece filters and can still show in full, so turn those off too if you don't want that information.</p>
+                    <p class="tip">These settings filter suggestions the engine already found. They don't make it find another move with an allowed piece, so if everything is filtered out you may see no hint. Moves On Demand uses full move detail outside Learning Mode.</p>
+
+                    <h2 id="⚙️-moves-on-demand">Moves On Demand</h2>
+                    <p><a target="_blank" href="../../app?shl=movesOnDemand">Moves On Demand</a> waits until you click or tap a piece on the chess site's board, then asks the engine for moves with that piece instead of suggesting moves for the whole board.</p>
+                    <p>It's useful when you want to choose the piece yourself. Refresh the chess site after changing it if it doesn't respond. With Ghost Script, it goes through the local server, so it works with <strong>Draw on screen</strong> and <strong>Read screen with server</strong>. Older servers don't hear the clicks, so update yours if nothing happens.</p>
+
+                    <h2 id="⚙️-future-moves">Future Moves</h2>
+                    <p><a target="_blank" href="../../app?shl=showFutureMoves">Future Moves</a> shows the line the engine expects <strong>after you play its suggestion</strong>: the reply, your next move and so on.</p>
+                    <p>The board only gets the reply and your next move, as faint dashed arrows the same size as the suggestion they belong to. Your moves use your arrow color and replies use the opponent color.</p>
+                    <p>The number next to the checkbox sets how deep the line goes, counting both sides. 1 is just the reply, 4 is reply, your move, reply, your move. Above 3 you also get a bar under the board with every suggestion and its eval. Click one to step through its line with the arrow buttons or your arrow keys, and the eval bar follows along. Hit the X or Escape to go back to the live board. When the game moves on, the bar starts over for the new position.</p>
+                    <p>While you step through a line, a small built-in Stockfish scores each position, so the eval changes as you go. If it would play something other than the line, its move shows up as a faint white arrow. It stops after 30 seconds per position, or as soon as you step, close the bar or the game moves on.</p>
+                    <p>Turn on <a target="_blank" href="../../app?shl=futureMovesOnHover">Only On Hover</a> to keep the board clean. The future moves then pop up when you hover the square the suggestion starts from. Leave it off on touchscreens so they stay visible.</p>
+                    <p>The reply goes through your enemy piece filters and still shows with piece or destination hints and filled squares. Your own later moves and the bar need full move detail and arrows, because they would give away a hidden suggestion. Some engines (like Maia) give short lines or none at all, so you might see fewer moves than you asked for. With Future Moves off you still get a ghost arrow when the suggested piece moves again, and turning it on never draws that one twice.</p>
+                    <p>The local server's engine settings have Future Moves and Only On Hover too, so you get the same arrows without the GUI. There's no bar there, and hover works with your real cursor over the game.</p>
+
+                    <h2 id="⚙️-turn-settings">Only Own Turn, Always My Turn and Reverse Side</h2>
+                    <p>These change which side the main engine calculates for. They're easy to mix up.</p>
+                    <ul>
+                        <li><a target="_blank" href="../../app?shl=onlyCalculateOwnTurn">Only Own Turn</a> skips suggestion searches while it's the opponent's turn. It doesn't turn off separate feedback analysis.</li>
+                        <li><a target="_blank" href="../../app?shl=alwaysMyTurn">Always My Turn</a> makes the engine treat the board as if you could move next, even while the opponent is thinking. Those suggestions are hypothetical because their real reply can change everything. Disable it to analyze the side whose turn it really is.</li>
+                        <li><a target="_blank" href="../../app?shl=reverseSide">Reverse Side</a> switches the profile's side to the opponent. With Always My Turn, you can look for their best moves instead of yours. It doesn't just rotate the board.</li>
+                    </ul>
+
+                    <h2 id="⚙️-dynamic-settings">Dynamic Settings</h2>
+                    <p>Dynamic Settings lets a setting change as the game goes on. Click the small curve button beside a supported setting to open its graph. It's optional, so use the normal setting if you want one value for the whole game.</p>
+
+                    <!-- Editable A.C.A.S-styled SVG Chart: Example Dynamic Settings Curves -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 322" role="img" aria-label="Graph comparing Step, Linear, and Smooth curves in A.C.A.S Dynamic Settings across moves 1 to 60">
+                            <rect x="0" y="0" width="760" height="322" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17.5" font-weight="800" fill="#213a43">How Dynamic Settings Curves Work (Example: Engine Elo vs. Move Number)</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="13" font-weight="600" fill="#5b747e">X axis tracks game state (moves, piece count, eval, or material). Y axis drives the chosen setting live.</text>
+
+                            <!-- Plot area: y=66 (2000 Elo) to y=254 (800 Elo), 62.67px per 400 Elo -->
+                            <line x1="76" y1="66" x2="710" y2="66" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="128.7" x2="710" y2="128.7" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="191.3" x2="710" y2="191.3" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="254" x2="710" y2="254" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="76" y1="66" x2="76" y2="254" stroke="#8da7ad" stroke-width="1.5"/>
+
+                            <text x="66" y="70" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">2000</text>
+                            <text x="66" y="132.7" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">1600</text>
+                            <text x="66" y="195.3" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">1200</text>
+                            <text x="66" y="258" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">800</text>
+
+                            <!-- Shared control points: (76,238), (288,199), (498,97), (710,74) -->
+                            <!-- Step curve (dashed slate) -->
+                            <polyline points="76,238 288,238 288,199 498,199 498,97 710,97 710,74" fill="none" stroke="#8da7ad" stroke-width="2.2" stroke-dasharray="6 4"/>
+                            <!-- Linear curve (solid teal) -->
+                            <polyline points="76,238 288,199 498,97 710,74" fill="none" stroke="#4d7785" stroke-width="2.6"/>
+                            <!-- Smooth monotone cubic Hermite curve (solid emerald) -->
+                            <path d="M 76 238 C 148 238, 214 225, 288 199 C 362 173, 424 123, 498 97 C 572 71, 638 74, 710 74" fill="none" stroke="#2c7a5b" stroke-width="3.4" stroke-linecap="round"/>
+
+                            <!-- Control nodes -->
+                            <circle cx="76" cy="238" r="5.2" fill="#2c7a5b" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="288" cy="199" r="5.2" fill="#2c7a5b" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="498" cy="97" r="5.2" fill="#2c7a5b" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="710" cy="74" r="5.2" fill="#2c7a5b" stroke="#ffffff" stroke-width="2"/>
+
+                            <!-- X-axis labels -->
+                            <text x="76" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Move 1</text>
+                            <text x="288" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Move 20</text>
+                            <text x="498" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Move 40</text>
+                            <text x="710" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Move 60</text>
+
+                            <!-- Legend -->
+                            <line x1="126" y1="304" x2="154" y2="304" stroke="#2c7a5b" stroke-width="3.4"/>
+                            <text x="162" y="308" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#213a43">Smooth</text>
+                            <line x1="246" y1="304" x2="274" y2="304" stroke="#4d7785" stroke-width="2.6"/>
+                            <text x="282" y="308" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#213a43">Linear</text>
+                            <line x1="358" y1="304" x2="386" y2="304" stroke="#8da7ad" stroke-width="2.2" stroke-dasharray="6 4"/>
+                            <text x="394" y="308" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#355059">Step (also used for toggles)</text>
+                        </svg>
+                        <figcaption>Three interpolation modes on the exact same control points: Step jumps cleanly at each threshold, Linear scales straight between points, and Smooth eases gradually.</figcaption>
+                    </figure>
+                    <p>The horizontal axis (X) is what you're watching and the vertical axis (Y) is the setting's value.</p>
+                    <ul>
+                        <li><strong>Piece Count</strong> counts all pieces and pawns from both sides, including kings. Ordinary chess starts at 32.</li>
+                        <li><strong>Move Number</strong> is the full move number. It goes up by one after both White and Black have played.</li>
+                        <li><strong>Evaluation</strong> is your advantage from the latest completed primary engine evaluation. Negative means you're losing, positive means you're winning and 0 is equal. It's in centipawns, so +100 means roughly the value of a one pawn advantage. That advantage can come from the position as well as material.</li>
+                        <li><a href="#⚙️-opponent-move-time"><strong>Opponent Move Time (ms)</strong></a> is how long the opponent's latest fully observed turn took. Use it to adapt a setting to their pace.</li>
+                        <li><a href="#⚙️-material-balance"><strong>Material Balance (cp)</strong></a> is your remaining material minus theirs, using fixed piece values. It updates from the board without waiting for the engine.</li>
+                    </ul>
+                    <p>Choose a variable and a setting, then click <strong>＋ Line</strong> for the profile you're editing. Drag the points, or select one and type its X and Y values. Click <strong>＋ Point</strong> to add more. Changes save as you edit.</p>
+                    <p>For example, choose Move Number and Engine Elo. Put one point at X 1, Y 1200 and another at X 40, Y 1800. With a Linear curve, the Elo gradually rises from 1200 to 1800 over those moves. After move 40 it goes back to your saved Elo unless you extend the line.</p>
+                    <ul>
+                        <li><strong>Step</strong> holds a value until the next point.</li>
+                        <li><strong>Linear</strong> changes evenly between points.</li>
+                        <li><strong>Smooth</strong> follows a curved transition between points.</li>
+                    </ul>
+                    <p>Checkboxes and dropdowns always use Step because they need a definite choice. For dropdowns, <strong>Saved default</strong> means use the value from the normal setting. Each setting has one curve per profile, so you can't use separate Piece Count and Move Number curves on it at once.</p>
+                    <p>A graph still follows the setting's normal rules. For example, an Engine Elo curve won't apply while Advanced Elo is enabled. If you graph Chess Engine itself, it goes back to your saved engine at the start of a new game.</p>
+                    <p class="tip">The normal input keeps showing your saved value even while a graph overrides it. Check the curve button's live value if the engine seems to use something else. Outside the line's range, or before its variable is available, the saved value is used. Remove the line to go back to a fixed setting.</p>
+
+                    <h3 id="⚙️-opponent-move-time">Opponent Move Time (ms)</h3>
+                    <p>This tracks how long it took between your move and your opponent's reply. Lag and board animations can make it slightly different from the site's actual clock, and it always follows the real player's turn even if you turn on Reverse Side.</p>
+                    <p>If you want <a target="_blank" href="../../app?shl=maxMovetime">Max Movetime</a> to match your opponent's pace, open its curve editor, pick Opponent Move Time, add a <strong>Linear</strong> line, and set the endpoints to <code>X 1, Y 1</code> and <code>X 100000, Y 100000</code>. Then if your opponent took 2400ms, Max Movetime becomes 2400ms (depth or node limits can still stop the search sooner). It updates after each full opponent turn and resets on a new game, using your normal saved value until there's a valid sample.</p>
+
+                    <h3 id="⚙️-material-balance">Material Balance vs. Evaluation</h3>
+                    <p>Both use <strong>centipawns (cp), where 100 cp is one pawn</strong>, but they answer different questions.</p>
+                    <ul>
+                        <li><strong>Material Balance:</strong> how much material you have compared with the opponent. It adds pawn 100, knight 320, bishop 330, rook 500 and queen 900, then subtracts their total from yours. Kings count as 0. Positive means extra material, negative means less and 0 means equal:
+                            <div class="acas-equation">
+                                <div class="acas-math-block" data-latex="\Delta M = \sum_{p \in \{\mathrm{P,N,B,R,Q}\}} v_p \left(n^{\mathrm{you}}_p - n^{\mathrm{opp}}_p\right)" data-fallback="Delta M = sum_p v_p * (n_you(p) - n_opp(p))" role="math" aria-label="Delta M equals the sum over pieces P, N, B, R, Q of v sub p times (n you sub p minus n opponent sub p)"></div>
+                                <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="\Delta M">&Delta;<i>M</i></span> is your material balance in centipawns, <span class="acas-math-inline" data-latex="v_p \in \{100, 320, 330, 500, 900\}"><i>v<sub>p</sub></i> &isin; {100, 320, 330, 500, 900}</span> is the fixed centipawn weight of piece type <span class="acas-math-inline" data-latex="p"><i>p</i></span>, and <span class="acas-math-inline" data-latex="n^{\mathrm{you}}_p, n^{\mathrm{opp}}_p"><i>n</i><sup>you</sup><sub><i>p</i></sub>, <i>n</i><sup>opp</sup><sub><i>p</i></sub></span> are the counts of piece <span class="acas-math-inline" data-latex="p"><i>p</i></span> remaining for you and your opponent.</p>
+                            </div>
+                        </li>
+                        <li><strong>Evaluation / Your Advantage:</strong> how good the engine thinks your position is. It considers threats, king safety and piece activity alongside material. It depends on the engine and the analysis available.</li>
+                    </ul>
+                    <p>For example, after sacrificing a rook for a winning attack, your Material Balance could be <strong>-500 cp</strong> while Evaluation is <strong>+800 cp</strong>. You're down material, but the engine thinks your position is winning.</p>
+                    <p>Use Evaluation to follow the engine's overall assessment. Use Material Balance for predictable rules that don't depend on an engine, like giving more hints when you're down a piece. Unlike Piece Count, it tells losing a queen from losing a pawn. It assumes standard pieces on an 8x8 board and has no variant-specific values.</p>
+
+
+                    <h2 id="funneling">Funneling</h2>
+                    <p><a target="_blank" href="../../app?shl=suggestionMixMode">Funneling</a> picks one move from several suggestions. Each profile can use its own mode.</p>
+                    <ul>
+                        <li><strong>Off:</strong> keep your usual suggestions.</li>
+                        <li><strong>Books only:</strong> show one weighted book move. Engine suggestions stay unchanged.</li>
+                        <li><strong>All suggestions:</strong> combine book and engine moves into one full suggestion.</li>
+                    </ul>
+
+                    <!-- Diagram 1: Single Profile Flow (Book Priority -> Engine Category Mix -> 1 A.C.A.S Arrow) -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 284" role="img" aria-label="Single-profile Funneling flow showing Prefer Book priority and the Engine Category Mix funnel producing one A.C.A.S arrow">
+                            <defs>
+                                <clipPath id="funnelBoardClip1"><rect x="0" y="0" width="104" height="104" rx="4"/></clipPath>
+                            </defs>
+                            <rect x="0" y="0" width="760" height="284" fill="#ffffff"/>
+
+                            <text x="380" y="25" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="16.5" font-weight="800" fill="#213a43">Single Profile: Book Priority &amp; Category Mix (All Suggestions)</text>
+                            <text x="380" y="43" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">While in book, Prefer Book can skip the engine. Out of book, the funnel rolls your category percentages.</text>
+
+                            <!-- Stage labels -->
+                            <text x="110" y="68" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#5b747e" letter-spacing="0.5">1. PROFILE SOURCES</text>
+                            <text x="292" y="68" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#5b747e" letter-spacing="0.5">2. BOOK GATE</text>
+                            <text x="476" y="68" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#5b747e" letter-spacing="0.5">3. CATEGORY FUNNEL</text>
+                            <text x="676" y="68" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#5b747e" letter-spacing="0.5">4. BOARD ARROW</text>
+
+                            <line x1="216" y1="76" x2="216" y2="262" stroke="#e6eef0" stroke-width="1.2" stroke-dasharray="4 4"/>
+                            <line x1="366" y1="76" x2="366" y2="262" stroke="#e6eef0" stroke-width="1.2" stroke-dasharray="4 4"/>
+                            <line x1="596" y1="76" x2="596" y2="262" stroke="#e6eef0" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+                            <!-- Stream 1: Opening Book -->
+                            <g transform="translate(24, 92)">
+                                <path d="M 0 4 C 5 2, 10 4, 10 6 C 10 4, 15 2, 20 4 L 20 18 C 15 16, 10 18, 10 20 C 10 18, 5 16, 0 18 Z" fill="#fff3d6" stroke="#d49526" stroke-width="1.6" stroke-linejoin="round"/>
+                                <line x1="10" y1="6" x2="10" y2="20" stroke="#d49526" stroke-width="1.4"/>
+                                <text x="27" y="15" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#9a640d">Opening Book</text>
+                                <rect x="0" y="25" width="84" height="22" rx="4" fill="#fff3d6" stroke="#d49526" stroke-width="1.2"/>
+                                <text x="42" y="40" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#9a640d">e4 (75%)</text>
+                                <rect x="90" y="25" width="84" height="22" rx="4" fill="#fff3d6" stroke="#d49526" stroke-width="1.2" opacity="0.85"/>
+                                <text x="132" y="40" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#9a640d">d4 (25%)</text>
+                            </g>
+
+                            <!-- Stream 2: Engine Candidates -->
+                            <g transform="translate(24, 174)">
+                                <circle cx="7" cy="10" r="5" fill="#2c7a5b"/>
+                                <text x="18" y="14" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">Engine (MultiPV 3)</text>
+                                <rect x="0" y="24" width="56" height="22" rx="4" fill="#eef6f3" stroke="#2c7a5b" stroke-width="1.2"/>
+                                <text x="28" y="39" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11" font-weight="700" fill="#196b47">Nf3 ★</text>
+                                <rect x="60" y="24" width="54" height="22" rx="4" fill="#eef4f5" stroke="#cfdbe0" stroke-width="1.2"/>
+                                <text x="87" y="39" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#355059">c4</text>
+                                <rect x="118" y="24" width="56" height="22" rx="4" fill="#fff5f5" stroke="#c95b5b" stroke-width="1.1"/>
+                                <text x="146" y="39" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#a62b2b">g4 ?</text>
+                            </g>
+
+                            <!-- Arrow: Book -> Diamond (clean polygon tip, zero stub) -->
+                            <line x1="204" y1="128" x2="250" y2="128" stroke="#d49526" stroke-width="3"/>
+                            <polygon points="258,128 248,122.5 248,133.5" fill="#d49526"/>
+
+                            <!-- Prefer Book? Diamond -->
+                            <polygon points="292,99 326,128 292,157 258,128" fill="#fff3d6" stroke="#d49526" stroke-width="2"/>
+                            <text x="292" y="125" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="10.5" font-weight="800" fill="#9a640d">Prefer</text>
+                            <text x="292" y="137" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="10.5" font-weight="800" fill="#9a640d">book?</text>
+
+                            <!-- YES bypass: Gold dashed curve skipping engine funnel directly to board -->
+                            <path d="M 326 128 C 358 128, 368 102, 412 102 L 548 102 C 584 102, 594 134, 613 150" fill="none" stroke="#d49526" stroke-width="2.6" stroke-dasharray="6 4"/>
+                            <polygon points="620,156 609,153.5 615.5,145.5" fill="#d49526"/>
+                            <text x="480" y="95" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11" font-weight="700" fill="#9a640d">In book &amp; ON → pick by book weight</text>
+
+                            <!-- NO branch: Out of book down into engine stream -->
+                            <path d="M 292 157 L 292 184 C 292 195, 304 198, 338 198 L 378 198" fill="none" stroke="#5b747e" stroke-width="1.8" stroke-dasharray="4 3"/>
+                            <text x="300" y="177" text-anchor="start" font-family="Rubik, sans-serif" font-size="10" font-weight="600" fill="#5b747e">Out of book</text>
+
+                            <!-- Arrow: Engine -> Funnel -->
+                            <line x1="204" y1="209" x2="378" y2="209" stroke="#2c7a5b" stroke-width="3.6"/>
+                            <polygon points="387,209 377,203 377,215" fill="#2c7a5b"/>
+
+                            <!-- Stage 3: Single Clean Category Mix Funnel -->
+                            <polygon points="388,136 558,162 558,242 388,266" fill="#f8fafb" stroke="#213a43" stroke-width="2.2" stroke-linejoin="round"/>
+                            <rect x="404" y="162" width="136" height="32" rx="4" fill="#eef6f3" stroke="#2c7a5b" stroke-width="1.5"/>
+                            <text x="472" y="182" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#196b47">Best 70%</text>
+
+                            <rect x="404" y="198" width="136" height="21" rx="4" fill="#fff3d6" stroke="#d49526" stroke-width="1.3"/>
+                            <text x="472" y="212" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#9a640d">Safe secondary 20%</text>
+
+                            <rect x="404" y="223" width="136" height="17" rx="4" fill="#fff5f5" stroke="#c95b5b" stroke-width="1.2"/>
+                            <text x="472" y="235" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10" font-weight="700" fill="#a62b2b">Mistake / Alt 10%</text>
+
+                            <text x="473" y="278" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">Manual mix or PBookSmith learned rates</text>
+
+                            <!-- Arrow: Funnel -> Board (clean polygon tip, zero stub) -->
+                            <line x1="558" y1="202" x2="611" y2="202" stroke="#2c7a5b" stroke-width="3.6"/>
+                            <polygon points="621,202 610,195.5 610,208.5" fill="#2c7a5b"/>
+
+                            <!-- Stage 4: Warm A.C.A.S 4x4 Mini Board (d-g, ranks 1-4) + Pieces + Authentic A.C.A.S Arrow -->
+                            <g transform="translate(624, 150)">
+                                <g clip-path="url(#funnelBoardClip1)">
+                                    <rect x="0" y="0" width="26" height="26" fill="#b58863"/><rect x="26" y="0" width="26" height="26" fill="#f0d9b5"/><rect x="52" y="0" width="26" height="26" fill="#b58863"/><rect x="78" y="0" width="26" height="26" fill="#f0d9b5"/>
+                                    <rect x="0" y="26" width="26" height="26" fill="#f0d9b5"/><rect x="26" y="26" width="26" height="26" fill="#b58863"/><rect x="52" y="26" width="26" height="26" fill="#f0d9b5"/><rect x="78" y="26" width="26" height="26" fill="#b58863"/>
+                                    <rect x="0" y="52" width="26" height="26" fill="#b58863"/><rect x="26" y="52" width="26" height="26" fill="#f0d9b5"/><rect x="52" y="52" width="26" height="26" fill="#b58863"/><rect x="78" y="52" width="26" height="26" fill="#f0d9b5"/>
+                                    <rect x="0" y="78" width="26" height="26" fill="#f0d9b5"/><rect x="26" y="78" width="26" height="26" fill="#b58863"/><rect x="52" y="78" width="26" height="26" fill="#f0d9b5"/><rect x="78" y="78" width="26" height="26" fill="#b58863"/>
+                                    <image href="../../assets/images/pieces/staunty/wP.svg" x="27" y="53" width="24" height="24"/>
+                                    <image href="../../assets/images/pieces/staunty/wN.svg" x="79" y="79" width="24" height="24"/>
+                                </g>
+                                <rect x="0" y="0" width="104" height="104" rx="4" fill="none" stroke="#213a43" stroke-width="2.2"/>
+                                <!-- Authentic A.C.A.S straight translucent green polygon arrow (g1 -> f3: 91,91 -> 65,39) -->
+                                <polygon points="87.6,86 87.6,47.9 82.4,47.9 91,32.9 99.6,47.9 94.4,47.9 94.4,86" transform="rotate(-26.565 91 91)" fill="#22c55e" stroke="rgba(0,0,0,0.55)" stroke-width="1.35" stroke-linejoin="round" opacity="0.82"/>
+                            </g>
+                            <text x="676" y="272" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">1 A.C.A.S arrow</text>
+                        </svg>
+                        <figcaption>One profile with <strong>All suggestions</strong> and <strong>Prefer book moves</strong>: book weights decide while you are in book; once out of book, your category percentages pick one engine move.</figcaption>
+                    </figure>
+
+                    <h3>Sharing a pool</h3>
+                    <p>Turn on <a target="_blank" href="../../app?shl=suggestionMixShared">Share pool across profiles</a> if you have multiple profiles and only want one combined arrow on the board. By default, every profile that has a move gets an equal shot (two profiles = 50/50, three = a third each), and whichever profile wins then uses its own book weights or engine percentages.</p>
+                    <p>Turn on <a target="_blank" href="../../app?shl=suggestionMixPreferBook">Prefer book moves</a> in any shared <strong>All suggestions</strong> profile if you want opening books from the pool to always go first before falling back to engines once you're out of book.</p>
+                    <p><a target="_blank" href="../../app?shl=suggestionMixPersonality">Follow personality habits</a> swaps the manual engine percentages for the real mistake and blunder rates learned from your PGN games in <a href="../../tools/booksmith/personality/">PBookSmith</a>, shifting naturally as the game goes on.</p>
+
+                    <!-- Diagram 2: Shared Pool Across Two Profiles -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 248" role="img" aria-label="Shared pool Funneling flow combining Stockfish and Maia 3 profiles with a 50/50 profile roll into one A.C.A.S board arrow">
+                            <defs>
+                                <clipPath id="funnelBoardClip2"><rect x="0" y="0" width="104" height="104" rx="4"/></clipPath>
+                            </defs>
+                            <rect x="0" y="0" width="760" height="248" fill="#ffffff"/>
+
+                            <text x="380" y="25" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="16.5" font-weight="800" fill="#213a43">Shared Pool: Mixing Two Profiles Into One Arrow</text>
+                            <text x="380" y="43" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">Participating profiles get an equal roll first (50/50), then the winning profile applies its own mix rules.</text>
+
+                            <text x="108" y="68" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#5b747e" letter-spacing="0.5">1. PARTICIPATING PROFILES</text>
+                            <text x="330" y="68" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#5b747e" letter-spacing="0.5">2. EQUAL POOL ROLL</text>
+                            <text x="514" y="68" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#5b747e" letter-spacing="0.5">3. WINNER'S RULES</text>
+                            <text x="676" y="68" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#5b747e" letter-spacing="0.5">4. ONE ARROW</text>
+
+                            <line x1="226" y1="76" x2="226" y2="230" stroke="#e6eef0" stroke-width="1.2" stroke-dasharray="4 4"/>
+                            <line x1="432" y1="76" x2="432" y2="230" stroke="#e6eef0" stroke-width="1.2" stroke-dasharray="4 4"/>
+                            <line x1="596" y1="76" x2="596" y2="230" stroke="#e6eef0" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+                            <!-- Profile A -->
+                            <g transform="translate(24, 92)">
+                                <rect x="0" y="0" width="174" height="52" rx="6" fill="#eef6f3" stroke="#2c7a5b" stroke-width="1.6"/>
+                                <text x="12" y="21" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">Profile A: Stockfish</text>
+                                <text x="12" y="39" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#2c7a5b">Best 90% / Alt 10%</text>
+                            </g>
+
+                            <!-- Profile B -->
+                            <g transform="translate(24, 162)">
+                                <rect x="0" y="0" width="174" height="52" rx="6" fill="#eef4f5" stroke="#4d7785" stroke-width="1.6"/>
+                                <text x="12" y="21" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Profile B: Maia 3</text>
+                                <text x="12" y="39" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#355059">PBookSmith habits</text>
+                            </g>
+
+                            <!-- Streams into Shared Pool Funnel -->
+                            <path d="M 198 118 C 228 118, 238 128, 258 128" fill="none" stroke="#2c7a5b" stroke-width="3.4"/>
+                            <polygon points="267,128 257,122.5 257,133.5" fill="#2c7a5b"/>
+                            <path d="M 198 188 C 228 188, 238 178, 258 178" fill="none" stroke="#4d7785" stroke-width="3.4"/>
+                            <polygon points="267,178 257,172.5 257,183.5" fill="#4d7785"/>
+
+                            <!-- Stage 2+3: Shared Funnel (Profile Roll -> Winner's Own Mix) -->
+                            <polygon points="268,94 562,126 562,182 268,214" fill="#f8fafb" stroke="#213a43" stroke-width="2.2" stroke-linejoin="round"/>
+                            <line x1="414" y1="110" x2="414" y2="198" stroke="#cfdbe0" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+                            <!-- 50/50 split -->
+                            <rect x="282" y="114" width="118" height="34" rx="4" fill="#eef6f3" stroke="#2c7a5b" stroke-width="1.5"/>
+                            <text x="341" y="135" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">50% Stockfish</text>
+
+                            <rect x="282" y="158" width="118" height="34" rx="4" fill="#eef4f5" stroke="#4d7785" stroke-width="1.4"/>
+                            <text x="341" y="179" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">50% Maia 3</text>
+
+                            <!-- Winner's own mix box -->
+                            <rect x="428" y="130" width="120" height="48" rx="5" fill="#eef6f3" stroke="#2c7a5b" stroke-width="1.5"/>
+                            <text x="488" y="150" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">Winner picks</text>
+                            <text x="488" y="166" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#2c7a5b">using its own mix</text>
+
+                            <!-- Clean output arrow -->
+                            <line x1="562" y1="154" x2="611" y2="154" stroke="#2c7a5b" stroke-width="3.6"/>
+                            <polygon points="621,154 610,147.5 610,160.5" fill="#2c7a5b"/>
+
+                            <!-- Mini A.C.A.S board (d-g, ranks 1-4) with pieces + 1 authentic A.C.A.S arrow (e2 -> e4) -->
+                            <g transform="translate(624, 102)">
+                                <g clip-path="url(#funnelBoardClip2)">
+                                    <rect x="0" y="0" width="26" height="26" fill="#b58863"/><rect x="26" y="0" width="26" height="26" fill="#f0d9b5"/><rect x="52" y="0" width="26" height="26" fill="#b58863"/><rect x="78" y="0" width="26" height="26" fill="#f0d9b5"/>
+                                    <rect x="0" y="26" width="26" height="26" fill="#f0d9b5"/><rect x="26" y="26" width="26" height="26" fill="#b58863"/><rect x="52" y="26" width="26" height="26" fill="#f0d9b5"/><rect x="78" y="26" width="26" height="26" fill="#b58863"/>
+                                    <rect x="0" y="52" width="26" height="26" fill="#b58863"/><rect x="26" y="52" width="26" height="26" fill="#f0d9b5"/><rect x="52" y="52" width="26" height="26" fill="#b58863"/><rect x="78" y="52" width="26" height="26" fill="#f0d9b5"/>
+                                    <rect x="0" y="78" width="26" height="26" fill="#f0d9b5"/><rect x="26" y="78" width="26" height="26" fill="#b58863"/><rect x="52" y="78" width="26" height="26" fill="#f0d9b5"/><rect x="78" y="78" width="26" height="26" fill="#b58863"/>
+                                    <image href="../../assets/images/pieces/staunty/wP.svg" x="27" y="53" width="24" height="24"/>
+                                    <image href="../../assets/images/pieces/staunty/wN.svg" x="79" y="79" width="24" height="24"/>
+                                </g>
+                                <rect x="0" y="0" width="104" height="104" rx="4" fill="none" stroke="#213a43" stroke-width="2.2"/>
+                                <!-- Authentic A.C.A.S green arrow (e2 -> e4: 39,65 -> 39,13) -->
+                                <polygon points="35.6,60 35.6,28 30.4,28 39,13 47.6,28 42.4,28 42.4,60" fill="#22c55e" stroke="rgba(0,0,0,0.55)" stroke-width="1.35" stroke-linejoin="round" opacity="0.82"/>
+                            </g>
+                            <text x="676" y="224" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">1 combined arrow</text>
+                        </svg>
+                        <figcaption>Sharing a pool prevents two active profiles from drawing conflicting arrows on top of each other. Every ready profile gets an equal chance, and the winner uses its own percentages.</figcaption>
+                    </figure>
+
+                    <h3>Common setups</h3>
+                    <ul>
+                        <li><strong>Play your book, then switch to the engine:</strong> use one profile set to <strong>All suggestions</strong> with <strong>Prefer book moves</strong> turned on. While the book has moves, it follows your book weights; once you leave book, the engine takes over.</li>
+                        <li><strong>Add a little variety to an engine:</strong> pick <strong>All suggestions</strong> with something like 90% Best and 10% Any alternative, and set <a target="_blank" href="../../app?shl=moveSuggestionAmount">Move Suggestions</a> to at least 2 so there's actually another move to pick.</li>
+                        <li><strong>Mix two engines (like Stockfish + Maia):</strong> set both to <strong>All suggestions</strong> and turn on <strong>Share pool</strong> in both. Each gets half the picks, and keeps its own percentage mix when chosen.</li>
+                        <li><strong>Combine two opening books:</strong> set both book profiles to <strong>Books only</strong> and share the pool. If one book runs out of moves for a position, the other takes over automatically.</li>
+                    </ul>
+
+                    <!-- Diagram 3: Books Only vs All Suggestions side-by-side -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 232" role="img" aria-label="Comparison between Books only mode showing both a gold book arrow and a green engine arrow versus All suggestions mode showing one single arrow">
+                            <defs>
+                                <clipPath id="funnelBoardClip3a"><rect x="0" y="0" width="92" height="92" rx="4"/></clipPath>
+                                <clipPath id="funnelBoardClip3b"><rect x="0" y="0" width="92" height="92" rx="4"/></clipPath>
+                            </defs>
+                            <rect x="0" y="0" width="760" height="232" fill="#ffffff"/>
+
+                            <text x="380" y="25" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="16.5" font-weight="800" fill="#213a43">Books Only vs. All Suggestions: What Appears on the Board</text>
+
+                            <!-- Center divider -->
+                            <line x1="380" y1="46" x2="380" y2="218" stroke="#cfdbe0" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+                            <!-- === LEFT HALF: BOOKS ONLY === -->
+                            <text x="190" y="58" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13.5" font-weight="800" fill="#9a640d">Mode: Books only</text>
+                            <text x="190" y="74" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Books funnel to 1 move; engine arrows stay untouched.</text>
+
+                            <!-- Book A & Book B -> small funnel -> gold arrow -->
+                            <rect x="20" y="92" width="76" height="24" rx="4" fill="#fff3d6" stroke="#d49526" stroke-width="1.3"/>
+                            <text x="58" y="108" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11" font-weight="700" fill="#9a640d">Book A</text>
+                            <rect x="20" y="122" width="76" height="24" rx="4" fill="#fff3d6" stroke="#d49526" stroke-width="1.3"/>
+                            <text x="58" y="138" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11" font-weight="700" fill="#9a640d">Book B</text>
+
+                            <line x1="96" y1="104" x2="122" y2="112" stroke="#d49526" stroke-width="2.4"/>
+                            <line x1="96" y1="134" x2="122" y2="126" stroke="#d49526" stroke-width="2.4"/>
+                            <polygon points="124,96 206,108 206,130 124,142" fill="#fff3d6" stroke="#d49526" stroke-width="1.8" stroke-linejoin="round"/>
+                            <text x="163" y="123" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="10.5" font-weight="800" fill="#9a640d">1 book</text>
+
+                            <!-- Gold line to board -->
+                            <line x1="206" y1="119" x2="249" y2="119" stroke="#d49526" stroke-width="2.8"/>
+                            <polygon points="258,119 248,113.5 248,124.5" fill="#d49526"/>
+
+                            <!-- Engine bypasses funnel completely! -->
+                            <rect x="20" y="166" width="76" height="24" rx="4" fill="#eef6f3" stroke="#2c7a5b" stroke-width="1.3"/>
+                            <text x="58" y="182" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11" font-weight="700" fill="#196b47">Engine</text>
+                            <line x1="96" y1="178" x2="249" y2="178" stroke="#2c7a5b" stroke-width="2.8"/>
+                            <polygon points="258,178 248,172.5 248,183.5" fill="#2c7a5b"/>
+                            <text x="172" y="172" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10" font-weight="600" fill="#196b47">not funneled</text>
+
+                            <!-- Left Mini Board (d-g, ranks 1-4): Gold book arrow (e2->e4) + Green engine arrow (g1->f3) -->
+                            <g transform="translate(262, 100)">
+                                <g clip-path="url(#funnelBoardClip3a)">
+                                    <rect x="0" y="0" width="23" height="23" fill="#b58863"/><rect x="23" y="0" width="23" height="23" fill="#f0d9b5"/><rect x="46" y="0" width="23" height="23" fill="#b58863"/><rect x="69" y="0" width="23" height="23" fill="#f0d9b5"/>
+                                    <rect x="0" y="23" width="23" height="23" fill="#f0d9b5"/><rect x="23" y="23" width="23" height="23" fill="#b58863"/><rect x="46" y="23" width="23" height="23" fill="#f0d9b5"/><rect x="69" y="23" width="23" height="23" fill="#b58863"/>
+                                    <rect x="0" y="46" width="23" height="23" fill="#b58863"/><rect x="23" y="46" width="23" height="23" fill="#f0d9b5"/><rect x="46" y="46" width="23" height="23" fill="#b58863"/><rect x="69" y="46" width="23" height="23" fill="#f0d9b5"/>
+                                    <rect x="0" y="69" width="23" height="23" fill="#f0d9b5"/><rect x="23" y="69" width="23" height="23" fill="#b58863"/><rect x="46" y="69" width="23" height="23" fill="#f0d9b5"/><rect x="69" y="69" width="23" height="23" fill="#b58863"/>
+                                    <image href="../../assets/images/pieces/staunty/wP.svg" x="24" y="47" width="21" height="21"/>
+                                    <image href="../../assets/images/pieces/staunty/wN.svg" x="70" y="70" width="21" height="21"/>
+                                </g>
+                                <rect x="0" y="0" width="92" height="92" rx="4" fill="none" stroke="#213a43" stroke-width="2"/>
+                                <!-- Gold book arrow (e2 -> e4: 34.5,57.5 -> 34.5,11.5) -->
+                                <polygon points="31.5,53 31.5,24.5 26.7,24.5 34.5,11.5 42.3,24.5 37.5,24.5 37.5,53" fill="#f59e0b" stroke="rgba(0,0,0,0.55)" stroke-width="1.2" stroke-linejoin="round" opacity="0.82"/>
+                                <!-- Green engine arrow (g1 -> f3: 80.5,80.5 -> 57.5,34.5) -->
+                                <polygon points="77.5,76 77.5,42.1 72.7,42.1 80.5,29.1 88.3,42.1 83.5,42.1 83.5,76" transform="rotate(-26.565 80.5 80.5)" fill="#22c55e" stroke="rgba(0,0,0,0.55)" stroke-width="1.2" stroke-linejoin="round" opacity="0.82"/>
+                            </g>
+                            <text x="308" y="210" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#355059">Book + Engine arrows</text>
+
+                            <!-- === RIGHT HALF: ALL SUGGESTIONS === -->
+                            <text x="570" y="58" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13.5" font-weight="800" fill="#196b47">Mode: All suggestions</text>
+                            <text x="570" y="74" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Books and engines both funnel into 1 final arrow.</text>
+
+                            <rect x="400" y="102" width="76" height="24" rx="4" fill="#fff3d6" stroke="#d49526" stroke-width="1.3"/>
+                            <text x="438" y="118" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11" font-weight="700" fill="#9a640d">Book</text>
+                            <rect x="400" y="154" width="76" height="24" rx="4" fill="#eef6f3" stroke="#2c7a5b" stroke-width="1.3"/>
+                            <text x="438" y="170" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11" font-weight="700" fill="#196b47">Engine</text>
+
+                            <line x1="476" y1="114" x2="504" y2="128" stroke="#d49526" stroke-width="2.6"/>
+                            <line x1="476" y1="166" x2="504" y2="152" stroke="#2c7a5b" stroke-width="2.6"/>
+
+                            <polygon points="504,104 590,124 590,156 504,176" fill="#f8fafb" stroke="#213a43" stroke-width="2" stroke-linejoin="round"/>
+                            <text x="546" y="144" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#213a43">1 move</text>
+
+                            <line x1="590" y1="140" x2="631" y2="140" stroke="#2c7a5b" stroke-width="3.2"/>
+                            <polygon points="640,140 630,134 630,146" fill="#2c7a5b"/>
+
+                            <!-- Right Mini Board (d-g, ranks 1-4): ONLY 1 clean A.C.A.S arrow (g1 -> f3) -->
+                            <g transform="translate(644, 100)">
+                                <g clip-path="url(#funnelBoardClip3b)">
+                                    <rect x="0" y="0" width="23" height="23" fill="#b58863"/><rect x="23" y="0" width="23" height="23" fill="#f0d9b5"/><rect x="46" y="0" width="23" height="23" fill="#b58863"/><rect x="69" y="0" width="23" height="23" fill="#f0d9b5"/>
+                                    <rect x="0" y="23" width="23" height="23" fill="#f0d9b5"/><rect x="23" y="23" width="23" height="23" fill="#b58863"/><rect x="46" y="23" width="23" height="23" fill="#f0d9b5"/><rect x="69" y="23" width="23" height="23" fill="#b58863"/>
+                                    <rect x="0" y="46" width="23" height="23" fill="#b58863"/><rect x="23" y="46" width="23" height="23" fill="#f0d9b5"/><rect x="46" y="46" width="23" height="23" fill="#b58863"/><rect x="69" y="46" width="23" height="23" fill="#f0d9b5"/>
+                                    <rect x="0" y="69" width="23" height="23" fill="#f0d9b5"/><rect x="23" y="69" width="23" height="23" fill="#b58863"/><rect x="46" y="69" width="23" height="23" fill="#f0d9b5"/><rect x="69" y="69" width="23" height="23" fill="#b58863"/>
+                                    <image href="../../assets/images/pieces/staunty/wP.svg" x="24" y="47" width="21" height="21"/>
+                                    <image href="../../assets/images/pieces/staunty/wN.svg" x="70" y="70" width="21" height="21"/>
+                                </g>
+                                <rect x="0" y="0" width="92" height="92" rx="4" fill="none" stroke="#213a43" stroke-width="2"/>
+                                <!-- Green engine arrow (g1 -> f3: 80.5,80.5 -> 57.5,34.5) -->
+                                <polygon points="77.5,76 77.5,42.1 72.7,42.1 80.5,29.1 88.3,42.1 83.5,42.1 83.5,76" transform="rotate(-26.565 80.5 80.5)" fill="#22c55e" stroke="rgba(0,0,0,0.55)" stroke-width="1.2" stroke-linejoin="round" opacity="0.82"/>
+                            </g>
+                            <text x="690" y="210" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#196b47">1 final arrow only</text>
+                        </svg>
+                        <figcaption>Use <strong>Books only</strong> when you still want to see your engine's regular arrows beside a single weighted book move; use <strong>All suggestions</strong> when you only ever want one arrow on the board.</figcaption>
+                    </figure>
+
+                    <h3>A few quick notes</h3>
+                    <p>When Funneling rolls a weighted pick (either among book moves or among engine categories), it scales only over the options that actually exist on the current board:</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="P(\text{option } i) = \frac{w_i}{\displaystyle\sum_{j \in \text{available}} w_j}" data-fallback="P(option i) = w_i / sum_{j in available} w_j" role="math" aria-label="Probability of option i equals w sub i divided by the sum of w sub j over all available options"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="w_i"><i>w<sub>i</sub></i></span> is the configured weight or percentage for move or category <span class="acas-math-inline" data-latex="i"><i>i</i></span>, and the denominator sums only the options present on the board so missing categories are skipped cleanly and the rest rescale to 100%.</p>
+                    </div>
+
+                    <ul>
+                        <li>Book weights (like 75/25 between e4 and d4) and engine mix percentages (like 90% Best / 10% Alternative) are separate. Turning on <strong>Choose alternative types</strong> lets you pick specific kinds like safe secondary moves, mistakes, or blunders.</li>
+                        <li>If the engine didn't find any move matching your chosen category, Funneling picks another shown move and shows a quick warning instead of giving you nothing.</li>
+                        <li>If you have <strong>Only Top Moves</strong> turned on, Funneling waits for participating profiles to finish their search before picking, so make sure those profiles have a depth, node, or time limit set.</li>
+                    </ul>
+
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Guide navigation">
+                    <a href="../engines/" class="pager-prev"><span class="pager-label">Previous guide</span><span class="pager-title">Chess Engines, Elo, Fusion &amp; Books</span></a>
+                    <a href="../learning-and-pena/" class="pager-next"><span class="pager-label">Next guide</span><span class="pager-title">Learning Mode, Move Ratings &amp; Pena AI</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="knight" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script defer="" src="../../assets/js/site-additional-content.js"></script>
+    <script defer="" src="../../assets/js/usage-finder.js"></script>
+</body>
+</html>

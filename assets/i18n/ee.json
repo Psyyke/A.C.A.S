@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Filtreeri kuvatavaid malendeid",
         "[data-translation-hint-own-pieces]": "Enda malendid",
         "[data-translation-hint-enemy-pieces]": "Vastase malendid",
-        "[data-translation-hint-full]": "Kogu käik", "[data-translation-hint-piece]": "Ainult malend", "[data-translation-hint-destination]": "Ainult sihtruut",
+        "[data-translation-hint-full]": "Kogu käik",
+        "[data-translation-hint-piece]": "Ainult malend",
+        "[data-translation-hint-destination]": "Ainult sihtruut",
         "[data-translation-warning-moves]": "Hoiatuskäigud",
         "[data-translation-warning-moves-hint]": "Vali, millised halvad käigud märgitakse",
         "[data-translation-hint-filter]": "Filtreeri soovitusi liikuva malendi järgi",
@@ -64,7 +66,8 @@
         "#tos-title": "Tere tulemast, sõber!",
         ".tos-description": "Tore, et oled siin! Kasutajaskript on paigaldatud ja A.C.A.S on valmis.\n\nVaata rahulikult ringi ja proovi funktsioone. Otsid sa abi males või lihtsalt veidi mängurõõmu, hakkame pihta!",
         "#tos-continue-button": "Käivita A.C.A.S",
-        "#tos-agreement-label": "Nõustun [[terms|Teenusetingimuste]] ja [[privacy|Privaatsuspoliitikaga]].", ".tos-link": "Olen lugenud ja nõustun teenuse tingimustega.",
+        "#tos-agreement-label": "Nõustun [[terms|Teenusetingimuste]] ja [[privacy|Privaatsuspoliitikaga]].",
+        ".tos-link": "Olen lugenud ja nõustun teenuse tingimustega.",
         ".tos-footer-small": "A.C.A.S-i kasutamisega kinnitate, et olete lugenud, mõistnud ja nõustunud TOS-iga.",
         "#thanks-for-using-footer-text": "Aitäh, et kasutad A.C.A.S-i! Seda projekti arendab üks inimene, hoole ja südamega.",
         ".no-updates-disclaimer-text": "Ärge küsige nende kohta uuendusi",
@@ -115,7 +118,8 @@
         "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "Enda malendid",
         "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "Vastase malendid",
         "*[data-translation-pieces-text]": "Nupud",
-        "*[data-translation-move-display-settings]": "Käigu soovituse seaded",        "*[data-translation-begging-title]": "Aitäh!",
+        "*[data-translation-move-display-settings]": "Käigu soovituse seaded",
+        "*[data-translation-begging-title]": "Aitäh!",
         "*[data-translation-begging-subtitle]": "Näib, et A.C.A.S sulle meeldib :)",
         "*[data-translation-begging-text]": "A.C.A.S-i arendamine võtab palju aega! Loodetavasti on sellest sulle abi ja mängimine on mõnusam.",
         "*[data-translation-begging-text-2]": "Oled kasutanud A.C.A.S-i",
@@ -124,8 +128,10 @@
         "*[data-translation-external-engine-2]": "Installige A.C.A.S server",
         "*[data-translation-external-engine-3]": "väliste mootoritega kasutamiseks",
         "*[data-translation-stat-ec]": "Mootori arvutused",
+        "*[data-translation-stat-up]": "Unikaalsed seisud",
         "*[data-translation-stat-ci]": "Loodud juhtumid",
-        "*[data-translation-stat-am]": "Aktiivsed minutid",        ".stable-engine-tag": "Stabiilne",
+        "*[data-translation-stat-am]": "Aktiivsed minutid",
+        ".stable-engine-tag": "Stabiilne",
         ".variants-engine-tag": "Variantid",
         ".realistic-engine-tag": "Realistlik",
         ".unstable-engine-tag": "Ebastabiilne",
@@ -155,118 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Vali, mida see profiil filtreerib"
     },
     "configTranslations": {
-        "showFutureMoves": ["Tulevased käigud","Käigud, mida mootor ootab"],
-        "futureMoveCount": ["Tulevaste käikude arv"],
-        "futureMovesOnHover": ["Ainult hõljutamisel","Näita nupu kohal hõljutamisel"],
-        "concealAssistanceActive": ["Peida abi", "Peida vihjed ja peata kõne analüüsi katkestamata"],
-        "mediaKeepAlive": ["Taustaheli", "Proovib hoida rakendust aktiivsena kui hõljuv paneel on suletud"],
-        "ghostScreenCapture": ["Loe ekraani serveriga", "Luba kohalikul serveril mängulaud leida ja seda lugeda ilma brauseris ekraani jagamata"],
-        "advancedSearchMode": ["Otsingurežiim","Vali otsingu piirang"],
-        "advancedSearchMovetime": ["Mootori mõtlemisaeg (ms)","Aeg käigu kohta"],
-        "pipSharedBoard": ["Jaga lauda", "Kasuta üht lauda koos teiste profiilidega"],
-        "pipEval": ["Näita hinnangut", "Näita hinnanguriba ja skoori ujuvpaneeli kõigis režiimides"],
-        "feedbackMoveCounts": ["Käikude loendur ujuvpaneelis", "Näita käiguhinnangute arvu väljaspool õppimisrežiimi"],
-        "learningPvAnimation": ["Animeeri parimat jätku", "Animeeri parimat jätku ujuvpaneelil"],
-        "learningPvAnimationStopOnEnemyMove": ["Peata pärast vastase käiku", "Peata animatsioon, kui vastane teeb käigu"],
-        "learningMode": ["Õppimisrežiim", "Vaata oma viimane käik üle selle profiili mootoriga"],
-        "feedbackInPip": ["Tagasiside ujuvpaneelil", "Näita ujuvpaneelil lühikest tagasisidet"],
-        "feedbackEloEstimate": ["Hinnanguline Elo ja täpsus", "Näita ligikaudset reitingut ja täpsust"],
-        "feedbackEmojis": ["Tagasiside emotikonid", "Näita käikude kõrval hinnangu emotikone"],
-        "renderSquareAsDots": ["Kasuta keskpunkte", "Näita ruutude värve väikeste punktidena keskel, mitte kogu ruudu esiletõstuna"],
-        "hintDetail": ["Käigu detailsus", "Vali, mida näidata"],
-        "suggestEnemyPawn": ["Ettur"], "suggestEnemyKnight": ["Ratsu"], "suggestEnemyBishop": ["Oda"], "suggestEnemyRook": ["Vanker"], "suggestEnemyQueen": ["Lipp"], "suggestEnemyKing": ["Kuningas"], "suggestEnemyOtherPieces": ["Muud malendid"],
-        "suggestPawn": ["Ettur"], "suggestKnight": ["Ratsu"], "suggestBishop": ["Oda"], "suggestRook": ["Vanker"], "suggestQueen": ["Lipp"], "suggestKing": ["Kuningas"], "suggestOtherPieces": ["Muud malendid"],
-        "pipSan": ["SAN-käigunotatsioon", "Kasuta SAN-i hõljuvas paneelis ja kõnes"],
-        "ttsAnnounceEnemyMoves": ["Teata vastase käikudest", "Kuula vastase viimast käiku"],
-        "ttsAnnounceEvaluation": ["Teata eelise muutustest", "Kuula, kui saad või kaotad eelise"],
-        "ttsTranslateAudio": ["Tõlgi heli", "Kuula käike valitud keeles"],
-        "engineEnabled": ["Aktiveeritud", "Kas mootor on aktiveeritud?"],
-        "chessEngine": ["Malemootor", "Loe lähemalt siit"],
-        "chessVariant": ["Malevariant", "Loe lähemalt siit"],
-        "useChess960": ["Juhuslik male (Chess960)", "Kasuta malevarianti Chess960"],
-        "engineElo": ["Mootori ELO", "Kõrgem number, tugevam mootor"],
-        "moveSuggestionAmount": ["Käigusoovitused", "Kuvatavate soovituste arv"],
-        "maxMovetime": ["Maksimaalne käigu aeg (ms)", "1000ms on 1 sekund"],
-        "arrowOpacity": ["Käikude noole läbipaistvus (1 - 100%)", "Muuda näidatud käikude noolte läbipaistvust"],
-        "autoMove": ["Automaatne käik", "Chess.com jaoks. Kasutage ainult botide vastu"],
-        "autoMoveAfterUser": ["Pärast kasutajat", "Alustage automaatset käiku pärast kasutaja käiku"],
-        "autoMoveLegit": ["Inimlik mängustiil", "Püüab muuta automaatsed käigud inimese mängu sarnasemaks"],
-        "autoMoveRandom": ["Juhuslik režiim", "Mängige teisi käike peale parima"],
-        "displayMovesOnExternalSite": ["Käigud välisel saidil", "Kuva käikude nooled maletahvlil (nt chess.com-i tahvlil)"],
-        "engineNodes": ["Otsingu sõlmed", "Rohkem sõlmi tähendab rohkem mõtlemist mootori poolt käigu üle"],
-        "lc0Weight": ["Lc0 kaalud", "Lugege siit rohkem"],
-        "legitModeType": ["Mängustiil", "Vali, millist mängijat automaatsed käigud jäljendavad"],
-        "openingBookName": ["Avanguraamat", "Laadi Polygloti avanguraamat (.bin) või (.epd)"],
-        "bookMoveOpacity": ["Avanguraamatu käikude läbipaistvus (1 - 100%)", "Muuda avanguraamatu noolte läbipaistvust"],
-        "bookMoveColorHex": ["Avanguraamatu käigu värv", "Avanguraamatu noolte värv"],
-        "alwaysMyTurn": ["Alati minu kord", "Sunni käik alati sinu käiguks"],
-        "moveDisplayDelay": ["Käigu kuvamise viivitus (ms)", "Kuva käikude nooled pärast seda aega"],
-        "onlyCalculateOwnTurn": ["Ainult oma käik", "Saage käigu ettepanekud ainult oma käigul"],
-        "onlyShowTopMoves": ["Kuva ainult parimad käigud", "Kuva ainult parim käik, mille mootor leidis"],
-        "moveAsFilledSquares": ["Kasuta värvilisi ruute", "Muuda käikude nooled värvilisteks ruutudeks"],
-        "opponentArrowColorHex": ["Vastase käikude noole värv", "Vastase käikude noolte värv"],
-        "primaryArrowColorHex": ["Peamise käikude noole värv", "Parima käigu noole värv"],
-        "reverseSide": ["Tagurpidi külg", "Arvutab vastase parimad käigud"],
-        "mistakeArrowColorHex": ["Vea värv", "Halvema käigu värv"],
-        "blunderArrowColorHex": ["Jämeda vea värv", "Väga halva käigu värv"],
-        "missArrowColorHex": ["Kasutamata jäänud võimaluse värv", "Matist mööda lastud käigu värv"],
-        "onlyShowWarningMoves": ["Ainult hoiatuskäigud", "Peida kõik muud käigud"],
-        "markMistakeMoves": ["Vead", "Märgi vead"],
-        "markBlunderMoves": ["Jämedad vead", "Märgi jämedad vead"],
-        "markMissMoves": ["Kasutamata võimalused", "Märgi kasutamata jäänud matid"],
-        "secondaryArrowColorHex": ["Teisejärgulise käikude noole värv", "Muude käikude noolte värv"],
-        "ttsVoiceEnabled": ["Käikude ettelugemine", "Kuula parimaid käike"],
-        "ttsVoiceSpeed": ["Kõne kiirus (1 - 100)", "Suurem arv tähendab kiiremat kõnet"],
-        "themeColorHex": ["Teema värv"],
-        "boardColorHex": ["Laua värv"],
-
-        "boardColorHex2": ["Laua värv 2"],
-        "chessFont": ["Šahhi font"],
-        "backgroundTextureClass": ["Taustatekstuur"],
-        "enableAdvancedElo": ["Luba", "Aktiveeri edasijõudnud elo seaded"],
-        "advancedElo": ["Elo (1320 - 3190)", "Mootor mängib sellel tasemel"],
-        "advancedEloDepth": ["Otsingu sügavus (1 - 500)", "Kui sügavale otsib mootor käike"],
-        "advancedEloSkill": ["Oskuste tase (0 - 40)", "Mootori oskuste tase"],
-        "advancedEloThreads": ["Lõimed (1 - 32)", "Mitmelõimelise mootori kasutatavate lõimede arv"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Mootori hashtabeli mälu limiit"],
-        "advancedEloMaxError": ["Maksimaalne viga (0 - 1000)", "Mootorid ei toeta seda"],
-        "advancedEloProbability": ["Tõenäosus (0 - 1000)", "Mootorid ei toeta seda"],
-        "renderOnExternalSite": ["Renderi välisel saidil", "Renderi välisel šahhi saidi laual"],
-        "renderSquarePlayer": ["Oma tükkide kontroll", "Näita ruute, mida sinu tükid kontrollivad"],
-        "renderSquareEnemy": ["Vastase tükkide kontroll", "Näita ruute, mida vastase tükid kontrollivad"],
-        "renderSquareContested": ["Vaidlustatud ruudud", "Näita ruute, mida mõlemad mängijad kontrollivad"],
-        "renderSquareSafe": ["Kontrollimata ruudud", "Tõsta türkiissiniselt esile ruudud, mida kummagi poole malendid ei kontrolli"],
-        "renderPiecePlayerCapture": ["Ohustatud oma malendid", "Näita 💧 malenditel, mida vastane võib lüüa"],
-        "renderPieceEnemyCapture": ["Rünnatavad vastase malendid", "Näita 🩸 malenditel, mida tasub rünnata"],
-        "renderPieceLongRange": ["Diagonaalide nägemine","Näita kaugele ulatuvaid diagonaale"],
-        "renderPieceLongRangeStraight": ["Veergude ja ridade nägemine","Näita kaugele ulatuvaid veerge ja ridu"],
-        "renderKnightVision": ["Ratsu nägemine","Näita ruute, mida ratsud näevad"],
-        "renderVisionSide": ["Nähtavuse pool","Kelle malendeid näidata"],
-        "enableEveryPieceEvals": ["Näita iga tüki osalust", "Vaata, kui palju iga tükk positsiooni panustab"],
-        "feedbackEngineDepth": ["Otsingu sügavus", "Kui sügavale otsib tagasiside mootor"],
-        "enableEnemyFeedback": ["Hinda vastast", "Anna tagasisidet ka vastase kohta"],
-        "enableMoveRatings": ["Käikude hinnangud", "Kuva mootori mõtteid käikude kohta"],
-        "feedbackOnExternalSite": ["Tagasiside välisel saidil", "Kuva käikude tagasisidet maletahvlil (nt chess.com-i tahvlil)"],
-        "webhookEnabled": ["Lubatud", "Luba sellel profiilil saata webhooki sõnumeid"],
-        "webhookUrl": ["Discord Webhook URL", "Hoia see URL privaatne"],
-        "webhookMessageTemplate": ["Sõnumi mall", "Kasuta {variables}, et lisada maledata"],
-        "webhookIncludeBoard": ["Lisa laua foto", "Lisa praeguse malelaua pilt"],
-        "webhookIncludeRawUci": ["Mootori toor-UCI", "Saada mootorite toor-UCI read"],
-        "pip": ["Hõljuv paneel", "Oluline! Takistab A.C.A.S-i külmumist!"],
-        "pipBoard": ["Kuva lauda", "Näita kogu lauda tekstipõhise kuvamise asemel"],
-        "pipQuality": ["Hõljuva paneeli kvaliteet","Madalam eraldusvõime võib olla kiirem. Vaikimisi: 50%."],
-        "movesOnDemand": ["Käigud valimisel", "Arvutab käigud malenditele, mille valid"],
-        "onlySuggestPieces": ["Soovita ainult malendeid", "Näita, millist malendit liigutada, ilma konkreetset käiku soovitamata"],
-        "isUserscriptGhost": ["Kummitusskript","Hoia A.C.A.S-i joonised malelehest eemal"],
-        "ghostScreenOverlay": ["Joonista ekraanile","Kasuta kohalikku serverit väljaspool malelehte joonistamiseks"],
-        "ghostScreenOffsetX": ["X: Nihe (px)",""],
-        "ghostScreenOffsetY": ["Y: Nihe (px)",""],
-        "useExternalChessEngine": ["Lubatud", "Kas väline male mootor on lubatud"],
-        "instanceRestartTriggerCode": ["Taaskäivitamise nupp", "Käivitab kõik instantsid uuesti, kasulik kui need seiskuvad"],
-        "concealAssistanceTriggerCode": ["Peitmise klahv", "Näita või peida abifunktsioone, näiteks käigunooli"],
-        "engineEnemyElo": ["Vastase ELO", "Inimlikumaks mängu tegemiseks"],
-        "concealAssistanceAutoDelayMs": ["Automaatne peitmine (ms)", "Peida abistavaid funktsioone automaatselt pärast selle aja möödumist"]
-
+        "showFutureMoves": [
+            "Tulevased käigud",
+            "Käigud, mida mootor ootab"
+        ],
+        "futureMoveCount": [
+            "Tulevaste käikude arv"
+        ],
+        "futureMovesOnHover": [
+            "Ainult hõljutamisel",
+            "Näita nupu kohal hõljutamisel"
+        ],
+        "concealAssistanceActive": [
+            "Peida abi",
+            "Peida vihjed ja peata kõne analüüsi katkestamata"
+        ],
+        "mediaKeepAlive": [
+            "Taustaheli",
+            "Proovib hoida rakendust aktiivsena kui hõljuv paneel on suletud"
+        ],
+        "ghostScreenCapture": [
+            "Loe ekraani serveriga",
+            "Luba kohalikul serveril mängulaud leida ja seda lugeda ilma brauseris ekraani jagamata"
+        ],
+        "advancedSearchMode": [
+            "Otsingurežiim",
+            "Vali otsingu piirang"
+        ],
+        "advancedSearchMovetime": [
+            "Mootori mõtlemisaeg (ms)",
+            "Aeg käigu kohta"
+        ],
+        "pipSharedBoard": [
+            "Jaga lauda",
+            "Kasuta üht lauda koos teiste profiilidega"
+        ],
+        "pipEval": [
+            "Näita hinnangut",
+            "Näita hinnanguriba ja skoori ujuvpaneeli kõigis režiimides"
+        ],
+        "feedbackMoveCounts": [
+            "Käikude loendur ujuvpaneelis",
+            "Näita käiguhinnangute arvu väljaspool õppimisrežiimi"
+        ],
+        "learningPvAnimation": [
+            "Animeeri parimat jätku",
+            "Animeeri parimat jätku ujuvpaneelil"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Peata pärast vastase käiku",
+            "Peata animatsioon, kui vastane teeb käigu"
+        ],
+        "learningMode": [
+            "Õppimisrežiim",
+            "Vaata oma viimane käik üle selle profiili mootoriga"
+        ],
+        "feedbackInPip": [
+            "Tagasiside ujuvpaneelil",
+            "Näita ujuvpaneelil lühikest tagasisidet"
+        ],
+        "feedbackEloEstimate": [
+            "Hinnanguline Elo ja täpsus",
+            "Näita ligikaudset reitingut ja täpsust"
+        ],
+        "feedbackEmojis": [
+            "Tagasiside emotikonid",
+            "Näita käikude kõrval hinnangu emotikone"
+        ],
+        "renderSquareAsDots": [
+            "Kasuta keskpunkte",
+            "Näita ruutude värve väikeste punktidena keskel, mitte kogu ruudu esiletõstuna"
+        ],
+        "hintDetail": [
+            "Käigu detailsus",
+            "Vali, mida näidata"
+        ],
+        "suggestEnemyPawn": [
+            "Ettur"
+        ],
+        "suggestEnemyKnight": [
+            "Ratsu"
+        ],
+        "suggestEnemyBishop": [
+            "Oda"
+        ],
+        "suggestEnemyRook": [
+            "Vanker"
+        ],
+        "suggestEnemyQueen": [
+            "Lipp"
+        ],
+        "suggestEnemyKing": [
+            "Kuningas"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Muud malendid"
+        ],
+        "suggestPawn": [
+            "Ettur"
+        ],
+        "suggestKnight": [
+            "Ratsu"
+        ],
+        "suggestBishop": [
+            "Oda"
+        ],
+        "suggestRook": [
+            "Vanker"
+        ],
+        "suggestQueen": [
+            "Lipp"
+        ],
+        "suggestKing": [
+            "Kuningas"
+        ],
+        "suggestOtherPieces": [
+            "Muud malendid"
+        ],
+        "pipSan": [
+            "SAN-käigunotatsioon",
+            "Kasuta SAN-i hõljuvas paneelis ja kõnes"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Teata vastase käikudest",
+            "Kuula vastase viimast käiku"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Teata eelise muutustest",
+            "Kuula, kui saad või kaotad eelise"
+        ],
+        "ttsTranslateAudio": [
+            "Tõlgi heli",
+            "Kuula käike valitud keeles"
+        ],
+        "engineEnabled": [
+            "Aktiveeritud",
+            "Kas mootor on aktiveeritud?"
+        ],
+        "chessEngine": [
+            "Malemootor",
+            "Loe lähemalt siit"
+        ],
+        "chessVariant": [
+            "Malevariant",
+            "Loe lähemalt siit"
+        ],
+        "useChess960": [
+            "Juhuslik male (Chess960)",
+            "Kasuta malevarianti Chess960"
+        ],
+        "engineElo": [
+            "Mootori ELO",
+            "Kõrgem number, tugevam mootor"
+        ],
+        "moveSuggestionAmount": [
+            "Käigusoovitused",
+            "Kuvatavate soovituste arv"
+        ],
+        "maxMovetime": [
+            "Maksimaalne käigu aeg (ms)",
+            "1000ms on 1 sekund"
+        ],
+        "arrowOpacity": [
+            "Käikude noole läbipaistvus (1 - 100%)",
+            "Muuda näidatud käikude noolte läbipaistvust"
+        ],
+        "autoMove": [
+            "Automaatne käik",
+            "Chess.com jaoks. Kasutage ainult botide vastu"
+        ],
+        "autoMoveAfterUser": [
+            "Pärast kasutajat",
+            "Alustage automaatset käiku pärast kasutaja käiku"
+        ],
+        "autoMoveLegit": [
+            "Inimlik mängustiil",
+            "Püüab muuta automaatsed käigud inimese mängu sarnasemaks"
+        ],
+        "autoMoveRandom": [
+            "Juhuslik režiim",
+            "Mängige teisi käike peale parima"
+        ],
+        "displayMovesOnExternalSite": [
+            "Käigud välisel saidil",
+            "Kuva käikude nooled maletahvlil (nt chess.com-i tahvlil)"
+        ],
+        "engineNodes": [
+            "Otsingu sõlmed",
+            "Rohkem sõlmi tähendab rohkem mõtlemist mootori poolt käigu üle"
+        ],
+        "lc0Weight": [
+            "Lc0 kaalud",
+            "Lugege siit rohkem"
+        ],
+        "legitModeType": [
+            "Mängustiil",
+            "Vali, millist mängijat automaatsed käigud jäljendavad"
+        ],
+        "openingBookName": [
+            "Avanguraamat",
+            "Laadi Polygloti avanguraamat (.bin) või (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Avanguraamatu käikude läbipaistvus (1 - 100%)",
+            "Muuda avanguraamatu noolte läbipaistvust"
+        ],
+        "bookMoveColorHex": [
+            "Avanguraamatu käigu värv",
+            "Avanguraamatu noolte värv"
+        ],
+        "alwaysMyTurn": [
+            "Alati minu kord",
+            "Sunni käik alati sinu käiguks"
+        ],
+        "moveDisplayDelay": [
+            "Käigu kuvamise viivitus (ms)",
+            "Kuva käikude nooled pärast seda aega"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Ainult oma käik",
+            "Saage käigu ettepanekud ainult oma käigul"
+        ],
+        "onlyShowTopMoves": [
+            "Kuva ainult parimad käigud",
+            "Kuva ainult parim käik, mille mootor leidis"
+        ],
+        "moveAsFilledSquares": [
+            "Kasuta värvilisi ruute",
+            "Muuda käikude nooled värvilisteks ruutudeks"
+        ],
+        "opponentArrowColorHex": [
+            "Vastase käikude noole värv",
+            "Vastase käikude noolte värv"
+        ],
+        "primaryArrowColorHex": [
+            "Peamise käikude noole värv",
+            "Parima käigu noole värv"
+        ],
+        "reverseSide": [
+            "Tagurpidi külg",
+            "Arvutab vastase parimad käigud"
+        ],
+        "mistakeArrowColorHex": [
+            "Vea värv",
+            "Halvema käigu värv"
+        ],
+        "blunderArrowColorHex": [
+            "Jämeda vea värv",
+            "Väga halva käigu värv"
+        ],
+        "missArrowColorHex": [
+            "Kasutamata jäänud võimaluse värv",
+            "Matist mööda lastud käigu värv"
+        ],
+        "onlyShowWarningMoves": [
+            "Ainult hoiatuskäigud",
+            "Peida kõik muud käigud"
+        ],
+        "markMistakeMoves": [
+            "Vead",
+            "Märgi vead"
+        ],
+        "markBlunderMoves": [
+            "Jämedad vead",
+            "Märgi jämedad vead"
+        ],
+        "markMissMoves": [
+            "Kasutamata võimalused",
+            "Märgi kasutamata jäänud matid"
+        ],
+        "secondaryArrowColorHex": [
+            "Teisejärgulise käikude noole värv",
+            "Muude käikude noolte värv"
+        ],
+        "ttsVoiceEnabled": [
+            "Käikude ettelugemine",
+            "Kuula parimaid käike"
+        ],
+        "ttsVoiceSpeed": [
+            "Kõne kiirus (1 - 100)",
+            "Suurem arv tähendab kiiremat kõnet"
+        ],
+        "themeColorHex": [
+            "Teema värv"
+        ],
+        "boardColorHex": [
+            "Laua värv"
+        ],
+        "boardColorHex2": [
+            "Laua värv 2"
+        ],
+        "chessFont": [
+            "Šahhi font"
+        ],
+        "backgroundTextureClass": [
+            "Taustatekstuur"
+        ],
+        "enableAdvancedElo": [
+            "Luba",
+            "Aktiveeri edasijõudnud elo seaded"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Mootor mängib sellel tasemel"
+        ],
+        "advancedEloDepth": [
+            "Otsingu sügavus (1 - 500)",
+            "Kui sügavale otsib mootor käike"
+        ],
+        "advancedEloSkill": [
+            "Oskuste tase (0 - 40)",
+            "Mootori oskuste tase"
+        ],
+        "advancedEloThreads": [
+            "Lõimed (1 - 32)",
+            "Mitmelõimelise mootori kasutatavate lõimede arv"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Mootori hashtabeli mälu limiit"
+        ],
+        "advancedEloMaxError": [
+            "Maksimaalne viga (0 - 1000)",
+            "Mootorid ei toeta seda"
+        ],
+        "advancedEloProbability": [
+            "Tõenäosus (0 - 1000)",
+            "Mootorid ei toeta seda"
+        ],
+        "renderOnExternalSite": [
+            "Renderi välisel saidil",
+            "Renderi välisel šahhi saidi laual"
+        ],
+        "renderSquarePlayer": [
+            "Oma tükkide kontroll",
+            "Näita ruute, mida sinu tükid kontrollivad"
+        ],
+        "renderSquareEnemy": [
+            "Vastase tükkide kontroll",
+            "Näita ruute, mida vastase tükid kontrollivad"
+        ],
+        "renderSquareContested": [
+            "Vaidlustatud ruudud",
+            "Näita ruute, mida mõlemad mängijad kontrollivad"
+        ],
+        "renderSquareSafe": [
+            "Kontrollimata ruudud",
+            "Tõsta türkiissiniselt esile ruudud, mida kummagi poole malendid ei kontrolli"
+        ],
+        "renderPiecePlayerCapture": [
+            "Ohustatud oma malendid",
+            "Näita 💧 malenditel, mida vastane võib lüüa"
+        ],
+        "renderPieceEnemyCapture": [
+            "Rünnatavad vastase malendid",
+            "Näita 🩸 malenditel, mida tasub rünnata"
+        ],
+        "renderPieceLongRange": [
+            "Diagonaalide nägemine",
+            "Näita kaugele ulatuvaid diagonaale"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Veergude ja ridade nägemine",
+            "Näita kaugele ulatuvaid veerge ja ridu"
+        ],
+        "renderKnightVision": [
+            "Ratsu nägemine",
+            "Näita ruute, mida ratsud näevad"
+        ],
+        "renderVisionSide": [
+            "Nähtavuse pool",
+            "Kelle malendeid näidata"
+        ],
+        "enableEveryPieceEvals": [
+            "Näita iga tüki osalust",
+            "Vaata, kui palju iga tükk positsiooni panustab"
+        ],
+        "feedbackEngineDepth": [
+            "Otsingu sügavus",
+            "Kui sügavale otsib tagasiside mootor"
+        ],
+        "enableEnemyFeedback": [
+            "Hinda vastast",
+            "Anna tagasisidet ka vastase kohta"
+        ],
+        "enableMoveRatings": [
+            "Käikude hinnangud",
+            "Kuva mootori mõtteid käikude kohta"
+        ],
+        "feedbackOnExternalSite": [
+            "Tagasiside välisel saidil",
+            "Kuva käikude tagasisidet maletahvlil (nt chess.com-i tahvlil)"
+        ],
+        "webhookEnabled": [
+            "Lubatud",
+            "Luba sellel profiilil saata webhooki sõnumeid"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Hoia see URL privaatne"
+        ],
+        "webhookMessageTemplate": [
+            "Sõnumi mall",
+            "Kasuta {variables}, et lisada maledata"
+        ],
+        "webhookIncludeBoard": [
+            "Lisa laua foto",
+            "Lisa praeguse malelaua pilt"
+        ],
+        "webhookIncludeRawUci": [
+            "Mootori toor-UCI",
+            "Saada mootorite toor-UCI read"
+        ],
+        "pip": [
+            "Hõljuv paneel",
+            "Oluline! Takistab A.C.A.S-i külmumist!"
+        ],
+        "pipBoard": [
+            "Kuva lauda",
+            "Näita kogu lauda tekstipõhise kuvamise asemel"
+        ],
+        "pipQuality": [
+            "Hõljuva paneeli kvaliteet",
+            "Madalam eraldusvõime võib olla kiirem. Vaikimisi: 50%."
+        ],
+        "movesOnDemand": [
+            "Käigud valimisel",
+            "Arvutab käigud malenditele, mille valid"
+        ],
+        "onlySuggestPieces": [
+            "Soovita ainult malendeid",
+            "Näita, millist malendit liigutada, ilma konkreetset käiku soovitamata"
+        ],
+        "isUserscriptGhost": [
+            "Kummitusskript",
+            "Hoia A.C.A.S-i joonised malelehest eemal"
+        ],
+        "ghostScreenOverlay": [
+            "Joonista ekraanile",
+            "Kasuta kohalikku serverit väljaspool malelehte joonistamiseks"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Nihe (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Nihe (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Lubatud",
+            "Kas väline male mootor on lubatud"
+        ],
+        "instanceRestartTriggerCode": [
+            "Taaskäivitamise nupp",
+            "Käivitab kõik instantsid uuesti, kasulik kui need seiskuvad"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Peitmise klahv",
+            "Näita või peida abifunktsioone, näiteks käigunooli"
+        ],
+        "engineEnemyElo": [
+            "Vastase ELO",
+            "Inimlikumaks mängu tegemiseks"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Automaatne peitmine (ms)",
+            "Peida abistavaid funktsioone automaatselt pärast selle aja möödumist"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -308,6 +670,26 @@
             "screenPermission": "Luba arvutusserverile ekraani salvestamine macOS-i seadetes.",
             "noDisplays": "Kuvarite pildid pole saadaval. Kontrolli ekraani salvestamise õigusi."
         },
+        "localPlay": {
+            "button": "Mängi",
+            "name": "Mängi A.C.A.S-i vastu",
+            "title": "Mängi kohalik malepartii oma A.C.A.S seadistuse vastu",
+            "undo": "Tagasi",
+            "undoTitle": "Võta viimane käik tagasi",
+            "flip": "Pööra",
+            "flipTitle": "Vaheta pooli",
+            "newGame": "Uus",
+            "newGameTitle": "Alusta uut mängu",
+            "close": "Sulge",
+            "closeTitle": "Sulge mäng",
+            "startFailed": "Kohalikku mängu ei saanud käivitada.",
+            "checkmateWin": "Matt! Sina võitsid.",
+            "checkmateLoss": "Matt! A.C.A.S võitis.",
+            "stalemate": "Viik (Patt)",
+            "repetition": "Viik (Kordus)",
+            "insufficientMaterial": "Viik (Ebapiisav materjal)",
+            "draw": "Viik"
+        },
         "serverUpdate": {
             "title": "Server vajab uuendust",
             "message": "Uuenda oma kohalik A.C.A.S server versioonile {version} või uuemale ja käivita see uuesti. Vanemad versioonid ei pruugi selle rakendusega õigesti töötada.",
@@ -324,7 +706,16 @@
             "dismiss": "Selge",
             "saveError": "Seda nõuannet ei õnnestunud salvestada. See võib järgmisel korral uuesti ilmuda."
         },
-        "ghostScreen": {"invalidOffset": "Sisesta täisarvulised piksliväärtused vahemikus -1000 kuni 1000.", "tagline":"Kohanda oma kummituskogemust","inactive":"Lülita kummitusskript ja kohalik server sisse.","connecting":"Kohaliku serveriga ühendamine...","available":"Ekraani ülekate on saadaval.","unavailable":"Ekraani ülekate pole saadaval.","update":"Uuenda kohalikku serverit ja ühenda uuesti.","paused":"Ekraani ülekate on pausil. Liiga palju jooniseid või server on hõivatud."},
+        "ghostScreen": {
+            "invalidOffset": "Sisesta täisarvulised piksliväärtused vahemikus -1000 kuni 1000.",
+            "tagline": "Kohanda oma kummituskogemust",
+            "inactive": "Lülita kummitusskript ja kohalik server sisse.",
+            "connecting": "Kohaliku serveriga ühendamine...",
+            "available": "Ekraani ülekate on saadaval.",
+            "unavailable": "Ekraani ülekate pole saadaval.",
+            "update": "Uuenda kohalikku serverit ja ühenda uuesti.",
+            "paused": "Ekraani ülekate on pausil. Liiga palju jooniseid või server on hõivatud."
+        },
         "pena": {
             "chattiness": "Automaatsed kommentaarid",
             "chattinessHint": "Kui sageli Pena pärast käike räägib",
@@ -355,8 +746,8 @@
             "connectingLocalServer": "Kohaliku serveriga ühendamine...",
             "downloadPena": "Laadi Pena alla",
             "effortNone": "Puudub",
-            "coach": "Maletreener, kes selgitab seisu",
-            "settingsSubtitle": "Isiklik õpetaja ja närvivõrgupõhine nõustaja",
+            "coach": "Sinu maletreener",
+            "settingsSubtitle": "Üsna ekslik närvivõrgupõhine nõustaja",
             "closeSettings": "Sulge Pena seaded",
             "model": "Mudel",
             "savedModel": "Salvestatud mudel",
@@ -383,8 +774,6 @@
             "brief": "Lühike",
             "fullAdvice": "Täielik nõuanne",
             "explanationHint": "Dünaamiline annab rohkem üksikasju, lühike on kokkuvõtlik",
-            "hideMoves": "Ära avalda käike",
-            "hideMovesHint": "Pena jagab ideid ja ütleb käigud ainult küsimise korral",
             "onlyAsked": "Räägi ainult küsimise korral",
             "onlyAskedHint": "Pena vaikib, kuni sa talle kirjutad või temaga räägid",
             "liveTeaching": "Reaalajas õpetamine laual",
@@ -584,13 +973,13 @@
             "temperatureHint": "0 annab ennustatava tulemuse, suurem väärtus lisab vaheldust",
             "chessLora": "Male-LoRA",
             "loraPena": "Pena LoRA",
-            "loraOff": "Väljas, tavaline Inkling",
+            "loraOff": "Väljas, tavaline Qwen",
             "loraCustom": "Sinu enda LoRA",
-            "loraUnpublished": "Pole veel avaldatud; praegu töötab tavaline Inkling",
+            "loraUnpublished": "Pole veel avaldatud; praegu töötab tavaline Qwen",
             "loraScale": "LoRA tugevus",
             "loraScaleHint": "1 on tavapärane, 0 lülitab selle välja",
             "ownLora": "Sinu enda LoRA",
-            "ownLoraHint": "GGUF LoRA-adapter Inkling 2 Mini jaoks",
+            "ownLoraHint": "GGUF LoRA-adapter Qwen3 jaoks",
             "uploadLora": "Laadi LoRA üles",
             "uploadLoraLabel": "Laadi üles oma LoRA-adapter",
             "removeLora": "Eemalda salvestatud LoRA",
@@ -598,7 +987,71 @@
             "prompt": "Viip",
             "systemPrompt": "Süsteemiviip",
             "systemPromptHint": "Kes Pena on ja kuidas ta räägib",
-            "resetPrompts": "Lähtesta viip"
+            "resetPrompts": "Lähtesta viip",
+            "minimalMode": "Töötab minimaalne versioon",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena režiim",
+            "penaModeAuto": "Automaatne (Qwen3 4B / Minimaalne varuvariant)",
+            "penaModeDesktop": "Täistreener (Kohalik server, Qwen3 4B)",
+            "penaModeLite": "Brauseri WebGPU (Qwen3 4B)",
+            "penaModeInstant": "Minimaalne (Kohene, allalaadimiseta)",
+            "penaModeHint": "Automaatne ühendub kohaliku serveriga või läheb üle Minimaalsele režiimile",
+            "penaModeHintMobile": "Töötab automaatselt brauseri WebGPU või Minimaalses režiimis",
+            "conceptDemoBadge": "Kontseptsiooninäide (Käimasolev partii jääb muutmata)",
+            "conceptDemoExit": "Tagasi partii juurde",
+            "conceptDemoSlide": "Slaid {current}/{total}",
+            "conceptDemoStep": "{title}, slaid {current}/{total}",
+            "conceptDemoPrev": "Eelmine slaid",
+            "conceptDemoNext": "Järgmine slaid",
+            "conceptDemoSlidesLabel": "{title} slaidid",
+            "quickPromptsLabel": "Kiired treeneriküsimused",
+            "quickGroupMoves": "Käigud ja taktika",
+            "quickGroupStrategy": "Strateegia ja seis",
+            "quickGroupGame": "Hinnang ja ülevaade",
+            "quickBestMove": "Parim käik",
+            "quickHint": "Vihje",
+            "quickWhy": "Miks?",
+            "quickThreats": "Ohud",
+            "quickMyLastMove": "Minu viimane käik",
+            "quickTheirLastMove": "Vastase viimane käik",
+            "quickMainPlan": "Põhiplaan",
+            "quickTargets": "Sihtmärgid",
+            "quickWorstPiece": "Nõrgim vigur",
+            "quickPawnBreak": "Etturiläbimurre",
+            "quickTrades": "Vahetused",
+            "quickKingSafety": "Kuninga turvalisus",
+            "quickWhoBetter": "Kes on ees?",
+            "quickEndgame": "Lõppmänguplaan",
+            "quickExplainSimply": "Seleta lihtsalt",
+            "quickGameRecap": "Partii kokkuvõte",
+            "quickMore": "Rohkem",
+            "quickDeeperClue": "Täpsem vihje",
+            "quickShowMove": "Näita käiku",
+            "quickShowLine": "Näita varianti",
+            "quickSecondOption": "2. valik",
+            "quickWhatIf": "Mis siis, kui...",
+            "quickConceptDemos": "Mõistetunnid",
+            "whatIfTitle": "Testi mis tahes lubatud käiku",
+            "whatIfClose": "Sulge",
+            "whatIfEmpty": "Selle malendifiltri jaoks pole lubatud käike.",
+            "filterAll": "Kõik",
+            "filterPawn": "Ettur",
+            "conceptPickerTitle": "Interaktiivsed mõistete minilauad",
+            "voiceCommandsLabel": "Pidevalt kuulavad häälkäsklused",
+            "voiceCommandsTitle": "Häälkäsklused (ütle nuppude nimesid)",
+            "voiceCommandsUnsupported": "See brauser ei toeta häälkäsklusi.",
+            "voiceLoadingLocal": "Kohaliku häälemudeli laadimine...",
+            "voiceLoadingLocalProgress": "Kohaliku häälemudeli laadimine... {percent}%",
+            "voiceMicBlocked": "Mikrofoni luba blokeeriti.",
+            "voiceMicMissing": "Häälkäskluste jaoks ei leitud mikrofoni.",
+            "voiceNetworkError": "Brauseri kõneteenusega ei saanud ühendust (kontrolli ühendust).",
+            "voiceLocalError": "Kohalikku häälemudelit ei saanud käivitada.",
+            "filterMovesLabel": "Filtreeri käike malendi järgi"
         },
         "weightsRuntime": "Käivitusviis",
         "weightsTrain": "Treeni DoppelMaiaga",
@@ -631,8 +1084,40 @@
         "suggestionMixPercentage": "Vali arv vahemikus 0 kuni 100",
         "variantSpeech": {
             "shoot": "seejärel lase nool ruudule {square}",
-            "names": { "pawn": "Ettur", "lance": "Oda", "silver": "Hõbekindral", "gold": "Kuldkindral", "cannon": "Kahur", "horse": "Hobune", "elephant": "Elevant", "advisor": "Nõuandja", "general": "Kindral", "chariot": "Sõjavanker", "soldier": "Sõdur", "dragonHorse": "Draakonhobune", "dragonKing": "Draakonikuningas", "archbishop": "Peapiiskop", "chancellor": "Kantsler", "amazon": "Amatsoon", "hawk": "Kull", "ferz": "Fers", "wazir": "Visiir", "centaur": "Kentaur", "commoner": "Tavaline kuningas", "banner": "Lipp", "drunkElephant": "Purjus elevant", "crownPrince": "Kroonprints", "dragon": "Draakon", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
-            "drop": "Aseta {piece} ruudule {square}", "promoted": "Edutatud {piece}", "promotionOnly": "edutamine", "unknownPiece": "Malend {symbol}"
+            "names": {
+                "pawn": "Ettur",
+                "lance": "Oda",
+                "silver": "Hõbekindral",
+                "gold": "Kuldkindral",
+                "cannon": "Kahur",
+                "horse": "Hobune",
+                "elephant": "Elevant",
+                "advisor": "Nõuandja",
+                "general": "Kindral",
+                "chariot": "Sõjavanker",
+                "soldier": "Sõdur",
+                "dragonHorse": "Draakonhobune",
+                "dragonKing": "Draakonikuningas",
+                "archbishop": "Peapiiskop",
+                "chancellor": "Kantsler",
+                "amazon": "Amatsoon",
+                "hawk": "Kull",
+                "ferz": "Fers",
+                "wazir": "Visiir",
+                "centaur": "Kentaur",
+                "commoner": "Tavaline kuningas",
+                "banner": "Lipp",
+                "drunkElephant": "Purjus elevant",
+                "crownPrince": "Kroonprints",
+                "dragon": "Draakon",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Ai wok"
+            },
+            "drop": "Aseta {piece} ruudule {square}",
+            "promoted": "Edutatud {piece}",
+            "promotionOnly": "edutamine",
+            "unknownPiece": "Malend {symbol}"
         },
         "personality": {
             "legacyNotice": "Vanad eelistused teisendati ligikaudselt. Vanu valemeid ning kella, värvi ja avangu üle kirjutavaid seadeid ei taastata.",
@@ -648,51 +1133,181 @@
             "colors": "Värvid",
             "colorsHint": "Teema ja laud",
             "closeColors": "Sulge värviseaded",
-            "customImage": "Kohandatud taustapilt", "blur": "Pildi hägusus", "dim": "Pildi tumendamine",
+            "customImage": "Kohandatud taustapilt",
+            "blur": "Pildi hägusus",
+            "dim": "Pildi tumendamine",
             "imageHint": "PNG, JPEG, WebP, GIF või AVIF, kuni 10 MB. Salvestatakse ainult sellesse brauserisse, mitte eksporditud seadetesse.",
-            "noImage": "Pilti pole valitud", "chooseImage": "Vali taustapilt", "removeImage": "Eemalda pilt",
-            "noBook": "Raamatut pole laaditud", "chooseBook": "Vali avanguraamat", "removeBook": "Eemalda avanguraamat",
-            "loadingImage": "Salvestatud pildi laadimine…", "imageUnavailable": "Salvestatud pilt pole saadaval. Vali pilt uuesti.",
-            "invalidImage": "Seda pilti ei saanud lugeda.", "imageType": "Vali PNG-, JPEG-, WebP-, GIF- või AVIF-pilt.", "imageSize": "Pildi suurus võib olla kuni 10 MB.",
-            "imageSaveFailed": "Taustapilti ei saanud salvestada. Salvestusruum pole saadaval või on täis.", "imageRemoveFailed": "Salvestatud taustapilti ei saanud eemaldada.",
-            "bookRemoveFailed": "Avanguraamatut ei saanud eemaldada.", "blurValue": "{value} pikslit", "dimValue": "{value} protsenti",
+            "noImage": "Pilti pole valitud",
+            "chooseImage": "Vali taustapilt",
+            "removeImage": "Eemalda pilt",
+            "noBook": "Raamatut pole laaditud",
+            "chooseBook": "Vali avanguraamat",
+            "removeBook": "Eemalda avanguraamat",
+            "loadingImage": "Salvestatud pildi laadimine…",
+            "imageUnavailable": "Salvestatud pilt pole saadaval. Vali pilt uuesti.",
+            "invalidImage": "Seda pilti ei saanud lugeda.",
+            "imageType": "Vali PNG-, JPEG-, WebP-, GIF- või AVIF-pilt.",
+            "imageSize": "Pildi suurus võib olla kuni 10 MB.",
+            "imageSaveFailed": "Taustapilti ei saanud salvestada. Salvestusruum pole saadaval või on täis.",
+            "imageRemoveFailed": "Salvestatud taustapilti ei saanud eemaldada.",
+            "bookRemoveFailed": "Avanguraamatut ei saanud eemaldada.",
+            "blurValue": "{value} pikslit",
+            "dimValue": "{value} protsenti",
             "textures": {
-                "eclipse": "Päikesevarjutus", "pulsar": "Pulsar", "supernova": "Supernoova",
+                "eclipse": "Päikesevarjutus",
+                "pulsar": "Pulsar",
+                "supernova": "Supernoova",
                 "black-hole": "Must auk",
-                "none": "Puudub", "chess": "Maleruudud", "paper": "Paber", "tartan": "Šoti ruudustik", "boxes": "Ruudustik", "dotted": "Täpid", "striped": "Triibud", "circles": "Ringid",
-                "isometric": "Isomeetriline", "abstract": "Abstraktne", "watercolor": "Akvarell", "pastel-watercolor": "Pastellakvarell", "frosted-glass": "Mattklaas", "liquid-glass": "Vedel klaas", "theme-glass": "Teemavärvi klaas",
-                "rainbow": "Vikerkaar", "linen": "Lina", "woven": "Kootud", "chevron": "Siksak", "diamonds": "Rombid", "blueprint": "Tehniline joonis", "waves": "Lained", "aurora": "Virmalised", "topographic": "Samakõrgusjooned", "starfield": "Tähistaevas",
-                "nebula": "Udukogu", "deep-space": "Süvakosmos", "hologram": "Hologramm", "orbital": "Orbiidid", "synthwave": "Synthwave", "cyberpunk": "Küberpunk", "custom-image": "Oma pilt"
+                "none": "Puudub",
+                "chess": "Maleruudud",
+                "paper": "Paber",
+                "tartan": "Šoti ruudustik",
+                "boxes": "Ruudustik",
+                "dotted": "Täpid",
+                "striped": "Triibud",
+                "circles": "Ringid",
+                "isometric": "Isomeetriline",
+                "abstract": "Abstraktne",
+                "watercolor": "Akvarell",
+                "pastel-watercolor": "Pastellakvarell",
+                "frosted-glass": "Mattklaas",
+                "liquid-glass": "Vedel klaas",
+                "theme-glass": "Teemavärvi klaas",
+                "rainbow": "Vikerkaar",
+                "linen": "Lina",
+                "woven": "Kootud",
+                "chevron": "Siksak",
+                "diamonds": "Rombid",
+                "blueprint": "Tehniline joonis",
+                "waves": "Lained",
+                "aurora": "Virmalised",
+                "topographic": "Samakõrgusjooned",
+                "starfield": "Tähistaevas",
+                "nebula": "Udukogu",
+                "deep-space": "Süvakosmos",
+                "hologram": "Hologramm",
+                "orbital": "Orbiidid",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Küberpunk",
+                "custom-image": "Oma pilt"
             }
         },
         "settingsNavbarGlobalSubtitle": "Seaded mõjutavad kõiki instantse",
         "settingsNavbarInstanceSubtitle": "Seaded mõjutavad ainult instantsi \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3 hinnangud on ligikaudsed. Usaldusväärseks analüüsiks kasuta Stockfishi.",
-            "winningMessages": ["See oli liiga lihtne", "Bro, kaota vahel ka", "Olen täitsa sõnatu.", "Sa oled Magnus vä?", "Bro, võta rahulikult.", "Kõik tänu mulle… ei, sulle.", "Joo veits vett", "JAAAAAAA!!!!!"],
-            "losingMessages": ["Meiega on kööga vä?", "Öö...", "Sa suudad paremini.", "Järgmine mäng, davai.", "Midaaaaaaa??", "Sa mängisid ju hästi", "Pole hullu", "Magnus teeb ka vigu"],
+            "winningMessages": [
+                "See oli liiga lihtne",
+                "Bro, kaota vahel ka",
+                "Olen täitsa sõnatu.",
+                "Sa oled Magnus vä?",
+                "Bro, võta rahulikult.",
+                "Kõik tänu mulle… ei, sulle.",
+                "Joo veits vett",
+                "JAAAAAAA!!!!!"
+            ],
+            "losingMessages": [
+                "Meiega on kööga vä?",
+                "Öö...",
+                "Sa suudad paremini.",
+                "Järgmine mäng, davai.",
+                "Midaaaaaaa??",
+                "Sa mängisid ju hästi",
+                "Pole hullu",
+                "Magnus teeb ka vigu"
+            ],
             "drawMessage": "Viik, hea partii",
-            "bookSummary": "oli raamatukäik", "bookSpeech": "Raamatukäik",
-            "summaryLabels": ["oli neutraalne", "oli ebatäpsus", "oli viga", "oli ränk viga", "oli katastroofiline", "oli hea", "oli suurepärane", "oli parim", "oli nõrk"],
-            "speechLabels": ["Neutraalne", "Ebatäpsus", "Viga", "Ränk viga", "Katastroofiline", "Hea", "Suurepärane", "Parim", "Nõrk"], "forcedSpeech": "Sunnitud",
-            "forcedSummary": "oli sunnitud", "beatsEngine": "oli parem kui mootor", "learningWaiting": "Tagasiside nägemiseks tee käik",
-            "learningUnavailable": "{move}: hinnangute ootel", "recorded": "Salvestatud hinnangutel võivad olla erinevad otsingusügavused.",
-            "eloEstimate": "Hinnanguline Elo", "accuracy": "Täpsus",
-            "yours": "Sinu", "opponent": "Vastane", "played": "Mängitud",
-            "labels": ["Neutraalne", "Ebatäpsus", "Viga", "Raske viga", "Katastroofiline", "Hea käik", "Suurepärane", "Parim käik", "Nõrk käik"],
-            "forced": "Sunnitud käik", "provisional": "esialgne", "eval": "Hinnang", "best": "Parim", "loss": "Hinnangu langus",
-            "depth": "Sügavus", "engine": "Mootor", "bestLine": "Parim jätk", "playedLine": "Mängitud jätk", "critical": "Kriitiline käik.",
-            "waiting": "Ootan salvestatud käiku.", "mismatch": "Käiguajalugu ei klapi või varianti ei toetata.",
-            "analyzing": "Analüüsin {move}…", "unavailable": "Hinnang pole saadaval."
+            "bookSummary": "oli raamatukäik",
+            "bookSpeech": "Raamatukäik",
+            "summaryLabels": [
+                "oli neutraalne",
+                "oli ebatäpsus",
+                "oli viga",
+                "oli ränk viga",
+                "oli katastroofiline",
+                "oli hea",
+                "oli suurepärane",
+                "oli parim",
+                "oli nõrk"
+            ],
+            "speechLabels": [
+                "Neutraalne",
+                "Ebatäpsus",
+                "Viga",
+                "Ränk viga",
+                "Katastroofiline",
+                "Hea",
+                "Suurepärane",
+                "Parim",
+                "Nõrk"
+            ],
+            "forcedSpeech": "Sunnitud",
+            "forcedSummary": "oli sunnitud",
+            "beatsEngine": "oli parem kui mootor",
+            "learningWaiting": "Tagasiside nägemiseks tee käik",
+            "learningUnavailable": "{move}: hinnangute ootel",
+            "recorded": "Salvestatud hinnangutel võivad olla erinevad otsingusügavused.",
+            "eloEstimate": "Hinnanguline Elo",
+            "accuracy": "Täpsus",
+            "yours": "Sinu",
+            "opponent": "Vastane",
+            "played": "Mängitud",
+            "labels": [
+                "Neutraalne",
+                "Ebatäpsus",
+                "Viga",
+                "Raske viga",
+                "Katastroofiline",
+                "Hea käik",
+                "Suurepärane",
+                "Parim käik",
+                "Nõrk käik"
+            ],
+            "forced": "Sunnitud käik",
+            "provisional": "esialgne",
+            "eval": "Hinnang",
+            "best": "Parim",
+            "loss": "Hinnangu langus",
+            "depth": "Sügavus",
+            "engine": "Mootor",
+            "bestLine": "Parim jätk",
+            "playedLine": "Mängitud jätk",
+            "critical": "Kriitiline käik.",
+            "waiting": "Ootan salvestatud käiku.",
+            "mismatch": "Käiguajalugu ei klapi või varianti ei toetata.",
+            "analyzing": "Analüüsin {move}…",
+            "unavailable": "Hinnang pole saadaval."
         },
         "moveSpeech": {
-            "hintPiece": "Käi ruudul {square} oleva malendiga", "hintDestination": "Käi ruudule {square}", "hintsFiltered": "Soovitused filtreeritud",
+            "hintPiece": "Käi ruudul {square} oleva malendiga",
+            "hintDestination": "Käi ruudule {square}",
+            "hintsFiltered": "Soovitused filtreeritud",
             "opponent": "Vastane: {move}",
-            "advantage": ["Oled tugevalt kaotusseisus", "Oled kaotusseisus", "Oled veidi halvemas seisus", "Seis on võrdne", "Oled veidi paremas seisus", "Oled võiduseisus", "Oled tugevalt võiduseisus"],
-            "lang": "et-EE", "pieces": { "K": "Kuningas", "Q": "Lipp", "R": "Vanker", "B": "Oda", "N": "Ratsu" },
-            "move": "{piece} väljale {square}", "capture": "{piece} lööb väljal {square}", "origin": "{piece} väljalt {square}",
-            "promotion": "muundumine: {piece}", "castleKingside": "Lühike vangerdus", "castleQueenside": "Pikk vangerdus",
-            "check": "tuli", "checkmate": "matt"
+            "advantage": [
+                "Oled tugevalt kaotusseisus",
+                "Oled kaotusseisus",
+                "Oled veidi halvemas seisus",
+                "Seis on võrdne",
+                "Oled veidi paremas seisus",
+                "Oled võiduseisus",
+                "Oled tugevalt võiduseisus"
+            ],
+            "lang": "et-EE",
+            "pieces": {
+                "K": "Kuningas",
+                "Q": "Lipp",
+                "R": "Vanker",
+                "B": "Oda",
+                "N": "Ratsu"
+            },
+            "move": "{piece} väljale {square}",
+            "capture": "{piece} lööb väljal {square}",
+            "origin": "{piece} väljalt {square}",
+            "promotion": "muundumine: {piece}",
+            "castleKingside": "Lühike vangerdus",
+            "castleQueenside": "Pikk vangerdus",
+            "check": "tuli",
+            "checkmate": "matt"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Vastase käiguaeg (ms)",
@@ -708,8 +1323,66 @@
             "addValuePointHint": "Lisa punkt valitud joonele",
             "textStepHint": "Tekst muutub igas punktis. Vali salvestatud valik või sisesta kohandatud tekst ja vali Kasuta teksti; silte ei interpoleerita.",
             "invalidEngineText": "See mootorivalik ei tohi sisaldada märke < või > ega juhtmärke ega olla reserveeritud sõna \"value\".",
-            "title": "Dünaamilised seaded", "subtitle": "Seaded muutuvad koos mänguga", "addLine": "＋ Joon", "removeLine": "Eemalda joon", "addPoint": "＋ Punkt", "deletePoint": "Kustuta punkt", "curve": "Kõver", "selectLine": "Vali joon", "step": "Astmeline", "linear": "Lineaarne", "smooth": "Sujuv", "pieceCount": "Malendite arv", "moveNumber": "Käigu number", "evaluation": "Hinnang (sinu eelis, cp)", "close": "Sulge redaktor", "variable": "Graafiku muutuja", "chooseSetting": "Muudetav seade", "zoomIn": "Suurenda", "zoomOut": "Vähenda", "fit": "Sobita graafik", "coordinates": "Punkti koordinaadid", "pointX": "Punkti X-väärtus", "pointY": "Punkti Y-väärtus",
-            "evaluationHint": "Negatiivne tähendab kaotusseisu, null võrdsust, positiivne võiduseisu. Viimane lõpetatud põhihinnang.", "fitHint": "Sobita mõlemad teljed, jättes joone ümber ruumi", "graphHint": "Lohista punkte ja tühja ala. Suumi näpistamise või kerimisega. Nooled liigutavad punkti, Shift kümne sammu võrra, Delete kustutab.", "exitFullscreen": "Välju täisekraanilt", "fullscreen": "Täisekraani graafik", "instance": "Eksemplar", "equal": "Võrdne (0 cp)", "visibility": "Näita ja rakenda kõverat või peida ja keela", "enableLine": "Luba ja näita {setting} profiilist {profile}", "selectedLine": "Valitud: {setting}, {profile}", "chooseLine": "Vali {setting}, {profile}", "currentValue": "Seade {setting}: praegune väärtus", "otherVariable": "Muutuja {variable} jaoks jooni pole. Olemasolevad kõverad kasutavad ", "noLines": "Jooni pole. Vali seade ja siis ＋ Joon.", "existingCurve": "Üks kõver seade ja profiili kohta väldib konflikte. Muutuja: {variable}. Muutmiseks redigeeri või eemalda kõver.", "addForProfile": "Lisa {setting} profiilile {profile}", "enableFirst": "Luba esmalt joon legendis", "addPointHint": "Lisa täisarvuline punkt", "stepLocked": "See seade kasutab ainult astmelist kõverat.", "editing": "Muudetakse: {setting}, {profile}.", "removeFromProfile": "Eemalda {setting} profiilist {profile}", "point": "Punkt {number}", "selectPoint": "Vali punkt koordinaatide muutmiseks.", "profileLines": "Seade {setting}: profiilijooned", "saveError": "Graafiku salvestamine nurjus. Kontrolli kasutajaskripti ühendust.", "variableLink": "Ava muutuja {variable} kõverad", "removeConfirm": "Eemaldada joon {setting} profiilist \"{profile}\"?\n\nKõik punktid kustutatakse ja salvestatud vaikeväärtus taastatakse.", "none": "Puudub", "savedDefault": "Salvestatud vaikeväärtus", "unavailable": "{value} (pole saadaval)", "override": "Dünaamiline asendus aktiivne: {value} ({variable}: {position}).", "waiting": "Kõver lubatud · oodatakse muutujat {variable}.", "defaultActive": "Kõver lubatud · kasutatakse salvestatud vaikeväärtust.", "disabled": "Dünaamiline kõver keelatud.", "noCurve": "Dünaamilist kõverat pole lubatud.", "description": "Salvestatud väärtus: {value}. Väli säilitab muudetava väärtuse, mida kasutatakse kõverata. Ava dünaamilised seaded kõvera muutmiseks.", "openSetting": "Ava seade {setting} dünaamilised seaded"
+            "title": "Dünaamilised seaded",
+            "subtitle": "Seaded muutuvad koos mänguga",
+            "addLine": "＋ Joon",
+            "removeLine": "Eemalda joon",
+            "addPoint": "＋ Punkt",
+            "deletePoint": "Kustuta punkt",
+            "curve": "Kõver",
+            "selectLine": "Vali joon",
+            "step": "Astmeline",
+            "linear": "Lineaarne",
+            "smooth": "Sujuv",
+            "pieceCount": "Malendite arv",
+            "moveNumber": "Käigu number",
+            "evaluation": "Hinnang (sinu eelis, cp)",
+            "close": "Sulge redaktor",
+            "variable": "Graafiku muutuja",
+            "chooseSetting": "Muudetav seade",
+            "zoomIn": "Suurenda",
+            "zoomOut": "Vähenda",
+            "fit": "Sobita graafik",
+            "coordinates": "Punkti koordinaadid",
+            "pointX": "Punkti X-väärtus",
+            "pointY": "Punkti Y-väärtus",
+            "evaluationHint": "Negatiivne tähendab kaotusseisu, null võrdsust, positiivne võiduseisu. Viimane lõpetatud põhihinnang.",
+            "fitHint": "Sobita mõlemad teljed, jättes joone ümber ruumi",
+            "graphHint": "Lohista punkte ja tühja ala. Suumi näpistamise või kerimisega. Nooled liigutavad punkti, Shift kümne sammu võrra, Delete kustutab.",
+            "exitFullscreen": "Välju täisekraanilt",
+            "fullscreen": "Täisekraani graafik",
+            "instance": "Eksemplar",
+            "equal": "Võrdne (0 cp)",
+            "visibility": "Näita ja rakenda kõverat või peida ja keela",
+            "enableLine": "Luba ja näita {setting} profiilist {profile}",
+            "selectedLine": "Valitud: {setting}, {profile}",
+            "chooseLine": "Vali {setting}, {profile}",
+            "currentValue": "Seade {setting}: praegune väärtus",
+            "otherVariable": "Muutuja {variable} jaoks jooni pole. Olemasolevad kõverad kasutavad ",
+            "noLines": "Jooni pole. Vali seade ja siis ＋ Joon.",
+            "existingCurve": "Üks kõver seade ja profiili kohta väldib konflikte. Muutuja: {variable}. Muutmiseks redigeeri või eemalda kõver.",
+            "addForProfile": "Lisa {setting} profiilile {profile}",
+            "enableFirst": "Luba esmalt joon legendis",
+            "addPointHint": "Lisa täisarvuline punkt",
+            "stepLocked": "See seade kasutab ainult astmelist kõverat.",
+            "editing": "Muudetakse: {setting}, {profile}.",
+            "removeFromProfile": "Eemalda {setting} profiilist {profile}",
+            "point": "Punkt {number}",
+            "selectPoint": "Vali punkt koordinaatide muutmiseks.",
+            "profileLines": "Seade {setting}: profiilijooned",
+            "saveError": "Graafiku salvestamine nurjus. Kontrolli kasutajaskripti ühendust.",
+            "variableLink": "Ava muutuja {variable} kõverad",
+            "removeConfirm": "Eemaldada joon {setting} profiilist \"{profile}\"?\n\nKõik punktid kustutatakse ja salvestatud vaikeväärtus taastatakse.",
+            "none": "Puudub",
+            "savedDefault": "Salvestatud vaikeväärtus",
+            "unavailable": "{value} (pole saadaval)",
+            "override": "Dünaamiline asendus aktiivne: {value} ({variable}: {position}).",
+            "waiting": "Kõver lubatud · oodatakse muutujat {variable}.",
+            "defaultActive": "Kõver lubatud · kasutatakse salvestatud vaikeväärtust.",
+            "disabled": "Dünaamiline kõver keelatud.",
+            "noCurve": "Dünaamilist kõverat pole lubatud.",
+            "description": "Salvestatud väärtus: {value}. Väli säilitab muudetava väärtuse, mida kasutatakse kõverata. Ava dünaamilised seaded kõvera muutmiseks.",
+            "openSetting": "Ava seade {setting} dünaamilised seaded"
         },
         "activityLog": {
             "showMilliseconds": "Näita ainult sekundeid ja millisekundeid",
@@ -720,10 +1393,36 @@
             "copyFailed": "Kopeerimine ebaõnnestus: {error}",
             "enableLogging": "Tegevuse logimine on VÄLJAS - klõpsa lubamiseks",
             "disableLogging": "Tegevuse logimine on sees - klõpsa keelamiseks",
-            "profile": "Profiil", "engine": "Mootor", "site": "Sait", "externalEngine": "Väline mootor",
-            "search": "Otsi", "searchPlaceholder": "Otsi logist…", "discordMessagePlaceholder": "Kirjuta siia oma Discordi sõnum…",
-            "title": "Tegevuslogi", "subtitle": "Mootori sõnumid, dünaamilised muudatused, hoiatused ja vead", "show": "Näita", "clear": "Tühjenda logi", "filter": "Filtreeri tüübi järgi", "all": "Kõik tegevused", "close": "Sulge logi", "instance": "Eksemplar", "empty": "Logikirjeid veel pole.", "status": "Näidatud {shown} · kokku {total}",
-            "types": { "engine-input": "Mootori sisend", "engine-output": "Mootori väljund", "dynamic-change": "Dünaamilised muudatused", "setting-change": "Seadete muudatused", "engine": "Mootori elutsükkel", "instance": "Eksemplari elutsükkel", "game": "Mängusündmused", "site": "Saidi sõnumid", "warning": "Hoiatused", "error": "Vead", "app": "Rakenduse sündmused" }
+            "profile": "Profiil",
+            "engine": "Mootor",
+            "site": "Sait",
+            "externalEngine": "Väline mootor",
+            "search": "Otsi",
+            "searchPlaceholder": "Otsi logist…",
+            "discordMessagePlaceholder": "Kirjuta siia oma Discordi sõnum…",
+            "title": "Tegevuslogi",
+            "subtitle": "Mootori sõnumid, dünaamilised muudatused, hoiatused ja vead",
+            "show": "Näita",
+            "clear": "Tühjenda logi",
+            "filter": "Filtreeri tüübi järgi",
+            "all": "Kõik tegevused",
+            "close": "Sulge logi",
+            "instance": "Eksemplar",
+            "empty": "Logikirjeid veel pole.",
+            "status": "Näidatud {shown} · kokku {total}",
+            "types": {
+                "engine-input": "Mootori sisend",
+                "engine-output": "Mootori väljund",
+                "dynamic-change": "Dünaamilised muudatused",
+                "setting-change": "Seadete muudatused",
+                "engine": "Mootori elutsükkel",
+                "instance": "Eksemplari elutsükkel",
+                "game": "Mängusündmused",
+                "site": "Saidi sõnumid",
+                "warning": "Hoiatused",
+                "error": "Vead",
+                "app": "Rakenduse sündmused"
+            }
         },
         "profileRemovalWarning": "Kas olete kindel, et soovite selle profiili eemaldada?\n\nSeda toimingut ei saa tühistada.",
         "settingsResetWarning": "Kas olete kindel, et soovite seaded lähtestada?\n\nOHT: See toiming on pöördumatu ja lähtestab kogu teie konfiguratsiooni!",
@@ -779,5 +1478,7 @@
         "desInputSubtitle": "Dünaamiliselt lisatud seade",
         "engineTextFileHint": "Kleebi sisu, mitte failitee. Vaikeväärtuste kasutamiseks jäta tühjaks. Muudatused taaskäivitavad mootori."
     },
-    "contributors": ["Tehisintellekt"]
+    "contributors": [
+        "Tehisintellekt"
+    ]
 }

@@ -219,9 +219,8 @@ export async function trainTransformer(data, send = () => {}) {
                 let gradients;
                 try {
                     gradients = model.gradients(inputs);
-                    const loss = (await gradients.value.data())[0];
+                    const [[loss], [probability]] = await Promise.all([gradients.value.data(), gradients.probability.data()]);
                     if(!Number.isFinite(loss)) throw new Error('Nonfinite full model training loss. No model was exported.');
-                    const probability = (await gradients.probability.data())[0];
                     const gradientNorm = await optimizer.apply(gradients.grads);
                     updates++;
                     const last = rows.at(-1);

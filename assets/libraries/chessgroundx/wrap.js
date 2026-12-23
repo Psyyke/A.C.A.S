@@ -155,6 +155,8 @@ export function renderWrap(element, s) {
     const extension = createEl('extension');
     container.appendChild(extension);
     const board = createEl('cg-board');
+    const squaresSvg = createSquaresSvg(s.dimensions);
+    board.appendChild(squaresSvg);
     container.appendChild(board);
     let pocketBottom, pocketTop;
     if (isMiniBoard(element)) {
@@ -207,6 +209,7 @@ export function renderWrap(element, s) {
         pocketTop,
         pocketBottom,
         board,
+        squaresSvg,
         container,
         wrap: element,
         ghost,
@@ -214,6 +217,69 @@ export function renderWrap(element, s) {
         customSvg,
         autoPieces,
     };
+}
+let nextSquaresSvgId = 0;
+function createRadialGradient(id, r, stops) {
+    const grad = setAttributes(createSVG('radialGradient'), { id, cx: '50%', cy: '50%', r });
+    for (const [offset, color] of stops) {
+        grad.appendChild(setAttributes(createSVG('stop'), { offset, 'stop-color': color }));
+    }
+    return grad;
+}
+function createSquaresSvg(dimensions) {
+    const gid = ++nextSquaresSvgId;
+    const svg = setAttributes(createSVG('svg'), {
+        class: 'cg-squares',
+        viewBox: `0 0 ${dimensions.width} ${dimensions.height}`,
+        preserveAspectRatio: 'none',
+        'shape-rendering': 'crispEdges',
+    });
+    const defs = createSVG('defs');
+    const moveDestId = `cg-sq-${gid}-move-dest`;
+    const ocMoveDestId = `cg-sq-${gid}-oc-move-dest`;
+    const premoveDestId = `cg-sq-${gid}-premove-dest`;
+    const ocPremoveDestId = `cg-sq-${gid}-oc-premove-dest`;
+    const checkId = `cg-sq-${gid}-check`;
+    defs.appendChild(createRadialGradient(moveDestId, '70.71%', [
+        ['22%', 'rgba(20, 85, 30, 0.5)'],
+        ['22.8%', 'rgba(20, 85, 30, 0)'],
+    ]));
+    defs.appendChild(createRadialGradient(ocMoveDestId, '70.71%', [
+        ['79.5%', 'rgba(20, 85, 0, 0)'],
+        ['80.3%', 'rgba(20, 85, 0, 0.3)'],
+    ]));
+    defs.appendChild(createRadialGradient(premoveDestId, '70.71%', [
+        ['22%', 'rgba(20, 30, 85, 0.5)'],
+        ['22.8%', 'rgba(20, 30, 85, 0)'],
+    ]));
+    defs.appendChild(createRadialGradient(ocPremoveDestId, '70.71%', [
+        ['79.5%', 'rgba(20, 30, 85, 0)'],
+        ['80.3%', 'rgba(20, 30, 85, 0.2)'],
+    ]));
+    defs.appendChild(createRadialGradient(checkId, '70.71%', [
+        ['0%', 'rgba(255, 0, 0, 1)'],
+        ['25%', 'rgba(231, 0, 0, 1)'],
+        ['89%', 'rgba(169, 0, 0, 0)'],
+        ['100%', 'rgba(158, 0, 0, 0)'],
+    ]));
+    svg.appendChild(defs);
+    svg.appendChild(createSVG('g'));
+    svg.style.setProperty('--cg-move-dest', `url(#${moveDestId})`);
+    svg.style.setProperty('--cg-oc-move-dest', `url(#${ocMoveDestId})`);
+    svg.style.setProperty('--cg-premove-dest', `url(#${premoveDestId})`);
+    svg.style.setProperty('--cg-oc-premove-dest', `url(#${ocPremoveDestId})`);
+    svg.style.setProperty('--cg-check', `url(#${checkId})`);
+    svg.cgSquareFills = {
+        'last-move': 'rgba(155, 199, 0, 0.41)',
+        'selected': 'rgba(20, 85, 30, 0.5)',
+        'current-premove': 'rgba(20, 30, 85, 0.5)',
+        'move-dest': `url(#${moveDestId})`,
+        'move-dest oc': `url(#${ocMoveDestId})`,
+        'premove-dest': `url(#${premoveDestId})`,
+        'premove-dest oc': `url(#${ocPremoveDestId})`,
+        'check': `url(#${checkId})`,
+    };
+    return svg;
 }
 function renderCoords(elems, className) {
     const el = createEl('coords', className);

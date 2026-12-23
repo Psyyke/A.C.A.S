@@ -30,29 +30,120 @@
         "[data-translation-hint-movement-destination]": "Միայն առանց վերցնելու քայլեր, միայն նպատակային դաշտը",
         "[data-translation-hint-captures-piece]": "Միայն վերցումներ, միայն խաղաքարը",
         "[data-translation-hint-movement-piece]": "Միայն առանց վերցնելու քայլեր, միայն խաղաքարը",
-        "[data-translation-learning-hints]": "Զտել ցուցադրվող խաղաքարերը", "[data-translation-hint-own-pieces]": "Ձեր խաղաքարերը", "[data-translation-hint-enemy-pieces]": "Մրցակցի խաղաքարերը",
-        "[data-translation-hint-full]": "Ամբողջ քայլը", "[data-translation-hint-piece]": "Միայն խաղաքարը", "[data-translation-hint-destination]": "Միայն նպատակային դաշտը", "[data-translation-warning-moves]": "Նախազգուշացնող քայլեր",
+        "[data-translation-learning-hints]": "Զտել ցուցադրվող խաղաքարերը",
+        "[data-translation-hint-own-pieces]": "Ձեր խաղաքարերը",
+        "[data-translation-hint-enemy-pieces]": "Մրցակցի խաղաքարերը",
+        "[data-translation-hint-full]": "Ամբողջ քայլը",
+        "[data-translation-hint-piece]": "Միայն խաղաքարը",
+        "[data-translation-hint-destination]": "Միայն նպատակային դաշտը",
+        "[data-translation-warning-moves]": "Նախազգուշացնող քայլեր",
         "[data-translation-warning-moves-hint]": "Ընտրեք, թե որ վատ քայլերը նշվեն",
         "[data-translation-hint-filter]": "Զտել առաջարկները՝ ըստ քայլ կատարող խաղաքարի",
-        "[data-translation-server-port]": "Սերվերի պորտը", "[data-translation-server-port-hint]": "Պետք է համապատասխանի A.C.A.S սերվերի հավելվածում նշված պորտին",
-        "#acas-is-free-reminder-text": "Օգնե՛ք՝ կիսվելով ձեր կարծիքով։", "#acas-logo-secondary": "Շախմատի օգնական", "#no-instances-title": "Սպասում ենք աշխատաշրջանների...",
-        "#no-instances-subtitle": "Ողջո՜ւյն։ Պատրա՞ստ եք խաղալու։ Բացեք շախմատային կայք և սկսենք միասին։ Ես կօգնեմ ձեզ։", "#see-supported-sites-btn": "Տեսնել բոլոր աջակցվող կայքերը",
-        ".battletested-sites .sites-title": "Լիովին փորձարկված", ".battletested-sites .sites-subtitle": "(Պետք է անխափան աշխատեն)", ".stable-sites .sites-title": "Կայուն", ".stable-sites .sites-subtitle": "(Լավ են աշխատում, բայց կարող են փոքր սխալներ լինել)", ".unstable-sites .sites-title": "Անորոշ", ".unstable-sites .sites-subtitle": "(Կարող են լավ աշխատել, սխալներ ունենալ կամ ընդհանրապես չաշխատել)",
-        "#settings-navbar-instance .text-content": "Աշխատաշրջան", "#settings-navbar-global": "Ընդհանուր", "#chess-engine-profile-dropdown .input-title": "Շախմատային շարժիչի պրոֆիլներ", "#chess-engine-profile-dropdown .input-subtitle": "Միաժամանակ կարող են ակտիվ լինել մի քանի պրոֆիլներ։", "#add-new-profile-button .text-content": "Ավելացնել նոր", ".tab-item[data-value=\"default\"] p": "Լռելյայն պրոֆիլ",
-        ".engine-panel-title": "Շարժիչ", ".visual-panel-title": "Տեսք", ".audible-panel-title": "Ձայն", ".misc-panel-title": "Այլ", ".hidden-panel-title": "Թաքնված",
-        "#tos-title": "Բարի՛ գալուստ, ընկեր։", ".tos-description": "Ուրախ ենք ձեզ տեսնել։ Օգտատիրոջ սկրիպտը տեղադրված է, իսկ A.C.A.S-ը պատրաստ է աշխատանքի։\n\nԾանոթացեք հնարավորություններին, փորձեք դրանք և ձեզ ազատ զգացեք։ Օգնությո՞ւն եք ուզում, թե՞ պարզապես հաճելի խաղ. եկե՛ք սկսենք։",
-        "#tos-continue-button": "Սկսել A.C.A.S-ը", "#tos-agreement-label": "Համաձայն եմ [[terms|Օգտագործման պայմաններին]] և [[privacy|Գաղտնիության քաղաքականությանը]]։", ".tos-link": "Կարդացել եմ օգտագործման պայմանները և համաձայն եմ դրանց։", ".tos-footer-small": "Օգտագործելով A.C.A.S-ը՝ հաստատում եք, որ կարդացել և հասկացել եք օգտագործման պայմանները և համաձայն եք պահպանել դրանք։", "#thanks-for-using-footer-text": "Շնորհակալություն A.C.A.S-ն օգտագործելու համար՝ մեկ ծրագրավորողի ձեռքով ստեղծված նախագիծ։",
-        ".no-updates-disclaimer-text": "Սրանց համար թարմացումներ մի՛ պահանջեք", ".tos-reminder-link": "Հիշե՛ք պահպանել օգտագործման պայմանները", "#install-title": "ՕԳՏԱՏԻՐՈՋ ՍԿՐԻՊՏԸ ՉԻ ԳՏՆՎԵԼ", ".violentmonkey-btn": "Ստանալ Violentmonkey", ".install-userscript-btn": "Տեղադրել օգտատիրոջ սկրիպտը", "#install-mobile-container .install-subtitle": "Բջջային սարքերի օգտատերերը կարող են փորձել սրանք ♡ ⤵",
-        "*[data-translation-random-gift]": "Պատահական նվեր", "*[data-translation-special-deals]": "Շնորհակալություն A.C.A.S-ն օգտագործելու համար։ Տեսեք այս նոր հատուկ առաջարկները։", "*[data-translation-get-my-deals]": "Դիտել առաջարկները", "*[data-translation-teamed-up]": "Մենք համագործակցում ենք AliExpress-ի հետ՝ A.C.A.S-ի օգտատերերին շահավետ առաջարկներ ներկայացնելու համար։ Հղումով անցնելուց հետո կատարված գնումները նպաստում են A.C.A.S-ի զարգացմանը։",
-        "*[data-translation-recommended-products]": "Առաջարկվող ապրանքներ", "*[data-translation-support-disclaimer]": "Ձեր գնումները, առանց ձեզ համար հավելյալ ծախսի, աջակցում են A.C.A.S-ի զարգացմանն ու նոր թարմացումներին։", "*[data-translation-visit-product-btn]": "Դիտել", "*[data-translation-acas-recommends]": "A.C.A.S-ը խորհուրդ է տալիս", "*[data-translation-find-more-deals]": "Գտնել այլ առաջարկներ",
-        "*[data-translation-we-are-partnered-ali]": "AliExpress-ի հետ համագործակցությամբ A.C.A.S-ի օգտատերերին շահավետ առաջարկներ ենք ներկայացնում։ Ձգտում ենք առաջարկել որակյալ, ոչ թե անպետք ապրանքներ։", "*[data-translation-if-you-find-something]": "Հավանած ապրանք գտա՞ք։ Հիանալի է։ Նույնիսկ այլ բան գնելիս մեր հղումից օգտվելն օգնում է մեզ։ Շատ շնորհակալ ենք։", "*[data-translation-support-page-thank-you]": "Շնորհակալություն ձեր աջակցության համար։", "*[data-translation-support-page-disclaimer]": "Սրանք գործընկերային հղումներ են. դրանց միջոցով գնում կատարելիս մենք միջնորդավճար ենք ստանում։ Դուք հավելյալ չեք վճարում, բայց աջակցում եք նախագծին։",
-        "*[data-translation-acas-connection-issues-title]": "Միացման խնդիրնե՞ր կան։", "*[data-translation-wiki-1]": "Սառեցումից խուսափելու համար A.C.A.S-ի միջերեսը միշտ տեսանելի պահեք առանձին պատուհանում։ Եթե խնդիրները շարունակվում են, վերագործարկեք համակարգիչը, օգտագործեք Violentmonkey և փորձեք Chromium-ի հիմքով զննարկիչ, օրինակ՝ Brave, լռելյայն կարգավորումներով։",
-        "*[data-translation-accessibility-title]": "Մատչելիության կարգավորումներ", "*[data-translation-accessibility-subtitle]": "Օգտագործումը հարմարեցրեք ձեզ", "*[data-translation-learn-more-here]": "Այս հնարավորությունների մասին ավելին կարդացեք այստեղ։", "*[data-translation-experimental-warning]": "Սա փորձնական հնարավորություն է և կարող է ճիշտ չաշխատել։", "*[data-translation-moves-text]": "Քայլերի գնահատում", "*[data-translation-remember-perfection]": "Հիշեք. շարժիչի քննադատությունը պարզապես համեմատություն է կատարյալ խաղի հետ։",
-        "*[data-translation-feedback-title]": "Քայլերի գնահատման կարգավորումներ", "*[data-translation-feedback-subtitle]": "Ստացեք ձեր քայլերի գնահատականը", "*[data-translation-rendering-title]": "Խաղատախտակի ցուցադրման կարգավորումներ", "*[data-translation-rendering-subtitle]": "Խաղատախտակին ցուցադրել տարբեր ցուցանիշներ", "*[data-translation-adelo-title]": "Ընդլայնված Elo", "*[data-translation-adelo-subtitle]": "Մանրամասն կարգավորեք շարժիչի խաղը",
-        "*[data-translation-engine-title]": "Շարժիչի կարգավորումներ", "*[data-translation-engine-subtitle]": "Ընտրեք նախընտրած շարժիչը", "*[data-translation-built-in-engine]": "Ներկառուցված շարժիչ", "*[data-translation-external-engine]": "Արտաքին շարժիչ", "*[data-translation-todo-text]": "Դեռ մշակման փուլում է...", "*[data-translation-more-engines]": "Գործարկման այլ ռեժիմում կարող են հասանելի լինել լրացուցիչ շարժիչներ։", "*[data-translation-default-tag]": "Լռելյայն", "*[data-translation-needs-fixing-tag]": "Ուղղման կարիք ունի", "*[data-translation-adelo-regular]": "Սովորական կարգավորումներ", "*[data-translation-not-supported-well]": "Լիարժեք չի աջակցվում",
-        "*[data-translation-squares-text]": "Դաշտեր", "#vision-side-dropdown .dropdown-item[data-value=\"both\"]": "Երկուսը", "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "Սեփական խաղաքարեր", "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "Մրցակցի խաղաքարեր", "*[data-translation-pieces-text]": "Խաղաքարեր", "*[data-translation-move-display-settings]": "Քայլերի առաջարկների կարգավորումներ", "*[data-translation-begging-title]": "Շնորհակալություն։", "*[data-translation-begging-subtitle]": "Կարծես A.C.A.S-ը ձեզ դուր է գալիս :)", "*[data-translation-begging-text]": "A.C.A.S-ի մշակումը շատ ժամանակ է պահանջում։ Հուսով եմ՝ այս աշխատանքը օգտակար է եղել ձեզ, և հաճույքով եք օգտվել դրանից։", "*[data-translation-begging-text-2]": "A.C.A.S-ի օգտագործման ժամանակը՝", "*[data-translation-begging-text-3]": "ժամ", "*[data-translation-begging-text-4]": "Բավական շատ պարտիաներ են։ Կցանկանա՞ք նվիրատվությամբ օգնել շարունակել նախագիծը։ Ընդունում ենք Monero,",
-        "*[data-translation-external-engine-2]": "Տեղադրեք A.C.A.S սերվերը", "*[data-translation-external-engine-3]": "արտաքին շարժիչներից օգտվելու համար", "*[data-translation-stat-ec]": "Շարժիչի հաշվարկներ", "*[data-translation-stat-ci]": "Ստեղծված աշխատաշրջաններ", "*[data-translation-stat-am]": "Ակտիվ րոպեներ", ".stable-engine-tag": "Կայուն", ".variants-engine-tag": "Տարբերակներ", ".realistic-engine-tag": "Մարդանման", ".unstable-engine-tag": "Անկայուն", ".multithread-tag": "Բազմահոսք",
-        "*[data-translation-ffs-title]": "Լողացող վահանակի կարգավորումներ", "*[data-translation-ffs-subtitle]": "Հիմնականում Firefox-ի օգտատերերի համար", "*[data-translation-ffs-instructions]": "Լողացող վահանակը բաց պահեք, այլապես A.C.A.S-ը չի աշխատի։ Այս գործառույթն անջատելիս ինքնաբերաբար կիրառվում է ձայնային հնարք, որը որոշ դիտարկիչներում կարող է A.C.A.S-ն ակտիվ պահել առանց վահանակի։ Եթե ինչ-որ բան չի աշխատում, փորձեք Chrome-ը և A.C.A.S-ը տեսանելի պահեք բաժանված էկրանին։", "*[data-translation-webhook-title]": "Հաղորդագրություններ", "*[data-translation-webhook-subtitle]": "Կարգավորել Discord webhook հաղորդագրությունները", "*[data-translation-webhook-available-variables]": "Հասանելի փոփոխականներ", "*[data-translation-ffs-videostream]": "Տեսահոսք", "#des-no-result-text": "Որոշ կարգավորումներ դինամիկ կերպով ստացվում են շարժիչի UCI ելքից։ Շարժիչը գործարկելու և դինամիկ կարգավորումները բեռնելու համար բացեք շախմատային խաղատախտակ։",
+        "[data-translation-server-port]": "Սերվերի պորտը",
+        "[data-translation-server-port-hint]": "Պետք է համապատասխանի A.C.A.S սերվերի հավելվածում նշված պորտին",
+        "#acas-is-free-reminder-text": "Օգնե՛ք՝ կիսվելով ձեր կարծիքով։",
+        "#acas-logo-secondary": "Շախմատի օգնական",
+        "#no-instances-title": "Սպասում ենք աշխատաշրջանների...",
+        "#no-instances-subtitle": "Ողջո՜ւյն։ Պատրա՞ստ եք խաղալու։ Բացեք շախմատային կայք և սկսենք միասին։ Ես կօգնեմ ձեզ։",
+        "#see-supported-sites-btn": "Տեսնել բոլոր աջակցվող կայքերը",
+        ".battletested-sites .sites-title": "Լիովին փորձարկված",
+        ".battletested-sites .sites-subtitle": "(Պետք է անխափան աշխատեն)",
+        ".stable-sites .sites-title": "Կայուն",
+        ".stable-sites .sites-subtitle": "(Լավ են աշխատում, բայց կարող են փոքր սխալներ լինել)",
+        ".unstable-sites .sites-title": "Անորոշ",
+        ".unstable-sites .sites-subtitle": "(Կարող են լավ աշխատել, սխալներ ունենալ կամ ընդհանրապես չաշխատել)",
+        "#settings-navbar-instance .text-content": "Աշխատաշրջան",
+        "#settings-navbar-global": "Ընդհանուր",
+        "#chess-engine-profile-dropdown .input-title": "Շախմատային շարժիչի պրոֆիլներ",
+        "#chess-engine-profile-dropdown .input-subtitle": "Միաժամանակ կարող են ակտիվ լինել մի քանի պրոֆիլներ։",
+        "#add-new-profile-button .text-content": "Ավելացնել նոր",
+        ".tab-item[data-value=\"default\"] p": "Լռելյայն պրոֆիլ",
+        ".engine-panel-title": "Շարժիչ",
+        ".visual-panel-title": "Տեսք",
+        ".audible-panel-title": "Ձայն",
+        ".misc-panel-title": "Այլ",
+        ".hidden-panel-title": "Թաքնված",
+        "#tos-title": "Բարի՛ գալուստ, ընկեր։",
+        ".tos-description": "Ուրախ ենք ձեզ տեսնել։ Օգտատիրոջ սկրիպտը տեղադրված է, իսկ A.C.A.S-ը պատրաստ է աշխատանքի։\n\nԾանոթացեք հնարավորություններին, փորձեք դրանք և ձեզ ազատ զգացեք։ Օգնությո՞ւն եք ուզում, թե՞ պարզապես հաճելի խաղ. եկե՛ք սկսենք։",
+        "#tos-continue-button": "Սկսել A.C.A.S-ը",
+        "#tos-agreement-label": "Համաձայն եմ [[terms|Օգտագործման պայմաններին]] և [[privacy|Գաղտնիության քաղաքականությանը]]։",
+        ".tos-link": "Կարդացել եմ օգտագործման պայմանները և համաձայն եմ դրանց։",
+        ".tos-footer-small": "Օգտագործելով A.C.A.S-ը՝ հաստատում եք, որ կարդացել և հասկացել եք օգտագործման պայմանները և համաձայն եք պահպանել դրանք։",
+        "#thanks-for-using-footer-text": "Շնորհակալություն A.C.A.S-ն օգտագործելու համար՝ մեկ ծրագրավորողի ձեռքով ստեղծված նախագիծ։",
+        ".no-updates-disclaimer-text": "Սրանց համար թարմացումներ մի՛ պահանջեք",
+        ".tos-reminder-link": "Հիշե՛ք պահպանել օգտագործման պայմանները",
+        "#install-title": "ՕԳՏԱՏԻՐՈՋ ՍԿՐԻՊՏԸ ՉԻ ԳՏՆՎԵԼ",
+        ".violentmonkey-btn": "Ստանալ Violentmonkey",
+        ".install-userscript-btn": "Տեղադրել օգտատիրոջ սկրիպտը",
+        "#install-mobile-container .install-subtitle": "Բջջային սարքերի օգտատերերը կարող են փորձել սրանք ♡ ⤵",
+        "*[data-translation-random-gift]": "Պատահական նվեր",
+        "*[data-translation-special-deals]": "Շնորհակալություն A.C.A.S-ն օգտագործելու համար։ Տեսեք այս նոր հատուկ առաջարկները։",
+        "*[data-translation-get-my-deals]": "Դիտել առաջարկները",
+        "*[data-translation-teamed-up]": "Մենք համագործակցում ենք AliExpress-ի հետ՝ A.C.A.S-ի օգտատերերին շահավետ առաջարկներ ներկայացնելու համար։ Հղումով անցնելուց հետո կատարված գնումները նպաստում են A.C.A.S-ի զարգացմանը։",
+        "*[data-translation-recommended-products]": "Առաջարկվող ապրանքներ",
+        "*[data-translation-support-disclaimer]": "Ձեր գնումները, առանց ձեզ համար հավելյալ ծախսի, աջակցում են A.C.A.S-ի զարգացմանն ու նոր թարմացումներին։",
+        "*[data-translation-visit-product-btn]": "Դիտել",
+        "*[data-translation-acas-recommends]": "A.C.A.S-ը խորհուրդ է տալիս",
+        "*[data-translation-find-more-deals]": "Գտնել այլ առաջարկներ",
+        "*[data-translation-we-are-partnered-ali]": "AliExpress-ի հետ համագործակցությամբ A.C.A.S-ի օգտատերերին շահավետ առաջարկներ ենք ներկայացնում։ Ձգտում ենք առաջարկել որակյալ, ոչ թե անպետք ապրանքներ։",
+        "*[data-translation-if-you-find-something]": "Հավանած ապրանք գտա՞ք։ Հիանալի է։ Նույնիսկ այլ բան գնելիս մեր հղումից օգտվելն օգնում է մեզ։ Շատ շնորհակալ ենք։",
+        "*[data-translation-support-page-thank-you]": "Շնորհակալություն ձեր աջակցության համար։",
+        "*[data-translation-support-page-disclaimer]": "Սրանք գործընկերային հղումներ են. դրանց միջոցով գնում կատարելիս մենք միջնորդավճար ենք ստանում։ Դուք հավելյալ չեք վճարում, բայց աջակցում եք նախագծին։",
+        "*[data-translation-acas-connection-issues-title]": "Միացման խնդիրնե՞ր կան։",
+        "*[data-translation-wiki-1]": "Սառեցումից խուսափելու համար A.C.A.S-ի միջերեսը միշտ տեսանելի պահեք առանձին պատուհանում։ Եթե խնդիրները շարունակվում են, վերագործարկեք համակարգիչը, օգտագործեք Violentmonkey և փորձեք Chromium-ի հիմքով զննարկիչ, օրինակ՝ Brave, լռելյայն կարգավորումներով։",
+        "*[data-translation-accessibility-title]": "Մատչելիության կարգավորումներ",
+        "*[data-translation-accessibility-subtitle]": "Օգտագործումը հարմարեցրեք ձեզ",
+        "*[data-translation-learn-more-here]": "Այս հնարավորությունների մասին ավելին կարդացեք այստեղ։",
+        "*[data-translation-experimental-warning]": "Սա փորձնական հնարավորություն է և կարող է ճիշտ չաշխատել։",
+        "*[data-translation-moves-text]": "Քայլերի գնահատում",
+        "*[data-translation-remember-perfection]": "Հիշեք. շարժիչի քննադատությունը պարզապես համեմատություն է կատարյալ խաղի հետ։",
+        "*[data-translation-feedback-title]": "Քայլերի գնահատման կարգավորումներ",
+        "*[data-translation-feedback-subtitle]": "Ստացեք ձեր քայլերի գնահատականը",
+        "*[data-translation-rendering-title]": "Խաղատախտակի ցուցադրման կարգավորումներ",
+        "*[data-translation-rendering-subtitle]": "Խաղատախտակին ցուցադրել տարբեր ցուցանիշներ",
+        "*[data-translation-adelo-title]": "Ընդլայնված Elo",
+        "*[data-translation-adelo-subtitle]": "Մանրամասն կարգավորեք շարժիչի խաղը",
+        "*[data-translation-engine-title]": "Շարժիչի կարգավորումներ",
+        "*[data-translation-engine-subtitle]": "Ընտրեք նախընտրած շարժիչը",
+        "*[data-translation-built-in-engine]": "Ներկառուցված շարժիչ",
+        "*[data-translation-external-engine]": "Արտաքին շարժիչ",
+        "*[data-translation-todo-text]": "Դեռ մշակման փուլում է...",
+        "*[data-translation-more-engines]": "Գործարկման այլ ռեժիմում կարող են հասանելի լինել լրացուցիչ շարժիչներ։",
+        "*[data-translation-default-tag]": "Լռելյայն",
+        "*[data-translation-needs-fixing-tag]": "Ուղղման կարիք ունի",
+        "*[data-translation-adelo-regular]": "Սովորական կարգավորումներ",
+        "*[data-translation-not-supported-well]": "Լիարժեք չի աջակցվում",
+        "*[data-translation-squares-text]": "Դաշտեր",
+        "#vision-side-dropdown .dropdown-item[data-value=\"both\"]": "Երկուսը",
+        "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "Սեփական խաղաքարեր",
+        "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "Մրցակցի խաղաքարեր",
+        "*[data-translation-pieces-text]": "Խաղաքարեր",
+        "*[data-translation-move-display-settings]": "Քայլերի առաջարկների կարգավորումներ",
+        "*[data-translation-begging-title]": "Շնորհակալություն։",
+        "*[data-translation-begging-subtitle]": "Կարծես A.C.A.S-ը ձեզ դուր է գալիս :)",
+        "*[data-translation-begging-text]": "A.C.A.S-ի մշակումը շատ ժամանակ է պահանջում։ Հուսով եմ՝ այս աշխատանքը օգտակար է եղել ձեզ, և հաճույքով եք օգտվել դրանից։",
+        "*[data-translation-begging-text-2]": "A.C.A.S-ի օգտագործման ժամանակը՝",
+        "*[data-translation-begging-text-3]": "ժամ",
+        "*[data-translation-begging-text-4]": "Բավական շատ պարտիաներ են։ Կցանկանա՞ք նվիրատվությամբ օգնել շարունակել նախագիծը։ Ընդունում ենք Monero,",
+        "*[data-translation-external-engine-2]": "Տեղադրեք A.C.A.S սերվերը",
+        "*[data-translation-external-engine-3]": "արտաքին շարժիչներից օգտվելու համար",
+        "*[data-translation-stat-ec]": "Շարժիչի հաշվարկներ",
+        "*[data-translation-stat-up]": "Եզակի դիրքեր",
+        "*[data-translation-stat-ci]": "Ստեղծված աշխատաշրջաններ",
+        "*[data-translation-stat-am]": "Ակտիվ րոպեներ",
+        ".stable-engine-tag": "Կայուն",
+        ".variants-engine-tag": "Տարբերակներ",
+        ".realistic-engine-tag": "Մարդանման",
+        ".unstable-engine-tag": "Անկայուն",
+        ".multithread-tag": "Բազմահոսք",
+        "*[data-translation-ffs-title]": "Լողացող վահանակի կարգավորումներ",
+        "*[data-translation-ffs-subtitle]": "Հիմնականում Firefox-ի օգտատերերի համար",
+        "*[data-translation-ffs-instructions]": "Լողացող վահանակը բաց պահեք, այլապես A.C.A.S-ը չի աշխատի։ Այս գործառույթն անջատելիս ինքնաբերաբար կիրառվում է ձայնային հնարք, որը որոշ դիտարկիչներում կարող է A.C.A.S-ն ակտիվ պահել առանց վահանակի։ Եթե ինչ-որ բան չի աշխատում, փորձեք Chrome-ը և A.C.A.S-ը տեսանելի պահեք բաժանված էկրանին։",
+        "*[data-translation-webhook-title]": "Հաղորդագրություններ",
+        "*[data-translation-webhook-subtitle]": "Կարգավորել Discord webhook հաղորդագրությունները",
+        "*[data-translation-webhook-available-variables]": "Հասանելի փոփոխականներ",
+        "*[data-translation-ffs-videostream]": "Տեսահոսք",
+        "#des-no-result-text": "Որոշ կարգավորումներ դինամիկ կերպով ստացվում են շարժիչի UCI ելքից։ Շարժիչը գործարկելու և դինամիկ կարգավորումները բեռնելու համար բացեք շախմատային խաղատախտակ։",
         "[data-translation-mix-prefer-book-hint]": "Համօգտագործվող խմբում առաջնություն է տրվում բոլոր մասնակցող գրքերին",
         "[data-translation-mix-personality]": "የባህሪ ልማዶችን ተከተል",
         "[data-translation-mix-personality-hint]": "ከእነዚህ መቶኛዎች ይልቅ የባህሪውን የተማሩ የስህተት መጠኖች ይጠቀማል",
@@ -70,50 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Ընտրեք, ինչ առաջարկներ է այս պրոֆիլը ֆիլտրում"
     },
     "configTranslations": {
-        "showFutureMoves": ["Ապագա քայլեր","Քայլեր, որոնք շարժիչը սպասում է"],
-        "futureMoveCount": ["Ապագա քայլերի քանակ"],
-        "futureMovesOnHover": ["Միայն սավառնելիս","Ցույց տալ խաղաքարի վրա սավառնելիս"],
-        "concealAssistanceActive": ["እርዳታን ደብቅ", "ትንታኔውን ሳያቆሙ ፍንጮችን ይደብቁ እና ንግግሩን ያቁሙ"],
-        "mediaKeepAlive": ["የጀርባ ድምፅ", "ተንሳፋፊው ፓነል ሲዘጋ መተግበሪያው እንዲቀጥል ይሞክራል"],
-        "ghostScreenCapture": ["Կարդալ էկրանը սերվերի միջոցով", "Թույլ տալ տեղական սերվերին գտնել և կարդալ խաղատախտակը՝ առանց դիտարկչում էկրանը կիսելու"],
-        "advancedSearchMode": ["Որոնման ռեժիմ","Ընտրեք որոնման սահմանը"],
-        "advancedSearchMovetime": ["Շարժիչի քայլի ժամանակը (մվ)","Ժամանակը յուրաքանչյուր քայլի համար"],
-        "pipSharedBoard": ["Ընդհանուր խաղատախտակ", "Օգտագործեք մեկ խաղատախտակ այլ պրոֆիլների հետ"],
-        "pipEval": ["Ցույց տալ գնահատականը", "Ցույց տալ գնահատման սանդղակն ու միավորը լողացող վահանակի բոլոր ռեժիմներում"],
-        "feedbackMoveCounts": ["Քայլերի քանակը լողացող վահանակում", "Ցույց տալ քայլերի գնահատականների քանակը ուսուցման ռեժիմից դուրս"],
-        "learningPvAnimation": ["Լավագույն շարունակության անիմացիա", "Լողացող վահանակում ցուցադրել լավագույն շարունակության անիմացիան"],
-        "learningPvAnimationStopOnEnemyMove": ["Կանգնեցնել մրցակցի քայլից հետո", "Կանգնեցնել անիմացիան, երբ մրցակիցը քայլ է կատարում"],
-        "learningMode": ["Ուսուցման ռեժիմ", "Վերլուծեք ձեր վերջին քայլը այս պրոֆիլի շարժիչով"],
-        "feedbackInPip": ["Հետադարձ կապը լողացող վահանակում", "Ցուցադրել հակիրճ հետադարձ կապ լողացող վահանակում"],
-        "feedbackEloEstimate": ["የተገመተ Elo እና ትክክለኛነት", "ግምታዊ ደረጃ እና ትክክለኛነት አሳይ"],
-        "feedbackEmojis": ["Գնահատման էմոջիներ", "Ցուցադրել գնահատման էմոջիներ ձեր քայլերի կողքին"],
-        "renderSquareAsDots": ["Օգտագործել կենտրոնական կետեր", "Դաշտերն ամբողջությամբ գունավորելու փոխարեն գույները ցույց տալ կենտրոնի փոքր կետերով"], "hintDetail": ["Քայլի մանրամասնություն", "Ընտրեք՝ ինչ ցուցադրել"],
-        "suggestEnemyPawn": ["Զինվոր"], "suggestEnemyKnight": ["Ձի"], "suggestEnemyBishop": ["Փիղ"], "suggestEnemyRook": ["Նավակ"], "suggestEnemyQueen": ["Թագուհի"], "suggestEnemyKing": ["Արքա"], "suggestEnemyOtherPieces": ["Այլ խաղաքարեր"], "suggestPawn": ["Զինվոր"], "suggestKnight": ["Ձի"], "suggestBishop": ["Փիղ"], "suggestRook": ["Նավակ"], "suggestQueen": ["Թագուհի"], "suggestKing": ["Արքա"], "suggestOtherPieces": ["Այլ խաղաքարեր"],
-        "ttsAnnounceEnemyMoves": ["Հնչեցնել մրցակցի քայլերը", "Լսել մրցակցի վերջին քայլը"], "ttsAnnounceEvaluation": ["Հնչեցնել առավելության փոփոխությունները", "Լսել, երբ առավելություն եք ստանում կամ կորցնում"], "engineEnabled": ["Միացված", "Միացնել կամ անջատել այս շարժիչը"], "chessEngine": ["Շախմատային շարժիչ", "Ավելին կարդացեք այստեղ"], "chessVariant": ["Շախմատի տարբերակ", "Ավելին կարդացեք այստեղ"], "useChess960": ["Պատահական շախմատ (Chess960)", "Օգտագործել Chess960 տարբերակը"], "engineElo": ["Շարժիչի Elo", "Որքան մեծ է թիվը, այնքան ուժեղ է շարժիչը"],
-        "webhookEnabled": ["Միացված", "Թույլատրել այս պրոֆիլին webhook հաղորդագրություններ ուղարկել"], "webhookUrl": ["Discord webhook URL", "Այս հասցեն գաղտնի պահեք"], "webhookMessageTemplate": ["Հաղորդագրության ձևանմուշ", "Շախմատային տվյալներ տեղադրելու համար օգտագործեք {variables}"], "webhookIncludeBoard": ["Կցել խաղատախտակի պատկերը", "Կցել ընթացիկ խաղատախտակի պատկերը"], "webhookIncludeRawUci": ["Շարժիչի UCI-ն առանց փոփոխության", "Շարժիչի UCI տողերն ուղարկել անփոփոխ"],
-        "moveSuggestionAmount": ["Քայլերի առաջարկներ", "Քանի քայլի առաջարկ ցուցադրել"], "maxMovetime": ["Քայլի առավելագույն ժամանակը (ms)", "1000 ms-ը 1 վայրկյան է"], "arrowOpacity": ["Քայլերի անթափանցիկություն (1 - 100%)", "Փոխել ցուցադրվող քայլերի անթափանցիկությունը"], "autoMove": ["Ավտոմատ քայլ", "Chess.com-ի համար։ Օգտագործել միայն բոտերի դեմ"], "autoMoveAfterUser": ["Օգտատիրոջից հետո", "Ավտոմատ քայլը սկսել օգտատիրոջ քայլից հետո"], "autoMoveLegit": ["Մարդանման խաղ", "Փորձել ավտոմատ քայլերը նմանեցնել մարդու խաղին"], "autoMoveRandom": ["Պատահական ռեժիմ", "Խաղալ լավագույն քայլից տարբեր քայլեր"],
-        "displayMovesOnExternalSite": ["Քայլեր արտաքին կայքում", "Քայլերի առաջարկները ցույց տալ շախմատային կայքի խաղատախտակին (օրինակ՝ chess.com)"], "engineNodes": ["Որոնման հանգույցներ", "Ավելի շատ հանգույցները թույլ են տալիս վերլուծել ավելի շատ դիրքեր"], "lc0Weight": ["Lc0 նեյրոցանցի կշիռներ", "Ավելին կարդացեք այստեղ"], "legitModeType": ["Խաղաոճ", "Ընտրեք ավտոմատ քայլերի խաղաոճը"], "openingBookName": ["Սկզբնախաղերի գիրք", "Բեռնել Polyglot (.bin) կամ (.epd) սկզբնախաղերի գիրք"], "bookMoveOpacity": ["Գրքի քայլերի անթափանցիկություն (1 - 100%)", "Փոխել սկզբնախաղերի գրքի սլաքների անթափանցիկությունը"], "bookMoveColorHex": ["Գրքի քայլերի գույն", "Սկզբնախաղերի գրքի սլաքների գույնը"],
-        "alwaysMyTurn": ["Միշտ իմ հերթն է", "Միշտ համարել, որ ձեր քայլի հերթն է"], "moveDisplayDelay": ["Քայլի ցուցադրման ուշացում (ms)", "Քայլերի առաջարկները ցույց տալ այս ժամանակից հետո"], "onlyCalculateOwnTurn": ["Միայն իմ հերթին", "Քայլերի առաջարկներ ստանալ միայն ձեր հերթին"], "onlyShowTopMoves": ["Միայն լավագույն քայլերը", "Ցուցադրել միայն շարժիչի գտած լավագույն քայլը"], "moveAsFilledSquares": ["Օգտագործել գունավոր դաշտեր", "Քայլերի սլաքները փոխարինել գունավոր դաշտերով"], "opponentArrowColorHex": ["Մրցակցի քայլի գույն", "Մրցակցի քայլի գույնը"], "primaryArrowColorHex": ["Հիմնական քայլի գույն", "Լավագույն քայլի գույնը"], "reverseSide": ["Փոխել կողմը", "Հաշվել մրցակցի լավագույն քայլերը"], "mistakeArrowColorHex": ["Սխալի գույն", "Ավելի վատ քայլի գույն"],
-        "blunderArrowColorHex": ["Կոպիտ սխալի գույն", "Շատ վատ քայլի գույն"],
-        "missArrowColorHex": ["Բաց թողնելու գույն", "Մատը բաց թողնող քայլի գույն"],
-        "onlyShowWarningMoves": ["Միայն նախազգուշացնող քայլեր", "Թաքցնել մյուս բոլոր քայլերը"],
-        "markMistakeMoves": ["Սխալներ", "Նշել սխալները"],
-        "markBlunderMoves": ["Կոպիտ սխալներ", "Նշել կոպիտ սխալները"],
-        "markMissMoves": ["Բաց թողնումներ", "Նշել բաց թողնված մատերը"],
-        "secondaryArrowColorHex": ["Լրացուցիչ քայլերի գույն", "Մյուս քայլերի գույները"],
-        "ttsVoiceEnabled": ["Քայլերի հնչեցում", "Լսել լավագույն քայլերը"], "ttsTranslateAudio": ["Թարգմանել հնչեցումը", "Քայլերը հնչեցնել ընտրված լեզվով"], "ttsVoiceSpeed": ["Խոսքի արագություն (1 - 100)", "Որքան մեծ է թիվը, այնքան արագ է խոսքը"],
-        "themeColorHex": ["Թեմայի գույն"], "boardColorHex": ["Խաղատախտակի գույն"], "boardColorHex2": ["Խաղատախտակի գույն 2"], "chessFont": ["Խաղաքարերի ոճ"], "backgroundTextureClass": ["Ֆոնի հյուսվածք"], "enableAdvancedElo": ["Միացնել", "Միացնել ընդլայնված Elo կարգավորումները"], "advancedElo": ["Elo (1320 - 3190)", "Շարժիչը փորձում է խաղալ այս մակարդակով"], "advancedEloDepth": ["Խորություն (1 - 500)", "Որքան խորն է շարժիչը հաշվարկելու"], "advancedEloSkill": ["Հմտության մակարդակ (0 - 40)", "Սահմանում է շարժիչի հմտությունը"], "advancedEloThreads": ["Հոսքեր (1 - 32)", "Բազմահոսք շարժիչի օգտագործած հոսքերի քանակը"], "advancedEloHash": ["Հեշ (1 - 33554432 MB)", "Հեշ աղյուսակի հիշողության սահմանը"], "advancedEloMaxError": ["Առավելագույն սխալ (0 - 1000)", "(Կարծես ոչ մի շարժիչ սա չի աջակցում)"], "advancedEloProbability": ["Հավանականություն (0 - 1000)", "(Կարծես ոչ մի շարժիչ սա չի աջակցում)"],
-        "renderOnExternalSite": ["Ցուցադրել արտաքին կայքում", "Ցուցադրել շախմատային կայքի խաղատախտակին (օրինակ՝ chess.com)"], "renderSquarePlayer": ["Ձեր խաղաքարերի վերահսկողությունը", "Ձեր խաղաքարերի վերահսկած դաշտերը նշել կանաչով"], "renderSquareEnemy": ["Մրցակցի խաղաքարերի վերահսկողությունը", "Մրցակցի խաղաքարերի վերահսկած դաշտերը նշել կարմիրով"], "renderSquareContested": ["Վիճարկվող դաշտեր", "Երկու կողմերի վերահսկած դաշտերը նշել նարնջագույնով"], "renderSquareSafe": ["Չվերահսկվող դաշտեր", "Երկնագույնով նշել դաշտերը, որոնք ոչ մի կողմի խաղաքարերը չեն վերահսկում"], "renderPiecePlayerCapture": ["Ձեր խաղաքարերի վտանգը", "Վերցվելու վտանգի տակ գտնվող խաղաքարերի վրա ցույց տալ 💧"], "renderPieceEnemyCapture": ["Մրցակցի խաղաքարերի գրոհը", "Ցույց տալ 🩸 այն խաղաքարերի վրա, որոնց պետք է գրոհել"],
-        "pipQuality": ["Լողացող վահանակի որակ","Ցածր լուծաչափը կարող է ավելի արագ աշխատել։ Լռելյայն՝ 50%։"],
-        "renderPieceLongRange": ["Անկյունագծային տեսադաշտ","Ցույց տալ հեռահար անկյունագծերը"],
-        "renderPieceLongRangeStraight": ["Ուղղահայաց և հորիզոնական տեսադաշտ","Ցույց տալ հեռահար ուղղահայացներն ու հորիզոնականները"],
-        "renderKnightVision": ["Ձիու տեսադաշտ","Ցույց տալ ձիերի տեսած դաշտերը"],
-        "renderVisionSide": ["Տեսադաշտի կողմը","Ում խաղաքարերը ցույց տալ"],
-        "enableEveryPieceEvals": ["Ցուցադրել խաղաքարերի ներդրումը", "Տեսնել յուրաքանչյուր խաղաքարի ներդրումը դիրքում"], "feedbackEngineDepth": ["Որոնման խորություն", "Fairy Stockfish 14-ի նպատակային խորությունը"], "enableEnemyFeedback": ["Գնահատել մրցակցին", "Գնահատել մրցակցի քայլերը"], "enableMoveRatings": ["Քայլերի գնահատականներ", "Համեմատել ձեր քայլերը շարժիչի լավագույն քայլի հետ"], "feedbackOnExternalSite": ["Գնահատում արտաքին կայքում", "Գնահատականները ցույց տալ շախմատային կայքի խաղատախտակին (օրինակ՝ chess.com)"], "pip": ["Լողացող վահանակ", "Կարևոր է։ Կանխում է A.C.A.S-ի սառեցումը։"], "pipBoard": ["Ցուցադրել խաղատախտակը", "Միայն տեքստի փոխարեն ցուցադրել ամբողջ խաղատախտակը"], "pipSan": ["SAN քայլագրություն", "SAN օգտագործել լողացող վահանակում և քայլերի հնչեցման ժամանակ"],
-        "movesOnDemand": ["Քայլեր ըստ պահանջի", "Հաշվել ձեր ընտրած խաղաքարերի քայլերը"], "onlySuggestPieces": ["Առաջարկել միայն խաղաքարեր", "Առաջարկել՝ որ խաղաքարը շարժել՝ առանց որոշակի քայլ ցույց տալու"], "isUserscriptGhost": ["Թաքնված սկրիպտ","A.C.A.S-ի պատկերները պահեք շախմատի էջից դուրս"],
-        "ghostScreenOverlay": ["Նկարել էկրանին","Շախմատի էջից դուրս նկարելու համար օգտագործեք տեղային սերվերը"],
-        "ghostScreenOffsetX": ["X: Շեղում (px)",""],
-        "ghostScreenOffsetY": ["Y: Շեղում (px)",""], "useExternalChessEngine": ["Միացված", "Արդյոք արտաքին շարժիչը միացված է"], "instanceRestartTriggerCode": ["Վերագործարկման ստեղն", "Վերագործարկել բոլոր աշխատաշրջանները. օգտակար է խափանման դեպքում"], "concealAssistanceTriggerCode": ["Թաքցնելու ստեղն", "Թաքցնել կամ ցուցադրել օգնության գործառույթները, օրինակ՝ քայլերի սլաքները"], "engineEnemyElo": ["Մրցակցի Elo", "Օգնել շարժիչին խաղալ ավելի մարդանման"], "concealAssistanceAutoDelayMs": ["Ավտոմատ թաքցնել (ms)", "Այս ժամանակից հետո ավտոմատ թաքցնել"]
+        "showFutureMoves": [
+            "Ապագա քայլեր",
+            "Քայլեր, որոնք շարժիչը սպասում է"
+        ],
+        "futureMoveCount": [
+            "Ապագա քայլերի քանակ"
+        ],
+        "futureMovesOnHover": [
+            "Միայն սավառնելիս",
+            "Ցույց տալ խաղաքարի վրա սավառնելիս"
+        ],
+        "concealAssistanceActive": [
+            "እርዳታን ደብቅ",
+            "ትንታኔውን ሳያቆሙ ፍንጮችን ይደብቁ እና ንግግሩን ያቁሙ"
+        ],
+        "mediaKeepAlive": [
+            "የጀርባ ድምፅ",
+            "ተንሳፋፊው ፓነል ሲዘጋ መተግበሪያው እንዲቀጥል ይሞክራል"
+        ],
+        "ghostScreenCapture": [
+            "Կարդալ էկրանը սերվերի միջոցով",
+            "Թույլ տալ տեղական սերվերին գտնել և կարդալ խաղատախտակը՝ առանց դիտարկչում էկրանը կիսելու"
+        ],
+        "advancedSearchMode": [
+            "Որոնման ռեժիմ",
+            "Ընտրեք որոնման սահմանը"
+        ],
+        "advancedSearchMovetime": [
+            "Շարժիչի քայլի ժամանակը (մվ)",
+            "Ժամանակը յուրաքանչյուր քայլի համար"
+        ],
+        "pipSharedBoard": [
+            "Ընդհանուր խաղատախտակ",
+            "Օգտագործեք մեկ խաղատախտակ այլ պրոֆիլների հետ"
+        ],
+        "pipEval": [
+            "Ցույց տալ գնահատականը",
+            "Ցույց տալ գնահատման սանդղակն ու միավորը լողացող վահանակի բոլոր ռեժիմներում"
+        ],
+        "feedbackMoveCounts": [
+            "Քայլերի քանակը լողացող վահանակում",
+            "Ցույց տալ քայլերի գնահատականների քանակը ուսուցման ռեժիմից դուրս"
+        ],
+        "learningPvAnimation": [
+            "Լավագույն շարունակության անիմացիա",
+            "Լողացող վահանակում ցուցադրել լավագույն շարունակության անիմացիան"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Կանգնեցնել մրցակցի քայլից հետո",
+            "Կանգնեցնել անիմացիան, երբ մրցակիցը քայլ է կատարում"
+        ],
+        "learningMode": [
+            "Ուսուցման ռեժիմ",
+            "Վերլուծեք ձեր վերջին քայլը այս պրոֆիլի շարժիչով"
+        ],
+        "feedbackInPip": [
+            "Հետադարձ կապը լողացող վահանակում",
+            "Ցուցադրել հակիրճ հետադարձ կապ լողացող վահանակում"
+        ],
+        "feedbackEloEstimate": [
+            "የተገመተ Elo እና ትክክለኛነት",
+            "ግምታዊ ደረጃ እና ትክክለኛነት አሳይ"
+        ],
+        "feedbackEmojis": [
+            "Գնահատման էմոջիներ",
+            "Ցուցադրել գնահատման էմոջիներ ձեր քայլերի կողքին"
+        ],
+        "renderSquareAsDots": [
+            "Օգտագործել կենտրոնական կետեր",
+            "Դաշտերն ամբողջությամբ գունավորելու փոխարեն գույները ցույց տալ կենտրոնի փոքր կետերով"
+        ],
+        "hintDetail": [
+            "Քայլի մանրամասնություն",
+            "Ընտրեք՝ ինչ ցուցադրել"
+        ],
+        "suggestEnemyPawn": [
+            "Զինվոր"
+        ],
+        "suggestEnemyKnight": [
+            "Ձի"
+        ],
+        "suggestEnemyBishop": [
+            "Փիղ"
+        ],
+        "suggestEnemyRook": [
+            "Նավակ"
+        ],
+        "suggestEnemyQueen": [
+            "Թագուհի"
+        ],
+        "suggestEnemyKing": [
+            "Արքա"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Այլ խաղաքարեր"
+        ],
+        "suggestPawn": [
+            "Զինվոր"
+        ],
+        "suggestKnight": [
+            "Ձի"
+        ],
+        "suggestBishop": [
+            "Փիղ"
+        ],
+        "suggestRook": [
+            "Նավակ"
+        ],
+        "suggestQueen": [
+            "Թագուհի"
+        ],
+        "suggestKing": [
+            "Արքա"
+        ],
+        "suggestOtherPieces": [
+            "Այլ խաղաքարեր"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Հնչեցնել մրցակցի քայլերը",
+            "Լսել մրցակցի վերջին քայլը"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Հնչեցնել առավելության փոփոխությունները",
+            "Լսել, երբ առավելություն եք ստանում կամ կորցնում"
+        ],
+        "engineEnabled": [
+            "Միացված",
+            "Միացնել կամ անջատել այս շարժիչը"
+        ],
+        "chessEngine": [
+            "Շախմատային շարժիչ",
+            "Ավելին կարդացեք այստեղ"
+        ],
+        "chessVariant": [
+            "Շախմատի տարբերակ",
+            "Ավելին կարդացեք այստեղ"
+        ],
+        "useChess960": [
+            "Պատահական շախմատ (Chess960)",
+            "Օգտագործել Chess960 տարբերակը"
+        ],
+        "engineElo": [
+            "Շարժիչի Elo",
+            "Որքան մեծ է թիվը, այնքան ուժեղ է շարժիչը"
+        ],
+        "webhookEnabled": [
+            "Միացված",
+            "Թույլատրել այս պրոֆիլին webhook հաղորդագրություններ ուղարկել"
+        ],
+        "webhookUrl": [
+            "Discord webhook URL",
+            "Այս հասցեն գաղտնի պահեք"
+        ],
+        "webhookMessageTemplate": [
+            "Հաղորդագրության ձևանմուշ",
+            "Շախմատային տվյալներ տեղադրելու համար օգտագործեք {variables}"
+        ],
+        "webhookIncludeBoard": [
+            "Կցել խաղատախտակի պատկերը",
+            "Կցել ընթացիկ խաղատախտակի պատկերը"
+        ],
+        "webhookIncludeRawUci": [
+            "Շարժիչի UCI-ն առանց փոփոխության",
+            "Շարժիչի UCI տողերն ուղարկել անփոփոխ"
+        ],
+        "moveSuggestionAmount": [
+            "Քայլերի առաջարկներ",
+            "Քանի քայլի առաջարկ ցուցադրել"
+        ],
+        "maxMovetime": [
+            "Քայլի առավելագույն ժամանակը (ms)",
+            "1000 ms-ը 1 վայրկյան է"
+        ],
+        "arrowOpacity": [
+            "Քայլերի անթափանցիկություն (1 - 100%)",
+            "Փոխել ցուցադրվող քայլերի անթափանցիկությունը"
+        ],
+        "autoMove": [
+            "Ավտոմատ քայլ",
+            "Chess.com-ի համար։ Օգտագործել միայն բոտերի դեմ"
+        ],
+        "autoMoveAfterUser": [
+            "Օգտատիրոջից հետո",
+            "Ավտոմատ քայլը սկսել օգտատիրոջ քայլից հետո"
+        ],
+        "autoMoveLegit": [
+            "Մարդանման խաղ",
+            "Փորձել ավտոմատ քայլերը նմանեցնել մարդու խաղին"
+        ],
+        "autoMoveRandom": [
+            "Պատահական ռեժիմ",
+            "Խաղալ լավագույն քայլից տարբեր քայլեր"
+        ],
+        "displayMovesOnExternalSite": [
+            "Քայլեր արտաքին կայքում",
+            "Քայլերի առաջարկները ցույց տալ շախմատային կայքի խաղատախտակին (օրինակ՝ chess.com)"
+        ],
+        "engineNodes": [
+            "Որոնման հանգույցներ",
+            "Ավելի շատ հանգույցները թույլ են տալիս վերլուծել ավելի շատ դիրքեր"
+        ],
+        "lc0Weight": [
+            "Lc0 նեյրոցանցի կշիռներ",
+            "Ավելին կարդացեք այստեղ"
+        ],
+        "legitModeType": [
+            "Խաղաոճ",
+            "Ընտրեք ավտոմատ քայլերի խաղաոճը"
+        ],
+        "openingBookName": [
+            "Սկզբնախաղերի գիրք",
+            "Բեռնել Polyglot (.bin) կամ (.epd) սկզբնախաղերի գիրք"
+        ],
+        "bookMoveOpacity": [
+            "Գրքի քայլերի անթափանցիկություն (1 - 100%)",
+            "Փոխել սկզբնախաղերի գրքի սլաքների անթափանցիկությունը"
+        ],
+        "bookMoveColorHex": [
+            "Գրքի քայլերի գույն",
+            "Սկզբնախաղերի գրքի սլաքների գույնը"
+        ],
+        "alwaysMyTurn": [
+            "Միշտ իմ հերթն է",
+            "Միշտ համարել, որ ձեր քայլի հերթն է"
+        ],
+        "moveDisplayDelay": [
+            "Քայլի ցուցադրման ուշացում (ms)",
+            "Քայլերի առաջարկները ցույց տալ այս ժամանակից հետո"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Միայն իմ հերթին",
+            "Քայլերի առաջարկներ ստանալ միայն ձեր հերթին"
+        ],
+        "onlyShowTopMoves": [
+            "Միայն լավագույն քայլերը",
+            "Ցուցադրել միայն շարժիչի գտած լավագույն քայլը"
+        ],
+        "moveAsFilledSquares": [
+            "Օգտագործել գունավոր դաշտեր",
+            "Քայլերի սլաքները փոխարինել գունավոր դաշտերով"
+        ],
+        "opponentArrowColorHex": [
+            "Մրցակցի քայլի գույն",
+            "Մրցակցի քայլի գույնը"
+        ],
+        "primaryArrowColorHex": [
+            "Հիմնական քայլի գույն",
+            "Լավագույն քայլի գույնը"
+        ],
+        "reverseSide": [
+            "Փոխել կողմը",
+            "Հաշվել մրցակցի լավագույն քայլերը"
+        ],
+        "mistakeArrowColorHex": [
+            "Սխալի գույն",
+            "Ավելի վատ քայլի գույն"
+        ],
+        "blunderArrowColorHex": [
+            "Կոպիտ սխալի գույն",
+            "Շատ վատ քայլի գույն"
+        ],
+        "missArrowColorHex": [
+            "Բաց թողնելու գույն",
+            "Մատը բաց թողնող քայլի գույն"
+        ],
+        "onlyShowWarningMoves": [
+            "Միայն նախազգուշացնող քայլեր",
+            "Թաքցնել մյուս բոլոր քայլերը"
+        ],
+        "markMistakeMoves": [
+            "Սխալներ",
+            "Նշել սխալները"
+        ],
+        "markBlunderMoves": [
+            "Կոպիտ սխալներ",
+            "Նշել կոպիտ սխալները"
+        ],
+        "markMissMoves": [
+            "Բաց թողնումներ",
+            "Նշել բաց թողնված մատերը"
+        ],
+        "secondaryArrowColorHex": [
+            "Լրացուցիչ քայլերի գույն",
+            "Մյուս քայլերի գույները"
+        ],
+        "ttsVoiceEnabled": [
+            "Քայլերի հնչեցում",
+            "Լսել լավագույն քայլերը"
+        ],
+        "ttsTranslateAudio": [
+            "Թարգմանել հնչեցումը",
+            "Քայլերը հնչեցնել ընտրված լեզվով"
+        ],
+        "ttsVoiceSpeed": [
+            "Խոսքի արագություն (1 - 100)",
+            "Որքան մեծ է թիվը, այնքան արագ է խոսքը"
+        ],
+        "themeColorHex": [
+            "Թեմայի գույն"
+        ],
+        "boardColorHex": [
+            "Խաղատախտակի գույն"
+        ],
+        "boardColorHex2": [
+            "Խաղատախտակի գույն 2"
+        ],
+        "chessFont": [
+            "Խաղաքարերի ոճ"
+        ],
+        "backgroundTextureClass": [
+            "Ֆոնի հյուսվածք"
+        ],
+        "enableAdvancedElo": [
+            "Միացնել",
+            "Միացնել ընդլայնված Elo կարգավորումները"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Շարժիչը փորձում է խաղալ այս մակարդակով"
+        ],
+        "advancedEloDepth": [
+            "Խորություն (1 - 500)",
+            "Որքան խորն է շարժիչը հաշվարկելու"
+        ],
+        "advancedEloSkill": [
+            "Հմտության մակարդակ (0 - 40)",
+            "Սահմանում է շարժիչի հմտությունը"
+        ],
+        "advancedEloThreads": [
+            "Հոսքեր (1 - 32)",
+            "Բազմահոսք շարժիչի օգտագործած հոսքերի քանակը"
+        ],
+        "advancedEloHash": [
+            "Հեշ (1 - 33554432 MB)",
+            "Հեշ աղյուսակի հիշողության սահմանը"
+        ],
+        "advancedEloMaxError": [
+            "Առավելագույն սխալ (0 - 1000)",
+            "(Կարծես ոչ մի շարժիչ սա չի աջակցում)"
+        ],
+        "advancedEloProbability": [
+            "Հավանականություն (0 - 1000)",
+            "(Կարծես ոչ մի շարժիչ սա չի աջակցում)"
+        ],
+        "renderOnExternalSite": [
+            "Ցուցադրել արտաքին կայքում",
+            "Ցուցադրել շախմատային կայքի խաղատախտակին (օրինակ՝ chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "Ձեր խաղաքարերի վերահսկողությունը",
+            "Ձեր խաղաքարերի վերահսկած դաշտերը նշել կանաչով"
+        ],
+        "renderSquareEnemy": [
+            "Մրցակցի խաղաքարերի վերահսկողությունը",
+            "Մրցակցի խաղաքարերի վերահսկած դաշտերը նշել կարմիրով"
+        ],
+        "renderSquareContested": [
+            "Վիճարկվող դաշտեր",
+            "Երկու կողմերի վերահսկած դաշտերը նշել նարնջագույնով"
+        ],
+        "renderSquareSafe": [
+            "Չվերահսկվող դաշտեր",
+            "Երկնագույնով նշել դաշտերը, որոնք ոչ մի կողմի խաղաքարերը չեն վերահսկում"
+        ],
+        "renderPiecePlayerCapture": [
+            "Ձեր խաղաքարերի վտանգը",
+            "Վերցվելու վտանգի տակ գտնվող խաղաքարերի վրա ցույց տալ 💧"
+        ],
+        "renderPieceEnemyCapture": [
+            "Մրցակցի խաղաքարերի գրոհը",
+            "Ցույց տալ 🩸 այն խաղաքարերի վրա, որոնց պետք է գրոհել"
+        ],
+        "pipQuality": [
+            "Լողացող վահանակի որակ",
+            "Ցածր լուծաչափը կարող է ավելի արագ աշխատել։ Լռելյայն՝ 50%։"
+        ],
+        "renderPieceLongRange": [
+            "Անկյունագծային տեսադաշտ",
+            "Ցույց տալ հեռահար անկյունագծերը"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Ուղղահայաց և հորիզոնական տեսադաշտ",
+            "Ցույց տալ հեռահար ուղղահայացներն ու հորիզոնականները"
+        ],
+        "renderKnightVision": [
+            "Ձիու տեսադաշտ",
+            "Ցույց տալ ձիերի տեսած դաշտերը"
+        ],
+        "renderVisionSide": [
+            "Տեսադաշտի կողմը",
+            "Ում խաղաքարերը ցույց տալ"
+        ],
+        "enableEveryPieceEvals": [
+            "Ցուցադրել խաղաքարերի ներդրումը",
+            "Տեսնել յուրաքանչյուր խաղաքարի ներդրումը դիրքում"
+        ],
+        "feedbackEngineDepth": [
+            "Որոնման խորություն",
+            "Fairy Stockfish 14-ի նպատակային խորությունը"
+        ],
+        "enableEnemyFeedback": [
+            "Գնահատել մրցակցին",
+            "Գնահատել մրցակցի քայլերը"
+        ],
+        "enableMoveRatings": [
+            "Քայլերի գնահատականներ",
+            "Համեմատել ձեր քայլերը շարժիչի լավագույն քայլի հետ"
+        ],
+        "feedbackOnExternalSite": [
+            "Գնահատում արտաքին կայքում",
+            "Գնահատականները ցույց տալ շախմատային կայքի խաղատախտակին (օրինակ՝ chess.com)"
+        ],
+        "pip": [
+            "Լողացող վահանակ",
+            "Կարևոր է։ Կանխում է A.C.A.S-ի սառեցումը։"
+        ],
+        "pipBoard": [
+            "Ցուցադրել խաղատախտակը",
+            "Միայն տեքստի փոխարեն ցուցադրել ամբողջ խաղատախտակը"
+        ],
+        "pipSan": [
+            "SAN քայլագրություն",
+            "SAN օգտագործել լողացող վահանակում և քայլերի հնչեցման ժամանակ"
+        ],
+        "movesOnDemand": [
+            "Քայլեր ըստ պահանջի",
+            "Հաշվել ձեր ընտրած խաղաքարերի քայլերը"
+        ],
+        "onlySuggestPieces": [
+            "Առաջարկել միայն խաղաքարեր",
+            "Առաջարկել՝ որ խաղաքարը շարժել՝ առանց որոշակի քայլ ցույց տալու"
+        ],
+        "isUserscriptGhost": [
+            "Թաքնված սկրիպտ",
+            "A.C.A.S-ի պատկերները պահեք շախմատի էջից դուրս"
+        ],
+        "ghostScreenOverlay": [
+            "Նկարել էկրանին",
+            "Շախմատի էջից դուրս նկարելու համար օգտագործեք տեղային սերվերը"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Շեղում (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Շեղում (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Միացված",
+            "Արդյոք արտաքին շարժիչը միացված է"
+        ],
+        "instanceRestartTriggerCode": [
+            "Վերագործարկման ստեղն",
+            "Վերագործարկել բոլոր աշխատաշրջանները. օգտակար է խափանման դեպքում"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Թաքցնելու ստեղն",
+            "Թաքցնել կամ ցուցադրել օգնության գործառույթները, օրինակ՝ քայլերի սլաքները"
+        ],
+        "engineEnemyElo": [
+            "Մրցակցի Elo",
+            "Օգնել շարժիչին խաղալ ավելի մարդանման"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Ավտոմատ թաքցնել (ms)",
+            "Այս ժամանակից հետո ավտոմատ թաքցնել"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -155,6 +670,26 @@
             "screenPermission": "macOS-ի կարգավորումներում հաշվարկային սերվերին թույլատրեք ձայնագրել էկրանը։",
             "noDisplays": "Մոնիտորների պատկերները հասանելի չեն։ Ստուգեք էկրանի ձայնագրման թույլտվությունները։"
         },
+        "localPlay": {
+            "button": "Խաղալ",
+            "name": "Խաղալ A.C.A.S-ի դեմ",
+            "title": "Խաղալ տեղային շախմատի պարտիա ձեր A.C.A.S կարգավորումների դեմ",
+            "undo": "Հետ",
+            "undoTitle": "Վերադարձնել վերջին քայլը",
+            "flip": "Շրջել",
+            "flipTitle": "Փոխել կողմերը",
+            "newGame": "Նոր",
+            "newGameTitle": "Սկսել նոր խաղ",
+            "close": "Փակել",
+            "closeTitle": "Փակել խաղը",
+            "startFailed": "Չհաջողվեց սկսել տեղային խաղը։",
+            "checkmateWin": "Մատ։ Դուք հաղթեցիք։",
+            "checkmateLoss": "Մատ։ A.C.A.S-ը հաղթեց։",
+            "stalemate": "Ոչ-ոքի (Պատ)",
+            "repetition": "Ոչ-ոքի (Կրկնություն)",
+            "insufficientMaterial": "Ոչ-ոքի (Անբավարար նյութ)",
+            "draw": "Ոչ-ոքի"
+        },
         "serverUpdate": {
             "title": "Սերվերը թարմացնելու ժամանակն է",
             "message": "Թարմացրեք տեղական A.C.A.S սերվերը մինչև {version} կամ ավելի նոր տարբերակ, ապա վերագործարկեք այն։ Հին տարբերակները կարող են այս հավելվածի հետ ճիշտ չաշխատել։",
@@ -171,7 +706,16 @@
             "dismiss": "Հասկացա",
             "saveError": "Այս հուշումը չհաջողվեց պահպանել։ Հաջորդ անգամ այն կարող է կրկին հայտնվել։"
         },
-        "ghostScreen": {"invalidOffset": "Մուտքագրեք ամբողջ պիքսելային արժեքներ՝ -1000-ից 1000։", "tagline":"Կարգավորեք ուրվականի ռեժիմը","inactive":"Միացրեք թաքնված սկրիպտն ու տեղային սերվերը։","connecting":"Միանում է տեղային սերվերին...","available":"Էկրանի շերտը հասանելի է։","unavailable":"Էկրանի շերտը հասանելի չէ։","update":"Թարմացրեք տեղային սերվերը և կրկին միացեք։","paused":"Էկրանի շերտը դադարեցված է։ Պատկերները շատ են կամ սերվերը զբաղված է։"},
+        "ghostScreen": {
+            "invalidOffset": "Մուտքագրեք ամբողջ պիքսելային արժեքներ՝ -1000-ից 1000։",
+            "tagline": "Կարգավորեք ուրվականի ռեժիմը",
+            "inactive": "Միացրեք թաքնված սկրիպտն ու տեղային սերվերը։",
+            "connecting": "Միանում է տեղային սերվերին...",
+            "available": "Էկրանի շերտը հասանելի է։",
+            "unavailable": "Էկրանի շերտը հասանելի չէ։",
+            "update": "Թարմացրեք տեղային սերվերը և կրկին միացեք։",
+            "paused": "Էկրանի շերտը դադարեցված է։ Պատկերները շատ են կամ սերվերը զբաղված է։"
+        },
         "pena": {
             "chattiness": "Ավտոմատ մեկնաբանություններ",
             "chattinessHint": "Որքան հաճախ է Pena-ն խոսում քայլերից հետո",
@@ -242,13 +786,13 @@
             "temperatureHint": "0-ն տալիս է կանխատեսելի պատասխաններ, ավելի բարձր արժեքները մեծացնում են բազմազանությունը",
             "chessLora": "Շախմատի LoRA",
             "loraPena": "Pena-ի LoRA",
-            "loraOff": "Անջատված, սովորական Inkling",
+            "loraOff": "Անջատված, սովորական Qwen",
             "loraCustom": "Ձեր սեփական LoRA-ն",
-            "loraUnpublished": "Դեռ չի հրապարակվել, առայժմ աշխատում է սովորական Inkling-ը",
+            "loraUnpublished": "Դեռ չի հրապարակվել, առայժմ աշխատում է սովորական Qwen-ը",
             "loraScale": "LoRA-ի ազդեցություն",
             "loraScaleHint": "1-ը սովորական մակարդակն է, 0-ն անջատում է",
             "ownLora": "Ձեր սեփական LoRA-ն",
-            "ownLoraHint": "GGUF ձևաչափով LoRA ադապտեր՝ Inkling 2 Mini-ի համար",
+            "ownLoraHint": "GGUF ձևաչափով LoRA ադապտեր՝ Qwen3-ի համար",
             "uploadLora": "Վերբեռնել LoRA",
             "uploadLoraLabel": "Վերբեռնել ձեր LoRA ադապտերը",
             "removeLora": "Հեռացնել պահված LoRA-ն",
@@ -277,8 +821,8 @@
             "connectingLocalServer": "Միանում է տեղային սերվերին...",
             "downloadPena": "Ներբեռնել Pena-ն",
             "effortNone": "Ոչ մի",
-            "coach": "Շախմատի մարզիչ, որը բացատրում է դիրքը",
-            "settingsSubtitle": "Անձնական դաստիարակ և նեյրոնային խորհրդատու",
+            "coach": "Ձեր շախմատի մարզիչը",
+            "settingsSubtitle": "Բավականին սխալվող նեյրոնային խորհրդատու",
             "closeSettings": "Փակել Pena-ի կարգավորումները",
             "model": "Մոդել",
             "savedModel": "Պահված մոդել",
@@ -305,8 +849,6 @@
             "brief": "Հակիրճ",
             "fullAdvice": "Ամբողջական խորհուրդ",
             "explanationHint": "Դինամիկը ավելի մանրամասն է, հակիրճը՝ կարճ",
-            "hideMoves": "Չբացահայտել քայլերը",
-            "hideMovesHint": "Pena-ն գաղափարներ է ներկայացնում, իսկ քայլերն ասում է միայն հարցնելու դեպքում",
             "onlyAsked": "Խոսել միայն հարցնելիս",
             "onlyAskedHint": "Pena-ն լուռ է մնում, մինչև գրեք կամ խոսեք նրա հետ",
             "liveTeaching": "Ուղիղ ուսուցում տախտակի վրա",
@@ -445,7 +987,71 @@
             "previousMove": "Նախորդ քայլը",
             "nextMove": "Հաջորդ քայլը",
             "closePreview": "Փակել նախադիտումը",
-            "chatUnavailable": "Այս Pena փաթեթը դեռ չունի զրույցի աջակցություն։ Ներբեռնեք վերջին փաթեթը՝ Pena-ի հետ զրուցելու համար։"
+            "chatUnavailable": "Այս Pena փաթեթը դեռ չունի զրույցի աջակցություն։ Ներբեռնեք վերջին փաթեթը՝ Pena-ի հետ զրուցելու համար։",
+            "minimalMode": "Գործում է նվազագույն տարբերակը",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena ռեժիմ",
+            "penaModeAuto": "Ավտո (Qwen3 4B / Մինիմալ պահեստային)",
+            "penaModeDesktop": "Ամբողջական մարզիչ (Տեղային սերվեր, Qwen3 4B)",
+            "penaModeLite": "Դիտարկիչի WebGPU (Qwen3 4B)",
+            "penaModeInstant": "Մինիմալ (Ակնթարթային, առանց ներբեռնման)",
+            "penaModeHint": "Ավտո ռեժիմը միանում է տեղային սերվերին կամ անցնում է Մինիմալ ռեժիմի",
+            "penaModeHintMobile": "Ավտոմատ աշխատում է դիտարկիչի WebGPU կամ Մինիմալ ռեժիմով",
+            "conceptDemoBadge": "Հասկացության օրինակ (Ընթացիկ խաղը անփոփոխ է)",
+            "conceptDemoExit": "Վերադառնալ խաղին",
+            "conceptDemoSlide": "Սլայդ {current}/{total}",
+            "conceptDemoStep": "{title}, սլայդ {current}/{total}",
+            "conceptDemoPrev": "Նախորդ սլայդը",
+            "conceptDemoNext": "Հաջորդ սլայդը",
+            "conceptDemoSlidesLabel": "{title} սլայդներ",
+            "quickPromptsLabel": "Արագ մարզչական հարցեր",
+            "quickGroupMoves": "Քայլեր և տակտիկա",
+            "quickGroupStrategy": "Ռազմավարություն և դիրք",
+            "quickGroupGame": "Գնահատական և ամփոփում",
+            "quickBestMove": "Լավագույն քայլը",
+            "quickHint": "Հուշում",
+            "quickWhy": "Ինչո՞ւ",
+            "quickThreats": "Սպառնալիքներ",
+            "quickMyLastMove": "Իմ վերջին քայլը",
+            "quickTheirLastMove": "Մրցակցի վերջին քայլը",
+            "quickMainPlan": "Հիմնական ծրագիր",
+            "quickTargets": "Թիրախներ",
+            "quickWorstPiece": "Ամենաթույլ խաղաքարը",
+            "quickPawnBreak": "Զինվորի ճեղքում",
+            "quickTrades": "Փոխանակումներ",
+            "quickKingSafety": "Արքայի անվտանգություն",
+            "quickWhoBetter": "Ո՞վ է առաջ",
+            "quickEndgame": "Վերջնախաղի ծրագիր",
+            "quickExplainSimply": "Պարզ բացատրություն",
+            "quickGameRecap": "Խաղի ամփոփում",
+            "quickMore": "Ավելին",
+            "quickDeeperClue": "Ավելի խորը հուշում",
+            "quickShowMove": "Ցույց տալ քայլը",
+            "quickShowLine": "Ցույց տալ տարբերակը",
+            "quickSecondOption": "2-րդ տարբերակ",
+            "quickWhatIf": "Իսկ եթե...",
+            "quickConceptDemos": "Գաղափարների դասեր",
+            "whatIfTitle": "Փորձարկել ցանկացած թույլատրելի քայլ",
+            "whatIfClose": "Փակել",
+            "whatIfEmpty": "Այս խաղաքարի զտիչի համար թույլատրելի քայլ չկա։",
+            "filterAll": "Բոլորը",
+            "filterPawn": "Զինվոր",
+            "conceptPickerTitle": "Ինտերակտիվ գաղափարների մինի-տախտակներ",
+            "voiceCommandsLabel": "Մշտապես լսող ձայնային հրամաններ",
+            "voiceCommandsTitle": "Ձայնային հրամաններ (ասեք կոճակների անունները)",
+            "voiceCommandsUnsupported": "Ձայնային հրամանները չեն աջակցվում այս դիտարկիչում։",
+            "voiceLoadingLocal": "Տեղական ձայնային մոդելը բեռնվում է...",
+            "voiceLoadingLocalProgress": "Տեղական ձայնային մոդելը բեռնվում է... {percent}%",
+            "voiceMicBlocked": "Խոսափողի թույլտվությունը արգելափակվել է։",
+            "voiceMicMissing": "Ձայնային հրամանների համար խոսափող չի գտնվել։",
+            "voiceNetworkError": "Չհաջողվեց միանալ դիտարկիչի խոսքի ծառայությանը (ստուգեք կապը)։",
+            "voiceLocalError": "Չհաջողվեց գործարկել տեղական ձայնային մոդելը։",
+            "filterMovesLabel": "Զտել քայլերը ըստ խաղաքարի"
         },
         "weightsRuntime": "Գործարկման եղանակ",
         "weightsTrain": "Մարզել DoppelMaia-ով",
@@ -478,8 +1084,40 @@
         "suggestionMixPercentage": "Ընտրիր 0-ից 100 թիվ",
         "variantSpeech": {
             "shoot": "ապա նետ արձակեք դեպի {square}",
-            "names": { "pawn": "Զինվոր", "lance": "Նիզակ", "silver": "Արծաթե զորավար", "gold": "Ոսկե զորավար", "cannon": "Թնդանոթ", "horse": "Ձի", "elephant": "Փիղ", "advisor": "Խորհրդական", "general": "Զորավար", "chariot": "Մարտակառք", "soldier": "Զինվոր", "dragonHorse": "Վիշապաձի", "dragonKing": "Վիշապարքա", "archbishop": "Արքեպիսկոպոս", "chancellor": "Կանցլեր", "amazon": "Ամազոնուհի", "hawk": "Բազե", "ferz": "Ֆերզ", "wazir": "Վեզիր", "centaur": "Կենտավրոս", "commoner": "Սովորական արքա", "banner": "Դրոշ", "drunkElephant": "Հարբած փիղ", "crownPrince": "Թագաժառանգ", "dragon": "Վիշապ", "met": "Մետ", "khon": "Խոն", "aiwok": "Այ վոկ" },
-            "drop": "Տեղադրել՝ {piece}, դաշտ՝ {square}", "promoted": "Փոխակերպված {piece}", "promotionOnly": "փոխակերպում", "unknownPiece": "Խաղաքար {symbol}"
+            "names": {
+                "pawn": "Զինվոր",
+                "lance": "Նիզակ",
+                "silver": "Արծաթե զորավար",
+                "gold": "Ոսկե զորավար",
+                "cannon": "Թնդանոթ",
+                "horse": "Ձի",
+                "elephant": "Փիղ",
+                "advisor": "Խորհրդական",
+                "general": "Զորավար",
+                "chariot": "Մարտակառք",
+                "soldier": "Զինվոր",
+                "dragonHorse": "Վիշապաձի",
+                "dragonKing": "Վիշապարքա",
+                "archbishop": "Արքեպիսկոպոս",
+                "chancellor": "Կանցլեր",
+                "amazon": "Ամազոնուհի",
+                "hawk": "Բազե",
+                "ferz": "Ֆերզ",
+                "wazir": "Վեզիր",
+                "centaur": "Կենտավրոս",
+                "commoner": "Սովորական արքա",
+                "banner": "Դրոշ",
+                "drunkElephant": "Հարբած փիղ",
+                "crownPrince": "Թագաժառանգ",
+                "dragon": "Վիշապ",
+                "met": "Մետ",
+                "khon": "Խոն",
+                "aiwok": "Այ վոկ"
+            },
+            "drop": "Տեղադրել՝ {piece}, դաշտ՝ {square}",
+            "promoted": "Փոխակերպված {piece}",
+            "promotionOnly": "փոխակերպում",
+            "unknownPiece": "Խաղաքար {symbol}"
         },
         "personality": {
             "legacyNotice": "Հին նախապատվությունները փոխակերպվել են մոտավոր կերպով։ Հին բանաձևերը, ինչպես նաև ժամացույցի, գույնի և բացման վերագրումները չեն վերարտադրվում։",
@@ -495,43 +1133,352 @@
             "colors": "Գույներ",
             "colorsHint": "Թեմա և տախտակ",
             "closeColors": "Փակել գույների կարգավորումները",
-            "customImage": "Սեփական ֆոնային պատկեր", "blur": "Պատկերի մշուշում", "dim": "Պատկերի մգացում", "imageHint": "PNG, JPEG, WebP, GIF կամ AVIF, մինչև 10 MB։ Պահվում է միայն այս զննարկիչում և չի ներառվում արտահանվող կարգավորումներում։", "noImage": "Պատկեր ընտրված չէ", "chooseImage": "Ընտրել ֆոնային պատկեր", "removeImage": "Հեռացնել պատկերը", "noBook": "Գիրք բեռնված չէ", "chooseBook": "Ընտրել սկզբնախաղերի գիրք", "removeBook": "Հեռացնել սկզբնախաղերի գիրքը", "loadingImage": "Պահված պատկերը բեռնվում է…", "imageUnavailable": "Պահված պատկերը հասանելի չէ։ Կրկին փորձելու համար ընտրեք պատկեր։", "invalidImage": "Չհաջողվեց կարդալ այս պատկերը։", "imageType": "Ընտրեք PNG, JPEG, WebP, GIF կամ AVIF պատկեր։", "imageSize": "Պատկերի չափը չպետք է գերազանցի 10 MB-ը։", "imageSaveFailed": "Չհաջողվեց պահել ֆոնային պատկերը։ Պահոցը կարող է անհասանելի կամ լիքը լինել։", "imageRemoveFailed": "Չհաջողվեց հեռացնել պահված ֆոնային պատկերը։", "bookRemoveFailed": "Չհաջողվեց հեռացնել սկզբնախաղերի գիրքը։", "blurValue": "{value} պիքսել", "dimValue": "{value} տոկոս",
-            "textures": {"eclipse": "Խավարում", "pulsar": "Պուլսար", "supernova": "Գերնոր աստղ", "black-hole": "Սև խոռոչ", "none": "Ոչ մի", "chess": "Շախմատ", "paper": "Թուղթ", "tartan": "Վանդակավոր գործվածք", "boxes": "Արկղիկներ", "dotted": "Կետավոր", "striped": "Շերտավոր", "circles": "Շրջաններ", "isometric": "Իզոմետրիկ", "abstract": "Վերացական", "watercolor": "Ջրաներկ", "pastel-watercolor": "Պաստելային ջրաներկ", "frosted-glass": "Անփայլ ապակի", "liquid-glass": "Հեղուկ ապակի", "theme-glass": "Թեմայի գույնի ապակի", "rainbow": "Ծիածան", "linen": "Վուշ", "woven": "Հյուսվածք", "chevron": "Զիգզագ", "diamonds": "Շեղանկյուններ", "blueprint": "Գծագիր", "waves": "Ալիքներ", "aurora": "Բևեռափայլ", "topographic": "Տեղագրական", "starfield": "Աստղազարդ երկինք", "nebula": "Միգամածություն", "deep-space": "Հեռավոր տիեզերք", "hologram": "Հոլոգրամ", "orbital": "Ուղեծրային", "synthwave": "Սինթվեյվ", "cyberpunk": "Կիբերփանկ", "custom-image": "Սեփական պատկեր"}
+            "customImage": "Սեփական ֆոնային պատկեր",
+            "blur": "Պատկերի մշուշում",
+            "dim": "Պատկերի մգացում",
+            "imageHint": "PNG, JPEG, WebP, GIF կամ AVIF, մինչև 10 MB։ Պահվում է միայն այս զննարկիչում և չի ներառվում արտահանվող կարգավորումներում։",
+            "noImage": "Պատկեր ընտրված չէ",
+            "chooseImage": "Ընտրել ֆոնային պատկեր",
+            "removeImage": "Հեռացնել պատկերը",
+            "noBook": "Գիրք բեռնված չէ",
+            "chooseBook": "Ընտրել սկզբնախաղերի գիրք",
+            "removeBook": "Հեռացնել սկզբնախաղերի գիրքը",
+            "loadingImage": "Պահված պատկերը բեռնվում է…",
+            "imageUnavailable": "Պահված պատկերը հասանելի չէ։ Կրկին փորձելու համար ընտրեք պատկեր։",
+            "invalidImage": "Չհաջողվեց կարդալ այս պատկերը։",
+            "imageType": "Ընտրեք PNG, JPEG, WebP, GIF կամ AVIF պատկեր։",
+            "imageSize": "Պատկերի չափը չպետք է գերազանցի 10 MB-ը։",
+            "imageSaveFailed": "Չհաջողվեց պահել ֆոնային պատկերը։ Պահոցը կարող է անհասանելի կամ լիքը լինել։",
+            "imageRemoveFailed": "Չհաջողվեց հեռացնել պահված ֆոնային պատկերը։",
+            "bookRemoveFailed": "Չհաջողվեց հեռացնել սկզբնախաղերի գիրքը։",
+            "blurValue": "{value} պիքսել",
+            "dimValue": "{value} տոկոս",
+            "textures": {
+                "eclipse": "Խավարում",
+                "pulsar": "Պուլսար",
+                "supernova": "Գերնոր աստղ",
+                "black-hole": "Սև խոռոչ",
+                "none": "Ոչ մի",
+                "chess": "Շախմատ",
+                "paper": "Թուղթ",
+                "tartan": "Վանդակավոր գործվածք",
+                "boxes": "Արկղիկներ",
+                "dotted": "Կետավոր",
+                "striped": "Շերտավոր",
+                "circles": "Շրջաններ",
+                "isometric": "Իզոմետրիկ",
+                "abstract": "Վերացական",
+                "watercolor": "Ջրաներկ",
+                "pastel-watercolor": "Պաստելային ջրաներկ",
+                "frosted-glass": "Անփայլ ապակի",
+                "liquid-glass": "Հեղուկ ապակի",
+                "theme-glass": "Թեմայի գույնի ապակի",
+                "rainbow": "Ծիածան",
+                "linen": "Վուշ",
+                "woven": "Հյուսվածք",
+                "chevron": "Զիգզագ",
+                "diamonds": "Շեղանկյուններ",
+                "blueprint": "Գծագիր",
+                "waves": "Ալիքներ",
+                "aurora": "Բևեռափայլ",
+                "topographic": "Տեղագրական",
+                "starfield": "Աստղազարդ երկինք",
+                "nebula": "Միգամածություն",
+                "deep-space": "Հեռավոր տիեզերք",
+                "hologram": "Հոլոգրամ",
+                "orbital": "Ուղեծրային",
+                "synthwave": "Սինթվեյվ",
+                "cyberpunk": "Կիբերփանկ",
+                "custom-image": "Սեփական պատկեր"
+            }
         },
-        "settingsNavbarGlobalSubtitle": "Կարգավորումները վերաբերում են բոլոր աշխատաշրջաններին", "settingsNavbarInstanceSubtitle": "Կարգավորումները վերաբերում են միայն \"{instanceID}\" աշխատաշրջանին",
+        "settingsNavbarGlobalSubtitle": "Կարգավորումները վերաբերում են բոլոր աշխատաշրջաններին",
+        "settingsNavbarInstanceSubtitle": "Կարգավորումները վերաբերում են միայն \"{instanceID}\" աշխատաշրջանին",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3-ի գնահատականները մոտավոր են։ Հուսալի վերլուծության համար օգտագործեք Stockfish։",
-            "winningMessages": ["Էս շատ հեշտ էր", "Ապեր, մեկ-մեկ պարտվի էլի", "Լուրջ, խոսքեր չունեմ։", "Դու Մագնո՞ւսն ես։", "Ապեր, մի քիչ հանգիստ։", "Սաղ իմ շնորհիվ… է՜, քո։", "Մի քիչ ջուր խմի", "ՅԵԵԵԵԵԵԵ!!!!!"],
-            "losingMessages": ["Մեզ պրծա՞ծ ա։", "Ըըը...", "Ավելի լավ կարաս։", "Դե, հաջորդ խաղը։", "Ի՞նչըըըըը??", "Լավ էիր խաղում", "Ոչինչ, նորմալ ա", "Մագնուսն էլ ա սխալվում"],
+            "winningMessages": [
+                "Էս շատ հեշտ էր",
+                "Ապեր, մեկ-մեկ պարտվի էլի",
+                "Լուրջ, խոսքեր չունեմ։",
+                "Դու Մագնո՞ւսն ես։",
+                "Ապեր, մի քիչ հանգիստ։",
+                "Սաղ իմ շնորհիվ… է՜, քո։",
+                "Մի քիչ ջուր խմի",
+                "ՅԵԵԵԵԵԵԵ!!!!!"
+            ],
+            "losingMessages": [
+                "Մեզ պրծա՞ծ ա։",
+                "Ըըը...",
+                "Ավելի լավ կարաս։",
+                "Դե, հաջորդ խաղը։",
+                "Ի՞նչըըըըը??",
+                "Լավ էիր խաղում",
+                "Ոչինչ, նորմալ ա",
+                "Մագնուսն էլ ա սխալվում"
+            ],
             "drawMessage": "Ոչ ոքի, լավ խաղ էր",
-            "bookSummary": "գրքային քայլ էր", "bookSpeech": "Գրքային քայլ",
-            "summaryLabels": ["չեզոք էր", "անճշտություն էր", "սխալ էր", "կոպիտ սխալ էր", "աղետալի էր", "լավն էր", "հիանալի էր", "լավագույնն էր", "թույլ էր"],
-            "speechLabels": ["Չեզոք", "Անճշտություն", "Սխալ", "Կոպիտ սխալ", "Աղետալի", "Լավ", "Հիանալի", "Լավագույն", "Թույլ"], "forcedSpeech": "Հարկադիր",
-            "forcedSummary": "հարկադիր էր", "beatsEngine": "ավելի լավն էր քան շարժիչը", "learningWaiting": "Քայլ կատարեք՝ գնահատականը տեսնելու համար",
-            "learningUnavailable": "{move}՝ սպասում ենք գնահատականներին", "recorded": "Գրանցված գնահատականները կարող են ունենալ որոնման տարբեր խորություններ։",
-            "eloEstimate": "የተገመተ Elo", "accuracy": "ትክክለኛነት",
-            "yours": "Ձերը", "opponent": "Մրցակից", "played": "Խաղացված",
-            "labels": ["Չեզոք", "Անճշտություն", "Սխալ", "Կոպիտ սխալ", "Աղետալի", "Լավ քայլ", "Հիանալի", "Լավագույն քայլ", "Թույլ քայլ"], "forced": "Հարկադիր քայլ", "provisional": "նախնական", "eval": "Գնահատական", "best": "Լավագույն", "loss": "Գնահատականի կորուստ", "depth": "Խորություն", "engine": "Շարժիչ", "bestLine": "Լավագույն շարունակություն", "playedLine": "Խաղացված շարունակություն", "critical": "Վճռորոշ քայլ։", "waiting": "Սպասում ենք գրանցված քայլին։", "mismatch": "Քայլերի պատմությունը չի համընկնում կամ տարբերակը չի աջակցվում։", "analyzing": "Վերլուծվում է {move}…", "unavailable": "Գնահատականը հասանելի չէ։"
+            "bookSummary": "գրքային քայլ էր",
+            "bookSpeech": "Գրքային քայլ",
+            "summaryLabels": [
+                "չեզոք էր",
+                "անճշտություն էր",
+                "սխալ էր",
+                "կոպիտ սխալ էր",
+                "աղետալի էր",
+                "լավն էր",
+                "հիանալի էր",
+                "լավագույնն էր",
+                "թույլ էր"
+            ],
+            "speechLabels": [
+                "Չեզոք",
+                "Անճշտություն",
+                "Սխալ",
+                "Կոպիտ սխալ",
+                "Աղետալի",
+                "Լավ",
+                "Հիանալի",
+                "Լավագույն",
+                "Թույլ"
+            ],
+            "forcedSpeech": "Հարկադիր",
+            "forcedSummary": "հարկադիր էր",
+            "beatsEngine": "ավելի լավն էր քան շարժիչը",
+            "learningWaiting": "Քայլ կատարեք՝ գնահատականը տեսնելու համար",
+            "learningUnavailable": "{move}՝ սպասում ենք գնահատականներին",
+            "recorded": "Գրանցված գնահատականները կարող են ունենալ որոնման տարբեր խորություններ։",
+            "eloEstimate": "የተገመተ Elo",
+            "accuracy": "ትክክለኛነት",
+            "yours": "Ձերը",
+            "opponent": "Մրցակից",
+            "played": "Խաղացված",
+            "labels": [
+                "Չեզոք",
+                "Անճշտություն",
+                "Սխալ",
+                "Կոպիտ սխալ",
+                "Աղետալի",
+                "Լավ քայլ",
+                "Հիանալի",
+                "Լավագույն քայլ",
+                "Թույլ քայլ"
+            ],
+            "forced": "Հարկադիր քայլ",
+            "provisional": "նախնական",
+            "eval": "Գնահատական",
+            "best": "Լավագույն",
+            "loss": "Գնահատականի կորուստ",
+            "depth": "Խորություն",
+            "engine": "Շարժիչ",
+            "bestLine": "Լավագույն շարունակություն",
+            "playedLine": "Խաղացված շարունակություն",
+            "critical": "Վճռորոշ քայլ։",
+            "waiting": "Սպասում ենք գրանցված քայլին։",
+            "mismatch": "Քայլերի պատմությունը չի համընկնում կամ տարբերակը չի աջակցվում։",
+            "analyzing": "Վերլուծվում է {move}…",
+            "unavailable": "Գնահատականը հասանելի չէ։"
         },
-        "moveSpeech": {"hintPiece": "Քայլ կատարեք {square} դաշտի խաղաքարով", "hintDestination": "Քայլ կատարեք դեպի {square}", "hintsFiltered": "Առաջարկները զտված են", "opponent": "Մրցակից՝ {move}", "advantage": ["Դուք շատ եք զիջում", "Դուք զիջում եք", "Դուք փոքր-ինչ զիջում եք", "Դիրքը հավասար է", "Դուք փոքր առավելություն ունեք", "Դուք հաղթում եք", "Դուք վճռորոշ առավելություն ունեք"], "lang": "hy-AM", "pieces": {"K": "Արքա", "Q": "Թագուհի", "R": "Նավակ", "B": "Փիղ", "N": "Ձի"}, "move": "{piece} դեպի {square}", "capture": "{piece} վերցնում է {square} դաշտում", "origin": "{piece}՝ {square} դաշտից", "promotion": "փոխակերպվում է՝ {piece}", "castleKingside": "Կարճ փոխատեղում", "castleQueenside": "Երկար փոխատեղում", "check": "շախ", "checkmate": "մատ"},
+        "moveSpeech": {
+            "hintPiece": "Քայլ կատարեք {square} դաշտի խաղաքարով",
+            "hintDestination": "Քայլ կատարեք դեպի {square}",
+            "hintsFiltered": "Առաջարկները զտված են",
+            "opponent": "Մրցակից՝ {move}",
+            "advantage": [
+                "Դուք շատ եք զիջում",
+                "Դուք զիջում եք",
+                "Դուք փոքր-ինչ զիջում եք",
+                "Դիրքը հավասար է",
+                "Դուք փոքր առավելություն ունեք",
+                "Դուք հաղթում եք",
+                "Դուք վճռորոշ առավելություն ունեք"
+            ],
+            "lang": "hy-AM",
+            "pieces": {
+                "K": "Արքա",
+                "Q": "Թագուհի",
+                "R": "Նավակ",
+                "B": "Փիղ",
+                "N": "Ձի"
+            },
+            "move": "{piece} դեպի {square}",
+            "capture": "{piece} վերցնում է {square} դաշտում",
+            "origin": "{piece}՝ {square} դաշտից",
+            "promotion": "փոխակերպվում է՝ {piece}",
+            "castleKingside": "Կարճ փոխատեղում",
+            "castleQueenside": "Երկար փոխատեղում",
+            "check": "շախ",
+            "checkmate": "մատ"
+        },
         "dynamicSettings": {
             "opponentMoveTime": "Մրցակցի քայլի ժամանակը (մվ)",
             "opponentMoveTimeHint": "Մրցակցի դիտարկված հերթի տևողությունը, ոչ թե ժամացույցի ժամանակը։ Գծային X = Y կորը համընկեցնում է քայլի առավելագույն ժամանակը․ անհրաժեշտ է ամբողջ հերթի դիտարկում։",
             "materialBalance": "Նյութական հավասարակշռություն (cp)",
             "materialBalanceHint": "Ձեր նյութը հանած մրցակցինը (զինվոր 100, ձի 320, փիղ 330, նավակ 500, թագուհի 900)։ Որոնման ջանքը հարմարեցրեք տարբերությանը․ միայն ստանդարտ խաղաքարեր։",
-            "useText": "Օգտագործել տեքստը", "textLabel": "Տեքստ", "pointText": "Ընտրված կետի հատուկ տեքստ", "customText": "Հատուկ տեքստ", "useTextHint": "Ընտրված կետում օգտագործել հենց այս տեքստը։ Կարելի է նաև դատարկ թողնել։", "emptyText": "(դատարկ տեքստ)", "addValuePointHint": "Ընտրված գծին կետ ավելացնել", "textStepHint": "Տեքստը փոխվում է յուրաքանչյուր կետում։ Ընտրեք պահված տարբերակ կամ մուտքագրեք հատուկ տեքստ և սեղմեք «Օգտագործել տեքստը»։ Տեքստերի միջև միջանկյալ արժեքներ չեն հաշվարկվում։", "invalidEngineText": "Շարժիչի այս ընտրանքը չի կարող պարունակել անկյունային փակագծեր կամ կառավարման նիշեր, կամ լինել վերապահված \"value\" բառը։",
-            "title": "Դինամիկ կարգավորումներ", "subtitle": "Հարմարեցրեք կարգավորումները խաղի փոփոխություններին", "addLine": "＋ Գիծ", "removeLine": "Հեռացնել գիծը", "addPoint": "＋ Կետ", "deletePoint": "Ջնջել կետը", "curve": "Կոր", "selectLine": "Ընտրեք գիծը", "step": "Աստիճանաձև", "linear": "Գծային", "smooth": "Հարթ", "pieceCount": "Խաղաքարերի քանակ", "moveNumber": "Քայլի համար", "evaluation": "Գնահատական (ձեր առավելությունը, cp)", "close": "Փակել գրաֆիկի խմբագրիչը", "variable": "Գրաֆիկի փոփոխական", "chooseSetting": "Դիտելու և խմբագրելու կարգավորումը", "zoomIn": "Մեծացնել", "zoomOut": "Փոքրացնել", "fit": "Տեղավորել գրաֆիկը", "coordinates": "Ընտրված կետի կոորդինատները", "pointX": "Ընտրված կետի X արժեքը", "pointY": "Ընտրված կետի Y արժեքը",
-            "evaluationHint": "Ձեր առավելությունը. բացասականը նշանակում է՝ զիջում եք, զրոն՝ հավասարություն, դրականը՝ առավելություն։ Օգտագործվում է վերջին ավարտված հիմնական գնահատականը։", "fitHint": "Տեղավորել երկու առանցքները՝ գծի շուրջ տարածք թողնելով", "graphHint": "Քաշեք կետերը՝ տեղափոխելու համար, դատարկ տարածքը՝ տեսքը տեղաշարժելու համար։ Մասշտաբը փոխեք երկու մատով կամ ոլորելով։ Սլաքները շարժում են ընտրված կետը, Shift-ի հետ՝ տասը քայլով։ Delete-ը ջնջում է այն։", "exitFullscreen": "Դուրս գալ լիաէկրան գրաֆիկից", "fullscreen": "Լիաէկրան գրաֆիկ", "instance": "Աշխատաշրջան", "equal": "Հավասար (0 cp)", "visibility": "Ցուցադրել և կիրառել կորը կամ թաքցնել և անջատել այն",
-            "enableLine": "Միացնել և ցուցադրել {setting}-ը {profile}-ից", "selectedLine": "Ընտրված է՝ {setting}, {profile}", "chooseLine": "Ընտրել {setting}, {profile}", "currentValue": "{setting}-ի ընթացիկ արժեքը", "otherVariable": "{variable}-ի համար պրոֆիլի գծեր չկան։ Առկա կորերն օգտագործում են՝ ", "noLines": "Պրոֆիլի գծեր դեռ չկան։ Ընտրեք կարգավորում, ապա՝ ＋ Գիծ։", "existingCurve": "Յուրաքանչյուր կարգավորման և պրոֆիլի համար մեկ կորը կանխում է հակասությունները։ Առկա կորն օգտագործում է {variable}։ Փոփոխականը փոխելու համար խմբագրեք կամ հեռացրեք այն։", "addForProfile": "Ավելացնել {setting}-ը {profile}-ի համար", "enableFirst": "Կետ ավելացնելու համար նախ միացրեք այս գիծը բացատրության ցանկում", "addPointHint": "Ընտրված գծին ավելացնել ամբողջ թվային կոորդինատներով կետ", "stepLocked": "Այս կարգավորման համար աստիճանաձև ռեժիմը պարտադիր է։", "editing": "Խմբագրվում է {setting}-ը {profile}-ից։", "removeFromProfile": "Հեռացնել {setting}-ը {profile}-ից", "point": "Կետ {number}", "selectPoint": "Ընտրեք կետ՝ դրա կոորդինատները խմբագրելու համար։", "profileLines": "{setting}-ի պրոֆիլների գծերը", "saveError": "Չհաջողվեց պահել գրաֆիկը։ Ստուգեք օգտատիրոջ սկրիպտի կապը։", "variableLink": "Օգտագործել {variable}՝ բացել առկա կորերը",
-            "removeConfirm": "Հեռացնե՞լ {setting} գիծը \"{profile}\" պրոֆիլից։\n\nԴրա բոլոր կետերը կջնջվեն, և կարգավորման պահված լռելյայն արժեքը կվերականգնվի։", "none": "Ոչ մի", "savedDefault": "Պահված լռելյայն արժեք", "unavailable": "{value} (անհասանելի)", "override": "Դինամիկ փոխարինումն ակտիվ է՝ {value} ({variable}: {position})։", "waiting": "Դինամիկ կորը միացված է · սպասում ենք {variable}-ին։", "defaultActive": "Դինամիկ կորը միացված է · այստեղ կիրառվում է պահված լռելյայն արժեքը։", "disabled": "Դինամիկ կորն անջատված է։", "noCurve": "Միացված դինամիկ կոր չկա։", "description": "Պահված արժեքը՝ {value}։ Մուտքագրման դաշտը պահպանում է այս խմբագրվող արժեքը. այն կիրառվում է, երբ ոչ մի կոր չի ազդում։ Կորը խմբագրելու համար բացեք դինամիկ կարգավորումները։", "openSetting": "Բացել {setting}-ի դինամիկ կարգավորումները"
+            "useText": "Օգտագործել տեքստը",
+            "textLabel": "Տեքստ",
+            "pointText": "Ընտրված կետի հատուկ տեքստ",
+            "customText": "Հատուկ տեքստ",
+            "useTextHint": "Ընտրված կետում օգտագործել հենց այս տեքստը։ Կարելի է նաև դատարկ թողնել։",
+            "emptyText": "(դատարկ տեքստ)",
+            "addValuePointHint": "Ընտրված գծին կետ ավելացնել",
+            "textStepHint": "Տեքստը փոխվում է յուրաքանչյուր կետում։ Ընտրեք պահված տարբերակ կամ մուտքագրեք հատուկ տեքստ և սեղմեք «Օգտագործել տեքստը»։ Տեքստերի միջև միջանկյալ արժեքներ չեն հաշվարկվում։",
+            "invalidEngineText": "Շարժիչի այս ընտրանքը չի կարող պարունակել անկյունային փակագծեր կամ կառավարման նիշեր, կամ լինել վերապահված \"value\" բառը։",
+            "title": "Դինամիկ կարգավորումներ",
+            "subtitle": "Հարմարեցրեք կարգավորումները խաղի փոփոխություններին",
+            "addLine": "＋ Գիծ",
+            "removeLine": "Հեռացնել գիծը",
+            "addPoint": "＋ Կետ",
+            "deletePoint": "Ջնջել կետը",
+            "curve": "Կոր",
+            "selectLine": "Ընտրեք գիծը",
+            "step": "Աստիճանաձև",
+            "linear": "Գծային",
+            "smooth": "Հարթ",
+            "pieceCount": "Խաղաքարերի քանակ",
+            "moveNumber": "Քայլի համար",
+            "evaluation": "Գնահատական (ձեր առավելությունը, cp)",
+            "close": "Փակել գրաֆիկի խմբագրիչը",
+            "variable": "Գրաֆիկի փոփոխական",
+            "chooseSetting": "Դիտելու և խմբագրելու կարգավորումը",
+            "zoomIn": "Մեծացնել",
+            "zoomOut": "Փոքրացնել",
+            "fit": "Տեղավորել գրաֆիկը",
+            "coordinates": "Ընտրված կետի կոորդինատները",
+            "pointX": "Ընտրված կետի X արժեքը",
+            "pointY": "Ընտրված կետի Y արժեքը",
+            "evaluationHint": "Ձեր առավելությունը. բացասականը նշանակում է՝ զիջում եք, զրոն՝ հավասարություն, դրականը՝ առավելություն։ Օգտագործվում է վերջին ավարտված հիմնական գնահատականը։",
+            "fitHint": "Տեղավորել երկու առանցքները՝ գծի շուրջ տարածք թողնելով",
+            "graphHint": "Քաշեք կետերը՝ տեղափոխելու համար, դատարկ տարածքը՝ տեսքը տեղաշարժելու համար։ Մասշտաբը փոխեք երկու մատով կամ ոլորելով։ Սլաքները շարժում են ընտրված կետը, Shift-ի հետ՝ տասը քայլով։ Delete-ը ջնջում է այն։",
+            "exitFullscreen": "Դուրս գալ լիաէկրան գրաֆիկից",
+            "fullscreen": "Լիաէկրան գրաֆիկ",
+            "instance": "Աշխատաշրջան",
+            "equal": "Հավասար (0 cp)",
+            "visibility": "Ցուցադրել և կիրառել կորը կամ թաքցնել և անջատել այն",
+            "enableLine": "Միացնել և ցուցադրել {setting}-ը {profile}-ից",
+            "selectedLine": "Ընտրված է՝ {setting}, {profile}",
+            "chooseLine": "Ընտրել {setting}, {profile}",
+            "currentValue": "{setting}-ի ընթացիկ արժեքը",
+            "otherVariable": "{variable}-ի համար պրոֆիլի գծեր չկան։ Առկա կորերն օգտագործում են՝ ",
+            "noLines": "Պրոֆիլի գծեր դեռ չկան։ Ընտրեք կարգավորում, ապա՝ ＋ Գիծ։",
+            "existingCurve": "Յուրաքանչյուր կարգավորման և պրոֆիլի համար մեկ կորը կանխում է հակասությունները։ Առկա կորն օգտագործում է {variable}։ Փոփոխականը փոխելու համար խմբագրեք կամ հեռացրեք այն։",
+            "addForProfile": "Ավելացնել {setting}-ը {profile}-ի համար",
+            "enableFirst": "Կետ ավելացնելու համար նախ միացրեք այս գիծը բացատրության ցանկում",
+            "addPointHint": "Ընտրված գծին ավելացնել ամբողջ թվային կոորդինատներով կետ",
+            "stepLocked": "Այս կարգավորման համար աստիճանաձև ռեժիմը պարտադիր է։",
+            "editing": "Խմբագրվում է {setting}-ը {profile}-ից։",
+            "removeFromProfile": "Հեռացնել {setting}-ը {profile}-ից",
+            "point": "Կետ {number}",
+            "selectPoint": "Ընտրեք կետ՝ դրա կոորդինատները խմբագրելու համար։",
+            "profileLines": "{setting}-ի պրոֆիլների գծերը",
+            "saveError": "Չհաջողվեց պահել գրաֆիկը։ Ստուգեք օգտատիրոջ սկրիպտի կապը։",
+            "variableLink": "Օգտագործել {variable}՝ բացել առկա կորերը",
+            "removeConfirm": "Հեռացնե՞լ {setting} գիծը \"{profile}\" պրոֆիլից։\n\nԴրա բոլոր կետերը կջնջվեն, և կարգավորման պահված լռելյայն արժեքը կվերականգնվի։",
+            "none": "Ոչ մի",
+            "savedDefault": "Պահված լռելյայն արժեք",
+            "unavailable": "{value} (անհասանելի)",
+            "override": "Դինամիկ փոխարինումն ակտիվ է՝ {value} ({variable}: {position})։",
+            "waiting": "Դինամիկ կորը միացված է · սպասում ենք {variable}-ին։",
+            "defaultActive": "Դինամիկ կորը միացված է · այստեղ կիրառվում է պահված լռելյայն արժեքը։",
+            "disabled": "Դինամիկ կորն անջատված է։",
+            "noCurve": "Միացված դինամիկ կոր չկա։",
+            "description": "Պահված արժեքը՝ {value}։ Մուտքագրման դաշտը պահպանում է այս խմբագրվող արժեքը. այն կիրառվում է, երբ ոչ մի կոր չի ազդում։ Կորը խմբագրելու համար բացեք դինամիկ կարգավորումները։",
+            "openSetting": "Բացել {setting}-ի դինամիկ կարգավորումները"
         },
-        "activityLog": {"showMilliseconds": "Ցուցադրել միայն վայրկյաններն ու միլիվայրկյանները", "hideMilliseconds": "Ցուցադրել ժամանակի ամբողջական նշումները", "copyLog": "Պատճենել տեսանելի գրառումները", "copiedLog": "Պատճենված է", "copiedEntries": "Պատճենվել է {count} գրառում", "copyFailed": "Պատճենումը ձախողվեց՝ {error}", "profile": "Պրոֆիլ", "engine": "Շարժիչ", "site": "Կայք", "externalEngine": "Արտաքին շարժիչ", "title": "Գործունեության մատյան", "subtitle": "Շարժիչի հաղորդագրություններ, դինամիկ փոփոխություններ, զգուշացումներ և սխալներ", "show": "Ցուցադրել", "search": "Որոնել", "searchPlaceholder": "Որոնել գրառումներում...", "discordMessagePlaceholder": "Այստեղ գրեք ձեր Discord հաղորդագրությունը...", "clear": "Մաքրել մատյանը", "filter": "Զտել գործունեությունը՝ ըստ տեսակի", "all": "Ամբողջ գործունեությունը", "close": "Փակել գործունեության մատյանը", "instance": "Աշխատաշրջան", "empty": "Գրառումներ դեռ չկան։", "enableLogging": "Գրանցումն ԱՆՋԱՏՎԱԾ է - սեղմեք միացնելու համար", "disableLogging": "Գրանցումը միացված է - սեղմեք անջատելու համար", "status": "Ցուցադրված է {shown} · ընդամենը՝ {total}", "types": {"engine-input": "Շարժիչի մուտք", "engine-output": "Շարժիչի ելք", "dynamic-change": "Դինամիկ փոփոխություններ", "setting-change": "Կարգավորումների փոփոխություններ", "engine": "Շարժիչի կենսաշրջան", "instance": "Աշխատաշրջանի կենսաշրջան", "game": "Խաղի իրադարձություններ", "site": "Կայքի հաղորդագրություններ", "warning": "Զգուշացումներ", "error": "Սխալներ", "app": "Հավելվածի իրադարձություններ"}},
-        "profileRemovalWarning": "Վստա՞հ եք, որ ցանկանում եք հեռացնել այս պրոֆիլը։\n\nԱյս գործողությունն անվերադարձ է։", "settingsResetWarning": "Վստա՞հ եք, որ ցանկանում եք վերակայել կարգավորումները։\n\nԶգուշացում. բոլոր կարգավորումները կվերակայվեն, և գործողությունը հնարավոր չի լինի հետարկել։", "refreshSiteNotification": "Փոփոխությունները տեսնելու համար թարմացրեք արտաքին կայքը։", "configImportSuccess": "Կարգավորումները հաջողությամբ ներմուծվեցին ֆայլից։", "configInvalidError": "Կարգավորումների ֆայլն անվավեր է. բացակայում են \"global\" կամ \"instance\" բանալիները։", "configUnknownError": "Սխալ՝ կարգավորումները բեռնելիս։", "configInvalidFiletype": "Ֆայլի տեսակը սխալ է։ Ընտրեք .json կարգավորումների ֆայլ։", "profileNamePrompt": "Մուտքագրեք պրոֆիլի անունը՝", "profileNameExists": "Այդ անունն արդեն գոյություն ունի։", "newInstanceRequest": "Նոր պարտիա է գտնվել։", "dependingOnNetworkSpeed": "Առաջին օգտագործման ժամանակ շարժիչի բեռնումը կարող է ավելի երկար տևել՝ կախված ցանցի արագությունից։ Եթե սա առաջին անգամը չէ, կամ բեռնումը երկար ժամանակ չի ավարտվում, փորձեք թարմացնել էջը։",
-        "engineSkillLevel": "Շարժիչի հմտության մակարդակ", "engineSearchDepth": "Որոնման խորություն", "engineNotLimitedSkillLevel": "Շարժիչի հմտությունը սահմանափակված չէ", "engineNoLimitations": "Շարժիչի ուժը սահմանափակված չէ. աշխատում է առանց խորության սահմանի։", "maiaNodeWarning": "Maia-ի կշիռները լավագույնս աշխատում են առանց որոնման։ Օգտագործեք միայն մեկ (1) որոնման հանգույց։", "failedToEnableBuffer": "ՃԱԿԱՏԱԳՐԱԿԱՆ ՍԽԱԼ. COI-ին չհաջողվեց միացնել SharedArrayBuffer-ը։ Խնդրի մասին հայտնեք GitHub-ում։", "ownTurnMightNotWorkVariants": "«Միայն իմ հերթին» կարգավորումը կարող է չաշխատել շախմատի որոշ տարբերակներում։", "emptyBoardChesscomWarning": "Խաղատախտակը դատարկ է թվում։ Հավանաբար կայքն այն ցուցադրում է որպես պատկեր, որը A.C.A.S-ը չի կարող կարդալ։\n\nChess.com-ի կարգավորումներում անջատեք «Piece Animations: Arcade»-ը՝ ընտրելով «None»։",
-        "engineWord": "շարժիչ", "enginesWord": "շարժիչներ", "variantNotSupported": "Տարբերակը չի աջակցվում", "showFenBtn": "Ցուցադրել FEN-ը", "hideFenBtn": "Թաքցնել FEN-ը", "instanceVariant": "Աշխատաշրջանի շախմատային տարբերակ", "instanceDomain": "Աշխատաշրջանի տիրույթ", "instanceFen": "Աշխատաշրջանի FEN", "openInstanceSettingsBtn": "Բացել աշխատաշրջանի կարգավորումները", "losingConnection": "Կապը կորչում է", "revisitReconnect": "Վերադարձեք էջ՝ նորից միանալու համար", "winning": "Առավելություն", "losing": "Զիջում",
+        "activityLog": {
+            "showMilliseconds": "Ցուցադրել միայն վայրկյաններն ու միլիվայրկյանները",
+            "hideMilliseconds": "Ցուցադրել ժամանակի ամբողջական նշումները",
+            "copyLog": "Պատճենել տեսանելի գրառումները",
+            "copiedLog": "Պատճենված է",
+            "copiedEntries": "Պատճենվել է {count} գրառում",
+            "copyFailed": "Պատճենումը ձախողվեց՝ {error}",
+            "profile": "Պրոֆիլ",
+            "engine": "Շարժիչ",
+            "site": "Կայք",
+            "externalEngine": "Արտաքին շարժիչ",
+            "title": "Գործունեության մատյան",
+            "subtitle": "Շարժիչի հաղորդագրություններ, դինամիկ փոփոխություններ, զգուշացումներ և սխալներ",
+            "show": "Ցուցադրել",
+            "search": "Որոնել",
+            "searchPlaceholder": "Որոնել գրառումներում...",
+            "discordMessagePlaceholder": "Այստեղ գրեք ձեր Discord հաղորդագրությունը...",
+            "clear": "Մաքրել մատյանը",
+            "filter": "Զտել գործունեությունը՝ ըստ տեսակի",
+            "all": "Ամբողջ գործունեությունը",
+            "close": "Փակել գործունեության մատյանը",
+            "instance": "Աշխատաշրջան",
+            "empty": "Գրառումներ դեռ չկան։",
+            "enableLogging": "Գրանցումն ԱՆՋԱՏՎԱԾ է - սեղմեք միացնելու համար",
+            "disableLogging": "Գրանցումը միացված է - սեղմեք անջատելու համար",
+            "status": "Ցուցադրված է {shown} · ընդամենը՝ {total}",
+            "types": {
+                "engine-input": "Շարժիչի մուտք",
+                "engine-output": "Շարժիչի ելք",
+                "dynamic-change": "Դինամիկ փոփոխություններ",
+                "setting-change": "Կարգավորումների փոփոխություններ",
+                "engine": "Շարժիչի կենսաշրջան",
+                "instance": "Աշխատաշրջանի կենսաշրջան",
+                "game": "Խաղի իրադարձություններ",
+                "site": "Կայքի հաղորդագրություններ",
+                "warning": "Զգուշացումներ",
+                "error": "Սխալներ",
+                "app": "Հավելվածի իրադարձություններ"
+            }
+        },
+        "profileRemovalWarning": "Վստա՞հ եք, որ ցանկանում եք հեռացնել այս պրոֆիլը։\n\nԱյս գործողությունն անվերադարձ է։",
+        "settingsResetWarning": "Վստա՞հ եք, որ ցանկանում եք վերակայել կարգավորումները։\n\nԶգուշացում. բոլոր կարգավորումները կվերակայվեն, և գործողությունը հնարավոր չի լինի հետարկել։",
+        "refreshSiteNotification": "Փոփոխությունները տեսնելու համար թարմացրեք արտաքին կայքը։",
+        "configImportSuccess": "Կարգավորումները հաջողությամբ ներմուծվեցին ֆայլից։",
+        "configInvalidError": "Կարգավորումների ֆայլն անվավեր է. բացակայում են \"global\" կամ \"instance\" բանալիները։",
+        "configUnknownError": "Սխալ՝ կարգավորումները բեռնելիս։",
+        "configInvalidFiletype": "Ֆայլի տեսակը սխալ է։ Ընտրեք .json կարգավորումների ֆայլ։",
+        "profileNamePrompt": "Մուտքագրեք պրոֆիլի անունը՝",
+        "profileNameExists": "Այդ անունն արդեն գոյություն ունի։",
+        "newInstanceRequest": "Նոր պարտիա է գտնվել։",
+        "dependingOnNetworkSpeed": "Առաջին օգտագործման ժամանակ շարժիչի բեռնումը կարող է ավելի երկար տևել՝ կախված ցանցի արագությունից։ Եթե սա առաջին անգամը չէ, կամ բեռնումը երկար ժամանակ չի ավարտվում, փորձեք թարմացնել էջը։",
+        "engineSkillLevel": "Շարժիչի հմտության մակարդակ",
+        "engineSearchDepth": "Որոնման խորություն",
+        "engineNotLimitedSkillLevel": "Շարժիչի հմտությունը սահմանափակված չէ",
+        "engineNoLimitations": "Շարժիչի ուժը սահմանափակված չէ. աշխատում է առանց խորության սահմանի։",
+        "maiaNodeWarning": "Maia-ի կշիռները լավագույնս աշխատում են առանց որոնման։ Օգտագործեք միայն մեկ (1) որոնման հանգույց։",
+        "failedToEnableBuffer": "ՃԱԿԱՏԱԳՐԱԿԱՆ ՍԽԱԼ. COI-ին չհաջողվեց միացնել SharedArrayBuffer-ը։ Խնդրի մասին հայտնեք GitHub-ում։",
+        "ownTurnMightNotWorkVariants": "«Միայն իմ հերթին» կարգավորումը կարող է չաշխատել շախմատի որոշ տարբերակներում։",
+        "emptyBoardChesscomWarning": "Խաղատախտակը դատարկ է թվում։ Հավանաբար կայքն այն ցուցադրում է որպես պատկեր, որը A.C.A.S-ը չի կարող կարդալ։\n\nChess.com-ի կարգավորումներում անջատեք «Piece Animations: Arcade»-ը՝ ընտրելով «None»։",
+        "engineWord": "շարժիչ",
+        "enginesWord": "շարժիչներ",
+        "variantNotSupported": "Տարբերակը չի աջակցվում",
+        "showFenBtn": "Ցուցադրել FEN-ը",
+        "hideFenBtn": "Թաքցնել FEN-ը",
+        "instanceVariant": "Աշխատաշրջանի շախմատային տարբերակ",
+        "instanceDomain": "Աշխատաշրջանի տիրույթ",
+        "instanceFen": "Աշխատաշրջանի FEN",
+        "openInstanceSettingsBtn": "Բացել աշխատաշրջանի կարգավորումները",
+        "losingConnection": "Կապը կորչում է",
+        "revisitReconnect": "Վերադարձեք էջ՝ նորից միանալու համար",
+        "winning": "Առավելություն",
+        "losing": "Զիջում",
         "otherUserscriptManagerWarning": "Լավագույն փորձի համար խիստ խորհուրդ է տրվում օգտագործել Tampermonkey։ Այլ տարբերակները կարող են աշխատել, բայց երաշխիք չկա։",
-        "excessiveTabChangeWarning": "Զգուշացում. հայտնաբերվել են ներդիրների չափազանց հաճախակի անցումներ։ Շարունակելու դեպքում կարող եք արգելափակվել։\n\nՆերդիրները փոխելու կարիքից խուսափելու համար՝\n- Բացեք երկու պատուհան կողք կողքի\n- Քայլերը ցուցադրեք էջում (սա հեշտ է հայտնաբերվում)\n- Միացրեք քայլերի հնչեցումը (TTS)\n- Միացրեք լողացող վահանակը\n- Օգտագործիր բաժանված ներդիրներ, եթե զննարկիչն աջակցում է\n- Համակարգչում էկրանին նկարելու համար օգտագործիր տեղական սերվերը", "instanceConnectionTermination": "Աշխատաշրջանն ավարտվել է կապի կորստի պատճառով։\n\nԱնսպասելի՞ էր։ A.C.A.S-ը կրկին ակտիվացնելու համար վերադարձեք ներդիր։", "calculationDepth": "Խորություն", "thankYouTranslator": "Շնորհակալություն թարգմանիչներին", "serverOpen": "Միացված է սերվերին։", "serverClose": "Չհաջողվեց միանալ արտաքին շարժիչի սերվերին։\n\nՀամոզվեք, որ սերվերը տեղադրված է և աշխատում է։ Փորձում ենք կրկին միանալ...", "websocketError": "WebSocket-ի սխալ՝", "unknownWebsocketError": "Անհայտ սխալ։ Հնարավոր է՝ կապը կորել է։", "noExternalEngineAnymore": "Նախկինում ընտրված ԱՐՏԱՔԻՆ շարժիչն այլևս հասանելի չէ։ Ընտրեք նորը։", "oldUserscriptWarning": "Օգտագործում եք A.C.A.S-ի հնացած կամ անհամատեղելի տարբերակ։ Թարմացրեք օգտատիրոջ սկրիպտը։", "dynamicButtonPressParseError": "Չհաջողվեց ակտիվացնել կոճակի սեղմումը. ընտրանքի վերլուծումը ձախողվեց։", "ttsVoiceNotFound": "Հնչեցման ձայն չի գտնվել։", "webSpeechUnsupported": "Այս զննարկիչը չի աջակցում Web Speech API-ին։", "openingBookAdded": "Ավելացվել է սկզբնախաղերի գիրք՝ {fileName}", "openingBookMissingProfile": "\"{profile}\" պրոֆիլի սկզբնախաղերի գիրքը բացակայում է։ Ներմուծեք այն կրկին։", "openingBookSaveFailed": "Չհաջողվեց սկզբնախաղերի գիրքը պահել պահոցում։", "concealmentActive": "Թաքցումն ակտիվ է։", "playingSilentAudio": "A.C.A.S-ի անխափան աշխատանքի համար նվագարկվում է անձայն ձայնագրություն։", "desInputSubtitle": "Դինամիկ ավելացված կարգավորում",
+        "excessiveTabChangeWarning": "Զգուշացում. հայտնաբերվել են ներդիրների չափազանց հաճախակի անցումներ։ Շարունակելու դեպքում կարող եք արգելափակվել։\n\nՆերդիրները փոխելու կարիքից խուսափելու համար՝\n- Բացեք երկու պատուհան կողք կողքի\n- Քայլերը ցուցադրեք էջում (սա հեշտ է հայտնաբերվում)\n- Միացրեք քայլերի հնչեցումը (TTS)\n- Միացրեք լողացող վահանակը\n- Օգտագործիր բաժանված ներդիրներ, եթե զննարկիչն աջակցում է\n- Համակարգչում էկրանին նկարելու համար օգտագործիր տեղական սերվերը",
+        "instanceConnectionTermination": "Աշխատաշրջանն ավարտվել է կապի կորստի պատճառով։\n\nԱնսպասելի՞ էր։ A.C.A.S-ը կրկին ակտիվացնելու համար վերադարձեք ներդիր։",
+        "calculationDepth": "Խորություն",
+        "thankYouTranslator": "Շնորհակալություն թարգմանիչներին",
+        "serverOpen": "Միացված է սերվերին։",
+        "serverClose": "Չհաջողվեց միանալ արտաքին շարժիչի սերվերին։\n\nՀամոզվեք, որ սերվերը տեղադրված է և աշխատում է։ Փորձում ենք կրկին միանալ...",
+        "websocketError": "WebSocket-ի սխալ՝",
+        "unknownWebsocketError": "Անհայտ սխալ։ Հնարավոր է՝ կապը կորել է։",
+        "noExternalEngineAnymore": "Նախկինում ընտրված ԱՐՏԱՔԻՆ շարժիչն այլևս հասանելի չէ։ Ընտրեք նորը։",
+        "oldUserscriptWarning": "Օգտագործում եք A.C.A.S-ի հնացած կամ անհամատեղելի տարբերակ։ Թարմացրեք օգտատիրոջ սկրիպտը։",
+        "dynamicButtonPressParseError": "Չհաջողվեց ակտիվացնել կոճակի սեղմումը. ընտրանքի վերլուծումը ձախողվեց։",
+        "ttsVoiceNotFound": "Հնչեցման ձայն չի գտնվել։",
+        "webSpeechUnsupported": "Այս զննարկիչը չի աջակցում Web Speech API-ին։",
+        "openingBookAdded": "Ավելացվել է սկզբնախաղերի գիրք՝ {fileName}",
+        "openingBookMissingProfile": "\"{profile}\" պրոֆիլի սկզբնախաղերի գիրքը բացակայում է։ Ներմուծեք այն կրկին։",
+        "openingBookSaveFailed": "Չհաջողվեց սկզբնախաղերի գիրքը պահել պահոցում։",
+        "concealmentActive": "Թաքցումն ակտիվ է։",
+        "playingSilentAudio": "A.C.A.S-ի անխափան աշխատանքի համար նվագարկվում է անձայն ձայնագրություն։",
+        "desInputSubtitle": "Դինամիկ ավելացված կարգավորում",
         "engineTextFileHint": "Տեղադրեք ֆայլի բովանդակությունը, ոչ թե ուղին։ Լռելյայն արժեքների համար թողեք դատարկ։ Փոփոխությունները վերագործարկում են շարժիչը։"
     },
-    "contributors": ["ChatGPT"]
+    "contributors": [
+        "ChatGPT"
+    ]
 }

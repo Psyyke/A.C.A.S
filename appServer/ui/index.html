@@ -76,7 +76,7 @@
             <span id="portDisplay" data-i18n="offline">Offline</span>
         </div>
         <button id="open-local-ai" class="acas-fancy-button" type="button" aria-haspopup="dialog"
-            aria-controls="local-ai"><i class="bi bi-stars" aria-hidden="true"></i> AI</button>
+            aria-controls="local-ai" hidden><i class="bi bi-stars" aria-hidden="true"></i> AI</button>
         <button id="portSettingsBtn" class="acas-fancy-button" type="button"
             aria-haspopup="dialog" aria-controls="portSettingsDialog" data-i18n-label="settings" data-i18n-title="settings">
             <i class="bi bi-gear-fill" aria-hidden="true"></i><span data-i18n="settings">Settings</span>
@@ -236,14 +236,7 @@
         </div>
     </div>
     <div id="consoleAppearanceSettings">
-        <div class="server-settings-row"><label for="serverLogColor-engine" data-i18n="consoleEngineColor">Engine output color</label><input id="serverLogColor-engine" type="color" data-log-color="engine"></div>
-        <div class="server-settings-row"><label for="serverLogColor-user" data-i18n="consoleCommandColor">Command color</label><input id="serverLogColor-user" type="color" data-log-color="user"></div>
-        <div class="server-settings-row"><label for="serverLogColor-error" data-i18n="consoleErrorColor">Error color</label><input id="serverLogColor-error" type="color" data-log-color="error"></div>
-        <div class="server-settings-row"><label for="serverLogColor-info" data-i18n="consoleInfoColor">Info color</label><input id="serverLogColor-info" type="color" data-log-color="info"></div>
-        <div class="server-settings-row"><label for="serverLogColor-system" data-i18n="consoleSystemColor">System color</label><input id="serverLogColor-system" type="color" data-log-color="system"></div>
-        <div class="server-settings-row"><label for="serverLogColor-savedConfig" data-i18n="consoleConfigColor">Saved configuration color</label><input id="serverLogColor-savedConfig" type="color" data-log-color="savedConfig"></div>
-        <div class="server-settings-row"><label for="serverLogColor-defaultStartCommand" data-i18n="consoleStartupColor">Startup command color</label><input id="serverLogColor-defaultStartCommand" type="color" data-log-color="defaultStartCommand"></div>
-        <div class="server-settings-row"><label for="serverLogColor-timestamp" data-i18n="consoleTimeColor">Timestamp color</label><input id="serverLogColor-timestamp" type="color" data-log-color="timestamp"></div>
+        <div class="server-settings-row"><label for="serverLogFontSize" data-i18n="consoleFontSize">Console font size</label><input id="serverLogFontSize" type="range" min="10" max="24" step="1" value="14"></div>
         <div class="server-settings-row">
             <label for="serverLogFontFamily" data-i18n="consoleFont">Console font</label>
             <select id="serverLogFontFamily"><option value="default" data-i18n="automatic">Automatic</option></select>
@@ -255,7 +248,14 @@
                 <option>500</option><option>600</option><option>700</option><option>800</option><option>900</option>
             </select>
         </div>
-        <div class="server-settings-row"><label for="serverLogFontSize" data-i18n="consoleFontSize">Console font size</label><input id="serverLogFontSize" type="range" min="10" max="24" step="1" value="14"></div>
+        <div class="server-settings-row"><label for="serverLogColor-engine" data-i18n="consoleEngineColor">Engine output color</label><input id="serverLogColor-engine" type="color" data-log-color="engine"></div>
+        <div class="server-settings-row"><label for="serverLogColor-user" data-i18n="consoleCommandColor">Command color</label><input id="serverLogColor-user" type="color" data-log-color="user"></div>
+        <div class="server-settings-row"><label for="serverLogColor-error" data-i18n="consoleErrorColor">Error color</label><input id="serverLogColor-error" type="color" data-log-color="error"></div>
+        <div class="server-settings-row"><label for="serverLogColor-info" data-i18n="consoleInfoColor">Info color</label><input id="serverLogColor-info" type="color" data-log-color="info"></div>
+        <div class="server-settings-row"><label for="serverLogColor-system" data-i18n="consoleSystemColor">System color</label><input id="serverLogColor-system" type="color" data-log-color="system"></div>
+        <div class="server-settings-row"><label for="serverLogColor-savedConfig" data-i18n="consoleConfigColor">Saved configuration color</label><input id="serverLogColor-savedConfig" type="color" data-log-color="savedConfig"></div>
+        <div class="server-settings-row"><label for="serverLogColor-defaultStartCommand" data-i18n="consoleStartupColor">Startup command color</label><input id="serverLogColor-defaultStartCommand" type="color" data-log-color="defaultStartCommand"></div>
+        <div class="server-settings-row"><label for="serverLogColor-timestamp" data-i18n="consoleTimeColor">Timestamp color</label><input id="serverLogColor-timestamp" type="color" data-log-color="timestamp"></div>
     </div>
     <div class="server-settings-row">
         <label for="serverBackgroundPick" data-i18n="backgroundImage">Custom Background Image</label>
@@ -556,9 +556,9 @@
             <div class="ai-file-row"><label for="ai-model" data-i18n="model">Model</label><input id="ai-model" readonly placeholder="Pena's download" data-i18n-placeholder="defaultDownload" /><button class="acas-fancy-button" type="button" data-ai-file="modelPath" data-i18n="choose">Choose</button></div>
             <div class="ai-file-row"><label for="ai-lora">LoRA</label><input id="ai-lora" readonly placeholder="Optional, must match the model" data-i18n-placeholder="optionalLora" /><button class="acas-fancy-button" type="button" data-ai-file="loraPath" data-i18n="choose">Choose</button></div>
             <div class="ai-options">
-                <label><span data-i18n="model">Model</span><select id="ai-pena-model"><option value="inkling">Inkling 2 Mini (8.7 GB)</option><option value="gemma">Gemma 4 12B (7.4 GB)</option></select></label>
+                <label><span data-i18n="model">Model</span><select id="ai-pena-model"><option value="qwen3-4b-2507">Qwen3 4B Instruct 2507 + LoRA v5 (2.5 GB, Default)</option><option value="qwen3-8b">Qwen3 8B Coach + LoRA v5 (5.0 GB, 8-14 GB VRAM)</option><option value="qwen3-14b">Qwen3 14B Coach (Flagship, 9.0 GB, 14+ GB VRAM)</option><option value="qwen3-4b">Qwen3 4B Base (Legacy, 2.5 GB)</option></select></label>
                 <label><span data-i18n="backend">Backend</span><select id="ai-backend"><option value="auto" data-i18n="automatic">Automatic</option><option value="cuda">CUDA (NVIDIA)</option><option value="vulkan">Vulkan (AMD, Intel, NVIDIA)</option><option value="metal">Metal (Mac)</option><option value="cpu" data-i18n="cpuOnly">CPU only</option></select></label>
-                <label><span data-i18n="context">Context</span><input id="ai-context" type="number" min="512" max="131072" step="1" value="8192" required /></label>
+                <label><span data-i18n="context">Context</span><input id="ai-context" type="number" min="512" max="131072" step="1" value="4096" required /></label>
                 <label><span data-i18n="gpuLayers">GPU layers</span><input id="ai-gpu-layers" type="number" min="0" max="999" step="1" value="99" required /></label>
                 <label><span data-i18n="threads">Threads (0 auto)</span><input id="ai-threads" type="number" min="0" max="256" step="1" value="0" required /></label>
                 <label><span data-i18n="graphicsMemory">Graphics memory</span><select id="ai-vram-mode"><option value="auto" data-i18n="automatic">Automatic</option><option value="fast" data-i18n="vramFast">16 GB or more</option><option value="12">12 GB</option><option value="10">10 GB</option><option value="8">8 GB</option><option value="6">6 GB</option></select></label>

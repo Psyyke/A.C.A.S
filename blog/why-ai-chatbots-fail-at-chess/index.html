@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Why AI Chatbots Fail at Chess (And How Pena Fixes It) / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Pasting a FEN into an LLM fails 68% of the time. Here is what broke while building Pena, with side-by-side outputs against Qwen3 and ChessCoach.">
+    <meta property="og:title" content="Why AI Chatbots Fail at Chess (And How Pena Fixes It) / A.C.A.S">
+    <meta property="og:description" content="Pasting a FEN into an LLM fails 68% of the time. Here is what broke while building Pena, with side-by-side outputs against Qwen3 and ChessCoach.">
+    <meta property="og:url" content="https://acaschess.com/blog/why-ai-chatbots-fail-at-chess/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-pena-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of a goofy dog in a tilted hat proudly gesturing at a chess knight placed off the board while the white king stares in disbelief">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why AI Chatbots Fail at Chess (And How Pena Fixes It) / A.C.A.S">
+    <meta name="twitter:description" content="Pasting a FEN into an LLM fails 68% of the time. Here is what broke while building Pena, with side-by-side outputs against Qwen3 and ChessCoach.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-pena-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of a goofy dog in a tilted hat proudly gesturing at a chess knight placed off the board while the white king stares in disbelief">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/why-ai-chatbots-fail-at-chess/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Why AI Chatbots Are Terrible at Chess (And How Pena Fixes It)","description":"What broke while building Pena for A.C.A.S, why pasting Stockfish lines into an LLM still failed 24 out of 62 times, and side-by-side comparisons against Raw Qwen3 and ChessCoach.","url":"https://acaschess.com/blog/why-ai-chatbots-fail-at-chess/","image":"https://acaschess.com/assets/images/blog/blog-pena-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"datePublished":"2026-12-06","mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/why-ai-chatbots-fail-at-chess/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Why AI Chatbots Are Terrible at Chess","item":"https://acaschess.com/blog/why-ai-chatbots-fail-at-chess/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-pena-hero.jpg" alt="Hand-drawn ink sketch of a goofy dog in a tilted hat proudly gesturing at a chess knight placed off the board while the white king stares in disbelief">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Why AI Chatbots Are Terrible at Chess</span>
+                    </nav>
+                    <h1>Why AI Chatbots Are Terrible at Chess (And How Pena Fixes It)</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>8 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>At the end of the old A.C.A.S blog post, I joked that I had no credentials to teach chess, so the learning features were lacking. Still, people kept asking for a way to understand the arrows instead of just staring at a green line from g1 to f3. So I started building Pena, a local chess coach that runs on your own machine inside A.C.A.S.</p>
+
+                    <p>At the start I thought it would be simple: pass a FEN string and Stockfish's top line to a local <code>Qwen3</code> model and let it explain the board. It broke right away because language models predict plausible chess words from text patterns without tracking 8x8 board rays or pins, hallucinating fake pieces or illegal moves on 68% of unseen boards. Pena fixes that by calculating verified Stockfish lines and tactical motifs in JavaScript first, letting a fine-tuned local model query board tools, and checking every square and move against <code>chess.js</code> before a sentence reaches you (cutting hard fails to 0% across 58 unseen book tests).</p>
+                    <p class="tip">Historical devlog note: this post preserves the benchmarks from Pena's fine-tuned <code>Qwen3</code> (LoRA v5) stage. I later removed the runtime LLM altogether after multi-turn spatial hallucinations kept sneaking past static benchmarks; see <a href="../why-i-removed-the-llm-from-pena/">Why I Removed the LLM From Pena</a> for how Pena works today.</p>
+
+                    <h2>Pasting Stockfish lines into the prompt didn't help</h2>
+                    <p>If you paste a FEN straight into a normal LLM, it sounds confident for about two seconds. It throws around nice chess phrases ("solid central control", "active rook placement"), and then tells you to attack a pawn on <code>b7</code> when <code>b7</code> is empty, or misses a mate in 1 staring right at it.</p>
+                    <p>To measure whether my changes were doing anything, I locked away a test set of 58 unseen positions from 8 chess books (zero overlap with anything used for training). Every answer was scored out of 100, and I counted hard fails: illegal moves, fake pieces on empty squares, calling the wrong side winning, or claiming a check that isn't a check.</p>
+                    <p>Raw <code>Qwen3</code> scored 34.1 / 100 with a 68% hard-fail rate, which made sense. Pasting raw Stockfish lines straight into the prompt didn't help much either: the score barely moved to 38.8 / 100, and it still hallucinated on 23 out of 58 positions. Handing a language model the right move doesn't stop it from making up a fake reason for that move.</p>
+
+                    <!-- Editable SVG Chart: Blind Coaching Score across 58 unseen book positions -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 286" role="img" aria-label="Bar chart comparing blind coaching scores out of 100 across 58 unseen chess book positions">
+                            <rect x="0" y="0" width="760" height="286" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17.5" font-weight="800" fill="#213a43">Coaching Score on 58 Unseen Book Positions (out of 100)</text>
+                            <text x="380" text-anchor="middle" y="42" font-family="Rubik, sans-serif" font-size="13" fill="#5b747e">Higher is better. Zero overlap with anything in Pena's LoRA training data.</text>
+
+                            <!-- Gridlines: 0 at x=235, 100 at x=655 (4.2px per point) -->
+                            <line x1="235" y1="56" x2="235" y2="256" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="340" y1="56" x2="340" y2="256" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="445" y1="56" x2="445" y2="256" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="550" y1="56" x2="550" y2="256" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="655" y1="56" x2="655" y2="256" stroke="#e6eef0" stroke-width="1"/>
+
+                            <text x="225" y="81" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">Raw Qwen3 (FEN only)</text>
+                            <rect x="235" y="65" width="143" height="22" rx="4" fill="#c95b5b"/>
+                            <text x="386" y="81" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#a62b2b">34.1  (68% fails)</text>
+
+                            <text x="225" y="114" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">Qwen3 + raw Stockfish</text>
+                            <rect x="235" y="98" width="163" height="22" rx="4" fill="#d9921e"/>
+                            <text x="406" y="114" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#9a640d">38.8  (23/58 fails)</text>
+
+                            <text x="225" y="147" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#213a43">Pena 8B + LoRA v3</text>
+                            <rect x="235" y="131" width="356" height="22" rx="4" fill="#4d7785"/>
+                            <text x="599" y="147" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">84.7  (0 fails)</text>
+
+                            <text x="225" y="180" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">8 Chess Books (human ref)</text>
+                            <rect x="235" y="164" width="360" height="22" rx="4" fill="#8da7ad"/>
+                            <text x="603" y="180" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#4f6881">85.7</text>
+
+                            <text x="225" y="213" text-anchor="end" font-family="Rubik, sans-serif" font-size="13" font-weight="700" fill="#213a43">Pena 8B + LoRA v5</text>
+                            <rect x="235" y="197" width="373" height="22" rx="4" fill="#2c7a5b"/>
+                            <text x="616" y="213" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#196b47">88.8  (0 fails)</text>
+
+                            <text x="225" y="246" text-anchor="end" font-family="Rubik, sans-serif" font-size="13" font-weight="700" fill="#213a43">Pena 4B-2507 + LoRA v5</text>
+                            <rect x="235" y="230" width="376" height="22" rx="4" fill="#196b47"/>
+                            <text x="619" y="246" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#196b47">89.5  (0 fails)</text>
+
+                            <text x="235" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">0</text>
+                            <text x="340" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">25</text>
+                            <text x="445" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">50</text>
+                            <text x="550" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">75</text>
+                            <text x="655" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">100</text>
+                        </svg>
+                        <figcaption>Measured blind on 58 unseen book positions from earlier local-LLM testing.</figcaption>
+                    </figure>
+
+                    <h2>Locking the model down made it awful to talk to</h2>
+                    <p>Next I tried the opposite extreme. I built a strict rule-based analyzer in JavaScript that computed every threat, pin, fork, outpost, and refutation on the board, wrote out a fixed brief, and only let the LLM rephrase that brief. Hallucinations dropped straight to 0%, which looked great on a chart.</p>
+                    <p>Then I tried talking to it during a real game. I asked <i>"What is my main plan?"</i> and it talked about my knight outpost on e5. I asked <i>"Why?"</i> and it repeated the same sentence about my knight on e5. I asked <i>"What pawn break should I prepare?"</i> and it told me about my knight on e5 again. I typed <i>"thanks"</i> and it replied with a lecture about Black's knight check on d2. It got pretty frustrating to use.</p>
+                    <p>Trying to match every human question with English regex triggers never ends. So instead, Pena runs in three steps:</p>
+                    <ol>
+                        <li>Stockfish and <code>chess.js</code> calculate the real board facts first: legal moves, threats, pins, forks, and refutations. (At the time, this step alone powered a stripped-down preview on <a href="../../coach/">/coach/</a>; today both <a href="../../coach/">/coach/</a> and the app run the full zero-LLM Pena engine.)</li>
+                        <li>A fine-tuned <code>Qwen3</code> model (LoRA v5) answers your question directly and can call board tools mid-conversation whenever you ask about a specific square or hypothetical move like <i>"What if I play Bb5?"</i>.</li>
+                        <li>Before a single word reaches the chat, a physics verifier checks every move, piece, square, and arrow in the draft against <code>chess.js</code>. If the model mentions a piece that isn't there or claims a fake check, the verifier catches it and asks for one quick correction (or falls back cleanly).</li>
+                    </ol>
+
+                    <h2>Side-by-side against Raw Qwen3 and ChessCoach</h2>
+                    <p>Benchmark scores are easy to cherry-pick, so I wanted to see what Pena says on somebody else's test suite. I took three positions straight out of <a href="https://github.com/chrisbutner/ChessCoach" target="_blank" rel="noopener">chrisbutner/ChessCoach</a>'s official commentary suite (the most starred open-source chess coach on GitHub) and ran the exact same before/after FENs through Pena 8B + LoRA v5 and Raw Qwen3-8B with no edits:</p>
+
+                    <div class="board-compare-grid">
+                        <div class="board-compare-row">
+                            <img loading="lazy" src="../../assets/images/blog/cc-suite5-rb8.svg" alt="Chess position showing White playing Rb8+ for a back-rank mate in 2">
+                            <div class="board-compare-text">
+                                <h3 class="board-compare-title">Suite #5: Rb8+ (back-rank mate in 2)</h3>
+                                <p><span class="verdict-good">Pena v5:</span> "Yes, Rb8+ was a brilliant move. It forces Black's queen to d8, and then you can take on d8 with your rook, checkmating Black's king. That's a classic back-rank mate."</p>
+                                <p><span class="verdict-bad">Raw Qwen3-8B:</span> "Your move Rb8+ was a good move. It puts pressure on the black king and restricts its movement, while also attacking the pawn on b7." <em>(There is no pawn on b7, and it misses mate in 1.)</em></p>
+                                <p><strong>ChessCoach:</strong> "and black resigned, because of the mate threat on f8 and a5" <em>(Wrong mating squares.)</em></p>
+                            </div>
+                        </div>
+
+                        <div class="board-compare-row">
+                            <img loading="lazy" src="../../assets/images/blog/cc-suite8-qxc7.svg" alt="Chess position showing White playing Qxc7+ to trade queens">
+                            <div class="board-compare-text">
+                                <h3 class="board-compare-title">Suite #8: Qxc7+ (trading into a won endgame)</h3>
+                                <p><span class="verdict-good">Pena v5:</span> "Yes, Qxc7+ was good because it removes Black's queen and leaves their king exposed. However, Black can respond with Kxc7, attacking your bishop on d7, so you need to be ready to recapture or move your bishop to safety."</p>
+                                <p><span class="verdict-bad">Raw Qwen3-8B:</span> "Your move Qxc7+ was a good idea as it trades queens and removes a dangerous piece from the board. However, it also gives up a tempo..." <em>(Filler; misses Kxc7 attacking the d7 bishop.)</em></p>
+                                <p><strong>ChessCoach:</strong> "I'm not sure why white played this. It appears that he wanted to get a passed pawn. But, I'm not sure why he played this." <em>(There are zero pawns on the board.)</em></p>
+                            </div>
+                        </div>
+
+                        <div class="board-compare-row">
+                            <img loading="lazy" src="../../assets/images/blog/cc-suite10-rh7.svg" alt="Chess position showing White playing Rh7! attacking the undefended rook on h8">
+                            <div class="board-compare-text">
+                                <h3 class="board-compare-title">Suite #10: Rh7! (only winning move on the board)</h3>
+                                <p><span class="verdict-good">Pena v5:</span> "Rh7 is strong because it attacks Black's undefended rook on h8, and if Black captures your bishop on h6, you can recapture with Rxh8+, forcing Black's king to move, which weakens their pawn structure and opens lines for your rook on h7."</p>
+                                <p><span class="verdict-bad">Raw Qwen3-8B:</span> "Your move Rh7 is strong because it attacks the bishop on c8 and threatens to exchange it for the knight on f6..." <em>(Both c8 and f6 are empty.)</em></p>
+                                <p><strong>ChessCoach:</strong> "White is in trouble. He should have taken the queen with the bishop..." <em>(Backwards on who is winning.)</em></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>Running those three positions also caught two bugs in Pena during testing: the last-move summary wasn't flagging a missed mate in 1, and a forced mate flipped sign inside the verifier. Fixing both made Pena cleaner on normal games too.</p>
+
+                    <h2>Where it still falls short</h2>
+                    <p>A 4B or 8B local model isn't a grandmaster. Across 315 held-out multi-turn chat tests (including typos, slang, and long follow-up chains), physics pass rate is 100% and hint spoilers are 0, while overall chess-truth accuracy sits around 83% to 88% on 8B and 78% to 83% on the browser 4B model. If you ask a very subtle positional question, it can still give a slightly generic answer even when every move and square it mentions is legal.</p>
+                    <p>You can try Pena right in your browser on the <a href="../../coach/">PenaCoach page</a>, or turn it on inside the <a href="../../app/">A.C.A.S app</a>.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../reading-chessboards-from-screen-pixels/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">Reading a Chessboard From Screen Pixels in 2 ms</span></a>
+                        <a href="../can-a-chess-engine-play-like-you/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Can a Chess Engine Play Like You?</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

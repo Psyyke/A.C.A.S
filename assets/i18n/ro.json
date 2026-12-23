@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Filtrează piesele afișate",
         "[data-translation-hint-own-pieces]": "Piese proprii",
         "[data-translation-hint-enemy-pieces]": "Piesele adversarului",
-        "[data-translation-hint-full]": "Mutare completă", "[data-translation-hint-piece]": "Doar piesa", "[data-translation-hint-destination]": "Doar destinația",
+        "[data-translation-hint-full]": "Mutare completă",
+        "[data-translation-hint-piece]": "Doar piesa",
+        "[data-translation-hint-destination]": "Doar destinația",
         "[data-translation-warning-moves]": "Mutări de avertizare",
         "[data-translation-warning-moves-hint]": "Alege ce mutări proaste sunt marcate",
         "[data-translation-hint-filter]": "Filtrează sugestiile după piesa mutată",
@@ -64,7 +66,8 @@
         "#tos-title": "Bine ai venit, prietene!",
         ".tos-description": "Ne bucurăm că ești aici! Scriptul de utilizator este instalat, iar A.C.A.S e gata de pornire.\n\nAruncă o privire și încearcă funcțiile în ritmul tău. Fie că vrei o mână de ajutor la șah sau doar puțină distracție, hai să începem!",
         "#tos-continue-button": "Pornește A.C.A.S",
-        "#tos-agreement-label": "Sunt de acord cu [[terms|Termenii și condițiile]] și [[privacy|Politica de confidențialitate]].", ".tos-link": "Am citit și sunt de acord cu Termenii de Serviciu.",
+        "#tos-agreement-label": "Sunt de acord cu [[terms|Termenii și condițiile]] și [[privacy|Politica de confidențialitate]].",
+        ".tos-link": "Am citit și sunt de acord cu Termenii de Serviciu.",
         ".tos-footer-small": "Folosind A.C.A.S, confirmi că ai citit, înțeles și ești de acord să respecți TOS.",
         "#thanks-for-using-footer-text": "Îți mulțumim că folosești A.C.A.S, un proiect realizat manual de un singur dezvoltator.",
         ".no-updates-disclaimer-text": "Nu cere actualizări pentru acestea",
@@ -115,7 +118,8 @@
         "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "Piese proprii",
         "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "Piese inamice",
         "*[data-translation-pieces-text]": "Piese",
-        "*[data-translation-move-display-settings]": "Setări sugestii mutări",        "*[data-translation-begging-title]": "Merci!",
+        "*[data-translation-move-display-settings]": "Setări sugestii mutări",
+        "*[data-translation-begging-title]": "Merci!",
         "*[data-translation-begging-subtitle]": "Pare că-ți place A.C.A.S :)",
         "*[data-translation-begging-text]": "Dezvoltarea A.C.A.S necesită mult timp! Sperăm că această muncă a fost valoroasă pentru tine și ți-a plăcut să o folosești!",
         "*[data-translation-begging-text-2]": "Ai folosit A.C.A.S pentru",
@@ -124,8 +128,10 @@
         "*[data-translation-external-engine-2]": "Instalează serverul A.C.A.S",
         "*[data-translation-external-engine-3]": "pentru a folosi motoarele externe",
         "*[data-translation-stat-ec]": "Calcule motor",
+        "*[data-translation-stat-up]": "Poziții unice",
         "*[data-translation-stat-ci]": "Instanțe create",
-        "*[data-translation-stat-am]": "Minute active",        ".stable-engine-tag": "Stabil",
+        "*[data-translation-stat-am]": "Minute active",
+        ".stable-engine-tag": "Stabil",
         ".variants-engine-tag": "Variante",
         ".realistic-engine-tag": "Realist",
         ".unstable-engine-tag": "Instabil",
@@ -155,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Alegeți ce reunifică acest profil"
     },
     "configTranslations": {
-        "showFutureMoves": ["Mutări viitoare","Mutările pe care le așteaptă motorul"],
-        "futureMoveCount": ["Număr de mutări viitoare"],
-        "futureMovesOnHover": ["Doar la hover","Arată-le la hover pe piesă"],
-        "concealAssistanceActive": ["Ascunde ajutorul", "Ascunde indiciile și întrerupe vocea fără a opri analiza"],
-        "mediaKeepAlive": ["Audio în fundal", "Încearcă să mențină aplicația activă când panoul flotant este închis"],
-        "ghostScreenCapture": ["Citește ecranul cu serverul", "Permite serverului local să găsească și să citească tabla fără partajarea ecranului în browser"],
-        "advancedSearchMode": ["Mod de căutare","Alege limita de căutare"],
-        "advancedSearchMovetime": ["Timpul motorului (ms)","Timp pentru fiecare mutare"],
-        "pipSharedBoard": ["Tablă comună", "Folosește aceeași tablă cu alte profiluri"],
-        "pipEval": ["Arată evaluarea", "Arată bara și scorul evaluării în toate modurile panoului flotant"],
-        "feedbackMoveCounts": ["Număr de mutări în panoul plutitor", "Arată numărul evaluărilor de mutări în afara modului de învățare"],
-        "learningPvAnimation": ["Animează cea mai bună variantă", "Animează cea mai bună variantă în panoul plutitor"],
-        "learningPvAnimationStopOnEnemyMove": ["Oprește după mutarea adversarului", "Oprește animația când mută adversarul"],
-        "learningMode": ["Mod de învățare", "Analizează ultima ta mutare cu motorul acestui profil"],
-        "feedbackInPip": ["Feedback în panoul plutitor", "Afișează feedback compact în panoul plutitor"],
-        "feedbackEloEstimate": ["Elo estimat și acuratețe", "Afișează un rating aproximativ și acuratețea"],
-        "feedbackEmojis": ["Emoji de evaluare", "Afișează emoji de evaluare lângă mutările tale"],
-        "renderSquareAsDots": ["Folosește puncte centrate", "Arată culorile ca puncte mici în centru în loc să colorezi întregul câmp"],
-        "hintDetail": ["Detaliile mutării", "Alege ce se dezvăluie"],
-        "suggestEnemyPawn": ["Pion"], "suggestEnemyKnight": ["Cal"], "suggestEnemyBishop": ["Nebun"], "suggestEnemyRook": ["Turn"], "suggestEnemyQueen": ["Damă"], "suggestEnemyKing": ["Rege"], "suggestEnemyOtherPieces": ["Alte piese"],
-        "suggestPawn": ["Pion"], "suggestKnight": ["Cal"], "suggestBishop": ["Nebun"], "suggestRook": ["Turn"], "suggestQueen": ["Damă"], "suggestKing": ["Rege"], "suggestOtherPieces": ["Alte piese"],
-        "pipSan": ["Notație SAN", "Folosește SAN în panoul flotant și în voce"],
-        "ttsAnnounceEnemyMoves": ["Anunță mutările adversarului", "Ascultă ultima mutare a adversarului"],
-        "ttsAnnounceEvaluation": ["Anunță schimbările avantajului", "Ascultă când câștigi sau pierzi avantajul"],
-        "ttsTranslateAudio": ["Traduce audio", "Ascultă mutările în limba selectată"],
-        "engineEnabled": ["Activat", "Este motorul activat"],
-        "chessEngine": ["Motor de șah", "Citește mai multe aici"],
-        "chessVariant": ["Variantă de șah", "Citește mai multe aici"],
-        "useChess960": ["Șah aleator (Chess960)", "Fă ca motorul să folosească varianta de șah Chess960"],
-        "engineElo": ["ELO motor", "Număr mai mare, motor mai puternic"],
-        "webhookEnabled": ["Activat", "Permite acestui profil să trimită mesaje webhook"],
-        "webhookUrl": ["URL Discord Webhook", "Păstrați acest URL privat"],
-        "webhookMessageTemplate": ["Șablon de mesaj", "Utilizați {variables} pentru a introduce date de șah"],
-        "webhookIncludeBoard": ["Includeți poza tablei", "Atașați o imagine a tablei de șah actuale"],
-        "webhookIncludeRawUci": ["UCI brut al motorului", "Trimiteți rânduri UCI brute ale motorului"],
-        "moveSuggestionAmount": ["Sugestii de mutări", "Câte săgeți vor apărea"],
-        "maxMovetime": ["Timp maxim pentru mutare (ms)", "1000ms este 1 secundă"],
-        "arrowOpacity": ["Opacitate săgeți de mutări (1 - 100%)", "Schimbă opacitatea săgeților de mutări"],
-        "autoMove": ["Mutare automată", "Pentru Chess.com. Folosește doar împotriva botilor"],
-        "autoMoveAfterUser": ["După utilizator", "Începe mutarea automată după mutarea utilizatorului"],
-        "autoMoveLegit": ["Stil de joc uman", "Încearcă să facă mutările automate să semene cu jocul unei persoane"],
-        "autoMoveRandom": ["Mod aleator", "Joacă alte mutări decât cea mai bună"],
-        "displayMovesOnExternalSite": ["Mutări pe site-ul extern", "Arată săgețile mutărilor pe tabla site-ului de șah (de exemplu, tabla chess.com)"],
-        "engineNodes": ["Noduri de căutare", "Mai multe noduri înseamnă mai multă gândire a mutării de către motor"],
-        "lc0Weight": ["Greutăți Lc0", "Citește mai multe aici"],
-        "legitModeType": ["Stil de joc", "Alege tipul de jucător imitat de mutările automate"],
-        "openingBookName": ["Cartea de deschidere", "Încarcă o carte de deschideri Polyglot (.bin) sau (.epd)"],
-        "bookMoveOpacity": ["Opacitatea mutărilor din carte (1 - 100%)", "Schimbă opacitatea săgeților cărții de deschidere"],
-        "bookMoveColorHex": ["Culoarea mutării din carte", "Culoarea săgeților cărții de deschidere"],
-        "alwaysMyTurn": ["Întotdeauna e rândul meu", "Forțează rândul să fie mereu al tău"],
-        "moveDisplayDelay": ["Întârziere mutare (ms)", "Arată săgețile mutărilor după acest timp"],
-        "onlyCalculateOwnTurn": ["Numai propriul tur", "Obține sugestii de mutări doar în turul tău"],
-        "onlyShowTopMoves": ["Arată doar cele mai bune mutări", "Arată doar cea mai bună mutare găsită de motor"],
-        "moveAsFilledSquares": ["Folosește Pătrate Colorate", "Schimbă săgețile de mutări în pătrate colorate"],
-        "opponentArrowColorHex": ["Culoarea săgeții de mutări a adversarului", "Culoarea săgeții de mutări a adversarului"],
-        "primaryArrowColorHex": ["Culoarea săgeții de mutări primare", "Culoarea celei mai bune mutări"],
-        "reverseSide": ["Latura inversă", "Calculează cele mai bune mutări ale adversarului"],
-        "mistakeArrowColorHex": ["Culoarea greșelilor", "Culoarea mutărilor mai slabe"],
-        "blunderArrowColorHex": ["Culoarea gafelor", "Culoarea mutărilor foarte proaste"],
-        "missArrowColorHex": ["Culoarea ocaziilor ratate", "Culoarea mutărilor care ratează matul"],
-        "onlyShowWarningMoves": ["Doar mutările de avertizare", "Ascunde toate celelalte mutări"],
-        "markMistakeMoves": ["Greșeli", "Marchează greșelile"],
-        "markBlunderMoves": ["Gafe", "Marchează gafele"],
-        "markMissMoves": ["Ocazii ratate", "Marchează matele ratate"],
-        "secondaryArrowColorHex": ["Culoarea săgeții de mutări secundare", "Culoarea altor săgeți de mutări"],
-        "ttsVoiceEnabled": ["Voce TTS", "Aude cele mai bune mutări"],
-        "ttsVoiceSpeed": ["Viteza TTS (1 - 100)", "Număr mai mare, viteză mai rapidă"],
-        "themeColorHex": ["Culoarea temei"],
-        "boardColorHex": ["Culoarea tablei"],
-
-        "boardColorHex2": ["Culoarea tablei 2"],
-        "chessFont": ["Font de șah"],
-        "backgroundTextureClass": ["Textura fundalului"],
-        "enableAdvancedElo": ["Activează", "Activează setările Elo avansate"],
-        "advancedElo": ["Elo (1320 - 3190)", "Motorul încearcă să joace la acest nivel"],
-        "advancedEloDepth": ["Adâncime de căutare (1 - 500)", "Cât de adânc va calcula motorul"],
-        "advancedEloSkill": ["Nivel de abilitate (0 - 40)", "Setează nivelul de abilitate al motorului"],
-        "advancedEloThreads": ["Fire de execuție (1 - 32)", "Setează câte fire de execuție va folosi un motor multithread"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Limita de memorie a tabelului de dispersie"],
-        "advancedEloMaxError": ["Eroare maximă (0 - 1000)", "(Niciun motor nu pare să susțină aceasta)"],
-        "advancedEloProbability": ["Probabilitate (0 - 1000)", "(Niciun motor nu pare să susțină aceasta)"],
-        "renderOnExternalSite": ["Redă pe site-ul extern", "Redă pe tabla site-ului de șah (de exemplu, tabla chess.com)"],
-        "renderSquarePlayer": ["Controlul pieselor proprii", "Subliniază pătratele pe care le controlează piesele tale cu verde"],
-        "renderSquareEnemy": ["Controlul pieselor adversarului", "Subliniază pătratele pe care le controlează piesele adversarului cu roșu"],
-        "renderSquareContested": ["Pătrate contestate", "Subliniază pătratele contestate cu portocaliu"],
-        "renderSquareSafe": ["Câmpuri necontrolate", "Evidențiază cu cian câmpurile care nu sunt controlate de piesele niciuneia dintre părți"],
-        "renderPiecePlayerCapture": ["Amenințare de Captură a Pieselor Proprii", "Afișează 💧 pe piesele care sunt în pericol de captură"],
-        "renderPieceEnemyCapture": ["Amenințare de Captură a Pieselor Adversarului", "Afișează 🩸 pe piesele pe care ar trebui să le ataci"],
-        "renderPieceLongRange": ["Vedere pe diagonală","Afișează diagonalele cu rază lungă"],
-        "renderPieceLongRangeStraight": ["Vedere pe coloane și rânduri","Afișează coloanele și rândurile cu rază lungă"],
-        "renderKnightVision": ["Vederea calului","Afișează pătratele văzute de cai"],
-        "renderVisionSide": ["Partea vederii","Ale cui piese să fie afișate"],
-        "enableEveryPieceEvals": ["Afișează contribuția fiecărei piese", "Vezi cât contribuie fiecare piesă la poziție"],
-        "feedbackEngineDepth": ["Adâncime de căutare", "Cât de adânc va căuta motorul de feedback"],
-        "enableEnemyFeedback": ["Evaluează Adversarul", "Dă feedback și despre adversar"],
-        "enableMoveRatings": ["Evaluări de Mutări", "Arată gândurile motorului despre mutări"],
-        "feedbackOnExternalSite": ["Feedback Pe Site-ul Extern", "Afișează feedback pe tabla site-ului de șah (de exemplu, tabla chess.com)"],
-        "pip": ["Panou Flotant", "Important! Previne înghețarea A.C.A.S!"],
-        "pipBoard": ["Afișează tabla", "În loc de doar text, afișează întreaga tablă"],
-        "pipQuality": ["Calitatea panoului flotant","O rezoluție mai mică poate fi mai rapidă. Implicit: 50%."],
-        "movesOnDemand": ["Mutări la cerere", "Calculează mutări pentru piesele pe care le selectezi"],
-        "onlySuggestPieces": ["Sugerează doar piesele", "Arată ce piesă să muți, fără să propună o mutare concretă"],
-        "isUserscriptGhost": ["Script fantomă","Ține desenele A.C.A.S în afara paginii de șah"],
-        "ghostScreenOverlay": ["Desenează pe ecran","Folosește serverul local pentru a desena în afara paginii de șah"],
-        "ghostScreenOffsetX": ["X: Deplasare (px)",""],
-        "ghostScreenOffsetY": ["Y: Deplasare (px)",""],
-        "useExternalChessEngine": ["Activat", "Este motorul de șah extern activat"],
-        "instanceRestartTriggerCode": ["Buton Repornire", "Repornește toate instanțele, util dacă se blochează"],
-        "concealAssistanceTriggerCode": ["Buton Ascundere", "Afișează/ascunde funcții de asistență (de ex. săgeți de mișcare)"],
-        "engineEnemyElo": ["ELO Dușman", "Pentru un joc mai uman al motorului"],
-        "concealAssistanceAutoDelayMs": ["Ascundere automată (ms)", "Ascunde automat funcțiile de asistență după acest timp"]
+        "showFutureMoves": [
+            "Mutări viitoare",
+            "Mutările pe care le așteaptă motorul"
+        ],
+        "futureMoveCount": [
+            "Număr de mutări viitoare"
+        ],
+        "futureMovesOnHover": [
+            "Doar la hover",
+            "Arată-le la hover pe piesă"
+        ],
+        "concealAssistanceActive": [
+            "Ascunde ajutorul",
+            "Ascunde indiciile și întrerupe vocea fără a opri analiza"
+        ],
+        "mediaKeepAlive": [
+            "Audio în fundal",
+            "Încearcă să mențină aplicația activă când panoul flotant este închis"
+        ],
+        "ghostScreenCapture": [
+            "Citește ecranul cu serverul",
+            "Permite serverului local să găsească și să citească tabla fără partajarea ecranului în browser"
+        ],
+        "advancedSearchMode": [
+            "Mod de căutare",
+            "Alege limita de căutare"
+        ],
+        "advancedSearchMovetime": [
+            "Timpul motorului (ms)",
+            "Timp pentru fiecare mutare"
+        ],
+        "pipSharedBoard": [
+            "Tablă comună",
+            "Folosește aceeași tablă cu alte profiluri"
+        ],
+        "pipEval": [
+            "Arată evaluarea",
+            "Arată bara și scorul evaluării în toate modurile panoului flotant"
+        ],
+        "feedbackMoveCounts": [
+            "Număr de mutări în panoul plutitor",
+            "Arată numărul evaluărilor de mutări în afara modului de învățare"
+        ],
+        "learningPvAnimation": [
+            "Animează cea mai bună variantă",
+            "Animează cea mai bună variantă în panoul plutitor"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Oprește după mutarea adversarului",
+            "Oprește animația când mută adversarul"
+        ],
+        "learningMode": [
+            "Mod de învățare",
+            "Analizează ultima ta mutare cu motorul acestui profil"
+        ],
+        "feedbackInPip": [
+            "Feedback în panoul plutitor",
+            "Afișează feedback compact în panoul plutitor"
+        ],
+        "feedbackEloEstimate": [
+            "Elo estimat și acuratețe",
+            "Afișează un rating aproximativ și acuratețea"
+        ],
+        "feedbackEmojis": [
+            "Emoji de evaluare",
+            "Afișează emoji de evaluare lângă mutările tale"
+        ],
+        "renderSquareAsDots": [
+            "Folosește puncte centrate",
+            "Arată culorile ca puncte mici în centru în loc să colorezi întregul câmp"
+        ],
+        "hintDetail": [
+            "Detaliile mutării",
+            "Alege ce se dezvăluie"
+        ],
+        "suggestEnemyPawn": [
+            "Pion"
+        ],
+        "suggestEnemyKnight": [
+            "Cal"
+        ],
+        "suggestEnemyBishop": [
+            "Nebun"
+        ],
+        "suggestEnemyRook": [
+            "Turn"
+        ],
+        "suggestEnemyQueen": [
+            "Damă"
+        ],
+        "suggestEnemyKing": [
+            "Rege"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Alte piese"
+        ],
+        "suggestPawn": [
+            "Pion"
+        ],
+        "suggestKnight": [
+            "Cal"
+        ],
+        "suggestBishop": [
+            "Nebun"
+        ],
+        "suggestRook": [
+            "Turn"
+        ],
+        "suggestQueen": [
+            "Damă"
+        ],
+        "suggestKing": [
+            "Rege"
+        ],
+        "suggestOtherPieces": [
+            "Alte piese"
+        ],
+        "pipSan": [
+            "Notație SAN",
+            "Folosește SAN în panoul flotant și în voce"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Anunță mutările adversarului",
+            "Ascultă ultima mutare a adversarului"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Anunță schimbările avantajului",
+            "Ascultă când câștigi sau pierzi avantajul"
+        ],
+        "ttsTranslateAudio": [
+            "Traduce audio",
+            "Ascultă mutările în limba selectată"
+        ],
+        "engineEnabled": [
+            "Activat",
+            "Este motorul activat"
+        ],
+        "chessEngine": [
+            "Motor de șah",
+            "Citește mai multe aici"
+        ],
+        "chessVariant": [
+            "Variantă de șah",
+            "Citește mai multe aici"
+        ],
+        "useChess960": [
+            "Șah aleator (Chess960)",
+            "Fă ca motorul să folosească varianta de șah Chess960"
+        ],
+        "engineElo": [
+            "ELO motor",
+            "Număr mai mare, motor mai puternic"
+        ],
+        "webhookEnabled": [
+            "Activat",
+            "Permite acestui profil să trimită mesaje webhook"
+        ],
+        "webhookUrl": [
+            "URL Discord Webhook",
+            "Păstrați acest URL privat"
+        ],
+        "webhookMessageTemplate": [
+            "Șablon de mesaj",
+            "Utilizați {variables} pentru a introduce date de șah"
+        ],
+        "webhookIncludeBoard": [
+            "Includeți poza tablei",
+            "Atașați o imagine a tablei de șah actuale"
+        ],
+        "webhookIncludeRawUci": [
+            "UCI brut al motorului",
+            "Trimiteți rânduri UCI brute ale motorului"
+        ],
+        "moveSuggestionAmount": [
+            "Sugestii de mutări",
+            "Câte săgeți vor apărea"
+        ],
+        "maxMovetime": [
+            "Timp maxim pentru mutare (ms)",
+            "1000ms este 1 secundă"
+        ],
+        "arrowOpacity": [
+            "Opacitate săgeți de mutări (1 - 100%)",
+            "Schimbă opacitatea săgeților de mutări"
+        ],
+        "autoMove": [
+            "Mutare automată",
+            "Pentru Chess.com. Folosește doar împotriva botilor"
+        ],
+        "autoMoveAfterUser": [
+            "După utilizator",
+            "Începe mutarea automată după mutarea utilizatorului"
+        ],
+        "autoMoveLegit": [
+            "Stil de joc uman",
+            "Încearcă să facă mutările automate să semene cu jocul unei persoane"
+        ],
+        "autoMoveRandom": [
+            "Mod aleator",
+            "Joacă alte mutări decât cea mai bună"
+        ],
+        "displayMovesOnExternalSite": [
+            "Mutări pe site-ul extern",
+            "Arată săgețile mutărilor pe tabla site-ului de șah (de exemplu, tabla chess.com)"
+        ],
+        "engineNodes": [
+            "Noduri de căutare",
+            "Mai multe noduri înseamnă mai multă gândire a mutării de către motor"
+        ],
+        "lc0Weight": [
+            "Greutăți Lc0",
+            "Citește mai multe aici"
+        ],
+        "legitModeType": [
+            "Stil de joc",
+            "Alege tipul de jucător imitat de mutările automate"
+        ],
+        "openingBookName": [
+            "Cartea de deschidere",
+            "Încarcă o carte de deschideri Polyglot (.bin) sau (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Opacitatea mutărilor din carte (1 - 100%)",
+            "Schimbă opacitatea săgeților cărții de deschidere"
+        ],
+        "bookMoveColorHex": [
+            "Culoarea mutării din carte",
+            "Culoarea săgeților cărții de deschidere"
+        ],
+        "alwaysMyTurn": [
+            "Întotdeauna e rândul meu",
+            "Forțează rândul să fie mereu al tău"
+        ],
+        "moveDisplayDelay": [
+            "Întârziere mutare (ms)",
+            "Arată săgețile mutărilor după acest timp"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Numai propriul tur",
+            "Obține sugestii de mutări doar în turul tău"
+        ],
+        "onlyShowTopMoves": [
+            "Arată doar cele mai bune mutări",
+            "Arată doar cea mai bună mutare găsită de motor"
+        ],
+        "moveAsFilledSquares": [
+            "Folosește Pătrate Colorate",
+            "Schimbă săgețile de mutări în pătrate colorate"
+        ],
+        "opponentArrowColorHex": [
+            "Culoarea săgeții de mutări a adversarului",
+            "Culoarea săgeții de mutări a adversarului"
+        ],
+        "primaryArrowColorHex": [
+            "Culoarea săgeții de mutări primare",
+            "Culoarea celei mai bune mutări"
+        ],
+        "reverseSide": [
+            "Latura inversă",
+            "Calculează cele mai bune mutări ale adversarului"
+        ],
+        "mistakeArrowColorHex": [
+            "Culoarea greșelilor",
+            "Culoarea mutărilor mai slabe"
+        ],
+        "blunderArrowColorHex": [
+            "Culoarea gafelor",
+            "Culoarea mutărilor foarte proaste"
+        ],
+        "missArrowColorHex": [
+            "Culoarea ocaziilor ratate",
+            "Culoarea mutărilor care ratează matul"
+        ],
+        "onlyShowWarningMoves": [
+            "Doar mutările de avertizare",
+            "Ascunde toate celelalte mutări"
+        ],
+        "markMistakeMoves": [
+            "Greșeli",
+            "Marchează greșelile"
+        ],
+        "markBlunderMoves": [
+            "Gafe",
+            "Marchează gafele"
+        ],
+        "markMissMoves": [
+            "Ocazii ratate",
+            "Marchează matele ratate"
+        ],
+        "secondaryArrowColorHex": [
+            "Culoarea săgeții de mutări secundare",
+            "Culoarea altor săgeți de mutări"
+        ],
+        "ttsVoiceEnabled": [
+            "Voce TTS",
+            "Aude cele mai bune mutări"
+        ],
+        "ttsVoiceSpeed": [
+            "Viteza TTS (1 - 100)",
+            "Număr mai mare, viteză mai rapidă"
+        ],
+        "themeColorHex": [
+            "Culoarea temei"
+        ],
+        "boardColorHex": [
+            "Culoarea tablei"
+        ],
+        "boardColorHex2": [
+            "Culoarea tablei 2"
+        ],
+        "chessFont": [
+            "Font de șah"
+        ],
+        "backgroundTextureClass": [
+            "Textura fundalului"
+        ],
+        "enableAdvancedElo": [
+            "Activează",
+            "Activează setările Elo avansate"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Motorul încearcă să joace la acest nivel"
+        ],
+        "advancedEloDepth": [
+            "Adâncime de căutare (1 - 500)",
+            "Cât de adânc va calcula motorul"
+        ],
+        "advancedEloSkill": [
+            "Nivel de abilitate (0 - 40)",
+            "Setează nivelul de abilitate al motorului"
+        ],
+        "advancedEloThreads": [
+            "Fire de execuție (1 - 32)",
+            "Setează câte fire de execuție va folosi un motor multithread"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Limita de memorie a tabelului de dispersie"
+        ],
+        "advancedEloMaxError": [
+            "Eroare maximă (0 - 1000)",
+            "(Niciun motor nu pare să susțină aceasta)"
+        ],
+        "advancedEloProbability": [
+            "Probabilitate (0 - 1000)",
+            "(Niciun motor nu pare să susțină aceasta)"
+        ],
+        "renderOnExternalSite": [
+            "Redă pe site-ul extern",
+            "Redă pe tabla site-ului de șah (de exemplu, tabla chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "Controlul pieselor proprii",
+            "Subliniază pătratele pe care le controlează piesele tale cu verde"
+        ],
+        "renderSquareEnemy": [
+            "Controlul pieselor adversarului",
+            "Subliniază pătratele pe care le controlează piesele adversarului cu roșu"
+        ],
+        "renderSquareContested": [
+            "Pătrate contestate",
+            "Subliniază pătratele contestate cu portocaliu"
+        ],
+        "renderSquareSafe": [
+            "Câmpuri necontrolate",
+            "Evidențiază cu cian câmpurile care nu sunt controlate de piesele niciuneia dintre părți"
+        ],
+        "renderPiecePlayerCapture": [
+            "Amenințare de Captură a Pieselor Proprii",
+            "Afișează 💧 pe piesele care sunt în pericol de captură"
+        ],
+        "renderPieceEnemyCapture": [
+            "Amenințare de Captură a Pieselor Adversarului",
+            "Afișează 🩸 pe piesele pe care ar trebui să le ataci"
+        ],
+        "renderPieceLongRange": [
+            "Vedere pe diagonală",
+            "Afișează diagonalele cu rază lungă"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Vedere pe coloane și rânduri",
+            "Afișează coloanele și rândurile cu rază lungă"
+        ],
+        "renderKnightVision": [
+            "Vederea calului",
+            "Afișează pătratele văzute de cai"
+        ],
+        "renderVisionSide": [
+            "Partea vederii",
+            "Ale cui piese să fie afișate"
+        ],
+        "enableEveryPieceEvals": [
+            "Afișează contribuția fiecărei piese",
+            "Vezi cât contribuie fiecare piesă la poziție"
+        ],
+        "feedbackEngineDepth": [
+            "Adâncime de căutare",
+            "Cât de adânc va căuta motorul de feedback"
+        ],
+        "enableEnemyFeedback": [
+            "Evaluează Adversarul",
+            "Dă feedback și despre adversar"
+        ],
+        "enableMoveRatings": [
+            "Evaluări de Mutări",
+            "Arată gândurile motorului despre mutări"
+        ],
+        "feedbackOnExternalSite": [
+            "Feedback Pe Site-ul Extern",
+            "Afișează feedback pe tabla site-ului de șah (de exemplu, tabla chess.com)"
+        ],
+        "pip": [
+            "Panou Flotant",
+            "Important! Previne înghețarea A.C.A.S!"
+        ],
+        "pipBoard": [
+            "Afișează tabla",
+            "În loc de doar text, afișează întreaga tablă"
+        ],
+        "pipQuality": [
+            "Calitatea panoului flotant",
+            "O rezoluție mai mică poate fi mai rapidă. Implicit: 50%."
+        ],
+        "movesOnDemand": [
+            "Mutări la cerere",
+            "Calculează mutări pentru piesele pe care le selectezi"
+        ],
+        "onlySuggestPieces": [
+            "Sugerează doar piesele",
+            "Arată ce piesă să muți, fără să propună o mutare concretă"
+        ],
+        "isUserscriptGhost": [
+            "Script fantomă",
+            "Ține desenele A.C.A.S în afara paginii de șah"
+        ],
+        "ghostScreenOverlay": [
+            "Desenează pe ecran",
+            "Folosește serverul local pentru a desena în afara paginii de șah"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Deplasare (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Deplasare (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Activat",
+            "Este motorul de șah extern activat"
+        ],
+        "instanceRestartTriggerCode": [
+            "Buton Repornire",
+            "Repornește toate instanțele, util dacă se blochează"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Buton Ascundere",
+            "Afișează/ascunde funcții de asistență (de ex. săgeți de mișcare)"
+        ],
+        "engineEnemyElo": [
+            "ELO Dușman",
+            "Pentru un joc mai uman al motorului"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Ascundere automată (ms)",
+            "Ascunde automat funcțiile de asistență după acest timp"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -307,6 +670,26 @@
             "screenPermission": "Permite înregistrarea ecranului pentru serverul de calcul în configurările macOS.",
             "noDisplays": "Nu sunt disponibile imagini ale monitoarelor. Verifică permisiunile de înregistrare a ecranului."
         },
+        "localPlay": {
+            "button": "Joacă",
+            "name": "Joacă vs A.C.A.S",
+            "title": "Joacă o partidă locală de șah împotriva configurației tale A.C.A.S",
+            "undo": "Anulează",
+            "undoTitle": "Anulează ultima mutare",
+            "flip": "Întoarce",
+            "flipTitle": "Schimbă culorile",
+            "newGame": "Nou",
+            "newGameTitle": "Începe o partidă nouă",
+            "close": "Închide",
+            "closeTitle": "Închide partida",
+            "startFailed": "Nu s-a putut porni jocul local.",
+            "checkmateWin": "Șah-mat! Ai câștigat.",
+            "checkmateLoss": "Șah-mat! A.C.A.S câștigă.",
+            "stalemate": "Remiză (Pat)",
+            "repetition": "Remiză (Repetare)",
+            "insufficientMaterial": "Remiză (Material insuficient)",
+            "draw": "Remiză"
+        },
         "serverUpdate": {
             "title": "Serverul trebuie actualizat",
             "message": "Actualizează serverul local A.C.A.S la versiunea {version} sau mai nouă, apoi repornește-l. Versiunile mai vechi s-ar putea să nu funcționeze corect cu această aplicație.",
@@ -323,7 +706,16 @@
             "dismiss": "Am înțeles",
             "saveError": "Acest sfat nu a putut fi salvat. Este posibil să apară din nou data viitoare."
         },
-        "ghostScreen": {"invalidOffset": "Introdu valori întregi de pixeli între -1000 și 1000.", "tagline":"Ajustează experiența fantomă","inactive":"Pornește scriptul fantomă și serverul local.","connecting":"Conectare la serverul local...","available":"Suprapunerea pe ecran este disponibilă.","unavailable":"Suprapunerea pe ecran nu este disponibilă.","update":"Actualizează serverul local și reconectează-te.","paused":"Suprapunere întreruptă. Prea multe desene sau server ocupat."},
+        "ghostScreen": {
+            "invalidOffset": "Introdu valori întregi de pixeli între -1000 și 1000.",
+            "tagline": "Ajustează experiența fantomă",
+            "inactive": "Pornește scriptul fantomă și serverul local.",
+            "connecting": "Conectare la serverul local...",
+            "available": "Suprapunerea pe ecran este disponibilă.",
+            "unavailable": "Suprapunerea pe ecran nu este disponibilă.",
+            "update": "Actualizează serverul local și reconectează-te.",
+            "paused": "Suprapunere întreruptă. Prea multe desene sau server ocupat."
+        },
         "pena": {
             "chattiness": "Comentarii automate",
             "chattinessHint": "Cât de des vorbește Pena după mutări",
@@ -354,8 +746,8 @@
             "connectingLocalServer": "Conectare la serverul local...",
             "downloadPena": "Descarcă Pena",
             "effortNone": "Niciuna",
-            "coach": "Un antrenor de șah care explică poziția",
-            "settingsSubtitle": "Educator personal și consilier neuronal",
+            "coach": "Antrenorul tău de șah",
+            "settingsSubtitle": "Consilier neuronal care greșește destul de des",
             "closeSettings": "Închide setările Pena",
             "model": "Model",
             "savedModel": "Model salvat",
@@ -382,8 +774,6 @@
             "brief": "Scurtă",
             "fullAdvice": "Sfat complet",
             "explanationHint": "Dinamică oferă mai multe detalii, Scurtă este concisă",
-            "hideMoves": "Nu dezvălui mutările",
-            "hideMovesHint": "Pena oferă idei și dezvăluie mutări doar la cerere",
             "onlyAsked": "Vorbește doar când este întrebată",
             "onlyAskedHint": "Pena nu spune nimic până când îi scrii sau îi vorbești",
             "liveTeaching": "Predare live pe tablă",
@@ -583,13 +973,13 @@
             "temperatureHint": "0 oferă răspunsuri previzibile; valorile mai mari adaugă varietate",
             "chessLora": "LoRA pentru șah",
             "loraPena": "LoRA Pena",
-            "loraOff": "Dezactivat, Inkling simplu",
+            "loraOff": "Dezactivat, Qwen simplu",
             "loraCustom": "Propriul tău LoRA",
-            "loraUnpublished": "Încă nepublicat; deocamdată rulează Inkling simplu",
+            "loraUnpublished": "Încă nepublicat; deocamdată rulează Qwen simplu",
             "loraScale": "Intensitatea LoRA",
             "loraScaleHint": "1 este valoarea normală, 0 îl dezactivează",
             "ownLora": "Propriul tău LoRA",
-            "ownLoraHint": "Adaptor LoRA GGUF pentru Inkling 2 Mini",
+            "ownLoraHint": "Adaptor LoRA GGUF pentru Qwen3",
             "uploadLora": "Încarcă LoRA",
             "uploadLoraLabel": "Încarcă propriul adaptor LoRA",
             "removeLora": "Elimină LoRA salvat",
@@ -597,7 +987,71 @@
             "prompt": "Instrucțiune",
             "systemPrompt": "Instrucțiune de sistem",
             "systemPromptHint": "Cine este Pena și cum vorbește",
-            "resetPrompts": "Resetează instrucțiunea"
+            "resetPrompts": "Resetează instrucțiunea",
+            "minimalMode": "Rulează versiunea minimă",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Mod Pena",
+            "penaModeAuto": "Auto (Qwen3 4B / rezervă Minimal)",
+            "penaModeDesktop": "Antrenor complet (Server local, Qwen3 4B)",
+            "penaModeLite": "WebGPU în browser (Qwen3 4B)",
+            "penaModeInstant": "Minimal (Instant, fără descărcare)",
+            "penaModeHint": "Auto se conectează la serverul local sau revine la modul Minimal",
+            "penaModeHintMobile": "Rulează automat în modul WebGPU din browser sau Minimal",
+            "conceptDemoBadge": "Exemplu de concept (Partida live rămâne neatinsă)",
+            "conceptDemoExit": "Înapoi la partidă",
+            "conceptDemoSlide": "Diapozitiv {current}/{total}",
+            "conceptDemoStep": "{title}, Diapozitiv {current}/{total}",
+            "conceptDemoPrev": "Diapozitivul anterior",
+            "conceptDemoNext": "Diapozitivul următor",
+            "conceptDemoSlidesLabel": "Diapozitive {title}",
+            "quickPromptsLabel": "Întrebări rapide de antrenament",
+            "quickGroupMoves": "Mutări și tactică",
+            "quickGroupStrategy": "Strategie și poziție",
+            "quickGroupGame": "Evaluare și rezumat",
+            "quickBestMove": "Cea mai bună mutare",
+            "quickHint": "Indiciu",
+            "quickWhy": "De ce?",
+            "quickThreats": "Amenințări",
+            "quickMyLastMove": "Ultima mea mutare",
+            "quickTheirLastMove": "Ultima lor mutare",
+            "quickMainPlan": "Plan principal",
+            "quickTargets": "Ținte",
+            "quickWorstPiece": "Cea mai slabă piesă",
+            "quickPawnBreak": "Spargere de pion",
+            "quickTrades": "Schimburi",
+            "quickKingSafety": "Siguranța regelui",
+            "quickWhoBetter": "Cine stă mai bine?",
+            "quickEndgame": "Plan de final",
+            "quickExplainSimply": "Explică simplu",
+            "quickGameRecap": "Rezumatul partidei",
+            "quickMore": "Mai mult",
+            "quickDeeperClue": "Indiciu mai detaliat",
+            "quickShowMove": "Arată mutarea",
+            "quickShowLine": "Arată varianta",
+            "quickSecondOption": "A 2-a opțiune",
+            "quickWhatIf": "Dar dacă...",
+            "quickConceptDemos": "Lecții de concepte",
+            "whatIfTitle": "Testează orice mutare legală",
+            "whatIfClose": "Închide",
+            "whatIfEmpty": "Nu există mutări legale pentru acest filtru.",
+            "filterAll": "Toate",
+            "filterPawn": "Pion",
+            "conceptPickerTitle": "Mini-table interactive de concepte",
+            "voiceCommandsLabel": "Comenzi vocale mereu active",
+            "voiceCommandsTitle": "Comenzi vocale (spune numele butoanelor)",
+            "voiceCommandsUnsupported": "Comenzile vocale nu sunt acceptate în acest browser.",
+            "voiceLoadingLocal": "Se încarcă modelul vocal local...",
+            "voiceLoadingLocalProgress": "Se încarcă modelul vocal local... {percent}%",
+            "voiceMicBlocked": "Permisiunea pentru microfon a fost blocată.",
+            "voiceMicMissing": "Nu a fost găsit niciun microfon pentru comenzi vocale.",
+            "voiceNetworkError": "Nu s-a putut conecta la serviciul vocal al browserului (verifică conexiunea).",
+            "voiceLocalError": "Nu s-a putut porni modelul vocal local.",
+            "filterMovesLabel": "Filtrează mutările după piesă"
         },
         "weightsRuntime": "Mod de rulare",
         "weightsTrain": "Antrenează cu DoppelMaia",
@@ -630,8 +1084,40 @@
         "suggestionMixPercentage": "Alege un număr de la 0 la 100",
         "variantSpeech": {
             "shoot": "apoi trage o săgeată spre {square}",
-            "names": { "pawn": "Pion", "lance": "Lance", "silver": "General de argint", "gold": "General de aur", "cannon": "Tun", "horse": "Cal", "elephant": "Elefant", "advisor": "Consilier", "general": "General", "chariot": "Car de luptă", "soldier": "Soldat", "dragonHorse": "Cal dragon", "dragonKing": "Rege dragon", "archbishop": "Arhiepiscop", "chancellor": "Cancelar", "amazon": "Amazoană", "hawk": "Șoim", "ferz": "Ferz", "wazir": "Vizir", "centaur": "Centaur", "commoner": "Om de rând", "banner": "Stindard", "drunkElephant": "Elefant beat", "crownPrince": "Prinț moștenitor", "dragon": "Dragon", "met": "Met", "khon": "Khon", "aiwok": "Ai uoc" },
-            "drop": "Plasează {piece} pe {square}", "promoted": "{piece} promovat", "promotionOnly": "promovare", "unknownPiece": "Piesă {symbol}"
+            "names": {
+                "pawn": "Pion",
+                "lance": "Lance",
+                "silver": "General de argint",
+                "gold": "General de aur",
+                "cannon": "Tun",
+                "horse": "Cal",
+                "elephant": "Elefant",
+                "advisor": "Consilier",
+                "general": "General",
+                "chariot": "Car de luptă",
+                "soldier": "Soldat",
+                "dragonHorse": "Cal dragon",
+                "dragonKing": "Rege dragon",
+                "archbishop": "Arhiepiscop",
+                "chancellor": "Cancelar",
+                "amazon": "Amazoană",
+                "hawk": "Șoim",
+                "ferz": "Ferz",
+                "wazir": "Vizir",
+                "centaur": "Centaur",
+                "commoner": "Om de rând",
+                "banner": "Stindard",
+                "drunkElephant": "Elefant beat",
+                "crownPrince": "Prinț moștenitor",
+                "dragon": "Dragon",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Ai uoc"
+            },
+            "drop": "Plasează {piece} pe {square}",
+            "promoted": "{piece} promovat",
+            "promotionOnly": "promovare",
+            "unknownPiece": "Piesă {symbol}"
         },
         "personality": {
             "legacyNotice": "Preferințele vechi au fost convertite aproximativ. Formulele vechi și suprascrierile pentru ceas, culoare și deschidere nu sunt reproduse.",
@@ -647,51 +1133,181 @@
             "colors": "Culori",
             "colorsHint": "Temă și tablă",
             "closeColors": "Închide setările de culori",
-            "customImage": "Imagine de fundal personalizată", "blur": "Estomparea imaginii", "dim": "Întunecarea imaginii",
+            "customImage": "Imagine de fundal personalizată",
+            "blur": "Estomparea imaginii",
+            "dim": "Întunecarea imaginii",
             "imageHint": "PNG, JPEG, WebP, GIF sau AVIF, până la 10 MB. Salvată doar în acest browser, nu în setările exportate.",
-            "noImage": "Nicio imagine selectată", "chooseImage": "Alege imaginea de fundal", "removeImage": "Elimină imaginea",
-            "noBook": "Nicio carte încărcată", "chooseBook": "Alege o carte de deschideri", "removeBook": "Elimină cartea de deschideri",
-            "loadingImage": "Se încarcă imaginea salvată…", "imageUnavailable": "Imaginea salvată nu este disponibilă. Alege din nou o imagine.",
-            "invalidImage": "Această imagine nu a putut fi citită.", "imageType": "Alege o imagine PNG, JPEG, WebP, GIF sau AVIF.", "imageSize": "Imaginea nu trebuie să depășească 10 MB.",
-            "imageSaveFailed": "Imaginea de fundal nu a putut fi salvată. Stocarea poate fi indisponibilă sau plină.", "imageRemoveFailed": "Imaginea de fundal salvată nu a putut fi eliminată.",
-            "bookRemoveFailed": "Cartea de deschideri nu a putut fi eliminată.", "blurValue": "{value} pixeli", "dimValue": "{value} la sută",
+            "noImage": "Nicio imagine selectată",
+            "chooseImage": "Alege imaginea de fundal",
+            "removeImage": "Elimină imaginea",
+            "noBook": "Nicio carte încărcată",
+            "chooseBook": "Alege o carte de deschideri",
+            "removeBook": "Elimină cartea de deschideri",
+            "loadingImage": "Se încarcă imaginea salvată…",
+            "imageUnavailable": "Imaginea salvată nu este disponibilă. Alege din nou o imagine.",
+            "invalidImage": "Această imagine nu a putut fi citită.",
+            "imageType": "Alege o imagine PNG, JPEG, WebP, GIF sau AVIF.",
+            "imageSize": "Imaginea nu trebuie să depășească 10 MB.",
+            "imageSaveFailed": "Imaginea de fundal nu a putut fi salvată. Stocarea poate fi indisponibilă sau plină.",
+            "imageRemoveFailed": "Imaginea de fundal salvată nu a putut fi eliminată.",
+            "bookRemoveFailed": "Cartea de deschideri nu a putut fi eliminată.",
+            "blurValue": "{value} pixeli",
+            "dimValue": "{value} la sută",
             "textures": {
-                "eclipse": "Eclipsă", "pulsar": "Pulsar", "supernova": "Supernovă",
+                "eclipse": "Eclipsă",
+                "pulsar": "Pulsar",
+                "supernova": "Supernovă",
                 "black-hole": "Gaură neagră",
-                "none": "Niciuna", "chess": "Tablă de șah", "paper": "Hârtie", "tartan": "Tartan", "boxes": "Caroiaj", "dotted": "Puncte", "striped": "Dungi", "circles": "Cercuri",
-                "isometric": "Izometric", "abstract": "Abstract", "watercolor": "Acuarelă", "pastel-watercolor": "Acuarelă pastel", "frosted-glass": "Sticlă mată", "liquid-glass": "Sticlă lichidă", "theme-glass": "Sticlă în culoarea temei",
-                "rainbow": "Curcubeu", "linen": "In", "woven": "Țesătură", "chevron": "Zigzag", "diamonds": "Romburi", "blueprint": "Desen tehnic", "waves": "Valuri", "aurora": "Auroră", "topographic": "Curbe de nivel", "starfield": "Câmp stelar",
-                "nebula": "Nebuloasă", "deep-space": "Spațiu îndepărtat", "hologram": "Hologramă", "orbital": "Orbite", "synthwave": "Synthwave", "cyberpunk": "Cyberpunk", "custom-image": "Imagine personalizată"
+                "none": "Niciuna",
+                "chess": "Tablă de șah",
+                "paper": "Hârtie",
+                "tartan": "Tartan",
+                "boxes": "Caroiaj",
+                "dotted": "Puncte",
+                "striped": "Dungi",
+                "circles": "Cercuri",
+                "isometric": "Izometric",
+                "abstract": "Abstract",
+                "watercolor": "Acuarelă",
+                "pastel-watercolor": "Acuarelă pastel",
+                "frosted-glass": "Sticlă mată",
+                "liquid-glass": "Sticlă lichidă",
+                "theme-glass": "Sticlă în culoarea temei",
+                "rainbow": "Curcubeu",
+                "linen": "In",
+                "woven": "Țesătură",
+                "chevron": "Zigzag",
+                "diamonds": "Romburi",
+                "blueprint": "Desen tehnic",
+                "waves": "Valuri",
+                "aurora": "Auroră",
+                "topographic": "Curbe de nivel",
+                "starfield": "Câmp stelar",
+                "nebula": "Nebuloasă",
+                "deep-space": "Spațiu îndepărtat",
+                "hologram": "Hologramă",
+                "orbital": "Orbite",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Cyberpunk",
+                "custom-image": "Imagine personalizată"
             }
         },
         "settingsNavbarGlobalSubtitle": "Setările se aplică tuturor instanțelor",
         "settingsNavbarInstanceSubtitle": "Setările se aplică doar instanței \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Evaluările Maia 2/3 sunt aproximative. Folosește Stockfish pentru o analiză fiabilă.",
-            "winningMessages": ["A fost prea ușor", "Bro, mai și pierde", "M-ai lăsat mască, sincer.", "Ești cumva Magnus?", "Bro, ia-o mai ușor.", "Totul datorită mie… adică, ție.", "Bea niște apă", "DAAAAAAA!!!!!"],
-            "losingMessages": ["Suntem praf?", "Ăăă...", "Poți mai bine.", "Hai, următoarea partidă.", "Ceeeeeee??", "Chiar jucai bine", "Nu-i nimic", "Și Magnus mai greșește"],
+            "winningMessages": [
+                "A fost prea ușor",
+                "Bro, mai și pierde",
+                "M-ai lăsat mască, sincer.",
+                "Ești cumva Magnus?",
+                "Bro, ia-o mai ușor.",
+                "Totul datorită mie… adică, ție.",
+                "Bea niște apă",
+                "DAAAAAAA!!!!!"
+            ],
+            "losingMessages": [
+                "Suntem praf?",
+                "Ăăă...",
+                "Poți mai bine.",
+                "Hai, următoarea partidă.",
+                "Ceeeeeee??",
+                "Chiar jucai bine",
+                "Nu-i nimic",
+                "Și Magnus mai greșește"
+            ],
             "drawMessage": "Remiză, partidă frumoasă",
-            "bookSummary": "a fost din carte", "bookSpeech": "Din carte",
-            "summaryLabels": ["a fost neutră", "a fost o inexactitate", "a fost o greșeală", "a fost o gafă", "a fost catastrofală", "a fost bună", "a fost excelentă", "a fost cea mai bună", "a fost slabă"],
-            "speechLabels": ["Neutră", "Inexactitate", "Greșeală", "Gafă", "Catastrofală", "Bună", "Excelentă", "Cea mai bună", "Slabă"], "forcedSpeech": "Forțată",
-            "forcedSummary": "a fost forțată", "beatsEngine": "a fost mai bună decât motorul", "learningWaiting": "Fă o mutare pentru a vedea evaluarea",
-            "learningUnavailable": "{move}: se așteaptă evaluările", "recorded": "Evaluările înregistrate pot avea adâncimi de căutare diferite.",
-            "eloEstimate": "Elo estimat", "accuracy": "Acuratețe",
-            "yours": "A ta", "opponent": "Adversar", "played": "Jucată",
-            "labels": ["Neutră", "Inexactitate", "Greșeală", "Greșeală gravă", "Catastrofală", "Mutare bună", "Excelentă", "Cea mai bună mutare", "Mutare slabă"],
-            "forced": "Mutare forțată", "provisional": "provizorie", "eval": "Evaluare", "best": "Cea mai bună", "loss": "Pierdere de evaluare",
-            "depth": "Adâncime", "engine": "Motor", "bestLine": "Cea mai bună linie", "playedLine": "Linia jucată", "critical": "Mutare critică.",
-            "waiting": "Se așteaptă o mutare înregistrată.", "mismatch": "Istoricul nu corespunde sau varianta nu este acceptată.",
-            "analyzing": "Se analizează {move}…", "unavailable": "Evaluare indisponibilă."
+            "bookSummary": "a fost din carte",
+            "bookSpeech": "Din carte",
+            "summaryLabels": [
+                "a fost neutră",
+                "a fost o inexactitate",
+                "a fost o greșeală",
+                "a fost o gafă",
+                "a fost catastrofală",
+                "a fost bună",
+                "a fost excelentă",
+                "a fost cea mai bună",
+                "a fost slabă"
+            ],
+            "speechLabels": [
+                "Neutră",
+                "Inexactitate",
+                "Greșeală",
+                "Gafă",
+                "Catastrofală",
+                "Bună",
+                "Excelentă",
+                "Cea mai bună",
+                "Slabă"
+            ],
+            "forcedSpeech": "Forțată",
+            "forcedSummary": "a fost forțată",
+            "beatsEngine": "a fost mai bună decât motorul",
+            "learningWaiting": "Fă o mutare pentru a vedea evaluarea",
+            "learningUnavailable": "{move}: se așteaptă evaluările",
+            "recorded": "Evaluările înregistrate pot avea adâncimi de căutare diferite.",
+            "eloEstimate": "Elo estimat",
+            "accuracy": "Acuratețe",
+            "yours": "A ta",
+            "opponent": "Adversar",
+            "played": "Jucată",
+            "labels": [
+                "Neutră",
+                "Inexactitate",
+                "Greșeală",
+                "Greșeală gravă",
+                "Catastrofală",
+                "Mutare bună",
+                "Excelentă",
+                "Cea mai bună mutare",
+                "Mutare slabă"
+            ],
+            "forced": "Mutare forțată",
+            "provisional": "provizorie",
+            "eval": "Evaluare",
+            "best": "Cea mai bună",
+            "loss": "Pierdere de evaluare",
+            "depth": "Adâncime",
+            "engine": "Motor",
+            "bestLine": "Cea mai bună linie",
+            "playedLine": "Linia jucată",
+            "critical": "Mutare critică.",
+            "waiting": "Se așteaptă o mutare înregistrată.",
+            "mismatch": "Istoricul nu corespunde sau varianta nu este acceptată.",
+            "analyzing": "Se analizează {move}…",
+            "unavailable": "Evaluare indisponibilă."
         },
         "moveSpeech": {
-            "hintPiece": "Mută piesa de pe {square}", "hintDestination": "Mută la {square}", "hintsFiltered": "Sugestii filtrate",
+            "hintPiece": "Mută piesa de pe {square}",
+            "hintDestination": "Mută la {square}",
+            "hintsFiltered": "Sugestii filtrate",
             "opponent": "Adversarul: {move}",
-            "advantage": ["Pierzi clar", "Ești în pierdere", "Ai un mic dezavantaj", "Poziția este egală", "Ai un mic avantaj", "Ești în câștig", "Câștigi clar"],
-            "lang": "ro-RO", "pieces": { "K": "Rege", "Q": "Damă", "R": "Turn", "B": "Nebun", "N": "Cal" },
-            "move": "{piece} la {square}", "capture": "{piece} capturează la {square}", "origin": "{piece} de la {square}",
-            "promotion": "promovare: {piece}", "castleKingside": "Rocadă mică", "castleQueenside": "Rocadă mare",
-            "check": "șah", "checkmate": "șah mat"
+            "advantage": [
+                "Pierzi clar",
+                "Ești în pierdere",
+                "Ai un mic dezavantaj",
+                "Poziția este egală",
+                "Ai un mic avantaj",
+                "Ești în câștig",
+                "Câștigi clar"
+            ],
+            "lang": "ro-RO",
+            "pieces": {
+                "K": "Rege",
+                "Q": "Damă",
+                "R": "Turn",
+                "B": "Nebun",
+                "N": "Cal"
+            },
+            "move": "{piece} la {square}",
+            "capture": "{piece} capturează la {square}",
+            "origin": "{piece} de la {square}",
+            "promotion": "promovare: {piece}",
+            "castleKingside": "Rocadă mică",
+            "castleQueenside": "Rocadă mare",
+            "check": "șah",
+            "checkmate": "șah mat"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Timpul mutării adversarului (ms)",
@@ -707,8 +1323,66 @@
             "addValuePointHint": "Adaugă un punct pe linia selectată",
             "textStepHint": "Textul se schimbă la fiecare punct. Selectează o opțiune salvată sau introdu un text personalizat și alege Folosește textul; etichetele nu sunt interpolate.",
             "invalidEngineText": "Această opțiune a motorului nu poate conține paranteze unghiulare sau caractere de control și nu poate fi cuvântul rezervat \"value\".",
-            "title": "Setări dinamice", "subtitle": "Adaptează setările la joc", "addLine": "＋ Linie", "removeLine": "Elimină linia", "addPoint": "＋ Punct", "deletePoint": "Șterge punctul", "curve": "Curbă", "selectLine": "Selectează o linie", "step": "Trepte", "linear": "Liniară", "smooth": "Netedă", "pieceCount": "Număr de piese", "moveNumber": "Numărul mutării", "evaluation": "Evaluare (avantajul tău, cp)", "close": "Închide editorul", "variable": "Variabila graficului", "chooseSetting": "Setare de editat", "zoomIn": "Mărește", "zoomOut": "Micșorează", "fit": "Încadrează graficul", "coordinates": "Coordonatele punctului", "pointX": "Valoarea X a punctului", "pointY": "Valoarea Y a punctului",
-            "evaluationHint": "Negativ înseamnă dezavantaj, zero egalitate, pozitiv avantaj. Ultima evaluare principală finalizată.", "fitHint": "Încadrează ambele axe cu spațiu în jurul liniei", "graphHint": "Trage punctele și spațiul gol. Ciupește sau derulează pentru zoom. Săgețile mută punctul, Shift cu zece pași, Delete îl șterge.", "exitFullscreen": "Ieși din ecran complet", "fullscreen": "Grafic pe ecran complet", "instance": "Instanță", "equal": "Egalitate (0 cp)", "visibility": "Afișează și aplică sau ascunde și dezactivează curba", "enableLine": "Activează și afișează {setting} din {profile}", "selectedLine": "Selectat: {setting}, {profile}", "chooseLine": "Selectează {setting}, {profile}", "currentValue": "Valoarea curentă a {setting}", "otherVariable": "Nu sunt linii pentru {variable}. Curbele existente folosesc ", "noLines": "Fără linii. Alege o setare, apoi ＋ Linie.", "existingCurve": "O curbă per setare și profil evită conflictele. Variabila: {variable}. Editează sau elimină curba pentru a schimba.", "addForProfile": "Adaugă {setting} pentru {profile}", "enableFirst": "Activează întâi linia din legendă", "addPointHint": "Adaugă un punct cu valori întregi", "stepLocked": "Treptele sunt obligatorii pentru această setare.", "editing": "Se editează {setting} din {profile}.", "removeFromProfile": "Elimină {setting} din {profile}", "point": "Punctul {number}", "selectPoint": "Selectează un punct pentru a edita coordonatele.", "profileLines": "Linii de profil pentru {setting}", "saveError": "Graficul nu poate fi salvat. Verifică legătura cu userscriptul.", "variableLink": "Deschide curbele pentru {variable}", "removeConfirm": "Elimini linia {setting} din profilul \"{profile}\"?\n\nToate punctele vor fi șterse și valoarea implicită salvată va fi restaurată.", "none": "Niciuna", "savedDefault": "Valoare implicită salvată", "unavailable": "{value} (indisponibil)", "override": "Înlocuire dinamică activă: {value} ({variable}: {position}).", "waiting": "Curbă activată · se așteaptă {variable}.", "defaultActive": "Curbă activată · se folosește valoarea salvată.", "disabled": "Curbă dinamică dezactivată.", "noCurve": "Nicio curbă dinamică activată.", "description": "Valoare salvată: {value}. Câmpul păstrează valoarea editabilă folosită fără curbă. Deschide setările dinamice pentru a edita curba.", "openSetting": "Deschide setările dinamice pentru {setting}"
+            "title": "Setări dinamice",
+            "subtitle": "Adaptează setările la joc",
+            "addLine": "＋ Linie",
+            "removeLine": "Elimină linia",
+            "addPoint": "＋ Punct",
+            "deletePoint": "Șterge punctul",
+            "curve": "Curbă",
+            "selectLine": "Selectează o linie",
+            "step": "Trepte",
+            "linear": "Liniară",
+            "smooth": "Netedă",
+            "pieceCount": "Număr de piese",
+            "moveNumber": "Numărul mutării",
+            "evaluation": "Evaluare (avantajul tău, cp)",
+            "close": "Închide editorul",
+            "variable": "Variabila graficului",
+            "chooseSetting": "Setare de editat",
+            "zoomIn": "Mărește",
+            "zoomOut": "Micșorează",
+            "fit": "Încadrează graficul",
+            "coordinates": "Coordonatele punctului",
+            "pointX": "Valoarea X a punctului",
+            "pointY": "Valoarea Y a punctului",
+            "evaluationHint": "Negativ înseamnă dezavantaj, zero egalitate, pozitiv avantaj. Ultima evaluare principală finalizată.",
+            "fitHint": "Încadrează ambele axe cu spațiu în jurul liniei",
+            "graphHint": "Trage punctele și spațiul gol. Ciupește sau derulează pentru zoom. Săgețile mută punctul, Shift cu zece pași, Delete îl șterge.",
+            "exitFullscreen": "Ieși din ecran complet",
+            "fullscreen": "Grafic pe ecran complet",
+            "instance": "Instanță",
+            "equal": "Egalitate (0 cp)",
+            "visibility": "Afișează și aplică sau ascunde și dezactivează curba",
+            "enableLine": "Activează și afișează {setting} din {profile}",
+            "selectedLine": "Selectat: {setting}, {profile}",
+            "chooseLine": "Selectează {setting}, {profile}",
+            "currentValue": "Valoarea curentă a {setting}",
+            "otherVariable": "Nu sunt linii pentru {variable}. Curbele existente folosesc ",
+            "noLines": "Fără linii. Alege o setare, apoi ＋ Linie.",
+            "existingCurve": "O curbă per setare și profil evită conflictele. Variabila: {variable}. Editează sau elimină curba pentru a schimba.",
+            "addForProfile": "Adaugă {setting} pentru {profile}",
+            "enableFirst": "Activează întâi linia din legendă",
+            "addPointHint": "Adaugă un punct cu valori întregi",
+            "stepLocked": "Treptele sunt obligatorii pentru această setare.",
+            "editing": "Se editează {setting} din {profile}.",
+            "removeFromProfile": "Elimină {setting} din {profile}",
+            "point": "Punctul {number}",
+            "selectPoint": "Selectează un punct pentru a edita coordonatele.",
+            "profileLines": "Linii de profil pentru {setting}",
+            "saveError": "Graficul nu poate fi salvat. Verifică legătura cu userscriptul.",
+            "variableLink": "Deschide curbele pentru {variable}",
+            "removeConfirm": "Elimini linia {setting} din profilul \"{profile}\"?\n\nToate punctele vor fi șterse și valoarea implicită salvată va fi restaurată.",
+            "none": "Niciuna",
+            "savedDefault": "Valoare implicită salvată",
+            "unavailable": "{value} (indisponibil)",
+            "override": "Înlocuire dinamică activă: {value} ({variable}: {position}).",
+            "waiting": "Curbă activată · se așteaptă {variable}.",
+            "defaultActive": "Curbă activată · se folosește valoarea salvată.",
+            "disabled": "Curbă dinamică dezactivată.",
+            "noCurve": "Nicio curbă dinamică activată.",
+            "description": "Valoare salvată: {value}. Câmpul păstrează valoarea editabilă folosită fără curbă. Deschide setările dinamice pentru a edita curba.",
+            "openSetting": "Deschide setările dinamice pentru {setting}"
         },
         "activityLog": {
             "showMilliseconds": "Afișează doar secundele și milisecundele",
@@ -719,10 +1393,36 @@
             "copyFailed": "Copierea a eșuat: {error}",
             "enableLogging": "Înregistrarea activității este DEZACTIVATĂ - clic pentru activare",
             "disableLogging": "Înregistrarea activității este activată - clic pentru dezactivare",
-            "profile": "Profil", "engine": "Motor", "site": "Site", "externalEngine": "Motor extern",
-            "search": "Caută", "searchPlaceholder": "Caută în jurnal…", "discordMessagePlaceholder": "Scrie aici mesajul pentru Discord…",
-            "title": "Jurnal de activitate", "subtitle": "Mesaje ale motorului, modificări dinamice, avertismente și erori", "show": "Afișează", "clear": "Golește jurnalul", "filter": "Filtrează după tip", "all": "Toată activitatea", "close": "Închide jurnalul", "instance": "Instanță", "empty": "Încă nu sunt înregistrări.", "status": "{shown} afișate · {total} în total",
-            "types": { "engine-input": "Intrare motor", "engine-output": "Ieșire motor", "dynamic-change": "Modificări dinamice", "setting-change": "Modificări de setări", "engine": "Ciclul motorului", "instance": "Ciclul instanței", "game": "Evenimente de joc", "site": "Mesaje ale site-ului", "warning": "Avertismente", "error": "Erori", "app": "Evenimente ale aplicației" }
+            "profile": "Profil",
+            "engine": "Motor",
+            "site": "Site",
+            "externalEngine": "Motor extern",
+            "search": "Caută",
+            "searchPlaceholder": "Caută în jurnal…",
+            "discordMessagePlaceholder": "Scrie aici mesajul pentru Discord…",
+            "title": "Jurnal de activitate",
+            "subtitle": "Mesaje ale motorului, modificări dinamice, avertismente și erori",
+            "show": "Afișează",
+            "clear": "Golește jurnalul",
+            "filter": "Filtrează după tip",
+            "all": "Toată activitatea",
+            "close": "Închide jurnalul",
+            "instance": "Instanță",
+            "empty": "Încă nu sunt înregistrări.",
+            "status": "{shown} afișate · {total} în total",
+            "types": {
+                "engine-input": "Intrare motor",
+                "engine-output": "Ieșire motor",
+                "dynamic-change": "Modificări dinamice",
+                "setting-change": "Modificări de setări",
+                "engine": "Ciclul motorului",
+                "instance": "Ciclul instanței",
+                "game": "Evenimente de joc",
+                "site": "Mesaje ale site-ului",
+                "warning": "Avertismente",
+                "error": "Erori",
+                "app": "Evenimente ale aplicației"
+            }
         },
         "profileRemovalWarning": "Ești sigur că vrei să elimini acest profil?\n\nAceastă acțiune nu poate fi inversată.",
         "settingsResetWarning": "Ești sigur că vrei să resetezi setările?\n\nPERICOL: Această acțiune este ireversibilă și va reseta întreaga ta configurație!",
@@ -784,5 +1484,7 @@
         "webSpeechUnsupported": "Acest browser nu acceptă Web Speech API!",
         "engineTextFileHint": "Lipește conținutul, nu calea. Lasă gol pentru valorile implicite. Modificările repornesc motorul."
     },
-    "contributors": ["Inteligență Artificială"]
+    "contributors": [
+        "Inteligență Artificială"
+    ]
 }

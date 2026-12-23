@@ -1,6 +1,8 @@
 import { acasInstanceContainer, settingsContainerElem } from '../gui/elementDeclarations.js';
-import { incrementUserUsageStat } from '../gui/stats.js';
+import { incrementUserUsageStat, recordUniquePosition } from '../gui/stats.js';
 import { screenBoardText } from '../screenBoard/translations.js';
+import { LOCAL_PLAY_DOMAIN, localPlayText } from '../gui/localPlayTranslations.js';
+import { syncFeedbackContainerState } from './renderFeedback.js';
 
 export default async function setupEnvironment(startpos, dimensions, selectedProfile = null) {
     const profileVariables = selectedProfile ? this.pV[selectedProfile] : null;
@@ -90,6 +92,7 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
         const instanceIdQuery = `[data-instance-id="${escapedInstanceID}"]`;
 
         this.currentFen = fen;
+        if(this.boardState.fen) recordUniquePosition(this.boardState.fen);
 
         const boardPieceDimensions = GET_PIECE_STYLE_DIMENSIONS(boardDimensions);
         const backgroundSize = GET_BACKGROUND_STYLE_DIMENSION(boardDimensions);
@@ -128,7 +131,7 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
                     </div>
                 </div>
                 <div class="instance-misc">
-                    <div class="instance-settings-btn ${IS_INSTANCE_SETTING_BTN_DISABLED ? 'disabled' : ''} acas-fancy-button" title="${TRANS_OBJ?.openInstanceSettingsBtn ?? 'Open Instance Settings'}">⚙️</div>
+                    <div class="instance-settings-btn ${IS_INSTANCE_SETTING_BTN_DISABLED ? 'disabled' : ''} acas-fancy-button" title="${TRANS_OBJ?.openInstanceSettingsBtn ?? 'Open Instance Settings'}"><img class="app-emoji-icon" src="assets/images/icons/gear.svg" alt="" aria-hidden="true"></div>
                     <div class="instance-info-text"></div>
                 </div>
             </div>
@@ -162,9 +165,37 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
         const instanceDomainElem = acasInstanceElem.querySelector('.instance-domain');
         const instanceFenElem = acasInstanceElem.querySelector('.instance-fen');
         const instancePgnElem = acasInstanceElem.querySelector('.instance-pgn');
+        const instanceButtonsElem = acasInstanceElem.querySelector('.instance-buttons');
         const showFenBtn = acasInstanceElem.querySelector('.instance-fen-btn');
         const showPgnBtn = acasInstanceElem.querySelector('.instance-pgn-btn');
         const chessboardComponentsElem = acasInstanceElem.querySelector('.chessboard-components');
+
+        const updateButtonsScrollState = () => {
+            if(!instanceButtonsElem) return;
+            const maxScroll = Math.max(0, instanceButtonsElem.scrollWidth - instanceButtonsElem.clientWidth);
+            const hasOverflow = maxScroll > 1;
+            const isRtl = getComputedStyle(instanceButtonsElem).direction === 'rtl';
+            const pos = isRtl ? Math.abs(instanceButtonsElem.scrollLeft) : instanceButtonsElem.scrollLeft;
+            const atStart = pos <= 1;
+            const atEnd = pos >= maxScroll - 1;
+            instanceButtonsElem.classList.toggle('has-scroll-left', hasOverflow && (isRtl ? !atEnd : !atStart));
+            instanceButtonsElem.classList.toggle('has-scroll-right', hasOverflow && (isRtl ? !atStart : !atEnd));
+        };
+        instanceButtonsElem?.addEventListener('scroll', updateButtonsScrollState, { passive: true });
+        instanceButtonsElem?.addEventListener('wheel', (event) => {
+            const maxScroll = instanceButtonsElem.scrollWidth - instanceButtonsElem.clientWidth;
+            if(maxScroll <= 1 || !event.deltaY || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+            const delta = event.deltaMode === 1
+                ? event.deltaY * 16
+                : event.deltaMode === 2
+                    ? event.deltaY * instanceButtonsElem.clientWidth
+                    : event.deltaY;
+            const isRtl = getComputedStyle(instanceButtonsElem).direction === 'rtl';
+            event.preventDefault();
+            instanceButtonsElem.scrollLeft += isRtl ? -delta : delta;
+            updateButtonsScrollState();
+        }, { passive: false });
+
         showFenBtn.onclick = function() {
             instanceFenElem.classList.toggle('hidden');
 
@@ -175,6 +206,7 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
             } else {
                 showFenBtn.innerText = TRANS_OBJ?.hideFenBtn ?? 'Hide FEN';
             }
+            updateButtonsScrollState();
         }
 
         showPgnBtn.onclick = () => {
@@ -188,16 +220,19 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
                 showPgnBtn.innerText = TRANS_OBJ?.hideFenBtn?.replace('FEN', 'PGN') ?? 'Hide PGN';
                 this.Interface.updatePgn().catch(error => console.warn('[PGN] Could not update game record:', error));
             }
+            updateButtonsScrollState();
         }
 
         this.activeVariant = FORMAT_VARIANT(variantText);
         instanceChessVariantElem.innerText = variantText;
-        const displayDomain = this.domain === 'Screenshare' ? screenBoardText('name') : this.domain;
+        const displayDomain = this.domain === 'Screenshare' ? screenBoardText('name')
+            : this.domain === LOCAL_PLAY_DOMAIN ? localPlayText('name') : this.domain;
         instanceDomainElem.innerText = displayDomain;
-        if(this.domain === 'Screenshare') instanceDomainElem.dir = typeof FULL_TRANS_OBJ === 'undefined' ? 'auto' : FULL_TRANS_OBJ?.textDirection ?? 'auto';
+        if(this.domain === 'Screenshare' || this.domain === LOCAL_PLAY_DOMAIN) instanceDomainElem.dir = typeof FULL_TRANS_OBJ === 'undefined' ? 'auto' : FULL_TRANS_OBJ?.textDirection ?? 'auto';
         instanceFenElem.innerText = fen;
 
         this.instanceElem = acasInstanceElem;
+        syncFeedbackContainerState(this);
 
         const settingsBtnElem = this.instanceElem.querySelector('.instance-settings-btn');
 
@@ -221,12 +256,18 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
         // Kept on the instance so close() can disconnect it. Without a reference the
         // observer stayed alive with an active observation and pinned the detached board.
         this.boardResizeObserver = new ResizeObserver(entries => {
-            const width = entries[0].target.getBoundingClientRect().width;
-
-            chessgroundElem.style.height = `${GET_BOARD_HEIGHT_FROM_WIDTH(width, boardDimensions)}px`;
+            for(const entry of entries) {
+                if(entry.target === chessgroundElem) {
+                    const width = entry.target.getBoundingClientRect().width;
+                    chessgroundElem.style.height = `${GET_BOARD_HEIGHT_FROM_WIDTH(width, boardDimensions)}px`;
+                } else if(entry.target === instanceButtonsElem) {
+                    updateButtonsScrollState();
+                }
+            }
         });
 
         this.boardResizeObserver.observe(chessgroundElem);
+        if(instanceButtonsElem) this.boardResizeObserver.observe(instanceButtonsElem);
 
         this.chessground = window.ChessgroundX(chessgroundElem, { 
             disableContextMenu: true,
@@ -281,7 +322,7 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
 
             if(itemTitle) {
                 itemTitle.textContent = `${variant} (${displayDomain})`;
-                if(this.domain === 'Screenshare') itemTitle.dir = instanceDomainElem.dir;
+                if(this.domain === 'Screenshare' || this.domain === LOCAL_PLAY_DOMAIN) itemTitle.dir = instanceDomainElem.dir;
             }
 
             if(instanceItem) {
@@ -312,6 +353,10 @@ export default async function setupEnvironment(startpos, dimensions, selectedPro
         // Re-read so a font saved while the board was being built still wins.
         this.setChessFont(await this.getConfigValue(this.configKeys.chessFont));
         this.instanceReady = true;
+        if(this.currentFen) {
+            this.BoardDrawer?.updateDimensions?.();
+            this.renderMetric(this.currentFen).catch(console.error);
+        }
 
         if(fen.includes('8/8/8/8/8/8/8/8') && this.domain === 'chess.com') {
             const msg = TRANS_OBJ?.emptyBoardChesscomWarning ?? 'Oh, the board seems to be empty. This is most likely caused by the site displaying the board as an image which A.C.A.S cannot parse.\n\nPlease disable "Piece Animations: Arcade" on Chess.com settings! (Set to "None")';

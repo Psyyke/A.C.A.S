@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Why Static Chess Engine Configs Break After Move 20 / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Why a 250-node limit jumps from 1.9 cp middlegame loss to 44.1 cp endgame blunders (23x worse), and how Monotone Hermite curves adapt settings live.">
+    <meta property="og:title" content="Why Static Chess Engine Configs Break After Move 20 / A.C.A.S">
+    <meta property="og:description" content="Why a 250-node limit jumps from 1.9 cp middlegame loss to 44.1 cp endgame blunders (23x worse), and how Monotone Hermite curves adapt settings live.">
+    <meta property="og:url" content="https://acaschess.com/blog/dynamic-chess-settings-and-profiles/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-dynamic-curves-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink illustration of a smooth rising curve connecting miniature chess pieces across game phases above a flat broken baseline">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why Static Chess Engine Configs Break After Move 20 / A.C.A.S">
+    <meta name="twitter:description" content="Why a 250-node limit jumps from 1.9 cp middlegame loss to 44.1 cp endgame blunders (23x worse), and how Monotone Hermite curves adapt settings live.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-dynamic-curves-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink illustration of a smooth rising curve connecting miniature chess pieces across game phases above a flat broken baseline">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/dynamic-chess-settings-and-profiles/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Why Static Engine Configs Break After Move 20 (Dynamic Curves & Dual Profiles)","description":"Why a 250-node limit jumps from 1.9 cp middlegame loss to 44.1 cp endgame blunders (23x worse), and how Monotone Hermite curves adapt settings live.","datePublished":"2026-12-12","url":"https://acaschess.com/blog/dynamic-chess-settings-and-profiles/","image":"https://acaschess.com/assets/images/blog/blog-dynamic-curves-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/dynamic-chess-settings-and-profiles/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Dynamic Curves & Dual Profiles","item":"https://acaschess.com/blog/dynamic-chess-settings-and-profiles/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-dynamic-curves-hero.jpg" alt="Hand-drawn ink illustration of a smooth rising curve connecting miniature chess pieces across game phases above a flat broken baseline">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Dynamic Curves &amp; Dual Profiles</span>
+                    </nav>
+                    <h1>Why Static Engine Configs Break After Move 20 (Dynamic Curves &amp; Profiles)</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>7 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>Most people set their engine config once and never touch it from move 1 to checkmate. That breaks down fast once the board empties out, because a crowded middlegame and a six-piece endgame need totally different search budgets. That's why A.C.A.S has <strong>Dynamic Settings</strong> (the graph icon next to sliders) and multi-engine <a target="_blank" href="../../app/?shl=chessEngineProfile">Profiles</a>.</p>
+
+                    <h2>Why endgames punish shallow search 23x harder</h2>
+                    <p>Stockfish's neural eval is so good in crowded middlegames that even a 250-node cap barely makes mistakes with 25 pieces on the board.</p>
+                    <p>Take that same 250-node cap into a sparse endgame and the error rate jumps 23x:</p>
+
+                    <!-- SVG Chart 1: Dense Middlegame vs Sparse Endgame Loss -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 228" role="img" aria-label="Grouped bar chart comparing Stockfish 18 Lite centipawn loss on dense middlegames versus sparse endgames under 50-node and 250-node limits">
+                            <rect x="0" y="0" width="760" height="228" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">The Endgame Cliff: Same Node Cap, 5x to 23x Higher Error</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">Stockfish 18 Lite mean centipawn loss on dense middlegames (&ge;24 pieces) vs. sparse endgames (&le;9 pieces).</text>
+
+                            <rect x="218" y="55" width="13" height="11" rx="2" fill="#2c7a5b"/>
+                            <text x="236" y="65" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">Dense Middlegames (&ge;24 pcs)</text>
+                            <rect x="434" y="55" width="13" height="11" rx="2" fill="#c95b5b"/>
+                            <text x="452" y="65" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">Sparse Endgames (&le;9 pcs)</text>
+
+                            <!-- Gridlines x=230 (0 cp) to x=680 (50 cp) -> 9px per cp -->
+                            <line x1="230" y1="78" x2="230" y2="188" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="365" y1="78" x2="365" y2="188" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="500" y1="78" x2="500" y2="188" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="635" y1="78" x2="635" y2="188" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Row 1: Nodes = 250 (1.9 cp mid vs 44.1 cp end) -->
+                            <text x="220" y="108" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Search Nodes = 250</text>
+                            <rect x="230" y="88" width="17.1" height="14" rx="3" fill="#2c7a5b"/>
+                            <text x="255" y="100" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">1.9 cp (0% blunders)</text>
+                            <rect x="230" y="105" width="396.9" height="14" rx="3" fill="#c95b5b"/>
+                            <text x="634" y="117" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">44.1 cp (23x!)</text>
+
+                            <!-- Row 2: Nodes = 50 (8.1 cp mid vs 42.3 cp end) -->
+                            <text x="220" y="162" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Search Nodes = 50</text>
+                            <rect x="230" y="142" width="72.9" height="14" rx="3" fill="#2c7a5b"/>
+                            <text x="311" y="154" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">8.1 cp (0% blunders)</text>
+                            <rect x="230" y="159" width="380.7" height="14" rx="3" fill="#c95b5b"/>
+                            <text x="618" y="171" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">42.3 cp (5.2x)</text>
+
+                            <text x="230" y="208" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0 cp</text>
+                            <text x="365" y="208" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">15 cp</text>
+                            <text x="500" y="208" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">30 cp</text>
+                            <text x="635" y="208" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">45 cp</text>
+                        </svg>
+                    </figure>
+
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-endgame-cliff.svg" alt="3 versus 3 pawn breakthrough endgame where shallow or noisy configs blunder c6 in red while deeper endgame curves find b6 in green">
+                        <div>
+                            <p>In this three-on-three pawn breakthrough, only <strong><code>b6!</code></strong> (green arrow) sacrifices two pawns to force the third one to queen.</p>
+                            <p>A shallow search can't see the promotion seven half-moves later, so it plays <code>c6</code> (red arrow) and throws away a won game. Missing a 7-ply detail in a middlegame barely moves the eval; in a pawn race, it flips the result.</p>
+                        </div>
+                    </div>
+
+                    <h2>Curves that adapt as the board changes</h2>
+                    <p>The curve icon beside a setting lets you tie it to <strong>Piece Count</strong> (32 down to 2), <strong>Move Number</strong>, or live <strong>Evaluation</strong>.</p>
+                    <p>Normal smooth splines wobble and dip below flat sections before climbing, so A.C.A.S uses Monotone Hermite interpolation to keep flat shelves flat, plus step switches for dropdowns like <a target="_blank" href="../../app/?shl=hintDetail">Hint Detail</a>. This Endgame Stabilizer curve stays at depth 4 through the middlegame and ramps up once pieces come off:</p>
+
+                    <!-- SVG Visual 2: Exact Monotone Hermite Curve Plotted from post5_hermite.samples -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 272" role="img" aria-label="Monotone Cubic Hermite curve plotting Search Depth from 4 plies at 32 pieces smoothly up to 12 plies at 4 pieces with zero overshoot">
+                            <rect x="0" y="0" width="760" height="272" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Endgame Stabilizer Curve (Piece Count vs. Search Depth)</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">Plotted directly from A.C.A.S's Monotone Hermite math: zero overshoot at flat shelves.</text>
+
+                            <!-- Plot area: X = pieceCount 32 (left x=110) down to 4 (right x=670) -> 20px per piece removed! -->
+                            <line x1="110" y1="74" x2="670" y2="74" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="98" y="78" text-anchor="end" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#355059">Depth 12</text>
+                            <line x1="110" y1="110" x2="670" y2="110" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="98" y="114" text-anchor="end" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#355059">Depth 10</text>
+                            <line x1="110" y1="164" x2="670" y2="164" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="98" y="168" text-anchor="end" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#355059">Depth 7</text>
+                            <line x1="110" y1="218" x2="670" y2="218" stroke="#8da7ad" stroke-width="1.5"/>
+                            <text x="98" y="222" text-anchor="end" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#355059">Depth 4</text>
+
+                            <!-- Shaded area under curve -->
+                            <path fill="#2c7a5b" fill-opacity="0.10" d="M110,218 L270,218 L290,217.8 L310,217.3 L330,216.2 L350,214.9 L370,213.3 L390,211.3 L410,209.0 L430,206.3 L450,203.2 L470,200.0 L490,192.4 L510,178.6 L530,160.8 L550,141.7 L570,123.9 L590,110.0 L610,98.1 L630,86.4 L650,77.6 L670,74.0 L670,218 Z"/>
+
+                            <!-- Exact Hermite curve path from pc=32..4 -->
+                            <polyline fill="none" stroke="#196b47" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" points="110,218.0 270,218.0 290,217.8 310,217.3 330,216.2 350,214.9 370,213.3 390,211.3 410,209.0 430,206.3 450,203.2 470,200.0 490,192.4 510,178.6 530,160.8 550,141.7 570,123.9 590,110.0 610,98.1 630,86.4 650,77.6 670,74.0"/>
+
+                            <!-- 5 Control Handles (pc=32, 24, 14, 8, 4) -->
+                            <circle cx="110" cy="218" r="6" fill="#d49526" stroke="#213a43" stroke-width="2"/>
+                            <text x="110" y="205" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">(32 pcs, d4)</text>
+
+                            <circle cx="270" cy="218" r="6" fill="#d49526" stroke="#213a43" stroke-width="2"/>
+                            <text x="270" y="205" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">(24 pcs, d4)</text>
+
+                            <circle cx="470" cy="200" r="6" fill="#d49526" stroke="#213a43" stroke-width="2"/>
+                            <text x="458" y="187" text-anchor="end" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">(14 pcs, d5)</text>
+
+                            <circle cx="590" cy="110" r="6" fill="#d49526" stroke="#213a43" stroke-width="2"/>
+                            <text x="576" y="103" text-anchor="end" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">(8 pcs, d10)</text>
+
+                            <circle cx="670" cy="74" r="6" fill="#d49526" stroke="#213a43" stroke-width="2"/>
+                            <text x="664" y="63" text-anchor="end" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">(4 pcs, d12)</text>
+
+                            <!-- X-axis -->
+                            <text x="110" y="244" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#213a43">32 pieces (Start)</text>
+                            <text x="270" y="244" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#213a43">24 pieces</text>
+                            <text x="470" y="244" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#213a43">14 pieces</text>
+                            <text x="590" y="244" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#196b47">8 pieces</text>
+                            <text x="670" y="244" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">4 pieces (End)</text>
+                        </svg>
+                        <figcaption>Between 32 and 24 pieces the depth stays flat at 4, then ramps smoothly up to 12 as the board empties out.</figcaption>
+                    </figure>
+
+                    <h2>Practical setups</h2>
+                    <p>Combining curves with two <a target="_blank" href="../../app/?shl=chessEngineProfile">Profiles</a> lets you keep hints minimal until a position gets sharp:</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Recipe</th>
+                                    <th>How to Configure It</th>
+                                    <th>What It Feels Like on the Board</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Anti-Spoonfeed Hint Curve</strong></td>
+                                    <td>Plot a Step curve on <a target="_blank" href="../../app/?shl=hintDetail">Hint Detail</a> by <strong>Evaluation</strong>: <code>Piece-only</code> from <code>-1.5</code> to <code>+5.0</code>, switching to <code>Destination</code> or <code>Full</code> below <code>-2.0</code> (or pair with <a target="_blank" href="../../app/?shl=movesOnDemand">Moves on Demand</a>)</td>
+                                    <td>Forces you to find the destination square yourself in normal positions; only shows full rescue lines when you are in real trouble</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dual-Profile Human + Safety Net</strong></td>
+                                    <td><strong>Profile 1:</strong> <a target="_blank" href="../../app/?shl=chessEngine">Maia 3</a> (blue arrow, 1 node).<br><strong>Profile 2:</strong> Stockfish 18 Lite with <a target="_blank" href="../../app/?shl=onlyShowWarningMoves">Only Warning Moves</a> turned on</td>
+                                    <td>Shows natural human candidate moves for your rating, while Stockfish stays completely quiet unless a tempting move walks into a tactical blunder</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Endgame Precision Ramp</strong></td>
+                                    <td>Plot a Smooth curve on <a target="_blank" href="../../app/?shl=advancedEloDepth">Search Depth</a> (or <a target="_blank" href="../../app/?shl=engineElo">Engine Elo</a>) by <strong>Piece Count</strong> ramping up below <code>12 pieces</code></td>
+                                    <td>Keeps middlegame sparring relaxed and human-paced, then sharpens calculation in pawn and rook endings so you practice real endgame technique</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>You can also pair <a target="_blank" href="../../app/?shl=showFutureMoves">Show Future Moves</a> with <a target="_blank" href="../../app/?shl=futureMovesOnHover">Future Moves on Hover</a> so opponent replies stay hidden until you hover an arrow to check your own line.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../multipv-movetime-depth-benchmark/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">The Hidden Cost of Showing 5 Arrows: MultiPV Benchmarked</span></a>
+                        <a href="../when-stockfish-disagrees-with-chess-books/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">When Stockfish Disagrees With Your Chess Book (120 Lessons Audited)</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="pawn" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

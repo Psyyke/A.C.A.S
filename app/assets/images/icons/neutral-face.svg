@@ -1,0 +1,86 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Base yellow-orange 3D face sphere (top-right key light, matching Fluent Emoji) -->
+    <radialGradient id="nf_sphere" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(23.5 9) rotate(131) scale(29 29)">
+      <stop offset="0" stop-color="#FFF478"/>
+      <stop offset="0.34" stop-color="#FFD452"/>
+      <stop offset="0.68" stop-color="#FFB02E"/>
+      <stop offset="0.92" stop-color="#F7822E"/>
+      <stop offset="1" stop-color="#EC6A49"/>
+    </radialGradient>
+
+    <!-- Warm top-right specular glow -->
+    <radialGradient id="nf_keylight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22 8.5) rotate(135) scale(13 13)">
+      <stop offset="0" stop-color="#FFF9A6" stop-opacity="0.7"/>
+      <stop offset="0.6" stop-color="#FFE46B" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFE46B" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Signature Fluent lower / lower-left magenta-pink bounce rim (not on right cheek) -->
+    <radialGradient id="nf_pinkrim" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(17.6 13.8) rotate(112) scale(16.6 15.8)">
+      <stop offset="0.78" stop-color="#E85893" stop-opacity="0"/>
+      <stop offset="0.93" stop-color="#E85893" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#EE549E" stop-opacity="0.78"/>
+    </radialGradient>
+
+    <!-- Subtle left-edge warm orange depth shading -->
+    <radialGradient id="nf_lshade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(19.5 14.5) rotate(172) scale(17.5 17.5)">
+      <stop offset="0.74" stop-color="#E06824" stop-opacity="0"/>
+      <stop offset="1" stop-color="#E06224" stop-opacity="0.45"/>
+    </radialGradient>
+
+    <!-- Soft drop shadow behind eyes -->
+    <filter id="nf_eye_shadow" x="3.5" y="6" width="25" height="14.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0.9"/>
+    </filter>
+
+    <!-- Subtle sclera gradient (crisp white with soft cool bottom shade) -->
+    <radialGradient id="nf_sclera_l" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(11.3 10.4) rotate(115) scale(7.8)">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.8" stop-color="#FAF7FB"/>
+      <stop offset="1" stop-color="#ECE4EE"/>
+    </radialGradient>
+    <radialGradient id="nf_sclera_r" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22.2 10.4) rotate(115) scale(7.8)">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.8" stop-color="#FAF7FB"/>
+      <stop offset="1" stop-color="#ECE4EE"/>
+    </radialGradient>
+
+    <!-- Deep warm plum-brown pupil gradient -->
+    <linearGradient id="nf_pupil" x1="16" y1="10.0" x2="16" y2="14.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#533840"/>
+      <stop offset="1" stop-color="#3A242F"/>
+    </linearGradient>
+
+    <!-- Horizontal pill mouth gradient (deep plum-purple matching Fluent Emoji) -->
+    <linearGradient id="nf_mouth" x1="16" y1="19.3" x2="16" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5A3A4E"/>
+      <stop offset="0.48" stop-color="#4D2B52"/>
+      <stop offset="1" stop-color="#402148"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 3D Sphere -->
+  <circle cx="16" cy="16" r="14" fill="url(#nf_sphere)"/>
+  <circle cx="16" cy="16" r="14" fill="url(#nf_keylight)"/>
+  <circle cx="16" cy="16" r="14" fill="url(#nf_lshade)"/>
+  <circle cx="16" cy="16" r="14" fill="url(#nf_pinkrim)"/>
+
+  <!-- Soft under-eye shadows -->
+  <g filter="url(#nf_eye_shadow)" opacity="0.38">
+    <circle cx="10.25" cy="13.15" r="4.1" fill="#B8561A"/>
+    <circle cx="21.25" cy="13.15" r="4.1" fill="#B8561A"/>
+  </g>
+
+  <!-- Crisp white sclera circles -->
+  <circle cx="10.55" cy="12.2" r="4.2" fill="url(#nf_sclera_l)"/>
+  <circle cx="21.45" cy="12.2" r="4.2" fill="url(#nf_sclera_r)"/>
+
+  <!-- Dark plum pupils (nearly centered, clean neutral gaze) -->
+  <circle cx="10.75" cy="12.25" r="2.1" fill="url(#nf_pupil)"/>
+  <circle cx="21.25" cy="12.25" r="2.1" fill="url(#nf_pupil)"/>
+
+  <!-- Subtle mouth shadow + horizontal neutral pill mouth -->
+  <rect x="10.0" y="19.85" width="12" height="2.0" rx="1.0" fill="#B85B1C" fill-opacity="0.25"/>
+  <rect x="10.0" y="19.4" width="12" height="2.0" rx="1.0" fill="url(#nf_mouth)"/>
+</svg>

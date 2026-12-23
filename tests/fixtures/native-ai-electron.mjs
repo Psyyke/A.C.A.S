@@ -262,61 +262,6 @@ app.whenReady().then(async () => {
                     finishReason: generated.finishReason, progressChunks: progress, usage: generated.usage, timings
                 }));
             }
-            if(process.env.ACAS_AI_PCF_SMOKE === '1') {
-                const { developmentCases } = await import('../../app/assets/engines/pena-v2/tests/cases.js');
-                const { engineCoachingEvidence, groundedCoachingInput } = await import('../../app/assets/engines/pena-v2/engine-coaching-input.js');
-                const { pcfCoachingInput } = await import('../../app/assets/engines/pena-v2/pcf-input.js');
-                const fixture = developmentCases.find(item => item.id === 'italian-2');
-                const history = fixture.history;
-                const move = 'c2c3';
-                const snapshot = {
-                    schema: 'pena-v2-search/1', fen: fixture.fen, history,
-                    perspective: 'root-side-to-move', budget: { nodes: 128, moves: [] },
-                    engine: { networkSha256: 'a'.repeat(64), precision: 'f32', backend: 'webgpu' },
-                    bestMove: move, lines: [{ pv: [move, 'g8f6', 'd2d4', 'e5d4', 'c3d4', 'c5b6'] }],
-                    candidates: [{ move, visits: 64, policyPrior: 0.5, search: { q: 0.1 } }]
-                };
-                const input = groundedCoachingInput({
-                    fen: fixture.fen, history, playerColor: fixture.playerColor,
-                    question: fixture.question, maxPlies: 6,
-                    engineEvidence: engineCoachingEvidence({ snapshot, maxPlies: 6 })
-                });
-                const pcf = pcfCoachingInput(input, {
-                    playerColor: fixture.playerColor, history, inkling: true, tokenCount: () => 1
-                });
-                const pcfOptions = {
-                    messages: pcf.messages, max_tokens: process.env.ACAS_AI_PCF_MAX_TOKENS ? Number(process.env.ACAS_AI_PCF_MAX_TOKENS) : 256, temperature: 0.6,
-                    reasoning_budget_tokens: 0, reasoning_effort: 'none',
-                    chat_template_kwargs: kwargs, return_progress: true
-                };
-                const pcfInfo = await request({ type: 'ai', action: 'promptInfo', requestId: 'native-pcf-count', options: pcfOptions });
-                console.log(JSON.stringify({ marker: 'NATIVE_AI_PCF_COUNT', tokens: pcfInfo.tokens, context: pcfInfo.context }));
-                assert.ok(pcfInfo.tokens + pcfOptions.max_tokens < 8192, 'Fixture must fit the selected native context.');
-                let pcfTimings, pcfProgress = 0, reasoningChunks = 0, reasoningCharacters = 0, visibleChunks = 0;
-                const pcfStarted = performance.now();
-                const pcfResult = await request({ type: 'ai', action: 'generate', requestId: 'native-pcf', options: pcfOptions }, chunk => {
-                    if(chunk.timings) pcfTimings = chunk.timings;
-                    if(chunk.prompt_progress) pcfProgress++;
-                    const delta = chunk.choices?.[0]?.delta || {};
-                    if(delta.reasoning_content) { reasoningChunks++; reasoningCharacters += delta.reasoning_content.length; }
-                    if(delta.content) visibleChunks++;
-                }, 180000);
-                if(pcfResult.usage) assert.equal(pcfInfo.tokens, pcfResult.usage.prompt_tokens);
-                console.log(JSON.stringify({
-                    marker: pcfResult.text.trim() ? 'NATIVE_AI_PCF_OK' : 'NATIVE_AI_PCF_EMPTY', fixture: fixture.id,
-                    promptTokens: pcfInfo.tokens, context: 8192,
-                    totalMs: Math.round(performance.now() - pcfStarted),
-                    outputCharacters: pcfResult.text.length, finishReason: pcfResult.finishReason,
-                    progressChunks: pcfProgress, usage: pcfResult.usage, timings: pcfTimings,
-                    requestedReasoningBudget: 0, effectiveReasoningBudget: loaded.capabilities.noThinkingBudgetTokens,
-                    reasoningChunks, reasoningCharacters, visibleChunks,
-                    visibleAnswer: pcfResult.text,
-                    latencyOnly: true, searchSource: 'existing-test-style synthetic snapshot'
-                }));
-                assert.ok(pcfResult.text.trim().length, 'Native PCF request produced no visible answer.');
-                if(process.env.ACAS_AI_PCF_MAX_TOKENS)
-                    assert.equal(pcfResult.finishReason, 'stop', 'Native PCF request must return a final reply within its token budget.');
-            }
             await window.webContents.executeJavaScript('window.aiAPI.stop()');
         }
         console.log('NATIVE_AI_ELECTRON_OK');

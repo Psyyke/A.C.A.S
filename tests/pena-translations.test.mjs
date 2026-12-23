@@ -67,7 +67,7 @@ test('Pena settings, book labels and progress messages update in every supported
     await page.goto(`${url}/app/`);
     await page.locator('#acas-loading-screen').waitFor({ state: 'hidden' });
     const root = page.locator('#pena-floaty');
-    await root.locator('[data-pena-text="visualDuration"]').waitFor({ state: 'attached' });
+    await root.locator('[data-pena-text="liveTeaching"]').waitFor({ state: 'attached' });
     assert.equal(await page.locator('#suggestion-mix-source-note').evaluate(element => getComputedStyle(element).textAlign), 'center');
     await page.evaluate(async () => {
         const { setPenaText } = await import('./assets/engines/pena-v2/i18n.js');
@@ -81,9 +81,9 @@ test('Pena settings, book labels and progress messages update in every supported
         const text = code === 'us' ? penaStrings : catalog.translations.pena;
         const mismatches = await root.evaluate((element, expected) => {
             const mismatches = [];
-            for(const key of ['thinking', 'prompt', 'evidence', 'visualDuration', 'voicePause', 'importZonosVoice',
+            for(const key of ['prompt', 'evidence', 'liveTeaching', 'voicePause', 'importZonosVoice',
                 'customZonosHint', 'evidenceLines', 'evidenceReplies', 'evidenceCompare', 'evidenceWhatIf',
-                'evidenceHistory', 'evidenceAmount', 'effort', 'systemPrompt', 'chattiness', 'chattinessHint',
+                'evidenceHistory', 'evidenceAmount', 'systemPrompt', 'chattiness', 'chattinessHint',
                 'chattinessQuiet', 'chattinessNormal', 'chattinessChatty']) {
                 if(element.querySelector(`[data-pena-text="${key}"]`)?.textContent !== expected[key])
                     mismatches.push(key);

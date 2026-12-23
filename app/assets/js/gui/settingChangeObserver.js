@@ -110,6 +110,7 @@ export function runSettingChangeObserver(inputElem, delayMs = 0, wasCalledByUpda
         case 'enableEnemyFeedback': {
             const learningMode = Boolean(learningModeInput?.checked);
             const learningBoard = learningMode && pipBoardInput?.checked;
+            document.dispatchEvent(new CustomEvent('acas-learning-mode-state', { detail: { active: learningMode } }));
 
             if(learningModeInput) {
                 learningModeInput.disabled = false;

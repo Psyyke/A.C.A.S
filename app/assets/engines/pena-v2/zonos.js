@@ -1,4 +1,4 @@
-import { DEFAULT_ZONOS_VOICE, ZONOS_VOICES, isZonosClipVoice, readZonosVoice } from './zonos-voices.js';
+import { DEFAULT_ZONOS_VOICE, ZONOS_VOICES, isBuiltinZonosVoice, isZonosClipVoice, normalizeZonosVoice, readBuiltinZonosVoiceCodes, readZonosVoice } from './zonos-voices.js';
 
 export class ZonosSpeech {
     constructor(onProgress, onFatal) {
@@ -24,7 +24,8 @@ export class ZonosSpeech {
             const request = this.pending.get(data?.id);
             if(!request) return;
             this.pending.delete(data.id);
-            if(data.error) request.reject(Object.assign(new Error(data.error), { gpuUnavailable: data.gpuUnavailable }));
+            if(data.aborted) request.reject(new DOMException(data.error || 'Speech cancelled.', 'AbortError'));
+            else if(data.error) request.reject(Object.assign(new Error(data.error), { gpuUnavailable: data.gpuUnavailable }));
             else request.resolve(data.audio ? { audio: new Float32Array(data.audio), sampleRate: data.sampleRate } : undefined);
         };
         window.addEventListener('message', this.onMessage);
@@ -34,11 +35,21 @@ export class ZonosSpeech {
         return this.request('prepare');
     }
 
-    async speak(text, voiceId = DEFAULT_ZONOS_VOICE) {
-        const custom = voiceId.startsWith('custom-');
-        if(!custom && !ZONOS_VOICES.some(([id]) => id === voiceId)) throw new Error('The selected ZONOS voice is unavailable.');
-        const clip = isZonosClipVoice(voiceId) ? await readZonosVoice(voiceId) : null;
-        return this.request('speak', { text, voiceId, clip });
+    async speak(text, voiceId = DEFAULT_ZONOS_VOICE, options = {}) {
+        const selected = normalizeZonosVoice(voiceId);
+        const custom = selected.startsWith('custom-');
+        if(!custom && !ZONOS_VOICES.some(([id]) => id === selected)) throw new Error('The selected ZONOS voice is unavailable.');
+        const builtin = isBuiltinZonosVoice(selected);
+        const referenceCodes = builtin ? await readBuiltinZonosVoiceCodes() : null;
+        const clip = isZonosClipVoice(selected) ? await readZonosVoice(selected) : null;
+        return this.request('speak', {
+            text,
+            voiceId: selected,
+            clip,
+            ...(referenceCodes ? { referenceCodes } : {}),
+            ...(options?.controls ? { controls: options.controls } : {}),
+            ...(Number.isInteger(options?.seed) ? { seed: options.seed } : {})
+        });
     }
 
     async request(type, payload = {}) {
@@ -59,9 +70,19 @@ export class ZonosSpeech {
         if(!this.frame) throw new DOMException('Speech cancelled.', 'AbortError');
         return new Promise((resolve, reject) => {
             const id = crypto.randomUUID();
-            this.pending.set(id, { resolve, reject });
+            this.pending.set(id, { type, resolve, reject });
             this.frame.contentWindow.postMessage({ type, id, ...payload }, location.origin);
         });
+    }
+
+    cancelPending() {
+        const abortError = new DOMException('Speech cancelled.', 'AbortError');
+        for(const [id, request] of [...this.pending.entries()]) {
+            if(request.type !== 'speak') continue;
+            this.pending.delete(id);
+            try { this.frame?.contentWindow?.postMessage({ type: 'abort', id }, location.origin); } catch {}
+            request.reject(abortError);
+        }
     }
 
     dispose(error = new DOMException('Speech cancelled.', 'AbortError')) {

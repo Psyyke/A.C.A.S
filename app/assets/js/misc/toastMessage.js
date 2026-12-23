@@ -1,5 +1,33 @@
 const activeToasts = new Map();
 
+const TOAST_ICON_BASE = (() => {
+    try {
+        if(document.currentScript?.src) {
+            return new URL('../../images/icons/', document.currentScript.src).href;
+        }
+    } catch {}
+    return 'assets/images/icons/';
+})();
+
+const TOAST_EMOJI_ICONS = {
+    '👍': 'thumbs-up.svg',
+    '🗿': 'moai.svg',
+    '😐': 'neutral-face.svg',
+    '💀': 'skull.svg',
+    '👀': 'eyes.svg',
+    '📚': 'books.svg',
+};
+
+function makeClockSvg(angleDeg = 0) {
+    return `<svg class="app-emoji-icon app-toast-clock" viewBox="0 0 32 32" aria-hidden="true">`
+        + `<circle cx="16" cy="16" r="12.5" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/>`
+        + `<circle cx="16" cy="16" r="10" fill="#ffffff"/>`
+        + `<path d="M16 7.5v1.6M16 22.9v1.6M7.5 16h1.6M22.9 16h1.6" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/>`
+        + `<line x1="16" y1="16" x2="16" y2="9.2" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" transform="rotate(${angleDeg} 16 16)"/>`
+        + `<line x1="16" y1="16" x2="16" y2="11.4" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" transform="rotate(${angleDeg * 0.25} 16 16)"/>`
+        + `<circle cx="16" cy="16" r="1.8" fill="#1e293b"/></svg>`;
+}
+
 const toast = {
     'create': (type, icon, content, duration, note, waitingNote) => {
         const intervalRate = 100;
@@ -62,7 +90,16 @@ const toast = {
         iconElem.classList.add('acas-toast-icon');
         const emojiRegex = /\p{Emoji}/u;
 
-        if(emojiRegex.test(icon)) {
+        if(type === 'instance') {
+            iconElem.innerHTML = makeClockSvg(0);
+        } else if(TOAST_EMOJI_ICONS[icon]) {
+            const img = document.createElement('img');
+            img.className = 'app-emoji-icon';
+            img.src = TOAST_ICON_BASE + TOAST_EMOJI_ICONS[icon];
+            img.alt = '';
+            img.setAttribute('aria-hidden', 'true');
+            iconElem.appendChild(img);
+        } else if(emojiRegex.test(icon)) {
             iconElem.innerText = icon;
         } else {
             iconElem.classList.add(icon);
@@ -117,8 +154,7 @@ const toast = {
         }, intervalRate);
 
         if(type === 'instance') {
-            const spinner = ['🕛','🕐','🕑','🕒','🕓','🕔','🕕','🕖','🕗','🕘','🕙','🕚'];
-            let spinnerIndex = 0;
+            let spinnerStep = 0;
             let elapsed = 0;
             
             loadingSpinnerInterval = setInterval(() => {
@@ -126,8 +162,8 @@ const toast = {
                     clearInterval(loadingSpinnerInterval);
                     return;
                 }
-                iconElem.innerText = spinner[spinnerIndex];
-                spinnerIndex = (spinnerIndex + 1) % spinner.length;
+                spinnerStep = (spinnerStep + 1) % 12;
+                iconElem.innerHTML = makeClockSvg(spinnerStep * 30);
                 elapsed += 200;
 
                 if(elapsed === (200 * 40)) {

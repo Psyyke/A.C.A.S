@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "筛选显示棋子",
         "[data-translation-hint-own-pieces]": "己方棋子",
         "[data-translation-hint-enemy-pieces]": "对方棋子",
-        "[data-translation-hint-full]": "完整走法", "[data-translation-hint-piece]": "仅提示棋子", "[data-translation-hint-destination]": "仅提示目标格",
+        "[data-translation-hint-full]": "完整走法",
+        "[data-translation-hint-piece]": "仅提示棋子",
+        "[data-translation-hint-destination]": "仅提示目标格",
         "[data-translation-warning-moves]": "警告走法",
         "[data-translation-warning-moves-hint]": "选择标记哪些坏棋",
         "[data-translation-hint-filter]": "按移动棋子筛选建议",
@@ -64,7 +66,8 @@
         "#tos-title": "欢迎，朋友！",
         ".tos-description": "欢迎！用户脚本已经安装好了，A.C.A.S 随时可以开始。\n\n不妨四处看看，试试各项功能。想找个下棋帮手，或者只是想玩得开心一点？那就开始吧！",
         "#tos-continue-button": "启动 A.C.A.S",
-        "#tos-agreement-label": "我同意[[terms|服务条款]]和[[privacy|隐私政策]]。", ".tos-link": "我已阅读并同意服务条款。",
+        "#tos-agreement-label": "我同意[[terms|服务条款]]和[[privacy|隐私政策]]。",
+        ".tos-link": "我已阅读并同意服务条款。",
         ".tos-footer-small": "通过使用 A.C.A.S，你确认你已经阅读、理解并同意遵守服务条款。",
         "#thanks-for-using-footer-text": "感谢使用 A.C.A.S，这是一个由独立开发者手工制作的项目。",
         ".no-updates-disclaimer-text": "请勿询问这些的更新",
@@ -115,7 +118,8 @@
         "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "己方棋子",
         "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "敌方棋子",
         "*[data-translation-pieces-text]": "棋子",
-        "*[data-translation-move-display-settings]": "走法建议设置",        "*[data-translation-begging-title]": "谢谢！",
+        "*[data-translation-move-display-settings]": "走法建议设置",
+        "*[data-translation-begging-title]": "谢谢！",
         "*[data-translation-begging-subtitle]": "看起来你喜欢 A.C.A.S :)",
         "*[data-translation-begging-text]": "开发 A.C.A.S 真的挺花时间！希望它帮到了你，也让你玩得更开心。",
         "*[data-translation-begging-text-2]": "你已经使用 A.C.A.S",
@@ -124,8 +128,10 @@
         "*[data-translation-external-engine-2]": "安装 A.C.A.S 服务器",
         "*[data-translation-external-engine-3]": "以使用外部引擎",
         "*[data-translation-stat-ec]": "引擎计算",
+        "*[data-translation-stat-up]": "独特局面",
         "*[data-translation-stat-ci]": "创建的实例",
-        "*[data-translation-stat-am]": "活跃分钟",        ".stable-engine-tag": "稳定",
+        "*[data-translation-stat-am]": "活跃分钟",
+        ".stable-engine-tag": "稳定",
         ".variants-engine-tag": "变体",
         ".realistic-engine-tag": "真实",
         ".unstable-engine-tag": "不稳定",
@@ -155,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "选择此配置要汇总的内容"
     },
     "configTranslations": {
-        "showFutureMoves": ["未来着法","引擎预计的后续着法"],
-        "futureMoveCount": ["未来着法数量"],
-        "futureMovesOnHover": ["仅悬停时","悬停棋子时显示"],
-        "concealAssistanceActive": ["隐藏辅助", "隐藏提示并暂停语音但继续分析"],
-        "mediaKeepAlive": ["后台音频", "悬浮面板关闭时尝试让应用保持运行"],
-        "ghostScreenCapture": ["使用服务器读取屏幕", "让本地服务器查找并读取棋盘，无需浏览器屏幕共享"],
-        "advancedSearchMode": ["搜索模式","选择搜索限制"],
-        "advancedSearchMovetime": ["引擎走棋时间（毫秒）","每步用时"],
-        "pipSharedBoard": ["共享棋盘", "与其他配置共用一个棋盘"],
-        "pipEval": ["显示局面评估", "在浮动面板的所有模式中显示评估条和分数"],
-        "feedbackMoveCounts": ["浮动面板走法统计", "在非学习模式下显示走法评级次数"],
-        "learningPvAnimation": ["最佳变化动画", "在浮动面板中播放最佳变化动画"],
-        "learningPvAnimationStopOnEnemyMove": ["对手走棋后停止", "对手走棋时停止动画"],
-        "learningMode": ["学习模式", "使用此配置的引擎复盘你的上一手棋"],
-        "feedbackInPip": ["浮动面板反馈", "在浮动面板中显示简要反馈"],
-        "feedbackEloEstimate": ["预估 Elo 与准确率", "显示大致等级分和准确率"],
-        "feedbackEmojis": ["反馈表情", "在你的走法旁显示评级表情"],
-        "renderSquareAsDots": ["使用居中圆点", "在格子中央显示小彩点，而不是为整个格子着色"],
-        "hintDetail": ["走法详情", "选择显示哪些信息"],
-        "suggestEnemyPawn": ["兵"], "suggestEnemyKnight": ["马"], "suggestEnemyBishop": ["象"], "suggestEnemyRook": ["车"], "suggestEnemyQueen": ["后"], "suggestEnemyKing": ["王"], "suggestEnemyOtherPieces": ["其他棋子"],
-        "suggestPawn": ["兵"], "suggestKnight": ["马"], "suggestBishop": ["象"], "suggestRook": ["车"], "suggestQueen": ["后"], "suggestKing": ["王"], "suggestOtherPieces": ["其他棋子"],
-        "pipSan": ["SAN走法记谱", "在浮动面板和语音中使用SAN"],
-        "ttsAnnounceEnemyMoves": ["播报对手走法", "听取对手刚走的一步"],
-        "ttsAnnounceEvaluation": ["播报优势变化", "在获得或失去优势时播报"],
-        "ttsTranslateAudio": ["翻译语音", "用所选语言播报走法"],
-        "engineEnabled": ["启用", "引擎是否启用"],
-        "chessEngine": ["国际象棋引擎", "在这里阅读更多"],
-        "chessVariant": ["国际象棋变体", "在这里阅读更多"],
-        "useChess960": ["随机国际象棋 (Chess960)", "让引擎使用 Chess960 国际象棋变体"],
-        "engineElo": ["引擎 ELO", "数值越高，引擎越强"],
-        "moveSuggestionAmount": ["走法建议", "显示多少个箭头"],
-        "maxMovetime": ["最大走棋时间 (毫秒)", "1000 毫秒等于 1 秒"],
-        "arrowOpacity": ["走法箭头不透明度 (1 - 100%)", "改变显示的走法箭头的不透明度"],
-        "autoMove": ["自动走棋", "仅用于 Chess.com 对战机器人时使用"],
-        "autoMoveAfterUser": ["用户之后", "在用户走棋之后开始自动走棋"],
-        "autoMoveLegit": ["拟人模式", "尝试让自动走棋更像真人"],
-        "autoMoveRandom": ["随机模式", "走与最佳走法不同的棋步"],
-        "displayMovesOnExternalSite": ["在外部网站上显示走法", "在国际象棋网站的棋盘上显示箭头 (例如 chess.com 的棋盘)"],
-        "engineNodes": ["搜索节点", "节点越多，引擎分析的局面就越多"],
-        "lc0Weight": ["Lc0 权重", "在这里阅读更多"],
-        "legitModeType": ["拟人模式风格", "选择自动走棋模仿的玩家风格"],
-        "openingBookName": ["开局书", "加载 Polyglot (.bin) 或 (.epd) 开局书"],
-        "bookMoveOpacity": ["开局书走法不透明度 (1 - 100%)", "调整开局书箭头的不透明度"],
-        "bookMoveColorHex": ["开局书走法颜色", "开局书箭头颜色"],
-        "alwaysMyTurn": ["始终轮到我", "强制将回合设为你的回合"],
-        "moveDisplayDelay": ["走法延迟 (毫秒)", "在这段时间后显示走法箭头"],
-        "onlyCalculateOwnTurn": ["只计算自己回合", "仅在自己的回合获得走法建议"],
-        "onlyShowTopMoves": ["只显示最佳走法", "仅显示引擎计算出的最佳走法"],
-        "moveAsFilledSquares": ["使用彩色方格", "将走法箭头转换为彩色方格"],
-        "opponentArrowColorHex": ["对手走法箭头颜色", "对手走法箭头的颜色"],
-        "primaryArrowColorHex": ["主要走法箭头颜色", "最佳走法箭头的颜色"],
-        "reverseSide": ["反向计算", "计算对手的最佳走法"],
-        "mistakeArrowColorHex": ["失误颜色", "较差走法的颜色"],
-        "blunderArrowColorHex": ["大漏着颜色", "极差走法的颜色"],
-        "missArrowColorHex": ["错失颜色", "错失杀棋走法的颜色"],
-        "onlyShowWarningMoves": ["仅显示警告走法", "隐藏所有其他走法"],
-        "markMistakeMoves": ["失误", "标记失误"],
-        "markBlunderMoves": ["大漏着", "标记大漏着"],
-        "markMissMoves": ["错失", "标记错失的杀棋"],
-        "secondaryArrowColorHex": ["次要走法箭头颜色", "其他走法箭头的颜色"],
-        "ttsVoiceEnabled": ["语音提示", "听到最佳走法"],
-        "ttsVoiceSpeed": ["语音速度 (1 - 100)", "数值越大，语音越快"],
-        "themeColorHex": ["主题颜色"],
-        "boardColorHex": ["棋盘颜色"],
-
-        "boardColorHex2": ["棋盘颜色 2"],
-        "chessFont": ["棋盘字体"],
-        "backgroundTextureClass": ["背景纹理"],
-        "enableAdvancedElo": ["启用高级ELO", "启用高级ELO设置"],
-        "advancedElo": ["ELO (1320 - 3190)", "引擎尝试在这个水平上下棋"],
-        "advancedEloDepth": ["搜索深度 (1 - 500)", "引擎将搜索走法多深"],
-        "advancedEloSkill": ["技能水平 (0 - 40)", "设置引擎的技能水平"],
-        "advancedEloThreads": ["线程 (1 - 32)", "设置多线程引擎将使用多少线程"],
-        "advancedEloHash": ["哈希 (1 - 33554432MB)", "引擎哈希表的内存限制"],
-        "advancedEloMaxError": ["最大误差 (0 - 1000)", "(似乎没有引擎支持这个)"],
-        "advancedEloProbability": ["概率 (0 - 1000)", "(似乎没有引擎支持这个)"],
-        "renderOnExternalSite": ["在外部网站上渲染", "在棋类网站的棋盘上渲染（例如 chess.com 的棋盘）"],
-        "renderSquarePlayer": ["己方棋子控制", "用绿色标记己方棋子控制的方格"],
-        "renderSquareEnemy": ["敌方棋子控制", "用红色标记敌方棋子控制的方格"],
-        "renderSquareContested": ["争夺方格", "用橙色标记双方都控制的方格"],
-        "renderSquareSafe": ["无控方格", "用青色标记双方棋子都未控制的方格"],
-        "renderPiecePlayerCapture": ["己方棋子捕获威胁", "在面临捕获危险的己方棋子上显示💧"],
-        "renderPieceEnemyCapture": ["敌方棋子捕获威胁", "在应该攻击的敌方棋子上显示🩸"],
-        "renderPieceLongRange": ["对角线视野","显示远程对角线"],
-        "renderPieceLongRangeStraight": ["直线视野","显示远程纵线和横线"],
-        "renderKnightVision": ["马视野","显示马能看到的格子"],
-        "renderVisionSide": ["视野显示方","显示哪一方的棋子"],
-        "enableEveryPieceEvals": ["显示每个棋子的贡献", "查看每个棋子对局势的贡献程度"],
-        "feedbackEngineDepth": ["搜索深度", "反馈引擎将搜索多深"],
-        "enableEnemyFeedback": ["评估对手", "也对对手的走法提供反馈"],
-        "enableMoveRatings": ["走法评分", "显示引擎对走法的评估"],
-        "feedbackOnExternalSite": ["在外部网站上显示反馈", "在棋类网站的棋盘上显示走法反馈（例如 chess.com 的棋盘）"],
-        "webhookEnabled": ["已启用", "允许此配置文件发送 webhook 消息"],
-        "webhookUrl": ["Discord Webhook URL", "请保密此链接"],
-        "webhookMessageTemplate": ["消息模板", "使用 {variables} 插入棋谱数据"],
-        "webhookIncludeBoard": ["包含棋盘图片", "附加当前棋盘图片"],
-        "webhookIncludeRawUci": ["原始引擎 UCI", "发送原始引擎 UCI 行"],
-        "pip": ["浮动面板", "重要！帮助防止 A.C.A.S 卡住！"],
-        "pipBoard": ["显示棋盘", "不是只显示文本，而是显示整个棋盘"],
-        "pipQuality": ["浮动面板画质","较低的分辨率可能更快。默认：50%。"],
-        "movesOnDemand": ["按需计算走法", "为你选中的棋子计算走法"],
-        "onlySuggestPieces": ["仅建议棋子", "只提示该动哪个棋子，不显示具体走法"],
-        "isUserscriptGhost": ["幽灵脚本","让 A.C.A.S 的绘制内容不出现在棋局页面上"],
-        "ghostScreenOverlay": ["在屏幕上绘制","使用本地服务器在棋局页面外绘制"],
-        "ghostScreenOffsetX": ["X: 偏移 (px)",""],
-        "ghostScreenOffsetY": ["Y: 偏移 (px)",""],
-        "useExternalChessEngine": ["已启用", "是否启用了外部国际象棋引擎"],
-        "instanceRestartTriggerCode": ["重启快捷键", "重启所有实例，可在崩溃时使用"],
-        "concealAssistanceTriggerCode": ["隐藏触发键", "隐藏/显示辅助功能（例如移动箭头）"],
-        "engineEnemyElo": ["对手ELO", "使引擎的棋力计算更加真实人性化"],
-        "concealAssistanceAutoDelayMs": ["自动隐藏（毫秒）", "此时间后自动隐藏辅助功能"]
+        "showFutureMoves": [
+            "未来着法",
+            "引擎预计的后续着法"
+        ],
+        "futureMoveCount": [
+            "未来着法数量"
+        ],
+        "futureMovesOnHover": [
+            "仅悬停时",
+            "悬停棋子时显示"
+        ],
+        "concealAssistanceActive": [
+            "隐藏辅助",
+            "隐藏提示并暂停语音但继续分析"
+        ],
+        "mediaKeepAlive": [
+            "后台音频",
+            "悬浮面板关闭时尝试让应用保持运行"
+        ],
+        "ghostScreenCapture": [
+            "使用服务器读取屏幕",
+            "让本地服务器查找并读取棋盘，无需浏览器屏幕共享"
+        ],
+        "advancedSearchMode": [
+            "搜索模式",
+            "选择搜索限制"
+        ],
+        "advancedSearchMovetime": [
+            "引擎走棋时间（毫秒）",
+            "每步用时"
+        ],
+        "pipSharedBoard": [
+            "共享棋盘",
+            "与其他配置共用一个棋盘"
+        ],
+        "pipEval": [
+            "显示局面评估",
+            "在浮动面板的所有模式中显示评估条和分数"
+        ],
+        "feedbackMoveCounts": [
+            "浮动面板走法统计",
+            "在非学习模式下显示走法评级次数"
+        ],
+        "learningPvAnimation": [
+            "最佳变化动画",
+            "在浮动面板中播放最佳变化动画"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "对手走棋后停止",
+            "对手走棋时停止动画"
+        ],
+        "learningMode": [
+            "学习模式",
+            "使用此配置的引擎复盘你的上一手棋"
+        ],
+        "feedbackInPip": [
+            "浮动面板反馈",
+            "在浮动面板中显示简要反馈"
+        ],
+        "feedbackEloEstimate": [
+            "预估 Elo 与准确率",
+            "显示大致等级分和准确率"
+        ],
+        "feedbackEmojis": [
+            "反馈表情",
+            "在你的走法旁显示评级表情"
+        ],
+        "renderSquareAsDots": [
+            "使用居中圆点",
+            "在格子中央显示小彩点，而不是为整个格子着色"
+        ],
+        "hintDetail": [
+            "走法详情",
+            "选择显示哪些信息"
+        ],
+        "suggestEnemyPawn": [
+            "兵"
+        ],
+        "suggestEnemyKnight": [
+            "马"
+        ],
+        "suggestEnemyBishop": [
+            "象"
+        ],
+        "suggestEnemyRook": [
+            "车"
+        ],
+        "suggestEnemyQueen": [
+            "后"
+        ],
+        "suggestEnemyKing": [
+            "王"
+        ],
+        "suggestEnemyOtherPieces": [
+            "其他棋子"
+        ],
+        "suggestPawn": [
+            "兵"
+        ],
+        "suggestKnight": [
+            "马"
+        ],
+        "suggestBishop": [
+            "象"
+        ],
+        "suggestRook": [
+            "车"
+        ],
+        "suggestQueen": [
+            "后"
+        ],
+        "suggestKing": [
+            "王"
+        ],
+        "suggestOtherPieces": [
+            "其他棋子"
+        ],
+        "pipSan": [
+            "SAN走法记谱",
+            "在浮动面板和语音中使用SAN"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "播报对手走法",
+            "听取对手刚走的一步"
+        ],
+        "ttsAnnounceEvaluation": [
+            "播报优势变化",
+            "在获得或失去优势时播报"
+        ],
+        "ttsTranslateAudio": [
+            "翻译语音",
+            "用所选语言播报走法"
+        ],
+        "engineEnabled": [
+            "启用",
+            "引擎是否启用"
+        ],
+        "chessEngine": [
+            "国际象棋引擎",
+            "在这里阅读更多"
+        ],
+        "chessVariant": [
+            "国际象棋变体",
+            "在这里阅读更多"
+        ],
+        "useChess960": [
+            "随机国际象棋 (Chess960)",
+            "让引擎使用 Chess960 国际象棋变体"
+        ],
+        "engineElo": [
+            "引擎 ELO",
+            "数值越高，引擎越强"
+        ],
+        "moveSuggestionAmount": [
+            "走法建议",
+            "显示多少个箭头"
+        ],
+        "maxMovetime": [
+            "最大走棋时间 (毫秒)",
+            "1000 毫秒等于 1 秒"
+        ],
+        "arrowOpacity": [
+            "走法箭头不透明度 (1 - 100%)",
+            "改变显示的走法箭头的不透明度"
+        ],
+        "autoMove": [
+            "自动走棋",
+            "仅用于 Chess.com 对战机器人时使用"
+        ],
+        "autoMoveAfterUser": [
+            "用户之后",
+            "在用户走棋之后开始自动走棋"
+        ],
+        "autoMoveLegit": [
+            "拟人模式",
+            "尝试让自动走棋更像真人"
+        ],
+        "autoMoveRandom": [
+            "随机模式",
+            "走与最佳走法不同的棋步"
+        ],
+        "displayMovesOnExternalSite": [
+            "在外部网站上显示走法",
+            "在国际象棋网站的棋盘上显示箭头 (例如 chess.com 的棋盘)"
+        ],
+        "engineNodes": [
+            "搜索节点",
+            "节点越多，引擎分析的局面就越多"
+        ],
+        "lc0Weight": [
+            "Lc0 权重",
+            "在这里阅读更多"
+        ],
+        "legitModeType": [
+            "拟人模式风格",
+            "选择自动走棋模仿的玩家风格"
+        ],
+        "openingBookName": [
+            "开局书",
+            "加载 Polyglot (.bin) 或 (.epd) 开局书"
+        ],
+        "bookMoveOpacity": [
+            "开局书走法不透明度 (1 - 100%)",
+            "调整开局书箭头的不透明度"
+        ],
+        "bookMoveColorHex": [
+            "开局书走法颜色",
+            "开局书箭头颜色"
+        ],
+        "alwaysMyTurn": [
+            "始终轮到我",
+            "强制将回合设为你的回合"
+        ],
+        "moveDisplayDelay": [
+            "走法延迟 (毫秒)",
+            "在这段时间后显示走法箭头"
+        ],
+        "onlyCalculateOwnTurn": [
+            "只计算自己回合",
+            "仅在自己的回合获得走法建议"
+        ],
+        "onlyShowTopMoves": [
+            "只显示最佳走法",
+            "仅显示引擎计算出的最佳走法"
+        ],
+        "moveAsFilledSquares": [
+            "使用彩色方格",
+            "将走法箭头转换为彩色方格"
+        ],
+        "opponentArrowColorHex": [
+            "对手走法箭头颜色",
+            "对手走法箭头的颜色"
+        ],
+        "primaryArrowColorHex": [
+            "主要走法箭头颜色",
+            "最佳走法箭头的颜色"
+        ],
+        "reverseSide": [
+            "反向计算",
+            "计算对手的最佳走法"
+        ],
+        "mistakeArrowColorHex": [
+            "失误颜色",
+            "较差走法的颜色"
+        ],
+        "blunderArrowColorHex": [
+            "大漏着颜色",
+            "极差走法的颜色"
+        ],
+        "missArrowColorHex": [
+            "错失颜色",
+            "错失杀棋走法的颜色"
+        ],
+        "onlyShowWarningMoves": [
+            "仅显示警告走法",
+            "隐藏所有其他走法"
+        ],
+        "markMistakeMoves": [
+            "失误",
+            "标记失误"
+        ],
+        "markBlunderMoves": [
+            "大漏着",
+            "标记大漏着"
+        ],
+        "markMissMoves": [
+            "错失",
+            "标记错失的杀棋"
+        ],
+        "secondaryArrowColorHex": [
+            "次要走法箭头颜色",
+            "其他走法箭头的颜色"
+        ],
+        "ttsVoiceEnabled": [
+            "语音提示",
+            "听到最佳走法"
+        ],
+        "ttsVoiceSpeed": [
+            "语音速度 (1 - 100)",
+            "数值越大，语音越快"
+        ],
+        "themeColorHex": [
+            "主题颜色"
+        ],
+        "boardColorHex": [
+            "棋盘颜色"
+        ],
+        "boardColorHex2": [
+            "棋盘颜色 2"
+        ],
+        "chessFont": [
+            "棋盘字体"
+        ],
+        "backgroundTextureClass": [
+            "背景纹理"
+        ],
+        "enableAdvancedElo": [
+            "启用高级ELO",
+            "启用高级ELO设置"
+        ],
+        "advancedElo": [
+            "ELO (1320 - 3190)",
+            "引擎尝试在这个水平上下棋"
+        ],
+        "advancedEloDepth": [
+            "搜索深度 (1 - 500)",
+            "引擎将搜索走法多深"
+        ],
+        "advancedEloSkill": [
+            "技能水平 (0 - 40)",
+            "设置引擎的技能水平"
+        ],
+        "advancedEloThreads": [
+            "线程 (1 - 32)",
+            "设置多线程引擎将使用多少线程"
+        ],
+        "advancedEloHash": [
+            "哈希 (1 - 33554432MB)",
+            "引擎哈希表的内存限制"
+        ],
+        "advancedEloMaxError": [
+            "最大误差 (0 - 1000)",
+            "(似乎没有引擎支持这个)"
+        ],
+        "advancedEloProbability": [
+            "概率 (0 - 1000)",
+            "(似乎没有引擎支持这个)"
+        ],
+        "renderOnExternalSite": [
+            "在外部网站上渲染",
+            "在棋类网站的棋盘上渲染（例如 chess.com 的棋盘）"
+        ],
+        "renderSquarePlayer": [
+            "己方棋子控制",
+            "用绿色标记己方棋子控制的方格"
+        ],
+        "renderSquareEnemy": [
+            "敌方棋子控制",
+            "用红色标记敌方棋子控制的方格"
+        ],
+        "renderSquareContested": [
+            "争夺方格",
+            "用橙色标记双方都控制的方格"
+        ],
+        "renderSquareSafe": [
+            "无控方格",
+            "用青色标记双方棋子都未控制的方格"
+        ],
+        "renderPiecePlayerCapture": [
+            "己方棋子捕获威胁",
+            "在面临捕获危险的己方棋子上显示💧"
+        ],
+        "renderPieceEnemyCapture": [
+            "敌方棋子捕获威胁",
+            "在应该攻击的敌方棋子上显示🩸"
+        ],
+        "renderPieceLongRange": [
+            "对角线视野",
+            "显示远程对角线"
+        ],
+        "renderPieceLongRangeStraight": [
+            "直线视野",
+            "显示远程纵线和横线"
+        ],
+        "renderKnightVision": [
+            "马视野",
+            "显示马能看到的格子"
+        ],
+        "renderVisionSide": [
+            "视野显示方",
+            "显示哪一方的棋子"
+        ],
+        "enableEveryPieceEvals": [
+            "显示每个棋子的贡献",
+            "查看每个棋子对局势的贡献程度"
+        ],
+        "feedbackEngineDepth": [
+            "搜索深度",
+            "反馈引擎将搜索多深"
+        ],
+        "enableEnemyFeedback": [
+            "评估对手",
+            "也对对手的走法提供反馈"
+        ],
+        "enableMoveRatings": [
+            "走法评分",
+            "显示引擎对走法的评估"
+        ],
+        "feedbackOnExternalSite": [
+            "在外部网站上显示反馈",
+            "在棋类网站的棋盘上显示走法反馈（例如 chess.com 的棋盘）"
+        ],
+        "webhookEnabled": [
+            "已启用",
+            "允许此配置文件发送 webhook 消息"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "请保密此链接"
+        ],
+        "webhookMessageTemplate": [
+            "消息模板",
+            "使用 {variables} 插入棋谱数据"
+        ],
+        "webhookIncludeBoard": [
+            "包含棋盘图片",
+            "附加当前棋盘图片"
+        ],
+        "webhookIncludeRawUci": [
+            "原始引擎 UCI",
+            "发送原始引擎 UCI 行"
+        ],
+        "pip": [
+            "浮动面板",
+            "重要！帮助防止 A.C.A.S 卡住！"
+        ],
+        "pipBoard": [
+            "显示棋盘",
+            "不是只显示文本，而是显示整个棋盘"
+        ],
+        "pipQuality": [
+            "浮动面板画质",
+            "较低的分辨率可能更快。默认：50%。"
+        ],
+        "movesOnDemand": [
+            "按需计算走法",
+            "为你选中的棋子计算走法"
+        ],
+        "onlySuggestPieces": [
+            "仅建议棋子",
+            "只提示该动哪个棋子，不显示具体走法"
+        ],
+        "isUserscriptGhost": [
+            "幽灵脚本",
+            "让 A.C.A.S 的绘制内容不出现在棋局页面上"
+        ],
+        "ghostScreenOverlay": [
+            "在屏幕上绘制",
+            "使用本地服务器在棋局页面外绘制"
+        ],
+        "ghostScreenOffsetX": [
+            "X: 偏移 (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: 偏移 (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "已启用",
+            "是否启用了外部国际象棋引擎"
+        ],
+        "instanceRestartTriggerCode": [
+            "重启快捷键",
+            "重启所有实例，可在崩溃时使用"
+        ],
+        "concealAssistanceTriggerCode": [
+            "隐藏触发键",
+            "隐藏/显示辅助功能（例如移动箭头）"
+        ],
+        "engineEnemyElo": [
+            "对手ELO",
+            "使引擎的棋力计算更加真实人性化"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "自动隐藏（毫秒）",
+            "此时间后自动隐藏辅助功能"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -283,7 +646,8 @@
             "captureGesture": "点击屏幕共享来选择棋盘",
             "storageError": "设置未能保存\n请检查浏览器存储后重试"
         },
-        "screenBoard": {            "serverSearching": "本地服务器正在查找棋盘...",
+        "screenBoard": {
+            "serverSearching": "本地服务器正在查找棋盘...",
             "serverReading": "本地服务器正在读取棋盘。",
             "serverUpdate": "请更新本地服务器以读取屏幕。",
             "serverFailed": "本地屏幕读取器：{error}",
@@ -306,6 +670,26 @@
             "screenPermission": "请在 macOS 设置中允许计算服务器录制屏幕。",
             "noDisplays": "无法获取显示器画面。请检查屏幕录制权限。"
         },
+        "localPlay": {
+            "button": "对弈",
+            "name": "与 A.C.A.S 对弈",
+            "title": "使用当前 A.C.A.S 配置进行本地国际象棋对局",
+            "undo": "悔棋",
+            "undoTitle": "撤回上一步",
+            "flip": "翻转",
+            "flipTitle": "交换双方",
+            "newGame": "新局",
+            "newGameTitle": "开始新对局",
+            "close": "关闭",
+            "closeTitle": "关闭对局",
+            "startFailed": "无法启动本地对局。",
+            "checkmateWin": "将杀！你赢了。",
+            "checkmateLoss": "将杀！A.C.A.S 获胜。",
+            "stalemate": "和棋（逼和）",
+            "repetition": "和棋（三次重复）",
+            "insufficientMaterial": "和棋（子力不足）",
+            "draw": "和棋"
+        },
         "serverUpdate": {
             "title": "服务器需要更新",
             "message": "请将本地 A.C.A.S 服务器更新到 {version} 或更新版本，然后重新启动。旧版本可能无法与此应用正常配合使用。",
@@ -322,7 +706,16 @@
             "dismiss": "知道了",
             "saveError": "无法保存此提示，下次可能会再次出现。"
         },
-        "ghostScreen": {"invalidOffset": "请输入 -1000 到 1000 之间的整数像素偏移。", "tagline":"调整你的幽灵体验","inactive":"开启幽灵脚本和本地服务器。","connecting":"正在连接本地服务器...","available":"屏幕覆盖层可用。","unavailable":"屏幕覆盖层不可用。","update":"更新本地服务器并重新连接。","paused":"屏幕覆盖层已暂停。绘制内容过多或服务器繁忙。"},
+        "ghostScreen": {
+            "invalidOffset": "请输入 -1000 到 1000 之间的整数像素偏移。",
+            "tagline": "调整你的幽灵体验",
+            "inactive": "开启幽灵脚本和本地服务器。",
+            "connecting": "正在连接本地服务器...",
+            "available": "屏幕覆盖层可用。",
+            "unavailable": "屏幕覆盖层不可用。",
+            "update": "更新本地服务器并重新连接。",
+            "paused": "屏幕覆盖层已暂停。绘制内容过多或服务器繁忙。"
+        },
         "pena": {
             "chattiness": "自动评论",
             "chattinessHint": "Pena 在走子后发言的频率",
@@ -401,13 +794,13 @@
             "chessLora": "国际象棋 LoRA",
             "loraMode": "LoRA",
             "loraPena": "Pena LoRA",
-            "loraOff": "关闭，使用原版 Inkling",
+            "loraOff": "关闭，使用原版 Qwen",
             "loraCustom": "自定义 LoRA",
-            "loraUnpublished": "尚未发布，暂时使用原版 Inkling",
+            "loraUnpublished": "尚未发布，暂时使用原版 Qwen",
             "loraScale": "LoRA 强度",
             "loraScaleHint": "1 为正常强度，0 为关闭",
             "ownLora": "自定义 LoRA",
-            "ownLoraHint": "适用于 Inkling 2 Mini 的 GGUF LoRA 适配器",
+            "ownLoraHint": "适用于 Qwen3 的 GGUF LoRA 适配器",
             "uploadLora": "上传 LoRA",
             "uploadLoraLabel": "上传自己的 LoRA 适配器",
             "removeLora": "移除已保存的 LoRA",
@@ -428,8 +821,8 @@
             "connectingLocalServer": "正在连接本地服务器...",
             "downloadPena": "下载 Pena",
             "effortNone": "无",
-            "coach": "讲解棋局的国际象棋教练",
-            "settingsSubtitle": "个人导师与神经顾问",
+            "coach": "你的国际象棋教练",
+            "settingsSubtitle": "相当容易出错的神经顾问",
             "closeSettings": "关闭 Pena 设置",
             "model": "模型",
             "savedModel": "已保存的模型",
@@ -456,8 +849,6 @@
             "brief": "简短",
             "fullAdvice": "完整建议",
             "explanationHint": "动态模式提供更多细节，简短模式更精练",
-            "hideMoves": "不直接透露走法",
-            "hideMovesHint": "Pena 会分享思路，仅在你询问时给出走法",
             "onlyAsked": "仅在询问时回答",
             "onlyAskedHint": "Pena 会保持安静，直到你输入或说话",
             "liveTeaching": "棋盘实时教学",
@@ -596,7 +987,71 @@
             "previousMove": "上一着",
             "nextMove": "下一着",
             "closePreview": "关闭预览",
-            "chatUnavailable": "此 Pena 模型包尚不支持聊天。请下载最新的模型包来与 Pena 聊天。"
+            "chatUnavailable": "此 Pena 模型包尚不支持聊天。请下载最新的模型包来与 Pena 聊天。",
+            "minimalMode": "正在运行精简版",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena 模式",
+            "penaModeAuto": "自动 (Qwen3 4B / 极简回退)",
+            "penaModeDesktop": "完整教练 (本地服务器，Qwen3 4B)",
+            "penaModeLite": "浏览器 WebGPU (Qwen3 4B)",
+            "penaModeInstant": "极简 (即时，无需下载)",
+            "penaModeHint": "自动模式会连接本地服务器，否则回退到极简模式",
+            "penaModeHintMobile": "自动以浏览器 WebGPU 或极简模式运行",
+            "conceptDemoBadge": "概念示例 (不影响当前对局)",
+            "conceptDemoExit": "返回对局",
+            "conceptDemoSlide": "第 {current}/{total} 页",
+            "conceptDemoStep": "{title}，第 {current}/{total} 页",
+            "conceptDemoPrev": "上一页",
+            "conceptDemoNext": "下一页",
+            "conceptDemoSlidesLabel": "{title} 演示页",
+            "quickPromptsLabel": "快捷教练问题",
+            "quickGroupMoves": "着法与战术",
+            "quickGroupStrategy": "战略与局面",
+            "quickGroupGame": "评估与复盘",
+            "quickBestMove": "最佳着法",
+            "quickHint": "提示",
+            "quickWhy": "为什么？",
+            "quickThreats": "威胁",
+            "quickMyLastMove": "我上一步",
+            "quickTheirLastMove": "对方上一步",
+            "quickMainPlan": "主要计划",
+            "quickTargets": "目标弱点",
+            "quickWorstPiece": "最差子力",
+            "quickPawnBreak": "兵型突破",
+            "quickTrades": "兑子建议",
+            "quickKingSafety": "王的安全",
+            "quickWhoBetter": "谁占优？",
+            "quickEndgame": "残局计划",
+            "quickExplainSimply": "通俗解释",
+            "quickGameRecap": "对局回顾",
+            "quickMore": "更多",
+            "quickDeeperClue": "进一步提示",
+            "quickShowMove": "显示着法",
+            "quickShowLine": "显示变化",
+            "quickSecondOption": "第二选择",
+            "quickWhatIf": "如果走...",
+            "quickConceptDemos": "概念课程",
+            "whatIfTitle": "测试任意合法着法",
+            "whatIfClose": "关闭",
+            "whatIfEmpty": "该棋子筛选下没有合法着法。",
+            "filterAll": "全部",
+            "filterPawn": "兵",
+            "conceptPickerTitle": "交互式概念小棋盘",
+            "voiceCommandsLabel": "持续监听语音指令",
+            "voiceCommandsTitle": "语音指令（说出按钮名称）",
+            "voiceCommandsUnsupported": "此浏览器不支持语音指令。",
+            "voiceLoadingLocal": "正在加载本地语音模型...",
+            "voiceLoadingLocalProgress": "正在加载本地语音模型... {percent}%",
+            "voiceMicBlocked": "麦克风权限已被阻止。",
+            "voiceMicMissing": "未找到用于语音指令的麦克风。",
+            "voiceNetworkError": "无法连接到浏览器语音服务（请检查网络连接）。",
+            "voiceLocalError": "无法启动本地语音模型。",
+            "filterMovesLabel": "按棋子筛选着法"
         },
         "weightsRuntime": "运行方式",
         "weightsTrain": "使用 DoppelMaia 训练",
@@ -629,9 +1084,51 @@
         "suggestionMixPercentage": "请选择 0 到 100 之间的数字",
         "variantSpeech": {
             "shoot": "然后向{square}射箭",
-            "names": { "pawn": "兵", "lance": "香车", "silver": "银将", "gold": "金将", "cannon": "炮", "horse": "马", "elephant": "象", "advisor": "士", "general": "将", "chariot": "车", "soldier": "兵", "dragonHorse": "龙马", "dragonKing": "龙王", "archbishop": "大主教", "chancellor": "大臣", "amazon": "亚马逊", "hawk": "鹰", "ferz": "菲尔兹", "wazir": "维齐尔", "centaur": "半人马", "commoner": "平民", "banner": "旗", "drunkElephant": "醉象", "crownPrince": "太子", "dragon": "龙", "met": "梅特", "khon": "孔", "aiwok": "艾沃克" },
-            "shogi": { "K": "王将", "R": "飞车", "B": "角行", "N": "桂马", "P": "步兵", "+P": "成步", "+L": "成香", "+N": "成桂", "+S": "成银" },
-            "drop": "将{piece}打入{square}", "promoted": "升变后的{piece}", "promotionOnly": "升变", "unknownPiece": "棋子{symbol}"
+            "names": {
+                "pawn": "兵",
+                "lance": "香车",
+                "silver": "银将",
+                "gold": "金将",
+                "cannon": "炮",
+                "horse": "马",
+                "elephant": "象",
+                "advisor": "士",
+                "general": "将",
+                "chariot": "车",
+                "soldier": "兵",
+                "dragonHorse": "龙马",
+                "dragonKing": "龙王",
+                "archbishop": "大主教",
+                "chancellor": "大臣",
+                "amazon": "亚马逊",
+                "hawk": "鹰",
+                "ferz": "菲尔兹",
+                "wazir": "维齐尔",
+                "centaur": "半人马",
+                "commoner": "平民",
+                "banner": "旗",
+                "drunkElephant": "醉象",
+                "crownPrince": "太子",
+                "dragon": "龙",
+                "met": "梅特",
+                "khon": "孔",
+                "aiwok": "艾沃克"
+            },
+            "shogi": {
+                "K": "王将",
+                "R": "飞车",
+                "B": "角行",
+                "N": "桂马",
+                "P": "步兵",
+                "+P": "成步",
+                "+L": "成香",
+                "+N": "成桂",
+                "+S": "成银"
+            },
+            "drop": "将{piece}打入{square}",
+            "promoted": "升变后的{piece}",
+            "promotionOnly": "升变",
+            "unknownPiece": "棋子{symbol}"
         },
         "personality": {
             "legacyNotice": "旧版偏好设置已近似转换。旧版公式、时钟、颜色和开局覆盖设置不会被还原。",
@@ -647,51 +1144,181 @@
             "colors": "颜色",
             "colorsHint": "主题和棋盘",
             "closeColors": "关闭颜色设置",
-            "customImage": "自定义背景图片", "blur": "图片模糊度", "dim": "图片变暗",
+            "customImage": "自定义背景图片",
+            "blur": "图片模糊度",
+            "dim": "图片变暗",
             "imageHint": "支持 PNG、JPEG、WebP、GIF 或 AVIF，最大 10 MB。仅保存在此浏览器中，不包含在导出的设置中。",
-            "noImage": "未选择图片", "chooseImage": "选择背景图片", "removeImage": "移除图片",
-            "noBook": "未加载开局库", "chooseBook": "选择开局库", "removeBook": "移除开局库",
-            "loadingImage": "正在加载已保存的图片…", "imageUnavailable": "已保存的图片不可用，请重新选择图片。",
-            "invalidImage": "无法读取此图片。", "imageType": "请选择 PNG、JPEG、WebP、GIF 或 AVIF 图片。", "imageSize": "图片大小不能超过 10 MB。",
-            "imageSaveFailed": "无法保存背景图片，存储空间可能不可用或已满。", "imageRemoveFailed": "无法移除已保存的背景图片。",
-            "bookRemoveFailed": "无法移除开局库。", "blurValue": "{value} 像素", "dimValue": "{value}%",
+            "noImage": "未选择图片",
+            "chooseImage": "选择背景图片",
+            "removeImage": "移除图片",
+            "noBook": "未加载开局库",
+            "chooseBook": "选择开局库",
+            "removeBook": "移除开局库",
+            "loadingImage": "正在加载已保存的图片…",
+            "imageUnavailable": "已保存的图片不可用，请重新选择图片。",
+            "invalidImage": "无法读取此图片。",
+            "imageType": "请选择 PNG、JPEG、WebP、GIF 或 AVIF 图片。",
+            "imageSize": "图片大小不能超过 10 MB。",
+            "imageSaveFailed": "无法保存背景图片，存储空间可能不可用或已满。",
+            "imageRemoveFailed": "无法移除已保存的背景图片。",
+            "bookRemoveFailed": "无法移除开局库。",
+            "blurValue": "{value} 像素",
+            "dimValue": "{value}%",
             "textures": {
-                "eclipse": "日食", "pulsar": "脉冲星", "supernova": "超新星",
+                "eclipse": "日食",
+                "pulsar": "脉冲星",
+                "supernova": "超新星",
                 "black-hole": "黑洞",
-                "none": "无", "chess": "棋盘", "paper": "纸张", "tartan": "格子呢", "boxes": "方格", "dotted": "圆点", "striped": "条纹", "circles": "圆环",
-                "isometric": "等距方块", "abstract": "抽象", "watercolor": "水彩", "pastel-watercolor": "柔彩水彩", "frosted-glass": "磨砂玻璃", "liquid-glass": "液态玻璃", "theme-glass": "主题色玻璃",
-                "rainbow": "彩虹", "linen": "亚麻", "woven": "编织", "chevron": "人字纹", "diamonds": "菱形", "blueprint": "蓝图", "waves": "波浪", "aurora": "极光", "topographic": "等高线", "starfield": "星空",
-                "nebula": "星云", "deep-space": "深空", "hologram": "全息", "orbital": "轨道", "synthwave": "合成波", "cyberpunk": "赛博朋克", "custom-image": "自定义图片"
+                "none": "无",
+                "chess": "棋盘",
+                "paper": "纸张",
+                "tartan": "格子呢",
+                "boxes": "方格",
+                "dotted": "圆点",
+                "striped": "条纹",
+                "circles": "圆环",
+                "isometric": "等距方块",
+                "abstract": "抽象",
+                "watercolor": "水彩",
+                "pastel-watercolor": "柔彩水彩",
+                "frosted-glass": "磨砂玻璃",
+                "liquid-glass": "液态玻璃",
+                "theme-glass": "主题色玻璃",
+                "rainbow": "彩虹",
+                "linen": "亚麻",
+                "woven": "编织",
+                "chevron": "人字纹",
+                "diamonds": "菱形",
+                "blueprint": "蓝图",
+                "waves": "波浪",
+                "aurora": "极光",
+                "topographic": "等高线",
+                "starfield": "星空",
+                "nebula": "星云",
+                "deep-space": "深空",
+                "hologram": "全息",
+                "orbital": "轨道",
+                "synthwave": "合成波",
+                "cyberpunk": "赛博朋克",
+                "custom-image": "自定义图片"
             }
         },
         "settingsNavbarGlobalSubtitle": "设置对所有实例生效",
         "settingsNavbarInstanceSubtitle": "设置仅对实例“{instanceID}”生效",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3 的评级仅为近似值。如需可靠分析，请使用 Stockfish。",
-            "winningMessages": ["这也太轻松了", "哥们，偶尔输一把呗", "真给我看服了。", "你是卡尔森吗？", "哥们，收着点。", "全靠我--啊不，你。", "喝口水吧", "芜湖起飞！！！！！"],
-            "losingMessages": ["这下寄了？", "呃……", "你还能下得更好。", "下把，冲。", "啊啊啊啊啊？？", "你刚下得挺好的", "没事的", "卡尔森也会犯错嘛"],
+            "winningMessages": [
+                "这也太轻松了",
+                "哥们，偶尔输一把呗",
+                "真给我看服了。",
+                "你是卡尔森吗？",
+                "哥们，收着点。",
+                "全靠我--啊不，你。",
+                "喝口水吧",
+                "芜湖起飞！！！！！"
+            ],
+            "losingMessages": [
+                "这下寄了？",
+                "呃……",
+                "你还能下得更好。",
+                "下把，冲。",
+                "啊啊啊啊啊？？",
+                "你刚下得挺好的",
+                "没事的",
+                "卡尔森也会犯错嘛"
+            ],
             "drawMessage": "平局，好棋",
-            "bookSummary": "是棋谱走法", "bookSpeech": "棋谱",
-            "summaryLabels": ["表现中性", "不够精确", "是失误", "是严重失误", "是灾难性走法", "是好棋", "非常优秀", "是最佳走法", "是弱棋"],
-            "speechLabels": ["中性", "不精确", "失误", "严重失误", "灾难性", "好", "优秀", "最佳", "弱"], "forcedSpeech": "被迫",
-            "forcedSummary": "是被迫走法", "beatsEngine": "优于引擎", "learningWaiting": "走一步棋以查看反馈",
-            "learningUnavailable": "{move}：正在等待评估", "recorded": "已记录的评估可能具有不同的搜索深度。",
-            "eloEstimate": "预估 Elo", "accuracy": "准确率",
-            "yours": "你的走法", "opponent": "对手", "played": "实战走法",
-            "labels": ["中性", "不精确", "失误", "严重失误", "灾难性", "好棋", "优秀", "最佳走法", "弱棋"],
-            "forced": "唯一合法走法", "provisional": "暂定", "eval": "评估", "best": "最佳", "loss": "评估损失",
-            "depth": "深度", "engine": "引擎", "bestLine": "最佳续着", "playedLine": "实战续着", "critical": "关键走法。",
-            "waiting": "等待记录的走法。", "mismatch": "走法记录不匹配或变体不受支持。",
-            "analyzing": "正在分析{move}…", "unavailable": "评估不可用。"
+            "bookSummary": "是棋谱走法",
+            "bookSpeech": "棋谱",
+            "summaryLabels": [
+                "表现中性",
+                "不够精确",
+                "是失误",
+                "是严重失误",
+                "是灾难性走法",
+                "是好棋",
+                "非常优秀",
+                "是最佳走法",
+                "是弱棋"
+            ],
+            "speechLabels": [
+                "中性",
+                "不精确",
+                "失误",
+                "严重失误",
+                "灾难性",
+                "好",
+                "优秀",
+                "最佳",
+                "弱"
+            ],
+            "forcedSpeech": "被迫",
+            "forcedSummary": "是被迫走法",
+            "beatsEngine": "优于引擎",
+            "learningWaiting": "走一步棋以查看反馈",
+            "learningUnavailable": "{move}：正在等待评估",
+            "recorded": "已记录的评估可能具有不同的搜索深度。",
+            "eloEstimate": "预估 Elo",
+            "accuracy": "准确率",
+            "yours": "你的走法",
+            "opponent": "对手",
+            "played": "实战走法",
+            "labels": [
+                "中性",
+                "不精确",
+                "失误",
+                "严重失误",
+                "灾难性",
+                "好棋",
+                "优秀",
+                "最佳走法",
+                "弱棋"
+            ],
+            "forced": "唯一合法走法",
+            "provisional": "暂定",
+            "eval": "评估",
+            "best": "最佳",
+            "loss": "评估损失",
+            "depth": "深度",
+            "engine": "引擎",
+            "bestLine": "最佳续着",
+            "playedLine": "实战续着",
+            "critical": "关键走法。",
+            "waiting": "等待记录的走法。",
+            "mismatch": "走法记录不匹配或变体不受支持。",
+            "analyzing": "正在分析{move}…",
+            "unavailable": "评估不可用。"
         },
         "moveSpeech": {
-            "hintPiece": "移动{square}上的棋子", "hintDestination": "移动到{square}", "hintsFiltered": "建议已过滤",
+            "hintPiece": "移动{square}上的棋子",
+            "hintDestination": "移动到{square}",
+            "hintsFiltered": "建议已过滤",
             "opponent": "对手：{move}",
-            "advantage": ["你处于严重劣势", "你处于劣势", "你稍处劣势", "局面均势", "你稍有优势", "你处于优势", "你处于明显优势"],
-            "lang": "zh-CN", "pieces": { "K": "王", "Q": "后", "R": "车", "B": "象", "N": "马" },
-            "move": "{piece}到{square}", "capture": "{piece}吃{square}", "origin": "来自{square}的{piece}",
-            "promotion": "升变为{piece}", "castleKingside": "王翼易位", "castleQueenside": "后翼易位",
-            "check": "将军", "checkmate": "将死"
+            "advantage": [
+                "你处于严重劣势",
+                "你处于劣势",
+                "你稍处劣势",
+                "局面均势",
+                "你稍有优势",
+                "你处于优势",
+                "你处于明显优势"
+            ],
+            "lang": "zh-CN",
+            "pieces": {
+                "K": "王",
+                "Q": "后",
+                "R": "车",
+                "B": "象",
+                "N": "马"
+            },
+            "move": "{piece}到{square}",
+            "capture": "{piece}吃{square}",
+            "origin": "来自{square}的{piece}",
+            "promotion": "升变为{piece}",
+            "castleKingside": "王翼易位",
+            "castleQueenside": "后翼易位",
+            "check": "将军",
+            "checkmate": "将死"
         },
         "dynamicSettings": {
             "opponentMoveTime": "对手走棋用时（毫秒）",
@@ -707,8 +1334,66 @@
             "addValuePointHint": "向所选曲线添加点",
             "textStepHint": "文本在每个点处切换。选择已保存的选项，或输入自定义文本并点击“使用文本”；文本标签不进行插值。",
             "invalidEngineText": "此引擎选项不能包含尖括号或控制字符，也不能是保留字“value”。",
-            "title": "动态设置", "subtitle": "随对局变化调整设置", "addLine": "＋ 曲线", "removeLine": "移除曲线", "addPoint": "＋ 点", "deletePoint": "删除点", "curve": "曲线", "selectLine": "选择曲线", "step": "阶梯", "linear": "线性", "smooth": "平滑", "pieceCount": "棋子数量", "moveNumber": "回合数", "evaluation": "评估（你的优势，cp）", "close": "关闭编辑器", "variable": "图表变量", "chooseSetting": "选择要编辑的设置", "zoomIn": "放大", "zoomOut": "缩小", "fit": "适应图表", "coordinates": "所选点坐标", "pointX": "点的 X 值", "pointY": "点的 Y 值",
-            "evaluationHint": "负值表示劣势，零表示均势，正值表示优势。使用最近完成的主要评估。", "fitHint": "调整两个坐标轴并在曲线周围留出空间", "graphHint": "拖动点以移动，拖动空白处以平移，捏合或滚动以缩放。方向键移动点，Shift 移动十步，Delete 删除点。", "exitFullscreen": "退出全屏", "fullscreen": "全屏图表", "instance": "实例", "equal": "均势（0 cp）", "visibility": "显示并应用曲线，或隐藏并禁用", "enableLine": "启用并显示 {profile} 的 {setting}", "selectedLine": "已选：{setting}，{profile}", "chooseLine": "选择 {setting}，{profile}", "currentValue": "{setting} 的当前值", "otherVariable": "{variable} 没有曲线。现有曲线使用：", "noLines": "尚无曲线。选择设置，再点击 ＋ 曲线。", "existingCurve": "每个设置和配置文件只能有一条曲线。当前变量：{variable}。请编辑或删除现有曲线。", "addForProfile": "为 {profile} 添加 {setting}", "enableFirst": "先在图例中启用曲线", "addPointHint": "添加整数坐标点", "stepLocked": "此设置固定使用阶梯曲线。", "editing": "正在编辑 {profile} 的 {setting}。", "removeFromProfile": "移除 {profile} 的 {setting}", "point": "点 {number}", "selectPoint": "选择点以编辑坐标。", "profileLines": "{setting} 的配置文件曲线", "saveError": "无法保存图表。请检查用户脚本连接。", "variableLink": "打开 {variable} 的现有曲线", "removeConfirm": "移除配置文件“{profile}”的 {setting} 曲线？\n\n所有点将被删除，并恢复已保存的默认值。", "none": "无", "savedDefault": "已保存的默认值", "unavailable": "{value}（不可用）", "override": "动态覆盖生效：{value}（{variable}：{position}）。", "waiting": "曲线已启用 · 等待 {variable}。", "defaultActive": "曲线已启用 · 使用已保存的默认值。", "disabled": "动态曲线已禁用。", "noCurve": "未启用动态曲线。", "description": "已保存值：{value}。没有曲线生效时使用此可编辑值。打开动态设置以编辑曲线。", "openSetting": "打开 {setting} 的动态设置"
+            "title": "动态设置",
+            "subtitle": "随对局变化调整设置",
+            "addLine": "＋ 曲线",
+            "removeLine": "移除曲线",
+            "addPoint": "＋ 点",
+            "deletePoint": "删除点",
+            "curve": "曲线",
+            "selectLine": "选择曲线",
+            "step": "阶梯",
+            "linear": "线性",
+            "smooth": "平滑",
+            "pieceCount": "棋子数量",
+            "moveNumber": "回合数",
+            "evaluation": "评估（你的优势，cp）",
+            "close": "关闭编辑器",
+            "variable": "图表变量",
+            "chooseSetting": "选择要编辑的设置",
+            "zoomIn": "放大",
+            "zoomOut": "缩小",
+            "fit": "适应图表",
+            "coordinates": "所选点坐标",
+            "pointX": "点的 X 值",
+            "pointY": "点的 Y 值",
+            "evaluationHint": "负值表示劣势，零表示均势，正值表示优势。使用最近完成的主要评估。",
+            "fitHint": "调整两个坐标轴并在曲线周围留出空间",
+            "graphHint": "拖动点以移动，拖动空白处以平移，捏合或滚动以缩放。方向键移动点，Shift 移动十步，Delete 删除点。",
+            "exitFullscreen": "退出全屏",
+            "fullscreen": "全屏图表",
+            "instance": "实例",
+            "equal": "均势（0 cp）",
+            "visibility": "显示并应用曲线，或隐藏并禁用",
+            "enableLine": "启用并显示 {profile} 的 {setting}",
+            "selectedLine": "已选：{setting}，{profile}",
+            "chooseLine": "选择 {setting}，{profile}",
+            "currentValue": "{setting} 的当前值",
+            "otherVariable": "{variable} 没有曲线。现有曲线使用：",
+            "noLines": "尚无曲线。选择设置，再点击 ＋ 曲线。",
+            "existingCurve": "每个设置和配置文件只能有一条曲线。当前变量：{variable}。请编辑或删除现有曲线。",
+            "addForProfile": "为 {profile} 添加 {setting}",
+            "enableFirst": "先在图例中启用曲线",
+            "addPointHint": "添加整数坐标点",
+            "stepLocked": "此设置固定使用阶梯曲线。",
+            "editing": "正在编辑 {profile} 的 {setting}。",
+            "removeFromProfile": "移除 {profile} 的 {setting}",
+            "point": "点 {number}",
+            "selectPoint": "选择点以编辑坐标。",
+            "profileLines": "{setting} 的配置文件曲线",
+            "saveError": "无法保存图表。请检查用户脚本连接。",
+            "variableLink": "打开 {variable} 的现有曲线",
+            "removeConfirm": "移除配置文件“{profile}”的 {setting} 曲线？\n\n所有点将被删除，并恢复已保存的默认值。",
+            "none": "无",
+            "savedDefault": "已保存的默认值",
+            "unavailable": "{value}（不可用）",
+            "override": "动态覆盖生效：{value}（{variable}：{position}）。",
+            "waiting": "曲线已启用 · 等待 {variable}。",
+            "defaultActive": "曲线已启用 · 使用已保存的默认值。",
+            "disabled": "动态曲线已禁用。",
+            "noCurve": "未启用动态曲线。",
+            "description": "已保存值：{value}。没有曲线生效时使用此可编辑值。打开动态设置以编辑曲线。",
+            "openSetting": "打开 {setting} 的动态设置"
         },
         "activityLog": {
             "showMilliseconds": "仅显示秒和毫秒",
@@ -719,10 +1404,36 @@
             "copyFailed": "复制失败：{error}",
             "enableLogging": "活动日志记录已关闭 - 点击启用",
             "disableLogging": "活动日志记录已开启 - 点击关闭",
-            "profile": "配置文件", "engine": "引擎", "site": "网站", "externalEngine": "外部引擎",
-            "search": "搜索", "searchPlaceholder": "搜索日志条目…", "discordMessagePlaceholder": "在此输入要发送到 Discord 的消息…",
-            "title": "活动日志", "subtitle": "引擎消息、动态更改、警告与错误", "show": "显示", "clear": "清空日志", "filter": "按类型筛选", "all": "全部活动", "close": "关闭日志", "instance": "实例", "empty": "暂无日志。", "status": "显示 {shown} 条 · 共 {total} 条",
-            "types": { "engine-input": "引擎输入", "engine-output": "引擎输出", "dynamic-change": "动态更改", "setting-change": "设置更改", "engine": "引擎生命周期", "instance": "实例生命周期", "game": "对局事件", "site": "网站消息", "warning": "警告", "error": "错误", "app": "应用事件" }
+            "profile": "配置文件",
+            "engine": "引擎",
+            "site": "网站",
+            "externalEngine": "外部引擎",
+            "search": "搜索",
+            "searchPlaceholder": "搜索日志条目…",
+            "discordMessagePlaceholder": "在此输入要发送到 Discord 的消息…",
+            "title": "活动日志",
+            "subtitle": "引擎消息、动态更改、警告与错误",
+            "show": "显示",
+            "clear": "清空日志",
+            "filter": "按类型筛选",
+            "all": "全部活动",
+            "close": "关闭日志",
+            "instance": "实例",
+            "empty": "暂无日志。",
+            "status": "显示 {shown} 条 · 共 {total} 条",
+            "types": {
+                "engine-input": "引擎输入",
+                "engine-output": "引擎输出",
+                "dynamic-change": "动态更改",
+                "setting-change": "设置更改",
+                "engine": "引擎生命周期",
+                "instance": "实例生命周期",
+                "game": "对局事件",
+                "site": "网站消息",
+                "warning": "警告",
+                "error": "错误",
+                "app": "应用事件"
+            }
         },
         "profileRemovalWarning": "您确定要删除这个配置文件吗？\n\n此操作无法恢复。",
         "settingsResetWarning": "您确定要重置设置吗？\n\n危险：此操作不可恢复，并且会重置您的所有配置！",
@@ -778,5 +1489,7 @@
         "desInputSubtitle": "动态添加的设置",
         "engineTextFileHint": "粘贴内容，不要填路径。留空使用默认值。修改后重启引擎。"
     },
-    "contributors": ["人工智能"]
+    "contributors": [
+        "人工智能"
+    ]
 }

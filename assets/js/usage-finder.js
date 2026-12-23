@@ -62,7 +62,18 @@
         black: ["reverse", "side"],
         learn: ["learning", "feedback"],
         mistake: ["feedback", "ratings"],
-        blunder: ["feedback", "ratings"]
+        blunder: ["feedback", "ratings"],
+        pena: ["coach", "ai", "voice", "tts"],
+        coach: ["pena", "learning"],
+        maia: ["human", "doppelmaia", "engine"],
+        screen: ["screenshare", "capture", "vision"],
+        capture: ["screenshare", "vision"],
+        tampermonkey: ["userscript", "install"],
+        userscript: ["tampermonkey", "install"],
+        pgn: ["export", "booksmith", "doppelmaia", "opening"],
+        onnx: ["leela", "lc0", "weights"],
+        curve: ["dynamic", "timing"],
+        curves: ["dynamic", "timing"]
     };
 
     const slug = text => text
@@ -177,11 +188,66 @@
         });
 
     entries.forEach(entry => {
+        entry.isLocal = true;
         entry.titleLower = entry.title.toLowerCase();
         entry.parentLower = entry.parent.toLowerCase();
         entry.bodyLower = entry.body.toLowerCase();
         entry.titleWords = entry.titleLower.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     });
+
+    // Optional compact site-wide search index (loaded lazily on first open/input).
+    const indexUrl = finder.dataset.searchIndex || "";
+    const siteRoot = finder.dataset.siteRoot || "";
+    const currentPage = (finder.dataset.currentPage || "").replace(/^\/+/, "");
+    const searchScope = finder.dataset.searchScope || "page";
+    let remoteEntries = [];
+    let indexPromise = null;
+
+    const categoryIconClass = category => {
+        if (category === "Blog") return "bi-chat-right";
+        if (category === "Tools") return "bi-gear";
+        if (category === "Help") return "bi-lightbulb";
+        if (category === "Install") return "bi-download";
+        return "bi-clipboard";
+    };
+
+    const ensureSiteIndex = () => {
+        if (!indexUrl || indexPromise) return indexPromise;
+        indexPromise = fetch(indexUrl)
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => {
+                if (!data || !Array.isArray(data.p) || !Array.isArray(data.e)) return;
+                const pages = data.p;
+                remoteEntries = data.e
+                    .map(([pageIdx, id, title, body]) => {
+                        const page = pages[pageIdx];
+                        if (!page) return null;
+                        const [pagePath, pageLabel, category] = page;
+                        if (currentPage !== "" && pagePath === currentPage) return null;
+                        if (currentPage === "" && pagePath === "" && location.pathname.endsWith("/")) return null;
+                        const parentLabel = category === "Blog" ? "Blog" : pageLabel;
+                        const titleLower = title.toLowerCase();
+                        return {
+                            isLocal: false,
+                            pagePath,
+                            pageLabel,
+                            category,
+                            id: id || "",
+                            title,
+                            parent: parentLabel,
+                            body: body || "",
+                            titleLower,
+                            parentLower: `${parentLabel} ${category}`.toLowerCase(),
+                            bodyLower: (body || "").toLowerCase(),
+                            titleWords: titleLower.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+                        };
+                    })
+                    .filter(Boolean);
+                if (input.value.trim()) search();
+            })
+            .catch(() => {});
+        return indexPromise;
+    };
 
     const iconOf = heading => (heading.textContent.match(/^\p{Extended_Pictographic}\uFE0F?/u) || ["#"])[0];
 
@@ -293,30 +359,46 @@
             return;
         }
 
-        const ranked = entries
+        const query = terms.join(" ");
+        const pool = remoteEntries.length ? [...entries, ...remoteEntries] : entries;
+        const ranked = pool
             .map(entry => {
                 const scores = terms.map(term => scoreTerm(entry, term));
                 const matched = scores.filter(s => s > 0).length;
                 // Every word has to land somewhere, except one stray word in longer queries.
                 const needed = terms.length > 3 ? terms.length - 1 : terms.length;
-                return { entry, matched, needed, score: scores.reduce((a, b) => a + b, 0) };
+                let total = scores.reduce((a, b) => a + b, 0);
+                if (entry.titleLower === query) total += 4;
+                else if (terms.length > 1 && entry.titleLower.includes(query)) total += 2;
+                if (entry.isLocal && searchScope !== "site") total += 1.5;
+                else if (!entry.isLocal && entry.category === "Usage") total += 0.6;
+                return { entry, matched, needed, score: total };
             })
             .filter(r => r.matched >= r.needed)
             .sort((a, b) => b.score - a.score)
-            .slice(0, 8);
+            .slice(0, remoteEntries.length ? 10 : 8);
 
         if (empty) empty.hidden = ranked.length > 0;
 
         ranked.forEach(({ entry }) => {
             const link = document.createElement("a");
-            link.href = `#${entry.heading.id}`;
+            link.href = entry.isLocal
+                ? `#${entry.heading.id}`
+                : `${siteRoot}${entry.pagePath}${entry.id ? `#${entry.id}` : ""}`;
             link.className = "usage-finder-result";
 
             const top = document.createElement("div");
             top.className = "usage-finder-result-top";
             const icon = document.createElement("span");
             icon.className = "usage-finder-icon";
-            icon.textContent = iconOf(entry.heading);
+            if (entry.isLocal) {
+                icon.textContent = iconOf(entry.heading);
+            } else {
+                const bi = document.createElement("i");
+                bi.className = `bi ${categoryIconClass(entry.category)}`;
+                bi.setAttribute("aria-hidden", "true");
+                icon.append(bi);
+            }
             const title = document.createElement("span");
             title.className = "usage-finder-result-title";
             highlight(title, entry.title, terms);
@@ -334,15 +416,21 @@
             highlight(snippet, snippetFor(entry, terms), terms);
 
             link.append(top, snippet);
-            link.addEventListener("click", e => {
-                e.preventDefault();
-                goTo(entry.heading, terms.flatMap(t => [t, ...(synonyms[t] || [])]));
-            });
+            if (entry.isLocal) {
+                link.addEventListener("click", e => {
+                    e.preventDefault();
+                    goTo(entry.heading, terms.flatMap(t => [t, ...(synonyms[t] || [])]));
+                });
+            }
             results.append(link);
         });
     };
 
-    input.addEventListener("input", search);
+    input.addEventListener("focus", ensureSiteIndex);
+    input.addEventListener("input", () => {
+        ensureSiteIndex();
+        search();
+    });
     input.addEventListener("keydown", e => {
         if (e.key === "Enter") {
             results.querySelector("a")?.click();
@@ -375,7 +463,10 @@
     const setOpen = open => {
         finder.classList.toggle("is-open", open);
         toggle.setAttribute("aria-expanded", String(open));
-        if (open) input.focus();
+        if (open) {
+            ensureSiteIndex();
+            input.focus();
+        }
     };
     const footer = document.querySelector("main > footer");
     if (footer) {

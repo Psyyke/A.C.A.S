@@ -1,19 +1,21 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <script src="../../assets/js/domain-redirect.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personalize Maia Chess / A.C.A.S</title>
-    <meta name="description" content="Personalize Maia from your games or choose a chess personality in your browser with DoppelMaia.">
+    <title>DoppelMaia: Personalize Maia 3 / A.C.A.S</title>
+    <meta name="description" content="Fine-tune Maia 3 on your own chess games or build a custom playstyle locally in your browser with WebGPU.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-doppelmaia-hero.jpg">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-doppelmaia-hero.jpg">
     <link rel="canonical" href="https://acaschess.com/tools/doppelmaia/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="DoppelMaia | Personalize Maia Chess Weights">
-    <meta property="og:description" content="Personalize Maia from your games or choose a chess personality, right in your browser.">
+    <meta property="og:title" content="DoppelMaia: Personalize Maia 3 / A.C.A.S">
+    <meta property="og:description" content="Fine-tune Maia 3 on your own chess games or build a custom playstyle locally in your browser with WebGPU.">
     <meta property="og:url" content="https://acaschess.com/tools/doppelmaia/">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="DoppelMaia | Personalize Maia Chess Weights">
-    <meta name="twitter:description" content="Personalize Maia from your games or choose a chess personality in your browser.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DoppelMaia: Personalize Maia 3 / A.C.A.S">
+    <meta name="twitter:description" content="Fine-tune Maia 3 on your own chess games or build a custom playstyle locally in your browser with WebGPU.">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DoppelMaia","url":"https://acaschess.com/tools/doppelmaia/","description":"Personalize Maia from a player's games or a chosen set of chess move preferences in the browser.","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
     <link rel="stylesheet" href="../../assets/css/home.css">
     <link rel="stylesheet" href="../../assets/css/acas-toast.css">
@@ -21,6 +23,9 @@
     <link rel="stylesheet" href="personalized-maia.css">
     <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css">
     <link rel="icon" href="../../favicon.ico">
+    <script defer type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
 </head>
 <body data-toast-theme="light">
     <main>
@@ -35,13 +40,18 @@
                 <a href="../../contributing/" class="fancy-btn" aria-label="Contribute"><i class="bi bi-heart"></i></a>
                 <a href="https://github.com/Psyyke/A.C.A.S" class="fancy-btn" aria-label="View source on GitHub"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
             <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
             <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
-            <a href="../"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../blog/"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../" aria-current="page"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
             <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/Psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
         </div></div></nav>
         <div class="content">
             <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
@@ -97,7 +107,7 @@
                         <div id="elo-filter">
                             <div class="maia-fields">
                                 <label class="tool-field">Target Elo <input id="filter-elo" type="number" min="1" max="4000" step="1" value="1500" disabled></label>
-                                <label class="tool-field">Elo range ± <input id="filter-elo-range" type="number" min="0" max="4000" step="1" value="100" disabled></label>
+                                <label class="tool-field">Elo range Â± <input id="filter-elo-range" type="number" min="0" max="4000" step="1" value="100" disabled></label>
                             </div>
                             <p role="status"><span id="elo-warning">Import games to see their rating range.</span><span id="elo-filter-status"></span></p>
                         </div>
@@ -224,8 +234,8 @@
                     </div>
                     <div id="training-charts" hidden>
                         <div class="maia-chart-grid">
-                            <figure><figcaption id="loss-caption">Move prediction loss <small>Lower is better</small></figcaption><svg id="loss-chart" viewBox="0 0 440 250" role="img" aria-label="Training and validation cross entropy by epoch"></svg></figure>
-                            <figure><figcaption id="accuracy-caption">Move match rate <small>Higher is better</small></figcaption><svg id="accuracy-chart" viewBox="0 0 440 250" role="img" aria-label="Training and validation move accuracy by epoch"></svg></figure>
+                            <figure><figcaption id="loss-caption">Move prediction loss <small>Lower is better</small></figcaption><svg id="loss-chart" viewBox="0 0 460 185" role="img" aria-label="Training and validation cross entropy by epoch"></svg></figure>
+                            <figure><figcaption id="accuracy-caption">Move match rate <small>Higher is better</small></figcaption><svg id="accuracy-chart" viewBox="0 0 460 185" role="img" aria-label="Training and validation move accuracy by epoch"></svg></figure>
                         </div>
                         <p class="maia-legend" id="learning-legend"><span>Training games</span><span>Validation games</span></p>
                     </div>
@@ -245,19 +255,19 @@
                 </section>
                 <section class="elo-guide">
                     <h2>What to expect</h2>
-                    <p id="imitation-expectations">This learns habits, not a whole person. Our strongest checked models matched about 62% of moves on new boards, compared with about 54% for original Maia 3 on the same boards. They matched 84% on familiar opening boards, 67% in new sparse endings and 61% in middlegames. These measure move prediction. Your results will vary.</p>
-                    <h3>What does better move matching mean?</h3>
-                    <p>Going from 50% to 60% means the model picked your move on 60 out of 100 boards instead of 50. It may start playing more like you, especially in your usual openings. Try a few games with it and see whether its choices feel familiar.</p>
-                    <p>People do not always choose the same move on the same board. Mood, fatigue, time pressure and experimentation can all affect a decision, and the model does not see all that context. Near-100% agreement on unseen games may not be achievable, but we do not yet know how close we can get. Do not worry if you are far from perfect agreement.</p>
-                    <p>                    On a side note, I suspect move consistency is a major signal chess sites use to detect engine use. Maia 3 was built by talented researchers and imitates humans very well, yet even with personalization, exceeding 65% on new positions has been difficult in our tests.                     Engines have no emotions, so under the same conditions they tend to make the same choices.</p>
-                    <h3>Using your model</h3>
-                    <p id="timing-expectations">When your model is ready, download it for later.                     For Maia 3, click "Use in A.C.A.S" to apply your model directly in the app. For Maia 3 ONNX, choose Maia 3 and upload in <a href="../../app/?shl=maia3Model" target="_blank" rel="noopener noreferrer">Maia 3 Weights</a>. For original Maia exports, choose Lc0, not Legacy Lc0, and upload in <a href="../../app/?shl=modernLc0Weight" target="_blank" rel="noopener noreferrer">Lc0 Weights</a>. Start with one search node to explore move imitation.</p>
-                    <p>Use <a href="../../usage/#⚙️-dynamic-settings" target="_blank" rel="noopener noreferrer">Dynamic Settings</a> to keep that profile's <a href="../../app/?shl=suggestionMixMode" target="_blank" rel="noopener noreferrer">Funneling</a> off during the opening and switch to <strong>All suggestions</strong> afterward. DoppelMaia can learn openings especially well, since people tend to play the same openings consistently. Its settings let you mix "Best" and "Any alternative" moves, for example 90% and 10%, for more varied choices. Your profile needs to provide alternative moves for this to work, so set <a href="../../app/?shl=moveSuggestionAmount" target="_blank" rel="noopener noreferrer">Move Suggestion Amount (MultiPV)</a> to at least 2.</p>
-                    <p>Don't forget to test your config's Elo with <a href="../eloeye/" target="_blank" rel="noopener noreferrer">EloEye</a>.</p>
-                    <h3>Frequently asked questions</h3>
-                    <details id="style-evidence"><summary>Has style learning been tested?</summary>
-                        <p>Full transformer training runs in this browser and has been checked against CUDA, including gradients, complete training runs and exported models in the app. It updates 22.4 million parameters, not just a small adapter.</p>
-                        <p>During development, we tested imitation using games from six Lichess accounts without BOT titles and 159,546 training positions. Each method below was evaluated on the same 21,687 boards, none used for that account's training, validation or earlier development checks.</p>
+                    <p id="imitation-expectations">DoppelMaia learns your chess habits, not your whole brain. In our tests, the best trained models matched about 62% of a player's moves on brand-new positions, up from about 54% for stock Maia 3. On familiar opening positions it hit 84%, 67% in endgames, and 61% in middlegames. Your results will depend a lot on how many games you feed it and how consistent your openings are.</p>
+                    <h3>What does that percentage actually mean?</h3>
+                    <p>Jumping from 50% to 60% means the model guessed your exact move on 60 out of 100 boards instead of 50. You'll notice it most in your usual openings, where it starts feeling weirdly familiar. Play a few games with it and see if it feels like you.</p>
+                    <p>Even you don't play the exact same move every time you see a position. Mood, being tired, low clock, or just wanting to try something random all change what a person plays, and the model can't see any of that. So don't worry if it doesn't hit anywhere near 100%.</p>
+                    <p>Maia 3 was built by researchers to imitate human play, yet even with personalization, getting past 65% on brand-new positions has been tough in our tests. Humans vary from game to game, while deterministic engines tend to pick the exact same move under the same conditions.</p>
+                    <h3>Using your trained model</h3>
+                    <p id="timing-expectations">Once training finishes, make sure to download your weights so you don't lose them. For Maia 3, you can just hit "Use in A.C.A.S" to send it straight into the app, or load the ONNX file manually under <a href="../../app/?shl=maia3Model" target="_blank" rel="noopener noreferrer">Maia 3 Weights</a>. For older Maia exports, pick Lc0 (not Legacy Lc0) and load it under <a href="../../app/?shl=modernLc0Weight" target="_blank" rel="noopener noreferrer">Lc0 Weights</a>. Start with 1 search node if you want pure move imitation.</p>
+                    <p>A fun trick is to use <a href="../../usage/settings/#âš™ï¸-dynamic-settings" target="_blank" rel="noopener noreferrer">Dynamic Settings</a> to leave <a href="../../app/?shl=suggestionMixMode" target="_blank" rel="noopener noreferrer">Funneling</a> off during the opening (where DoppelMaia is strongest because people play the same openings over and over) and flip it to <strong>All suggestions</strong> afterward. That lets you mix something like 90% Best and 10% Any alternative for a bit more variety. Just set <a href="../../app/?shl=moveSuggestionAmount" target="_blank" rel="noopener noreferrer">Move Suggestions</a> to at least 2 so there are alternative moves to pick from.</p>
+                    <p>Don't forget to test your finished setup's Elo with <a href="../eloeye/" target="_blank" rel="noopener noreferrer">EloEye</a>. If you want to combine DoppelMaia with opening books and PBookSmith in one setup, see <a href="../../blog/how-to-make-an-engine-play-like-you/">How to Make a Chess Engine Play Like You</a>.</p>
+                    <h3>Common questions</h3>
+                    <details id="style-evidence"><summary>Did we actually test if style learning works?</summary>
+                        <p>Yep. Full transformer training runs right here in your browser (updating all 22.4 million parameters, not just a tiny adapter) and we verified the math against CUDA training runs.</p>
+                        <p>To check if it actually helps, we tested six real human Lichess accounts (159,546 training positions total) on 21,687 unseen boards that weren't in their training or validation games:</p>
                         <div class="maia-table-wrap maia-evidence" role="region" aria-label="Move agreement on unseen boards" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Move match</th></tr></thead><tbody>
                             <tr><th scope="row">Original Maia 3</th><td>53.55%</td></tr>
                             <tr><th scope="row">Starting model with recent moves</th><td>55.98%</td></tr>
@@ -265,19 +275,15 @@
                             <tr><th scope="row">More games with the old input</th><td>59.09%</td></tr>
                             <tr><th scope="row">Current full training</th><td>61.55%</td></tr>
                         </tbody></table></div>
-                        <p>The gain over previous personalized models was 2.54 percentage points, with a game based 95% interval from 2.05 to 3.00. All six accounts improved, but this is still not nearly perfect imitation. Two earlier accounts had too few later games and were not replaced.</p>
-                        <p>These development tests used larger imports and chose between two base habit settings on validation. Your run uses the settings you choose. Raise Position limit in import settings to include more of your games.</p>
-                        <p>Some earlier development results included BOT accounts: five of six in full model tests and nine of twenty in adapter tests. Those averages do not describe human players alone. <a href="research.html#experiments" target="_blank" rel="noopener noreferrer">Testing details and corrections</a>.</p>
-                        <p>We explored 50 personality candidates and kept 18. Each has a distinct measured policy at the same Elo and kept its preference in fresh autonomous games. The confirmation played 552 games, including paired base controls. Extreme styles often played worse, so these are preferences rather than strength ratings. <a href="README.md#curated-personalities" target="_blank" rel="noopener noreferrer">Personality checks</a>.</p>
+                        <p>All six accounts improved over the older method (+2.54% on average), though it's obviously still not a clone of a person. If you have a big PGN archive, bump up the Position limit in import settings so more of your games get used. Full numbers and test notes are over on the <a href="research.html#experiments" target="_blank" rel="nofollow noopener noreferrer">research page</a>.</p>
+                        <p>For the built-in style presets, we tested 50 candidates and kept the 18 that actually played noticeably differently across 552 test games. Extreme styles usually play a bit weaker, so think of them as playstyles rather than strength boosts.</p>
                     </details>
-                    <details><summary>How do I personalize Maia or train Lc0?</summary><p>Import your games, select your player and a supported starting network, then train. Load your new weights in A.C.A.S. Check predictions on separate games before drawing conclusions about your engine's personality.</p></details>
-                    <details><summary>Can I make the engine play like me?</summary><p>The trainer learns patterns in the games you provide. Results on new positions depend on your games and the validation results. This does not prove that the engine copies a person or plays at a particular strength.</p></details>
-                    <details id="training-tab-faq"><summary>It stops when I leave the tab</summary><p>Keep DoppelMaia open and stay on this tab for the entire training run. Do not switch tabs or leave the page until training is finished.</p></details>
-                    <details><summary>What is an engine personality?</summary><p>Here, personality means patterns in your choices, such as the moves you prefer. DoppelMaia does not guarantee a human playing style or a specific opening.</p>
-                    <p>Personality presets describe soft preferences and tradeoffs such as piece choices, captures, or king safety. They are not claims that a preset has been proven to play near perfectly.</p>
-                    </details>
-                    <details><summary>Can I train any Lc0 model?</summary><p>No. Custom Lc0 weights need classical inputs and a compatible convolutional policy head. If you are unsure, choose one of the included Maia networks.</p></details>
-                    <p>Inspired by <a href="https://github.com/CSSLab/maia-individual" target="_blank" rel="noopener noreferrer">Maia Individual</a>, powered by <a href="https://github.com/CSSLab/maia-chess" target="_blank" rel="noopener noreferrer">Maia</a> and <a href="../../app/assets/engines/lc0/NOTICE.txt" target="_blank" rel="noopener noreferrer">modified Lc0</a>. <a href="research.html" target="_blank" rel="noopener noreferrer">Research notes</a>.</p>
+                    <details><summary>How do I train my own model?</summary><p>Import a PGN of your games (you can grab one with <a href="../game-exporter/">Export Matches</a>), pick your username and a base network, and hit Start training. When it's done, send it straight to A.C.A.S or download the file.</p></details>
+                    <details><summary>Will the engine actually play just like me?</summary><p>It picks up on your habits, openings, and move patterns from the games you give it, especially if you bring a few hundred games. Check the validation score after training to see how well it's matching you on games it didn't train on.</p></details>
+                    <details id="training-tab-faq"><summary>Why did training stop when I switched tabs?</summary><p>Browsers pause or throttle background tabs to save battery, which freezes browser training. Keep DoppelMaia open and visible until it finishes.</p></details>
+                    <details><summary>What is a personality preset here?</summary><p>Instead of training on your own games, presets nudge Maia toward specific habits like aggressive attacks, trading pieces, or keeping the king safe.</p></details>
+                    <details><summary>Can I train any random Lc0 network?</summary><p>No, custom Lc0 weights need classical inputs and a compatible convolutional policy head. If you're not sure what that means, just stick with one of the built-in Maia networks.</p></details>
+                    <p>Inspired by <a href="https://github.com/CSSLab/maia-individual" target="_blank" rel="noopener noreferrer">Maia Individual</a>, powered by <a href="https://github.com/CSSLab/maia-chess" target="_blank" rel="noopener noreferrer">Maia</a> and <a href="https://github.com/Psyyke/A.C.A.S/blob/main/app/assets/engines/lc0/NOTICE.txt" target="_blank" rel="noopener noreferrer">modified Lc0</a>. <a href="research.html" target="_blank" rel="nofollow noopener noreferrer">Research notes</a>.</p>
                 </section>
             </article>
         </div>

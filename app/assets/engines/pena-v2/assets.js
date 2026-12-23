@@ -1,9 +1,26 @@
 import { penaText } from './i18n.js';
+import { isMobileDevice } from './platform.js';
 
 export const RECOGNITION_MODEL = {
     id: 'onnx-community/whisper-base',
-    revision: '27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c'
+    revision: '27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c',
+    device: 'wasm',
+    dtype: 'q8'
 };
+export const RECOGNITION_MODEL_ENHANCED = {
+    id: 'onnx-community/whisper-small',
+    revision: '36050c46d777d46dc4b5f43f6d90574fc38f8732',
+    device: 'wasm',
+    dtype: 'q4'
+};
+
+/**
+ * Always selects fast Whisper-base (q8 WASM, ~74M params, ~1s transcription) instead of
+ * Whisper-small (244M params, ~7-9s on CPU WASM), paired with speech-normalize.js for chess accuracy.
+ */
+export function selectRecognitionModel() {
+    return { ...RECOGNITION_MODEL };
+}
 export const VAD_MODEL = {
     revision: '6478567951ae5c9979ad7b234185b5515f4be7a1',
     url: 'https://raw.githubusercontent.com/snakers4/silero-vad/6478567951ae5c9979ad7b234185b5515f4be7a1/src/silero_vad/data/silero_vad.onnx'

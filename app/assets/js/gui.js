@@ -4,7 +4,7 @@ import { acasInstanceContainer, settingsNavbarGlobalElem, importSettingsBtn, exp
     settingsContainerElem, settingsHeaderElem, settingsPanelsElem, settingContainerElem,
     webhookMessageTemplateInput, webhookTemplateHighlightElem, themeColorInput,
     backgroundTextureInput, customBackgroundBlurInput, customBackgroundDimInput, getActivityLogElements } from './gui/elementDeclarations.js';
-import { importSettings, exportSettings, resetSettings, migrateFeedbackSettings, migratePipSettings, migrateSuggestionMixSettings, queueConfigUpdate } from './gui/settings.js';
+import { importSettings, exportSettings, resetSettings, migrateRenderingSettings, migrateFeedbackSettings, migratePipSettings, migrateSuggestionMixSettings, queueConfigUpdate } from './gui/settings.js';
 import { migrateFutureMoveSettings } from './instance/futureMoves.js';
 import { initializeDropdowns, addDropdownItem } from './gui/domDropdown.js';
 import { monitorInstances, monitorInstanceTabs, toggleSelectedNavbarItem } from './gui/instances.js';
@@ -29,6 +29,7 @@ import { initializeMaia3Models } from './gui/maia3Models.js';
 import { initializePenaSettings } from '../engines/pena-v2/app-settings.js';
 import { initializePena } from '../engines/pena-v2/service.js';
 import { initializeScreenBoard } from './gui/screenBoard.js';
+import { initializeLocalPlay } from './gui/localPlay.js';
 import { migrateLegacyPenaSettings, migrateLegacyPenaStorage } from '../engines/pena-v2/migrate.js';
 import { removeOldExternalEngineSettings } from './gui/externalEngine.js';
 
@@ -334,6 +335,7 @@ export async function initGUI() {
     await queueConfigUpdate(config => {
         removeOldExternalEngineSettings(config);
         migrateHintSettings(config);
+        migrateRenderingSettings(config);
         migrateFeedbackSettings(config);
         migratePipSettings(config);
         migrateSuggestionMixSettings(config);
@@ -365,6 +367,7 @@ export async function initGUI() {
     increaseInstanceSizeBtn.onclick = () => { changeBoardSizeModifier(0.1); }
     seeSupportedSitesBtn.onclick = () => { noInstancesSitesElem.classList.toggle('hidden'); }
     initializeScreenBoard();
+    initializeLocalPlay();
     addNewProfileBtn.onclick = () => {
         createNewProfile().catch(error => console.error('Could not create profile:', error));
     }
@@ -419,6 +422,23 @@ export async function initGUI() {
     initializePolyglotBookLoader();
     initializePersonalityLoader();
     initializeDropdowns();
+
+    let compactHeaderLockedUntil = 0;
+    const syncMobileHeader = () => {
+        if(performance.now() < compactHeaderLockedUntil) return;
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        const isCompact = document.body.classList.contains('mobile-header-compact');
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        if(!isCompact && y > 40 && scrollable > 70) {
+            document.body.classList.add('mobile-header-compact');
+            compactHeaderLockedUntil = performance.now() + 260;
+        } else if(isCompact && y <= 4) {
+            document.body.classList.remove('mobile-header-compact');
+            compactHeaderLockedUntil = performance.now() + 260;
+        }
+    };
+    window.addEventListener('scroll', syncMobileHeader, { passive: true });
+    syncMobileHeader();
 
     monitorInstances();
     monitorInstanceTabs();

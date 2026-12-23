@@ -160,6 +160,27 @@ test('start position locks at once with the orientation the screen shows', () =>
     assert.equal(game.state[3], 'w', 'flipping an unchanged board still updates its orientation');
 });
 
+test('a Black-facing opening keeps the player side separate from the side to move', () => {
+    const game = new ScreenGame();
+    const board = new Chess();
+    for(const san of [null, 'e4', 'e5', 'Nf3', 'Nc6']) {
+        if(san) board.move(san);
+        game.observe(observe(board.fen(), { flipped: true }));
+        assert.equal(game.state[2], 'b', 'The bottom side remains the player');
+        assert.equal(game.state[3], 'b');
+        assert.equal(game.state[4], board.turn(), 'The turn is tracked independently of orientation');
+        assert.equal(game.state[5], board.fen());
+    }
+    // Joining mid-opening has no start position to anchor on, only where the armies stand.
+    for(const line of [['e4', 'c5', 'Nf3', 'd6', 'd4'], ['d4', 'Nf6', 'c4', 'e6', 'Nc3', 'Bb4']]) for(const flipped of [false, true]) {
+        const joined = new Chess();
+        line.forEach(san => joined.move(san));
+        const time = clock(), late = new ScreenGame({ now: time.now });
+        for(let i = 0; i < 4 && !late.state; i++, time.tick(1000)) late.observe(observe(joined.fen(), { flipped }));
+        assert.equal(late.state?.[2], flipped ? 'b' : 'w', `${line.join(' ')} joined, flipped: ${flipped}`);
+    }
+});
+
 test('a pair of tinted squares can identify the last mover on a seek without inventing a move', () => {
     for(const [flipped, fen, pair] of [
         [false, after('e4', 'Nf6', 'Nf3'), [62, 45]],

@@ -1,6 +1,6 @@
 import { featureText } from '../misc/featureTranslations.js';
 
-export const MINIMUM_SERVER_VERSION = '1.3.2';
+export const MINIMUM_SERVER_VERSION = '1.3.4';
 let warned = false;
 
 export function serverNeedsUpdate(version) {

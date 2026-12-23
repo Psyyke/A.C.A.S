@@ -31,17 +31,120 @@
         "[data-translation-hint-movement-destination]": "מסעים ללא הכאה בלבד, משבצת היעד בלבד",
         "[data-translation-hint-captures-piece]": "הכאות בלבד, הכלי בלבד",
         "[data-translation-hint-movement-piece]": "מסעים ללא הכאה בלבד, הכלי בלבד",
-        "[data-translation-learning-hints]": "סינון הכלים המוצגים", "[data-translation-hint-own-pieces]": "הכלים שלך", "[data-translation-hint-enemy-pieces]": "כלי היריב", "[data-translation-hint-full]": "המסע המלא", "[data-translation-hint-piece]": "הכלי בלבד", "[data-translation-hint-destination]": "משבצת היעד בלבד", "[data-translation-warning-moves]": "מהלכי אזהרה",
+        "[data-translation-learning-hints]": "סינון הכלים המוצגים",
+        "[data-translation-hint-own-pieces]": "הכלים שלך",
+        "[data-translation-hint-enemy-pieces]": "כלי היריב",
+        "[data-translation-hint-full]": "המסע המלא",
+        "[data-translation-hint-piece]": "הכלי בלבד",
+        "[data-translation-hint-destination]": "משבצת היעד בלבד",
+        "[data-translation-warning-moves]": "מהלכי אזהרה",
         "[data-translation-warning-moves-hint]": "בחר אילו מהלכים גרועים יסומנו",
-        "[data-translation-hint-filter]": "סינון ההצעות לפי הכלי שינוע", "[data-translation-server-port]": "יציאת השרת", "[data-translation-server-port-hint]": "חייבת להתאים ליציאה המוצגת ביישום השרת של A.C.A.S",
-        "#acas-is-free-reminder-text": "אפשר לעזור באמצעות משוב!", "#acas-logo-secondary": "עזרה בשחמט", "#no-instances-title": "בהמתנה למופעים...", "#no-instances-subtitle": "שלום! מוכנים למשחק? פתחו אתר שחמט ונתחיל יחד. אני כאן כדי לעזור!", "#see-supported-sites-btn": "הצגת כל האתרים הנתמכים", ".battletested-sites .sites-title": "נבדקו היטב", ".battletested-sites .sites-subtitle": "(אמורים לפעול ללא תקלות)", ".stable-sites .sites-title": "יציבים", ".stable-sites .sites-subtitle": "(פועלים היטב, אך ייתכנו תקלות קלות)", ".unstable-sites .sites-title": "לא ודאיים", ".unstable-sites .sites-subtitle": "(עשויים לפעול היטב, עם תקלות או לא לפעול כלל)",
-        "#settings-navbar-instance .text-content": "מופע", "#settings-navbar-global": "כללי", "#chess-engine-profile-dropdown .input-title": "פרופילים של מנוע השחמט", "#chess-engine-profile-dropdown .input-subtitle": "אפשר להפעיל כמה פרופילים בו־זמנית!", "#add-new-profile-button .text-content": "הוספת חדש", ".tab-item[data-value=\"default\"] p": "פרופיל ברירת המחדל", ".engine-panel-title": "מנוע", ".visual-panel-title": "תצוגה", ".audible-panel-title": "שמע", ".misc-panel-title": "שונות", ".hidden-panel-title": "הסתרה",
-        "#tos-title": "ברוכים הבאים!", ".tos-description": "שמחים שהגעתם! סקריפט המשתמש מותקן ו־A.C.A.S מוכן לפעולה.\n\nהסתכלו מסביב, נסו את האפשרויות והרגישו בבית. בין אם אתם צריכים עזרה ובין אם רק רוצים ליהנות, בואו נתחיל!", "#tos-continue-button": "התחלת A.C.A.S", "#tos-agreement-label": "אני מסכים/ה ל[[terms|תנאי השימוש]] ול[[privacy|מדיניות הפרטיות]].", ".tos-link": "קראתי את תנאי השימוש ואני מסכים להם.", ".tos-footer-small": "השימוש ב־A.C.A.S מהווה אישור לכך שקראתם והבנתם את תנאי השימוש ושאתם מסכימים לפעול לפיהם.", "#thanks-for-using-footer-text": "תודה שאתם משתמשים ב־A.C.A.S, פרויקט שנבנה בעבודת יד על ידי מפתח יחיד.", ".no-updates-disclaimer-text": "אין לבקש עדכונים עבור אלה", ".tos-reminder-link": "זכרו לפעול לפי תנאי השימוש", "#install-title": "לא זוהה סקריפט משתמש", ".violentmonkey-btn": "התקנת Violentmonkey", ".install-userscript-btn": "התקנת סקריפט המשתמש", "#install-mobile-container .install-subtitle": "משתמשי מכשירים ניידים יכולים לנסות את אלה ♡ ⤵",
-        "*[data-translation-random-gift]": "מתנה אקראית", "*[data-translation-special-deals]": "תודה שאתם משתמשים ב־A.C.A.S! בדקו את המבצעים המיוחדים החדשים.", "*[data-translation-get-my-deals]": "הצגת המבצעים שלי", "*[data-translation-teamed-up]": "חברנו ל־AliExpress כדי להציע למשתמשי A.C.A.S מבצעים משתלמים! רכישות לאחר מעבר בקישור מסייעות לפיתוח A.C.A.S.", "*[data-translation-recommended-products]": "מוצרים מומלצים", "*[data-translation-support-disclaimer]": "הרכישות שלכם תומכות בפיתוח A.C.A.S ובהמשך העדכונים, ללא עלות נוספת עבורכם.", "*[data-translation-visit-product-btn]": "צפייה", "*[data-translation-acas-recommends]": "ההמלצות של A.C.A.S", "*[data-translation-find-more-deals]": "מציאת מבצעים נוספים", "*[data-translation-we-are-partnered-ali]": "חברנו ל־AliExpress כדי להביא למשתמשי A.C.A.S מבצעים משתלמים. אנחנו משתדלים להמליץ על מוצרים איכותיים, ולא על מוצרים מיותרים.", "*[data-translation-if-you-find-something]": "מצאתם משהו שמוצא חן בעיניכם? נהדר! גם אם תבחרו משהו אחר, השימוש בקישור שלנו עדיין עוזר לנו. אנחנו מעריכים זאת מאוד!", "*[data-translation-support-page-thank-you]": "תודה על התמיכה!", "*[data-translation-support-page-disclaimer]": "אלה קישורי שותפים: אנחנו מקבלים עמלה על רכישות דרכם. זה לא עולה לכם יותר, אבל עוזר לתמוך בפרויקט.",
-        "*[data-translation-acas-connection-issues-title]": "בעיות חיבור?", "*[data-translation-wiki-1]": "כדי למנוע קפיאה, השאירו תמיד את ממשק A.C.A.S גלוי בחלון נפרד. אם הבעיה נמשכת, הפעילו מחדש את המחשב, השתמשו ב־Violentmonkey ונסו דפדפן מבוסס Chromium כגון Brave עם הגדרות ברירת המחדל.", "*[data-translation-accessibility-title]": "הגדרות נגישות", "*[data-translation-accessibility-subtitle]": "שפרו את חוויית השימוש האישית", "*[data-translation-learn-more-here]": "מידע נוסף על האפשרויות האלה נמצא כאן.", "*[data-translation-experimental-warning]": "זוהי אפשרות ניסיונית, וייתכן שלא תפעל כראוי!", "*[data-translation-moves-text]": "משוב על מסעים", "*[data-translation-remember-perfection]": "זכרו: הביקורת של המנוע היא רק השוואה למשחק מושלם.",
-        "*[data-translation-feedback-title]": "הגדרות משוב", "*[data-translation-feedback-subtitle]": "קבלו משוב על המסעים שלכם", "*[data-translation-rendering-title]": "הגדרות תצוגה על הלוח", "*[data-translation-rendering-subtitle]": "הצגת מדדים שונים על הלוח", "*[data-translation-adelo-title]": "Elo מתקדם", "*[data-translation-adelo-subtitle]": "התאמה מדויקת של אופן המשחק של המנוע", "*[data-translation-engine-title]": "הגדרות מנוע", "*[data-translation-engine-subtitle]": "בחרו את המנוע המועדף", "*[data-translation-built-in-engine]": "מנוע מובנה", "*[data-translation-external-engine]": "מנוע חיצוני", "*[data-translation-todo-text]": "טרם פותח...", "*[data-translation-more-engines]": "ייתכן שמנועים נוספים זמינים במצב הפעלה אחר.", "*[data-translation-default-tag]": "ברירת מחדל", "*[data-translation-needs-fixing-tag]": "דורש תיקון", "*[data-translation-adelo-regular]": "הגדרות רגילות", "*[data-translation-not-supported-well]": "תמיכה חלקית", "*[data-translation-squares-text]": "משבצות", "#vision-side-dropdown .dropdown-item[data-value=\"both\"]": "שניהם", "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "הכלים שלי", "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "כלי היריב", "*[data-translation-pieces-text]": "כלים", "*[data-translation-move-display-settings]": "הגדרות הצעות למסעים",
-        "*[data-translation-begging-title]": "תודה!", "*[data-translation-begging-subtitle]": "נראה ש־A.C.A.S מוצא חן בעיניכם :)", "*[data-translation-begging-text]": "הפיתוח של A.C.A.S דורש זמן רב! אני מקווה שהעבודה הזאת הועילה לכם ושהשימוש היה מהנה!", "*[data-translation-begging-text-2]": "זמן השימוש שלכם ב־A.C.A.S:", "*[data-translation-begging-text-3]": "שעות", "*[data-translation-begging-text-4]": "זה לא מעט משחקים! רוצים לעזור לפרויקט להמשיך באמצעות תרומה? אנחנו מקבלים Monero,", "*[data-translation-external-engine-2]": "התקינו את שרת A.C.A.S", "*[data-translation-external-engine-3]": "כדי להשתמש במנועים חיצוניים", "*[data-translation-stat-ec]": "חישובי מנוע", "*[data-translation-stat-ci]": "מופעים שנוצרו", "*[data-translation-stat-am]": "דקות פעילות", ".stable-engine-tag": "יציב", ".variants-engine-tag": "וריאנטים", ".realistic-engine-tag": "סגנון אנושי", ".unstable-engine-tag": "לא יציב", ".multithread-tag": "מרובה תהליכונים",
-        "*[data-translation-ffs-title]": "הגדרות חלונית צפה", "*[data-translation-ffs-subtitle]": "בעיקר עבור משתמשי Firefox", "*[data-translation-ffs-instructions]": "השאירו את החלונית הצפה פתוחה, אחרת A.C.A.S לא יפעל. כיבוי התכונה מפעיל אוטומטית טריק שמע שעשוי להשאיר את A.C.A.S פעיל ללא החלונית בחלק מהדפדפנים. אם משהו לא עובד, נסו את Chrome והשאירו את A.C.A.S גלוי במסך מפוצל.", "*[data-translation-webhook-title]": "הודעות", "*[data-translation-webhook-subtitle]": "הגדרת הודעות Discord webhook", "*[data-translation-webhook-available-variables]": "משתנים זמינים", "*[data-translation-ffs-videostream]": "זרם וידאו", "#des-no-result-text": "חלק מההגדרות נקראות באופן דינמי מפלט ה־UCI של המנוע. פתחו לוח שחמט כדי להפעיל את המנוע ולטעון את ההגדרות הדינמיות.",
+        "[data-translation-hint-filter]": "סינון ההצעות לפי הכלי שינוע",
+        "[data-translation-server-port]": "יציאת השרת",
+        "[data-translation-server-port-hint]": "חייבת להתאים ליציאה המוצגת ביישום השרת של A.C.A.S",
+        "#acas-is-free-reminder-text": "אפשר לעזור באמצעות משוב!",
+        "#acas-logo-secondary": "עזרה בשחמט",
+        "#no-instances-title": "בהמתנה למופעים...",
+        "#no-instances-subtitle": "שלום! מוכנים למשחק? פתחו אתר שחמט ונתחיל יחד. אני כאן כדי לעזור!",
+        "#see-supported-sites-btn": "הצגת כל האתרים הנתמכים",
+        ".battletested-sites .sites-title": "נבדקו היטב",
+        ".battletested-sites .sites-subtitle": "(אמורים לפעול ללא תקלות)",
+        ".stable-sites .sites-title": "יציבים",
+        ".stable-sites .sites-subtitle": "(פועלים היטב, אך ייתכנו תקלות קלות)",
+        ".unstable-sites .sites-title": "לא ודאיים",
+        ".unstable-sites .sites-subtitle": "(עשויים לפעול היטב, עם תקלות או לא לפעול כלל)",
+        "#settings-navbar-instance .text-content": "מופע",
+        "#settings-navbar-global": "כללי",
+        "#chess-engine-profile-dropdown .input-title": "פרופילים של מנוע השחמט",
+        "#chess-engine-profile-dropdown .input-subtitle": "אפשר להפעיל כמה פרופילים בו־זמנית!",
+        "#add-new-profile-button .text-content": "הוספת חדש",
+        ".tab-item[data-value=\"default\"] p": "פרופיל ברירת המחדל",
+        ".engine-panel-title": "מנוע",
+        ".visual-panel-title": "תצוגה",
+        ".audible-panel-title": "שמע",
+        ".misc-panel-title": "שונות",
+        ".hidden-panel-title": "הסתרה",
+        "#tos-title": "ברוכים הבאים!",
+        ".tos-description": "שמחים שהגעתם! סקריפט המשתמש מותקן ו־A.C.A.S מוכן לפעולה.\n\nהסתכלו מסביב, נסו את האפשרויות והרגישו בבית. בין אם אתם צריכים עזרה ובין אם רק רוצים ליהנות, בואו נתחיל!",
+        "#tos-continue-button": "התחלת A.C.A.S",
+        "#tos-agreement-label": "אני מסכים/ה ל[[terms|תנאי השימוש]] ול[[privacy|מדיניות הפרטיות]].",
+        ".tos-link": "קראתי את תנאי השימוש ואני מסכים להם.",
+        ".tos-footer-small": "השימוש ב־A.C.A.S מהווה אישור לכך שקראתם והבנתם את תנאי השימוש ושאתם מסכימים לפעול לפיהם.",
+        "#thanks-for-using-footer-text": "תודה שאתם משתמשים ב־A.C.A.S, פרויקט שנבנה בעבודת יד על ידי מפתח יחיד.",
+        ".no-updates-disclaimer-text": "אין לבקש עדכונים עבור אלה",
+        ".tos-reminder-link": "זכרו לפעול לפי תנאי השימוש",
+        "#install-title": "לא זוהה סקריפט משתמש",
+        ".violentmonkey-btn": "התקנת Violentmonkey",
+        ".install-userscript-btn": "התקנת סקריפט המשתמש",
+        "#install-mobile-container .install-subtitle": "משתמשי מכשירים ניידים יכולים לנסות את אלה ♡ ⤵",
+        "*[data-translation-random-gift]": "מתנה אקראית",
+        "*[data-translation-special-deals]": "תודה שאתם משתמשים ב־A.C.A.S! בדקו את המבצעים המיוחדים החדשים.",
+        "*[data-translation-get-my-deals]": "הצגת המבצעים שלי",
+        "*[data-translation-teamed-up]": "חברנו ל־AliExpress כדי להציע למשתמשי A.C.A.S מבצעים משתלמים! רכישות לאחר מעבר בקישור מסייעות לפיתוח A.C.A.S.",
+        "*[data-translation-recommended-products]": "מוצרים מומלצים",
+        "*[data-translation-support-disclaimer]": "הרכישות שלכם תומכות בפיתוח A.C.A.S ובהמשך העדכונים, ללא עלות נוספת עבורכם.",
+        "*[data-translation-visit-product-btn]": "צפייה",
+        "*[data-translation-acas-recommends]": "ההמלצות של A.C.A.S",
+        "*[data-translation-find-more-deals]": "מציאת מבצעים נוספים",
+        "*[data-translation-we-are-partnered-ali]": "חברנו ל־AliExpress כדי להביא למשתמשי A.C.A.S מבצעים משתלמים. אנחנו משתדלים להמליץ על מוצרים איכותיים, ולא על מוצרים מיותרים.",
+        "*[data-translation-if-you-find-something]": "מצאתם משהו שמוצא חן בעיניכם? נהדר! גם אם תבחרו משהו אחר, השימוש בקישור שלנו עדיין עוזר לנו. אנחנו מעריכים זאת מאוד!",
+        "*[data-translation-support-page-thank-you]": "תודה על התמיכה!",
+        "*[data-translation-support-page-disclaimer]": "אלה קישורי שותפים: אנחנו מקבלים עמלה על רכישות דרכם. זה לא עולה לכם יותר, אבל עוזר לתמוך בפרויקט.",
+        "*[data-translation-acas-connection-issues-title]": "בעיות חיבור?",
+        "*[data-translation-wiki-1]": "כדי למנוע קפיאה, השאירו תמיד את ממשק A.C.A.S גלוי בחלון נפרד. אם הבעיה נמשכת, הפעילו מחדש את המחשב, השתמשו ב־Violentmonkey ונסו דפדפן מבוסס Chromium כגון Brave עם הגדרות ברירת המחדל.",
+        "*[data-translation-accessibility-title]": "הגדרות נגישות",
+        "*[data-translation-accessibility-subtitle]": "שפרו את חוויית השימוש האישית",
+        "*[data-translation-learn-more-here]": "מידע נוסף על האפשרויות האלה נמצא כאן.",
+        "*[data-translation-experimental-warning]": "זוהי אפשרות ניסיונית, וייתכן שלא תפעל כראוי!",
+        "*[data-translation-moves-text]": "משוב על מסעים",
+        "*[data-translation-remember-perfection]": "זכרו: הביקורת של המנוע היא רק השוואה למשחק מושלם.",
+        "*[data-translation-feedback-title]": "הגדרות משוב",
+        "*[data-translation-feedback-subtitle]": "קבלו משוב על המסעים שלכם",
+        "*[data-translation-rendering-title]": "הגדרות תצוגה על הלוח",
+        "*[data-translation-rendering-subtitle]": "הצגת מדדים שונים על הלוח",
+        "*[data-translation-adelo-title]": "Elo מתקדם",
+        "*[data-translation-adelo-subtitle]": "התאמה מדויקת של אופן המשחק של המנוע",
+        "*[data-translation-engine-title]": "הגדרות מנוע",
+        "*[data-translation-engine-subtitle]": "בחרו את המנוע המועדף",
+        "*[data-translation-built-in-engine]": "מנוע מובנה",
+        "*[data-translation-external-engine]": "מנוע חיצוני",
+        "*[data-translation-todo-text]": "טרם פותח...",
+        "*[data-translation-more-engines]": "ייתכן שמנועים נוספים זמינים במצב הפעלה אחר.",
+        "*[data-translation-default-tag]": "ברירת מחדל",
+        "*[data-translation-needs-fixing-tag]": "דורש תיקון",
+        "*[data-translation-adelo-regular]": "הגדרות רגילות",
+        "*[data-translation-not-supported-well]": "תמיכה חלקית",
+        "*[data-translation-squares-text]": "משבצות",
+        "#vision-side-dropdown .dropdown-item[data-value=\"both\"]": "שניהם",
+        "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "הכלים שלי",
+        "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "כלי היריב",
+        "*[data-translation-pieces-text]": "כלים",
+        "*[data-translation-move-display-settings]": "הגדרות הצעות למסעים",
+        "*[data-translation-begging-title]": "תודה!",
+        "*[data-translation-begging-subtitle]": "נראה ש־A.C.A.S מוצא חן בעיניכם :)",
+        "*[data-translation-begging-text]": "הפיתוח של A.C.A.S דורש זמן רב! אני מקווה שהעבודה הזאת הועילה לכם ושהשימוש היה מהנה!",
+        "*[data-translation-begging-text-2]": "זמן השימוש שלכם ב־A.C.A.S:",
+        "*[data-translation-begging-text-3]": "שעות",
+        "*[data-translation-begging-text-4]": "זה לא מעט משחקים! רוצים לעזור לפרויקט להמשיך באמצעות תרומה? אנחנו מקבלים Monero,",
+        "*[data-translation-external-engine-2]": "התקינו את שרת A.C.A.S",
+        "*[data-translation-external-engine-3]": "כדי להשתמש במנועים חיצוניים",
+        "*[data-translation-stat-ec]": "חישובי מנוע",
+        "*[data-translation-stat-up]": "עמדות ייחודיות",
+        "*[data-translation-stat-ci]": "מופעים שנוצרו",
+        "*[data-translation-stat-am]": "דקות פעילות",
+        ".stable-engine-tag": "יציב",
+        ".variants-engine-tag": "וריאנטים",
+        ".realistic-engine-tag": "סגנון אנושי",
+        ".unstable-engine-tag": "לא יציב",
+        ".multithread-tag": "מרובה תהליכונים",
+        "*[data-translation-ffs-title]": "הגדרות חלונית צפה",
+        "*[data-translation-ffs-subtitle]": "בעיקר עבור משתמשי Firefox",
+        "*[data-translation-ffs-instructions]": "השאירו את החלונית הצפה פתוחה, אחרת A.C.A.S לא יפעל. כיבוי התכונה מפעיל אוטומטית טריק שמע שעשוי להשאיר את A.C.A.S פעיל ללא החלונית בחלק מהדפדפנים. אם משהו לא עובד, נסו את Chrome והשאירו את A.C.A.S גלוי במסך מפוצל.",
+        "*[data-translation-webhook-title]": "הודעות",
+        "*[data-translation-webhook-subtitle]": "הגדרת הודעות Discord webhook",
+        "*[data-translation-webhook-available-variables]": "משתנים זמינים",
+        "*[data-translation-ffs-videostream]": "זרם וידאו",
+        "#des-no-result-text": "חלק מההגדרות נקראות באופן דינמי מפלט ה־UCI של המנוע. פתחו לוח שחמט כדי להפעיל את המנוע ולטעון את ההגדרות הדינמיות.",
         "[data-translation-mix-prefer-book-hint]": "במאגר משותף, אפשרות זו נותנת עדיפות לכל הספרים המשתתפים",
         "[data-translation-mix-personality]": "עקוב אחר הרגלי האישיות",
         "[data-translation-mix-personality-hint]": "משתמש בשיעורי הטעויות הנלמדים של האישיות במקום באחוזים האלה",
@@ -59,44 +162,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "בחרו אילו הצעות הפרופיל הזה מרכז"
     },
     "configTranslations": {
-        "showFutureMoves": ["מסעים עתידיים","מסעים שהמנוע מצפה להם"],
-        "futureMoveCount": ["מספר מסעים עתידיים"],
-        "futureMovesOnHover": ["רק במעבר עכבר","הצג במעבר עכבר על הכלי"],
-        "concealAssistanceActive": ["הסתרת עזרה", "הסתרת רמזים והשהיית הדיבור בלי לעצור את הניתוח"],
-        "mediaKeepAlive": ["שמע ברקע", "מנסה להשאיר את האפליקציה פעילה כשהחלונית הצפה סגורה"],
-        "ghostScreenCapture": ["קריאת המסך באמצעות השרת", "לאפשר לשרת המקומי למצוא ולקרוא את הלוח בלי לשתף את המסך בדפדפן"],
-        "advancedSearchMode": ["מצב חיפוש","בחירת מגבלת החיפוש"],
-        "advancedSearchMovetime": ["זמן מנוע למהלך (מילישניות)","זמן לכל מהלך"],
-        "pipSharedBoard": ["לוח משותף", "שימוש בלוח אחד עם פרופילים אחרים"],
-        "pipEval": ["הצגת הערכה", "הצגת סרגל ההערכה והציון בכל מצבי החלונית הצפה"],
-        "feedbackMoveCounts": ["ספירת מסעים בחלונית הצפה", "הצגת מספר דירוגי המסעים מחוץ למצב למידה"],
-        "learningPvAnimation": ["הנפשת ההמשך הטוב ביותר", "הצגת ההמשך הטוב ביותר בהנפשה בלוח הצף"],
-        "learningPvAnimationStopOnEnemyMove": ["עצירה אחרי מסע היריב", "עצירת ההנפשה כשהיריב מבצע מסע"],
-        "learningMode": ["מצב למידה", "סקור את המסע האחרון שלך בעזרת המנוע של פרופיל זה"],
-        "feedbackInPip": ["משוב בחלונית הצפה", "הצג משוב תמציתי בחלונית הצפה"],
-        "feedbackEloEstimate": ["Elo משוער ודיוק", "הצג דירוג משוער ודיוק"],
-        "feedbackEmojis": ["אימוג׳י משוב", "הצג אימוג׳י דירוג לצד המסעים שלך"],
-        "renderSquareAsDots": ["שימוש בנקודות במרכז", "הצגת צבעי המשבצות כנקודות קטנות במרכז במקום צביעת המשבצת כולה"], "hintDetail": ["פרטי המסע", "בחרו מה לחשוף"],
-        "suggestEnemyPawn": ["רגלי"], "suggestEnemyKnight": ["פרש"], "suggestEnemyBishop": ["רץ"], "suggestEnemyRook": ["צריח"], "suggestEnemyQueen": ["מלכה"], "suggestEnemyKing": ["מלך"], "suggestEnemyOtherPieces": ["כלים אחרים"], "suggestPawn": ["רגלי"], "suggestKnight": ["פרש"], "suggestBishop": ["רץ"], "suggestRook": ["צריח"], "suggestQueen": ["מלכה"], "suggestKing": ["מלך"], "suggestOtherPieces": ["כלים אחרים"],
-        "ttsAnnounceEnemyMoves": ["הקראת מסעי היריב", "האזינו למסע שהיריב ביצע זה עתה"], "ttsAnnounceEvaluation": ["הקראת שינויים ביתרון", "האזינו כאשר אתם משיגים או מאבדים יתרון"], "engineEnabled": ["מופעל", "הפעלה או כיבוי של המנוע הזה"], "chessEngine": ["מנוע שחמט", "מידע נוסף כאן"], "chessVariant": ["וריאנט שחמט", "מידע נוסף כאן"], "useChess960": ["שחמט אקראי (Chess960)", "שימוש בווריאנט Chess960"], "engineElo": ["דירוג Elo של המנוע", "מספר גבוה יותר פירושו מנוע חזק יותר"],
-        "webhookEnabled": ["מופעל", "מתן הרשאה לפרופיל הזה לשלוח הודעות webhook"], "webhookUrl": ["כתובת Discord webhook", "שמרו על הכתובת הזאת בסוד"], "webhookMessageTemplate": ["תבנית הודעה", "השתמשו ב־{variables} כדי להוסיף נתוני שחמט"], "webhookIncludeBoard": ["צירוף תמונת לוח", "צירוף תמונה של לוח השחמט הנוכחי"], "webhookIncludeRawUci": ["UCI של המנוע ללא שינוי", "שליחת שורות ה־UCI של המנוע ללא שינוי"],
-        "moveSuggestionAmount": ["הצעות למסעים", "כמה הצעות למסעים יוצגו"], "maxMovetime": ["זמן מרבי למסע (ms)", "1000 ms הם שנייה אחת"], "arrowOpacity": ["אטימות סימוני המסעים (1 - 100%)", "שינוי האטימות של המסעים המוצגים"], "autoMove": ["מסע אוטומטי", "עבור Chess.com. לשימוש נגד בוטים בלבד"], "autoMoveAfterUser": ["אחרי המשתמש", "התחלת מסעים אוטומטיים לאחר מסע המשתמש"], "autoMoveLegit": ["משחק בסגנון אנושי", "ניסיון לגרום למסעים האוטומטיים להידמות למשחק אנושי"], "autoMoveRandom": ["מצב אקראי", "ביצוע מסעים שאינם המסע הטוב ביותר"], "displayMovesOnExternalSite": ["מסעים באתר חיצוני", "הצגת הצעות למסעים על לוח אתר השחמט (למשל chess.com)"], "engineNodes": ["צומתי חיפוש", "יותר צמתים מאפשרים למנוע לנתח יותר עמדות"], "lc0Weight": ["משקלי רשת Lc0", "מידע נוסף כאן"], "legitModeType": ["סגנון משחק", "בחירת סגנון המשחק למסעים אוטומטיים"],
-        "openingBookName": ["ספר פתיחות", "טעינת ספר פתיחות של Polyglot (.bin) או (.epd)"], "bookMoveOpacity": ["אטימות מסעי הספר (1 - 100%)", "שינוי האטימות של חצי ספר הפתיחות"], "bookMoveColorHex": ["צבע מסעי הספר", "צבע החצים של ספר הפתיחות"], "alwaysMyTurn": ["תמיד תורי", "התייחסות תמידית למצב כאילו תורך לשחק"], "moveDisplayDelay": ["השהיית הצגת מסע (ms)", "הצגת הצעות למסעים לאחר פרק הזמן הזה"], "onlyCalculateOwnTurn": ["רק בתורי", "קבלת הצעות למסעים רק בתורך"], "onlyShowTopMoves": ["המסעים הטובים ביותר בלבד", "הצגת המסע הטוב ביותר שהמנוע מצא בלבד"], "moveAsFilledSquares": ["שימוש במשבצות צבעוניות", "החלפת חצי המסעים במשבצות צבעוניות"], "opponentArrowColorHex": ["צבע מסע היריב", "הצבע של מסע היריב"], "primaryArrowColorHex": ["צבע המסע הראשי", "הצבע של המסע הטוב ביותר"], "reverseSide": ["החלפת צד", "חישוב המסעים הטובים ביותר של היריב"], "mistakeArrowColorHex": ["צבע טעות", "צבע מהלך גרוע יותר"],
-        "blunderArrowColorHex": ["צבע טעות חמורה", "צבע מהלך גרוע מאוד"],
-        "missArrowColorHex": ["צבע החמצה", "צבע מהלך שמחמיץ מט"],
-        "onlyShowWarningMoves": ["מהלכי אזהרה בלבד", "הסתר את כל שאר המהלכים"],
-        "markMistakeMoves": ["טעויות", "סמן טעויות"],
-        "markBlunderMoves": ["טעויות חמורות", "סמן טעויות חמורות"],
-        "markMissMoves": ["החמצות", "סמן מטים שהוחמצו"],
-        "secondaryArrowColorHex": ["צבע מסעים משניים", "הצבעים של מסעים אחרים"],
-        "ttsVoiceEnabled": ["הקראת מסעים", "האזינו למסעים הטובים ביותר"], "ttsTranslateAudio": ["תרגום ההקראה", "הקראת המסעים בשפה שנבחרה"], "ttsVoiceSpeed": ["מהירות דיבור (1 - 100)", "מספר גבוה יותר פירושו דיבור מהיר יותר"], "themeColorHex": ["צבע ערכת הנושא"], "boardColorHex": ["צבע הלוח"], "boardColorHex2": ["צבע הלוח 2"], "chessFont": ["סגנון כלי השחמט"], "backgroundTextureClass": ["מרקם רקע"],
-        "enableAdvancedElo": ["הפעלה", "הפעלת הגדרות Elo מתקדמות"], "advancedElo": ["Elo (1320 - 3190)", "המנוע מנסה לשחק ברמה הזאת"], "advancedEloDepth": ["עומק (1 - 500)", "עד איזה עומק המנוע יחשב"], "advancedEloSkill": ["רמת מיומנות (0 - 40)", "קביעת רמת המיומנות של המנוע"], "advancedEloThreads": ["תהליכונים (1 - 32)", "מספר התהליכונים שבהם ישתמש מנוע מרובה תהליכונים"], "advancedEloHash": ["טבלת גיבוב (1 - 33554432 MB)", "מגבלת הזיכרון של טבלת הגיבוב"], "advancedEloMaxError": ["שגיאה מרבית (0 - 1000)", "(נראה שאף מנוע אינו תומך בכך)"], "advancedEloProbability": ["הסתברות (0 - 1000)", "(נראה שאף מנוע אינו תומך בכך)"],
-        "renderOnExternalSite": ["הצגה באתר חיצוני", "הצגה על לוח אתר השחמט (למשל chess.com)"], "renderSquarePlayer": ["שליטת הכלים שלך", "סימון המשבצות שבשליטת הכלים שלך בירוק"], "renderSquareEnemy": ["שליטת כלי היריב", "סימון המשבצות שבשליטת כלי היריב באדום"], "renderSquareContested": ["משבצות במחלוקת", "סימון משבצות שבשליטת שני הצדדים בכתום"], "renderSquareSafe": ["משבצות ללא שליטה", "סימון בתכלת של משבצות שאינן בשליטת הכלים של אף אחד מהצדדים"], "renderPiecePlayerCapture": ["כלים שלך בסכנה", "הצגת 💧 על כלים שנמצאים בסכנת הכאה"], "renderPieceEnemyCapture": ["תקיפת כלי היריב", "הצגת 🩸 על כלים שכדאי לתקוף"], "renderPieceLongRange": ["ראיית אלכסונים","הצגת אלכסונים ארוכי טווח"], "renderPieceLongRangeStraight": ["ראיית טורים ושורות","הצגת טורים ושורות ארוכי טווח"], "renderKnightVision": ["ראיית פרש","הצגת המשבצות שהפרשים רואים"], "renderVisionSide": ["צד הראייה","של מי הכלים שיוצגו"], "enableEveryPieceEvals": ["הצגת תרומת הכלים", "ראו כמה כל כלי תורם לעמדה"], "feedbackEngineDepth": ["עומק חיפוש", "עומק היעד של Fairy Stockfish 14"], "enableEnemyFeedback": ["דירוג היריב", "דירוג מסעי היריב"], "enableMoveRatings": ["דירוג מסעים", "השוואת המסעים שלך למסע הטוב ביותר של המנוע"], "feedbackOnExternalSite": ["משוב באתר חיצוני", "הצגת משוב על לוח אתר השחמט (למשל chess.com)"],
-        "pipQuality": ["איכות החלונית הצפה","רזולוציה נמוכה יותר עשויה לפעול מהר יותר. ברירת מחדל: 50%."],
-        "pip": ["חלונית צפה", "חשוב! מונעת קפיאה של A.C.A.S!"], "pipBoard": ["הצגת הלוח", "הצגת הלוח כולו במקום טקסט בלבד"], "pipSan": ["רישום מסעים SAN", "שימוש ב־SAN בחלונית הצפה ובהקראת מסעים"], "movesOnDemand": ["מסעים לפי דרישה", "חישוב מסעים לכלים שאיתם אתם מקיימים אינטראקציה"], "onlySuggestPieces": ["הצעת כלים בלבד", "הצעה אילו כלים להזיז, בלי להציג מסעים מסוימים"], "isUserscriptGhost": ["סקריפט מוסתר","השארת ציורי A.C.A.S מחוץ לדף השחמט"],
-        "ghostScreenOverlay": ["ציור על המסך","השתמשו בשרת המקומי כדי לצייר מחוץ לדף השחמט"],
-        "ghostScreenOffsetX": ["X: היסט (px)",""],
-        "ghostScreenOffsetY": ["Y: היסט (px)",""], "useExternalChessEngine": ["מופעל", "האם המנוע החיצוני מופעל"], "instanceRestartTriggerCode": ["מקש להפעלה מחדש", "הפעלה מחדש של כל המופעים; שימושי במקרה של קריסה"], "concealAssistanceTriggerCode": ["מקש הסתרה", "הסתרה או הצגה של אפשרויות הסיוע (למשל חצי מסעים)"], "engineEnemyElo": ["דירוג Elo של היריב", "סיוע למנוע לשחק באופן אנושי יותר"], "concealAssistanceAutoDelayMs": ["הסתרה אוטומטית (ms)", "הסתרה אוטומטית לאחר פרק הזמן הזה"]
+        "showFutureMoves": [
+            "מסעים עתידיים",
+            "מסעים שהמנוע מצפה להם"
+        ],
+        "futureMoveCount": [
+            "מספר מסעים עתידיים"
+        ],
+        "futureMovesOnHover": [
+            "רק במעבר עכבר",
+            "הצג במעבר עכבר על הכלי"
+        ],
+        "concealAssistanceActive": [
+            "הסתרת עזרה",
+            "הסתרת רמזים והשהיית הדיבור בלי לעצור את הניתוח"
+        ],
+        "mediaKeepAlive": [
+            "שמע ברקע",
+            "מנסה להשאיר את האפליקציה פעילה כשהחלונית הצפה סגורה"
+        ],
+        "ghostScreenCapture": [
+            "קריאת המסך באמצעות השרת",
+            "לאפשר לשרת המקומי למצוא ולקרוא את הלוח בלי לשתף את המסך בדפדפן"
+        ],
+        "advancedSearchMode": [
+            "מצב חיפוש",
+            "בחירת מגבלת החיפוש"
+        ],
+        "advancedSearchMovetime": [
+            "זמן מנוע למהלך (מילישניות)",
+            "זמן לכל מהלך"
+        ],
+        "pipSharedBoard": [
+            "לוח משותף",
+            "שימוש בלוח אחד עם פרופילים אחרים"
+        ],
+        "pipEval": [
+            "הצגת הערכה",
+            "הצגת סרגל ההערכה והציון בכל מצבי החלונית הצפה"
+        ],
+        "feedbackMoveCounts": [
+            "ספירת מסעים בחלונית הצפה",
+            "הצגת מספר דירוגי המסעים מחוץ למצב למידה"
+        ],
+        "learningPvAnimation": [
+            "הנפשת ההמשך הטוב ביותר",
+            "הצגת ההמשך הטוב ביותר בהנפשה בלוח הצף"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "עצירה אחרי מסע היריב",
+            "עצירת ההנפשה כשהיריב מבצע מסע"
+        ],
+        "learningMode": [
+            "מצב למידה",
+            "סקור את המסע האחרון שלך בעזרת המנוע של פרופיל זה"
+        ],
+        "feedbackInPip": [
+            "משוב בחלונית הצפה",
+            "הצג משוב תמציתי בחלונית הצפה"
+        ],
+        "feedbackEloEstimate": [
+            "Elo משוער ודיוק",
+            "הצג דירוג משוער ודיוק"
+        ],
+        "feedbackEmojis": [
+            "אימוג׳י משוב",
+            "הצג אימוג׳י דירוג לצד המסעים שלך"
+        ],
+        "renderSquareAsDots": [
+            "שימוש בנקודות במרכז",
+            "הצגת צבעי המשבצות כנקודות קטנות במרכז במקום צביעת המשבצת כולה"
+        ],
+        "hintDetail": [
+            "פרטי המסע",
+            "בחרו מה לחשוף"
+        ],
+        "suggestEnemyPawn": [
+            "רגלי"
+        ],
+        "suggestEnemyKnight": [
+            "פרש"
+        ],
+        "suggestEnemyBishop": [
+            "רץ"
+        ],
+        "suggestEnemyRook": [
+            "צריח"
+        ],
+        "suggestEnemyQueen": [
+            "מלכה"
+        ],
+        "suggestEnemyKing": [
+            "מלך"
+        ],
+        "suggestEnemyOtherPieces": [
+            "כלים אחרים"
+        ],
+        "suggestPawn": [
+            "רגלי"
+        ],
+        "suggestKnight": [
+            "פרש"
+        ],
+        "suggestBishop": [
+            "רץ"
+        ],
+        "suggestRook": [
+            "צריח"
+        ],
+        "suggestQueen": [
+            "מלכה"
+        ],
+        "suggestKing": [
+            "מלך"
+        ],
+        "suggestOtherPieces": [
+            "כלים אחרים"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "הקראת מסעי היריב",
+            "האזינו למסע שהיריב ביצע זה עתה"
+        ],
+        "ttsAnnounceEvaluation": [
+            "הקראת שינויים ביתרון",
+            "האזינו כאשר אתם משיגים או מאבדים יתרון"
+        ],
+        "engineEnabled": [
+            "מופעל",
+            "הפעלה או כיבוי של המנוע הזה"
+        ],
+        "chessEngine": [
+            "מנוע שחמט",
+            "מידע נוסף כאן"
+        ],
+        "chessVariant": [
+            "וריאנט שחמט",
+            "מידע נוסף כאן"
+        ],
+        "useChess960": [
+            "שחמט אקראי (Chess960)",
+            "שימוש בווריאנט Chess960"
+        ],
+        "engineElo": [
+            "דירוג Elo של המנוע",
+            "מספר גבוה יותר פירושו מנוע חזק יותר"
+        ],
+        "webhookEnabled": [
+            "מופעל",
+            "מתן הרשאה לפרופיל הזה לשלוח הודעות webhook"
+        ],
+        "webhookUrl": [
+            "כתובת Discord webhook",
+            "שמרו על הכתובת הזאת בסוד"
+        ],
+        "webhookMessageTemplate": [
+            "תבנית הודעה",
+            "השתמשו ב־{variables} כדי להוסיף נתוני שחמט"
+        ],
+        "webhookIncludeBoard": [
+            "צירוף תמונת לוח",
+            "צירוף תמונה של לוח השחמט הנוכחי"
+        ],
+        "webhookIncludeRawUci": [
+            "UCI של המנוע ללא שינוי",
+            "שליחת שורות ה־UCI של המנוע ללא שינוי"
+        ],
+        "moveSuggestionAmount": [
+            "הצעות למסעים",
+            "כמה הצעות למסעים יוצגו"
+        ],
+        "maxMovetime": [
+            "זמן מרבי למסע (ms)",
+            "1000 ms הם שנייה אחת"
+        ],
+        "arrowOpacity": [
+            "אטימות סימוני המסעים (1 - 100%)",
+            "שינוי האטימות של המסעים המוצגים"
+        ],
+        "autoMove": [
+            "מסע אוטומטי",
+            "עבור Chess.com. לשימוש נגד בוטים בלבד"
+        ],
+        "autoMoveAfterUser": [
+            "אחרי המשתמש",
+            "התחלת מסעים אוטומטיים לאחר מסע המשתמש"
+        ],
+        "autoMoveLegit": [
+            "משחק בסגנון אנושי",
+            "ניסיון לגרום למסעים האוטומטיים להידמות למשחק אנושי"
+        ],
+        "autoMoveRandom": [
+            "מצב אקראי",
+            "ביצוע מסעים שאינם המסע הטוב ביותר"
+        ],
+        "displayMovesOnExternalSite": [
+            "מסעים באתר חיצוני",
+            "הצגת הצעות למסעים על לוח אתר השחמט (למשל chess.com)"
+        ],
+        "engineNodes": [
+            "צומתי חיפוש",
+            "יותר צמתים מאפשרים למנוע לנתח יותר עמדות"
+        ],
+        "lc0Weight": [
+            "משקלי רשת Lc0",
+            "מידע נוסף כאן"
+        ],
+        "legitModeType": [
+            "סגנון משחק",
+            "בחירת סגנון המשחק למסעים אוטומטיים"
+        ],
+        "openingBookName": [
+            "ספר פתיחות",
+            "טעינת ספר פתיחות של Polyglot (.bin) או (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "אטימות מסעי הספר (1 - 100%)",
+            "שינוי האטימות של חצי ספר הפתיחות"
+        ],
+        "bookMoveColorHex": [
+            "צבע מסעי הספר",
+            "צבע החצים של ספר הפתיחות"
+        ],
+        "alwaysMyTurn": [
+            "תמיד תורי",
+            "התייחסות תמידית למצב כאילו תורך לשחק"
+        ],
+        "moveDisplayDelay": [
+            "השהיית הצגת מסע (ms)",
+            "הצגת הצעות למסעים לאחר פרק הזמן הזה"
+        ],
+        "onlyCalculateOwnTurn": [
+            "רק בתורי",
+            "קבלת הצעות למסעים רק בתורך"
+        ],
+        "onlyShowTopMoves": [
+            "המסעים הטובים ביותר בלבד",
+            "הצגת המסע הטוב ביותר שהמנוע מצא בלבד"
+        ],
+        "moveAsFilledSquares": [
+            "שימוש במשבצות צבעוניות",
+            "החלפת חצי המסעים במשבצות צבעוניות"
+        ],
+        "opponentArrowColorHex": [
+            "צבע מסע היריב",
+            "הצבע של מסע היריב"
+        ],
+        "primaryArrowColorHex": [
+            "צבע המסע הראשי",
+            "הצבע של המסע הטוב ביותר"
+        ],
+        "reverseSide": [
+            "החלפת צד",
+            "חישוב המסעים הטובים ביותר של היריב"
+        ],
+        "mistakeArrowColorHex": [
+            "צבע טעות",
+            "צבע מהלך גרוע יותר"
+        ],
+        "blunderArrowColorHex": [
+            "צבע טעות חמורה",
+            "צבע מהלך גרוע מאוד"
+        ],
+        "missArrowColorHex": [
+            "צבע החמצה",
+            "צבע מהלך שמחמיץ מט"
+        ],
+        "onlyShowWarningMoves": [
+            "מהלכי אזהרה בלבד",
+            "הסתר את כל שאר המהלכים"
+        ],
+        "markMistakeMoves": [
+            "טעויות",
+            "סמן טעויות"
+        ],
+        "markBlunderMoves": [
+            "טעויות חמורות",
+            "סמן טעויות חמורות"
+        ],
+        "markMissMoves": [
+            "החמצות",
+            "סמן מטים שהוחמצו"
+        ],
+        "secondaryArrowColorHex": [
+            "צבע מסעים משניים",
+            "הצבעים של מסעים אחרים"
+        ],
+        "ttsVoiceEnabled": [
+            "הקראת מסעים",
+            "האזינו למסעים הטובים ביותר"
+        ],
+        "ttsTranslateAudio": [
+            "תרגום ההקראה",
+            "הקראת המסעים בשפה שנבחרה"
+        ],
+        "ttsVoiceSpeed": [
+            "מהירות דיבור (1 - 100)",
+            "מספר גבוה יותר פירושו דיבור מהיר יותר"
+        ],
+        "themeColorHex": [
+            "צבע ערכת הנושא"
+        ],
+        "boardColorHex": [
+            "צבע הלוח"
+        ],
+        "boardColorHex2": [
+            "צבע הלוח 2"
+        ],
+        "chessFont": [
+            "סגנון כלי השחמט"
+        ],
+        "backgroundTextureClass": [
+            "מרקם רקע"
+        ],
+        "enableAdvancedElo": [
+            "הפעלה",
+            "הפעלת הגדרות Elo מתקדמות"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "המנוע מנסה לשחק ברמה הזאת"
+        ],
+        "advancedEloDepth": [
+            "עומק (1 - 500)",
+            "עד איזה עומק המנוע יחשב"
+        ],
+        "advancedEloSkill": [
+            "רמת מיומנות (0 - 40)",
+            "קביעת רמת המיומנות של המנוע"
+        ],
+        "advancedEloThreads": [
+            "תהליכונים (1 - 32)",
+            "מספר התהליכונים שבהם ישתמש מנוע מרובה תהליכונים"
+        ],
+        "advancedEloHash": [
+            "טבלת גיבוב (1 - 33554432 MB)",
+            "מגבלת הזיכרון של טבלת הגיבוב"
+        ],
+        "advancedEloMaxError": [
+            "שגיאה מרבית (0 - 1000)",
+            "(נראה שאף מנוע אינו תומך בכך)"
+        ],
+        "advancedEloProbability": [
+            "הסתברות (0 - 1000)",
+            "(נראה שאף מנוע אינו תומך בכך)"
+        ],
+        "renderOnExternalSite": [
+            "הצגה באתר חיצוני",
+            "הצגה על לוח אתר השחמט (למשל chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "שליטת הכלים שלך",
+            "סימון המשבצות שבשליטת הכלים שלך בירוק"
+        ],
+        "renderSquareEnemy": [
+            "שליטת כלי היריב",
+            "סימון המשבצות שבשליטת כלי היריב באדום"
+        ],
+        "renderSquareContested": [
+            "משבצות במחלוקת",
+            "סימון משבצות שבשליטת שני הצדדים בכתום"
+        ],
+        "renderSquareSafe": [
+            "משבצות ללא שליטה",
+            "סימון בתכלת של משבצות שאינן בשליטת הכלים של אף אחד מהצדדים"
+        ],
+        "renderPiecePlayerCapture": [
+            "כלים שלך בסכנה",
+            "הצגת 💧 על כלים שנמצאים בסכנת הכאה"
+        ],
+        "renderPieceEnemyCapture": [
+            "תקיפת כלי היריב",
+            "הצגת 🩸 על כלים שכדאי לתקוף"
+        ],
+        "renderPieceLongRange": [
+            "ראיית אלכסונים",
+            "הצגת אלכסונים ארוכי טווח"
+        ],
+        "renderPieceLongRangeStraight": [
+            "ראיית טורים ושורות",
+            "הצגת טורים ושורות ארוכי טווח"
+        ],
+        "renderKnightVision": [
+            "ראיית פרש",
+            "הצגת המשבצות שהפרשים רואים"
+        ],
+        "renderVisionSide": [
+            "צד הראייה",
+            "של מי הכלים שיוצגו"
+        ],
+        "enableEveryPieceEvals": [
+            "הצגת תרומת הכלים",
+            "ראו כמה כל כלי תורם לעמדה"
+        ],
+        "feedbackEngineDepth": [
+            "עומק חיפוש",
+            "עומק היעד של Fairy Stockfish 14"
+        ],
+        "enableEnemyFeedback": [
+            "דירוג היריב",
+            "דירוג מסעי היריב"
+        ],
+        "enableMoveRatings": [
+            "דירוג מסעים",
+            "השוואת המסעים שלך למסע הטוב ביותר של המנוע"
+        ],
+        "feedbackOnExternalSite": [
+            "משוב באתר חיצוני",
+            "הצגת משוב על לוח אתר השחמט (למשל chess.com)"
+        ],
+        "pipQuality": [
+            "איכות החלונית הצפה",
+            "רזולוציה נמוכה יותר עשויה לפעול מהר יותר. ברירת מחדל: 50%."
+        ],
+        "pip": [
+            "חלונית צפה",
+            "חשוב! מונעת קפיאה של A.C.A.S!"
+        ],
+        "pipBoard": [
+            "הצגת הלוח",
+            "הצגת הלוח כולו במקום טקסט בלבד"
+        ],
+        "pipSan": [
+            "רישום מסעים SAN",
+            "שימוש ב־SAN בחלונית הצפה ובהקראת מסעים"
+        ],
+        "movesOnDemand": [
+            "מסעים לפי דרישה",
+            "חישוב מסעים לכלים שאיתם אתם מקיימים אינטראקציה"
+        ],
+        "onlySuggestPieces": [
+            "הצעת כלים בלבד",
+            "הצעה אילו כלים להזיז, בלי להציג מסעים מסוימים"
+        ],
+        "isUserscriptGhost": [
+            "סקריפט מוסתר",
+            "השארת ציורי A.C.A.S מחוץ לדף השחמט"
+        ],
+        "ghostScreenOverlay": [
+            "ציור על המסך",
+            "השתמשו בשרת המקומי כדי לצייר מחוץ לדף השחמט"
+        ],
+        "ghostScreenOffsetX": [
+            "X: היסט (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: היסט (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "מופעל",
+            "האם המנוע החיצוני מופעל"
+        ],
+        "instanceRestartTriggerCode": [
+            "מקש להפעלה מחדש",
+            "הפעלה מחדש של כל המופעים; שימושי במקרה של קריסה"
+        ],
+        "concealAssistanceTriggerCode": [
+            "מקש הסתרה",
+            "הסתרה או הצגה של אפשרויות הסיוע (למשל חצי מסעים)"
+        ],
+        "engineEnemyElo": [
+            "דירוג Elo של היריב",
+            "סיוע למנוע לשחק באופן אנושי יותר"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "הסתרה אוטומטית (ms)",
+            "הסתרה אוטומטית לאחר פרק הזמן הזה"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -138,6 +671,26 @@
             "screenPermission": "אפשרו לשרת החישוב להקליט את המסך בהגדרות macOS.",
             "noDisplays": "אין תמונות זמינות מהצגים. בדקו את הרשאות הקלטת המסך."
         },
+        "localPlay": {
+            "button": "שחק",
+            "name": "שחק נגד A.C.A.S",
+            "title": "שחק משחק שחמט מקומי נגד הגדרות A.C.A.S שלך",
+            "undo": "בטל",
+            "undoTitle": "בטל את המהלך האחרון",
+            "flip": "הפוך",
+            "flipTitle": "החלף צדדים",
+            "newGame": "חדש",
+            "newGameTitle": "התחל משחק חדש",
+            "close": "סגור",
+            "closeTitle": "סגור משחק",
+            "startFailed": "לא ניתן להתחיל משחק מקומי.",
+            "checkmateWin": "שחמט! ניצחת.",
+            "checkmateLoss": "שחמט! A.C.A.S ניצח.",
+            "stalemate": "תיקו (פט)",
+            "repetition": "תיקו (חזרה)",
+            "insufficientMaterial": "תיקו (חומר לא מספיק)",
+            "draw": "תיקו"
+        },
         "serverUpdate": {
             "title": "צריך לעדכן את השרת",
             "message": "עדכנו את שרת A.C.A.S המקומי לגרסה {version} או חדשה יותר, ואז הפעילו אותו מחדש. גרסאות ישנות עלולות שלא לעבוד כראוי עם האפליקציה הזו.",
@@ -154,7 +707,16 @@
             "dismiss": "הבנתי",
             "saveError": "לא ניתן לשמור את הטיפ הזה. ייתכן שהוא יופיע שוב בפעם הבאה."
         },
-        "ghostScreen": {"invalidOffset": "הזינו ערכי פיקסלים שלמים בין -1000 ל-1000.", "tagline":"התאימו את חוויית הרפאים","inactive":"הפעילו את הסקריפט המוסתר ואת השרת המקומי.","connecting":"מתחבר לשרת המקומי...","available":"שכבת המסך זמינה.","unavailable":"שכבת המסך אינה זמינה.","update":"עדכנו את השרת המקומי והתחברו מחדש.","paused":"שכבת המסך הושהתה. יש יותר מדי ציורים או שהשרת עסוק."},
+        "ghostScreen": {
+            "invalidOffset": "הזינו ערכי פיקסלים שלמים בין -1000 ל-1000.",
+            "tagline": "התאימו את חוויית הרפאים",
+            "inactive": "הפעילו את הסקריפט המוסתר ואת השרת המקומי.",
+            "connecting": "מתחבר לשרת המקומי...",
+            "available": "שכבת המסך זמינה.",
+            "unavailable": "שכבת המסך אינה זמינה.",
+            "update": "עדכנו את השרת המקומי והתחברו מחדש.",
+            "paused": "שכבת המסך הושהתה. יש יותר מדי ציורים או שהשרת עסוק."
+        },
         "pena": {
             "chattiness": "תגובות אוטומטיות",
             "chattinessHint": "באיזו תדירות Pena מדבר אחרי מהלכים",
@@ -225,13 +787,13 @@
             "temperatureHint": "0 נותן תוצאות צפויות, ערך גבוה יותר מוסיף גיוון",
             "chessLora": "LoRA לשחמט",
             "loraPena": "LoRA של Pena",
-            "loraOff": "כבוי, Inkling ללא התאמה",
+            "loraOff": "כבוי, Qwen ללא התאמה",
             "loraCustom": "LoRA משלכם",
-            "loraUnpublished": "עדיין לא פורסם, בינתיים Inkling פועל ללא התאמה",
+            "loraUnpublished": "עדיין לא פורסם, בינתיים Qwen פועל ללא התאמה",
             "loraScale": "עוצמת LoRA",
             "loraScaleHint": "1 היא העוצמה הרגילה, 0 מכבה",
             "ownLora": "LoRA משלכם",
-            "ownLoraHint": "מתאם LoRA בפורמט GGUF עבור Inkling 2 Mini",
+            "ownLoraHint": "מתאם LoRA בפורמט GGUF עבור Qwen3",
             "uploadLora": "העלאת LoRA",
             "uploadLoraLabel": "העלאת מתאם LoRA משלכם",
             "removeLora": "הסרת LoRA שמור",
@@ -260,8 +822,8 @@
             "connectingLocalServer": "מתחבר לשרת המקומי...",
             "downloadPena": "הורדת Pena",
             "effortNone": "ללא",
-            "coach": "מאמן שחמט שמסביר את העמדה",
-            "settingsSubtitle": "מחנך אישי ויועץ נוירוני",
+            "coach": "מאמן השחמט שלך",
+            "settingsSubtitle": "יועץ נוירוני שטועה לא מעט",
             "closeSettings": "סגירת הגדרות Pena",
             "model": "מודל",
             "savedModel": "מודל שמור",
@@ -288,8 +850,6 @@
             "brief": "קצר",
             "fullAdvice": "עצה מלאה",
             "explanationHint": "הסבר דינמי מפורט יותר, הסבר קצר תמציתי יותר",
-            "hideMoves": "לא לחשוף מסעים",
-            "hideMovesHint": "Pena משתף רעיונות ומגלה מהלכים רק אם מבקשים",
             "onlyAsked": "לדבר רק כששואלים",
             "onlyAskedHint": "Pena נשאר בשקט עד שתכתבו או תדברו אליו",
             "liveTeaching": "הדרכה חיה על הלוח",
@@ -428,7 +988,71 @@
             "previousMove": "המהלך הקודם",
             "nextMove": "המהלך הבא",
             "closePreview": "סגירת התצוגה המקדימה",
-            "chatUnavailable": "חבילת Pena זו עדיין לא תומכת בצ׳אט. הורידו את החבילה העדכנית ביותר כדי לשוחח עם Pena."
+            "chatUnavailable": "חבילת Pena זו עדיין לא תומכת בצ׳אט. הורידו את החבילה העדכנית ביותר כדי לשוחח עם Pena.",
+            "minimalMode": "גרסה מינימלית פועלת",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "מצב Pena",
+            "penaModeAuto": "אוטומטי (Qwen3 4B / גיבוי מינימלי)",
+            "penaModeDesktop": "מאמן מלא (שרת מקומי, Qwen3 4B)",
+            "penaModeLite": "WebGPU בדפדפן (Qwen3 4B)",
+            "penaModeInstant": "מינימלי (מיידי, ללא הורדה)",
+            "penaModeHint": "מצב אוטומטי מתחבר לשרת המקומי או עובר למצב מינימלי",
+            "penaModeHintMobile": "פועל אוטומטית במצב WebGPU בדפדפן או במצב מינימלי",
+            "conceptDemoBadge": "דוגמת מושג (המשחק החי לא משתנה)",
+            "conceptDemoExit": "חזרה למשחק",
+            "conceptDemoSlide": "שקופית {current}/{total}",
+            "conceptDemoStep": "{title}, שקופית {current}/{total}",
+            "conceptDemoPrev": "שקופית קודמת",
+            "conceptDemoNext": "שקופית הבאה",
+            "conceptDemoSlidesLabel": "שקופיות {title}",
+            "quickPromptsLabel": "שאלות אימון מהירות",
+            "quickGroupMoves": "מהלכים וטקטיקה",
+            "quickGroupStrategy": "אסטרטגיה ועמדה",
+            "quickGroupGame": "הערכה וסיכום",
+            "quickBestMove": "המהלך הטוב ביותר",
+            "quickHint": "רמז",
+            "quickWhy": "למה?",
+            "quickThreats": "איומים",
+            "quickMyLastMove": "המהלך האחרון שלי",
+            "quickTheirLastMove": "המהלך האחרון שלהם",
+            "quickMainPlan": "תוכנית ראשית",
+            "quickTargets": "מטרות",
+            "quickWorstPiece": "הכלי החלש ביותר",
+            "quickPawnBreak": "פריצת רגלי",
+            "quickTrades": "החלפות",
+            "quickKingSafety": "בטיחות המלך",
+            "quickWhoBetter": "מי בעמדה טובה יותר?",
+            "quickEndgame": "תוכנית סיום",
+            "quickExplainSimply": "הסבר פשוט",
+            "quickGameRecap": "סיכום המשחק",
+            "quickMore": "עוד",
+            "quickDeeperClue": "רמז עמוק יותר",
+            "quickShowMove": "הצג מהלך",
+            "quickShowLine": "הצג וריאנט",
+            "quickSecondOption": "אפשרות 2",
+            "quickWhatIf": "מה אם...",
+            "quickConceptDemos": "שיעורי מושגים",
+            "whatIfTitle": "בדוק כל מהלך חוקי",
+            "whatIfClose": "סגור",
+            "whatIfEmpty": "אין מהלכים חוקיים למסנן כלי זה.",
+            "filterAll": "הכול",
+            "filterPawn": "רגלי",
+            "conceptPickerTitle": "לוחות מושגים אינטראקטיביים",
+            "voiceCommandsLabel": "פקודות קוליות בהאזנה מתמדת",
+            "voiceCommandsTitle": "פקודות קוליות (אמור את שמות הכפתורים)",
+            "voiceCommandsUnsupported": "פקודות קוליות אינן נתמכות בדפדפן זה.",
+            "voiceLoadingLocal": "טוען מודל קול מקומי...",
+            "voiceLoadingLocalProgress": "טוען מודל קול מקומי... {percent}%",
+            "voiceMicBlocked": "הרשאת המיקרופון נחסמה.",
+            "voiceMicMissing": "לא נמצא מיקרופון עבור פקודות קוליות.",
+            "voiceNetworkError": "לא ניתן להתחבר לשירות הדיבור של הדפדפן (בדוק את החיבור).",
+            "voiceLocalError": "לא ניתן להפעיל את מודל הקול המקומי.",
+            "filterMovesLabel": "סינון מהלכים לפי כלי"
         },
         "weightsRuntime": "שיטת הרצה",
         "weightsTrain": "אימון עם DoppelMaia",
@@ -461,8 +1085,40 @@
         "suggestionMixPercentage": "בחרו מספר בין 0 ל־100",
         "variantSpeech": {
             "shoot": "ואז לירות חץ אל {square}",
-            "names": { "pawn": "רגלי", "lance": "רומח", "silver": "גנרל כסף", "gold": "גנרל זהב", "cannon": "תותח", "horse": "סוס", "elephant": "פיל", "advisor": "יועץ", "general": "גנרל", "chariot": "מרכבה", "soldier": "חייל", "dragonHorse": "סוס דרקון", "dragonKing": "מלך דרקון", "archbishop": "ארכיבישוף", "chancellor": "קנצלר", "amazon": "אמזונה", "hawk": "נץ", "ferz": "פרז", "wazir": "וזיר", "centaur": "קנטאור", "commoner": "מלך רגיל", "banner": "דגל", "drunkElephant": "פיל שיכור", "crownPrince": "יורש עצר", "dragon": "דרקון", "met": "מט", "khon": "קון", "aiwok": "איי ווק" },
-            "drop": "הצבת {piece} על {square}", "promoted": "{piece} מקודם", "promotionOnly": "קידום", "unknownPiece": "כלי {symbol}"
+            "names": {
+                "pawn": "רגלי",
+                "lance": "רומח",
+                "silver": "גנרל כסף",
+                "gold": "גנרל זהב",
+                "cannon": "תותח",
+                "horse": "סוס",
+                "elephant": "פיל",
+                "advisor": "יועץ",
+                "general": "גנרל",
+                "chariot": "מרכבה",
+                "soldier": "חייל",
+                "dragonHorse": "סוס דרקון",
+                "dragonKing": "מלך דרקון",
+                "archbishop": "ארכיבישוף",
+                "chancellor": "קנצלר",
+                "amazon": "אמזונה",
+                "hawk": "נץ",
+                "ferz": "פרז",
+                "wazir": "וזיר",
+                "centaur": "קנטאור",
+                "commoner": "מלך רגיל",
+                "banner": "דגל",
+                "drunkElephant": "פיל שיכור",
+                "crownPrince": "יורש עצר",
+                "dragon": "דרקון",
+                "met": "מט",
+                "khon": "קון",
+                "aiwok": "איי ווק"
+            },
+            "drop": "הצבת {piece} על {square}",
+            "promoted": "{piece} מקודם",
+            "promotionOnly": "קידום",
+            "unknownPiece": "כלי {symbol}"
         },
         "personality": {
             "legacyNotice": "ההעדפות הישנות הומרו בקירוב. הנוסחאות הישנות וההגדרות העוקפות לשעון, לצבע ולפתיחה אינן משוחזרות.",
@@ -474,39 +1130,356 @@
             "removeFailed": "לא ניתן להסיר את האישיות.",
             "build": "בניית אישיות או בדיקתה (.pbin)"
         },
-        "appearance": {"colors":"צבעים","colorsHint":"ערכת נושא ולוח","closeColors":"סגירת הגדרות צבע","customImage": "תמונת רקע מותאמת אישית", "blur": "טשטוש תמונה", "dim": "החשכת תמונה", "imageHint": "PNG, JPEG, WebP, GIF או AVIF, עד 10 MB. נשמרת רק בדפדפן הזה ולא נכללת בייצוא ההגדרות.", "noImage": "לא נבחרה תמונה", "chooseImage": "בחירת תמונת רקע", "removeImage": "הסרת תמונה", "noBook": "לא נטען ספר", "chooseBook": "בחירת ספר פתיחות", "removeBook": "הסרת ספר פתיחות", "loadingImage": "התמונה השמורה נטענת…", "imageUnavailable": "התמונה השמורה אינה זמינה. בחרו תמונה כדי לנסות שוב.", "invalidImage": "לא ניתן לקרוא את התמונה הזאת.", "imageType": "בחרו תמונת PNG, JPEG, WebP, GIF או AVIF.", "imageSize": "גודל התמונה חייב להיות 10 MB או פחות.", "imageSaveFailed": "לא ניתן לשמור את תמונת הרקע. ייתכן שהאחסון אינו זמין או מלא.", "imageRemoveFailed": "לא ניתן להסיר את תמונת הרקע השמורה.", "bookRemoveFailed": "לא ניתן להסיר את ספר הפתיחות.", "blurValue": "{value} פיקסלים", "dimValue": "{value} אחוזים", "textures": {"eclipse": "ליקוי", "pulsar": "פולסר", "supernova": "סופרנובה", "black-hole": "חור שחור", "none": "ללא", "chess": "שחמט", "paper": "נייר", "tartan": "בד משובץ", "boxes": "קופסאות", "dotted": "נקודות", "striped": "פסים", "circles": "עיגולים", "isometric": "איזומטרי", "abstract": "מופשט", "watercolor": "צבעי מים", "pastel-watercolor": "צבעי מים פסטליים", "frosted-glass": "זכוכית חלבית", "liquid-glass": "זכוכית נוזלית", "theme-glass": "זכוכית בצבע ערכת הנושא", "rainbow": "קשת", "linen": "פשתן", "woven": "אריג", "chevron": "זיגזג", "diamonds": "מעוינים", "blueprint": "שרטוט", "waves": "גלים", "aurora": "זוהר הקוטב", "topographic": "טופוגרפי", "starfield": "שמי כוכבים", "nebula": "ערפילית", "deep-space": "חלל עמוק", "hologram": "הולוגרמה", "orbital": "מסלולי", "synthwave": "סינת'ווייב", "cyberpunk": "סייברפאנק", "custom-image": "תמונה מותאמת אישית"}},
-        "settingsNavbarGlobalSubtitle": "ההגדרות משפיעות על כל המופעים", "settingsNavbarInstanceSubtitle": "ההגדרות משפיעות רק על המופע \"{instanceID}\"",
+        "appearance": {
+            "colors": "צבעים",
+            "colorsHint": "ערכת נושא ולוח",
+            "closeColors": "סגירת הגדרות צבע",
+            "customImage": "תמונת רקע מותאמת אישית",
+            "blur": "טשטוש תמונה",
+            "dim": "החשכת תמונה",
+            "imageHint": "PNG, JPEG, WebP, GIF או AVIF, עד 10 MB. נשמרת רק בדפדפן הזה ולא נכללת בייצוא ההגדרות.",
+            "noImage": "לא נבחרה תמונה",
+            "chooseImage": "בחירת תמונת רקע",
+            "removeImage": "הסרת תמונה",
+            "noBook": "לא נטען ספר",
+            "chooseBook": "בחירת ספר פתיחות",
+            "removeBook": "הסרת ספר פתיחות",
+            "loadingImage": "התמונה השמורה נטענת…",
+            "imageUnavailable": "התמונה השמורה אינה זמינה. בחרו תמונה כדי לנסות שוב.",
+            "invalidImage": "לא ניתן לקרוא את התמונה הזאת.",
+            "imageType": "בחרו תמונת PNG, JPEG, WebP, GIF או AVIF.",
+            "imageSize": "גודל התמונה חייב להיות 10 MB או פחות.",
+            "imageSaveFailed": "לא ניתן לשמור את תמונת הרקע. ייתכן שהאחסון אינו זמין או מלא.",
+            "imageRemoveFailed": "לא ניתן להסיר את תמונת הרקע השמורה.",
+            "bookRemoveFailed": "לא ניתן להסיר את ספר הפתיחות.",
+            "blurValue": "{value} פיקסלים",
+            "dimValue": "{value} אחוזים",
+            "textures": {
+                "eclipse": "ליקוי",
+                "pulsar": "פולסר",
+                "supernova": "סופרנובה",
+                "black-hole": "חור שחור",
+                "none": "ללא",
+                "chess": "שחמט",
+                "paper": "נייר",
+                "tartan": "בד משובץ",
+                "boxes": "קופסאות",
+                "dotted": "נקודות",
+                "striped": "פסים",
+                "circles": "עיגולים",
+                "isometric": "איזומטרי",
+                "abstract": "מופשט",
+                "watercolor": "צבעי מים",
+                "pastel-watercolor": "צבעי מים פסטליים",
+                "frosted-glass": "זכוכית חלבית",
+                "liquid-glass": "זכוכית נוזלית",
+                "theme-glass": "זכוכית בצבע ערכת הנושא",
+                "rainbow": "קשת",
+                "linen": "פשתן",
+                "woven": "אריג",
+                "chevron": "זיגזג",
+                "diamonds": "מעוינים",
+                "blueprint": "שרטוט",
+                "waves": "גלים",
+                "aurora": "זוהר הקוטב",
+                "topographic": "טופוגרפי",
+                "starfield": "שמי כוכבים",
+                "nebula": "ערפילית",
+                "deep-space": "חלל עמוק",
+                "hologram": "הולוגרמה",
+                "orbital": "מסלולי",
+                "synthwave": "סינת'ווייב",
+                "cyberpunk": "סייברפאנק",
+                "custom-image": "תמונה מותאמת אישית"
+            }
+        },
+        "settingsNavbarGlobalSubtitle": "ההגדרות משפיעות על כל המופעים",
+        "settingsNavbarInstanceSubtitle": "ההגדרות משפיעות רק על המופע \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "הדירוגים של Maia 2/3 משוערים. לניתוח אמין השתמשו ב־Stockfish.",
-            "winningMessages": ["זה היה קל מדי", "אחי, תפסיד לפעמים", "וואלה, נשארתי בלי מילים.", "אתה מגנוס?", "אחי, תרגיע קצת.", "הכול בזכותי… כלומר, בזכותך.", "שתה קצת מים", "יששששששש!!!!!"],
-            "losingMessages": ["הלך עלינו?", "אממ...", "אתה יכול יותר.", "יאללה, למשחק הבא.", "מההההההה??", "דווקא שיחקת טוב", "הכול טוב", "גם מגנוס עושה טעויות"],
+            "winningMessages": [
+                "זה היה קל מדי",
+                "אחי, תפסיד לפעמים",
+                "וואלה, נשארתי בלי מילים.",
+                "אתה מגנוס?",
+                "אחי, תרגיע קצת.",
+                "הכול בזכותי… כלומר, בזכותך.",
+                "שתה קצת מים",
+                "יששששששש!!!!!"
+            ],
+            "losingMessages": [
+                "הלך עלינו?",
+                "אממ...",
+                "אתה יכול יותר.",
+                "יאללה, למשחק הבא.",
+                "מההההההה??",
+                "דווקא שיחקת טוב",
+                "הכול טוב",
+                "גם מגנוס עושה טעויות"
+            ],
             "drawMessage": "תיקו, משחק יפה",
-            "bookSummary": "היה מהספר", "bookSpeech": "מהספר",
-            "summaryLabels": ["היה ניטרלי", "היה אי־דיוק", "היה טעות", "היה טעות חמורה", "היה הרסני", "היה טוב", "היה מצוין", "היה הטוב ביותר", "היה חלש"],
-            "speechLabels": ["ניטרלי", "אי־דיוק", "טעות", "טעות חמורה", "הרסני", "טוב", "מצוין", "הטוב ביותר", "חלש"], "forcedSpeech": "כפוי",
-            "forcedSummary": "היה כפוי", "beatsEngine": "היה טוב מהמנוע", "learningWaiting": "שחק מסע כדי לראות משוב",
-            "learningUnavailable": "{move}: ממתין להערכות", "recorded": "הערכות שמורות עשויות להתבסס על עומקי חיפוש שונים.",
-            "eloEstimate": "Elo משוער", "accuracy": "דיוק",
-            "yours": "שלך", "opponent": "יריב", "played": "שוחק",
-            "labels": ["ניטרלי", "אי־דיוק", "טעות", "טעות חמורה", "הרסני", "מסע טוב", "מצוין", "המסע הטוב ביותר", "מסע חלש"], "forced": "מסע כפוי", "provisional": "ראשוני", "eval": "הערכה", "best": "הטוב ביותר", "loss": "אובדן בהערכה", "depth": "עומק", "engine": "מנוע", "bestLine": "ההמשך הטוב ביותר", "playedLine": "ההמשך ששוחק", "critical": "מסע קריטי.", "waiting": "בהמתנה למסע מתועד.", "mismatch": "היסטוריית המסעים אינה תואמת או שהווריאנט אינו נתמך.", "analyzing": "ניתוח {move}…", "unavailable": "ההערכה אינה זמינה."
+            "bookSummary": "היה מהספר",
+            "bookSpeech": "מהספר",
+            "summaryLabels": [
+                "היה ניטרלי",
+                "היה אי־דיוק",
+                "היה טעות",
+                "היה טעות חמורה",
+                "היה הרסני",
+                "היה טוב",
+                "היה מצוין",
+                "היה הטוב ביותר",
+                "היה חלש"
+            ],
+            "speechLabels": [
+                "ניטרלי",
+                "אי־דיוק",
+                "טעות",
+                "טעות חמורה",
+                "הרסני",
+                "טוב",
+                "מצוין",
+                "הטוב ביותר",
+                "חלש"
+            ],
+            "forcedSpeech": "כפוי",
+            "forcedSummary": "היה כפוי",
+            "beatsEngine": "היה טוב מהמנוע",
+            "learningWaiting": "שחק מסע כדי לראות משוב",
+            "learningUnavailable": "{move}: ממתין להערכות",
+            "recorded": "הערכות שמורות עשויות להתבסס על עומקי חיפוש שונים.",
+            "eloEstimate": "Elo משוער",
+            "accuracy": "דיוק",
+            "yours": "שלך",
+            "opponent": "יריב",
+            "played": "שוחק",
+            "labels": [
+                "ניטרלי",
+                "אי־דיוק",
+                "טעות",
+                "טעות חמורה",
+                "הרסני",
+                "מסע טוב",
+                "מצוין",
+                "המסע הטוב ביותר",
+                "מסע חלש"
+            ],
+            "forced": "מסע כפוי",
+            "provisional": "ראשוני",
+            "eval": "הערכה",
+            "best": "הטוב ביותר",
+            "loss": "אובדן בהערכה",
+            "depth": "עומק",
+            "engine": "מנוע",
+            "bestLine": "ההמשך הטוב ביותר",
+            "playedLine": "ההמשך ששוחק",
+            "critical": "מסע קריטי.",
+            "waiting": "בהמתנה למסע מתועד.",
+            "mismatch": "היסטוריית המסעים אינה תואמת או שהווריאנט אינו נתמך.",
+            "analyzing": "ניתוח {move}…",
+            "unavailable": "ההערכה אינה זמינה."
         },
-        "moveSpeech": {"hintPiece": "הזיזו את הכלי שבמשבצת {square}", "hintDestination": "הזיזו למשבצת {square}", "hintsFiltered": "ההצעות סוננו", "opponent": "היריב: {move}", "advantage": ["אתם בפיגור גדול", "אתם בפיגור", "אתם בפיגור קל", "העמדה שווה", "יש לכם יתרון קל", "אתם ביתרון", "יש לכם יתרון מכריע"], "lang": "he-IL", "pieces": {"K": "מלך", "Q": "מלכה", "R": "צריח", "B": "רץ", "N": "פרש"}, "move": "{piece} אל {square}", "capture": "{piece} מכה ב־{square}", "origin": "{piece} מ־{square}", "promotion": "הכתרה: {piece}", "castleKingside": "הצרחה קטנה", "castleQueenside": "הצרחה גדולה", "check": "שח", "checkmate": "מט"},
+        "moveSpeech": {
+            "hintPiece": "הזיזו את הכלי שבמשבצת {square}",
+            "hintDestination": "הזיזו למשבצת {square}",
+            "hintsFiltered": "ההצעות סוננו",
+            "opponent": "היריב: {move}",
+            "advantage": [
+                "אתם בפיגור גדול",
+                "אתם בפיגור",
+                "אתם בפיגור קל",
+                "העמדה שווה",
+                "יש לכם יתרון קל",
+                "אתם ביתרון",
+                "יש לכם יתרון מכריע"
+            ],
+            "lang": "he-IL",
+            "pieces": {
+                "K": "מלך",
+                "Q": "מלכה",
+                "R": "צריח",
+                "B": "רץ",
+                "N": "פרש"
+            },
+            "move": "{piece} אל {square}",
+            "capture": "{piece} מכה ב־{square}",
+            "origin": "{piece} מ־{square}",
+            "promotion": "הכתרה: {piece}",
+            "castleKingside": "הצרחה קטנה",
+            "castleQueenside": "הצרחה גדולה",
+            "check": "שח",
+            "checkmate": "מט"
+        },
         "dynamicSettings": {
             "opponentMoveTime": "זמן המסע של היריב (מילישניות)",
             "opponentMoveTimeHint": "משך תור היריב שנצפה, לא זמן השעון. עקומה ליניארית X = Y מתאימה את זמן המסע המרבי; נדרשת צפייה בתור מלא.",
             "materialBalance": "מאזן חומר (cp)",
             "materialBalanceHint": "החומר שלך פחות חומר היריב (רגלי 100, פרש 320, רץ 330, צריח 500, מלכה 900). התאמת מאמץ החיפוש להפרש; כלים רגילים בלבד.",
-            "useText": "שימוש בטקסט", "textLabel": "טקסט", "pointText": "טקסט מותאם לנקודה שנבחרה", "customText": "טקסט מותאם אישית", "useTextHint": "שימוש בטקסט הזה בדיוק בנקודה שנבחרה. מותר גם טקסט ריק.", "emptyText": "(טקסט ריק)", "addValuePointHint": "הוספת נקודה לקו שנבחר", "textStepHint": "הטקסט משתנה בכל נקודה. בחרו אפשרות שמורה או הזינו טקסט מותאם ובחרו שימוש בטקסט; לא מחושבים ערכי ביניים בין טקסטים.", "invalidEngineText": "אפשרות המנוע הזאת אינה יכולה להכיל סוגריים זוויתיים או תווי בקרה, או להיות המילה השמורה \"value\".",
-            "title": "הגדרות דינמיות", "subtitle": "התאמת ההגדרות לשינויים במשחק", "addLine": "＋ קו", "removeLine": "הסרת קו", "addPoint": "＋ נקודה", "deletePoint": "מחיקת נקודה", "curve": "עקומה", "selectLine": "בחירת קו", "step": "מדורג", "linear": "ליניארי", "smooth": "חלק", "pieceCount": "מספר הכלים", "moveNumber": "מספר המסע", "evaluation": "הערכה (היתרון שלך, cp)", "close": "סגירת עורך הגרף", "variable": "משתנה הגרף", "chooseSetting": "ההגדרה להצגה ולעריכה", "zoomIn": "התקרבות", "zoomOut": "התרחקות", "fit": "התאמת הגרף לתצוגה", "coordinates": "קואורדינטות הנקודה שנבחרה", "pointX": "ערך X של הנקודה שנבחרה", "pointY": "ערך Y של הנקודה שנבחרה",
-            "evaluationHint": "היתרון שלך: ערך שלילי פירושו פיגור, אפס פירושו שוויון וערך חיובי פירושו יתרון. נעשה שימוש בהערכה הראשית האחרונה שהושלמה.", "fitHint": "התאמת שני הצירים עם מרווח סביב הקו", "graphHint": "גררו נקודות כדי להזיז אותן ורווח ריק כדי להזיז את התצוגה. צבטו או גללו לשינוי קנה המידה. מקשי החצים מזיזים את הנקודה שנבחרה; Shift מזיז אותה בעשרה צעדים. Delete מוחק אותה.", "exitFullscreen": "יציאה מגרף במסך מלא", "fullscreen": "גרף במסך מלא", "instance": "מופע", "equal": "שוויון (0 cp)", "visibility": "הצגה והחלה של העקומה הזאת, או הסתרה והשבתה שלה", "enableLine": "הפעלה והצגה של {setting} מתוך {profile}", "selectedLine": "נבחרו: {setting}, {profile}", "chooseLine": "בחירת {setting}, {profile}", "currentValue": "הערך הנוכחי של {setting}",
-            "otherVariable": "אין קווי פרופיל עבור {variable}. העקומות הקיימות משתמשות ב־", "noLines": "עדיין אין קווי פרופיל. בחרו הגדרה ואז ＋ קו.", "existingCurve": "עקומה אחת לכל הגדרה ופרופיל מונעת התנגשויות. העקומה הקיימת משתמשת ב־{variable}. ערכו או הסירו אותה כדי להחליף משתנה.", "addForProfile": "הוספת {setting} עבור {profile}", "enableFirst": "כדי להוסיף נקודה, הפעילו קודם את הקו במקרא", "addPointHint": "הוספת נקודה עם קואורדינטות שלמות לקו שנבחר", "stepLocked": "מצב מדורג הוא קבוע בהגדרה הזאת.", "editing": "עריכת {setting} מתוך {profile}.", "removeFromProfile": "הסרת {setting} מתוך {profile}", "point": "נקודה {number}", "selectPoint": "בחרו נקודה כדי לערוך את הקואורדינטות שלה.", "profileLines": "קווי פרופיל של {setting}", "saveError": "לא ניתן לשמור את הגרף. בדקו את החיבור לסקריפט המשתמש.", "variableLink": "שימוש ב־{variable}: פתיחת העקומות הקיימות",
-            "removeConfirm": "להסיר את הקו {setting} מהפרופיל \"{profile}\"?\n\nכל הנקודות שלו יימחקו וערך ברירת המחדל השמור של ההגדרה ישוחזר.", "none": "ללא", "savedDefault": "ברירת מחדל שמורה", "unavailable": "{value} (לא זמין)", "override": "עקיפה דינמית פעילה: {value} ({variable}: {position}).", "waiting": "העקומה הדינמית מופעלת · בהמתנה ל־{variable}.", "defaultActive": "העקומה הדינמית מופעלת · כאן נעשה שימוש בברירת המחדל השמורה.", "disabled": "העקומה הדינמית מושבתת.", "noCurve": "אין עקומה דינמית מופעלת.", "description": "הערך השמור: {value}. שדה הקלט שומר את הערך הניתן לעריכה; משתמשים בו כשאף עקומה אינה חלה. פתחו הגדרות דינמיות כדי לערוך את העקומה.", "openSetting": "פתיחת הגדרות דינמיות עבור {setting}"
+            "useText": "שימוש בטקסט",
+            "textLabel": "טקסט",
+            "pointText": "טקסט מותאם לנקודה שנבחרה",
+            "customText": "טקסט מותאם אישית",
+            "useTextHint": "שימוש בטקסט הזה בדיוק בנקודה שנבחרה. מותר גם טקסט ריק.",
+            "emptyText": "(טקסט ריק)",
+            "addValuePointHint": "הוספת נקודה לקו שנבחר",
+            "textStepHint": "הטקסט משתנה בכל נקודה. בחרו אפשרות שמורה או הזינו טקסט מותאם ובחרו שימוש בטקסט; לא מחושבים ערכי ביניים בין טקסטים.",
+            "invalidEngineText": "אפשרות המנוע הזאת אינה יכולה להכיל סוגריים זוויתיים או תווי בקרה, או להיות המילה השמורה \"value\".",
+            "title": "הגדרות דינמיות",
+            "subtitle": "התאמת ההגדרות לשינויים במשחק",
+            "addLine": "＋ קו",
+            "removeLine": "הסרת קו",
+            "addPoint": "＋ נקודה",
+            "deletePoint": "מחיקת נקודה",
+            "curve": "עקומה",
+            "selectLine": "בחירת קו",
+            "step": "מדורג",
+            "linear": "ליניארי",
+            "smooth": "חלק",
+            "pieceCount": "מספר הכלים",
+            "moveNumber": "מספר המסע",
+            "evaluation": "הערכה (היתרון שלך, cp)",
+            "close": "סגירת עורך הגרף",
+            "variable": "משתנה הגרף",
+            "chooseSetting": "ההגדרה להצגה ולעריכה",
+            "zoomIn": "התקרבות",
+            "zoomOut": "התרחקות",
+            "fit": "התאמת הגרף לתצוגה",
+            "coordinates": "קואורדינטות הנקודה שנבחרה",
+            "pointX": "ערך X של הנקודה שנבחרה",
+            "pointY": "ערך Y של הנקודה שנבחרה",
+            "evaluationHint": "היתרון שלך: ערך שלילי פירושו פיגור, אפס פירושו שוויון וערך חיובי פירושו יתרון. נעשה שימוש בהערכה הראשית האחרונה שהושלמה.",
+            "fitHint": "התאמת שני הצירים עם מרווח סביב הקו",
+            "graphHint": "גררו נקודות כדי להזיז אותן ורווח ריק כדי להזיז את התצוגה. צבטו או גללו לשינוי קנה המידה. מקשי החצים מזיזים את הנקודה שנבחרה; Shift מזיז אותה בעשרה צעדים. Delete מוחק אותה.",
+            "exitFullscreen": "יציאה מגרף במסך מלא",
+            "fullscreen": "גרף במסך מלא",
+            "instance": "מופע",
+            "equal": "שוויון (0 cp)",
+            "visibility": "הצגה והחלה של העקומה הזאת, או הסתרה והשבתה שלה",
+            "enableLine": "הפעלה והצגה של {setting} מתוך {profile}",
+            "selectedLine": "נבחרו: {setting}, {profile}",
+            "chooseLine": "בחירת {setting}, {profile}",
+            "currentValue": "הערך הנוכחי של {setting}",
+            "otherVariable": "אין קווי פרופיל עבור {variable}. העקומות הקיימות משתמשות ב־",
+            "noLines": "עדיין אין קווי פרופיל. בחרו הגדרה ואז ＋ קו.",
+            "existingCurve": "עקומה אחת לכל הגדרה ופרופיל מונעת התנגשויות. העקומה הקיימת משתמשת ב־{variable}. ערכו או הסירו אותה כדי להחליף משתנה.",
+            "addForProfile": "הוספת {setting} עבור {profile}",
+            "enableFirst": "כדי להוסיף נקודה, הפעילו קודם את הקו במקרא",
+            "addPointHint": "הוספת נקודה עם קואורדינטות שלמות לקו שנבחר",
+            "stepLocked": "מצב מדורג הוא קבוע בהגדרה הזאת.",
+            "editing": "עריכת {setting} מתוך {profile}.",
+            "removeFromProfile": "הסרת {setting} מתוך {profile}",
+            "point": "נקודה {number}",
+            "selectPoint": "בחרו נקודה כדי לערוך את הקואורדינטות שלה.",
+            "profileLines": "קווי פרופיל של {setting}",
+            "saveError": "לא ניתן לשמור את הגרף. בדקו את החיבור לסקריפט המשתמש.",
+            "variableLink": "שימוש ב־{variable}: פתיחת העקומות הקיימות",
+            "removeConfirm": "להסיר את הקו {setting} מהפרופיל \"{profile}\"?\n\nכל הנקודות שלו יימחקו וערך ברירת המחדל השמור של ההגדרה ישוחזר.",
+            "none": "ללא",
+            "savedDefault": "ברירת מחדל שמורה",
+            "unavailable": "{value} (לא זמין)",
+            "override": "עקיפה דינמית פעילה: {value} ({variable}: {position}).",
+            "waiting": "העקומה הדינמית מופעלת · בהמתנה ל־{variable}.",
+            "defaultActive": "העקומה הדינמית מופעלת · כאן נעשה שימוש בברירת המחדל השמורה.",
+            "disabled": "העקומה הדינמית מושבתת.",
+            "noCurve": "אין עקומה דינמית מופעלת.",
+            "description": "הערך השמור: {value}. שדה הקלט שומר את הערך הניתן לעריכה; משתמשים בו כשאף עקומה אינה חלה. פתחו הגדרות דינמיות כדי לערוך את העקומה.",
+            "openSetting": "פתיחת הגדרות דינמיות עבור {setting}"
         },
-        "activityLog": {"showMilliseconds": "הצגת שניות ואלפיות השנייה בלבד", "hideMilliseconds": "הצגת חותמות זמן מלאות", "copyLog": "העתקת הרשומות הגלויות", "copiedLog": "הועתק", "copiedEntries": "הועתקו {count} רשומות", "copyFailed": "ההעתקה נכשלה: {error}", "profile": "פרופיל", "engine": "מנוע", "site": "אתר", "externalEngine": "מנוע חיצוני", "title": "יומן פעילות", "subtitle": "הודעות מנוע, שינויים דינמיים, אזהרות ושגיאות", "show": "הצגה", "search": "חיפוש", "searchPlaceholder": "חיפוש ברשומות היומן...", "discordMessagePlaceholder": "כתבו כאן את הודעת ה־Discord שלכם...", "clear": "ניקוי היומן", "filter": "סינון פעילות לפי סוג", "all": "כל הפעילות", "close": "סגירת יומן הפעילות", "instance": "מופע", "empty": "עדיין אין רשומות ביומן.", "enableLogging": "רישום הפעילות כבוי - לחצו להפעלה", "disableLogging": "רישום הפעילות פועל - לחצו לכיבוי", "status": "מוצגות {shown} · סך הכול {total}", "types": {"engine-input": "קלט מנוע", "engine-output": "פלט מנוע", "dynamic-change": "שינויים דינמיים", "setting-change": "שינויי הגדרות", "engine": "מחזור חיי המנוע", "instance": "מחזור חיי המופע", "game": "אירועי משחק", "site": "הודעות אתר", "warning": "אזהרות", "error": "שגיאות", "app": "אירועי יישום"}},
-        "profileRemovalWarning": "האם להסיר את הפרופיל הזה?\n\nלא ניתן לבטל את הפעולה הזאת.", "settingsResetWarning": "האם לאפס את ההגדרות?\n\nאזהרה: כל התצורה תאופס ולא ניתן יהיה לבטל זאת!", "refreshSiteNotification": "רעננו את האתר החיצוני כדי לראות את השינויים!", "configImportSuccess": "ההגדרות יובאו בהצלחה מקובץ התצורה!", "configInvalidError": "קובץ תצורה לא תקין: חסרים המפתחות \"global\" או \"instance\"!", "configUnknownError": "שגיאה בטעינת ההגדרות!", "configInvalidFiletype": "סוג קובץ שגוי. בחרו קובץ תצורה מסוג .json.", "profileNamePrompt": "הזינו את שם הפרופיל:", "profileNameExists": "השם הזה כבר קיים!", "newInstanceRequest": "נמצא משחק חדש!", "dependingOnNetworkSpeed": "בשימוש הראשון טעינת המנוע עשויה להימשך זמן רב יותר, בהתאם למהירות הרשת. אם זה אינו השימוש הראשון, או שהטעינה נראית תקועה ואינה מסתיימת, נסו לרענן את הדף.", "engineSkillLevel": "רמת המיומנות של המנוע", "engineSearchDepth": "עומק חיפוש", "engineNotLimitedSkillLevel": "רמת המיומנות של המנוע אינה מוגבלת", "engineNoLimitations": "עוצמת המנוע אינה מוגבלת; פועל ללא מגבלת עומק!", "maiaNodeWarning": "משקלי Maia פועלים בצורה הטובה ביותר ללא חיפוש. השתמשו בצומת חיפוש אחד (1) בלבד!", "failedToEnableBuffer": "שגיאה קריטית: COI לא הצליח להפעיל את SharedArrayBuffer. דווחו על הבעיה ב־GitHub!", "ownTurnMightNotWorkVariants": "ייתכן שההגדרה „רק בתורי” לא תפעל בווריאנטים מסוימים!", "emptyBoardChesscomWarning": "נראה שהלוח ריק. כנראה האתר מציג אותו כתמונה ש־A.C.A.S אינו יכול לקרוא.\n\nבהגדרות Chess.com, כבו את „Piece Animations: Arcade” ובחרו „None”!", "engineWord": "מנוע", "enginesWord": "מנועים", "variantNotSupported": "הווריאנט אינו נתמך", "showFenBtn": "הצגת FEN", "hideFenBtn": "הסתרת FEN", "instanceVariant": "וריאנט השחמט של המופע", "instanceDomain": "הדומיין של המופע", "instanceFen": "FEN של המופע", "openInstanceSettingsBtn": "פתיחת הגדרות המופע", "losingConnection": "החיבור מתנתק", "revisitReconnect": "חזרו לדף כדי להתחבר מחדש", "winning": "ביתרון", "losing": "בפיגור",
+        "activityLog": {
+            "showMilliseconds": "הצגת שניות ואלפיות השנייה בלבד",
+            "hideMilliseconds": "הצגת חותמות זמן מלאות",
+            "copyLog": "העתקת הרשומות הגלויות",
+            "copiedLog": "הועתק",
+            "copiedEntries": "הועתקו {count} רשומות",
+            "copyFailed": "ההעתקה נכשלה: {error}",
+            "profile": "פרופיל",
+            "engine": "מנוע",
+            "site": "אתר",
+            "externalEngine": "מנוע חיצוני",
+            "title": "יומן פעילות",
+            "subtitle": "הודעות מנוע, שינויים דינמיים, אזהרות ושגיאות",
+            "show": "הצגה",
+            "search": "חיפוש",
+            "searchPlaceholder": "חיפוש ברשומות היומן...",
+            "discordMessagePlaceholder": "כתבו כאן את הודעת ה־Discord שלכם...",
+            "clear": "ניקוי היומן",
+            "filter": "סינון פעילות לפי סוג",
+            "all": "כל הפעילות",
+            "close": "סגירת יומן הפעילות",
+            "instance": "מופע",
+            "empty": "עדיין אין רשומות ביומן.",
+            "enableLogging": "רישום הפעילות כבוי - לחצו להפעלה",
+            "disableLogging": "רישום הפעילות פועל - לחצו לכיבוי",
+            "status": "מוצגות {shown} · סך הכול {total}",
+            "types": {
+                "engine-input": "קלט מנוע",
+                "engine-output": "פלט מנוע",
+                "dynamic-change": "שינויים דינמיים",
+                "setting-change": "שינויי הגדרות",
+                "engine": "מחזור חיי המנוע",
+                "instance": "מחזור חיי המופע",
+                "game": "אירועי משחק",
+                "site": "הודעות אתר",
+                "warning": "אזהרות",
+                "error": "שגיאות",
+                "app": "אירועי יישום"
+            }
+        },
+        "profileRemovalWarning": "האם להסיר את הפרופיל הזה?\n\nלא ניתן לבטל את הפעולה הזאת.",
+        "settingsResetWarning": "האם לאפס את ההגדרות?\n\nאזהרה: כל התצורה תאופס ולא ניתן יהיה לבטל זאת!",
+        "refreshSiteNotification": "רעננו את האתר החיצוני כדי לראות את השינויים!",
+        "configImportSuccess": "ההגדרות יובאו בהצלחה מקובץ התצורה!",
+        "configInvalidError": "קובץ תצורה לא תקין: חסרים המפתחות \"global\" או \"instance\"!",
+        "configUnknownError": "שגיאה בטעינת ההגדרות!",
+        "configInvalidFiletype": "סוג קובץ שגוי. בחרו קובץ תצורה מסוג .json.",
+        "profileNamePrompt": "הזינו את שם הפרופיל:",
+        "profileNameExists": "השם הזה כבר קיים!",
+        "newInstanceRequest": "נמצא משחק חדש!",
+        "dependingOnNetworkSpeed": "בשימוש הראשון טעינת המנוע עשויה להימשך זמן רב יותר, בהתאם למהירות הרשת. אם זה אינו השימוש הראשון, או שהטעינה נראית תקועה ואינה מסתיימת, נסו לרענן את הדף.",
+        "engineSkillLevel": "רמת המיומנות של המנוע",
+        "engineSearchDepth": "עומק חיפוש",
+        "engineNotLimitedSkillLevel": "רמת המיומנות של המנוע אינה מוגבלת",
+        "engineNoLimitations": "עוצמת המנוע אינה מוגבלת; פועל ללא מגבלת עומק!",
+        "maiaNodeWarning": "משקלי Maia פועלים בצורה הטובה ביותר ללא חיפוש. השתמשו בצומת חיפוש אחד (1) בלבד!",
+        "failedToEnableBuffer": "שגיאה קריטית: COI לא הצליח להפעיל את SharedArrayBuffer. דווחו על הבעיה ב־GitHub!",
+        "ownTurnMightNotWorkVariants": "ייתכן שההגדרה „רק בתורי” לא תפעל בווריאנטים מסוימים!",
+        "emptyBoardChesscomWarning": "נראה שהלוח ריק. כנראה האתר מציג אותו כתמונה ש־A.C.A.S אינו יכול לקרוא.\n\nבהגדרות Chess.com, כבו את „Piece Animations: Arcade” ובחרו „None”!",
+        "engineWord": "מנוע",
+        "enginesWord": "מנועים",
+        "variantNotSupported": "הווריאנט אינו נתמך",
+        "showFenBtn": "הצגת FEN",
+        "hideFenBtn": "הסתרת FEN",
+        "instanceVariant": "וריאנט השחמט של המופע",
+        "instanceDomain": "הדומיין של המופע",
+        "instanceFen": "FEN של המופע",
+        "openInstanceSettingsBtn": "פתיחת הגדרות המופע",
+        "losingConnection": "החיבור מתנתק",
+        "revisitReconnect": "חזרו לדף כדי להתחבר מחדש",
+        "winning": "ביתרון",
+        "losing": "בפיגור",
         "otherUserscriptManagerWarning": "מומלץ בחום להשתמש ב-Tampermonkey לחוויה הטובה ביותר. אפשרויות אחרות אולי יעבדו, אך ללא התחייבות.",
-        "excessiveTabChangeWarning": "אזהרה: זוהה מעבר תכוף מדי בין לשוניות. המשך המעברים עלול להוביל לחסימה.\n\nכדי להימנע מהצורך לעבור בין לשוניות:\n- פתחו שני חלונות זה לצד זה\n- הציגו מסעים בדף (קל לזהות זאת)\n- הפעילו הקראת מסעים (TTS)\n- הפעילו את החלונית הצפה\n- השתמש בפיצול כרטיסיות אם הדפדפן תומך בכך\n- במחשב אפשר לצייר על המסך בעזרת השרת המקומי", "instanceConnectionTermination": "המופע הופסק עקב אובדן חיבור.\n\nזה לא היה צפוי? חזרו ללשונית כדי להפעיל מחדש את A.C.A.S.", "calculationDepth": "עומק", "thankYouTranslator": "תודה למתרגמים", "serverOpen": "מחובר לשרת!", "serverClose": "לא ניתן להתחבר לשרת המנוע החיצוני!\n\nודאו שהשרת מותקן ופועל. מתבצע ניסיון להתחבר מחדש...", "websocketError": "שגיאת WebSocket:", "unknownWebsocketError": "שגיאה לא ידועה. ייתכן שהחיבור נותק.", "noExternalEngineAnymore": "המנוע החיצוני שנבחר קודם אינו זמין עוד. בחרו מנוע חדש.", "oldUserscriptWarning": "אתם משתמשים בגרסה ישנה או לא תואמת של A.C.A.S. עדכנו את סקריפט המשתמש.", "dynamicButtonPressParseError": "לא ניתן להפעיל את הלחיצה על הכפתור: פענוח האפשרות נכשל.", "ttsVoiceNotFound": "לא נמצא קול להקראה!", "webSpeechUnsupported": "הדפדפן הזה אינו תומך ב־Web Speech API!", "openingBookAdded": "נוסף ספר פתיחות: {fileName}", "openingBookMissingProfile": "חסר ספר פתיחות לפרופיל \"{profile}\". ייבאו אותו מחדש.", "openingBookSaveFailed": "לא ניתן לשמור את ספר הפתיחות באחסון.", "concealmentActive": "ההסתרה פעילה!", "playingSilentAudio": "מושמע שמע שקט כדי לשמור על פעולה תקינה של A.C.A.S.", "desInputSubtitle": "הגדרה שנוספה באופן דינמי",
+        "excessiveTabChangeWarning": "אזהרה: זוהה מעבר תכוף מדי בין לשוניות. המשך המעברים עלול להוביל לחסימה.\n\nכדי להימנע מהצורך לעבור בין לשוניות:\n- פתחו שני חלונות זה לצד זה\n- הציגו מסעים בדף (קל לזהות זאת)\n- הפעילו הקראת מסעים (TTS)\n- הפעילו את החלונית הצפה\n- השתמש בפיצול כרטיסיות אם הדפדפן תומך בכך\n- במחשב אפשר לצייר על המסך בעזרת השרת המקומי",
+        "instanceConnectionTermination": "המופע הופסק עקב אובדן חיבור.\n\nזה לא היה צפוי? חזרו ללשונית כדי להפעיל מחדש את A.C.A.S.",
+        "calculationDepth": "עומק",
+        "thankYouTranslator": "תודה למתרגמים",
+        "serverOpen": "מחובר לשרת!",
+        "serverClose": "לא ניתן להתחבר לשרת המנוע החיצוני!\n\nודאו שהשרת מותקן ופועל. מתבצע ניסיון להתחבר מחדש...",
+        "websocketError": "שגיאת WebSocket:",
+        "unknownWebsocketError": "שגיאה לא ידועה. ייתכן שהחיבור נותק.",
+        "noExternalEngineAnymore": "המנוע החיצוני שנבחר קודם אינו זמין עוד. בחרו מנוע חדש.",
+        "oldUserscriptWarning": "אתם משתמשים בגרסה ישנה או לא תואמת של A.C.A.S. עדכנו את סקריפט המשתמש.",
+        "dynamicButtonPressParseError": "לא ניתן להפעיל את הלחיצה על הכפתור: פענוח האפשרות נכשל.",
+        "ttsVoiceNotFound": "לא נמצא קול להקראה!",
+        "webSpeechUnsupported": "הדפדפן הזה אינו תומך ב־Web Speech API!",
+        "openingBookAdded": "נוסף ספר פתיחות: {fileName}",
+        "openingBookMissingProfile": "חסר ספר פתיחות לפרופיל \"{profile}\". ייבאו אותו מחדש.",
+        "openingBookSaveFailed": "לא ניתן לשמור את ספר הפתיחות באחסון.",
+        "concealmentActive": "ההסתרה פעילה!",
+        "playingSilentAudio": "מושמע שמע שקט כדי לשמור על פעולה תקינה של A.C.A.S.",
+        "desInputSubtitle": "הגדרה שנוספה באופן דינמי",
         "engineTextFileHint": "הדביקו את התוכן, לא נתיב. השאירו ריק כדי להשתמש בברירות המחדל. שינויים יפעילו מחדש את המנוע."
     },
-    "contributors": ["ChatGPT"]
+    "contributors": [
+        "ChatGPT"
+    ]
 }

@@ -3,13 +3,13 @@ import CaptureExchange from '../../js/misc/captureExchange.js';
 import { penaVisualsChanged } from './variation.js';
 import { literalChessText } from './glossary.js';
 import { moveArrowConfig } from '../../js/misc/arrowStyle.js';
-import { withTurn } from './factsheet.js';
+import { withTurn } from './fen-utils.js';
 
 const pieceTypes = { king: 'k', queen: 'q', rook: 'r', bishop: 'b', knight: 'n', pawn: 'p' };
 let teachingRevision = Date.now();
 
 export function moveMentions(text) {
-    const tokens = /\b(?:[KQRBN])?([a-h][1-8])(?:\s*(?:-|to|\u2192|(?:takes|captures)\s+(?:(?:white|black)\s+)?(?:king|queen|rook|bishop|knight|pawn))\s*|(?=[a-h]))([a-h][1-8])([qrbn])?\b|\b(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[O0]-[O0](?:-[O0])?[+#]?)(?![a-zA-Z0-9])|(?:\b(?:play|push|move|suggests?|option:|line:|continues|\d+\.(?:\.\.)?)|(?<![\w.])\.\.\.)\s*([a-h][1-8](?:=[QRBN])?[+#]?)(?![a-zA-Z0-9-])|\b([a-h][1-8](?:=[QRBN])?[+#]?)\b|\b[Cc]astl(?:e|es|ing)\s+(?:on (?:the )?)?(king|queen)side\b/g;
+    const tokens = /\b(?:[KQRBN])?([a-h][1-8])(?:\s*(?:-|to|\u2192|(?:takes|captures)\s+(?:(?:white|black)\s+)?(?:king|queen|rook|bishop|knight|pawn))\s*|(?=[a-h]))([a-h][1-8])([qrbn])?\b|\b(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|[a-h]x[a-h][1-8](?:=[QRBN])?[+#]?|[O0]-[O0](?:-[O0])?[+#]?)(?![a-zA-Z0-9])|(?:\b(?:play(?:s|ed|ing)?|push(?:es|ed|ing)?|move|suggests?|option:|line:|continues|\d+\.(?:\.\.)?)|(?<![\w.])\.\.\.)\s*([a-h][1-8](?:=[QRBN])?[+#]?)(?![a-zA-Z0-9-])|\b([a-h][1-8](?:=[QRBN])?[+#]?)\b|\b[Cc]astl(?:e|es|ing)\s+(?:on (?:the )?)?(king|queen)side\b/g;
     const mentions = [];
     for(const match of text.matchAll(tokens)) {
         const before = text.slice(0, match.index), after = text.slice(match.index + match[0].length);
@@ -26,9 +26,24 @@ export function moveMentions(text) {
         if(match[1] && (/^\s*[- ]?(?:diagonal|file|rank)\b/i.test(after)
             || !moveContext && /\b(?:the|along|diagonal|file|rank)\s*(?:(?:open|semi-open|closed|long|short|same|entire)\s+)*$/i.test(before))) continue;
         const previous = mentions.at(-1);
+        const placeBefore = /\b(?:on|at|from|of|near|around|toward|towards|square|squares|pawn|knight|bishop|rook|queen|king|eyes?|eyeing|attack(?:s|ed|ing)?|hit(?:s|ting)?|control(?:s|led|ling)?|guard(?:s|ed|ing)?|defend(?:s|ed|ing)?|protect(?:s|ed|ing)?|support(?:s|ed|ing)?|cover(?:s|ed|ing)?|target(?:s|ed|ing)?|reach(?:es|ed|ing)?)\s*$/i.test(before)
+            || (/\bto\s*$/i.test(before) && !/\b(?:push(?:es|ing)?|advanc(?:es|ing)?|mov(?:es|ing)?|exposed|vulnerable|open|runs?\s+in|walks?\s+in)\s+(?:(?:it|that\s+pawn|the\s+pawn|your\s+pawn|their\s+pawn)\s+)?to\s*$/i.test(before));
+        const naturalPawnVerb = !placeBefore && !/^\s*[- ]?(?:king|queen|rook|bishop|knight|pawn|square|file|rank)\b/i.test(after) && (
+            /\b(?:I(?:'d|\s+would)?\s+(?:go|play|push|try|prefer|like)|I\s+like|go\s+for|go|prefer|favor|favour|try|consider|choose|pick|sets?\s+up|allows?|gives?\s+(?:them|you|white|black)|lines?\s+up|opens?\s+with|start(?:s|ed|ing)?\s+with|begin(?:s|ning)?\s+with|lead(?:s|ing)?\s+with|follow(?:s|ed|ing)?\s+(?:up\s+)?with|continu(?:e[sd]?|ing)\s+with|answer(?:s|ed|ing)?\s+with|meet(?:s|ing)?\s+(?:it\s+|that\s+)?with|counter(?:s|ed|ing)?\s+with|via|using|use|test(?:s|ed|ing)?|what\s+(?:if|about)|how\s+about|instead\s+of|rather\s+than|before|prepar(?:e[sd]?|ing)|plan(?:s|ned|ning)?|(?:exposed|vulnerable|open)\s+to|push(?:es|ing)?\s+(?:it|that\s+pawn|the\s+pawn|your\s+pawn|their\s+pawn)\s+to)\s*$/i.test(before)
+            || /^\s*\((?:gains?|opens?|controls?|clears?|supports?|attacks?|defends?|guards?|creates?|breaks?|pushes?|prepares?|wins?|gives?|frees?|keeps?|builds?|challenges?|targets?|seizes?|blocks?|protects?|develops?|centralizes?|activates?|threatens?|forces?|loses?|drops?|hangs?|leaves?|allows?|weakens?|claims?|drives?|kicks?|fixes?|locks?|hits?|strikes?|undermines?|secures?|parries?|stops?|prevents?|answers?|meets?)\b/i.test(after)
+            || /^\s+(?:is\s+(?:the|a|an|your|their)\s+(?:(?:\w+\s+){0,2})?(?:move|push|break|idea|plan|shot|try|reply|answer|response|option|choice|touch|way|step|start|resource|detail|improvement|alternative|candidate|tempo|instinct|call|nudge|poke|kick)\b|was\s+(?:stronger|better|cleaner|safer|sharper|finer)\b|is\s+playable\b|looks?\s+(?:good|right|nice|strong|clean|solid|natural|sharp|calm|quiet|useful|fine|better)\b|works?\b|is\s+coming\b|(?:(?:just|still|also|now)\s+)?(?:hits?|kicks?|pokes?|attacks?|supports?|defends?|covers?|challenges?|chases?|drives?|breaks?|opens?|loosens?|threatens?|pins?|forks?|wins?|takes?|grabs?|stops?|blocks?|protects?|guards?|controls?|eyes?|strikes?|undermines?|creates?|gives?|frees?|prepares?|seizes?|claims?|pushes?|advances?|clamps?|builds?|forces?|gains?|keeps?|shuts?|blunts?|makes?)\b|(?:doesn't|does\s+not|can't|cannot|won't)\s+(?:win|stop|work|help|save|fix|do)\b)/i.test(after)
+        );
+        const clauseBefore = before.split(/[.!?;,]/).at(-1);
+        const withPawnMove = match[5] && /^[a-h][3-6](?:[+#])?$/.test(match[5]) && !placeBefore
+            && /\bwith\s+$/i.test(clauseBefore)
+            && !/\b(?:was|were|had|could\s+have|would\s+have|should\s+have|pawn\s+break)\b/i.test(clauseBefore)
+            && /\b(?:strik(?:e[sd]?|ing)(?:\s+back)?|kick(?:s|ing)?|pok(?:e[sd]?|ing)(?:\s+at)?|chas(?:e[sd]?|ing)|hit(?:s|ting)?|attack(?:s|ing)?|push(?:es|ing)?|block(?:s|ing)?|stop(?:s|ping)?|prevent(?:s|ing)?|counter(?:s|ing)?|meet(?:s|ing)?|answer(?:s|ing)?|guard(?:s|ing)?|defend(?:s|ing)?|cover(?:s|ing)?|support(?:s|ing)?|reinforc(?:e[sd]?|ing)|bolster(?:s|ing)?|stabiliz(?:e[sd]?|ing)|clamp(?:s|ing)?|secur(?:e[sd]?|ing)|shut(?:s|ting)?|driv(?:e[sd]?|ing)|nudg(?:e[sd]?|ing)|forc(?:e[sd]?|ing)|run(?:s|ning)?|rac(?:e[sd]?|ing))\b[^.!?;,]{0,36}\bwith\s+$/i.test(clauseBefore)
+            && !/^\s+(?:last\s+move|earlier|before|ago)\b/i.test(after)
+            && !/^\s*[- ]?(?:king|queen|rook|bishop|knight|pawn|square|file|rank|guarded|defended|protected|covered|attacked|hanging|loose|pinned|undefended|unprotected|weak|open|free|safe|still|already|under|in|on|at)\b/i.test(after);
         const rootPawnMove = match[5] && (/=[QRBN]/.test(match[5])
-            || moveOwner(before, 'w') && !/^\s*[- ]?(?:king|queen|rook|bishop|knight|pawn|square|file|rank)\b/i.test(after)
-            || /\b(?:(?:best(?: available)?|decisive|recommended|winning|only reasonable|only legal) (?:move|candidate)(?: is)?|recommends?|play|push)\s*$/i.test(before)
+            || !placeBefore && moveOwner(before, 'w') && !/^\s*[- ]?(?:king|queen|rook|bishop|knight|pawn|square|file|rank)\b/i.test(after)
+            || naturalPawnVerb || withPawnMove
+            || /\b(?:(?:best(?: available)?|decisive|recommended|winning|only reasonable|only legal) (?:move|candidate)(?: is)?|recommends?|play(?:s|ed|ing)?|push(?:es|ed|ing)?)\s*$/i.test(before)
             || /\b(?:repl(?:y|ies)|responds?|answers?|continu(?:e|es)|recaptures?|advances?|tries|try)(?:\s+with)?\s*$/i.test(before)
             || /\b(?:(?:reply|response|continuation|move|alternative|candidate)(?: is|:)?|(?:continues?|responds?|replies|follows)(?: with)?|then|after)\s*$/i.test(before)
             || /(?:^|[.!?]\s+)\s*$/.test(before)
@@ -46,8 +61,8 @@ export function moveMentions(text) {
     return mentions;
 }
 
-// A plan word only governs moves in its own clause. "preparing to castle, the player should castle with O-O" is a real move.
-export const planClause = /\b(?:prepar\w*|plan\w*|intend\w*|eventual\w*|aim\w*|threat\w*)\b[^.!?,;]*$/i;
+// A plan word only governs moves in its own clause. Noun references ("this plan") do not demote a real legal move.
+export const planClause = /\b(?:prepar\w*|plann\w*|plans\s+to|plan\s+to|intend\w*|eventual\w*|aim\w*|threat\w*)\b[^.!?,;]*$/i;
 
 export function isPlannedMove(text, mention) {
     return planClause.test(text.slice(0, mention.index).replaceAll('...', ''))
@@ -62,8 +77,15 @@ export function moveOwner(prefix, root) {
     const stepping = !owner && prefix.match(/\b(white|black|opponent|player|you|your)(?:['\u2019]s)?\s+(?:king\s+)?(?:can|could|should|may|might)\s+(?:step|walk|move)\s+(?:towards?\s+(?:the\s+)?(?:cent(?:er|re)|king[ -]?side|queen[ -]?side)\s+)?with\s*$/i)?.[1].toLowerCase();
     if(stepping) return /^(white|black)$/.test(stepping) ? stepping[0]
         : !root ? null : stepping === 'opponent' ? root === 'w' ? 'b' : 'w' : root;
-    return owner && (/^(white|black)$/.test(owner) ? owner[0]
-        : !root ? null : /opponent|enemy|they|their/.test(owner) ? root === 'w' ? 'b' : 'w' : root);
+    if(owner) return /^(white|black)$/.test(owner) ? owner[0]
+        : !root ? null : /opponent|enemy|they|their/.test(owner) ? root === 'w' ? 'b' : 'w' : root;
+    // General clause-actor fallback: closest non-possessive subject in the active clause (not after "against/vs").
+    const activeClause = prefix.split(/[.!?;,]/).at(-1) || '';
+    const actors = [...activeClause.matchAll(/(?<!\b(?:against|versus|vs\.?)\s+)\b(white|black|opponent|enemy|they|you)\b(?!['\u2019]s)/gi)];
+    const actor = actors.at(-1)?.[1].toLowerCase();
+    if(!actor) return null;
+    return /^(white|black)$/.test(actor) ? actor[0]
+        : !root ? null : /opponent|enemy|they/.test(actor) ? (root === 'w' ? 'b' : 'w') : root;
 }
 
 export function plannedMoves(text, fen, { includeIdeas = false, rootColor, frames = variationFrames(text, fen, { rootColor }) } = {}) {
@@ -153,10 +175,25 @@ function tryMove(board, input) {
     try { return board.move(input); } catch { return null; }
 }
 
-export function variationFrames(text, fen, { rootColor, beforeFen: previousFen, lines = [], evidence = [], history = [] } = {}) {
+export function variationFrames(text, fen, { rootColor, beforeFen, previousFen, lines = [], evidence = [], history = [] } = {}) {
+    previousFen = beforeFen || previousFen;
     let board = new Chess(fen);
     const root = new Chess(fen), rootFen = root.fen();
     const placement = position => position.split(' ').slice(0, 2).join(' ');
+    // The move that just produced rootFen, so "O-O-O gets your king safe" isn't misread as the opponent's O-O-O.
+    let justPlayed = null;
+    if(previousFen && typeof previousFen === 'string') {
+        try {
+            const prev = new Chess(previousFen);
+            const target = rootFen.split(' ')[0];
+            justPlayed = prev.moves({ verbose: true }).find(m => {
+                prev.move(m);
+                const same = prev.fen().split(' ')[0] === target;
+                prev.undo();
+                return same;
+            }) || null;
+        } catch {}
+    }
     // Older boards of this game, oldest first. Quick moves can be missing, so only exact replays count.
     const past = [...new Set([...history, previousFen].filter(position => typeof position === 'string'
         && new Chess().validate_fen(position).valid && placement(position) !== placement(rootFen)))];
@@ -174,6 +211,7 @@ export function variationFrames(text, fen, { rootColor, beforeFen: previousFen, 
             || /\bwhereas\b|\b(?:more|less|better|worse|cleaner|stronger|weaker|safer)\s+(?:\w+\s+)?than\b/i.test(gap.split(/[,;]/).at(-1))
             || /\b(?:alternative|instead|candidate|rather than|superior to|inferior to|compared (?:with|to)|unlike|legal option|illustrative legal|evaluator line|Pena suggests|(?:best(?: available)?|decisive|recommended|winning|only reasonable|only legal) move)\b[^.!?]*$/i
                 .test(gap.split(/[,;]/).at(-1).replace(/\b\d+\.(?:\.\.)?|\.\.\./g, ''))
+            || /\bignore\s+\S+\s+and\s+(?:play|push|try)\s*$/i.test(gap)
             || /(?:^|[.!?])\s*Play\s*$/.test(gap)
             || blocked && /[.!?]\s+/.test(gap);
         if(restart) { board = new Chess(fen); blocked = false; if(frames.length) branch++; }
@@ -261,12 +299,20 @@ export function variationFrames(text, fen, { rootColor, beforeFen: previousFen, 
                 if(move) { board = trial; beforeFen = start; kind = 'hypothetical'; branch++; break; }
             }
         }
-        // "Nf6 develops..." or "I'd play h5" starts a fresh claim about the live position.
-        const subject = /(?:^|[.!?]\s+)$/.test(gap) && !/(?<![a-h\d])\d+\.(?:\.\.)?\s*$/.test(gap)
+        // "Nf6 develops..." or "Watch g4; g5 keeps..." starts a fresh claim about the live position.
+        const crossedSentence = /[.!?]\s+/.test(gap);
+        const numberedPrefix = /(?<![a-h\d])\d+\.(?:\.\.)?\s*$/.test(gap);
+        const sentenceLead = crossedSentence ? gap.split(/[.!?]\s+/).at(-1) : '';
+        const explicitSequentialLead = /^\s*(?:after\b|then\b|next\b|if\s+(?:they|white|black|the\s+opponent)\b)/i.test(sentenceLead);
+        const subject = /(?:^|[.!?;]\s+)$/.test(gap) && !numberedPrefix
             && /^\s*(?:(?:just|simply|really|also|only|actually|immediately)\s+)?(?:,|and\b|or\b|is\b|was\b|would\b|also\b|does|doesn't|isn't|can\b|could\b|might\b|may\b|should\b|will\b|has\b|had\b|[a-z]+s\b)/i.test(text.slice(mention.end))
             && !/^\s*(?:then|and then)\b/i.test(text.slice(mention.end));
-        const recommend = /\bI(?:'d|\s+would|\s+will|'ll)?\s+(?:play|go (?:for|with)|choose|pick|recommend|prefer|start with|suggest)\s*$/i.test(gap);
-        if(!move && primary && (subject || recommend) && placement(board.fen()) !== placement(rootFen) && (!color || color === root.turn())) {
+        const recommend = /\b(?:(?:I(?:'d|\s+would|\s+will|'ll)?\s+(?:play|go (?:for|with)|choose|pick|recommend|prefer|start with|begin with|lead with|suggest))|(?:start|begin|lead)\s+with)\s*$/i.test(gap);
+        // Across a sentence boundary without move numbers or an explicit sequential lead ("After that...", "Then..."),
+        // prefer the live root board when the move is legal for root.turn() (while replies/recaptures only legal on
+        // the post-move board naturally fall through to `board`).
+        const freshSentenceRoot = crossedSentence && !numberedPrefix && !explicitSequentialLead;
+        if(!move && primary && (subject || recommend || freshSentenceRoot) && placement(board.fen()) !== placement(rootFen) && (!color || color === root.turn())) {
             const trial = new Chess(rootFen);
             move = tryMove(trial, mention.input);
             if(move) { board = trial; beforeFen = rootFen; kind = 'current'; branch++; }
@@ -300,6 +346,21 @@ export function variationFrames(text, fen, { rootColor, beforeFen: previousFen, 
         const numbered = gap.match(/(?<![a-h\d])(\d+)\.(\.\.)?\s*$/);
         const numberFits = !numbered || Number(board.fen().split(' ')[5]) === Number(numbered[1])
             && (!numbered[2] || board.turn() === 'b');
+        // When the move matches the move that was just played from previousFen (e.g. White played O-O-O and
+        // Black can also play O-O-O now), read it as that played move unless framed as the opponent's reply.
+        const matchesJustPlayed = justPlayed && !numbered && board.fen().split(' ')[0] === rootFen.split(' ')[0]
+            && (!color || color === justPlayed.color)
+            && !/\b(?:allows?|threaten\w*|answer(?:s|ed|ing)?|repl(?:y|ies|ied)|respond\w*|can\s+(?:also\s+)?(?:play\s+)?|could\s+(?:also\s+)?(?:play\s+)?|will\s+(?:also\s+)?(?:play\s+)?|might\s+(?:also\s+)?(?:play\s+)?|likely|next|instead|counter\w*|meet\w*|still\s+castle)\b[^.!?;]*$/i.test(gap)
+            && (typeof mention.input === 'string'
+                ? justPlayed.san.replace(/[+#]/g, '') === mention.input.replace(/[+#]/g, '')
+                : justPlayed.from === mention.input.from && justPlayed.to === mention.input.to);
+        if(!move && matchesJustPlayed) {
+            const previous = new Chess(previousFen);
+            const played = tryMove(previous, mention.input);
+            if(played && previous.fen().split(' ')[0] === rootFen.split(' ')[0]) {
+                move = played; board = previous; beforeFen = previousFen; kind = 'historical'; branch++;
+            }
+        }
         if(!move && primary && numberFits) move = tryMove(board, mention.input);
         if(!move && previousFen) {
             const previous = new Chess(previousFen);
@@ -344,8 +405,9 @@ export function variationFrames(text, fen, { rootColor, beforeFen: previousFen, 
                 move = tryMove(trial, mention.input);
                 if(move) { board = trial; beforeFen = known[0].beforeFen; kind = 'cited'; branch++; }
             }
-            // "Qg3 and Rf1 are fine too" offers Rf1 from the same board as Qg3.
-            if(!move && primary && previous?.branch === branch && !/\b(?:then|after\w*|following|followed|repl\w*|respond\w*|answer\w*|recaptur\w*|meets?|when)\b/i.test(clause))
+            // "Qg3 and Rf1 are fine too" offers Rf1 from the same board as Qg3 (strictly within one sentence, so a
+            // previous sentence's turn-flipped hypothetical board never beats the real rootFen).
+            if(!move && primary && previous?.branch === branch && !crossedSentence && !/\b(?:then|after\w*|following|followed|repl\w*|respond\w*|answer\w*|recaptur\w*|meets?|when)\b/i.test(clause))
                 options.push([previous.beforeFen, 'alternative']);
             for(const [position, label] of options.splice(0)) {
                 const trial = new Chess(position);
@@ -414,7 +476,7 @@ export function labelPlacement(squares) {
     return { anchor, offset: [file - anchor.charCodeAt(0), rank - Number(anchor[1])] };
 }
 
-export function boardRegions(text, fen, { focus = null, color = null } = {}) {
+export function boardRegions(text, fen, { focus = null, color = null, quadrantSide = null } = {}) {
     text = literalChessText(text);
     const board = new Chess(fen);
     color ??= board.get(focus)?.color || board.turn();
@@ -423,13 +485,20 @@ export function boardRegions(text, fen, { focus = null, color = null } = {}) {
         if(!squares.length || regions.some(region => region.label === label)) return;
         regions.push({ label, squares, anchor: labelPlacement(squares).anchor });
     };
-    if(/\bqueen[ -]?side\b/i.test(text)) add('Queenside', SQUARES.filter(square => square[0] <= 'd'));
-    if(/\bking[ -]?side\b/i.test(text)) add('Kingside', SQUARES.filter(square => square[0] >= 'e'));
+    const inQuadrant = square => !quadrantSide || (quadrantSide === 'w' ? Number(square[1]) <= 4 : Number(square[1]) >= 5);
+    if(/\bqueen[ -]?side\b/i.test(text)) add('Queenside', SQUARES.filter(square => square[0] <= 'd' && inQuadrant(square)));
+    if(/\bking[ -]?side\b/i.test(text)) add('Kingside', SQUARES.filter(square => square[0] >= 'e' && inQuadrant(square)));
     if(/\b(?:extended|broad) cent(?:er|re)\b/i.test(text))
         add('Extended center', SQUARES.filter(square => /[c-f][3-6]/.test(square)));
     else if(/\bcent(?:er|re|ral)\b/i.test(text)) add('Center', ['d4', 'e4', 'd5', 'e5']);
-    for(const match of text.matchAll(/\b([a-h])[- ]file\b|\bfile\s+([a-h])\b/gi)) {
-        const file = (match[1] || match[2]).toLowerCase();
+    for(const match of text.matchAll(/\b((?:[a-h]-(?:,\s*|\s+(?:and|or)\s+))+[a-h])[- ]files?\b/gi)) {
+        for(const fileMatch of match[1].matchAll(/(?:^|[\s,])([a-h])(?=-|\s|$)/gi)) {
+            const file = fileMatch[1].toLowerCase();
+            add(`${file}-file`, SQUARES.filter(square => square[0] === file));
+        }
+    }
+    for(const match of text.matchAll(/\b(?:(a)-|([b-h])[- ])files?\b|\bfile\s+([a-h])\b/gi)) {
+        const file = (match[1] || match[2] || match[3]).toLowerCase();
         add(`${file}-file`, SQUARES.filter(square => square[0] === file));
     }
     for(const match of text.matchAll(/\b([1-8])(?:st|nd|rd|th)?[- ]rank\b|\brank\s+([1-8])\b/gi)) {
@@ -484,8 +553,17 @@ export function boardRegions(text, fen, { focus = null, color = null } = {}) {
             }
         }
     }
-    const king = SQUARES.find(square => board.get(square)?.type === 'k' && board.get(square)?.color === color);
-    if(king && /\b(?:king safety|secur\w* (?:the |your )?king|king (?:safe|expos\w*|shelter)|castl\w*)\b/i.test(text)) {
+    const oppColor = color === 'w' ? 'b' : 'w';
+    const kingMentionSide = /\bwhite(?:'s)?\b/i.test(text) && !/\bblack(?:'s)?\b/i.test(text)
+        ? 'w'
+        : /\bblack(?:'s)?\b/i.test(text) && !/\bwhite(?:'s)?\b/i.test(text)
+            ? 'b'
+            : /\b(?:their|them|opponent(?:'s)?|enemy)\b/i.test(text) && !/\b(?:your|you|my)\b/i.test(text)
+                ? oppColor
+                : color;
+    const preventingCastling = /\b(?:prevent\w*|stop\w*|block\w*|den(?:y|ies|ied|ying)|ruin\w*|forfeit\w*|lose\w*|can't|cannot|never|keep\w*\s+(?:their|the|his|her|opponent(?:'s)?)\s+king)\b[^.!?]{0,40}\bcastl\w*|\bcastl\w*\s+rights\b|\buncastled\s+king\b/i.test(text);
+    const king = SQUARES.find(square => board.get(square)?.type === 'k' && board.get(square)?.color === kingMentionSide);
+    if(king && !preventingCastling && /\b(?:king safety|secur\w* (?:the |your |their )?king|king (?:safe|expos\w*|shelter)|castl\w*)\b/i.test(text)) {
         add('King shelter', SQUARES.filter(square => Math.abs(square.charCodeAt(0) - king.charCodeAt(0)) <= 1
             && Math.abs(Number(square[1]) - Number(king[1])) <= 1));
     }
@@ -508,10 +586,11 @@ export function boardRegions(text, fen, { focus = null, color = null } = {}) {
         const pawns = SQUARES.filter(square => board.get(square)?.type === 'p' && board.get(square)?.color === color);
         add('Pawn structure', pawns);
     }
-    if(/\b(?:outpost|blockad\w*|central (?:square|outpost)|space advantage)\b/i.test(text)) {
-        if(focus) add(`Key square ${focus}`, [focus]);
-        else if(/\bcentral (?:space|square)\b/i.test(text))
-            add('Central space', ['c4', 'd4', 'e4', 'f4', 'c5', 'd5', 'e5', 'f5']);
+    const blockadeMatch = text.match(/\bblockad(?:e[sd]?|ing)\s+(?:(?:the\s+)?(?:pawn\s+on\s+|square\s+)?)?([a-h][1-8])\b/i);
+    if(blockadeMatch) {
+        add(`Blockade ${blockadeMatch[1]}`, [blockadeMatch[1]]);
+    } else if(/\bcentral (?:space|square)\b/i.test(text)) {
+        add('Central space', ['c4', 'd4', 'e4', 'f4', 'c5', 'd5', 'e5', 'f5']);
     }
     return regions;
 }
@@ -625,7 +704,7 @@ export class PenaTeacher {
             }).catch(error => console.error('[Pena external teaching]', error));
     }
 
-    show(text, fen, { context = text, fullAdvice = false, duration = 1600, references = null, line = null, persistent = false } = {}) {
+    show(text, fen, { context = text, fullAdvice = false, duration = 1600, references = null, line = null, persistent = false, replace = false } = {}) {
         if(this.fadeTimer) this.clear();
         if((typeof CONCEAL_ASSISTANCE_ACTIVE !== 'undefined' && CONCEAL_ASSISTANCE_ACTIVE) || this.instance.currentFen !== fen) {
             this.clear();
@@ -641,6 +720,7 @@ export class PenaTeacher {
         const orientation = drawer?.orientation || this.instance.boardState?.boardOrientation || 'w';
         const position = `${future ? line?.before ? future.beforeFen : future.fen : fen}|${orientation}`;
         if(this.drawer !== drawer || this.position !== position) this.clear();
+        else if(replace) this.clear(false);
         this.drawer = drawer;
         this.position = position;
         if(future && frames.incomplete && !line) return;
@@ -670,12 +750,39 @@ export class PenaTeacher {
             }
             if(shapeType === 'text') {
                 const [x = 0, y = 0] = shapeConfig.position || [];
-                const occupied = this.markings.filter(marking => marking.shape.shapeType === 'text'
-                    && marking.shape.shapeSquare === shapeSquare).map(marking => marking.shape.shapeConfig.position || [0, 0]);
-                let offset = y;
-                while(occupied.some(([otherX, otherY]) => Math.abs(otherX - x) < 1 && Math.abs(otherY - offset) < 0.5))
-                    offset += 0.6;
-                shapeConfig = { ...shapeConfig, position: [x, offset] };
+                const sign = orientation === 'b' ? -1 : 1;
+                const toBoardPos = (sq, px = 0, py = 0) => ({
+                    bx: (sq.charCodeAt(0) - 97) + px * 0.5 * sign,
+                    by: (Number(sq[1]) - 1) + py * 0.5 * sign
+                });
+                const halfW = Math.max(0.6, String(shapeConfig.text || '').length * 0.11);
+                const occupied = this.markings
+                    .filter(marking => marking.shape.shapeType === 'text' && marking.shape.shapeSquare)
+                    .map(marking => {
+                        const [ox = 0, oy = 0] = marking.shape.shapeConfig?.position || [];
+                        return {
+                            ...toBoardPos(marking.shape.shapeSquare, ox, oy),
+                            halfW: Math.max(0.6, String(marking.shape.shapeConfig?.text || '').length * 0.11)
+                        };
+                    });
+                const collides = (bx, by) => occupied.some(other =>
+                    Math.abs(bx - other.bx) < (halfW + other.halfW) && Math.abs(by - other.by) < 0.32
+                );
+                let chosenY = y;
+                const candidates = [y, y - 0.6, y + 0.6, y - 1.2, y + 1.2, y - 1.8, y + 1.8];
+                const inBounds = candidates.filter(cy => {
+                    const { by } = toBoardPos(shapeSquare, x, cy);
+                    return by >= 0.1 && by <= 7.9;
+                });
+                const ordered = [...inBounds, ...candidates.filter(cy => !inBounds.includes(cy))];
+                for(const candY of ordered) {
+                    const { bx, by } = toBoardPos(shapeSquare, x, candY);
+                    if(!collides(bx, by)) {
+                        chosenY = candY;
+                        break;
+                    }
+                }
+                shapeConfig = { ...shapeConfig, position: [x, chosenY] };
             }
             const element = drawer?.createShape(shapeType, shapeSquare, shapeConfig);
             if(element || !drawer) {
@@ -699,10 +806,12 @@ export class PenaTeacher {
             const { anchor, offset } = labelPlacement(region.squares);
             // Drawer offsets are in half squares and ignore orientation, so flip them for Black.
             const [dx, dy] = offset.map(value => value * 2 * (orientation === 'b' ? -1 : 1));
+            const labelText = region.label + ({ Kingside: ' (e-h)', Queenside: ' (a-d)' }[region.label] || '');
+            // Crisp dark outline with a very light edge (single element so anti-overlap stays intact)
             draw('text', anchor, {
-                text: region.label + ({ Kingside: ' (e-h)', Queenside: ' (a-d)' }[region.label] || ''),
+                text: labelText,
                 size: 1.25, position: [dx, dy],
-                style: 'fill:#fff; stroke:#191919; stroke-width:2px; paint-order:stroke; font-weight:600;'
+                style: 'fill:#fff; stroke:#14181c; stroke-width:1.15px; stroke-linejoin:round; paint-order:stroke; font-weight:700; filter:drop-shadow(0 0.2px 0 rgba(17,17,17,0.45));'
             });
         }
         const style = 'fill:#ffd166; fill-opacity:0.7; stroke:#fff; stroke-width:0.5%; rx:5px; ry:5px;';
@@ -717,12 +826,12 @@ export class PenaTeacher {
                 style: 'fill:#fff; stroke:#191919; stroke-width:1px; paint-order:stroke;' });
         }
         for(const plan of plans) {
-            draw('arrow', [plan.from, plan.to], moveArrowConfig('future', null, 0.85));
+            draw('arrow', [plan.from, plan.to], moveArrowConfig(plan.color ? 'futureTinted' : 'future', plan.color || null, 0.85));
             draw('text', plan.to, { text: plan.label.startsWith('Idea') ? 'Idea' : 'Plan', size: 1.2, position: [0, 0.6],
                 style: 'fill:#fff; stroke:#191919; stroke-width:1px; paint-order:stroke;' });
         }
         for(const relation of relations) {
-            draw('arrow', [relation[0], relation[1]], moveArrowConfig('future', null, 0.85));
+            draw('arrow', [relation[0], relation[1]], moveArrowConfig(relation.color ? 'secondary' : 'future', relation.color || null, relation.color ? 0.78 : 0.85));
         }
         if(added.length && !persistent) {
             for(const marking of added) {
@@ -736,7 +845,7 @@ export class PenaTeacher {
                 }, duration);
             }
         }
-        if(persistent) {
+        if(persistent && this.markings.length) {
             clearTimeout(this.persistentTimer);
             const renew = () => {
                 if(this.instance.currentFen !== fen || this.instance.instanceClosed || this.drawer?.terminated
@@ -750,7 +859,11 @@ export class PenaTeacher {
                 this.persistentTimer = setTimeout(renew, 1000);
             };
             renew();
-        } else this.publish(fen);
+        } else {
+            clearTimeout(this.persistentTimer);
+            this.persistentTimer = null;
+            this.publish(fen);
+        }
         penaVisualsChanged(this.instance);
     }
 

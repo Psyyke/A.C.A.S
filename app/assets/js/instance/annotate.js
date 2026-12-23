@@ -21,7 +21,8 @@ export async function annotateOpponentMove(state, previousFen) {
         if(!variables || !isCurrent()) continue;
         const enabled = await this.getConfigValue(this.configKeys.ttsAnnounceEnemyMoves, profile.name);
         if(!enabled || !isCurrent() || CONCEAL_ASSISTANCE_ACTIVE) continue;
-        if(previousTurn === await this.getPlayerColor() || !isCurrent()) continue;
+        const humanColor = typeof this.getHumanPlayerColor === 'function' ? this.getHumanPlayerColor() : await this.getPlayerColor();
+        if(previousTurn === humanColor || !isCurrent()) continue;
         if(!this.MoveEval) this.MoveEval = new MoveEvaluator();
         const move = await this.MoveEval.resolveMove(previousFen, fen,
             [state.boardChanges?.from, state.boardChanges?.to, state.boardChanges?.promotionPiece],

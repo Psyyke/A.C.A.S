@@ -5,7 +5,7 @@ export const personalityTraits = [
     ['rook', 'Rook moves'], ['queen', 'Queen moves'], ['king', 'King moves'],
     ['capture', 'Captures'], ['check', 'Checks'], ['castle', 'Castling'],
     ['advance', 'Forward moves'], ['retreat', 'Retreats'], ['center', 'Central squares'],
-    ['edge', 'Edge squares'], ['develop', 'Minor piece development'],
+    ['edge', 'Edge squares'], ['develop', 'Piece development'],
     ['fianchetto', 'Fianchetto squares'], ['shelter', 'Pawn shelter'],
     ['contact', 'Close to their king'], ['pawnStorm', 'Advanced pawns'],
     ['quiet', 'Quiet moves'], ['trade', 'Valuable captures']

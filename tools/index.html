@@ -55,6 +55,7 @@
                 <a href="../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
                 <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
@@ -74,11 +75,16 @@
             <!-- PAGE CONTENT -->
             <article class="markdown-section-sub markdown-section" id="main">
                 <section>
-                    <h1 id="tools" class="page-heading"><span>Web Chess Tools</span><span aria-hidden="true">⚙️</span></h1>
+                    <h1 id="tools">Web Chess Tools</h1>
+                    <p>A few free-to-use chess tools, with everything processed locally in your browser. Some tools connect to the A.C.A.S GUI and work alongside it.</p>
                 </section>
                 <section>
-                    <p>A few free-to-use chess tools, with everything processed locally in your browser. Some tools connect to the A.C.A.S GUI and work alongside it.</p>
                     <div class="tool-cards">
+                        <a class="tool-card" href="../coach/">
+                            <h2><div>Pena<span class="elo-eye-word">Coach</span></div><svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20 7h19a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-3v6l-7-6h-9a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z"/><path fill="white" d="M9 15h19a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H18l-7 6v-6H9a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4Z"/><path fill="currentColor" stroke="none" d="M13 23.5a2.3 2.3 0 1 1 4.6 0c0 2.5-1.5 4.2-3.7 5l-.8-1.5c1.1-.4 1.8-1 2-1.8a2.3 2.3 0 0 1-2.1-1.7Zm7.2 0a2.3 2.3 0 1 1 4.6 0c0 2.5-1.5 4.2-3.7 5l-.8-1.5c1.1-.4 1.8-1 2-1.8a2.3 2.3 0 0 1-2.1-1.7Z"/></svg></h2>
+                            <p>Paste any FEN or PGN to explore plans, threats, What-if moves, and Why? explanations with board arrows and voice.</p>
+                            <span>Open the coach</span>
+                        </a>
                         <a class="tool-card" href="eloeye/">
                             <h2><div>Elo<span class="elo-eye-word">Eye</span></div><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3-8 17-8 22 0-5 7-17 7-22 0Z"/><path d="m5 11-2-2m6 0L8 6m14 5 2-2"/><ellipse cx="14" cy="14.5" rx="4.5" ry="5.5" fill="currentColor" stroke="none"/><ellipse cx="12.5" cy="12.5" rx="1.5" ry="2" fill="white" stroke="none"/><circle cx="16" cy="16.5" r="0.9" fill="white" stroke="none"/></svg></h2>
                             <p>Estimate your engine's Elo by playing a series of games against Maia 3.</p>
@@ -103,16 +109,26 @@
                     <hr class="tool-group-divider">
                     <div class="tool-cards">
                         <a class="tool-card" href="game-exporter/">
-                            <h2>Export Matches <i class="bi bi-download" aria-hidden="true"></i></h2>
+                            <h2>Export Matches <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 6H12a3 3 0 0 0-3 3v30a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V18L27 6Z"/><path fill="currentColor" stroke="none" d="M27 6v12h12Z"/><path d="M24 22v12m0 0-5-5m5 5 5-5"/></svg></h2>
                             <p>Export public Chess.com and Lichess games as PGN with a local collector.</p>
                             <span>Collect your games</span>
                         </a>
                         <a class="tool-card" href="leela2onnx/">
-                            <h2>Leela to ONNX <i class="bi bi-gear" aria-hidden="true"></i></h2>
+                            <h2>Leela to ONNX <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M19.43 9.72Q20.33 9.35 20.48 9.32L20.85 9.23Q21 9.2 21.08 8.01L21.28 4.96Q21.36 3.77 22.52 3.77L25.48 3.77Q26.64 3.77 26.72 4.96L26.92 8.01Q27 9.2 27.15 9.23L27.52 9.32Q27.67 9.35 28.57 9.72L30.87 10.68Q31.77 11.05 31.9 11.13L32.21 11.33Q32.34 11.41 33.24 10.62L35.54 8.62Q36.44 7.83 37.26 8.65L39.35 10.74Q40.17 11.56 39.38 12.46L37.38 14.76Q36.59 15.66 36.67 15.79L36.87 16.1Q36.95 16.23 37.32 17.13L38.28 19.43Q38.65 20.33 38.68 20.48L38.77 20.85Q38.8 21 39.99 21.08L43.04 21.28Q44.23 21.36 44.23 22.52L44.23 25.48Q44.23 26.64 43.04 26.72L39.99 26.92Q38.8 27 38.77 27.15L38.68 27.52Q38.65 27.67 38.28 28.57L37.32 30.87Q36.95 31.77 36.87 31.9L36.67 32.21Q36.59 32.34 37.38 33.24L39.38 35.54Q40.17 36.44 39.35 37.26L37.26 39.35Q36.44 40.17 35.54 39.38L33.24 37.38Q32.34 36.59 32.21 36.67L31.9 36.87Q31.77 36.95 30.87 37.32L28.57 38.28Q27.67 38.65 27.52 38.68L27.15 38.77Q27 38.8 26.92 39.99L26.72 43.04Q26.64 44.23 25.48 44.23L22.52 44.23Q21.36 44.23 21.28 43.04L21.08 39.99Q21 38.8 20.85 38.77L20.48 38.68Q20.33 38.65 19.43 38.28L17.13 37.32Q16.23 36.95 16.1 36.87L15.79 36.67Q15.66 36.59 14.76 37.38L12.46 39.38Q11.56 40.17 10.74 39.35L8.65 37.26Q7.83 36.44 8.62 35.54L10.62 33.24Q11.41 32.34 11.33 32.21L11.13 31.9Q11.05 31.77 10.68 30.87L9.72 28.57Q9.35 27.67 9.32 27.52L9.23 27.15Q9.2 27 8.01 26.92L4.96 26.72Q3.77 26.64 3.77 25.48L3.77 22.52Q3.77 21.36 4.96 21.28L8.01 21.08Q9.2 21 9.23 20.85L9.32 20.48Q9.35 20.33 9.72 19.43L10.68 17.13Q11.05 16.23 11.13 16.1L11.33 15.79Q11.41 15.66 10.62 14.76L8.62 12.46Q7.83 11.56 8.65 10.74L10.74 8.65Q11.56 7.83 12.46 8.62L14.76 10.62Q15.66 11.41 15.79 11.33L16.1 11.13Q16.23 11.05 17.13 10.68Z M16.60 24a7.4 7.4 0 1 0 14.80 0a7.4 7.4 0 1 0 -14.80 0Z"/></svg></h2>
                             <p>Convert Lc0 weights to ONNX right in your browser.</p>
                             <span>Open the tool</span>
                         </a>
                     </div>
+                </section>
+                <section>
+                    <h2>How these tools fit together</h2>
+                    <p>Every tool above runs locally in your browser (nothing gets uploaded to a server and there's no account required). Most of them also feed straight into the <a href="../app/">A.C.A.S GUI</a> if you want to customize how your engines behave:</p>
+                    <ul>
+                        <li><strong>Want to learn a position?</strong> Open <a href="../coach/">PenaCoach</a> to paste a FEN and get quick Stockfish-backed explanations and board arrows right away, or use Pena directly inside the A.C.A.S app during your games.</li>
+                        <li><strong>Want an engine that plays like you?</strong> Grab a PGN of your public games with <a href="game-exporter/">Export Matches</a>, then feed that file into <a href="doppelmaia/">DoppelMaia</a> (for a custom Maia 3 neural network), <a href="booksmith/">BookSmith</a> (for an opening book of your own lines), or <a href="booksmith/personality/">PBookSmith</a> (for a lightweight personality file).</li>
+                        <li><strong>Want to measure how strong your setup is?</strong> Run your A.C.A.S profile against Maia 3 in <a href="eloeye/">EloEye</a> to get an Elo estimate before using it.</li>
+                        <li><strong>Working with custom Lc0 networks?</strong> Use <a href="leela2onnx/">Leela to ONNX</a> to convert <code>.pb.gz</code> weights into <code>.onnx</code> so they load cleanly in your browser.</li>
+                    </ul>
                 </section>
             </article>
             <!-- PAGE CONTENT ENDS -->

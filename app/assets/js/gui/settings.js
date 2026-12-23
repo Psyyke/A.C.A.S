@@ -8,10 +8,44 @@ import { clearCustomBackgroundImage } from './customBackground.js';
 import { pipSettingKeys } from './pip.js';
 import { updateConfig } from '../misc/configStorage.js';
 import { migrateFutureMoveSettings } from '../instance/futureMoves.js';
+import { metricKeys } from '../instance/metricGeometry.js';
 
 let dynamicOptionThrottleSettingUpdate = null;
 let settingsUpdateVersion = 0;
 export const queueConfigUpdate = updateConfig;
+
+export function migrateRenderingSettings(config) {
+    let changed = false;
+    for(const scope of [config?.global, ...Object.values(config?.instance || {})]) {
+        if(!scope?.profiles) continue;
+        const preferred = [
+            scope.chessEngineProfile && GET_PROFILE_STORAGE_KEY(scope.chessEngineProfile),
+            'default',
+            ...Object.keys(scope.profiles)
+        ].filter((name, idx, arr) => name && arr.indexOf(name) === idx && scope.profiles[name]);
+
+        for(const key of metricKeys) {
+            const hasScopeVal = Object.hasOwn(scope, key);
+            let chosen;
+            let hasChosen = false;
+            for(const profileKey of preferred) {
+                const profileCfg = scope.profiles[profileKey];
+                if(!profileCfg || !Object.hasOwn(profileCfg, key)) continue;
+                if(!hasScopeVal && (!hasChosen || (profileCfg[key] === true && chosen !== true))) {
+                    chosen = profileCfg[key];
+                    hasChosen = true;
+                }
+                delete profileCfg[key];
+                changed = true;
+            }
+            if(!hasScopeVal && hasChosen) {
+                scope[key] = chosen;
+                changed = true;
+            }
+        }
+    }
+    return changed;
+}
 
 export function migrateFeedbackSettings(config) {
     let changed = false;
@@ -173,6 +207,7 @@ export function importSettings() {
                     return;
                 }
 
+                migrateRenderingSettings(jsonData);
                 migrateFeedbackSettings(jsonData);
                 migratePipSettings(jsonData);
                 migrateSuggestionMixSettings(jsonData);

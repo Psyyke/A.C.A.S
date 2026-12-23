@@ -112,8 +112,8 @@ async function handleClientUciCommand(cmdObj) {
         throw new Error('Instance ID must be a string');
     if(typeof profileName !== 'string' || !profileName.trim())
         throw new Error('Profile name must be a nonempty string');
-    if(siteDomain != null && (typeof siteDomain !== 'string' || siteDomain.length > 253
-        || !/^[a-z0-9.-]+$/i.test(siteDomain)))
+    if(siteDomain != null && (typeof siteDomain !== 'string' || !siteDomain.trim() || siteDomain.length > 253
+        || !/^[a-z0-9.: -]+$/i.test(siteDomain)))
         throw new Error('Site domain must be a hostname');
     validateUciCommand(command);
 

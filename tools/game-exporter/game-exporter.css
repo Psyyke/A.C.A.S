@@ -8,37 +8,74 @@
     font-weight: 800;
 }
 #game-exporter svg { flex-shrink: 0; }
-.elo-heading-main .exporter-intro { margin: 6px 0 24px; }
+.elo-heading-main .exporter-intro {
+    margin: 4px 0 16px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #355059;
+}
 .exporter-panel {
     margin: 0 32px 28px !important;
-    padding: 24px;
-    border: 2px solid #213a43;
+    padding: 18px 20px;
+    border: 2px solid #8da7ad;
     border-bottom-width: 5px;
-    border-radius: 5px;
+    border-radius: 6px;
     background: white;
 }
 .exporter-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: stretch;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
 }
 .exporter-actions a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 54px;
+    box-sizing: border-box;
+    height: 42px;
+    min-height: 42px;
     max-width: 100%;
-    padding: 12px 24px;
-    font-size: 16px;
-    line-height: 1.4;
+    padding: 0 22px;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.2;
     text-align: center;
 }
-.exporter-actions .install-button { border-color: transparent; }
-.markdown-section .exporter-actions .install-button:active:not(:disabled) { min-height: 51px; }
-.exporter-panel .tool-steps { margin-bottom: 0; }
+.exporter-actions .install-button {
+    border-color: transparent;
+    border-bottom-width: 4px;
+}
+.markdown-section .exporter-actions .install-button:active:not(:disabled) {
+    height: 40px;
+    min-height: 40px;
+    transform: translateY(2px);
+    margin-bottom: 2px;
+}
+.exporter-panel .tool-steps {
+    margin: 16px 0 0;
+    font-family: "Rubik", "IBM Plex Sans", "Mona Sans", sans-serif;
+    font-size: 17.5px;
+    font-weight: 500;
+    line-height: 1.58;
+    color: #213a43;
+}
 .exporter-panel .tool-steps > li:last-child { padding-bottom: 0; margin-bottom: 0; }
 @media (max-width: 600px) {
     .exporter-panel { margin-left: 16px !important; margin-right: 16px !important; padding: 16px; }
     .exporter-actions > * { width: 100%; }
+}
+
+html[data-site-theme="dark"] .elo-heading-main .exporter-intro {
+    color: var(--site-ink-muted, #9f9f9f);
+}
+
+html[data-site-theme="dark"] .exporter-panel {
+    background: var(--site-surface, #161616);
+    border-color: #3d3d3d;
+}
+
+html[data-site-theme="dark"] .exporter-panel .tool-steps {
+    color: var(--site-ink-body, #dadada);
 }

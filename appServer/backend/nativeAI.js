@@ -8,12 +8,14 @@ import path from 'node:path';
 import { PENA_MODELS } from './aiSetup.js';
 
 export const AI_DEFAULTS = Object.freeze({
-    executablePath: '', modelPath: '', loraPath: '', backend: 'auto', model: 'inkling',
-    context: 8192, gpuLayers: 99, threads: 0, vramMode: 'auto'
+    executablePath: '', modelPath: '', loraPath: '', backend: 'auto', model: 'qwen3-4b-2507',
+    context: 4096, gpuLayers: 99, threads: 0, vramMode: 'auto'
 });
 
-// Smaller modes keep more Inkling expert weights in RAM. Allocation measurements
-// with ZONOS3 running alongside it are in appServer/PENA-12GB-PLAN.md.
+const RETIRED_MODELS = new Set(['inkling', 'gemma', 'smollm3-3b', 'phi-4-mini-instruct', 'qwen3-1.7b-lite']);
+const MODEL_ALIASES = Object.freeze({ 'qwen3-4b-instruct-2507': 'qwen3-4b-2507' });
+
+// Smaller modes keep expert weights in RAM for custom MoE GGUFs alongside ZONOS3.
 const LOW_VRAM_BASE = ['--batch-size', '1024', '--ubatch-size', '256',
     '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0', '--load-mode', 'none'];
 export const VRAM_MODES = Object.freeze({
@@ -75,7 +77,10 @@ export function normalizeAISettings(settings) {
     if(settings.backend !== undefined) result.backend = settings.backend;
     if(!['auto', 'cpu', 'cuda', 'vulkan', 'metal'].includes(result.backend))
         throw new Error('Unknown AI backend.');
-    if(settings.model !== undefined) result.model = settings.model;
+    if(settings.model !== undefined) {
+        const mapped = MODEL_ALIASES[settings.model] || settings.model;
+        result.model = RETIRED_MODELS.has(mapped) ? AI_DEFAULTS.model : mapped;
+    }
     if(!Object.hasOwn(PENA_MODELS, result.model)) throw new Error('Unknown Pena model.');
     for(const [key, min, max] of [['context', 512, 131072], ['gpuLayers', 0, 999], ['threads', 0, 256]]) {
         if(settings[key] !== undefined) result[key] = settings[key];

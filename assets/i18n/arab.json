@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "تصفية القطع المعروضة",
         "[data-translation-hint-own-pieces]": "قطعك",
         "[data-translation-hint-enemy-pieces]": "قطع الخصم",
-        "[data-translation-hint-full]": "النقلة كاملة", "[data-translation-hint-piece]": "القطعة فقط", "[data-translation-hint-destination]": "الوجهة فقط",
+        "[data-translation-hint-full]": "النقلة كاملة",
+        "[data-translation-hint-piece]": "القطعة فقط",
+        "[data-translation-hint-destination]": "الوجهة فقط",
         "[data-translation-warning-moves]": "حركات تحذيرية",
         "[data-translation-warning-moves-hint]": "اختر الحركات السيئة التي يتم تمييزها",
         "[data-translation-hint-filter]": "تصفية الاقتراحات حسب القطعة المتحركة",
@@ -64,7 +66,8 @@
         "#tos-title": "أهلاً بك، صديقي!",
         ".tos-description": "سعداء بوجودك معنا! تم تثبيت سكربت المستخدم، وأصبح A.C.A.S جاهزاً للعمل.\n\nخذ راحتك في استكشاف الميزات وتجربتها. سواء كنت تبحث عن مساعدة في الشطرنج أو بعض المرح، لنبدأ!",
         "#tos-continue-button": "بدء A.C.A.S",
-        "#tos-agreement-label": "أوافق على [[terms|شروط الخدمة]] و[[privacy|سياسة الخصوصية]].", ".tos-link": "لقد قرأت وأوافق على شروط الخدمة.",
+        "#tos-agreement-label": "أوافق على [[terms|شروط الخدمة]] و[[privacy|سياسة الخصوصية]].",
+        ".tos-link": "لقد قرأت وأوافق على شروط الخدمة.",
         ".tos-footer-small": "باستخدام A.C.A.S، أنت تؤكد أنك قرأت وفهمت وتوافق على الالتزام بشروط الخدمة.",
         "#thanks-for-using-footer-text": "شكرًا لاستخدامك A.C.A.S، مشروع مصنوع يدويًا بواسطة مطور منفرد.",
         ".no-updates-disclaimer-text": "لا تطلب تحديثات لهذه",
@@ -128,8 +131,10 @@
         "*[data-translation-external-engine-2]": "تثبيت خادم A.C.A.S",
         "*[data-translation-external-engine-3]": "لاستخدام محركات خارجية",
         "*[data-translation-stat-ec]": "حسابات المحرك",
+        "*[data-translation-stat-up]": "الوضعيات الفريدة",
         "*[data-translation-stat-ci]": "الحالات المنشأة",
-        "*[data-translation-stat-am]": "الدقائق النشطة",        ".stable-engine-tag": "مستقر",
+        "*[data-translation-stat-am]": "الدقائق النشطة",
+        ".stable-engine-tag": "مستقر",
         ".variants-engine-tag": "متغيرات",
         ".realistic-engine-tag": "واقعي",
         ".unstable-engine-tag": "غير مستقر",
@@ -156,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "اختر ما الذي تريد أن يجمعه هذا الملف"
     },
     "configTranslations": {
-        "showFutureMoves": ["النقلات المستقبلية","النقلات التي يتوقعها المحرك"],
-        "futureMoveCount": ["عدد النقلات المستقبلية"],
-        "futureMovesOnHover": ["عند التمرير فقط","اعرضها عند التمرير فوق القطعة"],
-        "concealAssistanceActive": ["إخفاء المساعدة", "إخفاء التلميحات وإيقاف الكلام مؤقتًا مع استمرار التحليل"],
-        "mediaKeepAlive": ["صوت الخلفية", "يحاول إبقاء التطبيق نشطًا عند إغلاق اللوحة العائمة"],
-        "ghostScreenCapture": ["قراءة الشاشة باستخدام الخادم", "دع الخادم المحلي يعثر على الرقعة ويقرأها دون مشاركة الشاشة عبر المتصفح"],
-        "advancedSearchMode": ["وضع البحث","اختر حد البحث"],
-        "advancedSearchMovetime": ["وقت نقلة المحرك (مللي ثانية)","الوقت لكل نقلة"],
-        "pipSharedBoard": ["مشاركة الرقعة", "شارك رقعة واحدة مع ملفات تعريف أخرى"],
-        "pipEval": ["إظهار التقييم", "اعرض شريط التقييم وقيمته في جميع أوضاع اللوحة العائمة"],
-        "feedbackMoveCounts": ["عدد النقلات في اللوحة العائمة", "اعرض عدد تقييمات النقلات خارج وضع التعلم"],
-        "learningPvAnimation": ["تحريك أفضل تسلسل", "اعرض أفضل تسلسل بحركة في اللوحة العائمة"],
-        "learningPvAnimationStopOnEnemyMove": ["إيقاف بعد نقلة الخصم", "أوقف الحركة عندما يلعب الخصم نقلته"],
-        "learningMode": ["وضع التعلّم", "راجع نقلتك الأخيرة باستخدام محرك هذا الملف الشخصي"],
-        "feedbackInPip": ["الملاحظات في اللوحة العائمة", "اعرض ملاحظات مختصرة في اللوحة العائمة"],
-        "feedbackEloEstimate": ["تقدير Elo والدقة", "عرض تقدير التصنيف والدقة"],
-        "feedbackEmojis": ["رموز تقييم النقلات", "اعرض رموز التقييم التعبيرية بجانب نقلاتك"],
-        "renderSquareAsDots": ["استخدام نقاط في الوسط", "عرض ألوان المربعات كنقاط صغيرة في الوسط بدلاً من تلوين المربع بالكامل"],
-        "hintDetail": ["تفاصيل النقلة", "اختر ما يظهر"],
-        "suggestEnemyPawn": ["بيدق"], "suggestEnemyKnight": ["حصان"], "suggestEnemyBishop": ["فيل"], "suggestEnemyRook": ["رخ"], "suggestEnemyQueen": ["وزير"], "suggestEnemyKing": ["ملك"], "suggestEnemyOtherPieces": ["قطع أخرى"],
-        "suggestPawn": ["بيدق"], "suggestKnight": ["حصان"], "suggestBishop": ["فيل"], "suggestRook": ["رخ"], "suggestQueen": ["وزير"], "suggestKing": ["ملك"], "suggestOtherPieces": ["قطع أخرى"],
-        "pipSan": ["تدوين النقلات SAN", "استخدم SAN في اللوحة العائمة والصوت"],
-        "ttsAnnounceEnemyMoves": ["إعلان نقلات الخصم", "استمع إلى آخر نقلة لعبها الخصم"],
-        "ttsAnnounceEvaluation": ["إعلان تغيرات الأفضلية", "استمع عند اكتساب الأفضلية أو فقدانها"],
-        "ttsTranslateAudio": ["ترجمة الصوت", "استمع إلى النقلات باللغة المختارة"],
-        "engineEnabled": ["مفعل", "هل المحرك مفعل"],
-        "chessEngine": ["محرك الشطرنج", "اقرأ المزيد هنا"],
-        "chessVariant": ["نسخة الشطرنج", "اقرأ المزيد هنا"],
-        "useChess960": ["شطرنج عشوائي (Chess960)", "استخدام المحرك لنسخة شطرنج Chess960"],
-        "engineElo": ["ELO المحرك", "رقم أعلى، محرك أقوى"],
-        "moveSuggestionAmount": ["عدد اقتراحات الحركة", "كم عدد الأسهم التي ستظهر"],
-        "maxMovetime": ["الوقت الأقصى للحركة (مللي ثانية)", "1000 مللي ثانية تعادل 1 ثانية"],
-        "arrowOpacity": ["شفافية أسهم الحركة (1 - 100%)", "تغيير شفافية أسهم الحركة المعروضة"],
-        "autoMove": ["الحركة التلقائية", "لـ Chess.com. استخدمه فقط ضد الروبوتات"],
-        "autoMoveAfterUser": ["بعد المستخدم", "ابدأ الحركة التلقائية بعد حركة المستخدم"],
-        "autoMoveLegit": ["أسلوب لعب بشري", "محاولة جعل النقلات التلقائية أقرب إلى لعب البشر"],
-        "autoMoveRandom": ["وضع عشوائي", "العب حركات مختلفة عن أفضل حركة"],
-        "displayMovesOnExternalSite": ["الحركات على الموقع الخارجي", "عرض الأسهم على لوحة موقع الشطرنج (مثل لوحة Chess.com)"],
-        "engineNodes": ["عقد البحث", "كلما زاد عدد العقد زادت قدرة المحرك على التفكير في الحركة"],
-        "lc0Weight": ["أوزان Lc0", "اقرأ المزيد هنا"],
-        "legitModeType": ["نوع أسلوب اللعب", "اختر أسلوب اللاعب الذي تحاكيه النقلات التلقائية"],
-        "openingBookName": ["كتاب الافتتاح", "تحميل كتاب افتتاح Polyglot (.bin) أو (.epd)"],
-        "bookMoveOpacity": ["تعتيم حركة الكتاب (1 - 100%)", "تغيير شدة شفافية الأسهم لكتاب الافتتاح"],
-        "bookMoveColorHex": ["لون حركة الكتاب", "لون سهم كتاب الافتتاح"],
-        "alwaysMyTurn": ["دائماً دوري", "إجبر الدور ليكون دورك"],
-        "moveDisplayDelay": ["تأخير عرض الحركة (مللي ثانية)", "عرض أسهم الحركة بعد هذا الوقت"],
-        "onlyCalculateOwnTurn": ["فقط في دورك", "احصل على اقتراحات الحركات فقط في دورك"],
-        "onlyShowTopMoves": ["عرض أفضل الحركات فقط", "عرض أفضل حركة وجدها المحرك"],
-        "moveAsFilledSquares": ["استخدام المربعات الملونة", "تحويل أسهم الحركة إلى مربعات ملونة"],
-        "opponentArrowColorHex": ["لون سهم حركة الخصم", "لون أسهم حركات الخصم"],
-        "primaryArrowColorHex": ["لون سهم الحركة الأساسي", "لون سهم أفضل حركة"],
-        "reverseSide": ["الجانب المعكوس", "حساب أفضل حركات الخصم"],
-        "mistakeArrowColorHex": ["لون الخطأ", "لون الحركة الأسوأ"],
-        "blunderArrowColorHex": ["لون الخطأ الفادح", "لون الحركة السيئة جداً"],
-        "missArrowColorHex": ["لون الفرصة الضائعة", "لون حركة تفويت الكش مات"],
-        "onlyShowWarningMoves": ["الحركات التحذيرية فقط", "إخفاء جميع الحركات الأخرى"],
-        "markMistakeMoves": ["أخطاء", "تمييز الأخطاء"],
-        "markBlunderMoves": ["أخطاء فادحة", "تمييز الأخطاء الفادحة"],
-        "markMissMoves": ["فرص ضائعة", "تمييز الكش مات الضائع"],
-        "secondaryArrowColorHex": ["لون سهم الحركة الثانوي", "لون أسهم الحركات الأخرى"],
-        "ttsVoiceEnabled": ["الصوت التلقائي للحركة", "استمع لأفضل الحركات"],
-        "ttsVoiceSpeed": ["سرعة الصوت (1 - 100)", "رقم أعلى يعني سرعة أكبر"],
-        "themeColorHex": ["لون السمة"],
-        "boardColorHex": ["لون اللوحة"],
-
-        "boardColorHex2": ["لون اللوحة 2"],
-        "chessFont": ["خط الشطرنج"],
-        "backgroundTextureClass": ["نمط الخلفية"],
-        "enableAdvancedElo": ["تمكين", "تمكين إعدادات Elo المتقدمة"],
-        "advancedElo": ["Elo (1320 - 3190)", "يحاول المحرك لعب على هذا المستوى"],
-        "advancedEloDepth": ["عمق البحث (1 - 500)", "كم سيكون عمق بحث المحرك عن الحركات"],
-        "advancedEloSkill": ["مستوى المهارة (0 - 40)", "يحدد مستوى مهارة المحرك"],
-        "advancedEloThreads": ["الخيوط (1 - 32)", "يحدد عدد الخيوط التي سيستخدمها المحرك متعدد الخيوط"],
-        "advancedEloHash": ["هاش (1 - 33554432MB)", "حد الذاكرة لجدول الهاش للمحرك"],
-        "advancedEloMaxError": ["أقصى خطأ (0 - 1000)", "(لا يبدو أن أي محركات تدعم هذا)"],
-        "advancedEloProbability": ["الاحتمال (0 - 1000)", "(لا يبدو أن أي محركات تدعم هذا)"],
-        "renderOnExternalSite": ["عرض على موقع خارجي", "عرض على لوحة موقع الشطرنج (مثل لوحة chess.com)"],
-        "renderSquarePlayer": ["سيطرة قطع اللاعب", "تسلط الضوء على المربعات التي تسيطر عليها قطعك باللون الأخضر"],
-        "renderSquareEnemy": ["سيطرة قطع الخصم", "تسلط الضوء على المربعات التي تسيطر عليها قطع الخصم باللون الأحمر"],
-        "renderSquareContested": ["المربعات المتنازع عليها", "تسلط الضوء على المربعات المتنازع عليها من كلا الجانبين باللون البرتقالي"],
-        "renderSquareSafe": ["المربعات غير المراقبة", "تمييز المربعات التي لا تسيطر عليها قطع أي من الطرفين باللون السماوي"],
-        "renderPiecePlayerCapture": ["قطعك المهددة بالأخذ", "عرض 💧 على القطع التي قد يأخذها الخصم"],
-        "renderPieceEnemyCapture": ["قطع الخصم المقترح مهاجمتها", "عرض 🩸 على القطع التي يُنصح بمهاجمتها"],
-        "renderPieceLongRange": ["رؤية الأقطار","عرض الأقطار البعيدة المدى"],
-        "renderPieceLongRangeStraight": ["رؤية الأعمدة والصفوف","عرض الأعمدة والصفوف البعيدة المدى"],
-        "renderKnightVision": ["رؤية الحصان","عرض المربعات التي تراها الأحصنة"],
-        "renderVisionSide": ["جانب عرض الرؤية","قطع أي جانب تُعرض"],
-        "enableEveryPieceEvals": ["إظهار مساهمة كل قطعة", "انظر كم تساهم كل قطعة في الوضعية"],
-        "feedbackEngineDepth": ["عمق البحث", "كم سيكون عمق بحث محرك التقييم"],
-        "enableEnemyFeedback": ["تقييم الخصم", "إعطاء تقييم لحركات الخصم أيضًا"],
-        "enableMoveRatings": ["تقييمات الحركات", "عرض تقييم المحرك لحركاتك"],
-        "feedbackOnExternalSite": ["التقييم على الموقع الخارجي", "عرض تقييم الحركات على لوحة موقع الشطرنج (مثل لوحة chess.com)"],
-        "webhookEnabled": ["مفعّل", "السماح لهذا الملف الشخصي بإرسال رسائل webhook"],
-        "webhookUrl": ["رابط Discord Webhook", "احتفظ بهذا الرابط سريًا"],
-        "webhookMessageTemplate": ["قالب الرسالة", "استخدم {variables} لإدراج بيانات الشطرنج"],
-        "webhookIncludeBoard": ["تضمين صورة اللوحة", "إرفاق صورة للوحة الشطرنج الحالية"],
-        "webhookIncludeRawUci": ["UCI المحرك الخام", "إرسال سطور UCI الخام للمحرك"],
-        "pip": ["لوحة عائمة", "مهم! يمنع تجمد A.C.A.S!"],
-        "pipBoard": ["عرض اللوحة", "بدلاً من عرض النص فقط، عرض اللوحة بالكامل"],
-        "pipQuality": ["جودة اللوحة العائمة","قد تكون الدقة المنخفضة أسرع. القيمة الافتراضية: 50%."],
-        "movesOnDemand": ["الحركات حسب الطلب", "حساب الحركات للقطع التي تتعامل معها"],
-        "onlySuggestPieces": ["اقتراح القطع فقط", "اقترح أي قطعة تحرّكها، دون عرض نقلة محددة"],
-        "isUserscriptGhost": ["سكريبت الشبح","أبقِ رسومات A.C.A.S خارج صفحة الشطرنج"],
-        "ghostScreenOverlay": ["الرسم على الشاشة","استخدم الخادم المحلي للرسم خارج صفحة الشطرنج"],
-        "ghostScreenOffsetX": ["X: الإزاحة (px)",""],
-        "ghostScreenOffsetY": ["Y: الإزاحة (px)",""],
-        "useExternalChessEngine": ["مفعل", "هل محرك الشطرنج الخارجي مفعل"],
-        "instanceRestartTriggerCode": ["مفتاح إعادة التشغيل", "إعادة تشغيل جميع الجلسات؛ مفيد إذا توقفت عن العمل"],
-        "concealAssistanceTriggerCode": ["زر الإخفاء", "إظهار/إخفاء ميزات المساعدة (مثل أسهم الحركات)"],
-        "engineEnemyElo": ["تصنيف Elo للخصم", "يساعد المحرك على اللعب بأسلوب أقرب إلى البشر"],
-        "concealAssistanceAutoDelayMs": ["الإخفاء التلقائي (بالميلي ثانية)", "إخفاء ميزات المساعدة تلقائياً بعد هذا الوقت"]
+        "showFutureMoves": [
+            "النقلات المستقبلية",
+            "النقلات التي يتوقعها المحرك"
+        ],
+        "futureMoveCount": [
+            "عدد النقلات المستقبلية"
+        ],
+        "futureMovesOnHover": [
+            "عند التمرير فقط",
+            "اعرضها عند التمرير فوق القطعة"
+        ],
+        "concealAssistanceActive": [
+            "إخفاء المساعدة",
+            "إخفاء التلميحات وإيقاف الكلام مؤقتًا مع استمرار التحليل"
+        ],
+        "mediaKeepAlive": [
+            "صوت الخلفية",
+            "يحاول إبقاء التطبيق نشطًا عند إغلاق اللوحة العائمة"
+        ],
+        "ghostScreenCapture": [
+            "قراءة الشاشة باستخدام الخادم",
+            "دع الخادم المحلي يعثر على الرقعة ويقرأها دون مشاركة الشاشة عبر المتصفح"
+        ],
+        "advancedSearchMode": [
+            "وضع البحث",
+            "اختر حد البحث"
+        ],
+        "advancedSearchMovetime": [
+            "وقت نقلة المحرك (مللي ثانية)",
+            "الوقت لكل نقلة"
+        ],
+        "pipSharedBoard": [
+            "مشاركة الرقعة",
+            "شارك رقعة واحدة مع ملفات تعريف أخرى"
+        ],
+        "pipEval": [
+            "إظهار التقييم",
+            "اعرض شريط التقييم وقيمته في جميع أوضاع اللوحة العائمة"
+        ],
+        "feedbackMoveCounts": [
+            "عدد النقلات في اللوحة العائمة",
+            "اعرض عدد تقييمات النقلات خارج وضع التعلم"
+        ],
+        "learningPvAnimation": [
+            "تحريك أفضل تسلسل",
+            "اعرض أفضل تسلسل بحركة في اللوحة العائمة"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "إيقاف بعد نقلة الخصم",
+            "أوقف الحركة عندما يلعب الخصم نقلته"
+        ],
+        "learningMode": [
+            "وضع التعلّم",
+            "راجع نقلتك الأخيرة باستخدام محرك هذا الملف الشخصي"
+        ],
+        "feedbackInPip": [
+            "الملاحظات في اللوحة العائمة",
+            "اعرض ملاحظات مختصرة في اللوحة العائمة"
+        ],
+        "feedbackEloEstimate": [
+            "تقدير Elo والدقة",
+            "عرض تقدير التصنيف والدقة"
+        ],
+        "feedbackEmojis": [
+            "رموز تقييم النقلات",
+            "اعرض رموز التقييم التعبيرية بجانب نقلاتك"
+        ],
+        "renderSquareAsDots": [
+            "استخدام نقاط في الوسط",
+            "عرض ألوان المربعات كنقاط صغيرة في الوسط بدلاً من تلوين المربع بالكامل"
+        ],
+        "hintDetail": [
+            "تفاصيل النقلة",
+            "اختر ما يظهر"
+        ],
+        "suggestEnemyPawn": [
+            "بيدق"
+        ],
+        "suggestEnemyKnight": [
+            "حصان"
+        ],
+        "suggestEnemyBishop": [
+            "فيل"
+        ],
+        "suggestEnemyRook": [
+            "رخ"
+        ],
+        "suggestEnemyQueen": [
+            "وزير"
+        ],
+        "suggestEnemyKing": [
+            "ملك"
+        ],
+        "suggestEnemyOtherPieces": [
+            "قطع أخرى"
+        ],
+        "suggestPawn": [
+            "بيدق"
+        ],
+        "suggestKnight": [
+            "حصان"
+        ],
+        "suggestBishop": [
+            "فيل"
+        ],
+        "suggestRook": [
+            "رخ"
+        ],
+        "suggestQueen": [
+            "وزير"
+        ],
+        "suggestKing": [
+            "ملك"
+        ],
+        "suggestOtherPieces": [
+            "قطع أخرى"
+        ],
+        "pipSan": [
+            "تدوين النقلات SAN",
+            "استخدم SAN في اللوحة العائمة والصوت"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "إعلان نقلات الخصم",
+            "استمع إلى آخر نقلة لعبها الخصم"
+        ],
+        "ttsAnnounceEvaluation": [
+            "إعلان تغيرات الأفضلية",
+            "استمع عند اكتساب الأفضلية أو فقدانها"
+        ],
+        "ttsTranslateAudio": [
+            "ترجمة الصوت",
+            "استمع إلى النقلات باللغة المختارة"
+        ],
+        "engineEnabled": [
+            "مفعل",
+            "هل المحرك مفعل"
+        ],
+        "chessEngine": [
+            "محرك الشطرنج",
+            "اقرأ المزيد هنا"
+        ],
+        "chessVariant": [
+            "نسخة الشطرنج",
+            "اقرأ المزيد هنا"
+        ],
+        "useChess960": [
+            "شطرنج عشوائي (Chess960)",
+            "استخدام المحرك لنسخة شطرنج Chess960"
+        ],
+        "engineElo": [
+            "ELO المحرك",
+            "رقم أعلى، محرك أقوى"
+        ],
+        "moveSuggestionAmount": [
+            "عدد اقتراحات الحركة",
+            "كم عدد الأسهم التي ستظهر"
+        ],
+        "maxMovetime": [
+            "الوقت الأقصى للحركة (مللي ثانية)",
+            "1000 مللي ثانية تعادل 1 ثانية"
+        ],
+        "arrowOpacity": [
+            "شفافية أسهم الحركة (1 - 100%)",
+            "تغيير شفافية أسهم الحركة المعروضة"
+        ],
+        "autoMove": [
+            "الحركة التلقائية",
+            "لـ Chess.com. استخدمه فقط ضد الروبوتات"
+        ],
+        "autoMoveAfterUser": [
+            "بعد المستخدم",
+            "ابدأ الحركة التلقائية بعد حركة المستخدم"
+        ],
+        "autoMoveLegit": [
+            "أسلوب لعب بشري",
+            "محاولة جعل النقلات التلقائية أقرب إلى لعب البشر"
+        ],
+        "autoMoveRandom": [
+            "وضع عشوائي",
+            "العب حركات مختلفة عن أفضل حركة"
+        ],
+        "displayMovesOnExternalSite": [
+            "الحركات على الموقع الخارجي",
+            "عرض الأسهم على لوحة موقع الشطرنج (مثل لوحة Chess.com)"
+        ],
+        "engineNodes": [
+            "عقد البحث",
+            "كلما زاد عدد العقد زادت قدرة المحرك على التفكير في الحركة"
+        ],
+        "lc0Weight": [
+            "أوزان Lc0",
+            "اقرأ المزيد هنا"
+        ],
+        "legitModeType": [
+            "نوع أسلوب اللعب",
+            "اختر أسلوب اللاعب الذي تحاكيه النقلات التلقائية"
+        ],
+        "openingBookName": [
+            "كتاب الافتتاح",
+            "تحميل كتاب افتتاح Polyglot (.bin) أو (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "تعتيم حركة الكتاب (1 - 100%)",
+            "تغيير شدة شفافية الأسهم لكتاب الافتتاح"
+        ],
+        "bookMoveColorHex": [
+            "لون حركة الكتاب",
+            "لون سهم كتاب الافتتاح"
+        ],
+        "alwaysMyTurn": [
+            "دائماً دوري",
+            "إجبر الدور ليكون دورك"
+        ],
+        "moveDisplayDelay": [
+            "تأخير عرض الحركة (مللي ثانية)",
+            "عرض أسهم الحركة بعد هذا الوقت"
+        ],
+        "onlyCalculateOwnTurn": [
+            "فقط في دورك",
+            "احصل على اقتراحات الحركات فقط في دورك"
+        ],
+        "onlyShowTopMoves": [
+            "عرض أفضل الحركات فقط",
+            "عرض أفضل حركة وجدها المحرك"
+        ],
+        "moveAsFilledSquares": [
+            "استخدام المربعات الملونة",
+            "تحويل أسهم الحركة إلى مربعات ملونة"
+        ],
+        "opponentArrowColorHex": [
+            "لون سهم حركة الخصم",
+            "لون أسهم حركات الخصم"
+        ],
+        "primaryArrowColorHex": [
+            "لون سهم الحركة الأساسي",
+            "لون سهم أفضل حركة"
+        ],
+        "reverseSide": [
+            "الجانب المعكوس",
+            "حساب أفضل حركات الخصم"
+        ],
+        "mistakeArrowColorHex": [
+            "لون الخطأ",
+            "لون الحركة الأسوأ"
+        ],
+        "blunderArrowColorHex": [
+            "لون الخطأ الفادح",
+            "لون الحركة السيئة جداً"
+        ],
+        "missArrowColorHex": [
+            "لون الفرصة الضائعة",
+            "لون حركة تفويت الكش مات"
+        ],
+        "onlyShowWarningMoves": [
+            "الحركات التحذيرية فقط",
+            "إخفاء جميع الحركات الأخرى"
+        ],
+        "markMistakeMoves": [
+            "أخطاء",
+            "تمييز الأخطاء"
+        ],
+        "markBlunderMoves": [
+            "أخطاء فادحة",
+            "تمييز الأخطاء الفادحة"
+        ],
+        "markMissMoves": [
+            "فرص ضائعة",
+            "تمييز الكش مات الضائع"
+        ],
+        "secondaryArrowColorHex": [
+            "لون سهم الحركة الثانوي",
+            "لون أسهم الحركات الأخرى"
+        ],
+        "ttsVoiceEnabled": [
+            "الصوت التلقائي للحركة",
+            "استمع لأفضل الحركات"
+        ],
+        "ttsVoiceSpeed": [
+            "سرعة الصوت (1 - 100)",
+            "رقم أعلى يعني سرعة أكبر"
+        ],
+        "themeColorHex": [
+            "لون السمة"
+        ],
+        "boardColorHex": [
+            "لون اللوحة"
+        ],
+        "boardColorHex2": [
+            "لون اللوحة 2"
+        ],
+        "chessFont": [
+            "خط الشطرنج"
+        ],
+        "backgroundTextureClass": [
+            "نمط الخلفية"
+        ],
+        "enableAdvancedElo": [
+            "تمكين",
+            "تمكين إعدادات Elo المتقدمة"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "يحاول المحرك لعب على هذا المستوى"
+        ],
+        "advancedEloDepth": [
+            "عمق البحث (1 - 500)",
+            "كم سيكون عمق بحث المحرك عن الحركات"
+        ],
+        "advancedEloSkill": [
+            "مستوى المهارة (0 - 40)",
+            "يحدد مستوى مهارة المحرك"
+        ],
+        "advancedEloThreads": [
+            "الخيوط (1 - 32)",
+            "يحدد عدد الخيوط التي سيستخدمها المحرك متعدد الخيوط"
+        ],
+        "advancedEloHash": [
+            "هاش (1 - 33554432MB)",
+            "حد الذاكرة لجدول الهاش للمحرك"
+        ],
+        "advancedEloMaxError": [
+            "أقصى خطأ (0 - 1000)",
+            "(لا يبدو أن أي محركات تدعم هذا)"
+        ],
+        "advancedEloProbability": [
+            "الاحتمال (0 - 1000)",
+            "(لا يبدو أن أي محركات تدعم هذا)"
+        ],
+        "renderOnExternalSite": [
+            "عرض على موقع خارجي",
+            "عرض على لوحة موقع الشطرنج (مثل لوحة chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "سيطرة قطع اللاعب",
+            "تسلط الضوء على المربعات التي تسيطر عليها قطعك باللون الأخضر"
+        ],
+        "renderSquareEnemy": [
+            "سيطرة قطع الخصم",
+            "تسلط الضوء على المربعات التي تسيطر عليها قطع الخصم باللون الأحمر"
+        ],
+        "renderSquareContested": [
+            "المربعات المتنازع عليها",
+            "تسلط الضوء على المربعات المتنازع عليها من كلا الجانبين باللون البرتقالي"
+        ],
+        "renderSquareSafe": [
+            "المربعات غير المراقبة",
+            "تمييز المربعات التي لا تسيطر عليها قطع أي من الطرفين باللون السماوي"
+        ],
+        "renderPiecePlayerCapture": [
+            "قطعك المهددة بالأخذ",
+            "عرض 💧 على القطع التي قد يأخذها الخصم"
+        ],
+        "renderPieceEnemyCapture": [
+            "قطع الخصم المقترح مهاجمتها",
+            "عرض 🩸 على القطع التي يُنصح بمهاجمتها"
+        ],
+        "renderPieceLongRange": [
+            "رؤية الأقطار",
+            "عرض الأقطار البعيدة المدى"
+        ],
+        "renderPieceLongRangeStraight": [
+            "رؤية الأعمدة والصفوف",
+            "عرض الأعمدة والصفوف البعيدة المدى"
+        ],
+        "renderKnightVision": [
+            "رؤية الحصان",
+            "عرض المربعات التي تراها الأحصنة"
+        ],
+        "renderVisionSide": [
+            "جانب عرض الرؤية",
+            "قطع أي جانب تُعرض"
+        ],
+        "enableEveryPieceEvals": [
+            "إظهار مساهمة كل قطعة",
+            "انظر كم تساهم كل قطعة في الوضعية"
+        ],
+        "feedbackEngineDepth": [
+            "عمق البحث",
+            "كم سيكون عمق بحث محرك التقييم"
+        ],
+        "enableEnemyFeedback": [
+            "تقييم الخصم",
+            "إعطاء تقييم لحركات الخصم أيضًا"
+        ],
+        "enableMoveRatings": [
+            "تقييمات الحركات",
+            "عرض تقييم المحرك لحركاتك"
+        ],
+        "feedbackOnExternalSite": [
+            "التقييم على الموقع الخارجي",
+            "عرض تقييم الحركات على لوحة موقع الشطرنج (مثل لوحة chess.com)"
+        ],
+        "webhookEnabled": [
+            "مفعّل",
+            "السماح لهذا الملف الشخصي بإرسال رسائل webhook"
+        ],
+        "webhookUrl": [
+            "رابط Discord Webhook",
+            "احتفظ بهذا الرابط سريًا"
+        ],
+        "webhookMessageTemplate": [
+            "قالب الرسالة",
+            "استخدم {variables} لإدراج بيانات الشطرنج"
+        ],
+        "webhookIncludeBoard": [
+            "تضمين صورة اللوحة",
+            "إرفاق صورة للوحة الشطرنج الحالية"
+        ],
+        "webhookIncludeRawUci": [
+            "UCI المحرك الخام",
+            "إرسال سطور UCI الخام للمحرك"
+        ],
+        "pip": [
+            "لوحة عائمة",
+            "مهم! يمنع تجمد A.C.A.S!"
+        ],
+        "pipBoard": [
+            "عرض اللوحة",
+            "بدلاً من عرض النص فقط، عرض اللوحة بالكامل"
+        ],
+        "pipQuality": [
+            "جودة اللوحة العائمة",
+            "قد تكون الدقة المنخفضة أسرع. القيمة الافتراضية: 50%."
+        ],
+        "movesOnDemand": [
+            "الحركات حسب الطلب",
+            "حساب الحركات للقطع التي تتعامل معها"
+        ],
+        "onlySuggestPieces": [
+            "اقتراح القطع فقط",
+            "اقترح أي قطعة تحرّكها، دون عرض نقلة محددة"
+        ],
+        "isUserscriptGhost": [
+            "سكريبت الشبح",
+            "أبقِ رسومات A.C.A.S خارج صفحة الشطرنج"
+        ],
+        "ghostScreenOverlay": [
+            "الرسم على الشاشة",
+            "استخدم الخادم المحلي للرسم خارج صفحة الشطرنج"
+        ],
+        "ghostScreenOffsetX": [
+            "X: الإزاحة (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: الإزاحة (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "مفعل",
+            "هل محرك الشطرنج الخارجي مفعل"
+        ],
+        "instanceRestartTriggerCode": [
+            "مفتاح إعادة التشغيل",
+            "إعادة تشغيل جميع الجلسات؛ مفيد إذا توقفت عن العمل"
+        ],
+        "concealAssistanceTriggerCode": [
+            "زر الإخفاء",
+            "إظهار/إخفاء ميزات المساعدة (مثل أسهم الحركات)"
+        ],
+        "engineEnemyElo": [
+            "تصنيف Elo للخصم",
+            "يساعد المحرك على اللعب بأسلوب أقرب إلى البشر"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "الإخفاء التلقائي (بالميلي ثانية)",
+            "إخفاء ميزات المساعدة تلقائياً بعد هذا الوقت"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -308,6 +670,26 @@
             "screenPermission": "اسمح لخادم الحساب بتسجيل الشاشة في إعدادات macOS.",
             "noDisplays": "لا تتوفر صور للشاشات. تحقّق من أذونات تسجيل الشاشة."
         },
+        "localPlay": {
+            "button": "العب",
+            "name": "اللعب ضد A.C.A.S",
+            "title": "العب مباراة شطرنج محلية ضد إعدادات A.C.A.S الحالية",
+            "undo": "تراجع",
+            "undoTitle": "التراجع عن آخر نقلة",
+            "flip": "قلب",
+            "flipTitle": "تبديل الجانبين",
+            "newGame": "جديد",
+            "newGameTitle": "بدء مباراة جديدة",
+            "close": "إغلاق",
+            "closeTitle": "إغلاق المباراة",
+            "startFailed": "تعذر بدء المباراة المحلية.",
+            "checkmateWin": "كش مات! لقد فزت.",
+            "checkmateLoss": "كش مات! فاز A.C.A.S.",
+            "stalemate": "تعادل (جمود)",
+            "repetition": "تعادل (تكرار)",
+            "insufficientMaterial": "تعادل (قطع غير كافية)",
+            "draw": "تعادل"
+        },
         "serverUpdate": {
             "title": "الخادم بحاجة إلى تحديث",
             "message": "حدّث خادم A.C.A.S المحلي إلى الإصدار {version} أو أحدث، ثم أعد تشغيله. قد لا تعمل الإصدارات القديمة بشكل صحيح مع هذا التطبيق.",
@@ -324,7 +706,16 @@
             "dismiss": "فهمت",
             "saveError": "تعذّر حفظ هذه النصيحة. قد تظهر مرة أخرى في المرة القادمة."
         },
-        "ghostScreen": {"invalidOffset": "أدخل إزاحات بكسل صحيحة من -1000 إلى 1000.", "tagline":"اضبط تجربتك الشبحية","inactive":"شغّل سكريبت الشبح والخادم المحلي.","connecting":"جارٍ الاتصال بالخادم المحلي...","available":"طبقة الشاشة متاحة.","unavailable":"طبقة الشاشة غير متاحة.","update":"حدّث الخادم المحلي وأعد الاتصال.","paused":"طبقة الشاشة متوقفة. الرسومات كثيرة أو الخادم مشغول."},
+        "ghostScreen": {
+            "invalidOffset": "أدخل إزاحات بكسل صحيحة من -1000 إلى 1000.",
+            "tagline": "اضبط تجربتك الشبحية",
+            "inactive": "شغّل سكريبت الشبح والخادم المحلي.",
+            "connecting": "جارٍ الاتصال بالخادم المحلي...",
+            "available": "طبقة الشاشة متاحة.",
+            "unavailable": "طبقة الشاشة غير متاحة.",
+            "update": "حدّث الخادم المحلي وأعد الاتصال.",
+            "paused": "طبقة الشاشة متوقفة. الرسومات كثيرة أو الخادم مشغول."
+        },
         "pena": {
             "chattiness": "التعليقات التلقائية",
             "chattinessHint": "مدى تكرار حديث Pena بعد النقلات",
@@ -395,13 +786,13 @@
             "temperatureHint": "0 يعطي نتائج متوقعة، والقيم الأعلى تزيد التنوع",
             "chessLora": "LoRA للشطرنج",
             "loraPena": "LoRA الخاص بـ Pena",
-            "loraOff": "متوقف، Inkling دون تعديل",
+            "loraOff": "متوقف، Qwen دون تعديل",
             "loraCustom": "LoRA خاص بك",
-            "loraUnpublished": "لم يُنشر بعد، لذا يعمل Inkling دون تعديل حاليًا",
+            "loraUnpublished": "لم يُنشر بعد، لذا يعمل Qwen دون تعديل حاليًا",
             "loraScale": "قوة تأثير LoRA",
             "loraScaleHint": "1 هو المستوى العادي، و0 يعطّله",
             "ownLora": "LoRA خاص بك",
-            "ownLoraHint": "محوّل LoRA بصيغة GGUF لنموذج Inkling 2 Mini",
+            "ownLoraHint": "محوّل LoRA بصيغة GGUF لنموذج Qwen3",
             "uploadLora": "رفع LoRA",
             "uploadLoraLabel": "رفع محوّل LoRA خاص بك",
             "removeLora": "إزالة LoRA المحفوظ",
@@ -430,8 +821,8 @@
             "connectingLocalServer": "جارٍ الاتصال بالخادم المحلي...",
             "downloadPena": "تنزيل Pena",
             "effortNone": "لا شيء",
-            "coach": "مدرب شطرنج يشرح الوضع على الرقعة",
-            "settingsSubtitle": "مُعلّم شخصي ومستشار عصبي",
+            "coach": "مدربك في الشطرنج",
+            "settingsSubtitle": "مستشار عصبي كثير الخطأ",
             "closeSettings": "إغلاق إعدادات Pena",
             "model": "النموذج",
             "savedModel": "النموذج المحفوظ",
@@ -458,8 +849,6 @@
             "brief": "موجز",
             "fullAdvice": "نصيحة كاملة",
             "explanationHint": "الديناميكي يقدم تفاصيل أكثر، والموجز يختصر الشرح",
-            "hideMoves": "لا تكشف النقلات",
-            "hideMovesHint": "يشارك Pena الأفكار ولا يكشف النقلات إلا عند السؤال",
             "onlyAsked": "التحدث عند السؤال فقط",
             "onlyAskedHint": "يلتزم Pena الصمت حتى تكتب له أو تتحدث إليه",
             "liveTeaching": "التعليم المباشر على الرقعة",
@@ -598,7 +987,71 @@
             "previousMove": "النقلة السابقة",
             "nextMove": "النقلة التالية",
             "closePreview": "إغلاق المعاينة",
-            "chatUnavailable": "حزمة Pena هذه لا تدعم المحادثة بعد. نزّل أحدث حزمة للدردشة مع Pena."
+            "chatUnavailable": "حزمة Pena هذه لا تدعم المحادثة بعد. نزّل أحدث حزمة للدردشة مع Pena.",
+            "minimalMode": "النسخة المصغرة قيد التشغيل",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "وضع Pena",
+            "penaModeAuto": "تلقائي (Qwen3 4B / احتياطي مبسط)",
+            "penaModeDesktop": "المدرب الكامل (خادم محلي، Qwen3 4B)",
+            "penaModeLite": "متصفح WebGPU (Qwen3 4B)",
+            "penaModeInstant": "مبسط (فوري، دون تنزيل)",
+            "penaModeHint": "يتصل الوضع التلقائي بالخادم المحلي أو يعود إلى الوضع المبسط",
+            "penaModeHintMobile": "يعمل تلقائيًا بوضع WebGPU في المتصفح أو الوضع المبسط",
+            "conceptDemoBadge": "مثال مفهومي (المباراة الجارية لم تتغير)",
+            "conceptDemoExit": "العودة إلى المباراة",
+            "conceptDemoSlide": "الشريحة {current}/{total}",
+            "conceptDemoStep": "{title}، الشريحة {current}/{total}",
+            "conceptDemoPrev": "الشريحة السابقة",
+            "conceptDemoNext": "الشريحة التالية",
+            "conceptDemoSlidesLabel": "شرائح {title}",
+            "quickPromptsLabel": "أسئلة تدريب سريعة",
+            "quickGroupMoves": "النقلات والتكتيك",
+            "quickGroupStrategy": "الاستراتيجية والوضعية",
+            "quickGroupGame": "التقييم والمراجعة",
+            "quickBestMove": "أفضل نقلة",
+            "quickHint": "تلميح",
+            "quickWhy": "لماذا؟",
+            "quickThreats": "التهديدات",
+            "quickMyLastMove": "نقلتي الأخيرة",
+            "quickTheirLastMove": "نقلته الأخيرة",
+            "quickMainPlan": "الخطة الرئيسية",
+            "quickTargets": "الأهداف",
+            "quickWorstPiece": "أضعف قطعة",
+            "quickPawnBreak": "اختراق البيدق",
+            "quickTrades": "التبديلات",
+            "quickKingSafety": "أمان الملك",
+            "quickWhoBetter": "من الأفضل؟",
+            "quickEndgame": "خطة النهاية",
+            "quickExplainSimply": "شرح مبسط",
+            "quickGameRecap": "ملخص المباراة",
+            "quickMore": "المزيد",
+            "quickDeeperClue": "تلميح أعمق",
+            "quickShowMove": "إظهار النقلة",
+            "quickShowLine": "إظهار التفرع",
+            "quickSecondOption": "الخيار الثاني",
+            "quickWhatIf": "ماذا لو...",
+            "quickConceptDemos": "دروس المفاهيم",
+            "whatIfTitle": "جرّب أي نقلة قانونية",
+            "whatIfClose": "إغلاق",
+            "whatIfEmpty": "لا توجد نقلات قانونية لهذا الفلتر.",
+            "filterAll": "الكل",
+            "filterPawn": "بيدق",
+            "conceptPickerTitle": "لوحات مفاهيم تفاعلية مصغّرة",
+            "voiceCommandsLabel": "أوامر صوتية قيد الاستماع دائمًا",
+            "voiceCommandsTitle": "الأوامر الصوتية (انطق أسماء الأزرار)",
+            "voiceCommandsUnsupported": "الأوامر الصوتية غير مدعومة في هذا المتصفح.",
+            "voiceLoadingLocal": "جارٍ تحميل نموذج الصوت المحلي...",
+            "voiceLoadingLocalProgress": "جارٍ تحميل نموذج الصوت المحلي... {percent}%",
+            "voiceMicBlocked": "تم حظر إذن الميكروفون.",
+            "voiceMicMissing": "لم يتم العثور على ميكروفون للأوامر الصوتية.",
+            "voiceNetworkError": "تعذر الاتصال بخدمة الصوت في المتصفح (تحقق من اتصالك).",
+            "voiceLocalError": "تعذر تشغيل نموذج الصوت المحلي.",
+            "filterMovesLabel": "تصفية النقلات حسب القطعة"
         },
         "weightsRuntime": "طريقة التشغيل",
         "weightsTrain": "التدريب باستخدام DoppelMaia",
@@ -631,8 +1084,40 @@
         "suggestionMixPercentage": "اختر رقماً من 0 إلى 100",
         "variantSpeech": {
             "shoot": "ثم أطلق سهماً إلى {square}",
-            "names": { "pawn": "البيدق", "lance": "الرمح", "silver": "الجنرال الفضي", "gold": "الجنرال الذهبي", "cannon": "المدفع", "horse": "الحصان", "elephant": "الفيل", "advisor": "المستشار", "general": "الجنرال", "chariot": "العربة", "soldier": "الجندي", "dragonHorse": "حصان التنين", "dragonKing": "ملك التنين", "archbishop": "رئيس الأساقفة", "chancellor": "المستشار الأعلى", "amazon": "الأمازون", "hawk": "الصقر", "ferz": "الفرز", "wazir": "الوزير", "centaur": "القنطور", "commoner": "العامي", "banner": "الراية", "drunkElephant": "الفيل الثمل", "crownPrince": "ولي العهد", "dragon": "التنين", "met": "ميت", "khon": "خون", "aiwok": "آي ووك" },
-            "drop": "إسقاط {piece} على {square}", "promoted": "{piece} بعد الترقية", "promotionOnly": "ترقية", "unknownPiece": "القطعة {symbol}"
+            "names": {
+                "pawn": "البيدق",
+                "lance": "الرمح",
+                "silver": "الجنرال الفضي",
+                "gold": "الجنرال الذهبي",
+                "cannon": "المدفع",
+                "horse": "الحصان",
+                "elephant": "الفيل",
+                "advisor": "المستشار",
+                "general": "الجنرال",
+                "chariot": "العربة",
+                "soldier": "الجندي",
+                "dragonHorse": "حصان التنين",
+                "dragonKing": "ملك التنين",
+                "archbishop": "رئيس الأساقفة",
+                "chancellor": "المستشار الأعلى",
+                "amazon": "الأمازون",
+                "hawk": "الصقر",
+                "ferz": "الفرز",
+                "wazir": "الوزير",
+                "centaur": "القنطور",
+                "commoner": "العامي",
+                "banner": "الراية",
+                "drunkElephant": "الفيل الثمل",
+                "crownPrince": "ولي العهد",
+                "dragon": "التنين",
+                "met": "ميت",
+                "khon": "خون",
+                "aiwok": "آي ووك"
+            },
+            "drop": "إسقاط {piece} على {square}",
+            "promoted": "{piece} بعد الترقية",
+            "promotionOnly": "ترقية",
+            "unknownPiece": "القطعة {symbol}"
         },
         "personality": {
             "legacyNotice": "حُوّلت التفضيلات القديمة بصورة تقريبية. لا تُستعاد الصيغ القديمة ولا إعدادات تجاوز الساعة واللون والافتتاح.",
@@ -648,51 +1133,181 @@
             "colors": "الألوان",
             "colorsHint": "المظهر والرقعة",
             "closeColors": "إغلاق إعدادات الألوان",
-            "customImage": "صورة خلفية مخصصة", "blur": "تمويه الصورة", "dim": "تعتيم الصورة",
+            "customImage": "صورة خلفية مخصصة",
+            "blur": "تمويه الصورة",
+            "dim": "تعتيم الصورة",
             "imageHint": "PNG أو JPEG أو WebP أو GIF أو AVIF، حتى 10 MB. تُحفظ في هذا المتصفح فقط ولا تُضمّن في الإعدادات المصدّرة.",
-            "noImage": "لم تُحدّد صورة", "chooseImage": "اختيار صورة خلفية", "removeImage": "إزالة الصورة",
-            "noBook": "لم يُحمّل كتاب", "chooseBook": "اختيار كتاب افتتاحيات", "removeBook": "إزالة كتاب الافتتاحيات",
-            "loadingImage": "جارٍ تحميل الصورة المحفوظة…", "imageUnavailable": "الصورة المحفوظة غير متاحة. اختر صورة للمحاولة مجددًا.",
-            "invalidImage": "تعذّرت قراءة هذه الصورة.", "imageType": "اختر صورة PNG أو JPEG أو WebP أو GIF أو AVIF.", "imageSize": "يجب ألا يتجاوز حجم الصورة 10 MB.",
-            "imageSaveFailed": "تعذّر حفظ صورة الخلفية. قد تكون مساحة التخزين غير متاحة أو ممتلئة.", "imageRemoveFailed": "تعذّرت إزالة صورة الخلفية المحفوظة.",
-            "bookRemoveFailed": "تعذّرت إزالة كتاب الافتتاحيات.", "blurValue": "{value} بكسل", "dimValue": "{value} بالمئة",
+            "noImage": "لم تُحدّد صورة",
+            "chooseImage": "اختيار صورة خلفية",
+            "removeImage": "إزالة الصورة",
+            "noBook": "لم يُحمّل كتاب",
+            "chooseBook": "اختيار كتاب افتتاحيات",
+            "removeBook": "إزالة كتاب الافتتاحيات",
+            "loadingImage": "جارٍ تحميل الصورة المحفوظة…",
+            "imageUnavailable": "الصورة المحفوظة غير متاحة. اختر صورة للمحاولة مجددًا.",
+            "invalidImage": "تعذّرت قراءة هذه الصورة.",
+            "imageType": "اختر صورة PNG أو JPEG أو WebP أو GIF أو AVIF.",
+            "imageSize": "يجب ألا يتجاوز حجم الصورة 10 MB.",
+            "imageSaveFailed": "تعذّر حفظ صورة الخلفية. قد تكون مساحة التخزين غير متاحة أو ممتلئة.",
+            "imageRemoveFailed": "تعذّرت إزالة صورة الخلفية المحفوظة.",
+            "bookRemoveFailed": "تعذّرت إزالة كتاب الافتتاحيات.",
+            "blurValue": "{value} بكسل",
+            "dimValue": "{value} بالمئة",
             "textures": {
-                "eclipse": "كسوف", "pulsar": "نجم نابض", "supernova": "مستعر أعظم",
+                "eclipse": "كسوف",
+                "pulsar": "نجم نابض",
+                "supernova": "مستعر أعظم",
                 "black-hole": "ثقب أسود",
-                "none": "بلا", "chess": "رقعة شطرنج", "paper": "ورق", "tartan": "نقش اسكتلندي", "boxes": "مربعات", "dotted": "نقاط", "striped": "خطوط", "circles": "دوائر",
-                "isometric": "متساوي القياس", "abstract": "تجريدي", "watercolor": "ألوان مائية", "pastel-watercolor": "ألوان مائية باستيل", "frosted-glass": "زجاج مصنفر", "liquid-glass": "زجاج سائل", "theme-glass": "زجاج بلون السمة",
-                "rainbow": "قوس قزح", "linen": "كتان", "woven": "نسيج", "chevron": "متعرج", "diamonds": "معينات", "blueprint": "مخطط هندسي", "waves": "أمواج", "aurora": "شفق قطبي", "topographic": "خطوط تضاريس", "starfield": "سماء مرصعة بالنجوم",
-                "nebula": "سديم", "deep-space": "فضاء سحيق", "hologram": "هولوغرام", "orbital": "مداري", "synthwave": "سينث ويف", "cyberpunk": "سايبربانك", "custom-image": "صورة مخصصة"
+                "none": "بلا",
+                "chess": "رقعة شطرنج",
+                "paper": "ورق",
+                "tartan": "نقش اسكتلندي",
+                "boxes": "مربعات",
+                "dotted": "نقاط",
+                "striped": "خطوط",
+                "circles": "دوائر",
+                "isometric": "متساوي القياس",
+                "abstract": "تجريدي",
+                "watercolor": "ألوان مائية",
+                "pastel-watercolor": "ألوان مائية باستيل",
+                "frosted-glass": "زجاج مصنفر",
+                "liquid-glass": "زجاج سائل",
+                "theme-glass": "زجاج بلون السمة",
+                "rainbow": "قوس قزح",
+                "linen": "كتان",
+                "woven": "نسيج",
+                "chevron": "متعرج",
+                "diamonds": "معينات",
+                "blueprint": "مخطط هندسي",
+                "waves": "أمواج",
+                "aurora": "شفق قطبي",
+                "topographic": "خطوط تضاريس",
+                "starfield": "سماء مرصعة بالنجوم",
+                "nebula": "سديم",
+                "deep-space": "فضاء سحيق",
+                "hologram": "هولوغرام",
+                "orbital": "مداري",
+                "synthwave": "سينث ويف",
+                "cyberpunk": "سايبربانك",
+                "custom-image": "صورة مخصصة"
             }
         },
         "settingsNavbarGlobalSubtitle": "تؤثر الإعدادات على جميع المثيلات",
         "settingsNavbarInstanceSubtitle": "تؤثر الإعدادات فقط على المثيل \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "تقييمات Maia 2/3 تقريبية. استخدم Stockfish لتحليل موثوق.",
-            "winningMessages": ["هذي كانت سهلة بزيادة", "ياخي اخسر مرة عاد", "والله أبهرتني، صدق.", "أنت ماغنوس ولا إيش؟", "ياخي روّق شوي.", "كله بفضلي… قصدي بفضلك.", "اشرب لك شوية موية", "ووووووو!!!!!"],
-            "losingMessages": ["رحنا فيها؟", "أمم...", "تقدر أحسن من كذا.", "يلا، الجيم الجاي.", "إييييييش؟؟", "كنت تلعب زين", "عادي، مو مشكلة", "حتى ماغنوس يغلط"],
+            "winningMessages": [
+                "هذي كانت سهلة بزيادة",
+                "ياخي اخسر مرة عاد",
+                "والله أبهرتني، صدق.",
+                "أنت ماغنوس ولا إيش؟",
+                "ياخي روّق شوي.",
+                "كله بفضلي… قصدي بفضلك.",
+                "اشرب لك شوية موية",
+                "ووووووو!!!!!"
+            ],
+            "losingMessages": [
+                "رحنا فيها؟",
+                "أمم...",
+                "تقدر أحسن من كذا.",
+                "يلا، الجيم الجاي.",
+                "إييييييش؟؟",
+                "كنت تلعب زين",
+                "عادي، مو مشكلة",
+                "حتى ماغنوس يغلط"
+            ],
             "drawMessage": "تعادل، مباراة حلوة",
-            "bookSummary": "كانت من الكتاب", "bookSpeech": "من الكتاب",
-            "summaryLabels": ["كانت محايدة", "كانت غير دقيقة", "كانت خطأ", "كانت خطأ فادحًا", "كانت كارثية", "كانت جيدة", "كانت ممتازة", "كانت الأفضل", "كانت ضعيفة"],
-            "speechLabels": ["محايدة", "عدم دقة", "خطأ", "خطأ فادح", "كارثية", "جيدة", "ممتازة", "الأفضل", "ضعيفة"], "forcedSpeech": "إجبارية",
-            "forcedSummary": "كانت إجبارية", "beatsEngine": "أفضل من المحرك", "learningWaiting": "العب نقلة لترى التقييم",
-            "learningUnavailable": "{move}: في انتظار التقييمات", "recorded": "قد تختلف أعماق البحث في التقييمات المسجلة.",
-            "eloEstimate": "تقدير Elo", "accuracy": "الدقة",
-            "yours": "نقلتك", "opponent": "الخصم", "played": "النقلة الملعوبة",
-            "labels": ["محايدة", "عدم دقة", "خطأ", "خطأ فادح", "كارثية", "نقلة جيدة", "ممتازة", "أفضل نقلة", "نقلة ضعيفة"],
-            "forced": "نقلة إجبارية", "provisional": "مبدئي", "eval": "التقييم", "best": "الأفضل", "loss": "خسارة التقييم",
-            "depth": "العمق", "engine": "المحرك", "bestLine": "أفضل استمرار", "playedLine": "الاستمرار الملعوب", "critical": "نقلة حاسمة.",
-            "waiting": "بانتظار نقلة مسجلة.", "mismatch": "سجل النقلات غير متطابق أو النوع غير مدعوم.",
-            "analyzing": "تحليل {move}…", "unavailable": "التقييم غير متاح."
+            "bookSummary": "كانت من الكتاب",
+            "bookSpeech": "من الكتاب",
+            "summaryLabels": [
+                "كانت محايدة",
+                "كانت غير دقيقة",
+                "كانت خطأ",
+                "كانت خطأ فادحًا",
+                "كانت كارثية",
+                "كانت جيدة",
+                "كانت ممتازة",
+                "كانت الأفضل",
+                "كانت ضعيفة"
+            ],
+            "speechLabels": [
+                "محايدة",
+                "عدم دقة",
+                "خطأ",
+                "خطأ فادح",
+                "كارثية",
+                "جيدة",
+                "ممتازة",
+                "الأفضل",
+                "ضعيفة"
+            ],
+            "forcedSpeech": "إجبارية",
+            "forcedSummary": "كانت إجبارية",
+            "beatsEngine": "أفضل من المحرك",
+            "learningWaiting": "العب نقلة لترى التقييم",
+            "learningUnavailable": "{move}: في انتظار التقييمات",
+            "recorded": "قد تختلف أعماق البحث في التقييمات المسجلة.",
+            "eloEstimate": "تقدير Elo",
+            "accuracy": "الدقة",
+            "yours": "نقلتك",
+            "opponent": "الخصم",
+            "played": "النقلة الملعوبة",
+            "labels": [
+                "محايدة",
+                "عدم دقة",
+                "خطأ",
+                "خطأ فادح",
+                "كارثية",
+                "نقلة جيدة",
+                "ممتازة",
+                "أفضل نقلة",
+                "نقلة ضعيفة"
+            ],
+            "forced": "نقلة إجبارية",
+            "provisional": "مبدئي",
+            "eval": "التقييم",
+            "best": "الأفضل",
+            "loss": "خسارة التقييم",
+            "depth": "العمق",
+            "engine": "المحرك",
+            "bestLine": "أفضل استمرار",
+            "playedLine": "الاستمرار الملعوب",
+            "critical": "نقلة حاسمة.",
+            "waiting": "بانتظار نقلة مسجلة.",
+            "mismatch": "سجل النقلات غير متطابق أو النوع غير مدعوم.",
+            "analyzing": "تحليل {move}…",
+            "unavailable": "التقييم غير متاح."
         },
         "moveSpeech": {
-            "hintPiece": "حرّك القطعة الموجودة على {square}", "hintDestination": "حرّك إلى {square}", "hintsFiltered": "الاقتراحات مخفية بالتصفية",
+            "hintPiece": "حرّك القطعة الموجودة على {square}",
+            "hintDestination": "حرّك إلى {square}",
+            "hintsFiltered": "الاقتراحات مخفية بالتصفية",
             "opponent": "الخصم: {move}",
-            "advantage": ["أنت تخسر بفارق كبير", "أنت تخسر", "لديك تأخر بسيط", "الوضع متعادل", "لديك أفضلية بسيطة", "أنت تفوز", "أنت تفوز بفارق كبير"],
-            "lang": "ar-SA", "pieces": { "K": "الملك", "Q": "الوزير", "R": "الرخ", "B": "الفيل", "N": "الحصان" },
-            "move": "{piece} إلى {square}", "capture": "{piece} يأخذ في {square}", "origin": "{piece} من {square}",
-            "promotion": "ترقية إلى {piece}", "castleKingside": "تبييت قصير", "castleQueenside": "تبييت طويل",
-            "check": "كش", "checkmate": "كش مات"
+            "advantage": [
+                "أنت تخسر بفارق كبير",
+                "أنت تخسر",
+                "لديك تأخر بسيط",
+                "الوضع متعادل",
+                "لديك أفضلية بسيطة",
+                "أنت تفوز",
+                "أنت تفوز بفارق كبير"
+            ],
+            "lang": "ar-SA",
+            "pieces": {
+                "K": "الملك",
+                "Q": "الوزير",
+                "R": "الرخ",
+                "B": "الفيل",
+                "N": "الحصان"
+            },
+            "move": "{piece} إلى {square}",
+            "capture": "{piece} يأخذ في {square}",
+            "origin": "{piece} من {square}",
+            "promotion": "ترقية إلى {piece}",
+            "castleKingside": "تبييت قصير",
+            "castleQueenside": "تبييت طويل",
+            "check": "كش",
+            "checkmate": "كش مات"
         },
         "dynamicSettings": {
             "opponentMoveTime": "وقت نقلة الخصم (مللي ثانية)",
@@ -708,8 +1323,66 @@
             "addValuePointHint": "إضافة نقطة إلى الخط المحدد",
             "textStepHint": "يتغير النص عند كل نقطة. اختر قيمة محفوظة أو أدخل نصًا مخصصًا واضغط على استخدام النص؛ لا تُستوفى التسميات بين النقاط.",
             "invalidEngineText": "لا يمكن أن يحتوي خيار المحرك هذا على أقواس زاوية أو محارف تحكم، أو أن يكون الكلمة المحجوزة \"value\".",
-            "title": "الإعدادات الديناميكية", "subtitle": "اضبط الإعدادات مع تغيّر اللعبة", "addLine": "＋ خط", "removeLine": "إزالة الخط", "addPoint": "＋ نقطة", "deletePoint": "حذف النقطة", "curve": "المنحنى", "selectLine": "اختر خطًا", "step": "متدرج", "linear": "خطي", "smooth": "سلس", "pieceCount": "عدد القطع", "moveNumber": "رقم النقلة", "evaluation": "التقييم (أفضلية لك، cp)", "close": "إغلاق المحرر", "variable": "متغير الرسم", "chooseSetting": "الإعداد المراد تعديله", "zoomIn": "تكبير", "zoomOut": "تصغير", "fit": "ملاءمة الرسم", "coordinates": "إحداثيات النقطة", "pointX": "قيمة X للنقطة", "pointY": "قيمة Y للنقطة",
-            "evaluationHint": "السالب يعني تأخرًا والصفر تعادلًا والموجب تقدمًا. يستخدم آخر تقييم رئيسي مكتمل.", "fitHint": "ملاءمة المحورين مع مساحة حول الخط", "graphHint": "اسحب النقاط لتحريكها والمساحة الفارغة لتحريك العرض. اقرص أو مرّر للتكبير. الأسهم تحرك النقطة وShift عشر خطوات وDelete يحذفها.", "exitFullscreen": "الخروج من ملء الشاشة", "fullscreen": "رسم بملء الشاشة", "instance": "مثيل", "equal": "تعادل (0 cp)", "visibility": "إظهار المنحنى وتطبيقه أو إخفاؤه وتعطيله", "enableLine": "تفعيل وإظهار {setting} من {profile}", "selectedLine": "المحدد: {setting}، {profile}", "chooseLine": "اختيار {setting}، {profile}", "currentValue": "القيمة الحالية لـ {setting}", "otherVariable": "لا توجد خطوط لـ {variable}. تستخدم المنحنيات الحالية ", "noLines": "لا توجد خطوط. اختر إعدادًا ثم ＋ خط.", "existingCurve": "منحنى واحد لكل إعداد وملف يمنع التعارض. المتغير الحالي: {variable}. عدّل المنحنى أو احذفه للتغيير.", "addForProfile": "إضافة {setting} إلى {profile}", "enableFirst": "فعّل الخط في وسيلة الإيضاح أولًا", "addPointHint": "إضافة نقطة بإحداثيات صحيحة", "stepLocked": "التدرج إلزامي لهذا الإعداد.", "editing": "تعديل {setting} من {profile}.", "removeFromProfile": "إزالة {setting} من {profile}", "point": "النقطة {number}", "selectPoint": "اختر نقطة لتعديل إحداثياتها.", "profileLines": "خطوط الملفات لـ {setting}", "saveError": "تعذر حفظ الرسم. تحقق من اتصال سكربت المستخدم.", "variableLink": "فتح المنحنيات الحالية لـ {variable}", "removeConfirm": "إزالة خط {setting} من الملف \"{profile}\"؟\n\nستُحذف جميع نقاطه وتُستعاد القيمة الافتراضية المحفوظة.", "none": "لا شيء", "savedDefault": "الافتراضي المحفوظ", "unavailable": "{value} (غير متاح)", "override": "التجاوز الديناميكي نشط: {value} ({variable}: {position}).", "waiting": "المنحنى مفعل · بانتظار {variable}.", "defaultActive": "المنحنى مفعل · تُستخدم القيمة الافتراضية المحفوظة.", "disabled": "المنحنى الديناميكي معطل.", "noCurve": "لا يوجد منحنى ديناميكي مفعل.", "description": "القيمة المحفوظة: {value}. يحتفظ الحقل بالقيمة القابلة للتعديل التي تُستخدم عند عدم تطبيق منحنى. افتح الإعدادات الديناميكية لتعديل المنحنى.", "openSetting": "فتح الإعدادات الديناميكية لـ {setting}"
+            "title": "الإعدادات الديناميكية",
+            "subtitle": "اضبط الإعدادات مع تغيّر اللعبة",
+            "addLine": "＋ خط",
+            "removeLine": "إزالة الخط",
+            "addPoint": "＋ نقطة",
+            "deletePoint": "حذف النقطة",
+            "curve": "المنحنى",
+            "selectLine": "اختر خطًا",
+            "step": "متدرج",
+            "linear": "خطي",
+            "smooth": "سلس",
+            "pieceCount": "عدد القطع",
+            "moveNumber": "رقم النقلة",
+            "evaluation": "التقييم (أفضلية لك، cp)",
+            "close": "إغلاق المحرر",
+            "variable": "متغير الرسم",
+            "chooseSetting": "الإعداد المراد تعديله",
+            "zoomIn": "تكبير",
+            "zoomOut": "تصغير",
+            "fit": "ملاءمة الرسم",
+            "coordinates": "إحداثيات النقطة",
+            "pointX": "قيمة X للنقطة",
+            "pointY": "قيمة Y للنقطة",
+            "evaluationHint": "السالب يعني تأخرًا والصفر تعادلًا والموجب تقدمًا. يستخدم آخر تقييم رئيسي مكتمل.",
+            "fitHint": "ملاءمة المحورين مع مساحة حول الخط",
+            "graphHint": "اسحب النقاط لتحريكها والمساحة الفارغة لتحريك العرض. اقرص أو مرّر للتكبير. الأسهم تحرك النقطة وShift عشر خطوات وDelete يحذفها.",
+            "exitFullscreen": "الخروج من ملء الشاشة",
+            "fullscreen": "رسم بملء الشاشة",
+            "instance": "مثيل",
+            "equal": "تعادل (0 cp)",
+            "visibility": "إظهار المنحنى وتطبيقه أو إخفاؤه وتعطيله",
+            "enableLine": "تفعيل وإظهار {setting} من {profile}",
+            "selectedLine": "المحدد: {setting}، {profile}",
+            "chooseLine": "اختيار {setting}، {profile}",
+            "currentValue": "القيمة الحالية لـ {setting}",
+            "otherVariable": "لا توجد خطوط لـ {variable}. تستخدم المنحنيات الحالية ",
+            "noLines": "لا توجد خطوط. اختر إعدادًا ثم ＋ خط.",
+            "existingCurve": "منحنى واحد لكل إعداد وملف يمنع التعارض. المتغير الحالي: {variable}. عدّل المنحنى أو احذفه للتغيير.",
+            "addForProfile": "إضافة {setting} إلى {profile}",
+            "enableFirst": "فعّل الخط في وسيلة الإيضاح أولًا",
+            "addPointHint": "إضافة نقطة بإحداثيات صحيحة",
+            "stepLocked": "التدرج إلزامي لهذا الإعداد.",
+            "editing": "تعديل {setting} من {profile}.",
+            "removeFromProfile": "إزالة {setting} من {profile}",
+            "point": "النقطة {number}",
+            "selectPoint": "اختر نقطة لتعديل إحداثياتها.",
+            "profileLines": "خطوط الملفات لـ {setting}",
+            "saveError": "تعذر حفظ الرسم. تحقق من اتصال سكربت المستخدم.",
+            "variableLink": "فتح المنحنيات الحالية لـ {variable}",
+            "removeConfirm": "إزالة خط {setting} من الملف \"{profile}\"؟\n\nستُحذف جميع نقاطه وتُستعاد القيمة الافتراضية المحفوظة.",
+            "none": "لا شيء",
+            "savedDefault": "الافتراضي المحفوظ",
+            "unavailable": "{value} (غير متاح)",
+            "override": "التجاوز الديناميكي نشط: {value} ({variable}: {position}).",
+            "waiting": "المنحنى مفعل · بانتظار {variable}.",
+            "defaultActive": "المنحنى مفعل · تُستخدم القيمة الافتراضية المحفوظة.",
+            "disabled": "المنحنى الديناميكي معطل.",
+            "noCurve": "لا يوجد منحنى ديناميكي مفعل.",
+            "description": "القيمة المحفوظة: {value}. يحتفظ الحقل بالقيمة القابلة للتعديل التي تُستخدم عند عدم تطبيق منحنى. افتح الإعدادات الديناميكية لتعديل المنحنى.",
+            "openSetting": "فتح الإعدادات الديناميكية لـ {setting}"
         },
         "activityLog": {
             "showMilliseconds": "إظهار الثواني والمللي ثانية فقط",
@@ -720,10 +1393,36 @@
             "copyFailed": "فشل النسخ: {error}",
             "enableLogging": "تسجيل النشاط متوقف - انقر لتفعيله",
             "disableLogging": "تسجيل النشاط مفعل - انقر لإيقافه",
-            "profile": "الملف الشخصي", "engine": "المحرك", "site": "الموقع", "externalEngine": "محرك خارجي",
-            "search": "بحث", "searchPlaceholder": "ابحث في سجل النشاط…", "discordMessagePlaceholder": "اكتب رسالتك على Discord هنا…",
-            "title": "سجل النشاط", "subtitle": "رسائل المحرك والتغييرات الديناميكية والتحذيرات والأخطاء", "show": "عرض", "clear": "مسح السجل", "filter": "تصفية حسب النوع", "all": "كل النشاط", "close": "إغلاق السجل", "instance": "مثيل", "empty": "لا توجد سجلات بعد.", "status": "عرض {shown} · الإجمالي {total}",
-            "types": { "engine-input": "مدخلات المحرك", "engine-output": "مخرجات المحرك", "dynamic-change": "تغييرات ديناميكية", "setting-change": "تغييرات الإعدادات", "engine": "دورة حياة المحرك", "instance": "دورة حياة المثيل", "game": "أحداث اللعبة", "site": "رسائل الموقع", "warning": "تحذيرات", "error": "أخطاء", "app": "أحداث التطبيق" }
+            "profile": "الملف الشخصي",
+            "engine": "المحرك",
+            "site": "الموقع",
+            "externalEngine": "محرك خارجي",
+            "search": "بحث",
+            "searchPlaceholder": "ابحث في سجل النشاط…",
+            "discordMessagePlaceholder": "اكتب رسالتك على Discord هنا…",
+            "title": "سجل النشاط",
+            "subtitle": "رسائل المحرك والتغييرات الديناميكية والتحذيرات والأخطاء",
+            "show": "عرض",
+            "clear": "مسح السجل",
+            "filter": "تصفية حسب النوع",
+            "all": "كل النشاط",
+            "close": "إغلاق السجل",
+            "instance": "مثيل",
+            "empty": "لا توجد سجلات بعد.",
+            "status": "عرض {shown} · الإجمالي {total}",
+            "types": {
+                "engine-input": "مدخلات المحرك",
+                "engine-output": "مخرجات المحرك",
+                "dynamic-change": "تغييرات ديناميكية",
+                "setting-change": "تغييرات الإعدادات",
+                "engine": "دورة حياة المحرك",
+                "instance": "دورة حياة المثيل",
+                "game": "أحداث اللعبة",
+                "site": "رسائل الموقع",
+                "warning": "تحذيرات",
+                "error": "أخطاء",
+                "app": "أحداث التطبيق"
+            }
         },
         "profileRemovalWarning": "هل أنت متأكد من أنك تريد إزالة هذا الملف الشخصي؟\n\nلا يمكن التراجع عن هذا الإجراء.",
         "settingsResetWarning": "هل أنت متأكد من أنك تريد إعادة تعيين الإعدادات؟\n\nالخطر: هذا الإجراء لا رجعة فيه وسيؤدي إلى إعادة تعيين الإعدادات بالكامل!",
@@ -788,5 +1487,7 @@
         "desInputSubtitle": "إعداد مضاف ديناميكيًا",
         "engineTextFileHint": "الصق المحتوى، وليس مسار الملف. اتركه فارغًا لاستخدام الإعدادات الافتراضية. تؤدي التغييرات إلى إعادة تشغيل المحرك."
     },
-    "contributors": ["الذكاء الاصطناعي"]
+    "contributors": [
+        "الذكاء الاصطناعي"
+    ]
 }

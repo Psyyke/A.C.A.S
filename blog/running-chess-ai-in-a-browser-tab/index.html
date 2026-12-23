@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Running Stockfish, Maia 3 &amp; Qwen3 in a Browser / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Real engine file sizes, WASM vs WebGPU tradeoffs, why Stockfish 18 splits into 18 MB chunks, and when to switch to the desktop Calculation Server.">
+    <meta property="og:title" content="Running Stockfish, Maia 3 &amp; Qwen3 in a Browser / A.C.A.S">
+    <meta property="og:description" content="Real engine file sizes, WASM vs WebGPU tradeoffs, why Stockfish 18 splits into 18 MB chunks, and when to switch to the desktop Calculation Server.">
+    <meta property="og:url" content="https://acaschess.com/blog/running-chess-ai-in-a-browser-tab/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-browser-ai-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of a slightly bulging steaming browser tab holding a small fish, white chess knight, and speech bubble side by side">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Running Stockfish, Maia 3 &amp; Qwen3 in a Browser / A.C.A.S">
+    <meta name="twitter:description" content="Real engine file sizes, WASM vs WebGPU tradeoffs, why Stockfish 18 splits into 18 MB chunks, and when to switch to the desktop Calculation Server.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-browser-ai-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of a slightly bulging steaming browser tab holding a small fish, white chess knight, and speech bubble side by side">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/running-chess-ai-in-a-browser-tab/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Running Stockfish, Maia 3, and Qwen3 Inside a Browser Tab","description":"Real file sizes, WebAssembly vs WebGPU tradeoffs, why Stockfish 18 is split into 18 MB chunks, and when it makes sense to switch to the native Calculation Server.","url":"https://acaschess.com/blog/running-chess-ai-in-a-browser-tab/","image":"https://acaschess.com/assets/images/blog/blog-browser-ai-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"datePublished":"2026-12-02","mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/running-chess-ai-in-a-browser-tab/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Running Chess AI in a Browser Tab","item":"https://acaschess.com/blog/running-chess-ai-in-a-browser-tab/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-browser-ai-hero.jpg" alt="Hand-drawn ink sketch of a slightly bulging steaming browser tab holding a small fish, white chess knight, and speech bubble side by side">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Running Chess AI in a Browser Tab</span>
+                    </nav>
+                    <h1>Running Stockfish, Maia 3, and Qwen3 Inside a Browser Tab</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>6 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>Since 2023 I've tried to keep A.C.A.S running without cloud servers or accounts. Every move Stockfish searches, every human probability Maia 3 scores, and every sentence Pena speaks runs on your own hardware.</p>
+                    <p>Fitting all three inside a static GitHub Pages tab comes down to four engineering tradeoffs: single-threaded WASM for zero-header Stockfish Lite (<code>6.96 MB</code>), ONNX Runtime WebGPU/WASM for 1-node Maia 3 (<code>43.57 MB</code>), chunked browser-cached weights for 108 MB Stockfish Full and optional 2.5 GB Qwen3, and Document Picture-in-Picture (or the local Calculation Server) to keep background tabs from throttling workers.</p>
+
+                    <h2>How big each browser engine is</h2>
+                    <p>People often assume "runs in the browser" means tiny files. Modern chess engines carry embedded neural networks (NNUE or transformer weights), so the gap between a classic JS engine and a full Stockfish or local LLM is huge. Here are the exact binary sizes shipped inside A.C.A.S:</p>
+
+                    <!-- Exact measured binary footprint chart from app/assets/engines/ -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 278" role="img" aria-label="Bar chart showing exact download sizes of browser chess engines inside A.C.A.S from 0.62 MB Lozza up to 107.8 MB Stockfish 18 Single">
+                            <rect x="0" y="0" width="760" height="278" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17.5" font-weight="800" fill="#213a43">Exact Browser Engine Binary Sizes in A.C.A.S (MB)</text>
+                            <text x="380" text-anchor="middle" y="42" font-family="Rubik, sans-serif" font-size="13" fill="#5b747e">Measured directly from the shipped browser engine files. Cached locally after first load.</text>
+
+                            <line x1="230" y1="56" x2="230" y2="250" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="345" y1="56" x2="345" y2="250" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="460" y1="56" x2="460" y2="250" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="575" y1="56" x2="575" y2="250" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="690" y1="56" x2="690" y2="250" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Scale: 0..120 MB -> 460px (3.833 px/MB) -->
+                            <text x="220" y="79" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">Lozza 9 (pure JS)</text>
+                            <rect x="230" y="65" width="4" height="19" rx="3" fill="#8da7ad"/>
+                            <text x="242" y="79" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#355059">0.62 MB</text>
+
+                            <text x="220" y="108" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">Fairy Stockfish 14</text>
+                            <rect x="230" y="94" width="5" height="19" rx="3" fill="#8da7ad"/>
+                            <text x="243" y="108" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#355059">0.77 MB</text>
+
+                            <text x="220" y="137" text-anchor="end" font-family="Rubik, sans-serif" font-size="13" font-weight="700" fill="#213a43">Stockfish 18 Lite (default)</text>
+                            <rect x="230" y="123" width="27" height="19" rx="3" fill="#196b47"/>
+                            <text x="265" y="137" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#196b47">6.96 MB</text>
+
+                            <text x="220" y="166" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">Maia 3 (22.4M ONNX)</text>
+                            <rect x="230" y="152" width="167" height="19" rx="3" fill="#2c7a5b"/>
+                            <text x="405" y="166" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">43.57 MB</text>
+
+                            <text x="220" y="195" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">Maia 2 Rapid (ONNX)</text>
+                            <rect x="230" y="181" width="341" height="19" rx="3" fill="#4d7785"/>
+                            <text x="579" y="195" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">88.93 MB</text>
+
+                            <text x="220" y="224" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">Stockfish 19 Full (WASM)</text>
+                            <rect x="230" y="210" width="362" height="19" rx="3" fill="#213a43"/>
+                            <text x="600" y="224" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">94.48 MB</text>
+
+                            <text x="220" y="246" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">Stockfish 18 Full (6 parts)</text>
+                            <rect x="230" y="232" width="413" height="19" rx="3" fill="#213a43"/>
+                            <text x="651" y="246" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">107.8 MB</text>
+
+                            <text x="230" y="268" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">0 MB</text>
+                            <text x="345" y="268" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">30 MB</text>
+                            <text x="460" y="268" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">60 MB</text>
+                            <text x="575" y="268" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">90 MB</text>
+                            <text x="690" y="268" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">120 MB</text>
+                        </svg>
+                        <figcaption>Stockfish 18 Lite sits under 7 MB, which is why it's the default. Full Stockfish 18 is split into six 18 MB chunks to stay friendly with static GitHub Pages limits. At the time of this post, Pena's optional Qwen3 4B model added ~2.5 GB in browser cache; Pena later dropped the runtime LLM (see <a href="../why-i-removed-the-llm-from-pena/">Why I Removed the LLM From Pena</a>).</figcaption>
+                    </figure>
+
+                    <h2>Why single-threaded WASM is the default</h2>
+                    <p>Multi-threaded WebAssembly needs <code>SharedArrayBuffer</code>, which browsers only unlock if the server sends strict Cross-Origin-Opener-Policy (COOP) and Cross-Origin-Embedder-Policy (COEP) HTTP headers. Static GitHub Pages doesn't let you set custom response headers, and even with a service worker workaround, COEP breaks ordinary cross-origin resources.</p>
+                    <p>So A.C.A.S defaults to single-threaded Stockfish 18 Lite WASM in a Web Worker. It starts instantly on any browser (even mobile Chrome) with zero header tricks, and still reaches ~3000+ Elo tactical strength in under a second.</p>
+
+                    <h2>The background tab problem</h2>
+                    <p>Even after your engine compiles cleanly in WASM or WebGPU, modern browsers aggressively throttle timers and workers the moment you switch to another tab. That's why early A.C.A.S users thought the engine froze mid-game. The <a href="../../usage/settings/#⚙️-floating-panel">Floating Panel</a> (Document Picture-in-Picture) solved that cleanly by keeping a tiny live surface rendered on screen so the browser treats the engine tab as active.</p>
+
+                    <h2>When to switch to the Calculation Server</h2>
+                    <p>Browser engines cover 90% of casual study and analysis, though the <a href="../../usage/calculation-server/">Calculation Server</a> still helps a lot on heavier workloads:</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Workload</th>
+                                    <th>Browser Tab (WASM / WebGPU)</th>
+                                    <th>Local Calculation Server</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Stockfish search</strong></td>
+                                    <td>1 thread WASM (~7 MB Lite or ~94 MB full)</td>
+                                    <td>Full multi-core native AVX2/NEON binary</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Maia 3 / DoppelMaia</strong></td>
+                                    <td>ONNX Runtime Web (WebGPU or WASM SIMD)</td>
+                                    <td>Optional native Lc0 / external neural engines</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pena AI Coach</strong></td>
+                                    <td>Runs directly in the browser tab (deterministic pack + optional ZONOS3 WebGPU voice)</td>
+                                    <td>Uses your connected native UCI engine for board search in the web GUI</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tab throttling</strong></td>
+                                    <td>Needs Floating Panel or visible window</td>
+                                    <td>Native OS process, never throttled by browser</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>If you just want quick analysis or the standalone tools (<a href="../../coach/">PenaCoach</a>, <a href="../../tools/booksmith/">BookSmith</a>, <a href="../../tools/eloeye/">EloEye</a>), the browser tab is plenty. If you want deep multi-thread Stockfish, custom UCI binaries, or Independence Mode overlays, pair the GUI with the <a href="../../usage/calculation-server/">Calculation Server</a>.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../how-chess-elo-estimation-works/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">How Chess Elo Estimation Works (Inside EloEye)</span></a>
+                        <a href="../how-acas-works/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">How Does A.C.A.S Work?</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

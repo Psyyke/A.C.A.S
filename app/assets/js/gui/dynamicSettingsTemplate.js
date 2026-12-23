@@ -3,7 +3,7 @@ document.currentScript.insertAdjacentHTML('beforebegin', `<div class="floaty-wra
 		<div class="floaty-container">
 			<section class="floaty-header">
 				<div class="title"><h1>Dynamic Settings</h1><p>Shape settings as the game changes</p></div>
-				<div class="floaty-buttons"><button class="floaty-close-btn acas-fancy-button" type="button" aria-label="Close graph editor">💾</button></div>
+				<div class="floaty-buttons"><button class="floaty-close-btn acas-fancy-button" type="button" aria-label="Close graph editor"><img class="app-emoji-icon" src="assets/images/icons/floppy.svg" alt="" aria-hidden="true"></button></div>
 			</section>
 			<section class="floaty-body dynamic-settings-body">
 				<div id="dynamic-variable-control" class="dynamic-variable-control tabs-input">

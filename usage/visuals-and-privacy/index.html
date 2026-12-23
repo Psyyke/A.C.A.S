@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Colors, Render Settings &amp; Ghost Script / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Customize A.C.A.S board themes, square vision, capture warnings, Ghost Script screen overlays, concealment hotkeys, and Discord webhooks.">
+    <meta property="og:title" content="Colors, Render Settings &amp; Ghost Script / A.C.A.S">
+    <meta property="og:description" content="Customize A.C.A.S board themes, square vision, capture warnings, Ghost Script screen overlays, concealment hotkeys, and Discord webhooks.">
+    <meta property="og:url" content="https://acaschess.com/usage/visuals-and-privacy/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/usage/usage-visuals.jpg">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1903">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Colors, Render Settings &amp; Ghost Script / A.C.A.S">
+    <meta name="twitter:description" content="Customize A.C.A.S board themes, square vision, capture warnings, Ghost Script screen overlays, concealment hotkeys, and Discord webhooks.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/usage/usage-visuals.jpg">
+    <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/usage/visuals-and-privacy/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Colors, Render Settings, Ghost Script & Concealment | A.C.A.S Usage Guide","description":"Customize A.C.A.S board colors, move warnings, square vision overlays, capture alerts, piece contributions, Ghost Script, concealment triggers, and Discord webhooks.","mainEntityOfPage":"https://acaschess.com/usage/visuals-and-privacy/","image":"https://acaschess.com/assets/images/main.png","author":{"@type":"Person","name":"Haka"},"about":{"@type":"SoftwareApplication","name":"A.C.A.S","applicationCategory":"GameApplication","operatingSystem":"Web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Usage Guide","item":"https://acaschess.com/usage/"},{"@type":"ListItem","position":3,"name":"Visuals & Privacy","item":"https://acaschess.com/usage/visuals-and-privacy/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/" aria-current="page"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content">
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Usage Guide</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Visuals & Privacy</span>
+                    </nav>
+                    <h1>Colors, Board Vision &amp; Ghost Script</h1>
+                    <nav class="usage-subnav" aria-label="Usage sections">
+                        <a href="../">Overview</a>
+                        <a href="../screenshare/">Screenshare</a>
+                        <a href="../calculation-server/">Local Server</a>
+                        <a href="../engines/">Engines & Books</a>
+                        <a href="../settings/">Settings & Timing</a>
+                        <a href="../learning-and-pena/">Learning & Pena</a>
+                        <a href="../visuals-and-privacy/" aria-current="page">Visuals & Privacy</a>
+                    </nav>
+                    <div class="guide-glance">
+                        <div class="guide-glance-item"><span class="guide-glance-label">Square vision</span><span class="guide-glance-value">Shows attacked, defended, contested, and unwatched squares without an engine</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Quick hide hotkeys</span><span class="guide-glance-value">Conceal Assistance and Auto Conceal toggle arrows cleanly on demand</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Themes &amp; exports</span><span class="guide-glance-value">Custom board colors, piece fonts, backgrounds, and Discord webhooks</span></div>
+                    </div>
+                </section>
+                <section id="usage-finder" class="usage-finder" data-search-index="../../assets/data/site-search-index.json" data-site-root="../../" data-current-page="usage/visuals-and-privacy/">
+                    <button type="button" class="usage-finder-toggle" aria-expanded="false" aria-controls="usage-finder-panel"><i class="bi bi-search"></i><span>Find on this page</span><i class="bi bi-chevron-up usage-finder-chevron"></i></button>
+                    <div class="usage-finder-panel" id="usage-finder-panel">
+                        <input id="usage-finder-input" type="search" placeholder="Search this guide..." autocomplete="off" spellcheck="false" aria-label="Search this guide">
+                        <div class="usage-finder-list"></div>
+                        <p class="usage-finder-empty" hidden>Nothing here matches that. Try the <a href="../">Usage Guide overview</a> or <a href="../../troubleshoot/">Help</a>.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2 id="⚙️-moves-on-external-site">Moves On External Site</h2>
+                    <p><a target="_blank" href="../../app?shl=displayMovesOnExternalSite">Moves On External Site</a> shows move hints directly on the board you're playing on instead of only on the GUI's board.</p>
+                    <p>It only controls move hints, including opening book hints. Board metrics and move ratings have their own switches, <a target="_blank" href="../../app?shl=renderOnExternalSite">Render On External Site</a> and <a target="_blank" href="../../app?shl=feedbackOnExternalSite">Feedback On External Site</a>. Turning off move arrows doesn't turn those off.</p>
+                    <p class="tip">Use board overlays for study, analysis, and practice against bots or consenting opponents, in line with each site's rules and our <a href="../../tos/">ToS</a>.</p>
+
+
+                    <h2 id="⚙️-theme-color">Colors</h2>
+                    <p>Open <a target="_blank" href="../../app?shl=themeColorHex">Colors</a> to pick the GUI theme and board squares.</p>
+                    <p><a target="_blank" href="../../app?shl=chessFont">Chess Font</a> changes the GUI's pieces. <a target="_blank" href="../../app?shl=boardColorHex">Board Color 1</a> sets light squares and <a target="_blank" href="../../app?shl=boardColorHex2">Board Color 2</a> sets dark squares independently. Neither changes the chess site's own theme.</p>
+
+                    <h3>Custom Background</h3>
+                    <p>Choose <strong>Custom Image</strong> under <a target="_blank" href="../../app?shl=backgroundTextureClass">Bg Texture</a>, then click the filename box to upload an image. PNG, JPEG, WebP, GIF and AVIF work, up to 10 MB. Use <strong>Image Blur</strong> to soften it or × to remove it. The image stays in this browser and isn't included in settings exports.</p>
+
+                    <h3>Move Colors</h3>
+                    <p><strong>Green</strong> = Best Move, <strong>Blue</strong> = Secondary Move, <strong>Red</strong> = Enemy Move.</p>
+                    <p>These are the default colors for move suggestions. Accessibility Settings has separate controls for move colors and opacity, and the square colors are explained further down. <a target="_blank" href="../../app?shl=moveAsFilledSquares">Colored Squares</a> replaces arrows with highlighted squares if you find them easier to read.</p>
+
+                    <h3>Warning Moves</h3>
+                    <p>A.C.A.S can color your other suggestions by how much worse they are than the best move. Mistakes, blunders and missed mates each get their own color in Accessibility Settings. Small inaccuracies keep the normal Secondary Move Color.</p>
+                    <p>Open the cog next to <strong>Warning moves</strong> in Visual #2 to turn each type on or off. <strong>Only warning moves</strong> hides the best move and all normal moves, so you only see the bad ones.</p>
+                    <p class="tip">Keep Move Suggestions at something small like 2. When Only warning moves is on, the engine checks every legal move in the background, since bad moves rank last, and shows the mildest bad moves up to your chosen amount, since those are the ones you might actually play. The mildest gets the largest arrow. This makes the engine slower, so a lower depth or a short movetime helps. Warnings need an engine that gives scores for every line, so some engines like Fusion may show none.</p>
+
+
+                    <h2 id="⚙️-messages">Messages</h2>
+                    <p>The Messages panel can send engine results to a Discord channel through a webhook. Enter your <a target="_blank" href="../../app?shl=webhookUrl">Discord Webhook URL</a> and turn on <a target="_blank" href="../../app?shl=webhookEnabled">Enabled</a> for the profile you want to send from. A message is sent when that profile finishes a search for the current position.</p>
+                    <p>The <a target="_blank" href="../../app?shl=webhookMessageTemplate">Message Template</a> is the text to send. Words in braces are replaced with engine data. For example, <code>{profile}: {bestMove} (depth {depth})</code> includes the profile name, move and search depth. Available variables are listed below the template. Values an engine doesn't provide are left blank.</p>
+                    <p><a target="_blank" href="../../app?shl=webhookIncludeBoard">Include Board Photo</a> attaches an image of the GUI's board. Unlike normal local analysis, this sends the chosen information to Discord. Keep your webhook URL private, because anyone with it can post through that webhook.</p>
+
+
+                    <h2 id="⚙️-ghost-script">Ghost Script</h2>
+                    <p><a target="_blank" href="../../app?shl=isUserscriptGhost">Ghost Script</a> stops A.C.A.S from creating its board overlay on the chess site. Without the optional screen overlay, that also turns off external move arrows, rendered metrics, feedback markings and Moves On Demand. With it, Only On Hover hints and Moves On Demand keep working, since the server watches your cursor and clicks over the board.</p>
+                    <p>To draw outside the page, start the A.C.A.S local server, turn on Ghost Script and choose <strong>Draw on screen</strong> in its settings. This applies to every profile. On mobile devices, this setting is unavailable and automatically switches off. Keep the GUI and server running, then refresh the chess site. If the drawing is a little off, adjust the X and Y offsets in pixels. Positive values move it right or down, and changes apply right away. On userscript-connected sites, the overlay hides when the chess tab loses focus, the board is partly off-screen, the page is pinch-zoomed or the board is inside an iframe. Positioning can vary with browser panels, zoom and display scaling. <a href="../screenshare/#screenshare">Screenshare</a> instead matches the shared board to its visible desktop position and pauses drawings when there is no unique match. Linux Wayland is not supported.</p>
+                    <p>The GUI can still receive the board and calculate. If it no longer opens automatically, open it yourself and keep it running. Ghost Script simply keeps the chess page's DOM clean and moves visuals into the GUI tab or the local server's desktop overlay.</p>
+
+                    <h2 id="⚙️-concealment">Concealment and Restart Triggers</h2>
+                    <p><a target="_blank" href="../../app?shl=concealAssistanceActive">Conceal Assistance</a> hides all arrows and feedback and stops speech while the engine keeps running quietly in the background. The checkbox, your <a target="_blank" href="../../app?shl=concealAssistanceTriggerCode">Concealment Trigger</a> hotkey, dynamic curves, and timers all toggle that same state.</p>
+                    <p><a target="_blank" href="../../app?shl=concealAssistanceAutoDelayMs">Auto Conceal</a> pairs nicely with <a target="_blank" href="../../app?shl=moveDisplayDelay">Move Delay</a> if you just want a quick glance at each position. For example, setting Move Delay to <code>2000</code> and Auto Conceal to <code>4000</code> shows hints after two seconds and hides them again at four seconds, giving you a two-second peek. Both timers start when a new position appears (so keep Auto Conceal higher than Move Delay). Set both to <code>0</code> if you'd rather toggle concealment manually.</p>
+                    <p>The <a target="_blank" href="../../app?shl=instanceRestartTriggerCode">Restart Trigger</a> restarts stuck board instances without wiping your settings or stopping an active Screenshare. Both triggers accept a keyboard key or a mouse gesture, and keyboard triggers pause automatically while you're typing in an input box.</p>
+                    <p>If you're using the <a href="../calculation-server/#external">local Calculation Server</a> with screen reading, screen drawing, or an external engine, the server can listen for those two hotkeys globally even when the browser isn't focused (it only reacts to those two keys and never logs normal typing). Mouse and touch gestures stay inside the browser.</p>
+
+
+                    <h2 id="render-settings">Render Settings</h2>
+                    <p>Rendering settings show information about the position instead of telling you a move. Square vision and capture warnings don't use a chess engine. Show Piece Contributions uses a separate engine and takes longer. They help you see piece activity, though they don't replace checking concrete tactics yourself.</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Overlay / Color</th>
+                                    <th>What it marks</th>
+                                    <th>Needs engine?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Green / Red squares</strong></td>
+                                    <td>Squares controlled exclusively by your pieces (green) or opponent pieces (red)</td>
+                                    <td>No (instant)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Orange / Contested</strong></td>
+                                    <td>Squares seen by both sides, with attacker-vs-defender count difference</td>
+                                    <td>No (instant)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Aqua / Unwatched</strong></td>
+                                    <td>Squares neither side currently attacks</td>
+                                    <td>No (instant)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Capture warnings</strong></td>
+                                    <td>Pieces where an immediate exchange wins or loses material</td>
+                                    <td>No (static exchange)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Piece Contributions</strong></td>
+                                    <td>Pawn-unit estimate of how much each piece helps its side</td>
+                                    <td>Yes (Fairy Stockfish)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <figure class="article-split-visual">
+                        <img loading="lazy" alt="Image of A.C.A.S' instance view, displaying a chessboard with information rendered on top of it." src="../../assets/images/render-example.png">
+                        <div>
+                            <p>Rendering is configured per profile and shown on the GUI's board. Enable <a target="_blank" href="../../app?shl=renderOnExternalSite">Render On External Site</a> for that profile to mirror it onto the chess site's board too. That switch doesn't turn on any single metric by itself, so pick the overlays you want below it.</p>
+                            <p>Prefer a lighter look? Enable <a target="_blank" href="../../app?shl=renderSquareAsDots">Use Centered Dots</a> to replace full-square highlights with small colored dots.</p>
+                        </div>
+                    </figure>
+
+                    <h3 id="⚙️-colors">Colors</h3>
+                    <p><a target="_blank" href="../../app?shl=renderSquarePlayer">Own Piece Vision</a> uses <strong>Green</strong> for squares your pieces see. <a target="_blank" href="../../app?shl=renderSquareEnemy">Enemy Piece Vision</a> uses <strong>Red</strong> for squares the enemy's pieces see. When both are enabled, green and red only mark squares that side alone sees. If you enable just one side, it includes contested squares too.</p>
+                    <p><a target="_blank" href="../../app?shl=renderPieceLongRange">Diagonal Vision</a> and <a target="_blank" href="../../app?shl=renderPieceLongRangeStraight">File &amp; Rank Vision</a> use matching line widths for both sides. Shared lines alternate green and red segments, while lines seen by only one side stay solid. <a target="_blank" href="../../app?shl=renderKnightVision">Knight Vision</a> uses arrows to show the direction from each knight to the squares it sees.</p>
+                    <p><strong>Orange</strong> means the square is <strong>contested</strong>, so at least one piece from each side sees it. <strong>Aqua</strong> means neither side sees it.</p>
+                    <blockquote class="bordered">
+                        <p>Chess sites often let you change the board colors. If the highlights are hard to see, try a different board theme.</p>
+                    </blockquote>
+
+                    <h3 id="⚙️-centered-dots">Use Centered Dots</h3>
+                    <p><a target="_blank" href="../../app?shl=renderSquareAsDots">Use Centered Dots</a> replaces full square highlights with small colored dots. The colors keep their meaning. Orange dots replace the contested square's fire emojis and counts, and a red outline means more enemy pieces see that square than yours.</p>
+                    <p><a target="_blank" href="../../app?shl=renderSquareSafe">Unwatched Squares</a> are cyan because neither side sees them. That doesn't guarantee a piece is safe there after moving, since moving it can open a line or change what the enemy attacks.</p>
+
+                    <h3 id="⚙️-contested-squares">Contested Squares</h3>
+                    <p><a target="_blank" href="../../app?shl=renderSquareContested">Contested Squares</a> highlights contested squares in orange with flame markers and an optional defender balance number (piece values aren't considered):</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="\text{Flames} = \left\lfloor \frac{n_{\mathrm{yours}} + n_{\mathrm{enemy}}}{2} \right\rfloor, \qquad \text{Defender Balance} = n_{\mathrm{yours}} - n_{\mathrm{enemy}}" data-fallback="Flames = floor((n_yours + n_enemy) / 2),  Defender Balance = n_yours - n_enemy" role="math" aria-label="Flames equals floor of (n_yours plus n_enemy) divided by 2, and Defender Balance equals n_yours minus n_enemy"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="n_{\mathrm{yours}}"><i>n</i><sub>yours</sub></span> is how many of your pieces watch the square, <span class="acas-math-inline" data-latex="n_{\mathrm{enemy}}"><i>n</i><sub>enemy</sub></span> is how many enemy pieces watch it, and <span class="acas-math-inline" data-latex="\lfloor \cdot \rfloor">&lfloor;&middot;&rfloor;</span> rounds down &mdash; so 1 defender against 3 attackers shows <strong>2 flames</strong> and <strong><code>-2</code></strong>, while 3 defenders against 1 attacker shows <strong>2 flames</strong> and <strong><code>+2</code></strong>.</p>
+                    </div>
+
+                    <h3 id="⚙️-own-piece-capture">Own Piece Capture</h3>
+                    <p><a target="_blank" href="../../app?shl=renderPiecePlayerCapture">Own Piece Capture</a> places a blue droplet marker on your pieces when the opponent could win material by capturing them. In ordinary chess it checks possible captures and recaptures on that square to estimate the material involved. For example, a queen taking your protected rook might lose the queen in return, so your rook isn't marked.</p>
+
+                    <h3 id="⚙️-enemy-piece-capture">Enemy Piece Capture</h3>
+                    <p><a target="_blank" href="../../app?shl=renderPieceEnemyCapture">Enemy Piece Capture</a> does the same for enemy pieces with a red drop marker when you could gain material from a capture. Equal exchanges aren't marked just because a capture is available.</p>
+                    <p class="tip">These warnings focus on the exchange on that square. Look at the rest of the position too, since a capture could allow mate elsewhere or a sacrifice might be worthwhile. Chess variants use a rougher attack and defence estimate.</p>
+
+                    <h3 id="⚙️-piece-contributions">Show Piece Contributions</h3>
+                    <p><a target="_blank" href="../../app?shl=enableEveryPieceEvals">Show Piece Contributions</a> puts an estimated contribution beside each piece. A.C.A.S uses Fairy Stockfish to compare the position with and without that piece:</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="\Delta E_p = E(B) - E\bigl(B \setminus \{p\}\bigr)" data-fallback="Delta E_p = E(B) - E(B \ {p})" role="math" aria-label="Delta E sub p equals E of B minus E of B without piece p"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="\Delta E_p">&Delta;<i>E<sub>p</sub></i></span> is the pawn-unit contribution of piece <span class="acas-math-inline" data-latex="p"><i>p</i></span> from its owner's perspective, <span class="acas-math-inline" data-latex="E(B)"><i>E</i>(<i>B</i>)</span> is the engine evaluation of the full board <span class="acas-math-inline" data-latex="B"><i>B</i></span>, and <span class="acas-math-inline" data-latex="E(B \setminus \{p\})"><i>E</i>(<i>B</i> &setminus; {<i>p</i>})</span> is the evaluation with piece <span class="acas-math-inline" data-latex="p"><i>p</i></span> removed.</p>
+                    </div>
+
+                    <p>A larger positive number means the piece seems to help its side more in that position. A rook won't always get 5 and a pawn won't always get 1, and a contribution can even be negative if a piece blocks a stronger line. Ordinary kings get no contribution.</p>
+                    <p class="tip">This is experimental and runs a shallow search on many modified positions, so it can be slow and give odd numbers. Leave it off to save battery or keep the board cleaner.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Guide navigation">
+                    <a href="../learning-and-pena/" class="pager-prev"><span class="pager-label">Previous guide</span><span class="pager-title">Learning Mode, Move Ratings &amp; Pena AI</span></a>
+                    <a href="../../troubleshoot/" class="pager-next"><span class="pager-label">Need troubleshooting?</span><span class="pager-title">Help &amp; Common Questions</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="knight" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script defer="" src="../../assets/js/site-additional-content.js"></script>
+    <script defer="" src="../../assets/js/usage-finder.js"></script>
+</body>
+</html>

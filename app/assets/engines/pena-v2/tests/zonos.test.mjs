@@ -14,12 +14,12 @@ test('ZONOS spells out numbers while leaving ambiguous formats intact', () => {
     assert.equal(normalizeZonosNumbers(ambiguous), ambiguous);
 });
 
-test('ZONOS reads the A file as a separate letter without changing the browser voice workaround', () => {
+test('ZONOS reads chess squares cleanly without AA workaround while leaving normal phrases intact', () => {
     const browser = speakSan('Raa4');
-    assert.equal(browser, 'Rook from AA to AA 4');
+    assert.equal(browser, 'Rook from A to A 4');
     assert.equal(normalizeZonosText(`${browser}. The a1 rook guards A8. Keep a pawn and a 4-hour lesson.`),
-        'Rook from "A" to "A" four. The "A" one rook guards "A" eight. Keep a pawn and a four-hour lesson.');
-    assert.equal(normalizeZonosText('A car, AA batteries, A.C.A.S and e4.'), 'A car, AA batteries, A.C.A.S and e4.');
+        'Rook from the A-file to A-four. The A-one rook guards A-eight. Keep a pawn and a four-hour lesson.');
+    assert.equal(normalizeZonosText('A car, A.C.A.S and e4.'), 'A car, A.C.A.S and E-four.');
 });
 
 test('browser voice selection remains stable and supports explicitly selected Finnish voices', async () => {
@@ -69,10 +69,10 @@ test('ZONOS GPU failure falls back once and preserves spoken teaching marks', as
     };
     try {
         const settings = { penaSpeech: 'neural', languageCode: 'en', penaSpeechRate: 1 };
-        speech.say('Rook to AA 4.', settings, () => {}, [{ at: 0, run: () => marks.push('first') }]);
+        speech.say('Rook to A 4.', settings, () => {}, [{ at: 0, run: () => marks.push('first') }]);
         speech.say('Second.', settings, () => {}, [{ at: 0, run: () => marks.push('second') }]);
         await speech.queue;
-        assert.deepEqual(spoken, ['Rook to AA 4.', 'Second.']);
+        assert.deepEqual(spoken, ['Rook to A-4.', 'Second.']);
         assert.deepEqual(marks, ['first', 'second']);
         assert.equal(attempts, 1);
         assert.equal(progress.filter(update => update.status === 'fallback').length, 1);

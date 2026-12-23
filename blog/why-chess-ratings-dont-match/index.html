@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Why Chess.com, Lichess, and FIDE Ratings Don't Match / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Why your Lichess rating sits hundreds of points above Chess.com, why the gap shrinks near master level, and what Glicko-2 Rating Deviation does to new accounts.">
+    <meta property="og:title" content="Why Chess.com, Lichess, and FIDE Ratings Don't Match / A.C.A.S">
+    <meta property="og:description" content="Why your Lichess rating sits hundreds of points above Chess.com, why the gap shrinks near master level, and what Glicko-2 Rating Deviation does to new accounts.">
+    <meta property="og:url" content="https://acaschess.com/blog/why-chess-ratings-dont-match/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-ratings-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink illustration of three chess kings standing on different height pedestals wearing a cap, beanie, and top hat">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why Chess.com, Lichess, and FIDE Ratings Don't Match / A.C.A.S">
+    <meta name="twitter:description" content="Why your Lichess rating sits hundreds of points above Chess.com, why the gap shrinks near master level, and what Glicko-2 Rating Deviation does to new accounts.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-ratings-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink illustration of three chess kings standing on different height pedestals wearing a cap, beanie, and top hat">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/why-chess-ratings-dont-match/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Why Chess.com, Lichess, and FIDE Ratings Don't Match","description":"Simulated Glicko-2 vs Glicko-1 pool drift explaining why Lichess and Chess.com ratings sit hundreds of points apart at club levels, why new accounts swing 128 points per game, and why the gap shrinks near 2300.","datePublished":"2026-12-11","url":"https://acaschess.com/blog/why-chess-ratings-dont-match/","image":"https://acaschess.com/assets/images/blog/blog-ratings-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/why-chess-ratings-dont-match/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Why Chess Ratings Don't Match","item":"https://acaschess.com/blog/why-chess-ratings-dont-match/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-ratings-hero.jpg" alt="Hand-drawn ink illustration of three chess kings standing on different height pedestals wearing a cap, beanie, and top hat">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Why Chess Ratings Don't Match</span>
+                    </nav>
+                    <h1>Why Chess.com, Lichess, and FIDE Ratings Don't Match</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>7 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>You can be 1150 Rapid on Chess.com, open a Lichess account, win a few games, and sit at 1520. Then you go play an over-the-board FIDE event and barely break 1250.</p>
+                    <p>Ratings only measure how you score against the people in that specific pool. Lichess starts everyone at <code>1500</code> using Glicko-2. Chess.com uses Glicko-1, starts most new accounts between <code>400</code> and <code>1200</code>, and gets millions of casual beginners. FIDE uses classic Elo with a <code>1400</code> tournament floor. Because of that, the same club player usually sits 250 to 500 points higher on Lichess than on Chess.com or FIDE.</p>
+                    <p>I ran into this a lot while building <a href="../../tools/eloeye/">EloEye</a>, since Maia 3's rating scale is based on Lichess games, not Chess.com or FIDE. To see how much of the gap is just starting numbers and pool math, I simulated two identical player pools.</p>
+
+                    <h2>Two identical pools, 540 points apart</h2>
+                    <p>I simulated 1,600 players with the exact same hidden skill curve (1 standard deviation = 320 Elo), playing 100 games each under Mark Glickman's Glicko-2 formula. The only thing I changed was the starting rating:</p>
+                    <ul>
+                        <li><strong>Pool A (Lichess style):</strong> everyone starts at <code>1500</code> with Rating Deviation <code>350</code>.</li>
+                        <li><strong>Pool B (Chess.com style):</strong> new accounts start at <code>600</code>, <code>1000</code>, or <code>1200</code>, like Chess.com's onboarding menu.</li>
+                    </ul>
+                    <p>After 160,000 games, the two pools never converged. The median (50th percentile) player ended up at <strong>1494</strong> in Pool A and <strong>952</strong> in Pool B. That is a 542-point gap for the exact same chess skill. The gap also shrinks as you go up: it was <strong>585 points</strong> at the 25th percentile and dropped to <strong>443 points</strong> at the 99th percentile, because weak players hit the floor while strong players stretch upward.</p>
+
+                    <!-- Editable SVG Chart 1: Simulated Pool Offset Across Percentiles -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 284" role="img" aria-label="Chart comparing simulated Lichess-style and Chess.com-style rating pools across identical player skill percentiles from 10th to 99th">
+                            <rect x="0" y="0" width="760" height="284" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Same 1,600 Players, Different Starting Anchors (100 Games Each)</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="13" font-weight="600" fill="#5b747e">Glicko-2 simulation: Pool A starts everyone at 1500; Pool B starts newcomers at 600 / 1000 / 1200.</text>
+
+                            <!-- Legend -->
+                            <g transform="translate(178, 66)">
+                                <rect x="0" y="-9" width="14" height="10" rx="2" fill="#2c7a5b"/>
+                                <text x="20" y="0" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Start 1500 Pool (Lichess-like)</text>
+                                <rect x="228" y="-9" width="14" height="10" rx="2" fill="#4d7785"/>
+                                <text x="248" y="0" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Lower Entry Pool (Chess.com-like)</text>
+                            </g>
+
+                            <!-- Gridlines: y=86 (2400) to y=236 (400), 150px for 2000 pts = 0.075 px/pt -->
+                            <line x1="72" y1="86" x2="712" y2="86" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="72" y1="123.5" x2="712" y2="123.5" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="72" y1="161" x2="712" y2="161" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="72" y1="198.5" x2="712" y2="198.5" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="72" y1="236" x2="712" y2="236" stroke="#8da7ad" stroke-width="1.5"/>
+
+                            <text x="62" y="90" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">2400</text>
+                            <text x="62" y="127.5" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">1900</text>
+                            <text x="62" y="165" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">1400</text>
+                            <text x="62" y="202.5" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">900</text>
+                            <text x="62" y="240" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">400</text>
+
+                            <!-- 7 percentile groups: x centers at 118, 210, 302, 394, 486, 578, 670 -->
+                            <!-- 10th: 1123 (y=181.8, h=54.2), 543 (y=225.3, h=10.7), gap +579 -->
+                            <rect x="94" y="181.8" width="22" height="54.2" rx="3" fill="#2c7a5b"/>
+                            <rect x="120" y="225.3" width="22" height="10.7" rx="3" fill="#4d7785"/>
+                            <text x="118" y="175" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+579</text>
+                            <text x="118" y="255" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">10th</text>
+
+                            <!-- 25th: 1294 (y=169.0, h=67.0), 709 (y=212.8, h=23.2), gap +585 -->
+                            <rect x="186" y="169" width="22" height="67" rx="3" fill="#2c7a5b"/>
+                            <rect x="212" y="212.8" width="22" height="23.2" rx="3" fill="#4d7785"/>
+                            <text x="210" y="162" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+585</text>
+                            <text x="210" y="255" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">25th</text>
+
+                            <!-- 50th: 1494 (y=154.0, h=82.0), 952 (y=194.6, h=41.4), gap +542 -->
+                            <rect x="278" y="154" width="22" height="82" rx="3" fill="#2c7a5b"/>
+                            <rect x="304" y="194.6" width="22" height="41.4" rx="3" fill="#4d7785"/>
+                            <text x="302" y="147" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+542</text>
+                            <text x="302" y="255" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">50th</text>
+
+                            <!-- 75th: 1706 (y=138.1, h=97.9), 1207 (y=175.5, h=60.5), gap +499 -->
+                            <rect x="370" y="138.1" width="22" height="97.9" rx="3" fill="#2c7a5b"/>
+                            <rect x="396" y="175.5" width="22" height="60.5" rx="3" fill="#4d7785"/>
+                            <text x="394" y="131" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+499</text>
+                            <text x="394" y="255" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">75th</text>
+
+                            <!-- 90th: 1868 (y=125.9, h=110.1), 1410 (y=160.3, h=75.7), gap +458 -->
+                            <rect x="462" y="125.9" width="22" height="110.1" rx="3" fill="#2c7a5b"/>
+                            <rect x="488" y="160.3" width="22" height="75.7" rx="3" fill="#4d7785"/>
+                            <text x="486" y="119" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+458</text>
+                            <text x="486" y="255" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">90th</text>
+
+                            <!-- 95th: 1963 (y=118.8, h=117.2), 1508 (y=152.9, h=83.1), gap +454 -->
+                            <rect x="554" y="118.8" width="22" height="117.2" rx="3" fill="#2c7a5b"/>
+                            <rect x="580" y="152.9" width="22" height="83.1" rx="3" fill="#4d7785"/>
+                            <text x="578" y="112" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+454</text>
+                            <text x="578" y="255" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">95th</text>
+
+                            <!-- 99th: 2144 (y=105.2, h=130.8), 1701 (y=138.4, h=97.6), gap +443 -->
+                            <rect x="646" y="105.2" width="22" height="130.8" rx="3" fill="#2c7a5b"/>
+                            <rect x="672" y="138.4" width="22" height="97.6" rx="3" fill="#4d7785"/>
+                            <text x="670" y="98" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+443</text>
+                            <text x="670" y="255" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">99th</text>
+
+                            <text x="394" y="275" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#5b747e">Skill Percentile (identical players in both simulated pools)</text>
+                        </svg>
+                        <figcaption>Even with zero difference in player skill or formula, changing newcomer entry ratings shifts the entire pool by 440 to 585 points.</figcaption>
+                    </figure>
+
+                    <p>In real life, two more things squeeze the gap at the top:</p>
+                    <ol>
+                        <li><strong>Titled players on Chess.com:</strong> thousands of GMs and IMs play Titled Tuesday in Chess.com Blitz, which stretches the top of Chess.com Blitz past 3000. Around 2200 to 2400 Blitz, the Chess.com and Lichess curves actually cross.</li>
+                        <li><strong>Casual traffic at the bottom:</strong> Chess.com pulls in millions of brand-new players from mobile apps and YouTube, stretching the 200 to 1000 bracket. Lichess has a 400 floor and more regular club players, so its median Rapid player sits near 1500 while Chess.com's sits near 700 to 800.</li>
+                    </ol>
+
+                    <h2>Why your first 10 games swing so hard (Glicko-2 RD)</h2>
+                    <p>Classic FIDE Elo only tracks one number per player. After a game, your rating moves by a fixed step scaled by <span class="acas-math-inline" data-latex="K"><i>K</i></span> (<span class="acas-math-inline" data-latex="K = 40"><i>K</i> = 40</span> for new players, <span class="acas-math-inline" data-latex="K = 20"><i>K</i> = 20</span> for regular adults, <span class="acas-math-inline" data-latex="K = 10"><i>K</i> = 10</span> above 2400):</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="\Delta R = K \left(S - \frac{1}{1 + 10^{(R_{\mathrm{opp}} - R)/400}}\right)" data-fallback="Delta R = K * (S - 1 / (1 + 10^((R_opp - R) / 400)))" role="math" aria-label="Delta R equals K times S minus 1 over 1 plus 10 to the power of (R_opp minus R) over 400"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="\Delta R">&Delta;<i>R</i></span> is the rating change, <span class="acas-math-inline" data-latex="K"><i>K</i></span> is the maximum single-game adjustment factor, <span class="acas-math-inline" data-latex="S \in \{0, \tfrac{1}{2}, 1\}"><i>S</i> &isin; {0, 1/2, 1}</span> is the actual game result (loss, draw, or win), and <span class="acas-math-inline" data-latex="R, R_{\mathrm{opp}}"><i>R</i>, <i>R</i><sub>opp</sub></span> are your and your opponent's ratings.</p>
+                    </div>
+
+                    <p>Chess.com (Glicko-1) and Lichess (Glicko-2) also track <strong>Rating Deviation (<span class="acas-math-inline" data-latex="\mathrm{RD}">RD</span>)</strong>. RD is just how unsure the server is about your rating, giving a 95% confidence range of <span class="acas-math-inline" data-latex="R \pm 1.96\,\mathrm{RD}"><i>R</i> &plusmn; 1.96&thinsp;RD</span>. A brand-new account starts at <span class="acas-math-inline" data-latex="\mathrm{RD} = 350">RD = 350</span>, which is a <span class="acas-math-inline" data-latex="\pm 686">&plusmn;686</span> point range. Because the server has no clue how good you are yet, your first few games swing your rating wildly until <span class="acas-math-inline" data-latex="\mathrm{RD}">RD</span> drops.</p>
+
+                    <!-- Editable SVG Chart 2: Glicko-2 RD & Single-Game Swing Decay -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 246" role="img" aria-label="Line chart showing Glicko-2 Rating Deviation dropping from 286.9 after 1 game to 61.7 after 100 games, alongside single-game win swing dropping from 127.6 to 10.4 points">
+                            <rect x="0" y="0" width="760" height="246" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">How Fast a New Glicko-2 Rating Stabilizes (Games 1 to 100)</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="13" font-weight="600" fill="#5b747e">Rating Deviation (RD) and points gained from beating an equal opponent in our simulation.</text>
+
+                            <!-- Plot area x=76..706, y=68..198 (height=130 for 0..300) -->
+                            <line x1="76" y1="68" x2="706" y2="68" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="111.3" x2="706" y2="111.3" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="154.7" x2="706" y2="154.7" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="198" x2="706" y2="198" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="76" y1="68" x2="76" y2="198" stroke="#8da7ad" stroke-width="1.5"/>
+
+                            <text x="66" y="72" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">300</text>
+                            <text x="66" y="115" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">200</text>
+                            <text x="66" y="159" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">100</text>
+                            <text x="66" y="202" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0</text>
+
+                            <!-- X positions for games [1, 3, 5, 10, 15, 20, 30, 50, 80, 100]: evenly spaced visual ticks -->
+                            <!-- RD points: [286.9, 213.9, 173.9, 125.0, 102.1, 90.1, 76.9, 66.1, 62.3, 61.7] -> y = 198 - val*(130/300) -->
+                            <polyline points="90,73.7 158,105.3 226,122.6 294,143.8 362,153.8 430,159.0 498,164.7 566,169.4 634,171.0 696,171.3" fill="none" stroke="#213a43" stroke-width="3" stroke-linejoin="round"/>
+
+                            <!-- Equal-win swing points: [127.6, 86.5, 63.9, 37.6, 26.5, 21.2, 15.8, 11.9, 10.6, 10.4] -->
+                            <polyline points="90,142.7 158,160.5 226,170.3 294,181.7 362,186.5 430,188.8 498,191.2 566,192.8 634,193.4 696,193.5" fill="none" stroke="#2c7a5b" stroke-width="3" stroke-linejoin="round"/>
+
+                            <!-- Highlight key nodes -->
+                            <circle cx="90" cy="73.7" r="4.5" fill="#213a43" stroke="#fff" stroke-width="1.5"/>
+                            <text x="104" y="70" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">RD 287</text>
+
+                            <circle cx="294" cy="143.8" r="4.5" fill="#213a43" stroke="#fff" stroke-width="1.5"/>
+                            <text x="294" y="133" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">RD 125</text>
+
+                            <circle cx="696" cy="171.3" r="4.5" fill="#213a43" stroke="#fff" stroke-width="1.5"/>
+                            <text x="676" y="162" text-anchor="end" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">RD 62</text>
+
+                            <circle cx="90" cy="142.7" r="4.5" fill="#2c7a5b" stroke="#fff" stroke-width="1.5"/>
+                            <text x="104" y="140" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+128 pts/win</text>
+
+                            <circle cx="294" cy="181.7" r="4.5" fill="#2c7a5b" stroke="#fff" stroke-width="1.5"/>
+                            <text x="294" y="173" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+38</text>
+
+                            <circle cx="696" cy="193.5" r="4.5" fill="#2c7a5b" stroke="#fff" stroke-width="1.5"/>
+                            <text x="676" y="187" text-anchor="end" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">+10 pts/win</text>
+
+                            <!-- X axis labels -->
+                            <text x="90" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">1</text>
+                            <text x="158" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">3</text>
+                            <text x="226" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">5</text>
+                            <text x="294" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">10</text>
+                            <text x="362" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">15</text>
+                            <text x="430" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">20</text>
+                            <text x="498" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">30</text>
+                            <text x="566" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">50</text>
+                            <text x="634" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">80</text>
+                            <text x="696" y="216" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">100 games</text>
+
+                            <!-- Legend bottom -->
+                            <line x1="210" y1="236" x2="234" y2="236" stroke="#213a43" stroke-width="3"/>
+                            <text x="242" y="240" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#213a43">Rating Deviation (RD)</text>
+                            <line x1="418" y1="236" x2="442" y2="236" stroke="#2c7a5b" stroke-width="3"/>
+                            <text x="450" y="240" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#196b47">Points won vs. equal player</text>
+                        </svg>
+                        <figcaption>After 1 game, beating an equal opponent moves you +128 points. By game 30, the swing settles near +16, and by game 100 it sits around +10.</figcaption>
+                    </figure>
+
+                    <p>That is also why your rating jumps faster after a six-month break. Glicko slowly increases your RD when you stop playing, because you might have gotten better or rustier while away.</p>
+
+                    <h2>How the three pools compare</h2>
+                    <p>Any rating conversion chart is just a rough guess since Blitz, Rapid, and Bullet are separate pools, but the basic differences are simple:</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>System</th>
+                                    <th>Formula</th>
+                                    <th>Typical Starting Rating</th>
+                                    <th>Why It Feels Different</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Lichess</strong></td>
+                                    <td>Glicko-2</td>
+                                    <td>1500 (everyone)</td>
+                                    <td>Higher baseline at club levels; provisional <code>?</code> tag stays until RD drops below 110</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Chess.com</strong></td>
+                                    <td>Glicko-1</td>
+                                    <td>400 / 800 / 1200 / 1600</td>
+                                    <td>Huge beginner influx pulls the median down, while titled Blitz grinders stretch the top end past 3000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>FIDE (OTB)</strong></td>
+                                    <td>Elo (fixed K-factor)</td>
+                                    <td>1400 floor (2024 update)</td>
+                                    <td>Slower classical time controls, smaller tournament-only pool, and much harsher calculation stamina</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="tip">FIDE's March 2024 update is a good example: they raised the rating floor from 1000 to 1400 and gave everyone under 2000 a one-time bump (<code>0.40 * (2000 - R)</code>). That is why pre-2024 Reddit conversion charts look wrong for anyone under 1800 FIDE.</p>
+
+                    <h2>Tracking progress across sites</h2>
+                    <p>Comparing raw ratings across Chess.com and Lichess will just confuse you. Two things actually work:</p>
+                    <ul>
+                        <li><strong>Look at your percentile, not the number.</strong> Going from the 50th percentile to the 70th means you got better, whether that shows up as 1100 on one site or 1650 on the other.</li>
+                        <li><strong>Test against a fixed benchmark.</strong> That is why I built <a href="../../tools/eloeye/">EloEye</a>: it tests you against fixed Maia 3 models (600 to 2600) across several games so your estimate does not depend on which site or time control you played that week. The math is in <a href="../how-chess-elo-estimation-works/">How Chess Elo Estimation Works</a>.</li>
+                    </ul>
+                    <p>You can also pull your games from both sites with <a href="../../tools/game-exporter/">Export Matches</a> to see if your blunder rate is dropping even when your rating bounces around.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../when-stockfish-disagrees-with-chess-books/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">When Stockfish Disagrees With Your Chess Book (120 Lessons Audited)</span></a>
+                        <a href="../where-club-players-blunder-in-chess/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Where Club Players Actually Blunder in Chess</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
     <script src="../../assets/js/domain-redirect.js"></script>
-    <title>BookSmith / A.C.A.S</title>
+    <title>BookSmith Polyglot Book Editor / A.C.A.S</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-    <meta name="description" content="Build, edit, stack and merge Polyglot chess opening books in your browser.">
+    <meta name="description" content="Build, edit, stack, and merge Polyglot (.bin) chess opening books locally in your browser with interactive move weights.">
     <meta name="keywords" content="polyglot book, opening book editor, merge chess opening books, chess opening book, bin book, chess tools">
-    <meta property="og:title" content="BookSmith / A.C.A.S">
-    <meta property="og:description" content="Build, edit, stack and merge Polyglot chess opening books in your browser.">
+    <meta property="og:title" content="BookSmith Polyglot Book Editor / A.C.A.S">
+    <meta property="og:description" content="Build, edit, stack, and merge Polyglot (.bin) chess opening books locally in your browser with interactive move weights.">
     <meta property="og:url" content="https://acaschess.com/tools/booksmith/">
     <meta property="og:site_name" content="A.C.A.S">
-    <meta property="og:image" content="https://acaschess.com/assets/images/main.png">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-polyglot-hero.jpg">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1903">
     <meta property="og:image:height" content="907">
     <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="BookSmith / A.C.A.S">
-    <meta name="twitter:description" content="Build, edit, stack and merge Polyglot chess opening books in your browser.">
-    <meta name="twitter:image" content="https://acaschess.com/assets/images/main.png">
+    <meta name="twitter:title" content="BookSmith Polyglot Book Editor / A.C.A.S">
+    <meta name="twitter:description" content="Build, edit, stack, and merge Polyglot (.bin) chess opening books locally in your browser with interactive move weights.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-polyglot-hero.jpg">
     <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="robots" content="max-image-preview:large">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BookSmith","url":"https://acaschess.com/tools/booksmith/","description":"Build, edit, stack and merge Polyglot opening books on a chessboard in the browser.","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
@@ -68,6 +68,7 @@
                 <a href="../../contributing/" class="fancy-btn" aria-label="Contribute"><i class="bi bi-heart"></i></a>
                 <a href="https://github.com/Psyyke/A.C.A.S" class="fancy-btn" aria-label="View source on GitHub"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
@@ -115,7 +116,7 @@
                                 <div class="board-session staunty" id="board" aria-label="Opening book board"><div class="cg-wrap"></div><svg class="book-arrows" viewBox="0 0 800 800" aria-hidden="true"></svg></div>
                             </div>
                             <div class="book-nav">
-                                <button class="tool-button book-icon-button" id="nav-start" type="button" aria-label="Start" title="Start"><svg class="book-start-icon" viewBox="0 0 24 16" aria-hidden="true"><path d="M10 2 4 8 10 14 M20 2 14 8 20 14"></path></svg></button>
+                                <button class="tool-button book-icon-button" id="nav-start" type="button" aria-label="Start" title="Start"><svg class="book-start-icon" viewBox="0 0 24 16" aria-hidden="true"><path d="M10 2 4 8 10 14"></path><path d="M20 2 14 8 20 14" opacity="0.4"></path></svg></button>
                                 <button class="tool-button book-icon-button" id="nav-back" type="button" aria-label="Back" title="Back"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
                                 <button class="tool-button book-icon-button" id="nav-forward" type="button" aria-label="Forward" title="Retrace the line, otherwise follow the highest-weight move"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
                                 <button class="tool-button book-icon-button" id="nav-flip" type="button" aria-label="Flip board" title="Flip board"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></button>
@@ -199,58 +200,52 @@
                 <section class="elo-guide" id="books-guide" aria-labelledby="guide-title">
                     <h2 id="guide-title">How to use</h2>
                     <ol class="tool-steps">
-                        <li><strong>Start your stack.</strong> Click <strong>Add a book</strong> to create an empty book, import one, or pick a preset.</li>
-                        <li><strong>Arrange your books.</strong> Drag them into the order you want, then choose <strong>Priority</strong>, <strong>Blend</strong> or <strong>Equal</strong>. On touchscreens, drag the colored strip or the share directly, or hold briefly before dragging elsewhere on the row. You can also focus a book and use the up and down arrow keys.</li>
-                        <li><strong>Edit a line.</strong> Select a book, shown with a dark outline. Play moves on the board or use the opening search beneath that book to add its line.</li>
-                        <li><strong>Adjust move weights.</strong> Use the sliders to change how often moves are chosen. If Priority names another book above the moves, select that book to edit its weights.</li>
-                        <li><strong>Export your book.</strong> Click <strong>Export .bin</strong> to download the merged result.</li>
-                        <li><strong>Use it in A.C.A.S.</strong> Load the file in the <a target="_blank" href="../../app/?shl=openingBookName">Opening Book</a> setting in the <a target="_blank" href="../../app/">A.C.A.S GUI</a>. For one book arrow, set that profile's <a target="_blank" href="../../app/?shl=suggestionMixMode">Funneling</a> to <strong>Books only</strong>.</li>
+                        <li><strong>Start your stack.</strong> Click <strong>Add a book</strong> to make a blank book, import one you already have, or grab a preset.</li>
+                        <li><strong>Order your books.</strong> Drag them into whatever order you want, then pick <strong>Priority</strong>, <strong>Blend</strong>, or <strong>Equal</strong>. On a phone or tablet, drag the colored strip or the share number directly, or hold for a second before dragging. Keyboard arrow keys work too once a book is focused.</li>
+                        <li><strong>Add or edit lines.</strong> Click a book to select it (it gets a dark outline), then play moves on the board or search for an opening underneath it.</li>
+                        <li><strong>Tweak move weights.</strong> Drag the sliders to change how often each move gets picked. If Priority mode says another book is taking over that position, click that book instead to edit its moves.</li>
+                        <li><strong>Export it.</strong> Hit <strong>Export .bin</strong> to download everything merged into a single Polyglot opening book.</li>
+                        <li><strong>Load it in A.C.A.S.</strong> Drop the file into <a target="_blank" href="../../app/?shl=openingBookName">Opening Book</a> in the <a target="_blank" href="../../app/">A.C.A.S GUI</a>. If you only want one book arrow at a time, set that profile's <a target="_blank" href="../../app/?shl=suggestionMixMode">Funneling</a> to <strong>Books only</strong>.</li>
                     </ol>
                 </section>
                 <section class="elo-guide" id="books-details-guide" aria-labelledby="details-guide-title">
                     <h2 id="details-guide-title">More details</h2>
                     <details id="merge-guide-title">
-                        <summary>Merging books</summary>
+                        <summary>How book merging works</summary>
                         <ul>
-                            <li><strong>Priority:</strong> the top visible book with moves for a position decides. Lower books fill the gaps.</li>
-                            <li><strong>Blend:</strong> every visible book contributes, with more weight given to higher books.</li>
-                            <li><strong>Equal:</strong> every visible book contributes with equal weight.</li>
+                            <li><strong>Priority:</strong> the highest visible book that has a move for the current position wins, and lower books just fill in the blanks where it runs out.</li>
+                            <li><strong>Blend:</strong> all visible books mix together, with books higher up in the stack getting more say.</li>
+                            <li><strong>Equal:</strong> every visible book gets the same weight.</li>
                         </ul>
-                        <p>Arrows, percentages and move bars show the merged result. Colors identify the books contributing to each move.</p>
-                        <p>In Priority, non-empty visible books keep a lightly tinted track, even when a higher book controls their positions.</p>
+                        <p>The arrows, percentages, and bars on the board always show the merged result, color-coded by which books contributed each move. In Priority mode, books lower down stay lightly tinted even when a higher book is currently in charge.</p>
                     </details>
                     <details>
                         <summary>Add all continuations</summary>
-                        <p>Click <strong>Add all continuations</strong> below the moves to add every opening catalogue continuation from the current position to the selected book, not just the next moves.</p>
-                        <p>At the starting position, this adds the whole catalogue. After 1.e4 c5, it adds Sicilian continuations. New moves are weighted by how many catalogue lines use them, not game popularity. Existing moves and weights stay unchanged.</p>
+                        <p>Hitting <strong>Add all continuations</strong> below the move list dumps every opening line from the built-in catalogue starting from the current board position into your selected book, not just the very next move.</p>
+                        <p>If you click it from the starting position, you get the whole catalogue. If you click it after 1.e4 c5, you get all the Sicilian lines. New moves are weighted by how many catalogue lines go through them (not by how popular they are online), and any moves you already added stay untouched.</p>
                     </details>
                     <details>
-                        <summary>Build a book from games</summary>
+                        <summary>Build a book from your own games</summary>
                         <ol>
-                            <li>Click <strong>Add a book</strong>, then <strong>Import books</strong> and choose a <strong>.pgn</strong> file, such as one downloaded with <a href="../game-exporter/">Export Matches</a>.</li>
-                            <li>Select a player, or <strong>All players</strong>. Choose a color and set <strong>Depth</strong> and <strong>Min. games</strong>.</li>
-                            <li>Click <strong>Build</strong> to add the resulting book to the stack.</li>
+                            <li>Click <strong>Add a book</strong>, hit <strong>Import books</strong>, and pick a <strong>.pgn</strong> file (you can grab one with <a href="../game-exporter/">Export Matches</a>).</li>
+                            <li>Pick your username (or <strong>All players</strong>), choose White or Black, and set <strong>Depth</strong> and <strong>Min. games</strong>.</li>
+                            <li>Hit <strong>Build</strong> and your new book pops straight into the stack.</li>
                         </ol>
-                        <p><strong>Depth</strong> sets how many moves deep to go. <strong>Min. games</strong> keeps moves played in at least that many games. Keep it low for small imports, since games branch out quickly.</p>
-                        <p>If a game contains an unreadable move, only valid moves before it are kept and a warning stays visible. Stopping at your chosen depth is normal and does not count as an incomplete import.</p>
+                        <p><strong>Depth</strong> is how many moves deep into each game to read, and <strong>Min. games</strong> filters out one-off moves you barely ever played. Keep Min. games low if you only imported a small batch of games, since <a href="../../blog/how-deep-to-study-chess-openings/">games split into different lines fast</a>. If a game has a weird broken move in the PGN, BookSmith keeps the valid moves before it and shows a quick warning.</p>
                     </details>
                     <details>
-                        <summary>Choose a preset or import a book</summary>
-                        <p>Click <strong>Add a book</strong>, choose a preset and click <strong>Add</strong>. Starters keep lines short, repertoires cover opening families, and personalities favor a particular style. Each preset becomes an editable book.</p>
-                        <p>To use an existing opening book, click <strong>Add a book</strong>, then <strong>Import books</strong> and choose a <strong>.bin</strong> or <strong>.epd</strong> file. You can import multiple books and arrange them in the stack.</p>
+                        <summary>Using presets or importing existing books</summary>
+                        <p>Click <strong>Add a book</strong>, pick a preset, and hit <strong>Add</strong>. Starters keep things short, repertoires cover whole opening families, and personalities lean toward a specific style. Every preset turns into a normal editable book once you add it.</p>
+                        <p>Already have a <strong>.bin</strong> or <strong>.epd</strong> book? Click <strong>Add a book</strong>, then <strong>Import books</strong> to load as many as you want and mix them together.</p>
                     </details>
                     <details>
-                        <summary>Weights, visibility and navigation</summary>
-                        <p>Sliders set relative weights, not percentages. A higher weight makes a move more likely, not guaranteed. In Priority, select the book named in the notice to edit the moves it controls. Other books keep their weights and fill gaps.</p>
-                        <p>Moves with a 0% chance stay in the list for editing, but do not draw arrows on the board.</p>
-                        <p>Hide a book with its eye button to exclude it from the result. Its weights stay saved, and its moves may still appear if another visible book includes them. Show the book again to edit its weights.</p>
-                        <p>Click a move's name to follow it. Use the board buttons to go back, forward, return to the start or flip the board. Press <strong>Ctrl+Z</strong> to undo and <strong>Ctrl+Y</strong> to redo.</p>
+                        <summary>Weights, hiding books, and shortcuts</summary>
+                        <p>The sliders are relative weights, not hard percentages, so bumping a slider up makes that move more likely without forcing it. Moves sitting at 0% stay in the list so you don't lose them, they just stop drawing arrows on the board.</p>
+                        <p>Click the eye icon on a book to temporarily hide it without deleting its weights. Click any move name in the list to jump to it, use the board buttons to step around or flip the board, and use <strong>Ctrl+Z</strong> / <strong>Ctrl+Y</strong> to undo and redo.</p>
                     </details>
                     <details>
-                        <summary>Back up and restore your workspace</summary>
-                        <p>Click <strong>Backup</strong> to download a workspace <strong>.json</strong> containing all books, personality, names, colors, order, visibility, the selected book, merge mode and board orientation.</p>
-                        <p>Click <strong>Restore</strong> and choose a backup to replace the current workspace after confirmation. You can undo the restore. Backups do not include the board's current line or undo history.</p>
-                        <p>Use <strong>Export .bin</strong> instead when you want an opening book for a chess engine.</p>
+                        <summary>Backing up your workspace</summary>
+                        <p><strong>Backup</strong> saves a <strong>.json</strong> file with all your books, colors, order, personality, and merge mode so you don't lose your setup if you clear browser data. <strong>Restore</strong> brings it back (and you can undo a restore if you picked the wrong file). When you actually want to use the book in A.C.A.S or another chess engine, use <strong>Export .bin</strong> instead.</p>
                     </details>
                 </section>
             </article>

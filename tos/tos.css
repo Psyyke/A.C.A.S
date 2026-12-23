@@ -17,3 +17,19 @@ b {
 #wrapper .warning a:focus-visible {
     color: #670000;
 }
+
+html[data-site-theme="dark"] b {
+    border-bottom-color: #4a525d;
+}
+html[data-site-theme="dark"] .warning {
+    border-color: #cc5c5c;
+    background: rgba(214, 78, 78, 0.11);
+    color: #f7dada;
+}
+html[data-site-theme="dark"] #wrapper .warning a {
+    color: #ff9b9b;
+}
+html[data-site-theme="dark"] #wrapper .warning a:hover,
+html[data-site-theme="dark"] #wrapper .warning a:focus-visible {
+    color: #ffc2c2;
+}

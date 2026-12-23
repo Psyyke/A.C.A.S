@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Chess Engines, Elo, Fusion &amp; Books / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="How Stockfish, Maia 3, Fusion, Rodent V, and Fairy Stockfish work in A.C.A.S, plus Engine Elo, custom Lc0 weights, and opening books.">
+    <meta property="og:title" content="Chess Engines, Elo, Fusion &amp; Books / A.C.A.S">
+    <meta property="og:description" content="How Stockfish, Maia 3, Fusion, Rodent V, and Fairy Stockfish work in A.C.A.S, plus Engine Elo, custom Lc0 weights, and opening books.">
+    <meta property="og:url" content="https://acaschess.com/usage/engines/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-sf-maia-hero.jpg">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1903">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Chess Engines, Elo, Fusion &amp; Books / A.C.A.S">
+    <meta name="twitter:description" content="How Stockfish, Maia 3, Fusion, Rodent V, and Fairy Stockfish work in A.C.A.S, plus Engine Elo, custom Lc0 weights, and opening books.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-sf-maia-hero.jpg">
+    <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/usage/engines/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Chess Engines, Elo, Fusion & Books | A.C.A.S Usage Guide","description":"Pick the right chess engine in A.C.A.S: Stockfish, Maia 3, Fusion, Rodent V, Fairy Stockfish, Engine Elo, Advanced Elo, Lc0 weights, and opening books.","mainEntityOfPage":"https://acaschess.com/usage/engines/","image":"https://acaschess.com/assets/images/main.png","author":{"@type":"Person","name":"Haka"},"about":{"@type":"SoftwareApplication","name":"A.C.A.S","applicationCategory":"GameApplication","operatingSystem":"Web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Usage Guide","item":"https://acaschess.com/usage/"},{"@type":"ListItem","position":3,"name":"Engines & Books","item":"https://acaschess.com/usage/engines/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/" aria-current="page"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content">
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Usage Guide</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Engines & Books</span>
+                    </nav>
+                    <h1>Chess Engines, Elo, Fusion & Books</h1>
+                    <nav class="usage-subnav" aria-label="Usage sections">
+                        <a href="../">Overview</a>
+                        <a href="../screenshare/">Screenshare</a>
+                        <a href="../calculation-server/">Local Server</a>
+                        <a href="../engines/" aria-current="page">Engines & Books</a>
+                        <a href="../settings/">Settings & Timing</a>
+                        <a href="../learning-and-pena/">Learning & Pena</a>
+                        <a href="../visuals-and-privacy/">Visuals & Privacy</a>
+                    </nav>
+                    <div class="guide-glance">
+                        <div class="guide-glance-item"><span class="guide-glance-label">Default engine</span><span class="guide-glance-value">Stockfish 18 Lite Single (fast download, strong tactical review)</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Human-like play</span><span class="guide-glance-value">Maia 3 (600 to 2600 Elo) or Fusion (Maia + Stockfish safety filter)</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Custom assets</span><span class="guide-glance-value">Polyglot <code>.bin</code> books, ONNX weights, and Rodent V personalities</span></div>
+                    </div>
+                </section>
+                <section id="usage-finder" class="usage-finder" data-search-index="../../assets/data/site-search-index.json" data-site-root="../../" data-current-page="usage/engines/">
+                    <button type="button" class="usage-finder-toggle" aria-expanded="false" aria-controls="usage-finder-panel"><i class="bi bi-search"></i><span>Find on this page</span><i class="bi bi-chevron-up usage-finder-chevron"></i></button>
+                    <div class="usage-finder-panel" id="usage-finder-panel">
+                        <input id="usage-finder-input" type="search" placeholder="Search this guide..." autocomplete="off" spellcheck="false" aria-label="Search this guide">
+                        <div class="usage-finder-list"></div>
+                        <p class="usage-finder-empty" hidden>Nothing here matches that. Try the <a href="../">Usage Guide overview</a> or <a href="../../troubleshoot/">Help</a>.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2 id="⚙️-chess-engine">Chess Engine</h2>
+                    <p>The <a target="_blank" href="../../app?shl=chessEngine">Chess Engine</a> setting picks the engine that calculates moves. Stockfish 18 Lite Single is the default because it downloads fast and runs cleanly even on phones. Pick a full Stockfish build for deeper analysis, Maia 3 or Fusion for natural human move patterns, or Fairy Stockfish 14 for chess variants.</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Engine</th>
+                                    <th>Style</th>
+                                    <th>Elo range</th>
+                                    <th>Best used for</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Stockfish 18 / 19</strong></td>
+                                    <td>Tactical search + NNUE</td>
+                                    <td>600 to 3200+</td>
+                                    <td>Strongest objective analysis, Learning Mode, blunder checking</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Maia 3 / Maia 2</strong></td>
+                                    <td>Human neural net</td>
+                                    <td>600 to 2600</td>
+                                    <td>Realistic club-level moves and custom <a href="../../tools/doppelmaia/">DoppelMaia</a> weights</td>
+                                </tr>
+                                <tr class="row-highlight">
+                                    <td><strong><a href="#fusion">Fusion</a></strong></td>
+                                    <td>Maia 3 + Stockfish filter</td>
+                                    <td>600 to 2600+</td>
+                                    <td>Natural human ideas screened so they don't hang pieces</td>
+                                </tr>
+                                <tr>
+                                    <td><strong><a href="#rodent-v">Rodent V</a></strong></td>
+                                    <td>Classical + personalities</td>
+                                    <td>Configurable</td>
+                                    <td>Playstyle presets (attacking, solid, endgame) via UCI personalities</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fairy Stockfish 14</strong></td>
+                                    <td>Variant search</td>
+                                    <td>600 to 3200+</td>
+                                    <td>Atomic, Antichess, Crazyhouse, King of the Hill, Horde, Three-Check</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lc0 / Lozza 9</strong></td>
+                                    <td>MCTS net / lightweight JS</td>
+                                    <td>Configurable</td>
+                                    <td>Custom ONNX weights via <a href="../../tools/leela2onnx/">Leela to ONNX</a> or ultra-light devices</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>External Engine</strong></td>
+                                    <td>Native UCI binary</td>
+                                    <td>Engine-defined</td>
+                                    <td>Full desktop CPU threads via <a href="../calculation-server/#external">Calculation Server</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="tip">A.C.A.S uses engine info lines to power move ratings and eval bars. Stockfish gives the richest evaluation data; pure neural move predictors output less search metadata.</p>
+                    <p>Match Engine Elo to the strength you want to study or practice against, or switch to Maia 3 / Fusion when you want human-like move choices instead of pure engine lines.</p>
+
+                    <h2 id="⚙️-chess-variant">Chess Variant</h2>
+                    <p class="tip">Most users don't play variants, so you most likely <strong>don't need to change this or <a target="_blank" href="../../app?shl=useChess960">Chess 960</a></strong>. A.C.A.S should detect the variant automatically if it's supported.</p>
+                    <p>The <a target="_blank" href="../../app?shl=chessVariant">Chess Variant</a> setting changes the type of chess Fairy Stockfish plays. Other engines mostly don't support it, but most support <a target="_blank" href="../../app?shl=useChess960">Chess 960</a>, where the starting positions of the pieces are randomized. To play variants, use the Fairy Stockfish <a target="_blank" href="../../app?shl=chessEngine">Chess Engine</a>.</p>
+
+                    <h2 id="⚙️-engine-elo">Engine Elo</h2>
+                    <p>The <a target="_blank" href="../../app?shl=engineElo">Engine Elo</a> setting controls how strong the engine plays, from 600 to 3200 ELO. It's a rough guide to strength, and an engine can still play quite differently from a person at the same rating. Stockfish at low ELO can behave oddly, and Maia is better for suggestions based on lower-rated human play.</p>
+                    <p>Standalone Maia 3 uses 600 to 2600 Elo in A.C.A.S and Maia 2 uses 1100 to 2000. The shared inputs allow 600 to 3200. If your saved rating is outside a Maia engine's range, A.C.A.S warns you and limits the applied value without changing your saved choice. Fusion accepts 600 to 3200, but values above 2600 are uncalibrated guesses. For Stockfish-style engines, 3200 removes the usual strength and depth limits. <a target="_blank" href="../../app?shl=maxMovetime">Max Movetime</a> can still stop the search.</p>
+
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 462" role="img" aria-label="Engine Elo mapping from 600 to 3200 showing Stockfish skill level, search depth steps, uncapped 3200 limit, and supported Elo bands for Maia 3, Maia 2, Fusion, and Rodent V">
+                            <text x="380" y="28" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="17.5" font-weight="800" fill="#213a43">Engine Elo Mapping (600 to 3200)</text>
+                            <text x="380" y="48" text-anchor="middle" font-family="Rubik, sans-serif" font-size="13" font-weight="600" fill="#5b747e">Stockfish &amp; Fairy skill and depth curves alongside each neural engine's supported Elo range</text>
+
+                            <!-- Centered Legend -->
+                            <g transform="translate(132, 74)">
+                                <line x1="0" y1="0" x2="22" y2="0" stroke="#2c7a5b" stroke-width="3" stroke-linecap="round"/>
+                                <text x="30" y="4" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#2b454f">Skill Level (-20 to +20)</text>
+                                <line x1="192" y1="0" x2="214" y2="0" stroke="#213a43" stroke-width="2.5" stroke-dasharray="5 3.5" stroke-linecap="round"/>
+                                <text x="222" y="4" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#2b454f">Search Depth (1 to 18)</text>
+                                <circle cx="384" cy="0" r="4.5" fill="#d49526"/>
+                                <text x="394" y="4" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#9a640d">3200 = Uncapped</text>
+                            </g>
+
+                            <!-- Plot frame -->
+                            <rect x="92" y="104" width="576" height="152" fill="#fbfdfd" stroke="#d5e2e6" stroke-width="1.2" rx="4"/>
+                            <line x1="92" y1="256" x2="668" y2="256" stroke="#c8d7dc" stroke-width="1"/>
+                            <text x="82" y="260" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#2c7a5b">-20</text>
+                            <text x="678" y="260" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">0</text>
+                            <line x1="92" y1="218" x2="668" y2="218" stroke="#e9f0f3" stroke-width="1"/>
+                            <text x="82" y="222" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#2c7a5b">-10</text>
+                            <text x="678" y="222" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">5</text>
+                            <line x1="92" y1="180" x2="668" y2="180" stroke="#e9f0f3" stroke-width="1"/>
+                            <text x="82" y="184" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#2c7a5b">0</text>
+                            <text x="678" y="184" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">10</text>
+                            <line x1="92" y1="142" x2="668" y2="142" stroke="#e9f0f3" stroke-width="1"/>
+                            <text x="82" y="146" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#2c7a5b">+10</text>
+                            <text x="678" y="146" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">15</text>
+                            <line x1="92" y1="104" x2="668" y2="104" stroke="#e9f0f3" stroke-width="1"/>
+                            <text x="82" y="108" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#2c7a5b">+20</text>
+                            <text x="678" y="108" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">20</text>
+                            <text x="38" y="180" text-anchor="middle" transform="rotate(-90 38 180)" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2c7a5b">SKILL</text>
+                            <text x="722" y="180" text-anchor="middle" transform="rotate(90 722 180)" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="700" fill="#4f6873">DEPTH</text>
+                            <line x1="92" y1="104" x2="92" y2="256" stroke="#eef4f6" stroke-width="1"/>
+                            <text x="92" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">600</text>
+                            <line x1="180.6" y1="104" x2="180.6" y2="256" stroke="#eef4f6" stroke-width="1"/>
+                            <text x="180.6" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">1000</text>
+                            <line x1="269.2" y1="104" x2="269.2" y2="256" stroke="#eef4f6" stroke-width="1"/>
+                            <text x="269.2" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">1400</text>
+                            <line x1="357.8" y1="104" x2="357.8" y2="256" stroke="#eef4f6" stroke-width="1"/>
+                            <text x="357.8" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">1800</text>
+                            <line x1="446.5" y1="104" x2="446.5" y2="256" stroke="#eef4f6" stroke-width="1"/>
+                            <text x="446.5" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">2200</text>
+                            <line x1="535.1" y1="104" x2="535.1" y2="256" stroke="#eef4f6" stroke-width="1"/>
+                            <text x="535.1" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">2600</text>
+                            <line x1="623.7" y1="104" x2="623.7" y2="256" stroke="#eef4f6" stroke-width="1"/>
+                            <text x="619.7" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#4f6873">3000</text>
+                            <line x1="668" y1="104" x2="668" y2="256" stroke="#eef4f6" stroke-width="1"/>
+                            <text x="672" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#9a640d">3200</text>
+                            <path d="M92,256 L92,248.4 L97.5,248.4 L103.1,248.4 L108.6,244.6 L114.2,244.6 L119.7,240.8 L125.2,240.8 L130.8,237 L136.3,237 L141.8,237 L147.4,233.2 L152.9,233.2 L158.5,229.4 L164,229.4 L169.5,229.4 L175.1,225.6 L180.6,225.6 L186.2,221.8 L191.7,221.8 L197.2,218 L202.8,218 L208.3,218 L213.8,214.2 L219.4,214.2 L224.9,210.4 L230.5,210.4 L236,210.4 L241.5,206.6 L247.1,206.6 L252.6,202.8 L258.2,202.8 L263.7,199 L269.2,199 L274.8,199 L280.3,195.2 L285.8,195.2 L291.4,191.4 L296.9,191.4 L302.5,191.4 L308,187.6 L313.5,187.6 L319.1,183.8 L324.6,183.8 L330.2,180 L335.7,180 L341.2,180 L346.8,176.2 L352.3,176.2 L357.8,172.4 L363.4,172.4 L368.9,172.4 L374.5,168.6 L380,168.6 L385.5,164.8 L391.1,164.8 L396.6,164.8 L402.2,161 L407.7,161 L413.2,157.2 L418.8,157.2 L424.3,153.4 L429.8,153.4 L435.4,153.4 L440.9,149.6 L446.5,149.6 L452,145.8 L457.5,145.8 L463.1,145.8 L468.6,142 L474.2,142 L479.7,138.2 L485.2,138.2 L490.8,134.4 L496.3,134.4 L501.8,134.4 L507.4,130.6 L512.9,130.6 L518.5,126.8 L524,126.8 L529.5,126.8 L535.1,123 L540.6,123 L546.2,119.2 L551.7,119.2 L557.2,115.4 L562.8,115.4 L568.3,115.4 L573.8,111.6 L579.4,111.6 L584.9,107.8 L590.5,107.8 L596,107.8 L601.5,104 L607.1,104 L612.6,104 L618.2,104 L623.7,104 L629.2,104 L634.8,104 L640.3,104 L645.8,104 L651.4,104 L656.9,104 L662.5,104 L668,104 L668,256 Z" fill="#2c7a5b" opacity="0.09"/>
+                            <polyline points="92,248.4 97.5,248.4 103.1,248.4 108.6,244.6 114.2,244.6 119.7,240.8 125.2,240.8 130.8,237 136.3,237 141.8,237 147.4,233.2 152.9,233.2 158.5,229.4 164,229.4 169.5,229.4 175.1,225.6 180.6,225.6 186.2,221.8 191.7,221.8 197.2,218 202.8,218 208.3,218 213.8,214.2 219.4,214.2 224.9,210.4 230.5,210.4 236,210.4 241.5,206.6 247.1,206.6 252.6,202.8 258.2,202.8 263.7,199 269.2,199 274.8,199 280.3,195.2 285.8,195.2 291.4,191.4 296.9,191.4 302.5,191.4 308,187.6 313.5,187.6 319.1,183.8 324.6,183.8 330.2,180 335.7,180 341.2,180 346.8,176.2 352.3,176.2 357.8,172.4 363.4,172.4 368.9,172.4 374.5,168.6 380,168.6 385.5,164.8 391.1,164.8 396.6,164.8 402.2,161 407.7,161 413.2,157.2 418.8,157.2 424.3,153.4 429.8,153.4 435.4,153.4 440.9,149.6 446.5,149.6 452,145.8 457.5,145.8 463.1,145.8 468.6,142 474.2,142 479.7,138.2 485.2,138.2 490.8,134.4 496.3,134.4 501.8,134.4 507.4,130.6 512.9,130.6 518.5,126.8 524,126.8 529.5,126.8 535.1,123 540.6,123 546.2,119.2 551.7,119.2 557.2,115.4 562.8,115.4 568.3,115.4 573.8,111.6 579.4,111.6 584.9,107.8 590.5,107.8 596,107.8 601.5,104 607.1,104 612.6,104 618.2,104 623.7,104 629.2,104 634.8,104 640.3,104 645.8,104 651.4,104 656.9,104 662.5,104 668,104" fill="none" stroke="#2c7a5b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+                            <path d="M92,248.4 H269.2 V240.8 H313.5 V233.2 H357.8 V225.6 H402.2 V218 H446.5 V210.4 H490.8 V202.8 H535.1 V195.2 H557.2 V180 H579.4 V164.8 H601.5 V149.6 H623.7 V134.4 H645.8 V119.2 H667.8 V119.2" fill="none" stroke="#213a43" stroke-width="2.4" stroke-dasharray="6 4" stroke-linejoin="round"/>
+                            <line x1="668" y1="104" x2="668" y2="256" stroke="#d49526" stroke-width="1.8" stroke-dasharray="4 3"/>
+                            <circle cx="668" cy="104" r="5" fill="#d49526" stroke="#ffffff" stroke-width="2"/>
+
+                            <!-- Section divider for engine ranges -->
+                            <line x1="92" y1="296" x2="668" y2="296" stroke="#dce6ea" stroke-width="1"/>
+                            <text x="380" y="316" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#355059">Supported Engine Elo Ranges</text>
+                            <text x="80" y="341.5" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Maia 3</text>
+                            <rect x="92" y="326" width="576" height="22" rx="5" fill="#eef4f6"/>
+                            <rect x="92" y="326" width="443.1" height="22" rx="5" fill="#2c7a5b"/>
+                            <text x="313.6" y="341" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">600 to 2600</text>
+                            <text x="80" y="373.5" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Maia 2</text>
+                            <rect x="92" y="358" width="576" height="22" rx="5" fill="#eef4f6"/>
+                            <rect x="202.8" y="358" width="199.4" height="22" rx="5" fill="#557b88"/>
+                            <text x="302.5" y="373" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1100 to 2000</text>
+                            <text x="80" y="405.5" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Fusion</text>
+                            <rect x="92" y="390" width="576" height="22" rx="5" fill="#eef4f6"/>
+                            <rect x="92" y="390" width="443.1" height="22" rx="5" fill="#2c7a5b"/>
+                            <text x="313.6" y="405" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">600 to 2600 calibrated</text>
+                            <rect x="535.1" y="390" width="132.9" height="22" rx="5" fill="#d49526"/>
+                            <text x="601.6" y="405" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">uncalibrated</text>
+                            <text x="80" y="437.5" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Rodent V</text>
+                            <rect x="92" y="422" width="576" height="22" rx="5" fill="#eef4f6"/>
+                            <rect x="136.3" y="422" width="487.4" height="22" rx="5" fill="#213a43"/>
+                            <text x="380" y="437" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">800 to 3000</text>
+                        </svg>
+                        <figcaption>Exact A.C.A.S Engine Elo curves from <code>GET_SKILL_FROM_ELO</code> and <code>GET_DEPTH_FROM_ELO</code> (600 to 3200, uncapped at 3200), aligned with Maia 3, Maia 2, Fusion, and Rodent V ranges.</figcaption>
+                    </figure>
+
+                    <h3>Opponent Elo</h3>
+                    <p>The <a target="_blank" href="../../app?shl=engineEnemyElo">Opponent Elo</a> setting tells Maia and Fusion what rating to assume for the other player. It doesn't change the real opponent or read their rating. If you're unsure, keep it the same as Engine Elo.</p>
+                    <p>It allows 600 to 3200, with the same Maia limits and warnings as above. With Advanced Elo enabled, the regular Engine Elo and Opponent Elo fields are disabled and blurred. Use the engine's advanced rating options instead.</p>
+
+                    <h3>Advanced Elo</h3>
+                    <p>The chart above shows how A.C.A.S adjusts depth and skill level for the basic Engine Elo setting. It doesn't apply to Maia's rating inputs. To set the limits yourself, click the settings button next to Engine Elo and <a target="_blank" href="../../app?shl=enableAdvancedElo">enable Advanced Elo</a>. Just opening the panel doesn't enable it.</p>
+                    <ul>
+                        <li><a target="_blank" href="../../app?shl=advancedEloDepth">Depth</a> controls how far the engine searches. Larger numbers generally take longer. The engine explores some lines more deeply than others, so depth isn't a count of full turns.</li>
+                        <li><a target="_blank" href="../../app?shl=engineNodes">Search Nodes</a> limits how much search work the engine does. In the default search mode, a positive node limit replaces the depth limit; 0 means use depth instead.</li>
+                        <li><a target="_blank" href="../../app?shl=advancedSearchMode">Search mode</a> defaults to depth/nodes. Engine movetime instead sends <code>go movetime</code> with the separate <a target="_blank" href="../../app?shl=advancedSearchMovetime">Engine movetime</a> budget, and Infinite sends <code>go infinite</code>. Neither adds depth or node limits; those controls are disabled in these modes. Use these modes only with engines that support them.</li>
+                    </ul>
+                    <p>If you want an external engine to manage its own clock through the Calculation Server, turn on Advanced Elo, pick <strong>Engine movetime</strong>, and enter a time in milliseconds. Max Movetime turns off in this mode so it doesn't cut the engine short (a new board move still stops the search). <strong>Infinite</strong> mode keeps analyzing until you stop it.</p>
+                    <p>In standard chess, A.C.A.S sends the move history it recorded from the start of the game so the engine knows about repetitions and en passant. If you joined mid-game or you're playing Chess960/variants, it sends the current FEN instead. (Make sure your Calculation Server is up to date if you play very long games.)</p>
+                    <p>Extra engine-specific options show up here once the engine starts (open a board first if the list looks empty). Turn Advanced Elo back off whenever you want to return to the normal Elo slider.</p>
+                    <p>A few built-in engines let you paste config text straight into a box: <strong>PersonalityFile</strong> for Rodent V, <strong>VariantPath</strong> for Fairy-Stockfish, and <strong>ConfigFile</strong> for modern Lc0. Paste the actual text contents (not a file path, max 64 KiB) in that engine's normal format (UCI <code>setoption</code> lines for Rodent, INI for Fairy, flags like <code>--cpuct=3.25</code> for Lc0). Clear the box to go back to defaults. External engines keep using normal file paths.</p>
+
+                    <p>Not every Advanced Elo option does something. For example, "Ponder" most likely does nothing because A.C.A.S doesn't implement it. Built-in engines are also limited by your browser, so extra cores, memory or files may go unused. This is meant for advanced users.</p>
+
+                    <p>Feel free to experiment. These settings are very dynamic and not every combination can be tested, so bugs are possible. Please report them on GitHub.</p>
+
+                    <h2 id="fusion">Fusion Engine</h2>
+                    <p>Fusion blends Maia 3 move predictions with Stockfish 18 Lite Single analysis. Maia suggests what a human at that rating would play, and Stockfish filters out moves that drop too many centipawns. A personality then nudges the choice toward a style without changing Stockfish's evaluations.</p>
+
+                    <p>Select Fusion under <a target="_blank" href="../../app?shl=chessEngine">Chess Engine</a>. For more controls, enable <a target="_blank" href="../../app?shl=enableAdvancedElo">Advanced Elo</a> and open a chess board. Only standard chess is supported.</p>
+
+                    <p>If no combined suggestion passes the filters, Fusion <strong>falls back to Maia with your personality and Personal Variation</strong>. That skips Stockfish's quality penalties and Tactical Safety, so the move can be weaker. Fusion never falls back to Stockfish-only suggestions.</p>
+
+                    <p>A suggestion always needs a valid Maia prediction for a legal move. If Maia fails to load, times out or is stopped before it responds, you may get no suggestion. <strong>Maia Wait</strong> caps how long Fusion waits for Maia after Stockfish finishes, within the search's time limit.</p>
+
+                    <h3>Main settings</h3>
+                    <ul>
+                        <li><strong>Stockfish Weight:</strong> Higher values favor moves Stockfish rates better. At 0, only Maia and the personality guide the choice.</li>
+                        <li><strong>Human Plausibility:</strong> Higher values exclude more moves Maia finds unlikely.</li>
+                        <li><strong>Maia Temperature:</strong> Lower values favor Maia's top picks. Higher values spread the choice more evenly.</li>
+                        <li><strong>Personality and Personality Strength:</strong> The style and how strongly its bonuses apply. See below.</li>
+                        <li><strong>Personal Variation:</strong> Adds a consistent set of small preferences based on a saved identity. Random Seed overrides that identity.</li>
+                        <li><strong>Randomness and Top P:</strong> Allow alternative choices and limit the pool they come from. Randomness 0 keeps the ranking deterministic.</li>
+                        <li><strong>Tactical Safety and Max Centipawn Loss:</strong> Filter combined suggestions by evaluation loss. They don't protect Maia fallback moves.</li>
+                        <li><strong>Candidate Moves and MultiPV:</strong> How many alternatives Stockfish examines and how many suggestions Fusion returns.</li>
+                    </ul>
+
+                    <h3 id="fusion-personalities">Personalities</h3>
+                    <p>A personality adds small bonuses or penalties to moves with certain traits, like giving check, capturing or castling. It also scales two other settings. <strong>Temperature</strong> multiplies Maia Temperature, so higher means more varied choices. <strong>Tolerance</strong> multiplies Max Centipawn Loss, so lower means Fusion accepts fewer worse moves. Personality Strength scales the bonuses from 0% (none) to 200% (double).</p>
+                    <p>The built-in styles are created by hand around general ways to play. Each preset has its own set of rules, chosen for Fusion to nudge Maia's choices toward that style while keeping Stockfish's evaluations intact. A move can still be weak even when a style favors it.</p>
+                    <ul>
+                        <li><strong>Balanced:</strong> No style bonuses. The neutral default.</li>
+                        <li><strong>Human:</strong> No style bonuses, but more varied choices and a looser loss limit, so it makes human-like slips more often.</li>
+                        <li><strong>Solid:</strong> Favors king safety, pawn cover, saving attacked pieces and castling. Strict loss limit.</li>
+                        <li><strong>Aggressive:</strong> Favors checks, captures, advancing pieces and pawn storms toward the enemy king.</li>
+                        <li><strong>Positional:</strong> Favors developing pieces and central squares. Avoids bringing the queen out early.</li>
+                        <li><strong>Tactical:</strong> Favors checks, captures and saving attacked pieces. Sticks closely to Maia's top picks with a strict loss limit.</li>
+                        <li><strong>Bunker Goblin:</strong> Heavily favors king safety, pawn cover and castling. Avoids pawn storms and early queen moves.</li>
+                        <li><strong>Porcupine Accountant:</strong> Strongly favors saving attacked pieces and trading material. Plays safely and avoids giving check. Strict loss limit.</li>
+                        <li><strong>Paranoid Turtle:</strong> Extreme king safety, retreating and saving attacked pieces. Dislikes advancing and giving check.</li>
+                        <li><strong>Caffeinated Squirrel:</strong> Chaotic. Loves checks, development, advancing and pawn storms, and avoids trades. Very varied choices with a loose loss limit.</li>
+                        <li><strong>Queen Retirement Club:</strong> Favors trading pieces, especially queens. Avoids early queen moves.</li>
+                    </ul>
+
+                    <h3>Ratings and depth</h3>
+                    <p>In Advanced Elo, <strong>UCI_Elo</strong> and <strong>Enemy_Elo</strong> set the ratings Maia assumes, from 600 to 3200. Values above 2600 are uncalibrated. Depth and Search Nodes control Stockfish's search, while Maia uses the rating inputs. A high Elo can't make up for a shallow Stockfish search.</p>
+
+                    <p><strong>Learning Mode</strong> turns off random sampling and uses Stockfish's evaluation for grading, while keeping the Maia and personality preferences.</p>
+
+                    <p class="tip">Fusion doesn't guarantee a particular playing strength or human-like play. Follow the chess site's rules and our <a href="../../tos/">Terms of Service</a>.</p>
+
+                    <h2 id="rodent-v">Rodent V</h2>
+                    <p>Rodent V runs locally in your browser, supports standard chess and Chess960, and comes with built-in personalities that change how it plays (mixing handcrafted evals and neural nets).</p>
+                    <p>To try one, pick <strong>Rodent V</strong>, open a board, and turn on <strong>Advanced Elo</strong> next to Engine Elo. From there you can pick a preset under <strong>Personality</strong> (ampere, chaotic, hector, nimzoid, rodent, tal_hybrid, tal_nnue, or default), paste your own text into <strong>PersonalityFile</strong>, or tweak options like <strong>OwnSafety</strong>, <strong>OppSafety</strong>, and <strong>OwnBook</strong> yourself. Any single option you tweak overrides the preset, so use a fresh profile if you want an untouched preset.</p>
+                    <p>Strength and style are separate: normal Engine Elo uses Rodent's 800-3000 limiter (3200 is full strength), or you can set <strong>UCI_LimitStrength</strong> and <strong>UCI_Elo</strong> inside Advanced Elo. See the <a href="https://github.com/Psyyke/A.C.A.S/blob/main/app/assets/engines/rodent-v/README.md" target="_blank" rel="noopener noreferrer">Rodent port notes</a> if you want the full technical details.</p>
+
+                    <h2 id="⚙️-weights">Weights</h2>
+                    <p>The <a target="_blank" href="../../app?shl=lc0Weight">Lc0 Weights</a> setting decides how the Lc0 engine plays. <strong>Maia weights</strong> are marked with the ELO they roughly play at. The strength and style of the other weights is unknown, but most are quite weak.</p>
+                    <p class="tip">The Maia weights for Lc0 are meant for a single-node search. It's fine that the engine barely looks ahead. Raising Search Nodes changes how suggestions are chosen. These weights are separate from the built-in Maia 2 and Maia 3 engines.</p>
+
+
+                    <h2 id="⚙️-opening-book">Opening Book</h2>
+                    <p><a target="_blank" href="../../app?shl=openingBookName">Opening Book</a> loads saved moves from a file. Click the filename box to choose a Polyglot <strong>.bin</strong> or move-annotated <strong>.epd</strong> book. Book moves are shown separately from engine suggestions, with white arrows by default. The engine keeps calculating normally.</p>
+                    <p>A book only has moves for positions stored in it, so nothing may show up. Move Suggestions also limits how many book moves are shown. Change their color and opacity in Accessibility Settings, or click the × next to the filename to remove the book from that profile.</p>
+                    <p class="tip">Not every .epd file is an opening book. It needs move annotations like <code>bm</code>, <code>pm</code> or <code>pv</code>. A list of starting positions alone doesn't tell A.C.A.S which moves to show. Books are stored in this browser, so import them again on other devices.</p>
+                    <p>Want to make your own book or mix a few together? <a href="../../tools/booksmith/">BookSmith</a> lets you play lines on a board, stack books in any order and export one merged .bin to load here. You can even import your games from <a href="../../tools/game-exporter/">Export Matches</a> and get a book of the moves you actually play.</p>
+
+                    <h2 id="chess-engine-terms-explained">Common engine terms</h2>
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Term</th>
+                                    <th>What it means</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Move</strong></td>
+                                    <td>A single piece moving from one square to another.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Half-Move (Ply)</strong></td>
+                                    <td>One side's move. One full turn is two plies: White's move and Black's reply.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Depth</strong></td>
+                                    <td>Roughly how many half-moves ahead the engine is looking. Higher depth usually means stronger moves, just slower.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Evaluation (Eval)</strong></td>
+                                    <td>A number showing who's ahead. Positive favors White, negative favors Black, and 0 is equal. A.C.A.S shows this as the bar next to the board.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Nodes</strong></td>
+                                    <td>How many positions the engine has looked at so far. More nodes generally means a deeper search.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>NNUE (Neural Network)</strong></td>
+                                    <td>The neural network inside modern engines like Stockfish that helps them judge positions much better than old handcrafted formulas.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Movetime</strong></td>
+                                    <td>How long the engine is allowed to think before giving up and picking its best move so far.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Chess Elo (Rating)</strong></td>
+                                    <td>A rough rating for how strong a player or engine is. Beginners are usually under 1000, club players around 1600 to 2200, grandmasters 2500+, and top engines over 3500.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>FEN</strong></td>
+                                    <td>Forsyth-Edwards Notation, a short text string describing where every piece is on the board (for example, the starting position is <code>rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR</code>).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Guide navigation">
+                    <a href="../calculation-server/" class="pager-prev"><span class="pager-label">Previous guide</span><span class="pager-title">Calculation Server &amp; Independence Mode</span></a>
+                    <a href="../settings/" class="pager-next"><span class="pager-label">Next guide</span><span class="pager-title">Profiles, Timing, Curves &amp; Funneling</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="knight" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script defer="" src="../../assets/js/site-additional-content.js"></script>
+    <script defer="" src="../../assets/js/usage-finder.js"></script>
+</body>
+</html>

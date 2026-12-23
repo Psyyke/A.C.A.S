@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Göstərilən fiqurları süzgəcdən keçir",
         "[data-translation-hint-own-pieces]": "Öz fiqurlarınız",
         "[data-translation-hint-enemy-pieces]": "Rəqibin fiqurları",
-        "[data-translation-hint-full]": "Tam gediş", "[data-translation-hint-piece]": "Yalnız fiqur", "[data-translation-hint-destination]": "Yalnız hədəf xana",
+        "[data-translation-hint-full]": "Tam gediş",
+        "[data-translation-hint-piece]": "Yalnız fiqur",
+        "[data-translation-hint-destination]": "Yalnız hədəf xana",
         "[data-translation-warning-moves]": "Xəbərdarlıq gedişləri",
         "[data-translation-warning-moves-hint]": "Hansı pis gedişlərin işarələnəcəyini seçin",
         "[data-translation-hint-filter]": "Təklifləri hərəkət edən fiqura görə süzgəcdən keçirin",
@@ -64,7 +66,8 @@
         "#tos-title": "Xoş gəlmisiniz, dostum!",
         ".tos-description": "Xoş gəlmisiniz! İstifadəçi skripti quraşdırılıb, A.C.A.S isə işə hazırdır.\n\nFunksiyaları rahatca araşdırıb sınaya bilərsiniz. İstər şahmatda kömək axtarın, istər sadəcə əylənmək istəyin, başlayaq!",
         "#tos-continue-button": "A.C.A.S-ı başladın",
-        "#tos-agreement-label": "[[terms|Xidmət Şərtləri]] və [[privacy|Məxfilik Siyasəti]] ilə razıyam.", ".tos-link": "Mən Xidmət Şərtlərini oxudum və razıyam.",
+        "#tos-agreement-label": "[[terms|Xidmət Şərtləri]] və [[privacy|Məxfilik Siyasəti]] ilə razıyam.",
+        ".tos-link": "Mən Xidmət Şərtlərini oxudum və razıyam.",
         ".tos-footer-small": "A.C.A.S-dan istifadə edərək, siz Xidmət Şərtlərini oxuduğunuzu, başa düşdüyünüzü və onlara riayət etməyə razı olduğunuzu təsdiqləyirsiniz.",
         "#thanks-for-using-footer-text": "A.C.A.S-dan istifadə etdiyiniz üçün təşəkkür edirik, bu bir tərtibatçı tərəfindən hazırlanmış əl işi layihəsidir.",
         ".no-updates-disclaimer-text": "Bunlar üçün yeniləmələr istəməyin",
@@ -125,6 +128,7 @@
         "*[data-translation-external-engine-2]": "A.C.A.S serverini quraşdırın",
         "*[data-translation-external-engine-3]": "xarici mühərriklərdən istifadə etmək üçün",
         "*[data-translation-stat-ec]": "Mühərrik Hesablamaları",
+        "*[data-translation-stat-up]": "Unikal mövqelər",
         "*[data-translation-stat-ci]": "Yaradılmış instansiyalar",
         "*[data-translation-stat-am]": "Aktiv dəqiqələr",
         ".stable-engine-tag": "Sabit",
@@ -157,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Bu profilin nəyi süzgəcdən keçirməsini seçin"
     },
     "configTranslations": {
-        "showFutureMoves": ["Gələcək gedişlər","Mühərrikin gözlədiyi gedişlər"],
-        "futureMoveCount": ["Gələcək gedişlərin sayı"],
-        "futureMovesOnHover": ["Yalnız üzərinə gələndə","Fiqurun üzərinə gələndə göstər"],
-        "concealAssistanceActive": ["Köməyi gizlət", "Təhlili dayandırmadan ipuclarını gizlət və səsləndirməni saxla"],
-        "mediaKeepAlive": ["Arxa plan səsi", "Üzən panel bağlı olanda tətbiqi aktiv saxlamağa çalışır"],
-        "ghostScreenCapture": ["Ekranı serverlə oxu", "Brauzerdə ekranı paylaşmadan yerli serverə lövhəni tapıb oxumağa icazə ver"],
-        "advancedSearchMode": ["Axtarış rejimi","Axtarış həddini seçin"],
-        "advancedSearchMovetime": ["Mühərrikin gediş vaxtı (ms)","Hər gediş üçün vaxt"],
-        "pipSharedBoard": ["Taxtanı paylaş", "Digər profillərlə bir taxtadan istifadə et"],
-        "pipEval": ["Qiymətləndirməni göstər", "Üzən panelin bütün rejimlərində qiymətləndirmə zolağını və xalını göstər"],
-        "feedbackMoveCounts": ["Üzən paneldə gediş sayı", "Öyrənmə rejimindən kənarda gediş qiymətlərinin sayını göstər"],
-        "learningPvAnimation": ["Ən yaxşı davamın animasiyası", "Üzən paneldə ən yaxşı davamı animasiya ilə göstərin"],
-        "learningPvAnimationStopOnEnemyMove": ["Rəqibin gedişindən sonra dayandır", "Rəqib gediş etdikdə animasiyanı dayandırın"],
-        "learningMode": ["Öyrənmə rejimi", "Bu profilin mühərriki ilə son gedişinizi nəzərdən keçirin"],
-        "feedbackInPip": ["Üzən paneldə rəy", "Üzən paneldə qısa rəy göstərin"],
-        "feedbackEloEstimate": ["Təxmini Elo və Dəqiqlik", "Təxmini reytinq və dəqiqliyi göstər"],
-        "feedbackEmojis": ["Rəy emojiləri", "Gedişlərinizin yanında qiymətləndirmə emojiləri göstərin"],
-        "renderSquareAsDots": ["Mərkəzi nöqtələrdən istifadə et", "Xanaları tam rəngləmək əvəzinə rəngləri mərkəzdə kiçik nöqtələrlə göstər"],
-        "hintDetail": ["Gediş təfərrüatı", "Nəyin göstəriləcəyini seçin"],
-        "suggestEnemyPawn": ["Piyada"], "suggestEnemyKnight": ["At"], "suggestEnemyBishop": ["Fil"], "suggestEnemyRook": ["Top"], "suggestEnemyQueen": ["Vəzir"], "suggestEnemyKing": ["Şah"], "suggestEnemyOtherPieces": ["Digər fiqurlar"],
-        "suggestPawn": ["Piyada"], "suggestKnight": ["At"], "suggestBishop": ["Fil"], "suggestRook": ["Top"], "suggestQueen": ["Vəzir"], "suggestKing": ["Şah"], "suggestOtherPieces": ["Digər fiqurlar"],
-        "pipSan": ["SAN gediş yazılışı", "Üzən paneldə və nitqdə SAN istifadə et"],
-        "ttsAnnounceEnemyMoves": ["Rəqibin gedişlərini səsləndir", "Rəqibin son gedişini dinlə"],
-        "ttsAnnounceEvaluation": ["Üstünlük dəyişikliklərini səsləndir", "Üstünlük qazandıqda və ya itirdikdə dinlə"],
-        "ttsTranslateAudio": ["Səsi tərcümə et", "Gedişləri seçilmiş dildə dinlə"],
-        "engineEnabled": ["Aktiv", "Mühərrik aktivdir?"],
-        "chessEngine": ["Şahmat mühərriki", "Burada daha çox oxuyun"],
-        "chessVariant": ["Şahmat variantı", "Burada daha çox oxuyun"],
-        "useChess960": ["Təsadüfi şahmat (Chess960)", "Mühərrikin Chess960 şahmat variantını istifadə etməsinə icazə verin"],
-        "engineElo": ["Mühərrikin ELO", "Daha yüksək rəqəm, daha güclü mühərrik"],
-        "moveSuggestionAmount": ["Hərəkət təklifləri", "Göstəriləcək oxların sayı"],
-        "maxMovetime": ["Maksimal hərəkət vaxtı (ms)", "1000ms = 1 saniyə"],
-        "arrowOpacity": ["Hərəkət oxunun şəffaflığı (1 - 100%)", "Göstərilən hərəkət oxlarının şəffaflığını dəyişdirin"],
-        "autoMove": ["Avtomatik hərəkət", "Chess.com üçün. Yalnız botlara qarşı istifadə edin"],
-        "autoMoveAfterUser": ["İstifadəçidən sonra", "İstifadəçi hərəkətindən sonra avtomatik hərəkəti başlayın"],
-        "autoMoveLegit": ["İnsan kimi oyun", "Avtomatik gedişləri insan oyununa yaxınlaşdırmağa çalışın"],
-        "autoMoveRandom": ["Təsadüfi rejim", "Ən yaxşı hərəkətdən başqa hərəkətləri oynayın"],
-        "displayMovesOnExternalSite": ["Xarici saytdakı hərəkətlər", "Şahmat saytının lövhəsində hərəkət oxlarını göstərin (məsələn, chess.com-da)"],
-        "engineNodes": ["Axtarış düyünləri", "Daha çox düyün, mühərrikin hərəkət haqqında düşünməsi deməkdir"],
-        "lc0Weight": ["Lc0 çəkiləri", "Burada daha çox oxuyun"],
-        "legitModeType": ["Oyun üslubu", "Avtomatik gedişlərin təqlid edəcəyi oyunçu üslubunu seçin"],
-        "openingBookName": ["Açılış Kitabı", "Polyglot (.bin) və ya (.epd) açılış kitabını yüklə"],
-        "bookMoveOpacity": ["Kitabın hərəkət şəffaflığı (1 - 100%)", "Açılış kitabı oxlarının şəffaflığını dəyişdir"],
-        "bookMoveColorHex": ["Kitabın Hərəkət Rəngi", "Açılış kitabı oxlarının rəngi"],
-        "alwaysMyTurn": ["Həmişə mənim növbəm", "Növbəni həmişə sizin növbəniz kimi qəbul et"],
-        "moveDisplayDelay": ["Hərəkət göstərmə gecikməsi (ms)", "Bu vaxtdan sonra hərəkət oxlarını göstərin"],
-        "onlyCalculateOwnTurn": ["Yalnız öz növbəmdə", "Gediş təkliflərini yalnız öz növbənizdə alın"],
-        "onlyShowTopMoves": ["Yalnız ən yaxşı hərəkətləri göstərin", "Mühərrikin tapdığı ən yaxşı hərəkəti göstərin"],
-        "moveAsFilledSquares": ["Rəngli kvadratlardan istifadə edin", "Hərəkət oxlarını rəngli kvadratlara çevirin"],
-        "opponentArrowColorHex": ["Rəqibin hərəkət oxunun rəngi", "Rəqibin hərəkət oxlarının rəngi"],
-        "primaryArrowColorHex": ["Əsas hərəkət oxunun rəngi", "Ən yaxşı hərəkətin oxunun rəngi"],
-        "reverseSide": ["Tərs tərəf", "Rəqibin ən yaxşı hərəkətlərini hesablayır"],
-        "mistakeArrowColorHex": ["Səhv rəngi", "Daha pis gediş rəngi"],
-        "blunderArrowColorHex": ["Kobud səhv rəngi", "Çox pis gediş rəngi"],
-        "missArrowColorHex": ["Qaçırma rəngi", "Matı qaçıran gediş rəngi"],
-        "onlyShowWarningMoves": ["Yalnız xəbərdarlıq gedişləri", "Bütün digər gedişləri gizlət"],
-        "markMistakeMoves": ["Səhvlər", "Səhvləri işarələ"],
-        "markBlunderMoves": ["Kobud səhvlər", "Kobud səhvləri işarələ"],
-        "markMissMoves": ["Qaçırmalar", "Qaçırılan matları işarələ"],
-        "secondaryArrowColorHex": ["İkincil hərəkət oxunun rəngi", "Digər hərəkətlərin oxlarının rəngi"],
-        "ttsVoiceEnabled": ["TTS səsi", "Ən yaxşı hərəkətləri dinləyin"],
-        "ttsVoiceSpeed": ["TTS səsi sürəti (1 - 100)", "Daha yüksək rəqəm, daha sürətli səs"],
-        "themeColorHex": ["Mövzu rəngi"],
-        "boardColorHex": ["Lövhə rəngi"],
-
-        "boardColorHex2": ["Lövhə rəngi 2"],
-        "chessFont": ["Şahmat şrift"],
-        "backgroundTextureClass": ["Fon teksturası"],
-        "enableAdvancedElo": ["Aktivləşdir", "İleri Elo ayarlarını aktivləşdir"],
-        "advancedElo": ["Elo (1320 - 3190)", "Mühərrik bu səviyyədə oynamağa çalışır"],
-        "advancedEloDepth": ["Axtarış dərinliyi (1 - 500)", "Mühərrik hərəkətləri neçə dərinlikdə axtaracaq"],
-        "advancedEloSkill": ["Bacarıq səviyyəsi (0 - 40)", "Mühərrikin bacarıq səviyyəsini təyin edir"],
-        "advancedEloThreads": ["Axınlar (1 - 32)", "Çoxaxınlı mühərrikin istifadə etdiyi hesablama axınlarının sayı"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Mühərrik üçün hashtable-in yaddaş limiti"],
-        "advancedEloMaxError": ["Maksimum Xəta (0 - 1000)", "(Heç bir mühərrik bu funksiyaya dəstək etmir)"],
-        "advancedEloProbability": ["Ehtimal (0 - 1000)", "(Heç bir mühərrik bu funksiyaya dəstək etmir)"],
-        "renderOnExternalSite": ["Xarici Saytda Çıxar", "Xarici şahmat saytının lövhəsində çıxar (məsələn, chess.com-un lövhəsi)"],
-        "renderSquarePlayer": ["Öz fiqurlarınızın nəzarəti", "Fiqurlarınızın nəzarət etdiyi xanaları yaşıl rənglə vurğulayın"],
-        "renderSquareEnemy": ["Rəqib fiqurlarının nəzarəti", "Rəqibin fiqurlarının nəzarət etdiyi xanaları qırmızı rənglə vurğulayın"],
-        "renderSquareContested": ["Ortaq nəzarətdə olan xanalar", "Hər iki tərəfin nəzarət etdiyi xanaları narıncı rənglə vurğulayın"],
-        "renderSquareSafe": ["Nəzarətsiz xanalar", "Heç bir tərəfin fiqurlarının nəzarət etmədiyi xanaları firuzəyi rənglə vurğulayın"],
-        "renderPiecePlayerCapture": ["Təhlükədə olan öz fiqurlarınız", "Vurulmaq təhlükəsi olan fiqurlara 💧 işarəsi qoyun"],
-        "renderPieceEnemyCapture": ["Hücum ediləcək rəqib fiqurları", "Hücum etməli olduğunuz fiqurlara 🩸 işarəsi qoyun"],
-        "renderPieceLongRange": ["Diaqonal görmə","Uzaq diaqonalları göstər"],
-        "renderPieceLongRangeStraight": ["Sütun və sıra görmə","Uzaq sütun və sıraları göstər"],
-        "renderKnightVision": ["At görməsi","Atların gördüyü xanaları göstər"],
-        "renderVisionSide": ["Görmə tərəfi","Kimin fiqurları göstərilsin"],
-        "enableEveryPieceEvals": ["Hər fiqurun töhfəsini göstər", "Hər fiqurun mövqeyə necə töhfə verdiyini gör"],
-        "feedbackEngineDepth": ["Axtarış dərinliyi", "Qiymətləndirmə mühərrikinin neçə dərinlikdə axtaracağı"],
-        "enableEnemyFeedback": ["Rəqibi qiymətləndirin", "Rəqibin hərəkətləri haqqında da qiymətləndirmə verin"],
-        "enableMoveRatings": ["Hərəkət qiymətləndirmələri", "Mühərrikin hərəkətlər haqqında düşüncələrini göstərin"],
-        "feedbackOnExternalSite": ["Xarici saytdakı qiymətləndirmə", "Şahmat saytının lövhəsində hərəkət qiymətləndirmələrini göstərin (məsələn, chess.com-un lövhəsi)"],
-        "webhookEnabled": ["Aktiv", "Bu profilin webhook mesajları göndərməsinə icazə verin"],
-        "webhookUrl": ["Discord Webhook URL", "Bu URL-ni gizli saxlayın"],
-        "webhookMessageTemplate": ["Mesaj şablonu", "Şahmat məlumatlarını daxil etmək üçün {variables} istifadə edin"],
-        "webhookIncludeBoard": ["Taxta şəkli daxil et", "Hazırkı şahmat taxtasının təsvirini əlavə edin"],
-        "webhookIncludeRawUci": ["Xam mühərrik UCI", "Xam mühərrik UCI sətirlərini göndərin"],
-        "pip": ["Üzən panel", "Vacibdir! A.C.A.S-ın donmasını qarşısını alır!"],
-        "pipBoard": ["Taxtanı göstər", "Yalnız mətn əvəzinə bütün taxtanı göstər"],
-        "pipQuality": ["Üzən panelin keyfiyyəti","Daha aşağı təsvir ölçüsü daha sürətli ola bilər. Standart: 50%."],
-        "movesOnDemand": ["Sorğu ilə gedişlər", "Seçdiyiniz fiqurlar üçün gedişləri hesablayın"],
-        "onlySuggestPieces": ["Yalnız fiqurları təklif et", "Hansı fiquru oynatmağı təklif et, amma konkret gediş göstərmə"],
-        "isUserscriptGhost": ["Gizli Skript","A.C.A.S çəkimlərini şahmat səhifəsindən kənarda saxlayın"],
-        "ghostScreenOverlay": ["Ekranda çəkin","Şahmat səhifəsindən kənarda çəkmək üçün yerli serverdən istifadə edin"],
-        "ghostScreenOffsetX": ["X: Yerdəyişmə (px)",""],
-        "ghostScreenOffsetY": ["Y: Yerdəyişmə (px)",""],
-        "useExternalChessEngine": ["Aktiv", "Xarici şahmat mühərrikini aktivləşdirin"],
-        "instanceRestartTriggerCode": ["Yenidən Başlatma Düyməsi", "Bütün nümunələri yenidən başlatır, qırılsa faydalıdır"],
-        "concealAssistanceTriggerCode": ["Gizləmə Düyməsi", "Yardım xüsusiyyətlərini göstər/gizlət (məs. hərəkət oxları)"],
-        "engineEnemyElo": ["Rəqib ELO", "Daha insani motor oyunu üçün"],
-        "concealAssistanceAutoDelayMs": ["Avtomatik Gizlət (ms)", "Bu vaxtdan sonra avtomatik olaraq yardım xüsusiyyətlərini gizlət"]
+        "showFutureMoves": [
+            "Gələcək gedişlər",
+            "Mühərrikin gözlədiyi gedişlər"
+        ],
+        "futureMoveCount": [
+            "Gələcək gedişlərin sayı"
+        ],
+        "futureMovesOnHover": [
+            "Yalnız üzərinə gələndə",
+            "Fiqurun üzərinə gələndə göstər"
+        ],
+        "concealAssistanceActive": [
+            "Köməyi gizlət",
+            "Təhlili dayandırmadan ipuclarını gizlət və səsləndirməni saxla"
+        ],
+        "mediaKeepAlive": [
+            "Arxa plan səsi",
+            "Üzən panel bağlı olanda tətbiqi aktiv saxlamağa çalışır"
+        ],
+        "ghostScreenCapture": [
+            "Ekranı serverlə oxu",
+            "Brauzerdə ekranı paylaşmadan yerli serverə lövhəni tapıb oxumağa icazə ver"
+        ],
+        "advancedSearchMode": [
+            "Axtarış rejimi",
+            "Axtarış həddini seçin"
+        ],
+        "advancedSearchMovetime": [
+            "Mühərrikin gediş vaxtı (ms)",
+            "Hər gediş üçün vaxt"
+        ],
+        "pipSharedBoard": [
+            "Taxtanı paylaş",
+            "Digər profillərlə bir taxtadan istifadə et"
+        ],
+        "pipEval": [
+            "Qiymətləndirməni göstər",
+            "Üzən panelin bütün rejimlərində qiymətləndirmə zolağını və xalını göstər"
+        ],
+        "feedbackMoveCounts": [
+            "Üzən paneldə gediş sayı",
+            "Öyrənmə rejimindən kənarda gediş qiymətlərinin sayını göstər"
+        ],
+        "learningPvAnimation": [
+            "Ən yaxşı davamın animasiyası",
+            "Üzən paneldə ən yaxşı davamı animasiya ilə göstərin"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Rəqibin gedişindən sonra dayandır",
+            "Rəqib gediş etdikdə animasiyanı dayandırın"
+        ],
+        "learningMode": [
+            "Öyrənmə rejimi",
+            "Bu profilin mühərriki ilə son gedişinizi nəzərdən keçirin"
+        ],
+        "feedbackInPip": [
+            "Üzən paneldə rəy",
+            "Üzən paneldə qısa rəy göstərin"
+        ],
+        "feedbackEloEstimate": [
+            "Təxmini Elo və Dəqiqlik",
+            "Təxmini reytinq və dəqiqliyi göstər"
+        ],
+        "feedbackEmojis": [
+            "Rəy emojiləri",
+            "Gedişlərinizin yanında qiymətləndirmə emojiləri göstərin"
+        ],
+        "renderSquareAsDots": [
+            "Mərkəzi nöqtələrdən istifadə et",
+            "Xanaları tam rəngləmək əvəzinə rəngləri mərkəzdə kiçik nöqtələrlə göstər"
+        ],
+        "hintDetail": [
+            "Gediş təfərrüatı",
+            "Nəyin göstəriləcəyini seçin"
+        ],
+        "suggestEnemyPawn": [
+            "Piyada"
+        ],
+        "suggestEnemyKnight": [
+            "At"
+        ],
+        "suggestEnemyBishop": [
+            "Fil"
+        ],
+        "suggestEnemyRook": [
+            "Top"
+        ],
+        "suggestEnemyQueen": [
+            "Vəzir"
+        ],
+        "suggestEnemyKing": [
+            "Şah"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Digər fiqurlar"
+        ],
+        "suggestPawn": [
+            "Piyada"
+        ],
+        "suggestKnight": [
+            "At"
+        ],
+        "suggestBishop": [
+            "Fil"
+        ],
+        "suggestRook": [
+            "Top"
+        ],
+        "suggestQueen": [
+            "Vəzir"
+        ],
+        "suggestKing": [
+            "Şah"
+        ],
+        "suggestOtherPieces": [
+            "Digər fiqurlar"
+        ],
+        "pipSan": [
+            "SAN gediş yazılışı",
+            "Üzən paneldə və nitqdə SAN istifadə et"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Rəqibin gedişlərini səsləndir",
+            "Rəqibin son gedişini dinlə"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Üstünlük dəyişikliklərini səsləndir",
+            "Üstünlük qazandıqda və ya itirdikdə dinlə"
+        ],
+        "ttsTranslateAudio": [
+            "Səsi tərcümə et",
+            "Gedişləri seçilmiş dildə dinlə"
+        ],
+        "engineEnabled": [
+            "Aktiv",
+            "Mühərrik aktivdir?"
+        ],
+        "chessEngine": [
+            "Şahmat mühərriki",
+            "Burada daha çox oxuyun"
+        ],
+        "chessVariant": [
+            "Şahmat variantı",
+            "Burada daha çox oxuyun"
+        ],
+        "useChess960": [
+            "Təsadüfi şahmat (Chess960)",
+            "Mühərrikin Chess960 şahmat variantını istifadə etməsinə icazə verin"
+        ],
+        "engineElo": [
+            "Mühərrikin ELO",
+            "Daha yüksək rəqəm, daha güclü mühərrik"
+        ],
+        "moveSuggestionAmount": [
+            "Hərəkət təklifləri",
+            "Göstəriləcək oxların sayı"
+        ],
+        "maxMovetime": [
+            "Maksimal hərəkət vaxtı (ms)",
+            "1000ms = 1 saniyə"
+        ],
+        "arrowOpacity": [
+            "Hərəkət oxunun şəffaflığı (1 - 100%)",
+            "Göstərilən hərəkət oxlarının şəffaflığını dəyişdirin"
+        ],
+        "autoMove": [
+            "Avtomatik hərəkət",
+            "Chess.com üçün. Yalnız botlara qarşı istifadə edin"
+        ],
+        "autoMoveAfterUser": [
+            "İstifadəçidən sonra",
+            "İstifadəçi hərəkətindən sonra avtomatik hərəkəti başlayın"
+        ],
+        "autoMoveLegit": [
+            "İnsan kimi oyun",
+            "Avtomatik gedişləri insan oyununa yaxınlaşdırmağa çalışın"
+        ],
+        "autoMoveRandom": [
+            "Təsadüfi rejim",
+            "Ən yaxşı hərəkətdən başqa hərəkətləri oynayın"
+        ],
+        "displayMovesOnExternalSite": [
+            "Xarici saytdakı hərəkətlər",
+            "Şahmat saytının lövhəsində hərəkət oxlarını göstərin (məsələn, chess.com-da)"
+        ],
+        "engineNodes": [
+            "Axtarış düyünləri",
+            "Daha çox düyün, mühərrikin hərəkət haqqında düşünməsi deməkdir"
+        ],
+        "lc0Weight": [
+            "Lc0 çəkiləri",
+            "Burada daha çox oxuyun"
+        ],
+        "legitModeType": [
+            "Oyun üslubu",
+            "Avtomatik gedişlərin təqlid edəcəyi oyunçu üslubunu seçin"
+        ],
+        "openingBookName": [
+            "Açılış Kitabı",
+            "Polyglot (.bin) və ya (.epd) açılış kitabını yüklə"
+        ],
+        "bookMoveOpacity": [
+            "Kitabın hərəkət şəffaflığı (1 - 100%)",
+            "Açılış kitabı oxlarının şəffaflığını dəyişdir"
+        ],
+        "bookMoveColorHex": [
+            "Kitabın Hərəkət Rəngi",
+            "Açılış kitabı oxlarının rəngi"
+        ],
+        "alwaysMyTurn": [
+            "Həmişə mənim növbəm",
+            "Növbəni həmişə sizin növbəniz kimi qəbul et"
+        ],
+        "moveDisplayDelay": [
+            "Hərəkət göstərmə gecikməsi (ms)",
+            "Bu vaxtdan sonra hərəkət oxlarını göstərin"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Yalnız öz növbəmdə",
+            "Gediş təkliflərini yalnız öz növbənizdə alın"
+        ],
+        "onlyShowTopMoves": [
+            "Yalnız ən yaxşı hərəkətləri göstərin",
+            "Mühərrikin tapdığı ən yaxşı hərəkəti göstərin"
+        ],
+        "moveAsFilledSquares": [
+            "Rəngli kvadratlardan istifadə edin",
+            "Hərəkət oxlarını rəngli kvadratlara çevirin"
+        ],
+        "opponentArrowColorHex": [
+            "Rəqibin hərəkət oxunun rəngi",
+            "Rəqibin hərəkət oxlarının rəngi"
+        ],
+        "primaryArrowColorHex": [
+            "Əsas hərəkət oxunun rəngi",
+            "Ən yaxşı hərəkətin oxunun rəngi"
+        ],
+        "reverseSide": [
+            "Tərs tərəf",
+            "Rəqibin ən yaxşı hərəkətlərini hesablayır"
+        ],
+        "mistakeArrowColorHex": [
+            "Səhv rəngi",
+            "Daha pis gediş rəngi"
+        ],
+        "blunderArrowColorHex": [
+            "Kobud səhv rəngi",
+            "Çox pis gediş rəngi"
+        ],
+        "missArrowColorHex": [
+            "Qaçırma rəngi",
+            "Matı qaçıran gediş rəngi"
+        ],
+        "onlyShowWarningMoves": [
+            "Yalnız xəbərdarlıq gedişləri",
+            "Bütün digər gedişləri gizlət"
+        ],
+        "markMistakeMoves": [
+            "Səhvlər",
+            "Səhvləri işarələ"
+        ],
+        "markBlunderMoves": [
+            "Kobud səhvlər",
+            "Kobud səhvləri işarələ"
+        ],
+        "markMissMoves": [
+            "Qaçırmalar",
+            "Qaçırılan matları işarələ"
+        ],
+        "secondaryArrowColorHex": [
+            "İkincil hərəkət oxunun rəngi",
+            "Digər hərəkətlərin oxlarının rəngi"
+        ],
+        "ttsVoiceEnabled": [
+            "TTS səsi",
+            "Ən yaxşı hərəkətləri dinləyin"
+        ],
+        "ttsVoiceSpeed": [
+            "TTS səsi sürəti (1 - 100)",
+            "Daha yüksək rəqəm, daha sürətli səs"
+        ],
+        "themeColorHex": [
+            "Mövzu rəngi"
+        ],
+        "boardColorHex": [
+            "Lövhə rəngi"
+        ],
+        "boardColorHex2": [
+            "Lövhə rəngi 2"
+        ],
+        "chessFont": [
+            "Şahmat şrift"
+        ],
+        "backgroundTextureClass": [
+            "Fon teksturası"
+        ],
+        "enableAdvancedElo": [
+            "Aktivləşdir",
+            "İleri Elo ayarlarını aktivləşdir"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Mühərrik bu səviyyədə oynamağa çalışır"
+        ],
+        "advancedEloDepth": [
+            "Axtarış dərinliyi (1 - 500)",
+            "Mühərrik hərəkətləri neçə dərinlikdə axtaracaq"
+        ],
+        "advancedEloSkill": [
+            "Bacarıq səviyyəsi (0 - 40)",
+            "Mühərrikin bacarıq səviyyəsini təyin edir"
+        ],
+        "advancedEloThreads": [
+            "Axınlar (1 - 32)",
+            "Çoxaxınlı mühərrikin istifadə etdiyi hesablama axınlarının sayı"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Mühərrik üçün hashtable-in yaddaş limiti"
+        ],
+        "advancedEloMaxError": [
+            "Maksimum Xəta (0 - 1000)",
+            "(Heç bir mühərrik bu funksiyaya dəstək etmir)"
+        ],
+        "advancedEloProbability": [
+            "Ehtimal (0 - 1000)",
+            "(Heç bir mühərrik bu funksiyaya dəstək etmir)"
+        ],
+        "renderOnExternalSite": [
+            "Xarici Saytda Çıxar",
+            "Xarici şahmat saytının lövhəsində çıxar (məsələn, chess.com-un lövhəsi)"
+        ],
+        "renderSquarePlayer": [
+            "Öz fiqurlarınızın nəzarəti",
+            "Fiqurlarınızın nəzarət etdiyi xanaları yaşıl rənglə vurğulayın"
+        ],
+        "renderSquareEnemy": [
+            "Rəqib fiqurlarının nəzarəti",
+            "Rəqibin fiqurlarının nəzarət etdiyi xanaları qırmızı rənglə vurğulayın"
+        ],
+        "renderSquareContested": [
+            "Ortaq nəzarətdə olan xanalar",
+            "Hər iki tərəfin nəzarət etdiyi xanaları narıncı rənglə vurğulayın"
+        ],
+        "renderSquareSafe": [
+            "Nəzarətsiz xanalar",
+            "Heç bir tərəfin fiqurlarının nəzarət etmədiyi xanaları firuzəyi rənglə vurğulayın"
+        ],
+        "renderPiecePlayerCapture": [
+            "Təhlükədə olan öz fiqurlarınız",
+            "Vurulmaq təhlükəsi olan fiqurlara 💧 işarəsi qoyun"
+        ],
+        "renderPieceEnemyCapture": [
+            "Hücum ediləcək rəqib fiqurları",
+            "Hücum etməli olduğunuz fiqurlara 🩸 işarəsi qoyun"
+        ],
+        "renderPieceLongRange": [
+            "Diaqonal görmə",
+            "Uzaq diaqonalları göstər"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Sütun və sıra görmə",
+            "Uzaq sütun və sıraları göstər"
+        ],
+        "renderKnightVision": [
+            "At görməsi",
+            "Atların gördüyü xanaları göstər"
+        ],
+        "renderVisionSide": [
+            "Görmə tərəfi",
+            "Kimin fiqurları göstərilsin"
+        ],
+        "enableEveryPieceEvals": [
+            "Hər fiqurun töhfəsini göstər",
+            "Hər fiqurun mövqeyə necə töhfə verdiyini gör"
+        ],
+        "feedbackEngineDepth": [
+            "Axtarış dərinliyi",
+            "Qiymətləndirmə mühərrikinin neçə dərinlikdə axtaracağı"
+        ],
+        "enableEnemyFeedback": [
+            "Rəqibi qiymətləndirin",
+            "Rəqibin hərəkətləri haqqında da qiymətləndirmə verin"
+        ],
+        "enableMoveRatings": [
+            "Hərəkət qiymətləndirmələri",
+            "Mühərrikin hərəkətlər haqqında düşüncələrini göstərin"
+        ],
+        "feedbackOnExternalSite": [
+            "Xarici saytdakı qiymətləndirmə",
+            "Şahmat saytının lövhəsində hərəkət qiymətləndirmələrini göstərin (məsələn, chess.com-un lövhəsi)"
+        ],
+        "webhookEnabled": [
+            "Aktiv",
+            "Bu profilin webhook mesajları göndərməsinə icazə verin"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Bu URL-ni gizli saxlayın"
+        ],
+        "webhookMessageTemplate": [
+            "Mesaj şablonu",
+            "Şahmat məlumatlarını daxil etmək üçün {variables} istifadə edin"
+        ],
+        "webhookIncludeBoard": [
+            "Taxta şəkli daxil et",
+            "Hazırkı şahmat taxtasının təsvirini əlavə edin"
+        ],
+        "webhookIncludeRawUci": [
+            "Xam mühərrik UCI",
+            "Xam mühərrik UCI sətirlərini göndərin"
+        ],
+        "pip": [
+            "Üzən panel",
+            "Vacibdir! A.C.A.S-ın donmasını qarşısını alır!"
+        ],
+        "pipBoard": [
+            "Taxtanı göstər",
+            "Yalnız mətn əvəzinə bütün taxtanı göstər"
+        ],
+        "pipQuality": [
+            "Üzən panelin keyfiyyəti",
+            "Daha aşağı təsvir ölçüsü daha sürətli ola bilər. Standart: 50%."
+        ],
+        "movesOnDemand": [
+            "Sorğu ilə gedişlər",
+            "Seçdiyiniz fiqurlar üçün gedişləri hesablayın"
+        ],
+        "onlySuggestPieces": [
+            "Yalnız fiqurları təklif et",
+            "Hansı fiquru oynatmağı təklif et, amma konkret gediş göstərmə"
+        ],
+        "isUserscriptGhost": [
+            "Gizli Skript",
+            "A.C.A.S çəkimlərini şahmat səhifəsindən kənarda saxlayın"
+        ],
+        "ghostScreenOverlay": [
+            "Ekranda çəkin",
+            "Şahmat səhifəsindən kənarda çəkmək üçün yerli serverdən istifadə edin"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Yerdəyişmə (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Yerdəyişmə (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Aktiv",
+            "Xarici şahmat mühərrikini aktivləşdirin"
+        ],
+        "instanceRestartTriggerCode": [
+            "Yenidən Başlatma Düyməsi",
+            "Bütün nümunələri yenidən başlatır, qırılsa faydalıdır"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Gizləmə Düyməsi",
+            "Yardım xüsusiyyətlərini göstər/gizlət (məs. hərəkət oxları)"
+        ],
+        "engineEnemyElo": [
+            "Rəqib ELO",
+            "Daha insani motor oyunu üçün"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Avtomatik Gizlət (ms)",
+            "Bu vaxtdan sonra avtomatik olaraq yardım xüsusiyyətlərini gizlət"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -309,6 +670,26 @@
             "screenPermission": "macOS parametrlərində hesablama serverinə ekranı yazmaq icazəsi verin.",
             "noDisplays": "Displey görüntüləri əlçatan deyil. Ekran yazma icazələrini yoxlayın."
         },
+        "localPlay": {
+            "button": "Oyna",
+            "name": "A.C.A.S-a qarşı oyna",
+            "title": "Cari A.C.A.S ayarlarına qarşı yerli şahmat oyunu oyna",
+            "undo": "Geri",
+            "undoTitle": "Son gedişi geri al",
+            "flip": "Çevir",
+            "flipTitle": "Tərəfləri dəyiş",
+            "newGame": "Yeni",
+            "newGameTitle": "Yeni oyun başlat",
+            "close": "Bağla",
+            "closeTitle": "Oyunu bağla",
+            "startFailed": "Yerli oyun başladılmadı.",
+            "checkmateWin": "Mat! Sən qalib gəldin.",
+            "checkmateLoss": "Mat! A.C.A.S qalib gəldi.",
+            "stalemate": "Heç-heçə (Pat)",
+            "repetition": "Heç-heçə (Təkrar)",
+            "insufficientMaterial": "Heç-heçə (Yetərsiz material)",
+            "draw": "Heç-heçə"
+        },
         "serverUpdate": {
             "title": "Server yenilənməlidir",
             "message": "Yerli A.C.A.S serverini {version} və ya daha yeni versiyaya yeniləyin, sonra yenidən başladın. Köhnə versiyalar bu tətbiqlə düzgün işləməyə bilər.",
@@ -325,7 +706,16 @@
             "dismiss": "Başa düşdüm",
             "saveError": "Bu məsləhəti yadda saxlamaq mümkün olmadı. Növbəti dəfə yenidən görünə bilər."
         },
-        "ghostScreen": {"invalidOffset": "-1000 ilə 1000 arasında tam piksel dəyərləri daxil edin.", "tagline":"Gizli rejimi tənzimləyin","inactive":"Gizli skripti və yerli serveri açın.","connecting":"Yerli serverə qoşulur...","available":"Ekran örtüyü mövcuddur.","unavailable":"Ekran örtüyü mövcud deyil.","update":"Yerli serveri yeniləyib yenidən qoşulun.","paused":"Ekran örtüyü dayandırıldı. Çəkimlər çoxdur və ya server məşğuldur."},
+        "ghostScreen": {
+            "invalidOffset": "-1000 ilə 1000 arasında tam piksel dəyərləri daxil edin.",
+            "tagline": "Gizli rejimi tənzimləyin",
+            "inactive": "Gizli skripti və yerli serveri açın.",
+            "connecting": "Yerli serverə qoşulur...",
+            "available": "Ekran örtüyü mövcuddur.",
+            "unavailable": "Ekran örtüyü mövcud deyil.",
+            "update": "Yerli serveri yeniləyib yenidən qoşulun.",
+            "paused": "Ekran örtüyü dayandırıldı. Çəkimlər çoxdur və ya server məşğuldur."
+        },
         "pena": {
             "chattiness": "Avtomatik şərhlər",
             "chattinessHint": "Pena gedişlərdən sonra nə qədər tez-tez danışır",
@@ -396,13 +786,13 @@
             "temperatureHint": "0 daha sabit cavablar verir, yüksək dəyərlər müxtəlifliyi artırır",
             "chessLora": "Şahmat LoRA-sı",
             "loraPena": "Pena LoRA-sı",
-            "loraOff": "Sönülü, adi Inkling",
+            "loraOff": "Sönülü, adi Qwen",
             "loraCustom": "Öz LoRA-n",
-            "loraUnpublished": "Hələ yayımlanmayıb, hələlik adi Inkling işləyir",
+            "loraUnpublished": "Hələ yayımlanmayıb, hələlik adi Qwen işləyir",
             "loraScale": "LoRA təsiri",
             "loraScaleHint": "1 normaldır, 0 isə söndürür",
             "ownLora": "Öz LoRA-n",
-            "ownLoraHint": "Inkling 2 Mini üçün GGUF formatında LoRA adapteri",
+            "ownLoraHint": "Qwen3 üçün GGUF formatında LoRA adapteri",
             "uploadLora": "LoRA yüklə",
             "uploadLoraLabel": "Öz LoRA adapterini yüklə",
             "removeLora": "Saxlanmış LoRA-nı sil",
@@ -431,8 +821,8 @@
             "connectingLocalServer": "Yerli serverə qoşulur...",
             "downloadPena": "Penanı endir",
             "effortNone": "Yoxdur",
-            "coach": "Mövqeyi izah edən şahmat məşqçisi",
-            "settingsSubtitle": "Şəxsi Müəllim və Neyron Məsləhətçi",
+            "coach": "Sizin şahmat məşqçiniz",
+            "settingsSubtitle": "Xeyli Səhv Edən Neyron Məsləhətçi",
             "closeSettings": "Pena ayarlarını bağla",
             "model": "Model",
             "savedModel": "Saxlanmış model",
@@ -459,8 +849,6 @@
             "brief": "Qısa",
             "fullAdvice": "Tam məsləhət",
             "explanationHint": "Dinamik daha ətraflı, Qısa isə yığcam izah verir",
-            "hideMoves": "Gedişləri açıqlama",
-            "hideMovesHint": "Pena ideyaları bölüşür və gedişləri yalnız soruşduqda deyir",
             "onlyAsked": "Yalnız soruşulanda danış",
             "onlyAskedHint": "Pena sən yazana və ya danışana qədər səssiz qalır",
             "liveTeaching": "Lövhədə canlı təlim",
@@ -599,7 +987,71 @@
             "previousMove": "Əvvəlki gediş",
             "nextMove": "Növbəti gediş",
             "closePreview": "Önizləməni bağla",
-            "chatUnavailable": "Bu Pena paketində hələ söhbət dəstəyi yoxdur. Penayla söhbət etmək üçün ən son paketi yükləyin."
+            "chatUnavailable": "Bu Pena paketində hələ söhbət dəstəyi yoxdur. Penayla söhbət etmək üçün ən son paketi yükləyin.",
+            "minimalMode": "Minimal versiya işləyir",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena rejimi",
+            "penaModeAuto": "Avto (Qwen3 4B / Minimal ehtiyat)",
+            "penaModeDesktop": "Tam məşqçi (Yerli server, Qwen3 4B)",
+            "penaModeLite": "Brauzer WebGPU (Qwen3 4B)",
+            "penaModeInstant": "Minimal (Ani, yükləməsiz)",
+            "penaModeHint": "Avto yerli serverə qoşulur və ya Minimal rejimə keçir",
+            "penaModeHintMobile": "Brauzer WebGPU və ya Minimal rejimdə avtomatik işləyir",
+            "conceptDemoBadge": "Konsept nümunəsi (Canlı oyun dəyişmir)",
+            "conceptDemoExit": "Oyuna qayıt",
+            "conceptDemoSlide": "Slayd {current}/{total}",
+            "conceptDemoStep": "{title}, slayd {current}/{total}",
+            "conceptDemoPrev": "Əvvəlki slayd",
+            "conceptDemoNext": "Növbəti slayd",
+            "conceptDemoSlidesLabel": "{title} slaydları",
+            "quickPromptsLabel": "Sürətli məşqçi sualları",
+            "quickGroupMoves": "Gedişlər və Taktika",
+            "quickGroupStrategy": "Strategiya və Mövqe",
+            "quickGroupGame": "Qiymətləndirmə və İcmal",
+            "quickBestMove": "Ən yaxşı gediş",
+            "quickHint": "İpucu",
+            "quickWhy": "Niyə?",
+            "quickThreats": "Təhdidlər",
+            "quickMyLastMove": "Son gedişim",
+            "quickTheirLastMove": "Rəqibin son gedişi",
+            "quickMainPlan": "Əsas plan",
+            "quickTargets": "Hədəflər",
+            "quickWorstPiece": "Ən zəif fiqur",
+            "quickPawnBreak": "Piyada yarılması",
+            "quickTrades": "Dəyişmələr",
+            "quickKingSafety": "Şahın təhlükəsizliyi",
+            "quickWhoBetter": "Kim üstündür?",
+            "quickEndgame": "Sonluq planı",
+            "quickExplainSimply": "Sadə izah et",
+            "quickGameRecap": "Oyun xülasəsi",
+            "quickMore": "Daha çox",
+            "quickDeeperClue": "Daha dərin ipucu",
+            "quickShowMove": "Gedişi göstər",
+            "quickShowLine": "Variantı göstər",
+            "quickSecondOption": "2-ci seçim",
+            "quickWhatIf": "Bəs əgər...",
+            "quickConceptDemos": "Konsept dərsləri",
+            "whatIfTitle": "İstənilən qanuni gedişi yoxla",
+            "whatIfClose": "Bağla",
+            "whatIfEmpty": "Bu fiqur filtri üçün qanuni gediş yoxdur.",
+            "filterAll": "Hamısı",
+            "filterPawn": "Piyada",
+            "conceptPickerTitle": "İnteraktiv Konsept Mini-Lövhələri",
+            "voiceCommandsLabel": "Daim dinləyən səsli əmrlər",
+            "voiceCommandsTitle": "Səsli əmrlər (düymə adlarını deyin)",
+            "voiceCommandsUnsupported": "Bu brauzerdə səsli əmrlər dəstəklənmir.",
+            "voiceLoadingLocal": "Yerli səs modeli yüklənir...",
+            "voiceLoadingLocalProgress": "Yerli səs modeli yüklənir... {percent}%",
+            "voiceMicBlocked": "Mikrofon icazəsi bloklandı.",
+            "voiceMicMissing": "Səsli əmrlər üçün mikrofon tapılmadı.",
+            "voiceNetworkError": "Brauzerin nitq xidmətinə qoşulmaq olmadı (bağlantınızı yoxlayın).",
+            "voiceLocalError": "Yerli səs modelini işə salmaq olmadı.",
+            "filterMovesLabel": "Gedişləri fiqura görə süz"
         },
         "weightsRuntime": "İşə salma üsulu",
         "weightsTrain": "DoppelMaia ilə öyrədin",
@@ -632,8 +1084,40 @@
         "suggestionMixPercentage": "0 ilə 100 arasında ədəd seçin",
         "variantSpeech": {
             "shoot": "sonra {square} xanasına ox at",
-            "names": { "pawn": "Piyada", "lance": "Nizə", "silver": "Gümüş general", "gold": "Qızıl general", "cannon": "Top", "horse": "At", "elephant": "Fil", "advisor": "Məsləhətçi", "general": "General", "chariot": "Döyüş arabası", "soldier": "Əsgər", "dragonHorse": "Əjdaha atı", "dragonKing": "Əjdaha şahı", "archbishop": "Arxiyepiskop", "chancellor": "Kansler", "amazon": "Amazon", "hawk": "Şahin", "ferz": "Fərz", "wazir": "Vəzir", "centaur": "Kentavr", "commoner": "Adi şah", "banner": "Bayraq", "drunkElephant": "Sərxoş fil", "crownPrince": "Vəliəhd", "dragon": "Əjdaha", "met": "Met", "khon": "Xon", "aiwok": "Ay vok" },
-            "drop": "Yerləşdir: {piece}, xana {square}", "promoted": "Çevrilmiş {piece}", "promotionOnly": "çevrilmə", "unknownPiece": "Fiqur {symbol}"
+            "names": {
+                "pawn": "Piyada",
+                "lance": "Nizə",
+                "silver": "Gümüş general",
+                "gold": "Qızıl general",
+                "cannon": "Top",
+                "horse": "At",
+                "elephant": "Fil",
+                "advisor": "Məsləhətçi",
+                "general": "General",
+                "chariot": "Döyüş arabası",
+                "soldier": "Əsgər",
+                "dragonHorse": "Əjdaha atı",
+                "dragonKing": "Əjdaha şahı",
+                "archbishop": "Arxiyepiskop",
+                "chancellor": "Kansler",
+                "amazon": "Amazon",
+                "hawk": "Şahin",
+                "ferz": "Fərz",
+                "wazir": "Vəzir",
+                "centaur": "Kentavr",
+                "commoner": "Adi şah",
+                "banner": "Bayraq",
+                "drunkElephant": "Sərxoş fil",
+                "crownPrince": "Vəliəhd",
+                "dragon": "Əjdaha",
+                "met": "Met",
+                "khon": "Xon",
+                "aiwok": "Ay vok"
+            },
+            "drop": "Yerləşdir: {piece}, xana {square}",
+            "promoted": "Çevrilmiş {piece}",
+            "promotionOnly": "çevrilmə",
+            "unknownPiece": "Fiqur {symbol}"
         },
         "personality": {
             "legacyNotice": "Köhnə seçimlər təxmini olaraq çevrilib. Köhnə düsturlar və saat, rəng və açılış üçün xüsusi əvəzetmələr bərpa edilmir.",
@@ -649,51 +1133,181 @@
             "colors": "Rənglər",
             "colorsHint": "Mövzu və taxta",
             "closeColors": "Rəng parametrlərini bağla",
-            "customImage": "Fərdi fon şəkli", "blur": "Şəklin bulanıqlığı", "dim": "Şəklin qaraldılması",
+            "customImage": "Fərdi fon şəkli",
+            "blur": "Şəklin bulanıqlığı",
+            "dim": "Şəklin qaraldılması",
             "imageHint": "PNG, JPEG, WebP, GIF və ya AVIF, ən çox 10 MB. Yalnız bu brauzerdə saxlanılır, ixrac edilən parametrlərə daxil deyil.",
-            "noImage": "Şəkil seçilməyib", "chooseImage": "Fon şəkli seçin", "removeImage": "Şəkli silin",
-            "noBook": "Kitab yüklənməyib", "chooseBook": "Açılış kitabı seçin", "removeBook": "Açılış kitabını silin",
-            "loadingImage": "Saxlanılmış şəkil yüklənir…", "imageUnavailable": "Saxlanılmış şəkil əlçatan deyil. Yenidən şəkil seçin.",
-            "invalidImage": "Bu şəkli oxumaq mümkün olmadı.", "imageType": "PNG, JPEG, WebP, GIF və ya AVIF şəkli seçin.", "imageSize": "Şəkil 10 MB-dan böyük olmamalıdır.",
-            "imageSaveFailed": "Fon şəklini saxlamaq mümkün olmadı. Yaddaş əlçatan deyil və ya doludur.", "imageRemoveFailed": "Saxlanılmış fon şəklini silmək mümkün olmadı.",
-            "bookRemoveFailed": "Açılış kitabını silmək mümkün olmadı.", "blurValue": "{value} piksel", "dimValue": "{value} faiz",
+            "noImage": "Şəkil seçilməyib",
+            "chooseImage": "Fon şəkli seçin",
+            "removeImage": "Şəkli silin",
+            "noBook": "Kitab yüklənməyib",
+            "chooseBook": "Açılış kitabı seçin",
+            "removeBook": "Açılış kitabını silin",
+            "loadingImage": "Saxlanılmış şəkil yüklənir…",
+            "imageUnavailable": "Saxlanılmış şəkil əlçatan deyil. Yenidən şəkil seçin.",
+            "invalidImage": "Bu şəkli oxumaq mümkün olmadı.",
+            "imageType": "PNG, JPEG, WebP, GIF və ya AVIF şəkli seçin.",
+            "imageSize": "Şəkil 10 MB-dan böyük olmamalıdır.",
+            "imageSaveFailed": "Fon şəklini saxlamaq mümkün olmadı. Yaddaş əlçatan deyil və ya doludur.",
+            "imageRemoveFailed": "Saxlanılmış fon şəklini silmək mümkün olmadı.",
+            "bookRemoveFailed": "Açılış kitabını silmək mümkün olmadı.",
+            "blurValue": "{value} piksel",
+            "dimValue": "{value} faiz",
             "textures": {
-                "eclipse": "Tutulma", "pulsar": "Pulsar", "supernova": "İfratyeni ulduz",
+                "eclipse": "Tutulma",
+                "pulsar": "Pulsar",
+                "supernova": "İfratyeni ulduz",
                 "black-hole": "Qara dəlik",
-                "none": "Yoxdur", "chess": "Şahmat taxtası", "paper": "Kağız", "tartan": "Şotland daması", "boxes": "Xanalar", "dotted": "Nöqtələr", "striped": "Zolaqlar", "circles": "Dairələr",
-                "isometric": "İzometrik", "abstract": "Abstrakt", "watercolor": "Akvarel", "pastel-watercolor": "Pastel akvarel", "frosted-glass": "Tutqun şüşə", "liquid-glass": "Maye şüşə", "theme-glass": "Mövzu rəngli şüşə",
-                "rainbow": "Göy qurşağı", "linen": "Kətan", "woven": "Toxuma", "chevron": "Ziqzaq", "diamonds": "Romblar", "blueprint": "Texniki çertyoj", "waves": "Dalğalar", "aurora": "Qütb parıltısı", "topographic": "Hündürlük xətləri", "starfield": "Ulduz sahəsi",
-                "nebula": "Dumanlıq", "deep-space": "Dərin kosmos", "hologram": "Holoqram", "orbital": "Orbitlər", "synthwave": "Sintveyv", "cyberpunk": "Kiberpank", "custom-image": "Fərdi şəkil"
+                "none": "Yoxdur",
+                "chess": "Şahmat taxtası",
+                "paper": "Kağız",
+                "tartan": "Şotland daması",
+                "boxes": "Xanalar",
+                "dotted": "Nöqtələr",
+                "striped": "Zolaqlar",
+                "circles": "Dairələr",
+                "isometric": "İzometrik",
+                "abstract": "Abstrakt",
+                "watercolor": "Akvarel",
+                "pastel-watercolor": "Pastel akvarel",
+                "frosted-glass": "Tutqun şüşə",
+                "liquid-glass": "Maye şüşə",
+                "theme-glass": "Mövzu rəngli şüşə",
+                "rainbow": "Göy qurşağı",
+                "linen": "Kətan",
+                "woven": "Toxuma",
+                "chevron": "Ziqzaq",
+                "diamonds": "Romblar",
+                "blueprint": "Texniki çertyoj",
+                "waves": "Dalğalar",
+                "aurora": "Qütb parıltısı",
+                "topographic": "Hündürlük xətləri",
+                "starfield": "Ulduz sahəsi",
+                "nebula": "Dumanlıq",
+                "deep-space": "Dərin kosmos",
+                "hologram": "Holoqram",
+                "orbital": "Orbitlər",
+                "synthwave": "Sintveyv",
+                "cyberpunk": "Kiberpank",
+                "custom-image": "Fərdi şəkil"
             }
         },
         "settingsNavbarGlobalSubtitle": "Parametrlər bütün instansiyalara təsir edir",
         "settingsNavbarInstanceSubtitle": "Parametrlər yalnız \"{instanceID}\" instansiyasına təsir edir",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3 qiymətləri təxminidir. Etibarlı təhlil üçün Stockfish istifadə edin.",
-            "winningMessages": ["Bu lap asan oldu", "Qaqa, arada uduz da", "Vallah, sözüm yoxdu.", "Sən Maqnussan?", "Qaqa, bir az sakit.", "Hamısı mənim sayəmdə… yəni, sənin.", "Bir az su iç", "YEEESSSS!!!!!"],
-            "losingMessages": ["Batdıq, yoxsa necə?", "Iıı...", "Daha yaxşısını bacararsan.", "Hadi, növbəti oyun.", "Nəəəəəəə??", "Yaxşı oynayırdın axı", "Eybi yox", "Maqnus da səhv edir"],
+            "winningMessages": [
+                "Bu lap asan oldu",
+                "Qaqa, arada uduz da",
+                "Vallah, sözüm yoxdu.",
+                "Sən Maqnussan?",
+                "Qaqa, bir az sakit.",
+                "Hamısı mənim sayəmdə… yəni, sənin.",
+                "Bir az su iç",
+                "YEEESSSS!!!!!"
+            ],
+            "losingMessages": [
+                "Batdıq, yoxsa necə?",
+                "Iıı...",
+                "Daha yaxşısını bacararsan.",
+                "Hadi, növbəti oyun.",
+                "Nəəəəəəə??",
+                "Yaxşı oynayırdın axı",
+                "Eybi yox",
+                "Maqnus da səhv edir"
+            ],
             "drawMessage": "Heç-heçə, yaxşı oyun idi",
-            "bookSummary": "kitab gedişi idi", "bookSpeech": "Kitab gedişi",
-            "summaryLabels": ["neytral idi", "qeyri-dəqiq idi", "səhv idi", "kobud səhv idi", "fəlakətli idi", "yaxşı idi", "əla idi", "ən yaxşı idi", "zəif idi"],
-            "speechLabels": ["Neytral", "Qeyri-dəqiqlik", "Səhv", "Kobud səhv", "Fəlakətli", "Yaxşı", "Əla", "Ən yaxşı", "Zəif"], "forcedSpeech": "Məcburi",
-            "forcedSummary": "məcburi idi", "beatsEngine": "mühərrikdən yaxşı idi", "learningWaiting": "Rəyi görmək üçün gediş edin",
-            "learningUnavailable": "{move}: qiymətləndirmələr gözlənilir", "recorded": "Qeydə alınmış qiymətləndirmələrin axtarış dərinlikləri fərqli ola bilər.",
-            "eloEstimate": "Təxmini Elo", "accuracy": "Dəqiqlik",
-            "yours": "Sizin", "opponent": "Rəqib", "played": "Oynanılan",
-            "labels": ["Neytral", "Qeyri-dəqiqlik", "Səhv", "Kobud səhv", "Fəlakətli", "Yaxşı gediş", "Əla", "Ən yaxşı gediş", "Zəif gediş"],
-            "forced": "Məcburi gediş", "provisional": "ilkin", "eval": "Qiymət", "best": "Ən yaxşı", "loss": "Qiymət itkisi",
-            "depth": "Dərinlik", "engine": "Mühərrik", "bestLine": "Ən yaxşı davam", "playedLine": "Oynanmış davam", "critical": "Kritik gediş.",
-            "waiting": "Qeydə alınmış gediş gözlənilir.", "mismatch": "Gediş tarixçəsi uyğun deyil və ya variant dəstəklənmir.",
-            "analyzing": "{move} təhlil edilir…", "unavailable": "Qiymətləndirmə mövcud deyil."
+            "bookSummary": "kitab gedişi idi",
+            "bookSpeech": "Kitab gedişi",
+            "summaryLabels": [
+                "neytral idi",
+                "qeyri-dəqiq idi",
+                "səhv idi",
+                "kobud səhv idi",
+                "fəlakətli idi",
+                "yaxşı idi",
+                "əla idi",
+                "ən yaxşı idi",
+                "zəif idi"
+            ],
+            "speechLabels": [
+                "Neytral",
+                "Qeyri-dəqiqlik",
+                "Səhv",
+                "Kobud səhv",
+                "Fəlakətli",
+                "Yaxşı",
+                "Əla",
+                "Ən yaxşı",
+                "Zəif"
+            ],
+            "forcedSpeech": "Məcburi",
+            "forcedSummary": "məcburi idi",
+            "beatsEngine": "mühərrikdən yaxşı idi",
+            "learningWaiting": "Rəyi görmək üçün gediş edin",
+            "learningUnavailable": "{move}: qiymətləndirmələr gözlənilir",
+            "recorded": "Qeydə alınmış qiymətləndirmələrin axtarış dərinlikləri fərqli ola bilər.",
+            "eloEstimate": "Təxmini Elo",
+            "accuracy": "Dəqiqlik",
+            "yours": "Sizin",
+            "opponent": "Rəqib",
+            "played": "Oynanılan",
+            "labels": [
+                "Neytral",
+                "Qeyri-dəqiqlik",
+                "Səhv",
+                "Kobud səhv",
+                "Fəlakətli",
+                "Yaxşı gediş",
+                "Əla",
+                "Ən yaxşı gediş",
+                "Zəif gediş"
+            ],
+            "forced": "Məcburi gediş",
+            "provisional": "ilkin",
+            "eval": "Qiymət",
+            "best": "Ən yaxşı",
+            "loss": "Qiymət itkisi",
+            "depth": "Dərinlik",
+            "engine": "Mühərrik",
+            "bestLine": "Ən yaxşı davam",
+            "playedLine": "Oynanmış davam",
+            "critical": "Kritik gediş.",
+            "waiting": "Qeydə alınmış gediş gözlənilir.",
+            "mismatch": "Gediş tarixçəsi uyğun deyil və ya variant dəstəklənmir.",
+            "analyzing": "{move} təhlil edilir…",
+            "unavailable": "Qiymətləndirmə mövcud deyil."
         },
         "moveSpeech": {
-            "hintPiece": "{square} xanasındakı fiqurla oynayın", "hintDestination": "{square} xanasına oynayın", "hintsFiltered": "Təkliflər süzgəcdən keçirilib",
+            "hintPiece": "{square} xanasındakı fiqurla oynayın",
+            "hintDestination": "{square} xanasına oynayın",
+            "hintsFiltered": "Təkliflər süzgəcdən keçirilib",
             "opponent": "Rəqib: {move}",
-            "advantage": ["Açıq fərqlə uduzursunuz", "Uduzursunuz", "Bir az geridəsiniz", "Mövqe bərabərdir", "Bir az öndəsiniz", "Udursunuz", "Açıq fərqlə udursunuz"],
-            "lang": "az-AZ", "pieces": { "K": "Şah", "Q": "Vəzir", "R": "Top", "B": "Fil", "N": "At" },
-            "move": "{piece}, hədəf xana: {square}", "capture": "{piece}, {square} xanasında alır", "origin": "{piece}, başlanğıc xana: {square}",
-            "promotion": "çevrilmə: {piece}", "castleKingside": "Qısa qalaqurma", "castleQueenside": "Uzun qalaqurma",
-            "check": "şah", "checkmate": "mat"
+            "advantage": [
+                "Açıq fərqlə uduzursunuz",
+                "Uduzursunuz",
+                "Bir az geridəsiniz",
+                "Mövqe bərabərdir",
+                "Bir az öndəsiniz",
+                "Udursunuz",
+                "Açıq fərqlə udursunuz"
+            ],
+            "lang": "az-AZ",
+            "pieces": {
+                "K": "Şah",
+                "Q": "Vəzir",
+                "R": "Top",
+                "B": "Fil",
+                "N": "At"
+            },
+            "move": "{piece}, hədəf xana: {square}",
+            "capture": "{piece}, {square} xanasında alır",
+            "origin": "{piece}, başlanğıc xana: {square}",
+            "promotion": "çevrilmə: {piece}",
+            "castleKingside": "Qısa qalaqurma",
+            "castleQueenside": "Uzun qalaqurma",
+            "check": "şah",
+            "checkmate": "mat"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Rəqibin gediş vaxtı (ms)",
@@ -709,8 +1323,66 @@
             "addValuePointHint": "Seçilmiş xəttə nöqtə əlavə et",
             "textStepHint": "Mətn hər nöqtədə dəyişir. Saxlanmış seçim seçin və ya xüsusi mətn daxil edib Mətni istifadə et düyməsini basın; etiketlər interpolasiya edilmir.",
             "invalidEngineText": "Bu mühərrik seçimi bucaq mötərizələri və ya idarəetmə simvolları ehtiva edə bilməz və rezerv edilmiş \"value\" sözü ola bilməz.",
-            "title": "Dinamik parametrlər", "subtitle": "Parametrləri oyuna uyğunlaşdırın", "addLine": "＋ Xətt", "removeLine": "Xətti sil", "addPoint": "＋ Nöqtə", "deletePoint": "Nöqtəni sil", "curve": "Əyri", "selectLine": "Xətt seçin", "step": "Pilləli", "linear": "Xətti", "smooth": "Hamar", "pieceCount": "Fiqur sayı", "moveNumber": "Gediş nömrəsi", "evaluation": "Qiymətləndirmə (üstünlüyünüz, cp)", "close": "Redaktoru bağla", "variable": "Qrafik dəyişəni", "chooseSetting": "Redaktə ediləcək parametr", "zoomIn": "Yaxınlaşdır", "zoomOut": "Uzaqlaşdır", "fit": "Qrafiki sığdır", "coordinates": "Nöqtə koordinatları", "pointX": "Nöqtənin X qiyməti", "pointY": "Nöqtənin Y qiyməti",
-            "evaluationHint": "Mənfi geridə, sıfır bərabər, müsbət öndə deməkdir. Son tamamlanmış əsas qiymətləndirmə.", "fitHint": "Xətt ətrafında boşluq saxlayaraq hər iki oxu sığdır", "graphHint": "Nöqtələri və boş sahəni sürüşdürün. Miqyası dəyişmək üçün sıxın və ya diyirləyin. Oxlar nöqtəni, Shift on addım hərəkət etdirir. Delete silir.", "exitFullscreen": "Tam ekrandan çıx", "fullscreen": "Tam ekran qrafik", "instance": "Nüsxə", "equal": "Bərabər (0 cp)", "visibility": "Əyrini göstər və tətbiq et və ya gizlət və söndür", "enableLine": "{profile} profilindən {setting} parametrini aktivləşdir və göstər", "selectedLine": "Seçilib: {setting}, {profile}", "chooseLine": "{setting}, {profile} seç", "currentValue": "{setting} cari qiyməti", "otherVariable": "{variable} üçün xətt yoxdur. Mövcud əyrilər istifadə edir: ", "noLines": "Xətt yoxdur. Parametri seçin, sonra ＋ Xətt.", "existingCurve": "Hər parametr və profil üçün bir əyri münaqişələrin qarşısını alır. Dəyişən: {variable}. Dəyişmək üçün əyrini redaktə edin və ya silin.", "addForProfile": "{profile} üçün {setting} əlavə et", "enableFirst": "Əvvəlcə izahatda xətti aktivləşdirin", "addPointHint": "Tam ədədli nöqtə əlavə et", "stepLocked": "Bu parametr üçün pilləli əyri məcburidir.", "editing": "{profile} profilində {setting} redaktə olunur.", "removeFromProfile": "{profile} profilindən {setting} sil", "point": "Nöqtə {number}", "selectPoint": "Koordinatları redaktə etmək üçün nöqtə seçin.", "profileLines": "{setting} profil xətləri", "saveError": "Qrafik saxlanmadı. Userscript bağlantısını yoxlayın.", "variableLink": "{variable} əyrilərini aç", "removeConfirm": "\"{profile}\" profilindən {setting} xətti silinsin?\n\nBütün nöqtələr silinir və saxlanmış standart qiymət bərpa olunur.", "none": "Yoxdur", "savedDefault": "Saxlanmış standart", "unavailable": "{value} (mövcud deyil)", "override": "Dinamik əvəzetmə aktivdir: {value} ({variable}: {position}).", "waiting": "Əyri aktivdir · {variable} gözlənilir.", "defaultActive": "Əyri aktivdir · saxlanmış standart istifadə olunur.", "disabled": "Dinamik əyri söndürülüb.", "noCurve": "Aktiv dinamik əyri yoxdur.", "description": "Saxlanmış qiymət: {value}. Sahə əyri olmadan istifadə edilən redaktə edilə bilən qiyməti saxlayır. Əyrini redaktə etmək üçün dinamik parametrləri açın.", "openSetting": "{setting} üçün dinamik parametrləri aç"
+            "title": "Dinamik parametrlər",
+            "subtitle": "Parametrləri oyuna uyğunlaşdırın",
+            "addLine": "＋ Xətt",
+            "removeLine": "Xətti sil",
+            "addPoint": "＋ Nöqtə",
+            "deletePoint": "Nöqtəni sil",
+            "curve": "Əyri",
+            "selectLine": "Xətt seçin",
+            "step": "Pilləli",
+            "linear": "Xətti",
+            "smooth": "Hamar",
+            "pieceCount": "Fiqur sayı",
+            "moveNumber": "Gediş nömrəsi",
+            "evaluation": "Qiymətləndirmə (üstünlüyünüz, cp)",
+            "close": "Redaktoru bağla",
+            "variable": "Qrafik dəyişəni",
+            "chooseSetting": "Redaktə ediləcək parametr",
+            "zoomIn": "Yaxınlaşdır",
+            "zoomOut": "Uzaqlaşdır",
+            "fit": "Qrafiki sığdır",
+            "coordinates": "Nöqtə koordinatları",
+            "pointX": "Nöqtənin X qiyməti",
+            "pointY": "Nöqtənin Y qiyməti",
+            "evaluationHint": "Mənfi geridə, sıfır bərabər, müsbət öndə deməkdir. Son tamamlanmış əsas qiymətləndirmə.",
+            "fitHint": "Xətt ətrafında boşluq saxlayaraq hər iki oxu sığdır",
+            "graphHint": "Nöqtələri və boş sahəni sürüşdürün. Miqyası dəyişmək üçün sıxın və ya diyirləyin. Oxlar nöqtəni, Shift on addım hərəkət etdirir. Delete silir.",
+            "exitFullscreen": "Tam ekrandan çıx",
+            "fullscreen": "Tam ekran qrafik",
+            "instance": "Nüsxə",
+            "equal": "Bərabər (0 cp)",
+            "visibility": "Əyrini göstər və tətbiq et və ya gizlət və söndür",
+            "enableLine": "{profile} profilindən {setting} parametrini aktivləşdir və göstər",
+            "selectedLine": "Seçilib: {setting}, {profile}",
+            "chooseLine": "{setting}, {profile} seç",
+            "currentValue": "{setting} cari qiyməti",
+            "otherVariable": "{variable} üçün xətt yoxdur. Mövcud əyrilər istifadə edir: ",
+            "noLines": "Xətt yoxdur. Parametri seçin, sonra ＋ Xətt.",
+            "existingCurve": "Hər parametr və profil üçün bir əyri münaqişələrin qarşısını alır. Dəyişən: {variable}. Dəyişmək üçün əyrini redaktə edin və ya silin.",
+            "addForProfile": "{profile} üçün {setting} əlavə et",
+            "enableFirst": "Əvvəlcə izahatda xətti aktivləşdirin",
+            "addPointHint": "Tam ədədli nöqtə əlavə et",
+            "stepLocked": "Bu parametr üçün pilləli əyri məcburidir.",
+            "editing": "{profile} profilində {setting} redaktə olunur.",
+            "removeFromProfile": "{profile} profilindən {setting} sil",
+            "point": "Nöqtə {number}",
+            "selectPoint": "Koordinatları redaktə etmək üçün nöqtə seçin.",
+            "profileLines": "{setting} profil xətləri",
+            "saveError": "Qrafik saxlanmadı. Userscript bağlantısını yoxlayın.",
+            "variableLink": "{variable} əyrilərini aç",
+            "removeConfirm": "\"{profile}\" profilindən {setting} xətti silinsin?\n\nBütün nöqtələr silinir və saxlanmış standart qiymət bərpa olunur.",
+            "none": "Yoxdur",
+            "savedDefault": "Saxlanmış standart",
+            "unavailable": "{value} (mövcud deyil)",
+            "override": "Dinamik əvəzetmə aktivdir: {value} ({variable}: {position}).",
+            "waiting": "Əyri aktivdir · {variable} gözlənilir.",
+            "defaultActive": "Əyri aktivdir · saxlanmış standart istifadə olunur.",
+            "disabled": "Dinamik əyri söndürülüb.",
+            "noCurve": "Aktiv dinamik əyri yoxdur.",
+            "description": "Saxlanmış qiymət: {value}. Sahə əyri olmadan istifadə edilən redaktə edilə bilən qiyməti saxlayır. Əyrini redaktə etmək üçün dinamik parametrləri açın.",
+            "openSetting": "{setting} üçün dinamik parametrləri aç"
         },
         "activityLog": {
             "showMilliseconds": "Yalnız saniyə və millisaniyələri göstər",
@@ -721,10 +1393,36 @@
             "copyFailed": "Kopyalama alınmadı: {error}",
             "enableLogging": "Fəaliyyət qeydi sönülüdür - aktivləşdirmək üçün klikləyin",
             "disableLogging": "Fəaliyyət qeydi aktivdir - söndürmək üçün klikləyin",
-            "profile": "Profil", "engine": "Mühərrik", "site": "Sayt", "externalEngine": "Xarici mühərrik",
-            "search": "Axtar", "searchPlaceholder": "Jurnalda axtar…", "discordMessagePlaceholder": "Discord mesajınızı bura yazın…",
-            "title": "Fəaliyyət jurnalı", "subtitle": "Mühərrik mesajları, dinamik dəyişikliklər, xəbərdarlıqlar və xətalar", "show": "Göstər", "clear": "Jurnalı təmizlə", "filter": "Növə görə süzgəc", "all": "Bütün fəaliyyət", "close": "Jurnalı bağla", "instance": "Nüsxə", "empty": "Hələ qeyd yoxdur.", "status": "{shown} göstərilir · cəmi {total}",
-            "types": { "engine-input": "Mühərrik girişi", "engine-output": "Mühərrik çıxışı", "dynamic-change": "Dinamik dəyişikliklər", "setting-change": "Parametr dəyişiklikləri", "engine": "Mühərrik həyat dövrü", "instance": "Nüsxə həyat dövrü", "game": "Oyun hadisələri", "site": "Sayt mesajları", "warning": "Xəbərdarlıqlar", "error": "Xətalar", "app": "Tətbiq hadisələri" }
+            "profile": "Profil",
+            "engine": "Mühərrik",
+            "site": "Sayt",
+            "externalEngine": "Xarici mühərrik",
+            "search": "Axtar",
+            "searchPlaceholder": "Jurnalda axtar…",
+            "discordMessagePlaceholder": "Discord mesajınızı bura yazın…",
+            "title": "Fəaliyyət jurnalı",
+            "subtitle": "Mühərrik mesajları, dinamik dəyişikliklər, xəbərdarlıqlar və xətalar",
+            "show": "Göstər",
+            "clear": "Jurnalı təmizlə",
+            "filter": "Növə görə süzgəc",
+            "all": "Bütün fəaliyyət",
+            "close": "Jurnalı bağla",
+            "instance": "Nüsxə",
+            "empty": "Hələ qeyd yoxdur.",
+            "status": "{shown} göstərilir · cəmi {total}",
+            "types": {
+                "engine-input": "Mühərrik girişi",
+                "engine-output": "Mühərrik çıxışı",
+                "dynamic-change": "Dinamik dəyişikliklər",
+                "setting-change": "Parametr dəyişiklikləri",
+                "engine": "Mühərrik həyat dövrü",
+                "instance": "Nüsxə həyat dövrü",
+                "game": "Oyun hadisələri",
+                "site": "Sayt mesajları",
+                "warning": "Xəbərdarlıqlar",
+                "error": "Xətalar",
+                "app": "Tətbiq hadisələri"
+            }
         },
         "profileRemovalWarning": "Bu profili silmək istədiyinizə əminsinizmi?\n\nBu əməliyyat geri qaytarıla bilməz.",
         "settingsResetWarning": "Parametrləri sıfırlamaq istədiyinizə əminsinizmi?\n\nTƏHLÜKƏ: Bu əməliyyat geri qaytarıla bilməz və bütün konfiqurasiyanızı sıfırlayacaq!",
@@ -780,5 +1478,7 @@
         "websocketError": "WebSocket xətası:",
         "engineTextFileHint": "Fayl yolunu deyil, məzmununu yapışdırın. Standart dəyərlər üçün boş saxlayın. Dəyişikliklər mühərriki yenidən başladır."
     },
-    "contributors": ["Süni İntellekt"]
+    "contributors": [
+        "Süni İntellekt"
+    ]
 }

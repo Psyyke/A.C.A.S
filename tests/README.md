@@ -228,116 +228,31 @@ checks that only fresh installs see the welcome tip after accepting the terms.
 It covers dismissal, reloads, the shared setting highlighter, all supported
 translations, language changes and narrow or short mobile screens.
 
-## Pena local AI and chess GUI
+## Pena AI and chess coaching
 
-`node --test tests\pena-translations.test.mjs` checks every supported language
-for missing Pena strings and mismatched placeholders. It also switches through
-all languages in the live settings, including voice controls, progress text and
-automatic-comment dropdown sizing against the longest translated option.
+The shipped Pena runtime lives in [pena-v2](../app/assets/engines/pena-v2/) and runs across
+three tiers: 0 MB Instant deterministic coaching, Browser WebGPU (`Qwen3-4B-Instruct-2507` + `LoRA-v5`
+on desktop, `Qwen3-1.7B` on mobile), and the native local server (`Qwen3-4B-Instruct-2507` / `Qwen3-8B`
++ `LoRA-v5`, see [the local server README](../appServer/README.md)).
 
-The complete shipped runtime is [pena-v2](../app/assets/engines/pena-v2/).
-All app regression scripts and fixtures are in its
-[tests directory](../app/assets/engines/pena-v2/tests/), excluded from release
-packages and denied by Apache. Run from the repository root:
+Core test suites (run from the repository root):
 
 ```powershell
-node --test app\assets\engines\pena-v2\tests\*.test.mjs
+node --test app\assets\engines\pena-v2\tests\v3-neuro-symbolic.test.mjs
+node --test app\assets\engines\pena-v2\tests\live-board-teaching-2.test.mjs
+node --test app\assets\engines\pena-v2\tests\human-voice-composer.test.mjs
+node --test app\assets\engines\pena-v2\tests\copy-editor-gate.test.mjs
+node --test app\assets\engines\pena-v2\tests\zonos-pacing.test.mjs
+node --test app\assets\engines\pena-v2\tests\pena-lite-and-voice.test.mjs
+node --test app\assets\engines\pena-v2\tests\runtime-layout.test.mjs
 ```
 
-These tests cover the real GUI/worker path with mocked inference, PCF/BinProp
-facts, input/history binding, citations, speech/microphone lifecycle and visuals.
-The Pena tests also cover per-reply check counters, compact empty turns, screened
-early speech, actual-player pattern attribution and cross-game reminder cooldowns.
-Generic term definitions use demonstration boards rather than unrelated live
-pieces; contextual "a piece" references retain question, move and relation grounding.
-Pattern tests also check actual retained reminder text, not just prompt injection.
-`node --test app\assets\engines\pena-v2\tests\voice-study.test.mjs` checks the
-ordered whole-game study, provenance-safe resume, repetition and matched-ID
-independent accuracy gates. Model studies are separate from these mocked tests;
-the optional two-candidate experiment is explicitly not production qualification.
-See the [natural voice plan](../app/assets/engines/pena-v2/NATURAL_VOICE_PLAN.md).
-The native-only checks are `local-ai.test.mjs` and `local-worker.test.mjs`.
-They cover WebSocket streaming, cancellation, connection failures, mobile
-classification, model-specific chat templates and small context windows.
-Pena's worker never loads an LLM in the browser. Native model setup is described
-in [the local server README](../appServer/README.md).
-The layout regression checks that runtime entry points resolve without the old
-Pena folder or Desktop tooling. Normal app operation requires neither Desktop
-nor development dependencies. Keep the required browser bundles and notices
-under the runtime's distribution directory.
+Additional integration checks:
+* `node --test tests\pena-translations.test.mjs`: checks all 42 locales for missing Pena keys and placeholder parity.
+* `node --test tests\server-native-ai.test.mjs`: tests native `llama-server` hosting and WebSocket AI protocol.
+* `node --test tests\board-observer.test.mjs` and `tests\screen-overlay-integration.test.mjs`: tests live board visuals and Ghost overlay sync.
 
-`node --test --test-name-pattern="Pena external|markings from an older" tests\board-observer.test.mjs`
-checks external cue toggles, stale turns, ordered clears, expiry and hint isolation.
-`node --test tests\screen-overlay-integration.test.mjs`
-also sends real Pena guard cues through the Ghost Script drawer and the local
-server's drawing validator, including stale-position clearing.
-
-For a saved response corpus, run
-`node app\assets\engines\pena-v2\tests\pena-visual-coverage.mjs <outputs.jsonl>`.
-Each row needs `fen`, `playerColor` and `text`. Supply `beforeFen` for observed
-move recaps, `antecedent` for the preceding reply and `citations` for independently
-grounded lines. `question` supplies the latest player question's referents.
-`--assert-moves` checks exact arrows for resolved moves.
-Independent `expected` phrase targets enable `--assert-targets`, while
-`--samples=target` shows wrong or missing targets without stopping the audit.
-Concept span overlap is diagnostic only. It does not certify the right side,
-board frame or arrows, and unsupported references stay in the report.
-`--evidence` replays the saved engine and threat lines as runtime evidence.
-This shares evidence with cited-line expectations, so it is not a fully
-independent semantic oracle. First and later targets are reported separately.
-`--cited` goes one step further and hands each sentence the evidence tags the
-model actually wrote next to it, just like the live chat does. Move targets come
-from those same tags, so read cited move numbers next to the plain and
-`--evidence` runs rather than on their own.
-`--min-target-coverage=95` fails below 95% of annotated targets. Always inspect
-wrong-board and wrong-arrow misses rather than relying on arrow-only coverage.
-
-`pena-concept-targets.mjs <input.jsonl> <output.jsonl>` adds conservative concept
-targets from frozen cited facts without consulting the teaching resolver.
-It skips hypothetical and post-move descriptions. Sentence-wide citations can
-still refer to a different subject, so this provisional oracle does not certify
-concept precision or general 95% correctness. Expected concept targets can
-include `targetSquares` and `positionFen`.
-
-`node --test tests\screen-overlay-userscript.test.mjs tests\screen-overlay-integration.test.mjs`
-checks quiet drawer errors, malformed geometry, detached text and cleanup in
-Chromium, alongside Ghost transport validation. Future and definition-demo
-boards remain GUI previews rather than shapes on an unchanged external board.
-The local UniversalBoardDrawer 1.3.8 must be published separately before the
-userscript's `acasv=3` library reference can fetch these fixes.
-
-Training, export/build tooling, original reference models, old Queen regressions
-and research now live in `C:\Users\USER\Desktop\Pena-chat`, not in the app.
-From that workspace, `node tools\pena-v2\build.mjs` rebuilds shipped dependencies;
-its tests also cover export and speech-build helpers. Real-model microphone
-checks remain explicitly opt-in there. The guide knowledge builder is
-`tools\pena-v2\knowledge.mjs` in that workspace.
-See the [runtime guide](../app/assets/engines/pena-v2/README.txt) for the current
-contract and deployment boundary. Historical source-hash certificates are not
-silently accepted after relocation; original data and checkpoints stay frozen.
-
-`pena-vram-bench.cjs` manually measures Inkling and ZONOS3 VRAM and speed together.
-For example, in PowerShell:
-
-```powershell
-@'
-process.argv[2] = JSON.stringify({ name: '8gb', mode: 'both', vramMode: '8', ctx: 8192,
-    promptTokens: 7800, targetMiB: 8192, marginMiB: 512 });
-require('.\\tests\\pena-vram-bench.cjs');
-'@ | node
-```
-
-`vramMode` uses the production server's flags (`fast`, `12`, `10`, `8` or `6`).
-Workloads are `inkling`, `zonos` and `both`. Prompts are tokenized and capped to
-leave room for the answer. `targetMiB` checks the whole-card `memory.used` peak,
-including the existing desktop load, with a `marginMiB` allowance for driver
-reservations and workload variance; errors or a failed budget exit nonzero.
-NVIDIA reports reserved driver memory separately, so this allowance is not all
-free memory. Extra llama-server flags go in `args`, and `"ngl":null` leaves out
-`--n-gpu-layers`. It needs an NVIDIA GPU, Chrome, Playwright and Pena's downloaded
-runtime and model. Results land in `temp\pena-vram-bench\`. A run on a larger GPU
-checks the allocation budget, not actual behavior on a smaller card or another
-GPU vendor. See `appServer\PENA-12GB-PLAN.md` for measurements and limits.
+See [app/assets/engines/pena-v2/README.txt](../app/assets/engines/pena-v2/README.txt) for architecture and engineering notes.
 
 ## Lc0 worker cleanup
 

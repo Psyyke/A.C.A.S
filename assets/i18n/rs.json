@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Filtriraj prikazane figure",
         "[data-translation-hint-own-pieces]": "Sopstvene figure",
         "[data-translation-hint-enemy-pieces]": "Protivničke figure",
-        "[data-translation-hint-full]": "Ceo potez", "[data-translation-hint-piece]": "Samo figura", "[data-translation-hint-destination]": "Samo odredišno polje",
+        "[data-translation-hint-full]": "Ceo potez",
+        "[data-translation-hint-piece]": "Samo figura",
+        "[data-translation-hint-destination]": "Samo odredišno polje",
         "[data-translation-warning-moves]": "Упозоравајући потези",
         "[data-translation-warning-moves-hint]": "Изаберите који лоши потези се означавају",
         "[data-translation-hint-filter]": "Filtriraj predloge prema figuri koja se pomera",
@@ -64,7 +66,8 @@
         "#tos-title": "Dobrodošao, prijatelju!",
         ".tos-description": "Drago nam je što si tu! Korisnička skripta je instalirana i A.C.A.S je spreman.\n\nRazgledaj i isprobaj funkcije bez žurbe. Bilo da ti treba pomoć oko šaha ili samo malo zabave, hajde da počnemo!",
         "#tos-continue-button": "Pokreni A.C.A.S",
-        "#tos-agreement-label": "Saglasan/na sam sa [[terms|Uslovima korišćenja]] i [[privacy|Politikom privatnosti]].", ".tos-link": "Pročitao sam i slažem se sa Uslovima korišćenja.",
+        "#tos-agreement-label": "Saglasan/na sam sa [[terms|Uslovima korišćenja]] i [[privacy|Politikom privatnosti]].",
+        ".tos-link": "Pročitao sam i slažem se sa Uslovima korišćenja.",
         ".tos-footer-small": "Korišćenjem A.C.A.S potvrđuješ da si pročitao, razumeo i slažeš se da poštuješ TOS.",
         "#thanks-for-using-footer-text": "Hvala što koristiš A.C.A.S, ručno izrađen projekat jednog programera.",
         ".no-updates-disclaimer-text": "Ne traži ažuriranja za ovo",
@@ -115,7 +118,8 @@
         "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "Sopstvene figure",
         "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "Neprijateljske figure",
         "*[data-translation-pieces-text]": "Figure",
-        "*[data-translation-move-display-settings]": "Podešavanja predloga poteza",        "*[data-translation-begging-title]": "Zahvaljujem!",
+        "*[data-translation-move-display-settings]": "Podešavanja predloga poteza",
+        "*[data-translation-begging-title]": "Zahvaljujem!",
         "*[data-translation-begging-subtitle]": "Izgleda da ti se sviđa A.C.A.S :)",
         "*[data-translation-begging-text]": "Razvoj A.C.A.S-a zahteva puno vremena! Nadamo se da je ovaj rad bio vredan za tebe i da si uživao u korišćenju!",
         "*[data-translation-begging-text-2]": "Koristio si A.C.A.S tokom",
@@ -124,8 +128,10 @@
         "*[data-translation-external-engine-2]": "Instaliraj A.C.A.S server",
         "*[data-translation-external-engine-3]": "da koristiš eksterne motore",
         "*[data-translation-stat-ec]": "Izračunavanja motora",
+        "*[data-translation-stat-up]": "Jedinstvene pozicije",
         "*[data-translation-stat-ci]": "Kreirane instance",
-        "*[data-translation-stat-am]": "Aktivne minute",        ".stable-engine-tag": "Stabilan",
+        "*[data-translation-stat-am]": "Aktivne minute",
+        ".stable-engine-tag": "Stabilan",
         ".variants-engine-tag": "Varijante",
         ".realistic-engine-tag": "Realističan",
         ".unstable-engine-tag": "Nestabilan",
@@ -155,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Изаберите шта овај профил обједињује"
     },
     "configTranslations": {
-        "showFutureMoves": ["Будући потези","Потези које мотор очекује"],
-        "futureMoveCount": ["Број будућих потеза"],
-        "futureMovesOnHover": ["Само при прелазу мишем","Прикажи при прелазу мишем преко фигуре"],
-        "concealAssistanceActive": ["Сакриј помоћ", "Сакриј савете и паузирај говор без заустављања анализе"],
-        "mediaKeepAlive": ["Звук у позадини", "Покушава да одржи апликацију активном док је плутајући панел затворен"],
-        "ghostScreenCapture": ["Читај екран помоћу сервера", "Дозволи локалном серверу да пронађе и прочита таблу без дељења екрана у прегледачу"],
-        "advancedSearchMode": ["Режим претраге","Изаберите ограничење претраге"],
-        "advancedSearchMovetime": ["Време мотора по потезу (мс)","Време за сваки потез"],
-        "pipSharedBoard": ["Zajednička tabla", "Koristi jednu tablu sa drugim profilima"],
-        "pipEval": ["Прикажи процену", "Прикажи траку и вредност процене у свим режимима плутајућег панела"],
-        "feedbackMoveCounts": ["Број потеза у плутајућем панелу", "Прикажи број оцена потеза ван режима учења"],
-        "learningPvAnimation": ["Animiraj najbolji nastavak", "Animiraj najbolji nastavak u plutajućem panelu"],
-        "learningPvAnimationStopOnEnemyMove": ["Zaustavi posle protivnikovog poteza", "Zaustavi animaciju kada protivnik odigra potez"],
-        "learningMode": ["Režim učenja", "Pregledajte svoj poslednji potez pomoću motora ovog profila"],
-        "feedbackInPip": ["Povratne informacije u plutajućem panelu", "Prikaži sažete povratne informacije u plutajućem panelu"],
-        "feedbackEloEstimate": ["Procenjeni Elo i tačnost", "Prikaži približnu ocenu i tačnost"],
-        "feedbackEmojis": ["Emodžiji ocena", "Prikaži emodžije ocena pored svojih poteza"],
-        "renderSquareAsDots": ["Koristi tačke u sredini", "Prikaži boje polja kao male tačke u sredini umesto bojenja celog polja"],
-        "hintDetail": ["Detalji poteza", "Izaberi šta se otkriva"],
-        "suggestEnemyPawn": ["Pešak"], "suggestEnemyKnight": ["Skakač"], "suggestEnemyBishop": ["Lovac"], "suggestEnemyRook": ["Top"], "suggestEnemyQueen": ["Dama"], "suggestEnemyKing": ["Kralj"], "suggestEnemyOtherPieces": ["Druge figure"],
-        "suggestPawn": ["Pešak"], "suggestKnight": ["Skakač"], "suggestBishop": ["Lovac"], "suggestRook": ["Top"], "suggestQueen": ["Dama"], "suggestKing": ["Kralj"], "suggestOtherPieces": ["Druge figure"],
-        "pipSan": ["SAN notacija poteza", "Koristi SAN u plutajućem panelu i govoru"],
-        "ttsAnnounceEnemyMoves": ["Najavi poteze protivnika", "Čuj poslednji potez protivnika"],
-        "ttsAnnounceEvaluation": ["Najavi promene prednosti", "Čuj kada dobijaš ili gubiš prednost"],
-        "ttsTranslateAudio": ["Преведи звук", "Слушајте потезе на изабраном језику"],
-        "engineEnabled": ["Omogućeno", "Da li je motor omogućen?"],
-        "chessEngine": ["Šahovski motor", "Pročitaj više ovde"],
-        "chessVariant": ["Šahovska varijanta", "Pročitaj više ovde"],
-        "useChess960": ["Nasumični šah (Chess960)", "Neka motor koristi varijantu šaha Chess960"],
-        "engineElo": ["ELO motora", "Viši broj, jači motor"],
-        "webhookEnabled": ["Omogućeno", "Dozvoli ovom profilu da šalje webhook poruke"],
-        "webhookUrl": ["Discord Webhook URL", "Održavajte ovu URL adresu privatnom"],
-        "webhookMessageTemplate": ["Šablon poruke", "Koristite {variables} za umetanje podataka o šahu"],
-        "webhookIncludeBoard": ["Uključi sliku table", "Priložite sliku trenutne šahovske table"],
-        "webhookIncludeRawUci": ["Sirovi engine UCI", "Pošaljite sirove UCI linije motora"],
-        "moveSuggestionAmount": ["Predlozi poteza", "Koliko strelica će se prikazati"],
-        "maxMovetime": ["Maksimalno vreme poteza (ms)", "1000ms = 1 sekunda"],
-        "arrowOpacity": ["Prozirnost strelice poteza (1 - 100%)", "Promeni prozirnost strelica poteza"],
-        "autoMove": ["Automatski potez", "Za Chess.com. Koristi samo protiv botova"],
-        "autoMoveAfterUser": ["Posle korisnika", "Pokreni automatski potez posle poteza korisnika"],
-        "autoMoveLegit": ["Ljudski stil igre", "Pokušava da automatski potezi liče na igru čoveka"],
-        "autoMoveRandom": ["Nasumični način", "Igraj druge poteze osim najboljeg"],
-        "displayMovesOnExternalSite": ["Potezi na spoljnim sajtovima", "Prikaži strelice poteza na stranici šahovske table (npr. na chess.com)"],
-        "engineNodes": ["Pretraživački čvorovi", "Više čvorova znači više razmišljanja od strane motora o potezu"],
-        "lc0Weight": ["Lc0 težine", "Pročitaj više ovde"],
-        "legitModeType": ["Stil igre", "Izaberi tip igrača koji automatski potezi oponašaju"],
-        "openingBookName": ["Knjiga otvaranja", "Učitaj knjigu otvaranja Polyglot (.bin) ili (.epd)"],
-        "bookMoveOpacity": ["Prozirnost poteza knjige (1 - 100%)", "Promeni prozirnost strelica knjige otvaranja"],
-        "bookMoveColorHex": ["Boja poteza knjige", "Boja strelica knjige otvaranja"],
-        "alwaysMyTurn": ["Uvek je moj potez", "Forsiraj da je uvek tvoj potez"],
-        "moveDisplayDelay": ["Kašnjenje prikaza poteza (ms)", "Prikaži strelice poteza nakon ovog vremena"],
-        "onlyCalculateOwnTurn": ["Samo sopstveni potez", "Dobijaj predloge poteza samo u svom potezu"],
-        "onlyShowTopMoves": ["Prikaži samo najbolje poteze", "Prikaži samo najbolji potez koji je motor pronašao"],
-        "moveAsFilledSquares": ["Koristi obojene kvadrate", "Promeni strelice poteza u obojene kvadrate"],
-        "opponentArrowColorHex": ["Boja strelice poteza protivnika", "Boja strelice poteza protivnika"],
-        "primaryArrowColorHex": ["Boja primarne strelice poteza", "Boja najboljeg poteza"],
-        "reverseSide": ["Obrnuta strana", "Izračunava najbolje poteze protivnika"],
-        "mistakeArrowColorHex": ["Боја грешке", "Боја горег потеза"],
-        "blunderArrowColorHex": ["Боја грубе грешке", "Боја веома лошег потеза"],
-        "missArrowColorHex": ["Боја пропуштене прилике", "Боја потеза који пропушта мат"],
-        "onlyShowWarningMoves": ["Само упозоравајући потези", "Сакриј све остале потезе"],
-        "markMistakeMoves": ["Грешке", "Означи грешке"],
-        "markBlunderMoves": ["Грубе грешке", "Означи грубе грешке"],
-        "markMissMoves": ["Пропуштене прилике", "Означи пропуштене матове"],
-        "secondaryArrowColorHex": ["Boja sekundarne strelice poteza", "Boja drugih strelica poteza"],
-        "ttsVoiceEnabled": ["TTS glas", "Čuj najbolje poteze"],
-        "ttsVoiceSpeed": ["Brzina glasa TTS (1 - 100)", "Viši broj, brža brzina"],
-        "themeColorHex": ["Boja teme"],
-        "boardColorHex": ["Boja table"],
-
-        "boardColorHex2": ["Boja table 2"],
-        "chessFont": ["Šahovski font"],
-        "backgroundTextureClass": ["Tekstura pozadine"],
-        "enableAdvancedElo": ["Omogući", "Omogući napredna Elo podešavanja"],
-        "advancedElo": ["Elo (1320 - 3190)", "Motor pokušava da igra na ovom nivou"],
-        "advancedEloDepth": ["Dubina pretrage (1 - 500)", "Koliko duboko će motor računati"],
-        "advancedEloSkill": ["Nivo veštine (0 - 40)", "Postavlja nivo veštine motora"],
-        "advancedEloThreads": ["Niti (1 - 32)", "Postavlja koliko niti će višenitni motor koristiti"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Granica memorije heštablice"],
-        "advancedEloMaxError": ["Maksimalna greška (0 - 1000)", "(Nijedan motor ne izgleda da podržava ovo)"],
-        "advancedEloProbability": ["Verovatnoća (0 - 1000)", "(Nijedan motor ne izgleda da podržava ovo)"],
-        "renderOnExternalSite": ["Prikaži na spoljnom sajtu", "Prikaži na tabli šahovskog sajta (npr. na tabli chess.com)"],
-        "renderSquarePlayer": ["Kontrola sopstvenih figura", "Istakni kvadrate koje kontrolišu sopstvene figure zeleno"],
-        "renderSquareEnemy": ["Kontrola figura protivnika", "Istakni kvadrate koje kontrolišu figure protivnika crveno"],
-        "renderSquareContested": ["Sporni kvadrati", "Istakni sporne kvadrate narandžasto"],
-        "renderSquareSafe": ["Nekontrolisana polja", "Istakni cijanom polja koja ne kontrolišu figure nijedne strane"],
-        "renderPiecePlayerCapture": ["Ugrožene sopstvene figure", "Prikaži 💧 na figurama koje protivnik može da uzme"],
-        "renderPieceEnemyCapture": ["Pretnja zarobljavanjem figura protivnika", "Prikaži 🩸 na figurama koje bi trebalo da napadnete"],
-        "renderPieceLongRange": ["Dijagonalni vid","Prikaži dalekometne dijagonale"],
-        "renderPieceLongRangeStraight": ["Vid po linijama i redovima","Prikaži dalekometne linije i redove"],
-        "renderKnightVision": ["Vid skakača","Prikaži polja koja skakači vide"],
-        "renderVisionSide": ["Strana prikaza","Čije figure prikazati"],
-        "enableEveryPieceEvals": ["Prikaži doprinos svake figure", "Pogledaj koliko svaka figura doprinosi poziciji"],
-        "feedbackEngineDepth": ["Dubina pretrage", "Koliko duboko će motor povratnih informacija pretraživati"],
-        "enableEnemyFeedback": ["Oceni Protivnika", "Daj povratne informacije i o protivniku"],
-        "enableMoveRatings": ["Ocene Poteza", "Prikaži misli motora o potezima"],
-        "feedbackOnExternalSite": ["Povratne Informacije Na Spoljnom Sajtu", "Prikaži povratne informacije na tabli šahovskog sajta (npr. na tabli chess.com)"],
-        "pip": ["Plutajući panel", "Važno! Pomaže da se A.C.A.S ne zamrzne!"],
-        "pipBoard": ["Prikaži tablu", "Umesto samo teksta, prikaži celu tablu"],
-        "pipQuality": ["Kvalitet plutajućeg panela","Niža rezolucija može biti brža. Podrazumevano: 50%."],
-        "movesOnDemand": ["Potezi na Zahtev", "Izračunava poteze za figure sa kojima radite"],
-        "onlySuggestPieces": ["Predloži samo figure", "Pokaži koju figuru da pomeriš, bez predlaganja konkretnog poteza"],
-        "isUserscriptGhost": ["Prividni skript","Drži A.C.A.S crteže van šahovske stranice"],
-        "ghostScreenOverlay": ["Crtaj na ekranu","Koristi lokalni server za crtanje van šahovske stranice"],
-        "ghostScreenOffsetX": ["X: Pomeraj (px)",""],
-        "ghostScreenOffsetY": ["Y: Pomeraj (px)",""],
-        "useExternalChessEngine": ["Omogućeno", "Da li je omogućen spoljni šahovski motor"],
-        "instanceRestartTriggerCode": ["Dugme za ponovo pokretanje", "Ponovo pokreće sve instance, korisno ako se zaustave"],
-        "concealAssistanceTriggerCode": ["Dugme za skrivanje", "Prikaži/sakrij funkcije pomoći (npr. strelice poteza)" ],
-        "engineEnemyElo": ["ELO Neprijatelja", "Za ljudskiju igru motora"],
-        "concealAssistanceAutoDelayMs": ["Automatsko skrivanje (ms)", "Automatski sakri funkcije pomoći nakon ovog vremena"]
+        "showFutureMoves": [
+            "Будући потези",
+            "Потези које мотор очекује"
+        ],
+        "futureMoveCount": [
+            "Број будућих потеза"
+        ],
+        "futureMovesOnHover": [
+            "Само при прелазу мишем",
+            "Прикажи при прелазу мишем преко фигуре"
+        ],
+        "concealAssistanceActive": [
+            "Сакриј помоћ",
+            "Сакриј савете и паузирај говор без заустављања анализе"
+        ],
+        "mediaKeepAlive": [
+            "Звук у позадини",
+            "Покушава да одржи апликацију активном док је плутајући панел затворен"
+        ],
+        "ghostScreenCapture": [
+            "Читај екран помоћу сервера",
+            "Дозволи локалном серверу да пронађе и прочита таблу без дељења екрана у прегледачу"
+        ],
+        "advancedSearchMode": [
+            "Режим претраге",
+            "Изаберите ограничење претраге"
+        ],
+        "advancedSearchMovetime": [
+            "Време мотора по потезу (мс)",
+            "Време за сваки потез"
+        ],
+        "pipSharedBoard": [
+            "Zajednička tabla",
+            "Koristi jednu tablu sa drugim profilima"
+        ],
+        "pipEval": [
+            "Прикажи процену",
+            "Прикажи траку и вредност процене у свим режимима плутајућег панела"
+        ],
+        "feedbackMoveCounts": [
+            "Број потеза у плутајућем панелу",
+            "Прикажи број оцена потеза ван режима учења"
+        ],
+        "learningPvAnimation": [
+            "Animiraj najbolji nastavak",
+            "Animiraj najbolji nastavak u plutajućem panelu"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Zaustavi posle protivnikovog poteza",
+            "Zaustavi animaciju kada protivnik odigra potez"
+        ],
+        "learningMode": [
+            "Režim učenja",
+            "Pregledajte svoj poslednji potez pomoću motora ovog profila"
+        ],
+        "feedbackInPip": [
+            "Povratne informacije u plutajućem panelu",
+            "Prikaži sažete povratne informacije u plutajućem panelu"
+        ],
+        "feedbackEloEstimate": [
+            "Procenjeni Elo i tačnost",
+            "Prikaži približnu ocenu i tačnost"
+        ],
+        "feedbackEmojis": [
+            "Emodžiji ocena",
+            "Prikaži emodžije ocena pored svojih poteza"
+        ],
+        "renderSquareAsDots": [
+            "Koristi tačke u sredini",
+            "Prikaži boje polja kao male tačke u sredini umesto bojenja celog polja"
+        ],
+        "hintDetail": [
+            "Detalji poteza",
+            "Izaberi šta se otkriva"
+        ],
+        "suggestEnemyPawn": [
+            "Pešak"
+        ],
+        "suggestEnemyKnight": [
+            "Skakač"
+        ],
+        "suggestEnemyBishop": [
+            "Lovac"
+        ],
+        "suggestEnemyRook": [
+            "Top"
+        ],
+        "suggestEnemyQueen": [
+            "Dama"
+        ],
+        "suggestEnemyKing": [
+            "Kralj"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Druge figure"
+        ],
+        "suggestPawn": [
+            "Pešak"
+        ],
+        "suggestKnight": [
+            "Skakač"
+        ],
+        "suggestBishop": [
+            "Lovac"
+        ],
+        "suggestRook": [
+            "Top"
+        ],
+        "suggestQueen": [
+            "Dama"
+        ],
+        "suggestKing": [
+            "Kralj"
+        ],
+        "suggestOtherPieces": [
+            "Druge figure"
+        ],
+        "pipSan": [
+            "SAN notacija poteza",
+            "Koristi SAN u plutajućem panelu i govoru"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Najavi poteze protivnika",
+            "Čuj poslednji potez protivnika"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Najavi promene prednosti",
+            "Čuj kada dobijaš ili gubiš prednost"
+        ],
+        "ttsTranslateAudio": [
+            "Преведи звук",
+            "Слушајте потезе на изабраном језику"
+        ],
+        "engineEnabled": [
+            "Omogućeno",
+            "Da li je motor omogućen?"
+        ],
+        "chessEngine": [
+            "Šahovski motor",
+            "Pročitaj više ovde"
+        ],
+        "chessVariant": [
+            "Šahovska varijanta",
+            "Pročitaj više ovde"
+        ],
+        "useChess960": [
+            "Nasumični šah (Chess960)",
+            "Neka motor koristi varijantu šaha Chess960"
+        ],
+        "engineElo": [
+            "ELO motora",
+            "Viši broj, jači motor"
+        ],
+        "webhookEnabled": [
+            "Omogućeno",
+            "Dozvoli ovom profilu da šalje webhook poruke"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Održavajte ovu URL adresu privatnom"
+        ],
+        "webhookMessageTemplate": [
+            "Šablon poruke",
+            "Koristite {variables} za umetanje podataka o šahu"
+        ],
+        "webhookIncludeBoard": [
+            "Uključi sliku table",
+            "Priložite sliku trenutne šahovske table"
+        ],
+        "webhookIncludeRawUci": [
+            "Sirovi engine UCI",
+            "Pošaljite sirove UCI linije motora"
+        ],
+        "moveSuggestionAmount": [
+            "Predlozi poteza",
+            "Koliko strelica će se prikazati"
+        ],
+        "maxMovetime": [
+            "Maksimalno vreme poteza (ms)",
+            "1000ms = 1 sekunda"
+        ],
+        "arrowOpacity": [
+            "Prozirnost strelice poteza (1 - 100%)",
+            "Promeni prozirnost strelica poteza"
+        ],
+        "autoMove": [
+            "Automatski potez",
+            "Za Chess.com. Koristi samo protiv botova"
+        ],
+        "autoMoveAfterUser": [
+            "Posle korisnika",
+            "Pokreni automatski potez posle poteza korisnika"
+        ],
+        "autoMoveLegit": [
+            "Ljudski stil igre",
+            "Pokušava da automatski potezi liče na igru čoveka"
+        ],
+        "autoMoveRandom": [
+            "Nasumični način",
+            "Igraj druge poteze osim najboljeg"
+        ],
+        "displayMovesOnExternalSite": [
+            "Potezi na spoljnim sajtovima",
+            "Prikaži strelice poteza na stranici šahovske table (npr. na chess.com)"
+        ],
+        "engineNodes": [
+            "Pretraživački čvorovi",
+            "Više čvorova znači više razmišljanja od strane motora o potezu"
+        ],
+        "lc0Weight": [
+            "Lc0 težine",
+            "Pročitaj više ovde"
+        ],
+        "legitModeType": [
+            "Stil igre",
+            "Izaberi tip igrača koji automatski potezi oponašaju"
+        ],
+        "openingBookName": [
+            "Knjiga otvaranja",
+            "Učitaj knjigu otvaranja Polyglot (.bin) ili (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Prozirnost poteza knjige (1 - 100%)",
+            "Promeni prozirnost strelica knjige otvaranja"
+        ],
+        "bookMoveColorHex": [
+            "Boja poteza knjige",
+            "Boja strelica knjige otvaranja"
+        ],
+        "alwaysMyTurn": [
+            "Uvek je moj potez",
+            "Forsiraj da je uvek tvoj potez"
+        ],
+        "moveDisplayDelay": [
+            "Kašnjenje prikaza poteza (ms)",
+            "Prikaži strelice poteza nakon ovog vremena"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Samo sopstveni potez",
+            "Dobijaj predloge poteza samo u svom potezu"
+        ],
+        "onlyShowTopMoves": [
+            "Prikaži samo najbolje poteze",
+            "Prikaži samo najbolji potez koji je motor pronašao"
+        ],
+        "moveAsFilledSquares": [
+            "Koristi obojene kvadrate",
+            "Promeni strelice poteza u obojene kvadrate"
+        ],
+        "opponentArrowColorHex": [
+            "Boja strelice poteza protivnika",
+            "Boja strelice poteza protivnika"
+        ],
+        "primaryArrowColorHex": [
+            "Boja primarne strelice poteza",
+            "Boja najboljeg poteza"
+        ],
+        "reverseSide": [
+            "Obrnuta strana",
+            "Izračunava najbolje poteze protivnika"
+        ],
+        "mistakeArrowColorHex": [
+            "Боја грешке",
+            "Боја горег потеза"
+        ],
+        "blunderArrowColorHex": [
+            "Боја грубе грешке",
+            "Боја веома лошег потеза"
+        ],
+        "missArrowColorHex": [
+            "Боја пропуштене прилике",
+            "Боја потеза који пропушта мат"
+        ],
+        "onlyShowWarningMoves": [
+            "Само упозоравајући потези",
+            "Сакриј све остале потезе"
+        ],
+        "markMistakeMoves": [
+            "Грешке",
+            "Означи грешке"
+        ],
+        "markBlunderMoves": [
+            "Грубе грешке",
+            "Означи грубе грешке"
+        ],
+        "markMissMoves": [
+            "Пропуштене прилике",
+            "Означи пропуштене матове"
+        ],
+        "secondaryArrowColorHex": [
+            "Boja sekundarne strelice poteza",
+            "Boja drugih strelica poteza"
+        ],
+        "ttsVoiceEnabled": [
+            "TTS glas",
+            "Čuj najbolje poteze"
+        ],
+        "ttsVoiceSpeed": [
+            "Brzina glasa TTS (1 - 100)",
+            "Viši broj, brža brzina"
+        ],
+        "themeColorHex": [
+            "Boja teme"
+        ],
+        "boardColorHex": [
+            "Boja table"
+        ],
+        "boardColorHex2": [
+            "Boja table 2"
+        ],
+        "chessFont": [
+            "Šahovski font"
+        ],
+        "backgroundTextureClass": [
+            "Tekstura pozadine"
+        ],
+        "enableAdvancedElo": [
+            "Omogući",
+            "Omogući napredna Elo podešavanja"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Motor pokušava da igra na ovom nivou"
+        ],
+        "advancedEloDepth": [
+            "Dubina pretrage (1 - 500)",
+            "Koliko duboko će motor računati"
+        ],
+        "advancedEloSkill": [
+            "Nivo veštine (0 - 40)",
+            "Postavlja nivo veštine motora"
+        ],
+        "advancedEloThreads": [
+            "Niti (1 - 32)",
+            "Postavlja koliko niti će višenitni motor koristiti"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Granica memorije heštablice"
+        ],
+        "advancedEloMaxError": [
+            "Maksimalna greška (0 - 1000)",
+            "(Nijedan motor ne izgleda da podržava ovo)"
+        ],
+        "advancedEloProbability": [
+            "Verovatnoća (0 - 1000)",
+            "(Nijedan motor ne izgleda da podržava ovo)"
+        ],
+        "renderOnExternalSite": [
+            "Prikaži na spoljnom sajtu",
+            "Prikaži na tabli šahovskog sajta (npr. na tabli chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "Kontrola sopstvenih figura",
+            "Istakni kvadrate koje kontrolišu sopstvene figure zeleno"
+        ],
+        "renderSquareEnemy": [
+            "Kontrola figura protivnika",
+            "Istakni kvadrate koje kontrolišu figure protivnika crveno"
+        ],
+        "renderSquareContested": [
+            "Sporni kvadrati",
+            "Istakni sporne kvadrate narandžasto"
+        ],
+        "renderSquareSafe": [
+            "Nekontrolisana polja",
+            "Istakni cijanom polja koja ne kontrolišu figure nijedne strane"
+        ],
+        "renderPiecePlayerCapture": [
+            "Ugrožene sopstvene figure",
+            "Prikaži 💧 na figurama koje protivnik može da uzme"
+        ],
+        "renderPieceEnemyCapture": [
+            "Pretnja zarobljavanjem figura protivnika",
+            "Prikaži 🩸 na figurama koje bi trebalo da napadnete"
+        ],
+        "renderPieceLongRange": [
+            "Dijagonalni vid",
+            "Prikaži dalekometne dijagonale"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Vid po linijama i redovima",
+            "Prikaži dalekometne linije i redove"
+        ],
+        "renderKnightVision": [
+            "Vid skakača",
+            "Prikaži polja koja skakači vide"
+        ],
+        "renderVisionSide": [
+            "Strana prikaza",
+            "Čije figure prikazati"
+        ],
+        "enableEveryPieceEvals": [
+            "Prikaži doprinos svake figure",
+            "Pogledaj koliko svaka figura doprinosi poziciji"
+        ],
+        "feedbackEngineDepth": [
+            "Dubina pretrage",
+            "Koliko duboko će motor povratnih informacija pretraživati"
+        ],
+        "enableEnemyFeedback": [
+            "Oceni Protivnika",
+            "Daj povratne informacije i o protivniku"
+        ],
+        "enableMoveRatings": [
+            "Ocene Poteza",
+            "Prikaži misli motora o potezima"
+        ],
+        "feedbackOnExternalSite": [
+            "Povratne Informacije Na Spoljnom Sajtu",
+            "Prikaži povratne informacije na tabli šahovskog sajta (npr. na tabli chess.com)"
+        ],
+        "pip": [
+            "Plutajući panel",
+            "Važno! Pomaže da se A.C.A.S ne zamrzne!"
+        ],
+        "pipBoard": [
+            "Prikaži tablu",
+            "Umesto samo teksta, prikaži celu tablu"
+        ],
+        "pipQuality": [
+            "Kvalitet plutajućeg panela",
+            "Niža rezolucija može biti brža. Podrazumevano: 50%."
+        ],
+        "movesOnDemand": [
+            "Potezi na Zahtev",
+            "Izračunava poteze za figure sa kojima radite"
+        ],
+        "onlySuggestPieces": [
+            "Predloži samo figure",
+            "Pokaži koju figuru da pomeriš, bez predlaganja konkretnog poteza"
+        ],
+        "isUserscriptGhost": [
+            "Prividni skript",
+            "Drži A.C.A.S crteže van šahovske stranice"
+        ],
+        "ghostScreenOverlay": [
+            "Crtaj na ekranu",
+            "Koristi lokalni server za crtanje van šahovske stranice"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Pomeraj (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Pomeraj (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Omogućeno",
+            "Da li je omogućen spoljni šahovski motor"
+        ],
+        "instanceRestartTriggerCode": [
+            "Dugme za ponovo pokretanje",
+            "Ponovo pokreće sve instance, korisno ako se zaustave"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Dugme za skrivanje",
+            "Prikaži/sakrij funkcije pomoći (npr. strelice poteza)"
+        ],
+        "engineEnemyElo": [
+            "ELO Neprijatelja",
+            "Za ljudskiju igru motora"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Automatsko skrivanje (ms)",
+            "Automatski sakri funkcije pomoći nakon ovog vremena"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -307,6 +670,26 @@
             "screenPermission": "Дозволите рачунском серверу снимање екрана у подешавањима macOS-а.",
             "noDisplays": "Слике монитора нису доступне. Проверите дозволе за снимање екрана."
         },
+        "localPlay": {
+            "button": "Играј",
+            "name": "Играј против A.C.A.S-а",
+            "title": "Одиграј локалну партију шаха против своје A.C.A.S конфигурације",
+            "undo": "Назад",
+            "undoTitle": "Врати последњи потез",
+            "flip": "Окрени",
+            "flipTitle": "Замени стране",
+            "newGame": "Нова",
+            "newGameTitle": "Почни нову партију",
+            "close": "Затвори",
+            "closeTitle": "Затвори партију",
+            "startFailed": "Није могуће покренути локалну игру.",
+            "checkmateWin": "Мат! Победио си.",
+            "checkmateLoss": "Мат! A.C.A.S побеђује.",
+            "stalemate": "Реми (Пат)",
+            "repetition": "Реми (Понављање)",
+            "insufficientMaterial": "Реми (Недовољан материјал)",
+            "draw": "Реми"
+        },
         "serverUpdate": {
             "title": "Сервер треба ажурирати",
             "message": "Ажурирајте локални A.C.A.S сервер на верзију {version} или новију, па га поново покрените. Старије верзије можда неће исправно радити са овом апликацијом.",
@@ -323,7 +706,16 @@
             "dismiss": "Разумем",
             "saveError": "Овај савет није сачуван. Можда ће се поново појавити следећи пут."
         },
-        "ghostScreen": {"invalidOffset": "Unesi cele vrednosti piksela od -1000 do 1000.", "tagline":"Podesi svoj skriveni režim","inactive":"Uključi skriveni skript i lokalni server.","connecting":"Povezivanje sa lokalnim serverom...","available":"Prikaz preko ekrana je dostupan.","unavailable":"Prikaz preko ekrana nije dostupan.","update":"Ažuriraj lokalni server i ponovo se poveži.","paused":"Prikaz je pauziran. Previše crteža ili je server zauzet."},
+        "ghostScreen": {
+            "invalidOffset": "Unesi cele vrednosti piksela od -1000 do 1000.",
+            "tagline": "Podesi svoj skriveni režim",
+            "inactive": "Uključi skriveni skript i lokalni server.",
+            "connecting": "Povezivanje sa lokalnim serverom...",
+            "available": "Prikaz preko ekrana je dostupan.",
+            "unavailable": "Prikaz preko ekrana nije dostupan.",
+            "update": "Ažuriraj lokalni server i ponovo se poveži.",
+            "paused": "Prikaz je pauziran. Previše crteža ili je server zauzet."
+        },
         "pena": {
             "chattiness": "Аутоматски коментари",
             "chattinessHint": "Колико често Pena говори после потеза",
@@ -354,8 +746,8 @@
             "connectingLocalServer": "Povezivanje sa lokalnim serverom...",
             "downloadPena": "Преузми Penu",
             "effortNone": "Nema",
-            "coach": "Шаховски тренер који објашњава позицију",
-            "settingsSubtitle": "Лични едукатор и неуронски саветник",
+            "coach": "Ваш шаховски тренер",
+            "settingsSubtitle": "Прилично погрешив неуронски саветник",
             "closeSettings": "Затвори подешавања Pene",
             "model": "Модел",
             "savedModel": "Сачувани модел",
@@ -382,8 +774,6 @@
             "brief": "Кратко",
             "fullAdvice": "Потпун савет",
             "explanationHint": "Динамично даје више детаља, а кратко је сажето",
-            "hideMoves": "Не откривај потезе",
-            "hideMovesHint": "Пена дели идеје и открива потезе само на захтев",
             "onlyAsked": "Говори само на питање",
             "onlyAskedHint": "Pena ћути док не напишеш или не кажеш нешто",
             "liveTeaching": "Учење уживо на табли",
@@ -582,13 +972,13 @@
             "temperatureHint": "0 је предвидљиво, већа вредност доноси разноврсност",
             "chessLora": "Шаховска LoRA",
             "loraPena": "LoRA за Pena",
-            "loraOff": "Искључена, обична Inkling",
+            "loraOff": "Искључена, обична Qwen",
             "loraCustom": "Сопствена LoRA",
-            "loraUnpublished": "Још није објављена; за сада ради обична Inkling",
+            "loraUnpublished": "Још није објављена; за сада ради обична Qwen",
             "loraScale": "Јачина LoRA",
             "loraScaleHint": "1 је уобичајена јачина, 0 је искључује",
             "ownLora": "Сопствена LoRA",
-            "ownLoraHint": "GGUF LoRA адаптер за Inkling 2 Mini",
+            "ownLoraHint": "GGUF LoRA адаптер за Qwen3",
             "uploadLora": "Отпреми LoRA",
             "uploadLoraLabel": "Отпреми сопствени LoRA адаптер",
             "removeLora": "Уклони сачувану LoRA",
@@ -597,7 +987,71 @@
             "systemPrompt": "Системски промпт",
             "systemPromptHint": "Ко је Pena и како разговара",
             "resetPrompts": "Ресетуј промпт",
-            "chatUnavailable": "Овај пакет Pene још не подржава ћаскање. Преузмите најновији пакет да бисте ћаскали са Penom."
+            "chatUnavailable": "Овај пакет Pene још не подржава ћаскање. Преузмите најновији пакет да бисте ћаскали са Penom.",
+            "minimalMode": "Покренута је минимална верзија",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Режим Pena",
+            "penaModeAuto": "Аутоматски (Qwen3 4B / Минимална резерва)",
+            "penaModeDesktop": "Пуни тренер (Локални сервер, Qwen3 4B)",
+            "penaModeLite": "WebGPU у прегледачу (Qwen3 4B)",
+            "penaModeInstant": "Минимални (Тренутно, без преузимања)",
+            "penaModeHint": "Аутоматски се повезује на локални сервер или прелази на Минимални режим",
+            "penaModeHintMobile": "Аутоматски ради у WebGPU режиму прегледача или Минималном режиму",
+            "conceptDemoBadge": "Пример концепта (Партија уживо остаје непромењена)",
+            "conceptDemoExit": "Назад на партију",
+            "conceptDemoSlide": "Слајд {current}/{total}",
+            "conceptDemoStep": "{title}, слајд {current}/{total}",
+            "conceptDemoPrev": "Претходни слајд",
+            "conceptDemoNext": "Следећи слајд",
+            "conceptDemoSlidesLabel": "Слајдови: {title}",
+            "quickPromptsLabel": "Брза питања за тренера",
+            "quickGroupMoves": "Потези и тактика",
+            "quickGroupStrategy": "Стратегија и позиција",
+            "quickGroupGame": "Процена и преглед",
+            "quickBestMove": "Најбољи потез",
+            "quickHint": "Наговештај",
+            "quickWhy": "Зашто?",
+            "quickThreats": "Претње",
+            "quickMyLastMove": "Мој последњи потез",
+            "quickTheirLastMove": "Последњи потез ривала",
+            "quickMainPlan": "Главни план",
+            "quickTargets": "Мета",
+            "quickWorstPiece": "Најслабија фигура",
+            "quickPawnBreak": "Пробој пешаком",
+            "quickTrades": "Размене",
+            "quickKingSafety": "Сигурност краља",
+            "quickWhoBetter": "Ко стоји боље?",
+            "quickEndgame": "План завршнице",
+            "quickExplainSimply": "Објасни просто",
+            "quickGameRecap": "Резиме партије",
+            "quickMore": "Више",
+            "quickDeeperClue": "Детаљнији траг",
+            "quickShowMove": "Прикажи потез",
+            "quickShowLine": "Прикажи варијанту",
+            "quickSecondOption": "2. опција",
+            "quickWhatIf": "Шта ако...",
+            "quickConceptDemos": "Лекције појмова",
+            "whatIfTitle": "Испробај било који легалан потез",
+            "whatIfClose": "Затвори",
+            "whatIfEmpty": "Нема легалних потеза за овај филтер.",
+            "filterAll": "Све",
+            "filterPawn": "Пешак",
+            "conceptPickerTitle": "Интерактивне мини-табле појмова",
+            "voiceCommandsLabel": "Гласовне команде са сталним слушањем",
+            "voiceCommandsTitle": "Гласовне команде (изговарајте називе дугмади)",
+            "voiceCommandsUnsupported": "Гласовне команде нису подржане у овом прегледачу.",
+            "voiceLoadingLocal": "Учитавање локалног гласовног модела...",
+            "voiceLoadingLocalProgress": "Учитавање локалног гласовног модела... {percent}%",
+            "voiceMicBlocked": "Дозвола за микрофон је блокирана.",
+            "voiceMicMissing": "Није пронађен микрофон за гласовне команде.",
+            "voiceNetworkError": "Није могуће повезивање са говорном услугом прегледача (проверите везу).",
+            "voiceLocalError": "Није могуће покренути локални гласовни модел.",
+            "filterMovesLabel": "Филтрирај потезе по фигури"
         },
         "weightsRuntime": "Начин извршавања",
         "weightsTrain": "Тренирај уз DoppelMaia",
@@ -630,8 +1084,40 @@
         "suggestionMixPercentage": "Изабери број од 0 до 100",
         "variantSpeech": {
             "shoot": "затим испали стрелу на {square}",
-            "names": { "pawn": "Пешак", "lance": "Копље", "silver": "Сребрни генерал", "gold": "Златни генерал", "cannon": "Топовско оруђе", "horse": "Коњ", "elephant": "Слон", "advisor": "Саветник", "general": "Генерал", "chariot": "Бојна кола", "soldier": "Војник", "dragonHorse": "Змајски коњ", "dragonKing": "Краљ змајева", "archbishop": "Надбискуп", "chancellor": "Канцелар", "amazon": "Амазонка", "hawk": "Јастреб", "ferz": "Ферз", "wazir": "Везир", "centaur": "Кентаур", "commoner": "Обични краљ", "banner": "Застава", "drunkElephant": "Пијани слон", "crownPrince": "Престолонаследник", "dragon": "Змај", "met": "Мет", "khon": "Кхон", "aiwok": "Ај вок" },
-            "drop": "Постави: {piece}, поље {square}", "promoted": "Промовисана фигура: {piece}", "promotionOnly": "промоција", "unknownPiece": "Фигура {symbol}"
+            "names": {
+                "pawn": "Пешак",
+                "lance": "Копље",
+                "silver": "Сребрни генерал",
+                "gold": "Златни генерал",
+                "cannon": "Топовско оруђе",
+                "horse": "Коњ",
+                "elephant": "Слон",
+                "advisor": "Саветник",
+                "general": "Генерал",
+                "chariot": "Бојна кола",
+                "soldier": "Војник",
+                "dragonHorse": "Змајски коњ",
+                "dragonKing": "Краљ змајева",
+                "archbishop": "Надбискуп",
+                "chancellor": "Канцелар",
+                "amazon": "Амазонка",
+                "hawk": "Јастреб",
+                "ferz": "Ферз",
+                "wazir": "Везир",
+                "centaur": "Кентаур",
+                "commoner": "Обични краљ",
+                "banner": "Застава",
+                "drunkElephant": "Пијани слон",
+                "crownPrince": "Престолонаследник",
+                "dragon": "Змај",
+                "met": "Мет",
+                "khon": "Кхон",
+                "aiwok": "Ај вок"
+            },
+            "drop": "Постави: {piece}, поље {square}",
+            "promoted": "Промовисана фигура: {piece}",
+            "promotionOnly": "промоција",
+            "unknownPiece": "Фигура {symbol}"
         },
         "personality": {
             "legacyNotice": "Стара подешавања су приближно претворена. Старе формуле и надјачавања за сат, боју и отварање се не пресликавају.",
@@ -647,51 +1133,181 @@
             "colors": "Боје",
             "colorsHint": "Тема и табла",
             "closeColors": "Затвори подешавања боја",
-            "customImage": "Прилагођена слика позадине", "blur": "Замућење слике", "dim": "Затамњење слике",
+            "customImage": "Прилагођена слика позадине",
+            "blur": "Замућење слике",
+            "dim": "Затамњење слике",
             "imageHint": "PNG, JPEG, WebP, GIF или AVIF, до 10 MB. Чува се само у овом прегледачу, не у извезеним подешавањима.",
-            "noImage": "Слика није изабрана", "chooseImage": "Изабери слику позадине", "removeImage": "Уклони слику",
-            "noBook": "Књига није учитана", "chooseBook": "Изабери књигу отварања", "removeBook": "Уклони књигу отварања",
-            "loadingImage": "Учитавање сачуване слике…", "imageUnavailable": "Сачувана слика није доступна. Изаберите слику поново.",
-            "invalidImage": "Ова слика не може да се прочита.", "imageType": "Изаберите PNG, JPEG, WebP, GIF или AVIF слику.", "imageSize": "Слика не сме бити већа од 10 MB.",
-            "imageSaveFailed": "Слика позадине није сачувана. Складиште је недоступно или пуно.", "imageRemoveFailed": "Сачувана слика позадине није уклоњена.",
-            "bookRemoveFailed": "Књига отварања није уклоњена.", "blurValue": "{value} пиксела", "dimValue": "{value} процената",
+            "noImage": "Слика није изабрана",
+            "chooseImage": "Изабери слику позадине",
+            "removeImage": "Уклони слику",
+            "noBook": "Књига није учитана",
+            "chooseBook": "Изабери књигу отварања",
+            "removeBook": "Уклони књигу отварања",
+            "loadingImage": "Учитавање сачуване слике…",
+            "imageUnavailable": "Сачувана слика није доступна. Изаберите слику поново.",
+            "invalidImage": "Ова слика не може да се прочита.",
+            "imageType": "Изаберите PNG, JPEG, WebP, GIF или AVIF слику.",
+            "imageSize": "Слика не сме бити већа од 10 MB.",
+            "imageSaveFailed": "Слика позадине није сачувана. Складиште је недоступно или пуно.",
+            "imageRemoveFailed": "Сачувана слика позадине није уклоњена.",
+            "bookRemoveFailed": "Књига отварања није уклоњена.",
+            "blurValue": "{value} пиксела",
+            "dimValue": "{value} процената",
             "textures": {
-                "eclipse": "Помрачење", "pulsar": "Пулсар", "supernova": "Супернова",
+                "eclipse": "Помрачење",
+                "pulsar": "Пулсар",
+                "supernova": "Супернова",
                 "black-hole": "Црна рупа",
-                "none": "Без", "chess": "Шаховска табла", "paper": "Папир", "tartan": "Тартан", "boxes": "Квадратићи", "dotted": "Тачке", "striped": "Пруге", "circles": "Кругови",
-                "isometric": "Изометријски", "abstract": "Апстрактно", "watercolor": "Акварел", "pastel-watercolor": "Пастелни акварел", "frosted-glass": "Матирано стакло", "liquid-glass": "Течно стакло", "theme-glass": "Стакло у боји теме",
-                "rainbow": "Дуга", "linen": "Лан", "woven": "Ткање", "chevron": "Цикцак", "diamonds": "Ромбови", "blueprint": "Технички цртеж", "waves": "Таласи", "aurora": "Поларна светлост", "topographic": "Изохипсе", "starfield": "Звездано поље",
-                "nebula": "Маглина", "deep-space": "Дубоки свемир", "hologram": "Холограм", "orbital": "Орбите", "synthwave": "Синтвејв", "cyberpunk": "Сајберпанк", "custom-image": "Прилагођена слика"
+                "none": "Без",
+                "chess": "Шаховска табла",
+                "paper": "Папир",
+                "tartan": "Тартан",
+                "boxes": "Квадратићи",
+                "dotted": "Тачке",
+                "striped": "Пруге",
+                "circles": "Кругови",
+                "isometric": "Изометријски",
+                "abstract": "Апстрактно",
+                "watercolor": "Акварел",
+                "pastel-watercolor": "Пастелни акварел",
+                "frosted-glass": "Матирано стакло",
+                "liquid-glass": "Течно стакло",
+                "theme-glass": "Стакло у боји теме",
+                "rainbow": "Дуга",
+                "linen": "Лан",
+                "woven": "Ткање",
+                "chevron": "Цикцак",
+                "diamonds": "Ромбови",
+                "blueprint": "Технички цртеж",
+                "waves": "Таласи",
+                "aurora": "Поларна светлост",
+                "topographic": "Изохипсе",
+                "starfield": "Звездано поље",
+                "nebula": "Маглина",
+                "deep-space": "Дубоки свемир",
+                "hologram": "Холограм",
+                "orbital": "Орбите",
+                "synthwave": "Синтвејв",
+                "cyberpunk": "Сајберпанк",
+                "custom-image": "Прилагођена слика"
             }
         },
         "settingsNavbarGlobalSubtitle": "Podešavanja važe za sve instance",
         "settingsNavbarInstanceSubtitle": "Podešavanja važe samo za instancu \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Оцене Maia 2/3 су приближне. За поуздану анализу користите Stockfish.",
-            "winningMessages": ["Ово је било прелако", "Брате, изгуби некад", "Стварно, немам речи.", "Јеси ти Магнус?", "Брате, мало искулирај.", "Све захваљујући мени… овај, теби.", "Попиј мало воде", "ИДЕМОООО!!!!!"],
-            "losingMessages": ["Јесмо ли надрљали?", "Овај...", "Можеш ти боље.", "Ајмо, следећа партија.", "Штаааааа??", "Баш ти је ишло", "Све је океј", "И Магнус прави грешке"],
+            "winningMessages": [
+                "Ово је било прелако",
+                "Брате, изгуби некад",
+                "Стварно, немам речи.",
+                "Јеси ти Магнус?",
+                "Брате, мало искулирај.",
+                "Све захваљујући мени… овај, теби.",
+                "Попиј мало воде",
+                "ИДЕМОООО!!!!!"
+            ],
+            "losingMessages": [
+                "Јесмо ли надрљали?",
+                "Овај...",
+                "Можеш ти боље.",
+                "Ајмо, следећа партија.",
+                "Штаааааа??",
+                "Баш ти је ишло",
+                "Све је океј",
+                "И Магнус прави грешке"
+            ],
             "drawMessage": "Реми, добра партија",
-            "bookSummary": "био је из књиге", "bookSpeech": "Из књиге",
-            "summaryLabels": ["bio je neutralan", "bio je nepreciznost", "bio je greška", "bio je gruba greška", "bio je katastrofalan", "bio je dobar", "bio je odličan", "bio je najbolji", "bio je slab"],
-            "speechLabels": ["Neutralan", "Nepreciznost", "Greška", "Gruba greška", "Katastrofalan", "Dobar", "Odličan", "Najbolji", "Slab"], "forcedSpeech": "Iznuđen",
-            "forcedSummary": "bio je iznuđen", "beatsEngine": "bio je bolji od motora", "learningWaiting": "Odigrajte potez da biste videli ocenu",
-            "learningUnavailable": "{move}: čekanje na procene", "recorded": "Zabeležene procene mogu imati različite dubine pretrage.",
-            "eloEstimate": "Procenjeni Elo", "accuracy": "Tačnost",
-            "yours": "Vaš", "opponent": "Protivnik", "played": "Odigrano",
-            "labels": ["Neutralan", "Nepreciznost", "Greška", "Gruba greška", "Katastrofalan", "Dobar potez", "Odličan", "Najbolji potez", "Slab potez"],
-            "forced": "Prinudan potez", "provisional": "privremeno", "eval": "Procena", "best": "Najbolji", "loss": "Gubitak procene",
-            "depth": "Dubina", "engine": "Motor", "bestLine": "Najbolji nastavak", "playedLine": "Odigrani nastavak", "critical": "Kritičan potez.",
-            "waiting": "Čeka se zabeleženi potez.", "mismatch": "Istorija poteza se ne poklapa ili varijanta nije podržana.",
-            "analyzing": "Analiza {move}…", "unavailable": "Procena nije dostupna."
+            "bookSummary": "био је из књиге",
+            "bookSpeech": "Из књиге",
+            "summaryLabels": [
+                "bio je neutralan",
+                "bio je nepreciznost",
+                "bio je greška",
+                "bio je gruba greška",
+                "bio je katastrofalan",
+                "bio je dobar",
+                "bio je odličan",
+                "bio je najbolji",
+                "bio je slab"
+            ],
+            "speechLabels": [
+                "Neutralan",
+                "Nepreciznost",
+                "Greška",
+                "Gruba greška",
+                "Katastrofalan",
+                "Dobar",
+                "Odličan",
+                "Najbolji",
+                "Slab"
+            ],
+            "forcedSpeech": "Iznuđen",
+            "forcedSummary": "bio je iznuđen",
+            "beatsEngine": "bio je bolji od motora",
+            "learningWaiting": "Odigrajte potez da biste videli ocenu",
+            "learningUnavailable": "{move}: čekanje na procene",
+            "recorded": "Zabeležene procene mogu imati različite dubine pretrage.",
+            "eloEstimate": "Procenjeni Elo",
+            "accuracy": "Tačnost",
+            "yours": "Vaš",
+            "opponent": "Protivnik",
+            "played": "Odigrano",
+            "labels": [
+                "Neutralan",
+                "Nepreciznost",
+                "Greška",
+                "Gruba greška",
+                "Katastrofalan",
+                "Dobar potez",
+                "Odličan",
+                "Najbolji potez",
+                "Slab potez"
+            ],
+            "forced": "Prinudan potez",
+            "provisional": "privremeno",
+            "eval": "Procena",
+            "best": "Najbolji",
+            "loss": "Gubitak procene",
+            "depth": "Dubina",
+            "engine": "Motor",
+            "bestLine": "Najbolji nastavak",
+            "playedLine": "Odigrani nastavak",
+            "critical": "Kritičan potez.",
+            "waiting": "Čeka se zabeleženi potez.",
+            "mismatch": "Istorija poteza se ne poklapa ili varijanta nije podržana.",
+            "analyzing": "Analiza {move}…",
+            "unavailable": "Procena nije dostupna."
         },
         "moveSpeech": {
-            "hintPiece": "Pomeri figuru na {square}", "hintDestination": "Odigraj na {square}", "hintsFiltered": "Predlozi filtrirani",
+            "hintPiece": "Pomeri figuru na {square}",
+            "hintDestination": "Odigraj na {square}",
+            "hintsFiltered": "Predlozi filtrirani",
             "opponent": "Protivnik: {move}",
-            "advantage": ["Ubedljivo gubiš", "Gubiš", "Imaš mali zaostatak", "Pozicija je jednaka", "Imaš malu prednost", "Dobijaš", "Ubedljivo dobijaš"],
-            "lang": "sr-RS", "pieces": { "K": "Краљ", "Q": "Дама", "R": "Топ", "B": "Ловац", "N": "Скакач" },
-            "move": "{piece} на {square}", "capture": "{piece} узима на {square}", "origin": "{piece} са {square}",
-            "promotion": "промоција: {piece}", "castleKingside": "Мала рокада", "castleQueenside": "Велика рокада",
-            "check": "шах", "checkmate": "мат"
+            "advantage": [
+                "Ubedljivo gubiš",
+                "Gubiš",
+                "Imaš mali zaostatak",
+                "Pozicija je jednaka",
+                "Imaš malu prednost",
+                "Dobijaš",
+                "Ubedljivo dobijaš"
+            ],
+            "lang": "sr-RS",
+            "pieces": {
+                "K": "Краљ",
+                "Q": "Дама",
+                "R": "Топ",
+                "B": "Ловац",
+                "N": "Скакач"
+            },
+            "move": "{piece} на {square}",
+            "capture": "{piece} узима на {square}",
+            "origin": "{piece} са {square}",
+            "promotion": "промоција: {piece}",
+            "castleKingside": "Мала рокада",
+            "castleQueenside": "Велика рокада",
+            "check": "шах",
+            "checkmate": "мат"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Vreme protivnikovog poteza (ms)",
@@ -707,8 +1323,66 @@
             "addValuePointHint": "Dodaj tačku na izabranu liniju",
             "textStepHint": "Tekst se menja u svakoj tački. Izaberite sačuvanu opciju ili unesite prilagođeni tekst i izaberite Koristi tekst; oznake se ne interpoliraju.",
             "invalidEngineText": "Ova opcija motora ne može sadržati ugaone zagrade ili kontrolne znakove, niti biti rezervisana reč \"value\".",
-            "title": "Dinamička podešavanja", "subtitle": "Podešavanja prate igru", "addLine": "＋ Linija", "removeLine": "Ukloni liniju", "addPoint": "＋ Tačka", "deletePoint": "Obriši tačku", "curve": "Kriva", "selectLine": "Izaberite liniju", "step": "Stepenasta", "linear": "Linearna", "smooth": "Glatka", "pieceCount": "Broj figura", "moveNumber": "Broj poteza", "evaluation": "Procena (vaša prednost, cp)", "close": "Zatvori uređivač", "variable": "Promenljiva grafikona", "chooseSetting": "Podešavanje za izmenu", "zoomIn": "Uvećaj", "zoomOut": "Umanji", "fit": "Prilagodi grafikon", "coordinates": "Koordinate tačke", "pointX": "X vrednost tačke", "pointY": "Y vrednost tačke",
-            "evaluationHint": "Negativno znači gubitak, nula jednakost, pozitivno prednost. Poslednja završena glavna procena.", "fitHint": "Prilagodi obe ose sa prostorom oko linije", "graphHint": "Prevucite tačke i praznu površinu. Zumirajte skrolovanjem ili skupljanjem prstiju. Strelice pomeraju tačku, Shift deset koraka, Delete briše.", "exitFullscreen": "Izađi iz celog ekrana", "fullscreen": "Grafikon preko celog ekrana", "instance": "Instanca", "equal": "Jednako (0 cp)", "visibility": "Prikaži i primeni krivu ili sakrij i isključi", "enableLine": "Uključi i prikaži {setting} iz {profile}", "selectedLine": "Izabrano: {setting}, {profile}", "chooseLine": "Izaberi {setting}, {profile}", "currentValue": "Trenutna vrednost za {setting}", "otherVariable": "Nema linija za {variable}. Postojeće krive koriste ", "noLines": "Nema linija. Izaberite podešavanje, zatim ＋ Linija.", "existingCurve": "Jedna kriva po podešavanju i profilu sprečava sukobe. Promenljiva: {variable}. Izmenite ili uklonite krivu za promenu.", "addForProfile": "Dodaj {setting} za {profile}", "enableFirst": "Prvo uključite liniju u legendi", "addPointHint": "Dodaj celobrojnu tačku", "stepLocked": "Ovo podešavanje zahteva stepenastu krivu.", "editing": "Izmena {setting} iz {profile}.", "removeFromProfile": "Ukloni {setting} iz {profile}", "point": "Tačka {number}", "selectPoint": "Izaberite tačku za izmenu koordinata.", "profileLines": "Linije profila za {setting}", "saveError": "Grafikon nije sačuvan. Proverite vezu sa userscriptom.", "variableLink": "Otvori krive za {variable}", "removeConfirm": "Ukloniti liniju {setting} iz profila \"{profile}\"?\n\nSve tačke će biti obrisane i sačuvana podrazumevana vrednost vraćena.", "none": "Nema", "savedDefault": "Sačuvana podrazumevana vrednost", "unavailable": "{value} (nedostupno)", "override": "Dinamička zamena aktivna: {value} ({variable}: {position}).", "waiting": "Kriva uključena · čekanje na {variable}.", "defaultActive": "Kriva uključena · koristi se sačuvana vrednost.", "disabled": "Dinamička kriva isključena.", "noCurve": "Nema uključene dinamičke krive.", "description": "Sačuvana vrednost: {value}. Polje čuva vrednost za izmenu koja se koristi bez krive. Otvorite dinamička podešavanja za izmenu krive.", "openSetting": "Otvori dinamička podešavanja za {setting}"
+            "title": "Dinamička podešavanja",
+            "subtitle": "Podešavanja prate igru",
+            "addLine": "＋ Linija",
+            "removeLine": "Ukloni liniju",
+            "addPoint": "＋ Tačka",
+            "deletePoint": "Obriši tačku",
+            "curve": "Kriva",
+            "selectLine": "Izaberite liniju",
+            "step": "Stepenasta",
+            "linear": "Linearna",
+            "smooth": "Glatka",
+            "pieceCount": "Broj figura",
+            "moveNumber": "Broj poteza",
+            "evaluation": "Procena (vaša prednost, cp)",
+            "close": "Zatvori uređivač",
+            "variable": "Promenljiva grafikona",
+            "chooseSetting": "Podešavanje za izmenu",
+            "zoomIn": "Uvećaj",
+            "zoomOut": "Umanji",
+            "fit": "Prilagodi grafikon",
+            "coordinates": "Koordinate tačke",
+            "pointX": "X vrednost tačke",
+            "pointY": "Y vrednost tačke",
+            "evaluationHint": "Negativno znači gubitak, nula jednakost, pozitivno prednost. Poslednja završena glavna procena.",
+            "fitHint": "Prilagodi obe ose sa prostorom oko linije",
+            "graphHint": "Prevucite tačke i praznu površinu. Zumirajte skrolovanjem ili skupljanjem prstiju. Strelice pomeraju tačku, Shift deset koraka, Delete briše.",
+            "exitFullscreen": "Izađi iz celog ekrana",
+            "fullscreen": "Grafikon preko celog ekrana",
+            "instance": "Instanca",
+            "equal": "Jednako (0 cp)",
+            "visibility": "Prikaži i primeni krivu ili sakrij i isključi",
+            "enableLine": "Uključi i prikaži {setting} iz {profile}",
+            "selectedLine": "Izabrano: {setting}, {profile}",
+            "chooseLine": "Izaberi {setting}, {profile}",
+            "currentValue": "Trenutna vrednost za {setting}",
+            "otherVariable": "Nema linija za {variable}. Postojeće krive koriste ",
+            "noLines": "Nema linija. Izaberite podešavanje, zatim ＋ Linija.",
+            "existingCurve": "Jedna kriva po podešavanju i profilu sprečava sukobe. Promenljiva: {variable}. Izmenite ili uklonite krivu za promenu.",
+            "addForProfile": "Dodaj {setting} za {profile}",
+            "enableFirst": "Prvo uključite liniju u legendi",
+            "addPointHint": "Dodaj celobrojnu tačku",
+            "stepLocked": "Ovo podešavanje zahteva stepenastu krivu.",
+            "editing": "Izmena {setting} iz {profile}.",
+            "removeFromProfile": "Ukloni {setting} iz {profile}",
+            "point": "Tačka {number}",
+            "selectPoint": "Izaberite tačku za izmenu koordinata.",
+            "profileLines": "Linije profila za {setting}",
+            "saveError": "Grafikon nije sačuvan. Proverite vezu sa userscriptom.",
+            "variableLink": "Otvori krive za {variable}",
+            "removeConfirm": "Ukloniti liniju {setting} iz profila \"{profile}\"?\n\nSve tačke će biti obrisane i sačuvana podrazumevana vrednost vraćena.",
+            "none": "Nema",
+            "savedDefault": "Sačuvana podrazumevana vrednost",
+            "unavailable": "{value} (nedostupno)",
+            "override": "Dinamička zamena aktivna: {value} ({variable}: {position}).",
+            "waiting": "Kriva uključena · čekanje na {variable}.",
+            "defaultActive": "Kriva uključena · koristi se sačuvana vrednost.",
+            "disabled": "Dinamička kriva isključena.",
+            "noCurve": "Nema uključene dinamičke krive.",
+            "description": "Sačuvana vrednost: {value}. Polje čuva vrednost za izmenu koja se koristi bez krive. Otvorite dinamička podešavanja za izmenu krive.",
+            "openSetting": "Otvori dinamička podešavanja za {setting}"
         },
         "activityLog": {
             "showMilliseconds": "Prikaži samo sekunde i milisekunde",
@@ -719,10 +1393,36 @@
             "copyFailed": "Kopiranje nije uspelo: {error}",
             "enableLogging": "Beleženje aktivnosti je ISKLJUČENO - kliknite za uključivanje",
             "disableLogging": "Beleženje aktivnosti je uključeno - kliknite za isključivanje",
-            "profile": "Profil", "engine": "Motor", "site": "Sajt", "externalEngine": "Spoljašnji motor",
-            "search": "Pretraži", "searchPlaceholder": "Pretraži dnevnik…", "discordMessagePlaceholder": "Ovde napišite poruku za Discord…",
-            "title": "Dnevnik aktivnosti", "subtitle": "Poruke motora, dinamičke promene, upozorenja i greške", "show": "Prikaži", "clear": "Očisti dnevnik", "filter": "Filtriraj po tipu", "all": "Sve aktivnosti", "close": "Zatvori dnevnik", "instance": "Instanca", "empty": "Još nema zapisa.", "status": "Prikazano {shown} · ukupno {total}",
-            "types": { "engine-input": "Ulaz motora", "engine-output": "Izlaz motora", "dynamic-change": "Dinamičke promene", "setting-change": "Promene podešavanja", "engine": "Životni ciklus motora", "instance": "Životni ciklus instance", "game": "Događaji igre", "site": "Poruke sajta", "warning": "Upozorenja", "error": "Greške", "app": "Događaji aplikacije" }
+            "profile": "Profil",
+            "engine": "Motor",
+            "site": "Sajt",
+            "externalEngine": "Spoljašnji motor",
+            "search": "Pretraži",
+            "searchPlaceholder": "Pretraži dnevnik…",
+            "discordMessagePlaceholder": "Ovde napišite poruku za Discord…",
+            "title": "Dnevnik aktivnosti",
+            "subtitle": "Poruke motora, dinamičke promene, upozorenja i greške",
+            "show": "Prikaži",
+            "clear": "Očisti dnevnik",
+            "filter": "Filtriraj po tipu",
+            "all": "Sve aktivnosti",
+            "close": "Zatvori dnevnik",
+            "instance": "Instanca",
+            "empty": "Još nema zapisa.",
+            "status": "Prikazano {shown} · ukupno {total}",
+            "types": {
+                "engine-input": "Ulaz motora",
+                "engine-output": "Izlaz motora",
+                "dynamic-change": "Dinamičke promene",
+                "setting-change": "Promene podešavanja",
+                "engine": "Životni ciklus motora",
+                "instance": "Životni ciklus instance",
+                "game": "Događaji igre",
+                "site": "Poruke sajta",
+                "warning": "Upozorenja",
+                "error": "Greške",
+                "app": "Događaji aplikacije"
+            }
         },
         "profileRemovalWarning": "Da li ste sigurni da želite da uklonite ovaj profil?\n\nOva akcija se ne može poništiti.",
         "settingsResetWarning": "Da li ste sigurni da želite da resetujete podešavanja?\n\nOPASNOST: Ova akcija je nepovratna i resetovaće celu vašu konfiguraciju!",
@@ -784,5 +1484,7 @@
         "webSpeechUnsupported": "Ovaj pregledač ne podržava Web Speech API!",
         "engineTextFileHint": "Nalepite sadržaj, ne putanju. Ostavite prazno za podrazumevane vrednosti. Izmene ponovo pokreću engine."
     },
-    "contributors": ["Veštačka inteligencija"]
+    "contributors": [
+        "Veštačka inteligencija"
+    ]
 }

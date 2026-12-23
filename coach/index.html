@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../assets/js/domain-redirect.js"></script>
+    <title>Pena Chess Coach: Free FEN &amp; PGN Position Explainer / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Try Pena, a free browser chess coach that explains positions in plain English with board arrows. Paste a FEN or Chess.com/Lichess PGN, test What-if moves, click Why? to dig into tactics, and review games locally without signing up.">
+    <meta name="keywords" content="free chess coach, chess position analyzer, fen analyzer, pgn game review, chess move explainer, ai chess coach, chess voice coach, pena chess coach, acas chess">
+    <meta property="og:title" content="Pena Chess Coach: Free FEN &amp; PGN Position Explainer / A.C.A.S">
+    <meta property="og:description" content="Try Pena, a free browser chess coach that explains positions in plain English with board arrows. Paste a FEN or Chess.com/Lichess PGN, test What-if moves, click Why? to dig into tactics, and review games locally without signing up.">
+    <meta property="og:url" content="https://acaschess.com/coach/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-pena-hero.jpg">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1903">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="A.C.A.S showing chessboards with live move suggestions and coaching arrows.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pena Chess Coach: Free FEN &amp; PGN Position Explainer / A.C.A.S">
+    <meta name="twitter:description" content="Try Pena, a free browser chess coach that explains positions in plain English with board arrows. Paste a FEN or Chess.com/Lichess PGN, test What-if moves, click Why? to dig into tactics, and review games locally without signing up.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-pena-hero.jpg">
+    <meta name="twitter:image:alt" content="A.C.A.S showing chessboards with live move suggestions and coaching arrows.">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../tools/tools.css?v=coach-faq-20261207">
+    <link rel="stylesheet" href="../assets/css/chessground.base.css">
+    <link rel="stylesheet" href="../assets/css/chessground.brown.css">
+    <link rel="stylesheet" href="../assets/css/theme-staunty.css">
+    <link rel="stylesheet" href="../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" type="text/css" href="coach.css?v=20261221r">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/coach/">
+    <meta property="og:type" content="website">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Pena Chess Coach",
+          "url": "https://acaschess.com/coach/",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "Web Browser",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Free browser chess coach that explains positions in plain English with arrows on the board. Paste any FEN or PGN from Chess.com or Lichess to test What-if moves, follow repeated Why? explanations, study concept lessons, and review games locally with Stockfish 18."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "A.C.A.S", "item": "https://acaschess.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Coach", "item": "https://acaschess.com/coach/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Pena, and is it free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pena is a free, open-source chess coach that runs inside your browser. You do not need an account, subscription, or API key, and your positions stay on your own device."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Pena make up fake moves like normal chatbots?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Pena runs Stockfish 18 and local board checks on every square, pin, capture, and mate threat first. Only verified moves and board facts appear in the reply and arrows."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I paste a game from Chess.com or Lichess?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Paste a FEN for one position or a full PGN move list into the box at the top and it loads automatically without pressing Enter. You can also click Load to pick a .pgn file from your device. PGNs fill the Prev and Next buttons and turn on Review game."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens when I click Why? more than once?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Each click goes a layer deeper instead of repeating the last sentence. Pena starts with the immediate reason behind its advice, then tests a tempting alternative, highlights key squares and pawn lines, pulls a matching chess rule, explains piece values or check escapes, and finishes with a checks, captures, and threats scan."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do the voice options work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pena defaults to the local ZONOS3 voice when your browser supports WebGPU, and speaks right away with your browser's built-in voice while ZONOS3 downloads in the background. On data-saver, slow 2G, or non-WebGPU devices it uses browser voice automatically. You can switch to Voice or Muted anytime from the dropdown."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <script type="text/javascript" src="../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../blog/"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+
+        <div class="content">
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../assets/images/pieces/staunty/wQ.svg" alt="">
+
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section elo-page coach-page" id="main">
+                <section class="elo-heading coach-hero">
+                    <div class="elo-heading-main coach-hero-row">
+                        <h1 id="pena-coach"><div>Pena<span>Coach</span></div> <svg class="acas-studio-icon" width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20 7h19a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-3v6l-7-6h-9a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z"/><path fill="white" d="M9 15h19a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H18l-7 6v-6H9a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4Z"/><path fill="currentColor" stroke="none" d="M13 23.5a2.3 2.3 0 1 1 4.6 0c0 2.5-1.5 4.2-3.7 5l-.8-1.5c1.1-.4 1.8-1 2-1.8a2.3 2.3 0 0 1-2.1-1.7Zm7.2 0a2.3 2.3 0 1 1 4.6 0c0 2.5-1.5 4.2-3.7 5l-.8-1.5c1.1-.4 1.8-1 2-1.8a2.3 2.3 0 0 1-2.1-1.7Z"/></svg></h1>
+                        <div class="coach-board-header" id="board-header">
+                            <span id="board-status" class="coach-board-status" role="status" aria-live="polite">White to move</span>
+                            <button id="exit-demo-btn" type="button" class="coach-inline-action" hidden>Back to my board</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Unified BookSmith-style Studio Workbench (zero layout shifts, subtle #8da7ad borders) -->
+                <section class="coach-studio" id="coach-studio" aria-label="Interactive chess coach">
+                    <!-- Integrated Top Position Bar (Presets + FEN + Load / Copy / Share) -->
+                    <form id="fen-form" class="coach-top-bar" novalidate>
+                        <select id="preset-select" class="coach-bar-select" aria-label="Example position">
+                            <option value="back-rank" selected>Back-rank trap</option>
+                            <option value="removing-defender">Remove defender</option>
+                            <option value="tall-pawn">Tall pawn bishop</option>
+                            <option value="minority-attack">Minority attack</option>
+                            <option value="greek-gift">Greek gift sacrifice</option>
+                            <option value="opposite-castling">Opposite-side castling</option>
+                            <option value="kid-attack">King's Indian attack</option>
+                            <option value="anti-iqp">Blockade isolated pawn</option>
+                            <option value="good-knight">Good knight vs bad bishop</option>
+                            <option value="rook-endgame">Rook on the 7th rank</option>
+                            <option value="pawn-endgame">King &amp; pawn endgame</option>
+                            <option value="opera-game">Opera Game (PGN)</option>
+                            <option value="start">Starting position</option>
+                            <option value="custom">Custom FEN / PGN</option>
+                        </select>
+                        <input id="fen-input" class="coach-bar-input" type="text" spellcheck="false" autocomplete="off" aria-label="Chess FEN or PGN" placeholder="Paste any FEN or PGN...">
+                        <input id="pgn-file-input" type="file" accept=".pgn,application/x-chess-pgn,text/plain" hidden>
+                        <button id="btn-load-fen" type="button" class="coach-bar-btn" title="Load a .pgn file" aria-label="Load PGN file">Load</button>
+                        <button id="btn-copy-fen" type="button" class="coach-bar-btn coach-bar-icon" title="Copy FEN" aria-label="Copy FEN"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
+                        <button id="btn-share" type="button" class="coach-bar-btn coach-bar-icon" title="Copy shareable link" aria-label="Copy shareable link"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
+                    </form>
+
+                    <!-- Main 2-Column Studio Body (Board flush to top FEN bar, controls docked in right panel) -->
+                    <div class="coach-studio-body">
+                        <!-- LEFT: Board + Nav -->
+                        <div class="coach-board-pane">
+                            <div class="coach-board-shell staunty is-loading" id="coach-board-shell">
+                                <div id="coach-board" class="coach-board" aria-label="Interactive chess board"></div>
+                                <svg id="coach-overlay-svg" class="coach-overlay-svg" viewBox="0 0 800 800" aria-hidden="true"></svg>
+                            </div>
+
+                            <div class="coach-board-nav">
+                                <button id="btn-reset" type="button" class="tool-button coach-nav-btn" title="Reset position (Up arrow)" aria-label="Reset position" disabled>
+                                    <svg class="coach-reset-icon" viewBox="0 0 24 16" aria-hidden="true"><path d="M10 2 4 8 10 14"></path><path d="M20 2 14 8 20 14" opacity="0.4"></path></svg>
+                                    <span>Reset</span>
+                                </button>
+                                <button id="btn-undo" type="button" class="tool-button coach-nav-btn" title="Previous move (Left arrow)" aria-label="Previous move" disabled>
+                                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                                    <span>Prev</span>
+                                </button>
+                                <button id="btn-redo" type="button" class="tool-button coach-nav-btn" title="Next move (Right arrow)" aria-label="Next move" disabled>
+                                    <span>Next</span>
+                                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                                </button>
+                                <button id="btn-flip" type="button" class="tool-button coach-nav-btn" title="Flip board (F)" aria-label="Flip board">
+                                    <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                                    <span>Flip</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Docked Controls + Coaching History + Drawers + Adaptive Prompt Row -->
+                        <div class="coach-chat-pane" id="coach-chat-pane">
+                            <div class="coach-chat-toolbar">
+                                <select id="pov-select" class="coach-tool-select" aria-label="Coaching side">
+                                    <option value="auto" selected>Turn</option>
+                                    <option value="w">White</option>
+                                    <option value="b">Black</option>
+                                </select>
+                                <select id="auto-coach-select" class="coach-tool-select" aria-label="Automatic alerts">
+                                    <option value="quiet" selected>Manual</option>
+                                    <option value="normal">Auto</option>
+                                    <option value="chatty">Chatty</option>
+                                </select>
+                                <select id="voice-select" class="coach-tool-select" aria-label="Voice mode">
+                                    <option value="zonos" selected>ZONOS3</option>
+                                    <option value="browser">Voice</option>
+                                    <option value="off">Muted</option>
+                                </select>
+                                <div class="coach-voice-controls">
+                                    <button id="btn-replay-speech" type="button" class="coach-icon-square" title="Speak last reply again" aria-label="Speak again" disabled><i class="bi bi-volume-up" aria-hidden="true"></i></button>
+                                    <button id="btn-stop-speech" type="button" class="coach-icon-square" title="Stop speaking" aria-label="Stop speaking" disabled><i class="bi bi-stop-fill" aria-hidden="true"></i></button>
+                                    <button id="btn-clear-chat" type="button" class="coach-icon-square" title="Clear chat history" aria-label="Clear chat history" disabled><i class="bi bi-trash3" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="coach-feed-wrap">
+                                <div id="coach-load-bar" class="coach-load-bar" hidden role="status" aria-live="polite">
+                                    <div class="coach-load-bar-row">
+                                        <span id="coach-load-label" class="coach-load-label">Loading...</span>
+                                        <span id="coach-load-meta" class="coach-load-meta"></span>
+                                    </div>
+                                    <div class="coach-load-track" aria-hidden="true">
+                                        <div id="coach-load-fill" class="coach-load-fill"></div>
+                                    </div>
+                                </div>
+                                <div id="coach-feed" class="coach-feed" role="log" aria-live="polite" aria-label="Pena coaching history">
+                                    <div class="coach-welcome">
+                                        Pick an example above, paste a FEN or PGN, or play moves on the board. Click any button below, hit "Why?" multiple times to dig all the way down to core chess mechanics, or open "More" for "What if...", "Concept lessons", and "Review game".
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Internal zero-shift drawers anchored right above the adaptive quick row -->
+                            <div id="coach-more-drawer" class="coach-drawer" hidden role="region" aria-label="All coaching actions">
+                                <div class="coach-drawer-head">
+                                    <span>All coaching questions</span>
+                                    <button type="button" class="coach-drawer-close" data-close-drawer aria-label="Close menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                                </div>
+                                <div id="coach-more-groups" class="coach-more-groups"></div>
+                            </div>
+
+                            <div id="coach-whatif-drawer" class="coach-drawer" hidden role="region" aria-label="Test any legal move">
+                                <div class="coach-drawer-head">
+                                    <span>What if I play...</span>
+                                    <button type="button" class="coach-drawer-close" data-close-drawer aria-label="Close What if picker"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                                </div>
+                                <div class="coach-whatif-filters" role="group" aria-label="Filter moves by piece">
+                                    <button type="button" class="coach-filter-pill" data-piece-filter="all" aria-pressed="true">All</button>
+                                    <button type="button" class="coach-filter-pill" data-piece-filter="p" aria-pressed="false">Pawn</button>
+                                    <button type="button" class="coach-filter-pill" data-piece-filter="n" aria-pressed="false">N</button>
+                                    <button type="button" class="coach-filter-pill" data-piece-filter="b" aria-pressed="false">B</button>
+                                    <button type="button" class="coach-filter-pill" data-piece-filter="r" aria-pressed="false">R</button>
+                                    <button type="button" class="coach-filter-pill" data-piece-filter="q" aria-pressed="false">Q</button>
+                                    <button type="button" class="coach-filter-pill" data-piece-filter="k" aria-pressed="false">K</button>
+                                </div>
+                                <div id="coach-whatif-moves" class="coach-drawer-grid"></div>
+                            </div>
+
+                            <div id="coach-concepts-drawer" class="coach-drawer" hidden role="region" aria-label="Interactive concept lessons">
+                                <div class="coach-drawer-head">
+                                    <span>Concept lessons</span>
+                                </div>
+                                <div id="coach-concepts-list" class="coach-drawer-grid"></div>
+                            </div>
+
+                            <div class="coach-quick-bar" id="coach-quick-bar" aria-label="Coaching prompts">
+                                <div id="quick-ask-chips" class="coach-quick-row">
+                                    <span class="coach-quick-ghost" style="width: 76px;" aria-hidden="true"></span>
+                                    <span class="coach-quick-ghost" style="width: 92px;" aria-hidden="true"></span>
+                                    <span class="coach-quick-ghost" style="width: 68px;" aria-hidden="true"></span>
+                                </div>
+                                <button id="btn-more-chips" type="button" class="coach-quick-btn coach-quick-more" aria-expanded="false" aria-controls="coach-more-drawer">More</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Plain-English overview, practice guide, tip, and FAQ -->
+                <section class="elo-guide coach-explainer">
+                    <p>Pena (short for <strong>Pretty Educated Neural Advisor</strong>, obviously) is a free chess coach that runs right in your browser. Paste a FEN from any position, paste a full PGN from Chess.com or Lichess, or drag pieces around on the board. Then click a prompt to get a hint, check the main plan, look for threats, or see why a move works.</p>
+                    <p>Every reply shows a "checked" badge that lists the board facts behind what Pena just said. Hover or click any sentence in the chat to replay its arrows and highlighted squares on the board.</p>
+
+                    <h2>Why Pena does not make up moves</h2>
+                    <p>If you have pasted a chess position into a general chatbot, you have probably seen it fall apart fast. It writes a confident paragraph, then tells you to move a knight that isn't there or play a block that breaks the rules. That is pretty useless when you are actually trying to learn why you lost a piece.</p>
+                    <p>Pena skips live language models altogether. Stockfish 18 and local board checks run first on every square, pin, capture, mate threat, and exchange. Those verified facts are then matched to written coaching explanations, and the matching arrows get drawn straight on the board.</p>
+
+                    <h2>What you can practice on this board</h2>
+                    <p>Use "What if..." to test any legal move before committing to it, without spoiling the engine's top choice right away. Click "Why?" more than once to keep digging from the immediate tactic down to candidate comparisons, pawn structure, open files, piece values, and check-escape rules.</p>
+                    <p>If you have a finished game from Chess.com or Lichess, paste the PGN into the box at the top and it loads on its own, or click "Load" to open a saved <code>.pgn</code> file. Step back and forth with "Prev" and "Next", ask about the last move, or run "Review game" for a slide-by-slide look at the turning points. Open "Concept lessons" inside "More" when you want interactive examples of back-rank mates, pins, forks, outposts, and pawn plans. Pena defaults to the local <strong>ZONOS3</strong> voice on WebGPU-capable browsers and uses the built-in browser voice until it finishes loading, and your board position and settings stay saved between visits.</p>
+
+                    <h2>Keyboard shortcuts</h2>
+                    <div class="coach-shortcuts-grid">
+                        <div class="coach-shortcut-group">
+                            <h3>Board and moves</h3>
+                            <ul class="coach-shortcut-list">
+                                <li><span class="coach-shortcut-keys"><kbd>Left</kbd> <kbd>Right</kbd></span><span>Step through moves or lesson slides (hold to scrub fast)</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>Up</kbd> <kbd>Home</kbd></span><span>Jump to the start of the game or first slide</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>Down</kbd> <kbd>End</kbd></span><span>Jump to the end of the game or last slide</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>F</kbd></span><span>Flip the board</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>R</kbd></span><span>Replay the last spoken reply</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>Esc</kbd></span><span>Leave the input box, close a drawer, exit a lesson, or stop speech</span></li>
+                            </ul>
+                        </div>
+                        <div class="coach-shortcut-group">
+                            <h3>Coaching prompts</h3>
+                            <ul class="coach-shortcut-list">
+                                <li><span class="coach-shortcut-keys"><kbd>H</kbd></span><span>Ask for a "Hint"</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>W</kbd></span><span>Ask "Why?" (press again to dig deeper)</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>T</kbd></span><span>Check "Threats"</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>P</kbd></span><span>Show the "Main plan"</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>B</kbd></span><span>Show the "Best move"</span></li>
+                                <li><span class="coach-shortcut-keys"><kbd>Q</kbd> / <kbd>M</kbd></span><span>Open "What if..." or "More" prompts</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="tip">If you want Pena coaching you live while you play on Chess.com, Lichess, or against your own engine setup, it is also built into the free <a href="../app/">A.C.A.S app</a>.</p>
+
+                    <h2>Common questions</h2>
+                    <details>
+                        <summary>What is Pena, and is it free?</summary>
+                        <p>Pena is a free, open-source chess coach built for A.C.A.S. Everything runs locally in your browser, so you do not need an account, subscription, or API key to use it.</p>
+                    </details>
+                    <details>
+                        <summary>Does Pena make up fake moves like normal chatbots?</summary>
+                        <p>No. Pena checks every move, pin, mate threat, and recapture with Stockfish 18 and local board code before picking an explanation. You can click the "checked" badge under any reply to inspect the exact facts it used.</p>
+                    </details>
+                    <details>
+                        <summary>Can I paste a game from Chess.com or Lichess?</summary>
+                        <p>Yes. Paste a single FEN or a full PGN move list into the box at the top and it loads automatically without pressing Enter. You can also click "Load" to open a <code>.pgn</code> file from your device. PGNs fill the "Prev" and "Next" controls and turn on "My last move", "Their last move", and "Review game" walkthroughs.</p>
+                    </details>
+                    <details>
+                        <summary>What happens when I click "Why?" more than once?</summary>
+                        <p>Each click goes a layer deeper instead of repeating the previous sentence. Pena starts with why the last claim holds, then compares a tempting alternative, highlights the board geometry behind the idea, pulls a matching chess principle, explains piece values or check-escape rules, and wraps up with a checks, captures, and threats scan.</p>
+                    </details>
+                    <details>
+                        <summary>How do the voice options work?</summary>
+                        <p>When your browser supports WebGPU, Pena defaults to the local <strong>ZONOS3</strong> English voice and waits for Stockfish and the coaching data to finish before downloading it in the background. Replies still speak right away using your browser's built-in voice while ZONOS3 loads. On data-saver, slow 2G, or non-WebGPU devices it sticks with browser voice automatically, and you can switch to "Voice" or "Muted" at any time to cancel a download. Your choice is remembered the next time you open the page, and you can read more about how Pena was built in <a href="../blog/why-i-removed-the-llm-from-pena/">Why I Removed the LLM From Pena</a> and the earlier <a href="../blog/building-pena-local-chess-coach/">Pena voice and PINDEF devlog</a>.</p>
+                    </details>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+
+        <footer>
+            <div class="site-footer-knight" data-piece="knight" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../">Home</a>
+                        <a href="../coach/">AI Chess Coach</a>
+                        <a href="../install/">Installation</a>
+                        <a href="../usage/">Usage Guide</a>
+                        <a href="../troubleshoot/">Help</a>
+                        <a href="../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../tools/">All tools</a>
+                        <a href="../tools/eloeye/">EloEye</a>
+                        <a href="../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../tools/booksmith/">BookSmith</a>
+                        <a href="../tools/game-exporter/">Export Matches</a>
+                        <a href="../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../contributing/">Contributing</a>
+                        <a href="../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../privacy/">Privacy Policy</a>
+                        <a href="../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../assets/js/site-additional-content.js"></script>
+    <script type="module" src="coach.js"></script>
+</body>
+</html>

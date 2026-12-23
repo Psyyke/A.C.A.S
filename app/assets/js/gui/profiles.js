@@ -234,7 +234,7 @@ function addProfileTabItem(tabsElem, profileName, isDefault) {
 
     if(!isDefault) {
         const removalButton = document.createElement('div');
-              removalButton.innerText = '❌';
+              removalButton.innerHTML = '<img class="app-emoji-icon" src="assets/images/icons/cross.svg" alt="" aria-hidden="true">';
               removalButton.classList.add('profile-removal-button');
               removalButton.classList.add('no-select');
               removalButton.title = 'Remove profile';

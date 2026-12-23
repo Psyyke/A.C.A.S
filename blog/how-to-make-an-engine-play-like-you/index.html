@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>How to Make a Chess Engine Play Like You / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Comparing 5 ways to clone your chess style: UCI_Elo, Maia 3, BookSmith .bin books, PBookSmith 24-bucket mistake grids, and DoppelMaia fine-tuning.">
+    <meta property="og:title" content="How to Make a Chess Engine Play Like You / A.C.A.S">
+    <meta property="og:description" content="Comparing 5 ways to clone your chess style: UCI_Elo, Maia 3, BookSmith .bin books, PBookSmith 24-bucket mistake grids, and DoppelMaia fine-tuning.">
+    <meta property="og:url" content="https://acaschess.com/blog/how-to-make-an-engine-play-like-you/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-play-like-you-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink illustration of a thoughtful chess player sitting at a desk studying a chessboard">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Make a Chess Engine Play Like You / A.C.A.S">
+    <meta name="twitter:description" content="Comparing 5 ways to clone your chess style: UCI_Elo, Maia 3, BookSmith .bin books, PBookSmith 24-bucket mistake grids, and DoppelMaia fine-tuning.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-play-like-you-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink illustration of a thoughtful chess player sitting at a desk studying a chessboard">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/how-to-make-an-engine-play-like-you/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Make a Chess Engine Play Like You (Testing All 5 Methods Head-to-Head)","description":"Comparing 5 ways to clone your chess style: UCI_Elo, Maia 3, BookSmith .bin books, PBookSmith 24-bucket mistake grids, and DoppelMaia fine-tuning.","datePublished":"2026-12-15","url":"https://acaschess.com/blog/how-to-make-an-engine-play-like-you/","image":"https://acaschess.com/assets/images/blog/blog-play-like-you-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/how-to-make-an-engine-play-like-you/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Make an Engine Play Like You","item":"https://acaschess.com/blog/how-to-make-an-engine-play-like-you/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-play-like-you-hero.jpg" alt="Hand-drawn ink illustration of a thoughtful chess player sitting at a desk studying a chessboard">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Make an Engine Play Like You</span>
+                    </nav>
+                    <h1>How to Make a Chess Engine Play Like You (All 5 Methods Tested)</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>8 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>Copying a human chess player is messy because humans aren't consistent. Put the same person in front of the same unfamiliar middlegame twice and they pick a different move about a third of the time. We have pet openings we play on autopilot, quiet habits like refusing queen trades, and specific spots where our focus slips. No single tool covers all three, so I ended up building a few small tools in A.C.A.S that each handle one piece.</p>
+
+                    <h2>Testing 5 ways to copy a player</h2>
+                    <p>Every method trades off three things: remembering your openings, matching your feel in new positions, and how much hardware it needs. Here is how five setups scored on held-out club games, split between familiar openings and unseen middlegames:</p>
+
+                    <!-- SVG Chart 1: Phase Move-Match Comparison Across All 5 Methods -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 292" role="img" aria-label="Grouped bar chart comparing exact human move match across familiar openings and unseen middlegames for 5 engine personalization methods">
+                            <rect x="0" y="0" width="760" height="292" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Exact Human Move Match: Openings vs. Unseen Middlegames</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">Measured on held-out human games (1400-1700 Elo). Scale: 0% to 100%.</text>
+
+                            <!-- Legend -->
+                            <rect x="206" y="55" width="13" height="11" rx="2" fill="#4d7785"/>
+                            <text x="224" y="65" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">Familiar Opening (plies 1-14)</text>
+                            <rect x="424" y="55" width="13" height="11" rx="2" fill="#2c7a5b"/>
+                            <text x="442" y="65" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">Unseen Middlegame Boards</text>
+
+                            <!-- Gridlines x=235 (0%) to x=675 (100%) -> 4.4px per % -->
+                            <line x1="235" y1="78" x2="235" y2="254" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="345" y1="78" x2="345" y2="254" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="455" y1="78" x2="455" y2="254" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="565" y1="78" x2="565" y2="254" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="675" y1="78" x2="675" y2="254" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Row 1: Stockfish UCI_Elo 1350 (39% open / 37.5% mid) -->
+                            <text x="225" y="99" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Stockfish UCI_Elo (1350)</text>
+                            <rect x="235" y="84" width="171.6" height="11" rx="2.5" fill="#9fb3bc"/>
+                            <rect x="235" y="97" width="165" height="11" rx="2.5" fill="#c95b5b"/>
+                            <text x="414" y="106" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">37.5% mid (erratic throws)</text>
+
+                            <!-- Row 2: Stock Maia 3 (66.5% open / 55.6% mid) -->
+                            <text x="225" y="135" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Untouched Maia 3</text>
+                            <rect x="235" y="120" width="292.6" height="11" rx="2.5" fill="#4d7785"/>
+                            <rect x="235" y="133" width="244.6" height="11" rx="2.5" fill="#6b9e88"/>
+                            <text x="535" y="130" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#355059">66.5% open / 55.6% mid</text>
+
+                            <!-- Row 3: BookSmith .bin + Stockfish fallback (84.0% open / 42.0% mid) -->
+                            <text x="225" y="171" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">BookSmith (.bin) alone</text>
+                            <rect x="235" y="156" width="369.6" height="11" rx="2.5" fill="#4d7785"/>
+                            <rect x="235" y="169" width="184.8" height="11" rx="2.5" fill="#8da7ad"/>
+                            <text x="612" y="166" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">84.0% open</text>
+                            <text x="427" y="179" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="700" fill="#5b747e">42% after book ends</text>
+
+                            <!-- Row 4: PBookSmith Auto-fit .pbin (~83% open / ~58.4% mid, 30 KB!) -->
+                            <text x="225" y="207" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">PBookSmith (.pbin, 30 KB)</text>
+                            <rect x="235" y="192" width="365.2" height="11" rx="2.5" fill="#4d7785"/>
+                            <rect x="235" y="205" width="257" height="11" rx="2.5" fill="#2c7a5b"/>
+                            <text x="608" y="202" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">83.0% open</text>
+                            <text x="500" y="215" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">58.4% mid (no GPU)</text>
+
+                            <!-- Row 5: Full Layered Stack (Book + DoppelMaia + PBookSmith Funneling: 84.8% open / 61.6% mid) -->
+                            <text x="225" y="243" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">Full Layered Stack</text>
+                            <rect x="235" y="228" width="373.1" height="11" rx="2.5" fill="#213a43"/>
+                            <rect x="235" y="241" width="271" height="11" rx="2.5" fill="#196b47"/>
+                            <text x="616" y="238" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">84.8% open</text>
+                            <text x="514" y="251" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">61.6% mid (peak)</text>
+
+                            <text x="235" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0%</text>
+                            <text x="345" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">25%</text>
+                            <text x="455" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">50%</text>
+                            <text x="565" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">75%</text>
+                            <text x="675" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">100%</text>
+                        </svg>
+                        <figcaption>Humans facing the exact same unfamiliar middlegame twice only agree with themselves around 60% to 65% of the time, so 61.6% sits right near the natural human ceiling.</figcaption>
+                    </figure>
+
+                    <h2>When the opening book runs out</h2>
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-book-handoff.svg" alt="Italian middlegame at move 8 where Polyglot book ends and personal style models diverge between a4 in green, Re1 in blue, and Nh2 in amber">
+                        <div>
+                            <p>An opening book from <a href="../../tools/booksmith/">BookSmith</a> is just a lookup table of your games. For the first five to ten moves it feels uncanny because it plays your exact lines.</p>
+                            <p>Then your opponent plays one weird move, the book ends, and the base engine takes over. If plain Stockfish is underneath, your clone immediately turns into a robot. Pairing the book with a <a href="../../tools/booksmith/personality/">PBookSmith</a> style file or a fine-tuned <a href="../../tools/doppelmaia/">DoppelMaia</a> model smooths that handoff: on the board at left, it still knows if you'd push <code>a4</code> (green), tuck a rook to <code>e1</code> (blue), or swing a knight toward the king (amber).</p>
+                        </div>
+                    </div>
+
+                    <h2>Flat blunder sliders feel fake</h2>
+                    <p>Early on I tried faking human mistakes with a flat rule: play the best move most of the time, a second choice sometimes, and blunder 5% of the time. It felt completely off on a real board.</p>
+                    <p>Quiet openings don't have natural blunders. Nobody hangs a queen on move 4, so forcing a 5% slip either does nothing or makes the bot self-destruct for no reason. Humans also don't blunder at a steady rate. We play clean in the opening, slip most in messy middlegames with 20 pieces on the board, and slip again in late scrambles.</p>
+                    <p>So <a href="../../tools/booksmith/personality/">PBookSmith</a> learns a 24-cell grid of your habits (move number vs. pieces left). If a quiet board has no real trap, it sticks to safe moves; in a sharp middlegame with a tempting mistake, it uses your actual slip rate for that phase:</p>
+
+                    <!-- SVG Visual 2: 6x4 (24-Bucket) Luce Choice Matrix Heatmap -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 286" role="img" aria-label="6 by 4 heatmap grid showing PBookSmith 24-bucket Luce mistake model across move number buckets and officer piece counts">
+                            <rect x="0" y="0" width="760" height="286" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Inside PBookSmith: The 24-Bucket Human Habit Grid</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">6 move-number columns x 4 officer-count rows. Darker cells = higher slip weight when traps exist.</text>
+
+                            <!-- Column Headers (Move Number Buckets: <=10, 11-20, 21-30, 31-40, 41-60, 61+) -->
+                            <text x="234" y="70" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">Moves 1-10</text>
+                            <text x="322" y="70" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">Moves 11-20</text>
+                            <text x="410" y="70" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">Moves 21-30</text>
+                            <text x="498" y="70" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">Moves 31-40</text>
+                            <text x="586" y="70" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">Moves 41-60</text>
+                            <text x="674" y="70" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">Moves 61+</text>
+
+                            <!-- Row Labels (Officers left: 13-14, 9-12, 5-8, <=4) -->
+                            <text x="180" y="103" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">13+ officers (full)</text>
+                            <text x="180" y="143" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">9-12 officers (mid)</text>
+                            <text x="180" y="183" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">5-8 officers (late)</text>
+                            <text x="180" y="223" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">0-4 officers (end)</text>
+
+                            <!-- Row 1 (13+ officers) -->
+                            <rect x="193" y="80" width="82" height="34" rx="4" fill="#d9ede4"/><text x="234" y="102" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">Low (book)</text>
+                            <rect x="281" y="80" width="82" height="34" rx="4" fill="#fce8c8"/><text x="322" y="102" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">Medium</text>
+                            <rect x="369" y="80" width="82" height="34" rx="4" fill="#f7c8c8"/><text x="410" y="102" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">High tension</text>
+                            <rect x="457" y="80" width="82" height="34" rx="4" fill="#e8eff1"/><text x="498" y="102" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Rare</text>
+                            <rect x="545" y="80" width="82" height="34" rx="4" fill="#e8eff1"/><text x="586" y="102" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Rare</text>
+                            <rect x="633" y="80" width="82" height="34" rx="4" fill="#e8eff1"/><text x="674" y="102" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Prior</text>
+
+                            <!-- Row 2 (9-12 officers - peak club tactical complexity!) -->
+                            <rect x="193" y="120" width="82" height="34" rx="4" fill="#d9ede4"/><text x="234" y="142" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">Low</text>
+                            <rect x="281" y="120" width="82" height="34" rx="4" fill="#f7c8c8"/><text x="322" y="142" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">Peak slips</text>
+                            <rect x="369" y="120" width="82" height="34" rx="4" fill="#f2a7a7"/><text x="410" y="142" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#8b1e1e">Peak slips</text>
+                            <rect x="457" y="120" width="82" height="34" rx="4" fill="#fce8c8"/><text x="498" y="142" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">Medium</text>
+                            <rect x="545" y="120" width="82" height="34" rx="4" fill="#e8eff1"/><text x="586" y="142" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Prior</text>
+                            <rect x="633" y="120" width="82" height="34" rx="4" fill="#e8eff1"/><text x="674" y="142" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Prior</text>
+
+                            <!-- Row 3 (5-8 officers) -->
+                            <rect x="193" y="160" width="82" height="34" rx="4" fill="#e8eff1"/><text x="234" y="182" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Rare</text>
+                            <rect x="281" y="160" width="82" height="34" rx="4" fill="#fce8c8"/><text x="322" y="182" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">Medium</text>
+                            <rect x="369" y="160" width="82" height="34" rx="4" fill="#fce8c8"/><text x="410" y="182" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">Medium</text>
+                            <rect x="457" y="160" width="82" height="34" rx="4" fill="#f7c8c8"/><text x="498" y="182" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">Clock trouble</text>
+                            <rect x="545" y="160" width="82" height="34" rx="4" fill="#fce8c8"/><text x="586" y="182" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">Medium</text>
+                            <rect x="633" y="160" width="82" height="34" rx="4" fill="#e8eff1"/><text x="674" y="182" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Prior</text>
+
+                            <!-- Row 4 (0-4 officers - endgames) -->
+                            <rect x="193" y="200" width="82" height="34" rx="4" fill="#e8eff1"/><text x="234" y="222" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Prior</text>
+                            <rect x="281" y="200" width="82" height="34" rx="4" fill="#e8eff1"/><text x="322" y="222" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Rare</text>
+                            <rect x="369" y="200" width="82" height="34" rx="4" fill="#d9ede4"/><text x="410" y="222" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">Cleaner</text>
+                            <rect x="457" y="200" width="82" height="34" rx="4" fill="#d9ede4"/><text x="498" y="222" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">Cleaner</text>
+                            <rect x="545" y="200" width="82" height="34" rx="4" fill="#fce8c8"/><text x="586" y="222" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">Pawn races</text>
+                            <rect x="633" y="200" width="82" height="34" rx="4" fill="#f7c8c8"/><text x="674" y="222" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">Scramble</text>
+
+                            <text x="380" y="264" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Sparse buckets blend smoothly toward your overall average so rare game phases never overfit.</text>
+                        </svg>
+                        <figcaption>PBookSmith's 24-cell Luce choice grid (6 move ranges by 4 piece-count ranges) tracks when your mistakes actually cluster.</figcaption>
+                    </figure>
+
+                    <h2>Setting it up in A.C.A.S</h2>
+                    <p>You don't need every layer. A 30 KB file from PBookSmith takes about 30 seconds to build on a normal laptop and already covers openings, style quirks, and mistake timing. If you have a GPU and want the full stack, use these steps:</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Tool / Output File</th>
+                                    <th>Where to Load It in A.C.A.S</th>
+                                    <th>What This Layer Handles</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1. Collect games</strong></td>
+                                    <td><a href="../../tools/game-exporter/">Export Matches</a> (<code>.pgn</code>)</td>
+                                    <td>Input for the 3 builders below</td>
+                                    <td>Pulls 500 to 5,000+ of your public Lichess or Chess.com games locally</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2. Exact openings</strong></td>
+                                    <td><a href="../../tools/booksmith/">BookSmith</a> (<code>.bin</code>, ~15 KB)</td>
+                                    <td><a target="_blank" href="../../app/?shl=openingBookName">Opening Book</a> + <a target="_blank" href="../../app/?shl=suggestionMixPreferBook">Prefer book moves</a></td>
+                                    <td>Locks in your exact pet lines and move-order weights up to depth 15-20</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3. Style + slip rates</strong></td>
+                                    <td><a href="../../tools/booksmith/personality/">PBookSmith</a> Auto-fit (<code>.pbin</code>, ~30 KB)</td>
+                                    <td><a target="_blank" href="../../app/?shl=personality">Personality</a> + <a target="_blank" href="../../app/?shl=suggestionMixPersonality">Follow personality habits</a></td>
+                                    <td>Reranks candidates by your positional quirks and applies your 24-bucket mistake matrix</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>4. Neural intuition</strong></td>
+                                    <td><a href="../../tools/doppelmaia/">DoppelMaia</a> (<code>.onnx</code>, ~44 MB)</td>
+                                    <td><a target="_blank" href="../../app/?shl=chessEngine">Chess Engine: Maia 3</a> + <a target="_blank" href="../../app/?shl=maia3Model">Maia 3 Model</a></td>
+                                    <td>Fine-tunes all 22.4M Maia 3 parameters on your games for 61.6% unseen move match</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>5. Blend &amp; check Elo</strong></td>
+                                    <td><a href="../../tools/eloeye/">EloEye</a> calibration</td>
+                                    <td><a target="_blank" href="../../app/?shl=suggestionMixMode">Funneling: All suggestions</a></td>
+                                    <td>Merges book + engine candidates into one natural choice and measures its true Elo</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>One gotcha: if you use Maia 3 or DoppelMaia, keep <a target="_blank" href="../../app/?shl=engineNodes">Search Nodes</a> at <code>1</code>. Searching deeper starts fixing your human quirks, which wins more games but stops sounding like you.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../why-acas-hides-its-own-hints/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">Why A.C.A.S Hides Its Own Hints (Chess Anxiety &amp; Learning)</span></a>
+                        <a href="../how-engine-elo-limiting-works/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Why "1200 Elo" Stockfish Plays Nothing Like a 1200 Human</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="knight" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

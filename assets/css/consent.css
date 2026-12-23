@@ -223,3 +223,61 @@
         transition: none;
     }
 }
+
+html[data-site-theme="dark"] #klaro {
+    --dark1: #161616;
+    --dark2: #9f9f9f;
+    --dark3: #9f9f9f;
+    --light1: #f3f3f3;
+    --light2: #212121;
+    --light3: #9f9f9f;
+    --white2: #303030;
+    --white3: #161616;
+    --green1: #5a5a5a;
+    --green2: #5a5a5a;
+    --green3: #5a5a5a;
+    --blue1: #5a5a5a;
+}
+
+html[data-site-theme="dark"] #klaro .cookie-notice:not(.cookie-modal-notice),
+html[data-site-theme="dark"] #klaro .cookie-modal .cm-modal.cm-klaro {
+    border-color: #414141;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+html[data-site-theme="dark"] #klaro .cookie-notice .cn-body::before {
+    background-color: transparent;
+    filter: brightness(1.15);
+}
+
+html[data-site-theme="dark"] #klaro .cookie-modal .cm-modal .cm-header {
+    border-bottom-color: #303030;
+}
+
+html[data-site-theme="dark"] #klaro .cookie-modal .cm-modal .cm-footer {
+    background: #0f0f0f;
+    border-top-color: #282828;
+}
+
+html[data-site-theme="dark"] #klaro .cm-btn {
+    border-color: #414141;
+    color: #f3f3f3;
+    background: #1e1e1e;
+}
+
+html[data-site-theme="dark"] #klaro .cm-btn:hover:not(:disabled) {
+    background: #292929;
+}
+
+html[data-site-theme="dark"] #klaro a {
+    color: #f3f3f3;
+}
+
+html[data-site-theme="dark"] #klaro a:hover,
+html[data-site-theme="dark"] #klaro a:focus-visible {
+    color: #ffffff;
+}
+
+html[data-site-theme="dark"] #klaro .cookie-modal .cm-modal .hide:hover {
+    background: #282828;
+}

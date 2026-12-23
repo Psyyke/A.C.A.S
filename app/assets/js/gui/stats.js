@@ -1,5 +1,14 @@
 import { beggingFloaty, userStatElements } from './elementDeclarations.js';
 
+const UNIQUE_POSITIONS_KEY = 'uniquePositions';
+const UNIQUE_POSITIONS_FILTER_KEY = 'uniquePositionsFilter';
+const BLOOM_BYTES = 32768; // 262,144 bits (~43.7 KB base64)
+const BLOOM_BITS = BLOOM_BYTES * 8;
+const BLOOM_MASK = BLOOM_BITS - 1;
+const BLOOM_HASHES = 5;
+
+let uniquePositionsFilter = null;
+
 function showBeggingFloaty(minutes) {
     if(window.AcasInstances?.some(({ instance }) => !instance.instanceClosed)) return false;
     const hoursText = beggingFloaty?.querySelector('b');
@@ -55,20 +64,90 @@ function getUserUsageStat(key) {
     };
 }
 
-function getAllUserUsageStats() {
-    const stats = [];
-    const storageKeys = Object.keys(localStorage);
+export function normalizeUniquePositionKey(fen) {
+    if(typeof fen !== 'string') return null;
+    const trimmed = fen.trim();
+    if(!trimmed || !trimmed.includes('/')) return null;
 
-    for(let i = 0; i < storageKeys.length; i++) {
-        if(!storageKeys[i].startsWith(USER_USAGE_PREFIX)) continue;
+    // Keep placement, turn, castling, and en passant; ignore move clocks so
+    // transpositions and repeated positions across games never double-count.
+    const parts = trimmed.split(/\s+/);
+    return parts.slice(0, 4).join(' ');
+}
 
-        const cleanKey = storageKeys[i].replace(USER_USAGE_PREFIX, '');
-        const stat = getUserUsageStat(cleanKey);
+function hashPositionPair(key) {
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b1;
+    for(let i = 0; i < key.length; i++) {
+        const c = key.charCodeAt(i);
+        h1 ^= c;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = Math.imul(h2 ^ c, 0x85ebca6b);
+        h2 = (h2 << 13) | (h2 >>> 19);
+    }
+    h1 ^= h1 >>> 16;
+    h1 = Math.imul(h1, 0x85ebca6b);
+    h1 ^= h1 >>> 13;
+    h2 ^= h2 >>> 16;
+    h2 = Math.imul(h2, 0xc2b2ae35);
+    h2 ^= h2 >>> 16;
+    // Ensure h2 is odd so step size is coprime with power-of-two BLOOM_BITS.
+    return [h1 >>> 0, (h2 >>> 0) | 1];
+}
 
-        if(stat) stats.push(stat);
+function loadUniquePositionsFilter() {
+    if(uniquePositionsFilter) return uniquePositionsFilter;
+
+    const bytes = new Uint8Array(BLOOM_BYTES);
+    try {
+        const stored = localStorage.getItem(USER_USAGE_PREFIX + UNIQUE_POSITIONS_FILTER_KEY);
+        if(stored) {
+            const binary = atob(stored);
+            const len = Math.min(binary.length, BLOOM_BYTES);
+            for(let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+        }
+    } catch(error) {
+        // Ignore corrupt or unavailable filter storage and start clean.
+    }
+    uniquePositionsFilter = bytes;
+    return bytes;
+}
+
+function saveUniquePositionsFilter(bytes) {
+    try {
+        const chunks = [];
+        for(let i = 0; i < bytes.length; i += 0x8000) {
+            chunks.push(String.fromCharCode(...bytes.subarray(i, i + 0x8000)));
+        }
+        localStorage.setItem(USER_USAGE_PREFIX + UNIQUE_POSITIONS_FILTER_KEY, btoa(chunks.join('')));
+    } catch(error) {
+        // Storage quota or privacy mode must never interrupt live board updates.
+    }
+}
+
+export function recordUniquePosition(fen) {
+    const key = normalizeUniquePositionKey(fen);
+    if(!key) return false;
+
+    const bytes = loadUniquePositionsFilter();
+    const [h1, h2] = hashPositionPair(key);
+
+    let alreadySeen = true;
+    for(let i = 0; i < BLOOM_HASHES; i++) {
+        const bit = (h1 + Math.imul(i, h2)) & BLOOM_MASK;
+        const byteIdx = bit >>> 3;
+        const mask = 1 << (bit & 7);
+        if((bytes[byteIdx] & mask) === 0) {
+            alreadySeen = false;
+            bytes[byteIdx] |= mask;
+        }
     }
 
-    return stats;
+    if(alreadySeen) return false;
+
+    saveUniquePositionsFilter(bytes);
+    incrementUserUsageStat(UNIQUE_POSITIONS_KEY, 1);
+    return true;
 }
 
 export function updateUserUsageStats(key = null, value = null) {

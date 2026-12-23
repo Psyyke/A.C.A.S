@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>The Hidden Cost of Showing 5 Arrows: MultiPV Benchmarked / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Benchmarking Stockfish 18 Lite from MultiPV 1 to 16: asking for 8 lines costs 4 full plies of depth on a fixed timer and takes 8.3x longer at fixed depth.">
+    <meta property="og:title" content="The Hidden Cost of Showing 5 Arrows: MultiPV Benchmarked / A.C.A.S">
+    <meta property="og:description" content="Benchmarking Stockfish 18 Lite from MultiPV 1 to 16: asking for 8 lines costs 4 full plies of depth on a fixed timer and takes 8.3x longer at fixed depth.">
+    <meta property="og:url" content="https://acaschess.com/blog/multipv-movetime-depth-benchmark/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-multipv-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn pencil sketch of a dizzy white chess rook throwing its hands up under five swirling move arrows beside a tipping hourglass">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Hidden Cost of Showing 5 Arrows: MultiPV Benchmarked / A.C.A.S">
+    <meta name="twitter:description" content="Benchmarking Stockfish 18 Lite from MultiPV 1 to 16: asking for 8 lines costs 4 full plies of depth on a fixed timer and takes 8.3x longer at fixed depth.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-multipv-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn pencil sketch of a dizzy white chess rook throwing its hands up under five swirling move arrows beside a tipping hourglass">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/multipv-movetime-depth-benchmark/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The Hidden Cost of Showing 5 Arrows: MultiPV, Movetime, and Depth Benchmarked","description":"Measuring Stockfish 18 Lite across MultiPV 1, 2, 3, 5, 8, and 16 under fixed Movetime and fixed Depth to show exact ply loss, top-move flips, and hidden personality MultiPV costs.","datePublished":"2026-12-13","url":"https://acaschess.com/blog/multipv-movetime-depth-benchmark/","image":"https://acaschess.com/assets/images/blog/blog-multipv-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/multipv-movetime-depth-benchmark/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"MultiPV & Movetime Benchmark","item":"https://acaschess.com/blog/multipv-movetime-depth-benchmark/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-multipv-hero.jpg" alt="Hand-drawn pencil sketch of a dizzy white chess rook throwing its hands up under five swirling move arrows beside a tipping hourglass">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>MultiPV &amp; Movetime Benchmark</span>
+                    </nav>
+                    <h1>The Hidden Cost of Showing 5 Arrows: MultiPV Benchmarked</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>7 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>Cranking <a target="_blank" href="../../app/?shl=moveSuggestionAmount">Move Suggestions</a> from 1 arrow up to 3 or 5 feels like it should be free. The engine is already scanning the board, so why not show the runners-up?</p>
+                    <p>I assumed the same thing until I timed it. Asking Stockfish to rank five moves instead of one weakens the #1 arrow on a short timer, sometimes enough to flip which move it recommends.</p>
+
+                    <h2>Why ranking 5 moves slows down #1</h2>
+                    <p>At 1 arrow (<code>MultiPV = 1</code>), Stockfish relies on alpha-beta pruning: as soon as it finds one refutation to a bad move, it throws that branch away without measuring <em>how</em> bad it is. Ask for 5 or 8 arrows and it loses that shortcut on all of them. It has to score every runner-up accurately before going one ply deeper. That eats a big chunk of lookahead:</p>
+
+                    <!-- SVG Chart 1: Search Depth Reached vs MultiPV at 200 ms and 500 ms -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 282" role="img" aria-label="Line chart showing Stockfish 18 Lite search depth dropping by 4 to 5.8 plies as MultiPV increases from 1 to 16 at 200 ms and 500 ms">
+                            <rect x="0" y="0" width="760" height="282" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Search Depth Lost as MultiPV Rises (Stockfish 18 Lite WASM)</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">Measured across 12 positions under fixed 200 ms and 500 ms timers. Y-axis zoomed 11 to 21 plies.</text>
+
+                            <!-- Legend -->
+                            <circle cx="170" cy="60" r="5" fill="#196b47"/>
+                            <text x="181" y="64" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">500 ms timer (20.1 to 14.3 plies)</text>
+                            <circle cx="420" cy="60" r="5" fill="#4d7785"/>
+                            <text x="431" y="64" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">200 ms timer (17.7 to 12.5 plies)</text>
+
+                            <!-- Plot box: x from 110 (MPV 1) to 680 (MPV 16) at discrete columns: 110, 224, 338, 452, 566, 680 -->
+                            <!-- Y from y=82 (21 plies) to y=232 (11 plies) -> 15px per ply -->
+                            <line x1="90" y1="97" x2="700" y2="97" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="80" y="101" text-anchor="end" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#355059">20 plies</text>
+                            <line x1="90" y1="142" x2="700" y2="142" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="80" y="146" text-anchor="end" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#355059">17 plies</text>
+                            <line x1="90" y1="187" x2="700" y2="187" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="80" y="191" text-anchor="end" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#355059">14 plies</text>
+                            <line x1="90" y1="232" x2="700" y2="232" stroke="#8da7ad" stroke-width="1.5"/>
+                            <text x="80" y="236" text-anchor="end" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="#355059">11 plies</text>
+
+                            <!-- 500ms curve: 20.08->95.8, 18.58->118.3, 17.92->128.2, 16.83->144.5, 15.92->158.2, 14.25->183.3 -->
+                            <polyline fill="none" stroke="#196b47" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="110,95.8 224,118.3 338,128.2 452,144.5 566,158.2 680,183.3"/>
+                            <circle cx="110" cy="95.8" r="5" fill="#196b47"/><text x="110" y="85" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">20.1</text>
+                            <circle cx="224" cy="118.3" r="5" fill="#196b47"/><text x="224" y="108" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">18.6</text>
+                            <circle cx="338" cy="128.2" r="5" fill="#196b47"/><text x="338" y="118" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">17.9</text>
+                            <circle cx="452" cy="144.5" r="5" fill="#196b47"/><text x="452" y="134" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">16.8</text>
+                            <circle cx="566" cy="158.2" r="5" fill="#196b47"/><text x="566" y="148" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">15.9</text>
+                            <circle cx="680" cy="183.3" r="5" fill="#196b47"/><text x="680" y="173" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">14.3</text>
+
+                            <!-- 200ms curve: 17.67->132.0, 16.83->144.5, 15.75->160.8, 14.58->178.3, 13.67->192.0, 12.50->209.5 -->
+                            <polyline fill="none" stroke="#4d7785" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="110,132.0 224,144.5 338,160.8 452,178.3 566,192.0 680,209.5"/>
+                            <circle cx="110" cy="132.0" r="5" fill="#4d7785"/><text x="110" y="150" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#355059">17.7</text>
+                            <circle cx="224" cy="144.5" r="5" fill="#4d7785"/><text x="224" y="162" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#355059">16.8</text>
+                            <circle cx="338" cy="160.8" r="5" fill="#4d7785"/><text x="338" y="178" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#355059">15.8</text>
+                            <circle cx="452" cy="178.3" r="5" fill="#4d7785"/><text x="452" y="196" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#355059">14.6</text>
+                            <circle cx="566" cy="192.0" r="5" fill="#4d7785"/><text x="566" y="210" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#a62b2b">13.7 (-4.0)</text>
+                            <circle cx="680" cy="209.5" r="5" fill="#4d7785"/><text x="680" y="226" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#a62b2b">12.5 (-5.2)</text>
+
+                            <!-- X-axis labels -->
+                            <text x="110" y="254" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">MultiPV 1</text>
+                            <text x="224" y="254" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#213a43">MultiPV 2</text>
+                            <text x="338" y="254" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#213a43">MultiPV 3</text>
+                            <text x="452" y="254" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#213a43">MultiPV 5</text>
+                            <text x="566" y="254" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#a62b2b">MultiPV 8</text>
+                            <text x="680" y="254" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="12" font-weight="700" fill="#a62b2b">MultiPV 16</text>
+                        </svg>
+                        <figcaption>Going from 1 arrow to 5 arrows costs roughly 3.1 full plies of lookahead; asking for 8 candidates costs 4.0 to 4.2 plies.</figcaption>
+                    </figure>
+
+                    <h2>When splitting the timer flips the best move</h2>
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-multipv-split.svg" alt="Middlegame position where MultiPV 1 at 200 ms finds Nxc6 in green at depth 18 while MultiPV 8 drops to depth 14 and picks Bg5 in amber">
+                        <div>
+                            <p>On quiet boards, losing three or four plies barely matters. In a sharp position, it can flip the top move.</p>
+                            <p>With a 200 ms timer and 1 arrow here, Stockfish reached depth 18 and found <strong><code>Nxc6!</code></strong> (green arrow), wrecking Black's queenside pawns. With the same 200 ms timer and 8 arrows, it only reached depth 14 and picked <code>Bg5</code> (amber arrow) instead.</p>
+                        </div>
+                    </div>
+
+                    <h2>The hidden cost of personalities</h2>
+                    <p>If you use a fixed depth instead of a timer, you keep the accuracy and pay in time. Going from 1 arrow to 8 takes over 8x longer to hit the same depth:</p>
+
+                    <!-- SVG Chart 2: Wall-Clock Time Required to Reach Fixed Depth 11 -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 226" role="img" aria-label="Horizontal bar chart showing wall-clock time to reach fixed Depth 11 rising from 11.4 ms at MultiPV 1 up to 166.0 ms at MultiPV 16">
+                            <rect x="0" y="0" width="760" height="226" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Time Needed to Reach Fixed Depth 11 (Stockfish 18 Lite)</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">Holding depth constant exposes the true node multiplier of wide MultiPV windows.</text>
+
+                            <!-- Gridlines x=240 (0 ms) to x=640 (180 ms) -> 2.222px per ms -->
+                            <line x1="240" y1="60" x2="240" y2="190" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="351" y1="60" x2="351" y2="190" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="462" y1="60" x2="462" y2="190" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="573" y1="60" x2="573" y2="190" stroke="#e6eef0" stroke-width="1"/>
+
+                            <text x="230" y="82" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#196b47">MultiPV 1 (1 arrow)</text>
+                            <rect x="240" y="66" width="25.3" height="20" rx="3" fill="#196b47"/>
+                            <text x="273" y="81" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">11.4 ms (16.7k nodes, 1.0x)</text>
+
+                            <text x="230" y="114" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">MultiPV 3 (3 arrows)</text>
+                            <rect x="240" y="98" width="66.9" height="20" rx="3" fill="#2c7a5b"/>
+                            <text x="315" y="113" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">30.1 ms (38.2k nodes, 2.6x)</text>
+
+                            <text x="230" y="146" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">MultiPV 8 (Personality active)</text>
+                            <rect x="240" y="130" width="210.9" height="20" rx="3" fill="#d49526"/>
+                            <text x="459" y="145" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">94.9 ms (101.6k nodes, 8.3x)</text>
+
+                            <text x="230" y="178" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">MultiPV 16 (Repertoire fit)</text>
+                            <rect x="240" y="162" width="368.9" height="20" rx="3" fill="#c95b5b"/>
+                            <text x="617" y="177" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">166.0 ms (14.6x)</text>
+
+                            <text x="240" y="210" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0 ms</text>
+                            <text x="351" y="210" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">50 ms</text>
+                            <text x="462" y="210" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">100 ms</text>
+                            <text x="573" y="210" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">150 ms</text>
+                        </svg>
+                    </figure>
+
+                    <p>One easy thing to miss in A.C.A.S: loading a <a target="_blank" href="../../app/?shl=personality">PBookSmith Personality</a> quietly asks Stockfish for 8 to 16 candidate moves behind the scenes so the personality has options to pick from, even if you only display 1 arrow. Pair that with a 100 ms timer and Stockfish barely gets past shallow depth.</p>
+
+                    <h2>Picking the right search limit in A.C.A.S</h2>
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Your Setup</th>
+                                    <th>Recommended Search Limit</th>
+                                    <th>Why It Works</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1-2 arrows, crisp tactical analysis</strong></td>
+                                    <td><a target="_blank" href="../../app/?shl=moveSuggestionAmount">Suggestions = 1 or 2</a> + <a target="_blank" href="../../app/?shl=maxMovetime">Max Movetime = 400-800 ms</a></td>
+                                    <td>Keeps alpha-beta pruning tight and hits 19-21+ plies in half a second</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>PBookSmith personality or Funneling</strong></td>
+                                    <td><a target="_blank" href="../../app/?shl=advancedEloDepth">Fixed Depth = 10-14</a> (or Movetime &ge; 600 ms)</td>
+                                    <td>Gives hidden <code>MultiPV 8-16</code> candidate searches enough budget to stay sharp</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Maia 3 or DoppelMaia</strong></td>
+                                    <td><a target="_blank" href="../../app/?shl=engineNodes">Search Nodes = 1</a></td>
+                                    <td>One forward pass already scores every legal move simultaneously (zero MultiPV penalty!)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GUI minimized or behind another window</strong></td>
+                                    <td>Turn on <a target="_blank" href="../../app/?shl=pip">Floating Panel</a> or <a target="_blank" href="../../app/?shl=mediaKeepAlive">Keep-Alive</a></td>
+                                    <td>Stops Chromium and Firefox from throttling inactive tab timers down to 1 wake-up per second</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>Maia 3 is the exception: one neural net pass already scores every legal move at once, so showing 5 arrows costs nothing extra.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../building-pena-local-chess-coach/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">Pena Devlog: Pinned Defenders, &lt;think&gt; Injection, and Voice</span></a>
+                        <a href="../dynamic-chess-settings-and-profiles/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Why Static Engine Configs Break After Move 20</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

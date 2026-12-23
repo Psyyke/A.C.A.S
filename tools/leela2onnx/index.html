@@ -1,24 +1,29 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <script src="../../assets/js/domain-redirect.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leela to ONNX Web / A.C.A.S</title>
-    <meta name="description" content="Convert Leela Chess Zero (Lc0) weights to ONNX online. Free, local, no uploads.">
+    <title>Leela to ONNX Converter / A.C.A.S</title>
+    <meta name="description" content="Convert Leela Chess Zero (Lc0) .pb and .pb.gz weights to ONNX locally in your browser. Free, no file uploads.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-browser-ai-hero.jpg">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-browser-ai-hero.jpg">
     <link rel="canonical" href="https://acaschess.com/tools/leela2onnx/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Leela to ONNX Web / A.C.A.S">
-    <meta property="og:description" content="Convert Leela Chess Zero (Lc0) weights to ONNX online. Free, local, no uploads.">
+    <meta property="og:title" content="Leela to ONNX Converter / A.C.A.S">
+    <meta property="og:description" content="Convert Leela Chess Zero (Lc0) .pb and .pb.gz weights to ONNX locally in your browser. Free, no file uploads.">
     <meta property="og:url" content="https://acaschess.com/tools/leela2onnx/">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Leela to ONNX Web / A.C.A.S">
-    <meta name="twitter:description" content="Convert Leela Chess Zero (Lc0) weights to ONNX online. Free, local, no uploads.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Leela to ONNX Converter / A.C.A.S">
+    <meta name="twitter:description" content="Convert Leela Chess Zero (Lc0) .pb and .pb.gz weights to ONNX locally in your browser. Free, no file uploads.">
     <link rel="stylesheet" href="../../assets/css/home.css">
     <link rel="stylesheet" href="../tools.css?v=pbooksmith-card-20261130">
     <link rel="stylesheet" href="leela2onnx.css">
     <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css">
     <link rel="icon" href="../../favicon.ico">
+    <script defer type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
 </head>
 <body>
     <main>
@@ -33,6 +38,7 @@
                 <a href="../../contributing/" class="fancy-btn" aria-label="Contribute"><i class="bi bi-heart"></i></a>
                 <a href="https://github.com/psyyke/A.C.A.S" class="github-corner fancy-btn" aria-label="View source on GitHub"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
@@ -52,7 +58,7 @@
             <article class="markdown-section-sub markdown-section elo-page" id="main">
                 <section class="elo-heading">
                     <div class="elo-heading-main">
-                        <h1 id="leela2onnx" class="page-heading"><span>Leela to ONNX Web</span><i class="bi bi-gear" aria-hidden="true"></i></h1>
+                        <h1 id="leela2onnx">Leela to ONNX Web</h1>
                         <p class="converter-intro">Convert Leela Chess Zero (Lc0) weights to ONNX right in your browser. Choose your weights and precision, then download the converted model. Everything runs locally, with no files uploaded.</p>
                     </div>
                 </section>
@@ -80,17 +86,22 @@
                         </div>
                     </form>
                     <p id="status" role="status" aria-live="polite">Getting the converter ready...</p>
-                    <details id="diagnostics">
-                        <summary>Details</summary>
+                    <details id="diagnostics" data-empty="true" aria-disabled="true">
+                        <summary tabindex="-1">Details</summary>
                         <pre id="log" aria-label="Conversion details"></pre>
                     </details>
                 </section>
                 <section class="elo-guide">
-                    <h2>About</h2>
-                    <p>Converts Lc0 weights with Lc0's own leela2onnx tool. Files stay in your browser.</p>
-                    <p>Large networks need plenty of memory. Float16 weights make a smaller download with Float32 math, not faster GPU math.</p>
-                    <p>Both Float16 options can change evaluations and policy outputs. Use Float32 when accuracy matters.</p>
-                    <p>Uses a modified Lc0 v0.32.1, GPLv3 or later. <a href="https://github.com/LeelaChessZero/lc0/tree/fd71a2d921b689c5f479d3227c3806c8e272d9c5">Upstream source</a>, <a href="https://github.com/Psyyke/A.C.A.S/tree/main/app/assets/engines/lc0">browser source and build scripts</a>, <a href="../../app/assets/engines/lc0/dist/LC0-COPYING">license</a> and <a href="../../app/assets/engines/lc0/NOTICE.txt">notices</a>.</p>
+                    <h2>What this tool is for</h2>
+                    <p>Leela Chess Zero (Lc0) weights normally come as <code>.pb</code> or <code>.pb.gz</code> files, which the browser version of Lc0 in A.C.A.S can't read directly without converting them to <code>.onnx</code> first. Usually you'd have to install the desktop Lc0 binary and run a command line tool for that, so I compiled Lc0's own <code>leela2onnx</code> converter to run straight in your browser instead.</p>
+                    <p>Everything stays on your device and nothing gets uploaded anywhere. Once you convert a network and download the <code>.onnx</code> file, you can load it directly into the A.C.A.S GUI under <a href="../../app/?shl=modernLc0Weight" target="_blank">Lc0 Weights</a>. If you want to see how Lc0's neural search actually differs from Stockfish NNUE inside the browser, read <a href="../../blog/leela-chess-zero-vs-stockfish-nnue/">Leela Chess Zero vs. Stockfish NNUE</a>.</p>
+                    <h2>Which precision should I pick?</h2>
+                    <ul>
+                        <li><strong>Float32:</strong> the safest choice. Pick this if you want exact numbers and don't mind a bigger file.</li>
+                        <li><strong>Float16 weights, Float32 math:</strong> shrinks the download size roughly in half while still doing the actual math in Float32. It saves storage space, not GPU speed, and can slightly shift evaluations.</li>
+                        <li><strong>Float16 (experimental):</strong> smaller file and Float16 math, which can change move scores a bit more depending on the network.</li>
+                    </ul>
+                    <p>Big Lc0 networks can eat a lot of RAM while converting, so if your tab crashes on a giant network, close heavy tabs or try a smaller weight file. Powered by a modified Lc0 v0.32.1 (GPLv3 or later): <a href="https://github.com/LeelaChessZero/lc0/tree/fd71a2d921b689c5f479d3227c3806c8e272d9c5" target="_blank" rel="noopener noreferrer">upstream source</a>, <a href="https://github.com/Psyyke/A.C.A.S/tree/main/app/assets/engines/lc0" target="_blank" rel="noopener noreferrer">browser build scripts</a>, <a href="https://github.com/Psyyke/A.C.A.S/blob/main/app/assets/engines/lc0/dist/LC0-COPYING" target="_blank" rel="noopener noreferrer">license</a>, and <a href="https://github.com/Psyyke/A.C.A.S/blob/main/app/assets/engines/lc0/NOTICE.txt" target="_blank" rel="noopener noreferrer">notices</a>.</p>
                 </section>
             </article>
         </div>

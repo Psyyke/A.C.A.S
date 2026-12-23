@@ -3,6 +3,7 @@ import AcasInstance from './AcasInstance.js';
 import { addInstanceToSettingsDropdown, removeInstanceFromSettingsDropdown } from './gui/instances.js';
 import { isBuiltInFairyEngine } from './instance/fairyVariant.js';
 import { screenBoardText } from './screenBoard/translations.js';
+import { LOCAL_PLAY_DOMAIN, localPlayText } from './gui/localPlayTranslations.js';
 
 window.AcasInstances = [];
 
@@ -69,7 +70,8 @@ async function _createInstanceSafe(domain, instanceID, chessVariant, transport) 
         });
 
         const msg = TRANS_OBJ?.newInstanceRequest ?? 'New match found!';
-        const displayDomain = domain === 'Screenshare' ? screenBoardText('name') : domain;
+        const displayDomain = domain === 'Screenshare' ? screenBoardText('name')
+            : domain === LOCAL_PLAY_DOMAIN ? localPlayText('name') : domain;
         const initToast = toast.instance(`${msg} (${displayDomain})`);
 
         initToasts.push({ instanceID, toast: initToast });

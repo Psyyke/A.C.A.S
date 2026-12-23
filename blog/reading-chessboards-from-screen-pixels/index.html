@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Reading a Chessboard From Screen Pixels in 2 ms / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="How A.C.A.S Screenshare locates 8x8 chessboards with X-corners, classifies 64 squares in a 932-byte WASM SIMD kernel, and adapts to custom piece themes.">
+    <meta property="og:title" content="Reading a Chessboard From Screen Pixels in 2 ms / A.C.A.S">
+    <meta property="og:description" content="How A.C.A.S Screenshare locates 8x8 chessboards with X-corners, classifies 64 squares in a 932-byte WASM SIMD kernel, and adapts to custom piece themes.">
+    <meta property="og:url" content="https://acaschess.com/blog/reading-chessboards-from-screen-pixels/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-screen-vision-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink illustration of a young woman inspecting a pixelated chess knight on a computer monitor through a magnifying glass">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Reading a Chessboard From Screen Pixels in 2 ms / A.C.A.S">
+    <meta name="twitter:description" content="How A.C.A.S Screenshare locates 8x8 chessboards with X-corners, classifies 64 squares in a 932-byte WASM SIMD kernel, and adapts to custom piece themes.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-screen-vision-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink illustration of a young woman inspecting a pixelated chess knight on a computer monitor through a magnifying glass">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/reading-chessboards-from-screen-pixels/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Reading a Chessboard From Screen Pixels in 2 ms (With 932 Bytes of WASM)","description":"How A.C.A.S Screenshare locates 8x8 chessboards with X-corners, classifies 64 squares in a 932-byte WASM SIMD kernel, and adapts to custom piece themes.","datePublished":"2026-12-07","url":"https://acaschess.com/blog/reading-chessboards-from-screen-pixels/","image":"https://acaschess.com/assets/images/blog/blog-screen-vision-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/reading-chessboards-from-screen-pixels/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Reading Chessboards From Pixels","item":"https://acaschess.com/blog/reading-chessboards-from-screen-pixels/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-screen-vision-hero.jpg" alt="Hand-drawn ink illustration of a young woman inspecting a pixelated chess knight on a computer monitor through a magnifying glass">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Reading Chessboards From Pixels</span>
+                    </nav>
+                    <h1>Reading a Chessboard From Screen Pixels in 2 ms</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>7 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>When someone shares a YouTube chess video, a PDF diagram, or a desktop chess app with A.C.A.S's <a href="../../usage/screenshare/">Screenshare</a> mode, there is no HTML DOM to inspect. All the browser gets is a 60 fps stream of raw pixels. Most computer-vision chessboard tutorials solve this by throwing a 50 MB PyTorch model at a Python backend. That wouldn't fly inside a static browser worker that has to stay silent and fast alongside a running chess engine.</p>
+                    <p>A.C.A.S's screen reader reads the board in ~2 ms with zero neural network by locking onto internal checkerboard X-corners, trimming 4% off each square rim, and matching changed 32x32 tiles against piece templates inside a <strong>932-byte WebAssembly SIMD kernel</strong>.</p>
+
+                    <h2>Step 1: X-corner lattices instead of fragile edge lines</h2>
+                    <p>Classic line detectors (like Hough transforms) get confused constantly by browser toolbars, dark sidebars, and chat windows full of vertical and horizontal borders. Instead, A.C.A.S hunts specifically for <strong>X-corners</strong>, the exact checkerboard intersection where two light squares and two dark squares meet diagonally.</p>
+                    <p>Once it spots candidate X-corners across 960 px, 1440 px, and 1920 px search scales, it groups them into a regular grid lattice and grows each candidate using a two-color alternating check. The largest valid lattice wins. After locking on, the worker crops only the board rectangle on every video frame instead of converting a full 4K monitor just to see a pawn push.</p>
+                    <p>One tiny detail that solved a surprising number of false reads: each board square is pulled inward by roughly <strong>4% on every edge</strong> before classification. Without that inset, rank and file labels (<code>a-h</code>, <code>1-8</code>) and clock overlays hugging the rim bleed into the outer squares and fool the piece classifier.</p>
+
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 290" role="img" aria-label="Diagram showing internal X-corner checkerboard saddle points ignoring browser sidebars, plus the 4% edge inset stripping rim coordinate labels">
+                            <rect x="0" y="0" width="760" height="290" fill="#ffffff"/>
+                            <text x="195" y="24" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="15.5" font-weight="800" fill="#213a43">1. Internal X-Corner Lattice (a1-d4)</text>
+                            <text x="565" y="24" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="15.5" font-weight="800" fill="#213a43">2. 4% Rim Inset on Square a1</text>
+                            <rect x="34" y="42" width="52" height="192" rx="4" fill="#eef3f5" stroke="#cbd8dd" stroke-width="1.5"/>
+                            <line x1="44" y1="64" x2="76" y2="64" stroke="#9fb3bc" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="44" y1="78" x2="70" y2="78" stroke="#bfd0d6" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="44" y1="104" x2="76" y2="104" stroke="#bfd0d6" stroke-width="2"/>
+                            <line x1="44" y1="140" x2="76" y2="140" stroke="#bfd0d6" stroke-width="2"/>
+                            <text x="60" y="218" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#5b747e">UI lines</text>
+                            <text x="60" y="230" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#a62b2b">ignored</text>
+                            <rect x="96" y="40" width="196" height="196" rx="4" fill="#213a43"/>
+                            <rect x="98" y="42" width="48" height="48" fill="#eadbc8"/>
+                            <text x="102" y="54" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#7d654d">4</text>
+                            <rect x="146" y="42" width="48" height="48" fill="#b59a7c"/>
+                            <rect x="194" y="42" width="48" height="48" fill="#eadbc8"/>
+                            <rect x="242" y="42" width="48" height="48" fill="#b59a7c"/>
+                            <rect x="98" y="90" width="48" height="48" fill="#b59a7c"/>
+                            <text x="102" y="102" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#f7efe4">3</text>
+                            <rect x="146" y="90" width="48" height="48" fill="#eadbc8"/>
+                            <rect x="194" y="90" width="48" height="48" fill="#b59a7c"/>
+                            <rect x="242" y="90" width="48" height="48" fill="#eadbc8"/>
+                            <rect x="98" y="138" width="48" height="48" fill="#eadbc8"/>
+                            <text x="102" y="150" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#7d654d">2</text>
+                            <g transform="translate(99.5 139.5) scale(1.0000)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="146" y="138" width="48" height="48" fill="#b59a7c"/>
+                            <g transform="translate(147.5 139.5) scale(1.0000)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="194" y="138" width="48" height="48" fill="#eadbc8"/>
+                            <g transform="translate(195.5 139.5) scale(1.0000)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="242" y="138" width="48" height="48" fill="#b59a7c"/>
+                            <g transform="translate(243.5 139.5) scale(1.0000)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="98" y="186" width="48" height="48" fill="#b59a7c"/>
+                            <text x="102" y="198" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#f7efe4">1</text>
+                            <text x="142" y="230" text-anchor="end" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#f7efe4">a</text>
+                            <g transform="translate(99.5 187.5) scale(1.0000)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/><path d="M14 16.5h17M14 29.5h17" fill="none" stroke="#1a1a1f" stroke-width="1.1"/></g></g>
+                            <rect x="146" y="186" width="48" height="48" fill="#eadbc8"/>
+                            <text x="190" y="230" text-anchor="end" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#7d654d">b</text>
+                            <g transform="translate(147.5 187.5) scale(1.0000)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/><circle cx="15" cy="15.5" r="1.2" fill="#1a1a1f" stroke="none"/></g></g>
+                            <rect x="194" y="186" width="48" height="48" fill="#b59a7c"/>
+                            <text x="238" y="230" text-anchor="end" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#f7efe4">c</text>
+                            <g transform="translate(195.5 187.5) scale(1.0000)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15M22.5 15.5v5M20 18h5" fill="none" stroke="#1a1a1f" stroke-width="1.4"/></g></g>
+                            <rect x="242" y="186" width="48" height="48" fill="#eadbc8"/>
+                            <text x="286" y="230" text-anchor="end" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#7d654d">d</text>
+                            <g transform="translate(243.5 187.5) scale(1.0000)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="14" cy="9" r="2.5"/><circle cx="22.5" cy="8" r="2.5"/><circle cx="31" cy="9" r="2.5"/><circle cx="39" cy="12" r="2.5"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" stroke="#1a1a1f" stroke-width="1.2"/></g></g>
+                            <rect x="99" y="187" width="46" height="46" fill="none" stroke="#d49526" stroke-width="2.2" stroke-dasharray="4 3"/>
+                            <circle cx="146" cy="90" r="6.5" fill="#196b47" fill-opacity="0.22" stroke="#196b47" stroke-width="1.5"/>
+                            <line x1="141.5" y1="90" x2="150.5" y2="90" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="146" y1="85.5" x2="146" y2="94.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="194" cy="90" r="6.5" fill="#196b47" fill-opacity="0.22" stroke="#196b47" stroke-width="1.5"/>
+                            <line x1="189.5" y1="90" x2="198.5" y2="90" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="194" y1="85.5" x2="194" y2="94.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="242" cy="90" r="6.5" fill="#196b47" fill-opacity="0.22" stroke="#196b47" stroke-width="1.5"/>
+                            <line x1="237.5" y1="90" x2="246.5" y2="90" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="242" y1="85.5" x2="242" y2="94.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="146" cy="138" r="6.5" fill="#196b47" fill-opacity="0.22" stroke="#196b47" stroke-width="1.5"/>
+                            <line x1="141.5" y1="138" x2="150.5" y2="138" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="146" y1="133.5" x2="146" y2="142.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="194" cy="138" r="6.5" fill="#196b47" fill-opacity="0.22" stroke="#196b47" stroke-width="1.5"/>
+                            <line x1="189.5" y1="138" x2="198.5" y2="138" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="194" y1="133.5" x2="194" y2="142.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="242" cy="138" r="6.5" fill="#196b47" fill-opacity="0.22" stroke="#196b47" stroke-width="1.5"/>
+                            <line x1="237.5" y1="138" x2="246.5" y2="138" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="242" y1="133.5" x2="242" y2="142.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="146" cy="186" r="6.5" fill="#196b47" fill-opacity="0.22" stroke="#196b47" stroke-width="1.5"/>
+                            <line x1="141.5" y1="186" x2="150.5" y2="186" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="146" y1="181.5" x2="146" y2="190.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="194" cy="186" r="6.5" fill="#196b47" fill-opacity="0.22" stroke="#196b47" stroke-width="1.5"/>
+                            <line x1="189.5" y1="186" x2="198.5" y2="186" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="194" y1="181.5" x2="194" y2="190.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="242" cy="186" r="6.5" fill="#196b47" fill-opacity="0.22" stroke="#196b47" stroke-width="1.5"/>
+                            <line x1="237.5" y1="186" x2="246.5" y2="186" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="242" y1="181.5" x2="242" y2="190.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+                            <text x="194" y="256" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#196b47">9 internal X-corners lock onto the grid</text>
+                            <text x="194" y="273" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Straight window borders cannot fake 2x2 saddles</text>
+                            <line x1="146" y1="186" x2="475" y2="46" stroke="#d49526" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <line x1="146" y1="234" x2="475" y2="226" stroke="#d49526" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <rect x="475" y="46" width="180" height="180" rx="4" fill="#b59a7c" stroke="#213a43" stroke-width="2"/>
+                            <path fill="#dc2626" fill-opacity="0.22" fill-rule="evenodd" d="M475,46 h180 v180 h-180 Z M492,63 v146 h146 v-146 Z"/>
+                            <text x="480" y="60" font-family="Rubik, sans-serif" font-size="13.5" font-weight="800" fill="#fff5f5">1</text>
+                            <text x="650" y="222" text-anchor="end" font-family="Rubik, sans-serif" font-size="13.5" font-weight="800" fill="#fff5f5">a</text>
+                            <rect x="492" y="63" width="146" height="146" fill="none" stroke="#15803d" stroke-width="2.5" stroke-dasharray="6 4"/>
+                            <g transform="translate(495.0 64.0) scale(3.1111)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/><path d="M14 16.5h17M14 29.5h17" fill="none" stroke="#1a1a1f" stroke-width="1.1"/></g></g>
+                            <text x="565" y="256" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#a62b2b">Red outer 4% trimmed (strips '1' and 'a')</text>
+                            <text x="565" y="273" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#196b47">Dashed inner patch: clean 32x32 RGB tile</text>
+                        </svg>
+                        <figcaption>Left: straight sidebar lines have zero 2x2 diagonal checkerboard saddles, so X-corners lock strictly onto internal square intersections. Right: trimming 4% off every square edge keeps rim coordinates out of the 32x32 patch.</figcaption>
+                    </figure>
+
+                    <h2>Step 2: 932 bytes of handwritten WebAssembly SIMD</h2>
+                    <p>Each 32x32 square tile goes into a tiny 6-layer convolutional neural network (<strong>127,618 parameters</strong> packed into <strong>255 KB</strong> of fp16 weights, trained across 28 open-source piece sets). Keeping activations channel-last (HWC) lets the hot convolution and dense loops stream over contiguous memory inside a 932-byte handwritten WebAssembly SIMD module.</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Layer</th>
+                                    <th>Operation</th>
+                                    <th>Output Shape</th>
+                                    <th>What It Does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Input</strong></td>
+                                    <td>4%-inset RGB tile</td>
+                                    <td><code>32x32x3</code></td>
+                                    <td>Normalized square patch cropped from the locked board lattice</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Conv 1+2</strong></td>
+                                    <td><code>4x4s2</code>, <code>3x3s1</code></td>
+                                    <td><code>16x16x32</code></td>
+                                    <td>Extracts piece outlines, crown/cross tips, and base silhouettes</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Conv 3+4</strong></td>
+                                    <td><code>3x3s2</code>, <code>3x3s2</code></td>
+                                    <td><code>4x4x64</code></td>
+                                    <td>Compresses spatial features into a 1,024-value vector</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>FC 5+6</strong></td>
+                                    <td><code>1024 / 64 / 18</code></td>
+                                    <td><code>18 logits</code></td>
+                                    <td>Scores <code>empty</code>, White/Black <code>P N B R Q K</code> (+ fairy <code>A C</code>), and <code>unknown</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Editable SVG Chart: Measured WASM SIMD vs JS Fallback Benchmark -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 248" role="img" aria-label="Bar chart comparing A.C.A.S 932-byte WASM SIMD square classifier against plain JavaScript fallback: 9.49 ms vs 90.28 ms per full 64-square board">
+                            <rect x="0" y="0" width="760" height="248" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Real Benchmark: 932-Byte WASM SIMD vs. Plain JS Classifier</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="13" font-weight="600" fill="#5b747e">Measured locally on the shipped 255 KB fp16 piece classifier.</text>
+
+                            <!-- Gridlines x=240 (0 ms) to x=680 (100 ms) -> 4.4px per ms -->
+                            <line x1="240" y1="62" x2="240" y2="206" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="350" y1="62" x2="350" y2="206" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="460" y1="62" x2="460" y2="206" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="570" y1="62" x2="570" y2="206" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="680" y1="62" x2="680" y2="206" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Row 1: 2 changed squares (normal move, WASM SIMD): 0.30 ms -->
+                            <text x="230" y="88" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#196b47">Normal move (2 squares, SIMD)</text>
+                            <rect x="240" y="72" width="6" height="22" rx="3" fill="#196b47"/>
+                            <text x="254" y="88" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">0.30 ms (0.148 ms / square)</text>
+
+                            <!-- Row 2: Full 64-square scan (WASM SIMD): 9.49 ms -> w=41.8 -->
+                            <text x="230" y="132" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Full 64-square scan (WASM SIMD)</text>
+                            <rect x="240" y="116" width="41.8" height="22" rx="4" fill="#2c7a5b"/>
+                            <text x="290" y="132" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">9.49 ms (9.5x faster)</text>
+
+                            <!-- Row 3: Full 64-square scan (Plain JS): 90.28 ms -> w=397.2 -->
+                            <text x="230" y="176" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Full 64-square scan (Plain JS)</text>
+                            <rect x="240" y="160" width="397.2" height="22" rx="4" fill="#8da7ad"/>
+                            <text x="645" y="176" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#355059">90.3 ms</text>
+
+                            <text x="240" y="226" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0 ms</text>
+                            <text x="350" y="226" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">25 ms</text>
+                            <text x="460" y="226" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">50 ms</text>
+                            <text x="570" y="226" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">75 ms</text>
+                            <text x="680" y="226" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">100 ms</text>
+                        </svg>
+                        <figcaption>During live play, only changed tiles are re-classified: a typical 2-square move takes 0.30 ms of CPU time inside the worker.</figcaption>
+                    </figure>
+
+                    <h2>Step 3: Learning weird piece themes on the fly</h2>
+                    <p>No static CNN has seen every novelty chess font on the internet. Some themes draw queens that look almost identical to kings, or thin bishops that blend into dark-green last-move highlights.</p>
+                    <p>Two tricks keep the reader calm even on piece styles it was never trained on:</p>
+                    <ul>
+                        <li><strong>Shape-based starting-position lock:</strong> 32 pieces sitting on ranks 1, 2, 7, and 8 with four empty middle ranks immediately confirms the starting position regardless of piece artwork.</li>
+                        <li><strong>Live board memory:</strong> once a position is confirmed, A.C.A.S caches how each piece looks on <em>this specific board</em>. After a move or two, unfamiliar artwork gets matched directly against confirmed glyphs from the same stream.</li>
+                    </ul>
+
+                    <h2>Step 4: Why rules beat raw pixels during animations</h2>
+                    <p>Raw pixel classification alone flickers constantly when someone drags a piece slowly across the board or when a video jumps forward two moves between frames. Instead of trusting every single frame blindly, the move tracker pairs pixel motion with chess legality:</p>
+                    <ol>
+                        <li><strong>Unchanged squares never flip:</strong> if a square's pixels didn't move since the last confirmed position, it keeps its known piece even if a noisy frame makes the CNN hesitate.</li>
+                        <li><strong>Fast path vs. drag wait:</strong> a clean 2-square change that matches a legal move publishes after a brief stillness check, while a piece hovering mid-drag waits up to 72 to 144 ms so an intermediate square doesn't trigger a bogus engine search.</li>
+                        <li><strong>Bounded 3-ply gap recovery:</strong> if a blitz premove or skipped video frame jumps two or three plies ahead, a bounded legal-move search checks whether a unique legal sequence bridges the two frames. If multiple move orders reach the same board, it keeps the exact final FEN without inventing fake intermediate moves.</li>
+                    </ol>
+
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 286" role="img" aria-label="Three video frames showing how A.C.A.S ignores a mid-drag piece at 35 ms and only runs the CNN on the 2 changed squares e2 and e4 at 95 ms">
+                            <rect x="0" y="0" width="760" height="286" fill="#ffffff"/>
+                            <text x="122" y="22" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="14.5" font-weight="800" fill="#213a43">Frame 1 (t = 0 ms)</text>
+                            <rect x="32" y="44" width="180" height="180" rx="4" fill="#213a43"/>
+                            <rect x="34" y="46" width="44" height="44" fill="#eadbc8"/>
+                            <text x="37" y="57" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">4</text>
+                            <rect x="78" y="46" width="44" height="44" fill="#b59a7c"/>
+                            <rect x="122" y="46" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="166" y="46" width="44" height="44" fill="#b59a7c"/>
+                            <rect x="34" y="90" width="44" height="44" fill="#b59a7c"/>
+                            <text x="37" y="101" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">3</text>
+                            <rect x="78" y="90" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="122" y="90" width="44" height="44" fill="#b59a7c"/>
+                            <rect x="166" y="90" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="34" y="134" width="44" height="44" fill="#eadbc8"/>
+                            <text x="37" y="145" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">2</text>
+                            <g transform="translate(35.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="78" y="134" width="44" height="44" fill="#b59a7c"/>
+                            <g transform="translate(79.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="122" y="134" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="166" y="134" width="44" height="44" fill="#b59a7c"/>
+                            <g transform="translate(167.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="34" y="178" width="44" height="44" fill="#b59a7c"/>
+                            <text x="75" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">c</text>
+                            <text x="37" y="189" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">1</text>
+                            <g transform="translate(35.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15M22.5 15.5v5M20 18h5" fill="none" stroke="#1a1a1f" stroke-width="1.4"/></g></g>
+                            <rect x="78" y="178" width="44" height="44" fill="#eadbc8"/>
+                            <text x="119" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">d</text>
+                            <g transform="translate(79.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="14" cy="9" r="2.5"/><circle cx="22.5" cy="8" r="2.5"/><circle cx="31" cy="9" r="2.5"/><circle cx="39" cy="12" r="2.5"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" stroke="#1a1a1f" stroke-width="1.2"/></g></g>
+                            <rect x="122" y="178" width="44" height="44" fill="#b59a7c"/>
+                            <text x="163" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">e</text>
+                            <g transform="translate(123.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M22.5 11.63V6M20 8h5" fill="none" stroke="#1a1a1f" stroke-width="1.7"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" fill="none" stroke="#1a1a1f" stroke-width="1.2"/></g></g>
+                            <rect x="166" y="178" width="44" height="44" fill="#eadbc8"/>
+                            <text x="207" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">f</text>
+                            <g transform="translate(167.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15M22.5 15.5v5M20 18h5" fill="none" stroke="#1a1a1f" stroke-width="1.4"/></g></g>
+                            <g transform="translate(123.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <text x="122" y="247" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#355059">Confirmed baseline</text>
+                            <text x="122" y="264" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">All 64 squares cached</text>
+                            <text x="380" y="22" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="14.5" font-weight="800" fill="#213a43">Frame 2 (t = 35 ms)</text>
+                            <rect x="290" y="44" width="180" height="180" rx="4" fill="#213a43"/>
+                            <rect x="292" y="46" width="44" height="44" fill="#eadbc8"/>
+                            <text x="295" y="57" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">4</text>
+                            <rect x="336" y="46" width="44" height="44" fill="#b59a7c"/>
+                            <rect x="380" y="46" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="424" y="46" width="44" height="44" fill="#b59a7c"/>
+                            <rect x="292" y="90" width="44" height="44" fill="#b59a7c"/>
+                            <text x="295" y="101" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">3</text>
+                            <rect x="336" y="90" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="380" y="90" width="44" height="44" fill="#b59a7c"/>
+                            <rect x="424" y="90" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="292" y="134" width="44" height="44" fill="#eadbc8"/>
+                            <text x="295" y="145" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">2</text>
+                            <g transform="translate(293.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="336" y="134" width="44" height="44" fill="#b59a7c"/>
+                            <g transform="translate(337.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="380" y="134" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="424" y="134" width="44" height="44" fill="#b59a7c"/>
+                            <g transform="translate(425.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="292" y="178" width="44" height="44" fill="#b59a7c"/>
+                            <text x="333" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">c</text>
+                            <text x="295" y="189" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">1</text>
+                            <g transform="translate(293.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15M22.5 15.5v5M20 18h5" fill="none" stroke="#1a1a1f" stroke-width="1.4"/></g></g>
+                            <rect x="336" y="178" width="44" height="44" fill="#eadbc8"/>
+                            <text x="377" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">d</text>
+                            <g transform="translate(337.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="14" cy="9" r="2.5"/><circle cx="22.5" cy="8" r="2.5"/><circle cx="31" cy="9" r="2.5"/><circle cx="39" cy="12" r="2.5"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" stroke="#1a1a1f" stroke-width="1.2"/></g></g>
+                            <rect x="380" y="178" width="44" height="44" fill="#b59a7c"/>
+                            <text x="421" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">e</text>
+                            <g transform="translate(381.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M22.5 11.63V6M20 8h5" fill="none" stroke="#1a1a1f" stroke-width="1.7"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" fill="none" stroke="#1a1a1f" stroke-width="1.2"/></g></g>
+                            <rect x="424" y="178" width="44" height="44" fill="#eadbc8"/>
+                            <text x="465" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">f</text>
+                            <g transform="translate(425.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15M22.5 15.5v5M20 18h5" fill="none" stroke="#1a1a1f" stroke-width="1.4"/></g></g>
+                            <rect x="381.5" y="91.5" width="41" height="85" rx="3" fill="#f59e0b" fill-opacity="0.18" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+                            <g transform="translate(384.0 76.0) scale(0.9333)" opacity="0.82"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <text x="380" y="247" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#9a640d">Mid-drag across e3</text>
+                            <text x="380" y="264" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Stillness gate holds (0 searches)</text>
+                            <text x="638" y="22" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="14.5" font-weight="800" fill="#213a43">Frame 3 (t = 95 ms)</text>
+                            <rect x="548" y="44" width="180" height="180" rx="4" fill="#213a43"/>
+                            <rect x="550" y="46" width="44" height="44" fill="#eadbc8"/>
+                            <text x="553" y="57" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">4</text>
+                            <rect x="550" y="46" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="594" y="46" width="44" height="44" fill="#b59a7c"/>
+                            <rect x="594" y="46" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="638" y="46" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="682" y="46" width="44" height="44" fill="#b59a7c"/>
+                            <rect x="682" y="46" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="550" y="90" width="44" height="44" fill="#b59a7c"/>
+                            <text x="553" y="101" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">3</text>
+                            <rect x="550" y="90" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="594" y="90" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="594" y="90" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="638" y="90" width="44" height="44" fill="#b59a7c"/>
+                            <rect x="638" y="90" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="682" y="90" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="682" y="90" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="550" y="134" width="44" height="44" fill="#eadbc8"/>
+                            <text x="553" y="145" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">2</text>
+                            <g transform="translate(551.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="550" y="134" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="594" y="134" width="44" height="44" fill="#b59a7c"/>
+                            <g transform="translate(595.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="594" y="134" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="638" y="134" width="44" height="44" fill="#eadbc8"/>
+                            <rect x="682" y="134" width="44" height="44" fill="#b59a7c"/>
+                            <g transform="translate(683.0 135.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <rect x="682" y="134" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="550" y="178" width="44" height="44" fill="#b59a7c"/>
+                            <text x="591" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">c</text>
+                            <text x="553" y="189" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">1</text>
+                            <g transform="translate(551.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15M22.5 15.5v5M20 18h5" fill="none" stroke="#1a1a1f" stroke-width="1.4"/></g></g>
+                            <rect x="550" y="178" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="594" y="178" width="44" height="44" fill="#eadbc8"/>
+                            <text x="635" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">d</text>
+                            <g transform="translate(595.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="14" cy="9" r="2.5"/><circle cx="22.5" cy="8" r="2.5"/><circle cx="31" cy="9" r="2.5"/><circle cx="39" cy="12" r="2.5"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" stroke="#1a1a1f" stroke-width="1.2"/></g></g>
+                            <rect x="594" y="178" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="638" y="178" width="44" height="44" fill="#b59a7c"/>
+                            <text x="679" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#f7efe4">e</text>
+                            <g transform="translate(639.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M22.5 11.63V6M20 8h5" fill="none" stroke="#1a1a1f" stroke-width="1.7"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" fill="none" stroke="#1a1a1f" stroke-width="1.2"/></g></g>
+                            <rect x="638" y="178" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="682" y="178" width="44" height="44" fill="#eadbc8"/>
+                            <text x="723" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#7d654d">f</text>
+                            <g transform="translate(683.0 179.0) scale(0.9333)"><g fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15M22.5 15.5v5M20 18h5" fill="none" stroke="#1a1a1f" stroke-width="1.4"/></g></g>
+                            <rect x="682" y="178" width="44" height="44" fill="#ffffff" fill-opacity="0.52"/>
+                            <rect x="639.5" y="135.5" width="41" height="41" fill="#22c55e" fill-opacity="0.18" stroke="#15803d" stroke-width="2.4"/>
+                            <rect x="639.5" y="47.5" width="41" height="41" fill="#22c55e" fill-opacity="0.22" stroke="#15803d" stroke-width="2.4"/>
+                            <g transform="translate(639.0 47.0) scale(0.9333)"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+                            <text x="638" y="247" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#196b47">62 unchanged tiles skipped</text>
+                            <text x="638" y="264" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Only e2 + e4 run CNN (0.30 ms)</text>
+                            <path d="M246 126 L256 134 L246 142" fill="none" stroke="#607882" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M504 126 L514 134 L504 142" fill="none" stroke="#607882" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <figcaption>How a live move actually runs at 60 fps: mid-drag frames are held back so hovering pieces don't trigger fake searches, and once settled, 62 unchanged squares are skipped completely.</figcaption>
+                    </figure>
+
+                    <p>Everything runs 100% locally in memory with zero screenshots uploaded or saved :) You can try it without installing a userscript by turning on <a target="_blank" href="../../app/?shl=ghostScreenCapture">Screenshare</a> (and optional <a target="_blank" href="../../app/?shl=ghostScreenOverlay">Screen Overlay</a>) inside the <a target="_blank" href="../../app/">A.C.A.S GUI</a>, or check out the <a href="../../usage/screenshare/">Screenshare &amp; Board Reading guide</a>.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../leela-chess-zero-vs-stockfish-nnue/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">Leela Chess Zero vs. Stockfish NNUE: MCTS vs. Alpha-Beta</span></a>
+                        <a href="../why-ai-chatbots-fail-at-chess/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Why AI Chatbots Are Terrible at Chess (And How Pena Fixes It)</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

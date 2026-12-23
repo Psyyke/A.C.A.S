@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "표시할 기물 필터",
         "[data-translation-hint-own-pieces]": "내 기물",
         "[data-translation-hint-enemy-pieces]": "상대 기물",
-        "[data-translation-hint-full]": "전체 수", "[data-translation-hint-piece]": "기물만", "[data-translation-hint-destination]": "도착 칸만",
+        "[data-translation-hint-full]": "전체 수",
+        "[data-translation-hint-piece]": "기물만",
+        "[data-translation-hint-destination]": "도착 칸만",
         "[data-translation-warning-moves]": "경고 수",
         "[data-translation-warning-moves-hint]": "표시할 나쁜 수를 선택하세요",
         "[data-translation-hint-filter]": "움직이는 기물 종류로 추천을 필터링합니다",
@@ -64,7 +66,8 @@
         "#tos-title": "어서 오세요!",
         ".tos-description": "함께하게 되어 반가워요! 사용자 스크립트가 설치되어 A.C.A.S를 바로 사용할 수 있어요.\n\n천천히 둘러보고 원하는 기능을 써 보세요. 체스에 도움이 필요할 때도, 가볍게 즐기고 싶을 때도 함께해요. 그럼 시작해 볼까요?",
         "#tos-continue-button": "A.C.A.S 시작하기",
-        "#tos-agreement-label": "[[terms|서비스 이용약관]] 및 [[privacy|개인정보 처리방침]]에 동의합니다.", ".tos-link": "서비스 약관을 읽고 동의합니다.",
+        "#tos-agreement-label": "[[terms|서비스 이용약관]] 및 [[privacy|개인정보 처리방침]]에 동의합니다.",
+        ".tos-link": "서비스 약관을 읽고 동의합니다.",
         ".tos-footer-small": "A.C.A.S를 사용함으로써 서비스 약관을 읽고 이해했으며 이에 동의함을 확인합니다.",
         "#thanks-for-using-footer-text": "A.C.A.S를 사용해주셔서 감사합니다. 혼자서 만든 프로젝트입니다.",
         ".no-updates-disclaimer-text": "이들에 대한 업데이트 요청은 하지 마세요",
@@ -115,7 +118,8 @@
         "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "내 기물",
         "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "상대 기물",
         "*[data-translation-pieces-text]": "말",
-        "*[data-translation-move-display-settings]": "이동 제안 설정",        "*[data-translation-begging-title]": "감사합니다!",
+        "*[data-translation-move-display-settings]": "이동 제안 설정",
+        "*[data-translation-begging-title]": "감사합니다!",
         "*[data-translation-begging-subtitle]": "A.C.A.S가 마음에 드셨나 봐요 :)",
         "*[data-translation-begging-text]": "A.C.A.S 개발에는 꽤 많은 시간이 들어요! 도움이 되고, 즐겁게 사용하고 계신다면 정말 기쁠 거예요.",
         "*[data-translation-begging-text-2]": "A.C.A.S을",
@@ -124,6 +128,7 @@
         "*[data-translation-external-engine-2]": "A.C.A.S 서버 설치",
         "*[data-translation-external-engine-3]": "외부 엔진 사용",
         "*[data-translation-stat-ec]": "엔진 계산 횟수",
+        "*[data-translation-stat-up]": "고유 포지션",
         "*[data-translation-stat-ci]": "생성된 인스턴스",
         "*[data-translation-stat-am]": "사용 시간(분)",
         ".stable-engine-tag": "안정적",
@@ -156,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "이 프로필이 모을 내용을 선택하세요"
     },
     "configTranslations": {
-        "showFutureMoves": ["미래 수","엔진이 예상하는 다음 수"],
-        "futureMoveCount": ["미래 수 개수"],
-        "futureMovesOnHover": ["호버 시에만","기물에 마우스를 올리면 표시"],
-        "concealAssistanceActive": ["도움 숨기기", "분석은 계속하면서 힌트를 숨기고 음성을 일시 정지"],
-        "mediaKeepAlive": ["백그라운드 오디오", "플로팅 패널을 닫아도 앱이 계속 작동하도록 시도"],
-        "ghostScreenCapture": ["서버로 화면 읽기", "브라우저 화면 공유 없이 로컬 서버가 체스판을 찾아 읽도록 허용합니다"],
-        "advancedSearchMode": ["탐색 모드","탐색 제한 선택"],
-        "advancedSearchMovetime": ["엔진 수당 시간 (밀리초)","한 수당 시간"],
-        "pipSharedBoard": ["보드 공유", "다른 프로필과 하나의 보드를 공유합니다"],
-        "pipEval": ["평가 표시", "플로팅 패널의 모든 모드에서 평가 막대와 점수를 표시합니다"],
-        "feedbackMoveCounts": ["플로팅 패널 수 집계", "학습 모드 밖에서 수 평가별 횟수 표시"],
-        "learningPvAnimation": ["최선 수순 애니메이션", "플로팅 패널에서 최선 수순을 애니메이션으로 표시합니다"],
-        "learningPvAnimationStopOnEnemyMove": ["상대가 두면 중지", "상대가 수를 두면 애니메이션을 중지합니다"],
-        "learningMode": ["학습 모드", "이 프로필의 엔진으로 방금 둔 수를 검토합니다"],
-        "feedbackInPip": ["플로팅 패널 피드백", "플로팅 패널에 간단한 피드백을 표시합니다"],
-        "feedbackEloEstimate": ["추정 Elo 및 정확도", "대략적인 레이팅과 정확도 표시"],
-        "feedbackEmojis": ["피드백 이모지", "수 옆에 평가 이모지를 표시합니다"],
-        "renderSquareAsDots": ["중앙 점 사용", "칸 전체를 칠하는 대신 중앙에 작은 색상 점 표시"],
-        "hintDetail": ["수 상세 정보", "공개할 정보를 선택하세요"],
-        "suggestEnemyPawn": ["폰"], "suggestEnemyKnight": ["나이트"], "suggestEnemyBishop": ["비숍"], "suggestEnemyRook": ["룩"], "suggestEnemyQueen": ["퀸"], "suggestEnemyKing": ["킹"], "suggestEnemyOtherPieces": ["기타 기물"],
-        "suggestPawn": ["폰"], "suggestKnight": ["나이트"], "suggestBishop": ["비숍"], "suggestRook": ["룩"], "suggestQueen": ["퀸"], "suggestKing": ["킹"], "suggestOtherPieces": ["기타 기물"],
-        "pipSan": ["SAN 기보 표기", "떠 있는 패널과 음성에 SAN 사용"],
-        "ttsAnnounceEnemyMoves": ["상대의 수 읽기", "상대가 방금 둔 수를 듣습니다"],
-        "ttsAnnounceEvaluation": ["우세 변화 읽기", "우세를 얻거나 잃을 때 듣습니다"],
-        "ttsTranslateAudio": ["음성 번역", "선택한 언어로 수를 읽어 줍니다"],
-        "engineEnabled": ["활성화됨", "엔진이 활성화되어 있습니까?"],
-        "chessEngine": ["체스 엔진", "여기서 더 읽기"],
-        "chessVariant": ["체스 변형", "여기서 더 읽기"],
-        "useChess960": ["랜덤 체스 (Chess960)", "엔진이 Chess960 체스 변형을 사용하도록 설정"],
-        "engineElo": ["엔진 ELO", "높은 숫자는 강한 엔진을 의미합니다"],
-        "moveSuggestionAmount": ["이동 제안 수", "몇 개의 화살표가 표시될지 설정"],
-        "maxMovetime": ["최대 이동 시간 (ms)", "1000ms는 1초입니다"],
-        "arrowOpacity": ["이동 화살표 불투명도 (1 - 100%)", "표시된 이동 화살표의 불투명도를 변경"],
-        "autoMove": ["자동 이동", "Chess.com에서만 봇 상대로 사용"],
-        "autoMoveAfterUser": ["사용자 이후", "사용자 이동 후 자동 이동 시작"],
-        "autoMoveLegit": ["사람처럼 두기", "자동으로 두는 수를 사람의 플레이에 가깝게 만듭니다"],
-        "autoMoveRandom": ["랜덤 모드", "최고의 이동이 아닌 다른 이동을 시도"],
-        "displayMovesOnExternalSite": ["외부 사이트에서 이동 표시", "체스 사이트 보드(예: Chess.com 보드)에서 이동 화살표 표시"],
-        "engineNodes": ["검색 노드", "노드 수가 많을수록 엔진의 생각하는 깊이가 깊어집니다"],
-        "lc0Weight": ["Lc0 가중치", "여기서 더 읽기"],
-        "legitModeType": ["플레이 스타일", "자동으로 수를 둘 때 따라 할 플레이어 스타일을 선택합니다"],
-        "openingBookName": ["오프닝 북", "Polyglot (.bin) 또는 (.epd) 오프닝 북 불러오기"],
-        "bookMoveOpacity": ["오프닝 북 이동 불투명도 (1 - 100%)", "오프닝 북 화살표의 불투명도 변경"],
-        "bookMoveColorHex": ["오프닝 북 이동 색상", "오프닝 북 화살표 색상"],
-        "alwaysMyTurn": ["항상 내 턴", "턴을 항상 당신의 턴으로 강제"],
-        "moveDisplayDelay": ["이동 표시 지연 (ms)", "이 시간을 기다린 후에 이동 화살표를 표시"],
-        "onlyCalculateOwnTurn": ["자신의 턴만 계산", "자신의 턴에만 이동 제안을 받음"],
-        "onlyShowTopMoves": ["최고의 이동만 표시", "엔진이 찾은 최고의 이동만 표시"],
-        "moveAsFilledSquares": ["색상이 있는 사각형 사용", "이동 화살표를 색상이 있는 사각형으로 변경"],
-        "opponentArrowColorHex": ["상대방 이동 화살표 색", "상대방 이동 화살표의 색상"],
-        "primaryArrowColorHex": ["주요 이동 화살표 색", "최고의 이동 화살표의 색상"],
-        "reverseSide": ["반대측", "상대방의 최고의 이동 계산"],
-        "mistakeArrowColorHex": ["실수 색상", "더 나쁜 수의 색상"],
-        "blunderArrowColorHex": ["블런더 색상", "매우 나쁜 수의 색상"],
-        "missArrowColorHex": ["놓침 색상", "체크메이트를 놓친 수의 색상"],
-        "onlyShowWarningMoves": ["경고 수만 표시", "다른 모든 수 숨기기"],
-        "markMistakeMoves": ["실수", "실수 표시"],
-        "markBlunderMoves": ["블런더", "블런더 표시"],
-        "markMissMoves": ["놓침", "놓친 체크메이트 표시"],
-        "secondaryArrowColorHex": ["보조 이동 화살표 색", "다른 이동들의 화살표 색상"],
-        "ttsVoiceEnabled": ["이동 TTS", "최고의 이동을 음성으로 듣기"],
-        "ttsVoiceSpeed": ["TTS 속도 (1 - 100)", "숫자가 높을수록 더 빠른 속도"],
-        "themeColorHex": ["테마 색상"],
-        "boardColorHex": ["보드 색상"],
-
-        "boardColorHex2": ["보드 색상 2"],
-        "chessFont": ["체스 글꼴"],
-        "backgroundTextureClass": ["배경 질감"],
-        "enableAdvancedElo": ["활성화", "고급 elo 설정 활성화"],
-        "advancedElo": ["Elo (1320 - 3190)", "엔진은 이 수준에서 플레이하려고 시도합니다"],
-        "advancedEloDepth": ["검색 깊이 (1 - 500)", "엔진이 얼마나 깊게 이동을 검색할지 설정"],
-        "advancedEloSkill": ["스킬 레벨 (0 - 40)", "엔진의 스킬 레벨 설정"],
-        "advancedEloThreads": ["스레드 (1 - 32)", "멀티스레드 엔진이 사용할 스레드 수 설정"],
-        "advancedEloHash": ["해시 (1 - 33554432MB)", "엔진의 해시 테이블 메모리 제한"],
-        "advancedEloMaxError": ["최대 오류 (0 - 1000)", "(엔진이 이를 지원하지 않는 것 같습니다)"],
-        "advancedEloProbability": ["확률 (0 - 1000)", "(엔진이 이를 지원하지 않는 것 같습니다)"],
-        "renderOnExternalSite": ["외부 사이트에 렌더링", "체스 사이트의 보드에 렌더링 (예: chess.com의 보드)"],
-        "renderSquarePlayer": ["자신의 말 제어", "자신의 말이 제어하는 칸을 초록색으로 강조"],
-        "renderSquareEnemy": ["적 말 제어", "적 말이 제어하는 칸을 빨간색으로 강조"],
-        "renderSquareContested": ["경쟁 중인 칸", "양쪽 플레이어가 제어하는 칸을 주황색으로 강조"],
-        "renderSquareSafe": ["통제되지 않는 칸", "양쪽 어느 쪽의 말도 통제하지 않는 칸을 청록색으로 강조합니다"],
-        "renderPiecePlayerCapture": ["위험에 처한 내 말", "잡힐 위험이 있는 말에 💧를 표시합니다"],
-        "renderPieceEnemyCapture": ["공격할 상대 말", "공격하는 것이 좋은 말에 🩸를 표시합니다"],
-        "renderPieceLongRange": ["대각선 시야","멀리 뻗는 대각선 표시"],
-        "renderPieceLongRangeStraight": ["파일·랭크 시야","멀리 뻗는 파일과 랭크 표시"],
-        "renderKnightVision": ["나이트 시야","나이트가 보는 칸 표시"],
-        "renderVisionSide": ["시야 표시 대상","어느 쪽 기물을 표시할지"],
-        "enableEveryPieceEvals": ["각 말의 기여도 표시", "각 말이 위치에 얼마나 기여하는지 보기"],
-        "feedbackEngineDepth": ["검색 깊이", "피드백 엔진이 얼마나 깊이 검색할지"],
-        "enableEnemyFeedback": ["적 평가", "적에 대해서도 피드백 제공"],
-        "enableMoveRatings": ["이동 평가", "엔진의 이동에 대한 생각 표시"],
-        "feedbackOnExternalSite": ["외부 사이트에서 피드백", "체스 사이트 보드(예: chess.com 보드)에서 이동 피드백 표시"],
-        "webhookEnabled": ["활성화", "이 프로필이 웹훅 메시지를 보낼 수 있도록 허용"],
-        "webhookUrl": ["Discord Webhook URL", "이 URL은 비공개로 유지하세요"],
-        "webhookMessageTemplate": ["메시지 템플릿", "{variables}를 사용해 체스 데이터를 삽입하세요"],
-        "webhookIncludeBoard": ["보드 사진 포함", "현재 체스 보드 이미지 첨부"],
-        "webhookIncludeRawUci": ["원시 엔진 UCI", "원시 엔진 UCI 줄 전송"],
-        "pip": ["플로팅 패널", "중요! A.C.A.S가 멈추지 않도록 도와줍니다!"],
-        "pipBoard": ["보드 표시", "텍스트만 표시하지 않고 전체 보드를 표시"],
-        "pipQuality": ["플로팅 패널 화질","해상도를 낮추면 더 빨라질 수 있습니다. 기본값: 50%."],
-        "movesOnDemand": ["말을 선택하면 수 계산", "선택한 말로 둘 수 있는 수를 계산합니다"],
-        "onlySuggestPieces": ["말만 추천", "어떤 말을 움직일지만 알려 주고, 구체적인 수는 표시하지 않습니다"],
-        "isUserscriptGhost": ["고스트 스크립트","A.C.A.S 그림을 체스 페이지 밖에 표시"],
-        "ghostScreenOverlay": ["화면에 그리기","로컬 서버로 체스 페이지 밖에 그리기"],
-        "ghostScreenOffsetX": ["X: 이동 (px)",""],
-        "ghostScreenOffsetY": ["Y: 이동 (px)",""],
-        "useExternalChessEngine": ["활성화됨", "외부 체스 엔진이 활성화되어 있습니까"],
-        "instanceRestartTriggerCode": ["재시작 버튼", "모든 인스턴스를 재시작합니다. 충돌할 때 유용합니다"],
-        "concealAssistanceTriggerCode": ["숨김 버튼", "지원 기능 표시/숨기기 (예: 움직임 화살표)"],
-        "engineEnemyElo": ["적 ELO", "더 인간다운 엔진 플레이를 위해"],
-        "concealAssistanceAutoDelayMs": ["자동 숨김 (ms)", "이 시간 이후 자동으로 지원 기능을 숨김"]
+        "showFutureMoves": [
+            "미래 수",
+            "엔진이 예상하는 다음 수"
+        ],
+        "futureMoveCount": [
+            "미래 수 개수"
+        ],
+        "futureMovesOnHover": [
+            "호버 시에만",
+            "기물에 마우스를 올리면 표시"
+        ],
+        "concealAssistanceActive": [
+            "도움 숨기기",
+            "분석은 계속하면서 힌트를 숨기고 음성을 일시 정지"
+        ],
+        "mediaKeepAlive": [
+            "백그라운드 오디오",
+            "플로팅 패널을 닫아도 앱이 계속 작동하도록 시도"
+        ],
+        "ghostScreenCapture": [
+            "서버로 화면 읽기",
+            "브라우저 화면 공유 없이 로컬 서버가 체스판을 찾아 읽도록 허용합니다"
+        ],
+        "advancedSearchMode": [
+            "탐색 모드",
+            "탐색 제한 선택"
+        ],
+        "advancedSearchMovetime": [
+            "엔진 수당 시간 (밀리초)",
+            "한 수당 시간"
+        ],
+        "pipSharedBoard": [
+            "보드 공유",
+            "다른 프로필과 하나의 보드를 공유합니다"
+        ],
+        "pipEval": [
+            "평가 표시",
+            "플로팅 패널의 모든 모드에서 평가 막대와 점수를 표시합니다"
+        ],
+        "feedbackMoveCounts": [
+            "플로팅 패널 수 집계",
+            "학습 모드 밖에서 수 평가별 횟수 표시"
+        ],
+        "learningPvAnimation": [
+            "최선 수순 애니메이션",
+            "플로팅 패널에서 최선 수순을 애니메이션으로 표시합니다"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "상대가 두면 중지",
+            "상대가 수를 두면 애니메이션을 중지합니다"
+        ],
+        "learningMode": [
+            "학습 모드",
+            "이 프로필의 엔진으로 방금 둔 수를 검토합니다"
+        ],
+        "feedbackInPip": [
+            "플로팅 패널 피드백",
+            "플로팅 패널에 간단한 피드백을 표시합니다"
+        ],
+        "feedbackEloEstimate": [
+            "추정 Elo 및 정확도",
+            "대략적인 레이팅과 정확도 표시"
+        ],
+        "feedbackEmojis": [
+            "피드백 이모지",
+            "수 옆에 평가 이모지를 표시합니다"
+        ],
+        "renderSquareAsDots": [
+            "중앙 점 사용",
+            "칸 전체를 칠하는 대신 중앙에 작은 색상 점 표시"
+        ],
+        "hintDetail": [
+            "수 상세 정보",
+            "공개할 정보를 선택하세요"
+        ],
+        "suggestEnemyPawn": [
+            "폰"
+        ],
+        "suggestEnemyKnight": [
+            "나이트"
+        ],
+        "suggestEnemyBishop": [
+            "비숍"
+        ],
+        "suggestEnemyRook": [
+            "룩"
+        ],
+        "suggestEnemyQueen": [
+            "퀸"
+        ],
+        "suggestEnemyKing": [
+            "킹"
+        ],
+        "suggestEnemyOtherPieces": [
+            "기타 기물"
+        ],
+        "suggestPawn": [
+            "폰"
+        ],
+        "suggestKnight": [
+            "나이트"
+        ],
+        "suggestBishop": [
+            "비숍"
+        ],
+        "suggestRook": [
+            "룩"
+        ],
+        "suggestQueen": [
+            "퀸"
+        ],
+        "suggestKing": [
+            "킹"
+        ],
+        "suggestOtherPieces": [
+            "기타 기물"
+        ],
+        "pipSan": [
+            "SAN 기보 표기",
+            "떠 있는 패널과 음성에 SAN 사용"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "상대의 수 읽기",
+            "상대가 방금 둔 수를 듣습니다"
+        ],
+        "ttsAnnounceEvaluation": [
+            "우세 변화 읽기",
+            "우세를 얻거나 잃을 때 듣습니다"
+        ],
+        "ttsTranslateAudio": [
+            "음성 번역",
+            "선택한 언어로 수를 읽어 줍니다"
+        ],
+        "engineEnabled": [
+            "활성화됨",
+            "엔진이 활성화되어 있습니까?"
+        ],
+        "chessEngine": [
+            "체스 엔진",
+            "여기서 더 읽기"
+        ],
+        "chessVariant": [
+            "체스 변형",
+            "여기서 더 읽기"
+        ],
+        "useChess960": [
+            "랜덤 체스 (Chess960)",
+            "엔진이 Chess960 체스 변형을 사용하도록 설정"
+        ],
+        "engineElo": [
+            "엔진 ELO",
+            "높은 숫자는 강한 엔진을 의미합니다"
+        ],
+        "moveSuggestionAmount": [
+            "이동 제안 수",
+            "몇 개의 화살표가 표시될지 설정"
+        ],
+        "maxMovetime": [
+            "최대 이동 시간 (ms)",
+            "1000ms는 1초입니다"
+        ],
+        "arrowOpacity": [
+            "이동 화살표 불투명도 (1 - 100%)",
+            "표시된 이동 화살표의 불투명도를 변경"
+        ],
+        "autoMove": [
+            "자동 이동",
+            "Chess.com에서만 봇 상대로 사용"
+        ],
+        "autoMoveAfterUser": [
+            "사용자 이후",
+            "사용자 이동 후 자동 이동 시작"
+        ],
+        "autoMoveLegit": [
+            "사람처럼 두기",
+            "자동으로 두는 수를 사람의 플레이에 가깝게 만듭니다"
+        ],
+        "autoMoveRandom": [
+            "랜덤 모드",
+            "최고의 이동이 아닌 다른 이동을 시도"
+        ],
+        "displayMovesOnExternalSite": [
+            "외부 사이트에서 이동 표시",
+            "체스 사이트 보드(예: Chess.com 보드)에서 이동 화살표 표시"
+        ],
+        "engineNodes": [
+            "검색 노드",
+            "노드 수가 많을수록 엔진의 생각하는 깊이가 깊어집니다"
+        ],
+        "lc0Weight": [
+            "Lc0 가중치",
+            "여기서 더 읽기"
+        ],
+        "legitModeType": [
+            "플레이 스타일",
+            "자동으로 수를 둘 때 따라 할 플레이어 스타일을 선택합니다"
+        ],
+        "openingBookName": [
+            "오프닝 북",
+            "Polyglot (.bin) 또는 (.epd) 오프닝 북 불러오기"
+        ],
+        "bookMoveOpacity": [
+            "오프닝 북 이동 불투명도 (1 - 100%)",
+            "오프닝 북 화살표의 불투명도 변경"
+        ],
+        "bookMoveColorHex": [
+            "오프닝 북 이동 색상",
+            "오프닝 북 화살표 색상"
+        ],
+        "alwaysMyTurn": [
+            "항상 내 턴",
+            "턴을 항상 당신의 턴으로 강제"
+        ],
+        "moveDisplayDelay": [
+            "이동 표시 지연 (ms)",
+            "이 시간을 기다린 후에 이동 화살표를 표시"
+        ],
+        "onlyCalculateOwnTurn": [
+            "자신의 턴만 계산",
+            "자신의 턴에만 이동 제안을 받음"
+        ],
+        "onlyShowTopMoves": [
+            "최고의 이동만 표시",
+            "엔진이 찾은 최고의 이동만 표시"
+        ],
+        "moveAsFilledSquares": [
+            "색상이 있는 사각형 사용",
+            "이동 화살표를 색상이 있는 사각형으로 변경"
+        ],
+        "opponentArrowColorHex": [
+            "상대방 이동 화살표 색",
+            "상대방 이동 화살표의 색상"
+        ],
+        "primaryArrowColorHex": [
+            "주요 이동 화살표 색",
+            "최고의 이동 화살표의 색상"
+        ],
+        "reverseSide": [
+            "반대측",
+            "상대방의 최고의 이동 계산"
+        ],
+        "mistakeArrowColorHex": [
+            "실수 색상",
+            "더 나쁜 수의 색상"
+        ],
+        "blunderArrowColorHex": [
+            "블런더 색상",
+            "매우 나쁜 수의 색상"
+        ],
+        "missArrowColorHex": [
+            "놓침 색상",
+            "체크메이트를 놓친 수의 색상"
+        ],
+        "onlyShowWarningMoves": [
+            "경고 수만 표시",
+            "다른 모든 수 숨기기"
+        ],
+        "markMistakeMoves": [
+            "실수",
+            "실수 표시"
+        ],
+        "markBlunderMoves": [
+            "블런더",
+            "블런더 표시"
+        ],
+        "markMissMoves": [
+            "놓침",
+            "놓친 체크메이트 표시"
+        ],
+        "secondaryArrowColorHex": [
+            "보조 이동 화살표 색",
+            "다른 이동들의 화살표 색상"
+        ],
+        "ttsVoiceEnabled": [
+            "이동 TTS",
+            "최고의 이동을 음성으로 듣기"
+        ],
+        "ttsVoiceSpeed": [
+            "TTS 속도 (1 - 100)",
+            "숫자가 높을수록 더 빠른 속도"
+        ],
+        "themeColorHex": [
+            "테마 색상"
+        ],
+        "boardColorHex": [
+            "보드 색상"
+        ],
+        "boardColorHex2": [
+            "보드 색상 2"
+        ],
+        "chessFont": [
+            "체스 글꼴"
+        ],
+        "backgroundTextureClass": [
+            "배경 질감"
+        ],
+        "enableAdvancedElo": [
+            "활성화",
+            "고급 elo 설정 활성화"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "엔진은 이 수준에서 플레이하려고 시도합니다"
+        ],
+        "advancedEloDepth": [
+            "검색 깊이 (1 - 500)",
+            "엔진이 얼마나 깊게 이동을 검색할지 설정"
+        ],
+        "advancedEloSkill": [
+            "스킬 레벨 (0 - 40)",
+            "엔진의 스킬 레벨 설정"
+        ],
+        "advancedEloThreads": [
+            "스레드 (1 - 32)",
+            "멀티스레드 엔진이 사용할 스레드 수 설정"
+        ],
+        "advancedEloHash": [
+            "해시 (1 - 33554432MB)",
+            "엔진의 해시 테이블 메모리 제한"
+        ],
+        "advancedEloMaxError": [
+            "최대 오류 (0 - 1000)",
+            "(엔진이 이를 지원하지 않는 것 같습니다)"
+        ],
+        "advancedEloProbability": [
+            "확률 (0 - 1000)",
+            "(엔진이 이를 지원하지 않는 것 같습니다)"
+        ],
+        "renderOnExternalSite": [
+            "외부 사이트에 렌더링",
+            "체스 사이트의 보드에 렌더링 (예: chess.com의 보드)"
+        ],
+        "renderSquarePlayer": [
+            "자신의 말 제어",
+            "자신의 말이 제어하는 칸을 초록색으로 강조"
+        ],
+        "renderSquareEnemy": [
+            "적 말 제어",
+            "적 말이 제어하는 칸을 빨간색으로 강조"
+        ],
+        "renderSquareContested": [
+            "경쟁 중인 칸",
+            "양쪽 플레이어가 제어하는 칸을 주황색으로 강조"
+        ],
+        "renderSquareSafe": [
+            "통제되지 않는 칸",
+            "양쪽 어느 쪽의 말도 통제하지 않는 칸을 청록색으로 강조합니다"
+        ],
+        "renderPiecePlayerCapture": [
+            "위험에 처한 내 말",
+            "잡힐 위험이 있는 말에 💧를 표시합니다"
+        ],
+        "renderPieceEnemyCapture": [
+            "공격할 상대 말",
+            "공격하는 것이 좋은 말에 🩸를 표시합니다"
+        ],
+        "renderPieceLongRange": [
+            "대각선 시야",
+            "멀리 뻗는 대각선 표시"
+        ],
+        "renderPieceLongRangeStraight": [
+            "파일·랭크 시야",
+            "멀리 뻗는 파일과 랭크 표시"
+        ],
+        "renderKnightVision": [
+            "나이트 시야",
+            "나이트가 보는 칸 표시"
+        ],
+        "renderVisionSide": [
+            "시야 표시 대상",
+            "어느 쪽 기물을 표시할지"
+        ],
+        "enableEveryPieceEvals": [
+            "각 말의 기여도 표시",
+            "각 말이 위치에 얼마나 기여하는지 보기"
+        ],
+        "feedbackEngineDepth": [
+            "검색 깊이",
+            "피드백 엔진이 얼마나 깊이 검색할지"
+        ],
+        "enableEnemyFeedback": [
+            "적 평가",
+            "적에 대해서도 피드백 제공"
+        ],
+        "enableMoveRatings": [
+            "이동 평가",
+            "엔진의 이동에 대한 생각 표시"
+        ],
+        "feedbackOnExternalSite": [
+            "외부 사이트에서 피드백",
+            "체스 사이트 보드(예: chess.com 보드)에서 이동 피드백 표시"
+        ],
+        "webhookEnabled": [
+            "활성화",
+            "이 프로필이 웹훅 메시지를 보낼 수 있도록 허용"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "이 URL은 비공개로 유지하세요"
+        ],
+        "webhookMessageTemplate": [
+            "메시지 템플릿",
+            "{variables}를 사용해 체스 데이터를 삽입하세요"
+        ],
+        "webhookIncludeBoard": [
+            "보드 사진 포함",
+            "현재 체스 보드 이미지 첨부"
+        ],
+        "webhookIncludeRawUci": [
+            "원시 엔진 UCI",
+            "원시 엔진 UCI 줄 전송"
+        ],
+        "pip": [
+            "플로팅 패널",
+            "중요! A.C.A.S가 멈추지 않도록 도와줍니다!"
+        ],
+        "pipBoard": [
+            "보드 표시",
+            "텍스트만 표시하지 않고 전체 보드를 표시"
+        ],
+        "pipQuality": [
+            "플로팅 패널 화질",
+            "해상도를 낮추면 더 빨라질 수 있습니다. 기본값: 50%."
+        ],
+        "movesOnDemand": [
+            "말을 선택하면 수 계산",
+            "선택한 말로 둘 수 있는 수를 계산합니다"
+        ],
+        "onlySuggestPieces": [
+            "말만 추천",
+            "어떤 말을 움직일지만 알려 주고, 구체적인 수는 표시하지 않습니다"
+        ],
+        "isUserscriptGhost": [
+            "고스트 스크립트",
+            "A.C.A.S 그림을 체스 페이지 밖에 표시"
+        ],
+        "ghostScreenOverlay": [
+            "화면에 그리기",
+            "로컬 서버로 체스 페이지 밖에 그리기"
+        ],
+        "ghostScreenOffsetX": [
+            "X: 이동 (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: 이동 (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "활성화됨",
+            "외부 체스 엔진이 활성화되어 있습니까"
+        ],
+        "instanceRestartTriggerCode": [
+            "재시작 버튼",
+            "모든 인스턴스를 재시작합니다. 충돌할 때 유용합니다"
+        ],
+        "concealAssistanceTriggerCode": [
+            "숨김 버튼",
+            "지원 기능 표시/숨기기 (예: 움직임 화살표)"
+        ],
+        "engineEnemyElo": [
+            "적 ELO",
+            "더 인간다운 엔진 플레이를 위해"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "자동 숨김 (ms)",
+            "이 시간 이후 자동으로 지원 기능을 숨김"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -308,6 +670,26 @@
             "screenPermission": "macOS 설정에서 계산 서버의 화면 기록을 허용하세요.",
             "noDisplays": "디스플레이 이미지를 가져올 수 없습니다. 화면 기록 권한을 확인하세요."
         },
+        "localPlay": {
+            "button": "대국",
+            "name": "A.C.A.S와 대국",
+            "title": "현재 A.C.A.S 설정과 로컬 체스 대국하기",
+            "undo": "무르기",
+            "undoTitle": "마지막 수 되돌리기",
+            "flip": "뒤집기",
+            "flipTitle": "진영 바꾸기",
+            "newGame": "새 게임",
+            "newGameTitle": "새 대국 시작",
+            "close": "닫기",
+            "closeTitle": "대국 닫기",
+            "startFailed": "로컬 게임을 시작할 수 없습니다.",
+            "checkmateWin": "체크메이트! 승리했습니다.",
+            "checkmateLoss": "체크메이트! A.C.A.S 승리.",
+            "stalemate": "무승부 (스테일메이트)",
+            "repetition": "무승부 (동형 반복)",
+            "insufficientMaterial": "무승부 (기물 부족)",
+            "draw": "무승부"
+        },
         "serverUpdate": {
             "title": "서버 업데이트가 필요합니다",
             "message": "로컬 A.C.A.S 서버를 {version} 버전 이상으로 업데이트한 다음 다시 시작하세요. 이전 버전은 이 앱과 제대로 작동하지 않을 수 있습니다.",
@@ -324,7 +706,16 @@
             "dismiss": "알겠어요",
             "saveError": "이 안내를 저장하지 못했습니다. 다음에 다시 나타날 수 있습니다."
         },
-        "ghostScreen": {"invalidOffset": "픽셀 이동을 -1000부터 1000 사이의 정수로 입력하세요.", "tagline":"고스트 환경을 조정하세요","inactive":"고스트 스크립트와 로컬 서버를 켜세요.","connecting":"로컬 서버에 연결 중...","available":"화면 오버레이를 사용할 수 있습니다.","unavailable":"화면 오버레이를 사용할 수 없습니다.","update":"로컬 서버를 업데이트하고 다시 연결하세요.","paused":"화면 오버레이가 일시 중지되었습니다. 그림이 너무 많거나 서버가 사용 중입니다."},
+        "ghostScreen": {
+            "invalidOffset": "픽셀 이동을 -1000부터 1000 사이의 정수로 입력하세요.",
+            "tagline": "고스트 환경을 조정하세요",
+            "inactive": "고스트 스크립트와 로컬 서버를 켜세요.",
+            "connecting": "로컬 서버에 연결 중...",
+            "available": "화면 오버레이를 사용할 수 있습니다.",
+            "unavailable": "화면 오버레이를 사용할 수 없습니다.",
+            "update": "로컬 서버를 업데이트하고 다시 연결하세요.",
+            "paused": "화면 오버레이가 일시 중지되었습니다. 그림이 너무 많거나 서버가 사용 중입니다."
+        },
         "pena": {
             "chattiness": "자동 해설",
             "chattinessHint": "수를 둔 후 Pena가 말하는 빈도",
@@ -355,8 +746,8 @@
             "connectingLocalServer": "로컬 서버에 연결 중...",
             "downloadPena": "Pena 다운로드",
             "effortNone": "없음",
-            "coach": "포지션을 설명해 주는 체스 코치",
-            "settingsSubtitle": "개인 교육자 & 신경망 어드바이저",
+            "coach": "당신의 체스 코치",
+            "settingsSubtitle": "꽤 자주 틀리는 신경망 어드바이저",
             "closeSettings": "Pena 설정 닫기",
             "model": "모델",
             "savedModel": "저장된 모델",
@@ -383,8 +774,6 @@
             "brief": "간략히",
             "fullAdvice": "전체 조언",
             "explanationHint": "유동적은 자세하게, 간략히는 짧게 설명합니다",
-            "hideMoves": "수를 미리 알려주지 않기",
-            "hideMovesHint": "Pena는 아이디어를 설명하고 요청할 때만 수를 알려줍니다",
             "onlyAsked": "질문할 때만 말하기",
             "onlyAskedHint": "입력하거나 말하기 전까지 Pena는 조용히 있습니다",
             "liveTeaching": "보드에서 실시간 지도",
@@ -584,13 +973,13 @@
             "temperatureHint": "0은 일관된 답변, 높을수록 다양해집니다",
             "chessLora": "체스 LoRA",
             "loraPena": "Pena LoRA",
-            "loraOff": "끔, 기본 Inkling 사용",
+            "loraOff": "끔, 기본 Qwen 사용",
             "loraCustom": "내 LoRA",
-            "loraUnpublished": "아직 공개되지 않아 현재는 기본 Inkling을 사용합니다",
+            "loraUnpublished": "아직 공개되지 않아 현재는 기본 Qwen을 사용합니다",
             "loraScale": "LoRA 강도",
             "loraScaleHint": "1은 기본, 0은 끔",
             "ownLora": "내 LoRA",
-            "ownLoraHint": "Inkling 2 Mini용 GGUF LoRA 어댑터",
+            "ownLoraHint": "Qwen3용 GGUF LoRA 어댑터",
             "uploadLora": "LoRA 업로드",
             "uploadLoraLabel": "내 LoRA 어댑터 업로드",
             "removeLora": "저장된 LoRA 삭제",
@@ -598,7 +987,71 @@
             "prompt": "프롬프트",
             "systemPrompt": "시스템 프롬프트",
             "systemPromptHint": "Pena의 정체와 말투",
-            "resetPrompts": "프롬프트 초기화"
+            "resetPrompts": "프롬프트 초기화",
+            "minimalMode": "최소 버전 실행 중",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena 모드",
+            "penaModeAuto": "자동 (Qwen3 4B / 미니멀 대체)",
+            "penaModeDesktop": "전체 코치 (로컬 서버, Qwen3 4B)",
+            "penaModeLite": "브라우저 WebGPU (Qwen3 4B)",
+            "penaModeInstant": "미니멀 (즉시 실행, 다운로드 없음)",
+            "penaModeHint": "자동 모드는 로컬 서버에 연결하거나 미니멀 모드로 전환합니다",
+            "penaModeHintMobile": "브라우저 WebGPU 또는 미니멀 모드로 자동 실행됩니다",
+            "conceptDemoBadge": "개념 예시 (진행 중인 대국 유지)",
+            "conceptDemoExit": "대국으로 돌아가기",
+            "conceptDemoSlide": "슬라이드 {current}/{total}",
+            "conceptDemoStep": "{title}, 슬라이드 {current}/{total}",
+            "conceptDemoPrev": "이전 슬라이드",
+            "conceptDemoNext": "다음 슬라이드",
+            "conceptDemoSlidesLabel": "{title} 슬라이드",
+            "quickPromptsLabel": "빠른 코칭 질문",
+            "quickGroupMoves": "수 및 전술",
+            "quickGroupStrategy": "전략 및 포지션",
+            "quickGroupGame": "평가 및 복기",
+            "quickBestMove": "최선의 수",
+            "quickHint": "힌트",
+            "quickWhy": "왜?",
+            "quickThreats": "위협",
+            "quickMyLastMove": "내 직전 수",
+            "quickTheirLastMove": "상대 직전 수",
+            "quickMainPlan": "핵심 계획",
+            "quickTargets": "공격 목표",
+            "quickWorstPiece": "가장 약한 기물",
+            "quickPawnBreak": "폰 브레이크",
+            "quickTrades": "기물 교환",
+            "quickKingSafety": "킹 안전",
+            "quickWhoBetter": "누가 유리해?",
+            "quickEndgame": "엔드게임 계획",
+            "quickExplainSimply": "쉽게 설명",
+            "quickGameRecap": "대국 요약",
+            "quickMore": "더보기",
+            "quickDeeperClue": "더 자세한 힌트",
+            "quickShowMove": "수 보기",
+            "quickShowLine": "수순 보기",
+            "quickSecondOption": "2번째 선택",
+            "quickWhatIf": "만약...",
+            "quickConceptDemos": "개념 레슨",
+            "whatIfTitle": "가능한 수 테스트",
+            "whatIfClose": "닫기",
+            "whatIfEmpty": "이 기물 필터에 가능한 수가 없습니다.",
+            "filterAll": "전체",
+            "filterPawn": "폰",
+            "conceptPickerTitle": "인터랙티브 개념 미니 보드",
+            "voiceCommandsLabel": "상시 대기 음성 명령",
+            "voiceCommandsTitle": "음성 명령 (버튼 이름 말하기)",
+            "voiceCommandsUnsupported": "이 브라우저에서는 음성 명령을 지원하지 않습니다.",
+            "voiceLoadingLocal": "로컬 음성 모델 불러오는 중...",
+            "voiceLoadingLocalProgress": "로컬 음성 모델 불러오는 중... {percent}%",
+            "voiceMicBlocked": "마이크 권한이 차단되었습니다.",
+            "voiceMicMissing": "음성 명령에 사용할 마이크를 찾을 수 없습니다.",
+            "voiceNetworkError": "브라우저 음성 서비스에 연결할 수 없습니다 (연결을 확인하세요).",
+            "voiceLocalError": "로컬 음성 모델을 시작할 수 없습니다.",
+            "filterMovesLabel": "기물별로 수 필터링"
         },
         "weightsRuntime": "실행 방식",
         "weightsTrain": "DoppelMaia로 학습",
@@ -631,9 +1084,51 @@
         "suggestionMixPercentage": "0에서 100 사이의 숫자를 선택하세요",
         "variantSpeech": {
             "shoot": "이어서 {square}에 화살 쏘기",
-            "names": { "pawn": "폰", "lance": "향차", "silver": "은장", "gold": "금장", "cannon": "포", "horse": "마", "elephant": "상", "advisor": "사", "general": "궁", "chariot": "차", "soldier": "졸", "dragonHorse": "용마", "dragonKing": "용왕", "archbishop": "대주교", "chancellor": "재상", "amazon": "아마존", "hawk": "매", "ferz": "페르즈", "wazir": "와지르", "centaur": "켄타우로스", "commoner": "평민", "banner": "깃발", "drunkElephant": "취상", "crownPrince": "태자", "dragon": "드래곤", "met": "멧", "khon": "콘", "aiwok": "아이워크" },
-            "shogi": { "K": "왕장", "R": "비차", "B": "각행", "N": "계마", "P": "보병", "+P": "토금", "+L": "성향", "+N": "성계", "+S": "성은" },
-            "drop": "기물 놓기: {piece}, 위치: {square}", "promoted": "승격한 {piece}", "promotionOnly": "승격", "unknownPiece": "기물 {symbol}"
+            "names": {
+                "pawn": "폰",
+                "lance": "향차",
+                "silver": "은장",
+                "gold": "금장",
+                "cannon": "포",
+                "horse": "마",
+                "elephant": "상",
+                "advisor": "사",
+                "general": "궁",
+                "chariot": "차",
+                "soldier": "졸",
+                "dragonHorse": "용마",
+                "dragonKing": "용왕",
+                "archbishop": "대주교",
+                "chancellor": "재상",
+                "amazon": "아마존",
+                "hawk": "매",
+                "ferz": "페르즈",
+                "wazir": "와지르",
+                "centaur": "켄타우로스",
+                "commoner": "평민",
+                "banner": "깃발",
+                "drunkElephant": "취상",
+                "crownPrince": "태자",
+                "dragon": "드래곤",
+                "met": "멧",
+                "khon": "콘",
+                "aiwok": "아이워크"
+            },
+            "shogi": {
+                "K": "왕장",
+                "R": "비차",
+                "B": "각행",
+                "N": "계마",
+                "P": "보병",
+                "+P": "토금",
+                "+L": "성향",
+                "+N": "성계",
+                "+S": "성은"
+            },
+            "drop": "기물 놓기: {piece}, 위치: {square}",
+            "promoted": "승격한 {piece}",
+            "promotionOnly": "승격",
+            "unknownPiece": "기물 {symbol}"
         },
         "personality": {
             "legacyNotice": "이전 설정이 대략적으로 변환되었습니다. 이전 수식과 시계, 색상 및 오프닝 재정의 설정은 재현되지 않습니다.",
@@ -649,51 +1144,181 @@
             "colors": "색상",
             "colorsHint": "테마와 보드",
             "closeColors": "색상 설정 닫기",
-            "customImage": "사용자 지정 배경 이미지", "blur": "이미지 흐림", "dim": "이미지 어둡게",
+            "customImage": "사용자 지정 배경 이미지",
+            "blur": "이미지 흐림",
+            "dim": "이미지 어둡게",
             "imageHint": "PNG, JPEG, WebP, GIF 또는 AVIF, 최대 10 MB. 이 브라우저에만 저장되며 내보낸 설정에는 포함되지 않습니다.",
-            "noImage": "선택된 이미지 없음", "chooseImage": "배경 이미지 선택", "removeImage": "이미지 제거",
-            "noBook": "불러온 오프닝 북 없음", "chooseBook": "오프닝 북 선택", "removeBook": "오프닝 북 제거",
-            "loadingImage": "저장된 이미지 불러오는 중…", "imageUnavailable": "저장된 이미지를 사용할 수 없습니다. 이미지를 다시 선택하세요.",
-            "invalidImage": "이 이미지를 읽을 수 없습니다.", "imageType": "PNG, JPEG, WebP, GIF 또는 AVIF 이미지를 선택하세요.", "imageSize": "이미지는 10 MB 이하여야 합니다.",
-            "imageSaveFailed": "배경 이미지를 저장할 수 없습니다. 저장 공간을 사용할 수 없거나 가득 찼을 수 있습니다.", "imageRemoveFailed": "저장된 배경 이미지를 제거할 수 없습니다.",
-            "bookRemoveFailed": "오프닝 북을 제거할 수 없습니다.", "blurValue": "{value} 픽셀", "dimValue": "{value} 퍼센트",
+            "noImage": "선택된 이미지 없음",
+            "chooseImage": "배경 이미지 선택",
+            "removeImage": "이미지 제거",
+            "noBook": "불러온 오프닝 북 없음",
+            "chooseBook": "오프닝 북 선택",
+            "removeBook": "오프닝 북 제거",
+            "loadingImage": "저장된 이미지 불러오는 중…",
+            "imageUnavailable": "저장된 이미지를 사용할 수 없습니다. 이미지를 다시 선택하세요.",
+            "invalidImage": "이 이미지를 읽을 수 없습니다.",
+            "imageType": "PNG, JPEG, WebP, GIF 또는 AVIF 이미지를 선택하세요.",
+            "imageSize": "이미지는 10 MB 이하여야 합니다.",
+            "imageSaveFailed": "배경 이미지를 저장할 수 없습니다. 저장 공간을 사용할 수 없거나 가득 찼을 수 있습니다.",
+            "imageRemoveFailed": "저장된 배경 이미지를 제거할 수 없습니다.",
+            "bookRemoveFailed": "오프닝 북을 제거할 수 없습니다.",
+            "blurValue": "{value} 픽셀",
+            "dimValue": "{value} 퍼센트",
             "textures": {
-                "eclipse": "일식", "pulsar": "펄서", "supernova": "초신성",
+                "eclipse": "일식",
+                "pulsar": "펄서",
+                "supernova": "초신성",
                 "black-hole": "블랙홀",
-                "none": "없음", "chess": "체커보드", "paper": "종이", "tartan": "타탄", "boxes": "격자", "dotted": "물방울", "striped": "줄무늬", "circles": "원",
-                "isometric": "아이소메트릭", "abstract": "추상", "watercolor": "수채화", "pastel-watercolor": "파스텔 수채화", "frosted-glass": "반투명 유리", "liquid-glass": "액체 유리", "theme-glass": "테마 색상 유리",
-                "rainbow": "무지개", "linen": "리넨", "woven": "직물", "chevron": "지그재그", "diamonds": "마름모", "blueprint": "청사진", "waves": "물결", "aurora": "오로라", "topographic": "등고선", "starfield": "별빛",
-                "nebula": "성운", "deep-space": "심우주", "hologram": "홀로그램", "orbital": "궤도", "synthwave": "신스웨이브", "cyberpunk": "사이버펑크", "custom-image": "사용자 지정 이미지"
+                "none": "없음",
+                "chess": "체커보드",
+                "paper": "종이",
+                "tartan": "타탄",
+                "boxes": "격자",
+                "dotted": "물방울",
+                "striped": "줄무늬",
+                "circles": "원",
+                "isometric": "아이소메트릭",
+                "abstract": "추상",
+                "watercolor": "수채화",
+                "pastel-watercolor": "파스텔 수채화",
+                "frosted-glass": "반투명 유리",
+                "liquid-glass": "액체 유리",
+                "theme-glass": "테마 색상 유리",
+                "rainbow": "무지개",
+                "linen": "리넨",
+                "woven": "직물",
+                "chevron": "지그재그",
+                "diamonds": "마름모",
+                "blueprint": "청사진",
+                "waves": "물결",
+                "aurora": "오로라",
+                "topographic": "등고선",
+                "starfield": "별빛",
+                "nebula": "성운",
+                "deep-space": "심우주",
+                "hologram": "홀로그램",
+                "orbital": "궤도",
+                "synthwave": "신스웨이브",
+                "cyberpunk": "사이버펑크",
+                "custom-image": "사용자 지정 이미지"
             }
         },
         "settingsNavbarGlobalSubtitle": "설정은 모든 인스턴스에 적용됩니다",
         "settingsNavbarInstanceSubtitle": "설정은 인스턴스 \"{instanceID}\"에만 적용됩니다",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3의 평가는 근사치입니다. 신뢰할 수 있는 분석에는 Stockfish를 사용하세요.",
-            "winningMessages": ["이건 너무 쉬웠다", "야 가끔은 좀 져줘", "진짜 감탄만 나오네.", "너 혹시 매그너스?", "야 좀 진정해.", "다 내 덕… 아니 네 덕.", "물 좀 마셔", "와아아아아아!!!!!"],
-            "losingMessages": ["우리 망한 거임?", "어...", "더 잘할 수 있잖아.", "자 다음 판 가자.", "뭐어어어어??", "잘하고 있었는데", "괜찮아", "매그너스도 실수는 해"],
+            "winningMessages": [
+                "이건 너무 쉬웠다",
+                "야 가끔은 좀 져줘",
+                "진짜 감탄만 나오네.",
+                "너 혹시 매그너스?",
+                "야 좀 진정해.",
+                "다 내 덕… 아니 네 덕.",
+                "물 좀 마셔",
+                "와아아아아아!!!!!"
+            ],
+            "losingMessages": [
+                "우리 망한 거임?",
+                "어...",
+                "더 잘할 수 있잖아.",
+                "자 다음 판 가자.",
+                "뭐어어어어??",
+                "잘하고 있었는데",
+                "괜찮아",
+                "매그너스도 실수는 해"
+            ],
             "drawMessage": "무승부네, 좋은 경기였어",
-            "bookSummary": "정석 수였음", "bookSpeech": "정석",
-            "summaryLabels": ["중립적인 수였습니다", "부정확한 수였습니다", "실수였습니다", "큰 실수였습니다", "치명적인 수였습니다", "좋은 수였습니다", "훌륭한 수였습니다", "최선의 수였습니다", "약한 수였습니다"],
-            "speechLabels": ["중립", "부정확", "실수", "큰 실수", "치명적", "좋음", "훌륭함", "최선", "약함"], "forcedSpeech": "강제",
-            "forcedSummary": "강제된 수였습니다", "beatsEngine": "엔진보다 좋은 수였습니다", "learningWaiting": "수를 두면 피드백이 표시됩니다",
-            "learningUnavailable": "{move}: 평가를 기다리는 중", "recorded": "기록된 평가는 탐색 깊이가 다를 수 있습니다.",
-            "eloEstimate": "추정 Elo", "accuracy": "정확도",
-            "yours": "내 수", "opponent": "상대", "played": "실제로 둔 수",
-            "labels": ["중립", "부정확", "실수", "큰 실수", "치명적", "좋은 수", "훌륭함", "최선의 수", "약한 수"],
-            "forced": "유일한 합법 수", "provisional": "잠정", "eval": "평가", "best": "최선", "loss": "평가 손실",
-            "depth": "깊이", "engine": "엔진", "bestLine": "최선의 진행", "playedLine": "둔 수의 진행", "critical": "중요한 수입니다.",
-            "waiting": "기록된 수를 기다립니다.", "mismatch": "수 기록이 맞지 않거나 지원하지 않는 변형입니다.",
-            "analyzing": "{move} 분석 중…", "unavailable": "평가를 사용할 수 없습니다."
+            "bookSummary": "정석 수였음",
+            "bookSpeech": "정석",
+            "summaryLabels": [
+                "중립적인 수였습니다",
+                "부정확한 수였습니다",
+                "실수였습니다",
+                "큰 실수였습니다",
+                "치명적인 수였습니다",
+                "좋은 수였습니다",
+                "훌륭한 수였습니다",
+                "최선의 수였습니다",
+                "약한 수였습니다"
+            ],
+            "speechLabels": [
+                "중립",
+                "부정확",
+                "실수",
+                "큰 실수",
+                "치명적",
+                "좋음",
+                "훌륭함",
+                "최선",
+                "약함"
+            ],
+            "forcedSpeech": "강제",
+            "forcedSummary": "강제된 수였습니다",
+            "beatsEngine": "엔진보다 좋은 수였습니다",
+            "learningWaiting": "수를 두면 피드백이 표시됩니다",
+            "learningUnavailable": "{move}: 평가를 기다리는 중",
+            "recorded": "기록된 평가는 탐색 깊이가 다를 수 있습니다.",
+            "eloEstimate": "추정 Elo",
+            "accuracy": "정확도",
+            "yours": "내 수",
+            "opponent": "상대",
+            "played": "실제로 둔 수",
+            "labels": [
+                "중립",
+                "부정확",
+                "실수",
+                "큰 실수",
+                "치명적",
+                "좋은 수",
+                "훌륭함",
+                "최선의 수",
+                "약한 수"
+            ],
+            "forced": "유일한 합법 수",
+            "provisional": "잠정",
+            "eval": "평가",
+            "best": "최선",
+            "loss": "평가 손실",
+            "depth": "깊이",
+            "engine": "엔진",
+            "bestLine": "최선의 진행",
+            "playedLine": "둔 수의 진행",
+            "critical": "중요한 수입니다.",
+            "waiting": "기록된 수를 기다립니다.",
+            "mismatch": "수 기록이 맞지 않거나 지원하지 않는 변형입니다.",
+            "analyzing": "{move} 분석 중…",
+            "unavailable": "평가를 사용할 수 없습니다."
         },
         "moveSpeech": {
-            "hintPiece": "{square}의 기물을 움직이세요", "hintDestination": "{square}로 움직이세요", "hintsFiltered": "추천 수 필터링됨",
+            "hintPiece": "{square}의 기물을 움직이세요",
+            "hintDestination": "{square}로 움직이세요",
+            "hintsFiltered": "추천 수 필터링됨",
             "opponent": "상대: {move}",
-            "advantage": ["크게 불리합니다", "불리합니다", "조금 불리합니다", "동등한 상황입니다", "조금 유리합니다", "유리합니다", "크게 유리합니다"],
-            "lang": "ko-KR", "pieces": { "K": "킹", "Q": "퀸", "R": "룩", "B": "비숍", "N": "나이트" },
-            "move": "{piece}, {square}로 이동", "capture": "{piece}, {square}에서 잡기", "origin": "{square}의 {piece}",
-            "promotion": "{piece}으로 승격", "castleKingside": "킹사이드 캐슬링", "castleQueenside": "퀸사이드 캐슬링",
-            "check": "체크", "checkmate": "체크메이트"
+            "advantage": [
+                "크게 불리합니다",
+                "불리합니다",
+                "조금 불리합니다",
+                "동등한 상황입니다",
+                "조금 유리합니다",
+                "유리합니다",
+                "크게 유리합니다"
+            ],
+            "lang": "ko-KR",
+            "pieces": {
+                "K": "킹",
+                "Q": "퀸",
+                "R": "룩",
+                "B": "비숍",
+                "N": "나이트"
+            },
+            "move": "{piece}, {square}로 이동",
+            "capture": "{piece}, {square}에서 잡기",
+            "origin": "{square}의 {piece}",
+            "promotion": "{piece}으로 승격",
+            "castleKingside": "킹사이드 캐슬링",
+            "castleQueenside": "퀸사이드 캐슬링",
+            "check": "체크",
+            "checkmate": "체크메이트"
         },
         "dynamicSettings": {
             "opponentMoveTime": "상대의 수 소요 시간(ms)",
@@ -709,8 +1334,66 @@
             "addValuePointHint": "선택한 선에 점 추가",
             "textStepHint": "텍스트는 각 점에서 바뀝니다. 저장된 항목을 선택하거나 사용자 지정 텍스트를 입력하고 텍스트 사용을 선택하세요. 레이블은 보간되지 않습니다.",
             "invalidEngineText": "이 엔진 옵션에는 꺾쇠 괄호나 제어 문자를 포함할 수 없으며, 예약어 \"value\"도 사용할 수 없습니다.",
-            "title": "동적 설정", "subtitle": "게임 변화에 따라 설정 조정", "addLine": "＋ 선", "removeLine": "선 제거", "addPoint": "＋ 점", "deletePoint": "점 삭제", "curve": "곡선", "selectLine": "선 선택", "step": "계단", "linear": "선형", "smooth": "부드럽게", "pieceCount": "기물 수", "moveNumber": "수 번호", "evaluation": "평가 (내 우위, cp)", "close": "편집기 닫기", "variable": "그래프 변수", "chooseSetting": "편집할 설정", "zoomIn": "확대", "zoomOut": "축소", "fit": "그래프 맞춤", "coordinates": "선택한 점의 좌표", "pointX": "점의 X 값", "pointY": "점의 Y 값",
-            "evaluationHint": "음수는 열세, 0은 동등, 양수는 우세입니다. 최근 완료된 기본 평가를 사용합니다.", "fitHint": "선 주변 여백을 두고 양축 맞춤", "graphHint": "점을 끌어 이동하고 빈 공간을 끌어 화면을 이동하세요. 핀치나 스크롤로 확대합니다. 방향키로 점 이동, Shift는 열 단계, Delete는 삭제합니다.", "exitFullscreen": "전체 화면 종료", "fullscreen": "전체 화면 그래프", "instance": "인스턴스", "equal": "동등 (0 cp)", "visibility": "곡선을 표시하고 적용하거나 숨기고 비활성화", "enableLine": "{profile}의 {setting} 활성화 및 표시", "selectedLine": "선택됨: {setting}, {profile}", "chooseLine": "{setting}, {profile} 선택", "currentValue": "{setting} 현재 값", "otherVariable": "{variable}의 선이 없습니다. 기존 곡선 변수: ", "noLines": "선이 없습니다. 설정을 선택한 후 ＋ 선을 누르세요.", "existingCurve": "설정과 프로필당 곡선은 하나입니다. 현재 변수: {variable}. 변경하려면 곡선을 편집하거나 삭제하세요.", "addForProfile": "{profile}에 {setting} 추가", "enableFirst": "범례에서 선을 먼저 활성화하세요", "addPointHint": "정수 좌표 점 추가", "stepLocked": "이 설정은 계단 보간으로 고정됩니다.", "editing": "{profile}의 {setting} 편집 중.", "removeFromProfile": "{profile}의 {setting} 제거", "point": "점 {number}", "selectPoint": "좌표를 편집할 점을 선택하세요.", "profileLines": "{setting} 프로필 선", "saveError": "그래프를 저장할 수 없습니다. 유저스크립트 연결을 확인하세요.", "variableLink": "{variable}의 기존 곡선 열기", "removeConfirm": "프로필 \"{profile}\"의 {setting} 선을 제거할까요?\n\n모든 점이 삭제되고 저장된 기본값이 복원됩니다.", "none": "없음", "savedDefault": "저장된 기본값", "unavailable": "{value} (사용 불가)", "override": "동적 재정의 활성: {value} ({variable}: {position}).", "waiting": "곡선 활성 · {variable} 대기 중.", "defaultActive": "곡선 활성 · 저장된 기본값 사용.", "disabled": "동적 곡선 비활성.", "noCurve": "활성 동적 곡선 없음.", "description": "저장된 값: {value}. 곡선이 적용되지 않으면 이 편집 가능한 값을 사용합니다. 동적 설정에서 곡선을 편집하세요.", "openSetting": "{setting} 동적 설정 열기"
+            "title": "동적 설정",
+            "subtitle": "게임 변화에 따라 설정 조정",
+            "addLine": "＋ 선",
+            "removeLine": "선 제거",
+            "addPoint": "＋ 점",
+            "deletePoint": "점 삭제",
+            "curve": "곡선",
+            "selectLine": "선 선택",
+            "step": "계단",
+            "linear": "선형",
+            "smooth": "부드럽게",
+            "pieceCount": "기물 수",
+            "moveNumber": "수 번호",
+            "evaluation": "평가 (내 우위, cp)",
+            "close": "편집기 닫기",
+            "variable": "그래프 변수",
+            "chooseSetting": "편집할 설정",
+            "zoomIn": "확대",
+            "zoomOut": "축소",
+            "fit": "그래프 맞춤",
+            "coordinates": "선택한 점의 좌표",
+            "pointX": "점의 X 값",
+            "pointY": "점의 Y 값",
+            "evaluationHint": "음수는 열세, 0은 동등, 양수는 우세입니다. 최근 완료된 기본 평가를 사용합니다.",
+            "fitHint": "선 주변 여백을 두고 양축 맞춤",
+            "graphHint": "점을 끌어 이동하고 빈 공간을 끌어 화면을 이동하세요. 핀치나 스크롤로 확대합니다. 방향키로 점 이동, Shift는 열 단계, Delete는 삭제합니다.",
+            "exitFullscreen": "전체 화면 종료",
+            "fullscreen": "전체 화면 그래프",
+            "instance": "인스턴스",
+            "equal": "동등 (0 cp)",
+            "visibility": "곡선을 표시하고 적용하거나 숨기고 비활성화",
+            "enableLine": "{profile}의 {setting} 활성화 및 표시",
+            "selectedLine": "선택됨: {setting}, {profile}",
+            "chooseLine": "{setting}, {profile} 선택",
+            "currentValue": "{setting} 현재 값",
+            "otherVariable": "{variable}의 선이 없습니다. 기존 곡선 변수: ",
+            "noLines": "선이 없습니다. 설정을 선택한 후 ＋ 선을 누르세요.",
+            "existingCurve": "설정과 프로필당 곡선은 하나입니다. 현재 변수: {variable}. 변경하려면 곡선을 편집하거나 삭제하세요.",
+            "addForProfile": "{profile}에 {setting} 추가",
+            "enableFirst": "범례에서 선을 먼저 활성화하세요",
+            "addPointHint": "정수 좌표 점 추가",
+            "stepLocked": "이 설정은 계단 보간으로 고정됩니다.",
+            "editing": "{profile}의 {setting} 편집 중.",
+            "removeFromProfile": "{profile}의 {setting} 제거",
+            "point": "점 {number}",
+            "selectPoint": "좌표를 편집할 점을 선택하세요.",
+            "profileLines": "{setting} 프로필 선",
+            "saveError": "그래프를 저장할 수 없습니다. 유저스크립트 연결을 확인하세요.",
+            "variableLink": "{variable}의 기존 곡선 열기",
+            "removeConfirm": "프로필 \"{profile}\"의 {setting} 선을 제거할까요?\n\n모든 점이 삭제되고 저장된 기본값이 복원됩니다.",
+            "none": "없음",
+            "savedDefault": "저장된 기본값",
+            "unavailable": "{value} (사용 불가)",
+            "override": "동적 재정의 활성: {value} ({variable}: {position}).",
+            "waiting": "곡선 활성 · {variable} 대기 중.",
+            "defaultActive": "곡선 활성 · 저장된 기본값 사용.",
+            "disabled": "동적 곡선 비활성.",
+            "noCurve": "활성 동적 곡선 없음.",
+            "description": "저장된 값: {value}. 곡선이 적용되지 않으면 이 편집 가능한 값을 사용합니다. 동적 설정에서 곡선을 편집하세요.",
+            "openSetting": "{setting} 동적 설정 열기"
         },
         "activityLog": {
             "showMilliseconds": "초와 밀리초만 표시",
@@ -721,10 +1404,36 @@
             "copyFailed": "복사 실패: {error}",
             "enableLogging": "활동 기록이 꺼져 있습니다 - 클릭하여 켜기",
             "disableLogging": "활동 기록이 켜져 있습니다 - 클릭하여 끄기",
-            "profile": "프로필", "engine": "엔진", "site": "사이트", "externalEngine": "외부 엔진",
-            "search": "검색", "searchPlaceholder": "로그 항목 검색…", "discordMessagePlaceholder": "Discord 메시지를 여기에 입력하세요…",
-            "title": "활동 로그", "subtitle": "엔진 메시지, 동적 변경, 경고 및 오류", "show": "표시", "clear": "로그 지우기", "filter": "유형별 필터", "all": "모든 활동", "close": "로그 닫기", "instance": "인스턴스", "empty": "아직 로그가 없습니다.", "status": "{shown}개 표시 · 총 {total}개",
-            "types": { "engine-input": "엔진 입력", "engine-output": "엔진 출력", "dynamic-change": "동적 변경", "setting-change": "설정 변경", "engine": "엔진 수명 주기", "instance": "인스턴스 수명 주기", "game": "게임 이벤트", "site": "사이트 메시지", "warning": "경고", "error": "오류", "app": "앱 이벤트" }
+            "profile": "프로필",
+            "engine": "엔진",
+            "site": "사이트",
+            "externalEngine": "외부 엔진",
+            "search": "검색",
+            "searchPlaceholder": "로그 항목 검색…",
+            "discordMessagePlaceholder": "Discord 메시지를 여기에 입력하세요…",
+            "title": "활동 로그",
+            "subtitle": "엔진 메시지, 동적 변경, 경고 및 오류",
+            "show": "표시",
+            "clear": "로그 지우기",
+            "filter": "유형별 필터",
+            "all": "모든 활동",
+            "close": "로그 닫기",
+            "instance": "인스턴스",
+            "empty": "아직 로그가 없습니다.",
+            "status": "{shown}개 표시 · 총 {total}개",
+            "types": {
+                "engine-input": "엔진 입력",
+                "engine-output": "엔진 출력",
+                "dynamic-change": "동적 변경",
+                "setting-change": "설정 변경",
+                "engine": "엔진 수명 주기",
+                "instance": "인스턴스 수명 주기",
+                "game": "게임 이벤트",
+                "site": "사이트 메시지",
+                "warning": "경고",
+                "error": "오류",
+                "app": "앱 이벤트"
+            }
         },
         "profileRemovalWarning": "이 프로필을 삭제하시겠습니까?\n\n이 작업은 되돌릴 수 없습니다.",
         "settingsResetWarning": "설정을 초기화하시겠습니까?\n\n주의: 이 작업은 되돌릴 수 없으며 모든 설정이 초기화됩니다!",
@@ -780,5 +1489,7 @@
         "desInputSubtitle": "동적으로 추가된 설정",
         "engineTextFileHint": "파일 경로가 아닌 내용을 붙여 넣으세요. 기본값을 사용하려면 비워 두세요. 변경하면 엔진이 다시 시작됩니다."
     },
-    "contributors": ["인공지능"]
+    "contributors": [
+        "인공지능"
+    ]
 }

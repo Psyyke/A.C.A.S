@@ -206,8 +206,10 @@ textarea:hover,
 }
 /* Color */
 .color-input input {
-    width: 40px;
-    height: 42px;
+    box-sizing: border-box;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 48px;
     border-radius: 7px;
     background-color: var(--settings-input-main-bg-color);
     padding: 0;
@@ -413,10 +415,13 @@ textarea:hover,
     opacity: 1;
 }
 .file-input .book-file-remove {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
     height: 40px;
     padding: 0;
     border-radius: var(--settings-input-border-radius);
@@ -426,7 +431,7 @@ textarea:hover,
     background-color: var(--settings-input-main-bg-color);
     color: rgb(255 255 255 / 75%);
     font-family: inherit;
-    font-size: 24px;
+    font-size: 22px;
     line-height: 1;
     cursor: pointer;
 }
@@ -453,6 +458,8 @@ textarea:hover,
     display: none !important;
 }
 .file-input .book-file-trigger {
+    box-sizing: border-box;
+    flex: 0 0 40px;
     width: 40px;
     min-width: 40px;
     height: 40px;
@@ -835,11 +842,19 @@ textarea:hover,
     inset: -12px 0;
 }
 /* Floaty */
+.floaty-wrapper {
+    flex: 0 0 auto;
+}
 .open-floaty-btn {
-    width: 43px;
+    box-sizing: border-box;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
     height: 47px;
+    padding: 0;
     border-radius: 5px;
     font-size: 23px;
+    color: rgba(255, 255, 255, 0.9);
     display: flex;
     align-content: center;
     justify-content: center;
@@ -849,6 +864,10 @@ textarea:hover,
     border-width: var(--settings-input-border-width);
     border-style: var(--settings-input-border-style);
     border-color: var(--settings-input-border-color);
+}
+.open-floaty-btn i.bi {
+    font-size: 19px;
+    line-height: 1;
 }
 .open-floaty-btn:active:not(:disabled) {
     transform: translateY(2px) !important;
@@ -969,10 +988,15 @@ dialog .input-subtitle {
     padding: 0 3px 6px;
 }
 .floaty-close-btn {
-    width: fit-content;
-    height: 45px;
+    box-sizing: border-box;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 47px;
+    padding: 0;
     border-radius: 5px;
     font-size: 20px;
+    color: rgba(255, 255, 255, 0.92);
     display: flex;
     align-content: center;
     justify-content: center;
@@ -982,6 +1006,10 @@ dialog .input-subtitle {
     border-width: var(--settings-input-border-width);
     border-style: var(--settings-input-border-style);
     border-color: rgb(255 255 255 / 30%);
+}
+.floaty-close-btn i.bi {
+    font-size: 19px;
+    line-height: 1;
 }
 .floaty-header {
     position: sticky;

@@ -44,37 +44,49 @@
      height: 12.5%;
      pointer-events: none;
 }
- cg-board square.move-dest {
-     background: radial-gradient(rgba(20, 85, 30, 0.5) 22%, #208530 0, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0) 0);
+ .cg-wrap cg-board svg.cg-squares {
+     position: absolute;
+     inset: 0;
+     width: 100%;
+     height: 100%;
+     display: block;
+     z-index: 0;
+     opacity: 1;
+     border-radius: inherit;
+     overflow: hidden;
+     pointer-events: none;
+}
+ cg-board svg.cg-squares rect.move-dest {
+     fill: var(--cg-move-dest);
      pointer-events: auto;
 }
- cg-board square.premove-dest {
-     background: radial-gradient(rgba(20, 30, 85, 0.5) 22%, #203085 0, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0) 0);
+ cg-board svg.cg-squares rect.premove-dest {
+     fill: var(--cg-premove-dest);
+     pointer-events: auto;
 }
- cg-board square.oc.move-dest {
-     background: radial-gradient(transparent 0%, transparent 80%, rgba(20, 85, 0, 0.3) 80%);
+ cg-board svg.cg-squares rect.oc.move-dest {
+     fill: var(--cg-oc-move-dest);
 }
- cg-board square.oc.premove-dest {
-     background: radial-gradient(transparent 0%, transparent 80%, rgba(20, 30, 85, 0.2) 80%);
+ cg-board svg.cg-squares rect.oc.premove-dest {
+     fill: var(--cg-oc-premove-dest);
 }
- cg-board square.move-dest:hover {
-     background: rgba(20, 85, 30, 0.3);
+ cg-board svg.cg-squares rect.move-dest:hover {
+     fill: rgba(20, 85, 30, 0.3);
 }
- cg-board square.premove-dest:hover {
-     background: rgba(20, 30, 85, 0.2);
+ cg-board svg.cg-squares rect.premove-dest:hover {
+     fill: rgba(20, 30, 85, 0.2);
 }
- cg-board square.last-move {
-     will-change: transform;
-     background-color: rgba(155, 199, 0, 0.41);
+ cg-board svg.cg-squares rect.last-move {
+     fill: rgba(155, 199, 0, 0.41);
 }
- cg-board square.selected {
-     background-color: rgba(20, 85, 30, 0.5);
+ cg-board svg.cg-squares rect.selected {
+     fill: rgba(20, 85, 30, 0.5);
 }
- cg-board square.check {
-     background: radial-gradient(ellipse at center, rgba(255, 0, 0, 1) 0%, rgba(231, 0, 0, 1) 25%, rgba(169, 0, 0, 0) 89%, rgba(158, 0, 0, 0) 100%);
+ cg-board svg.cg-squares rect.check {
+     fill: var(--cg-check);
 }
- cg-board square.current-premove {
-     background-color: rgba(20, 30, 85, 0.5);
+ cg-board svg.cg-squares rect.current-premove {
+     fill: rgba(20, 30, 85, 0.5);
 }
  .cg-wrap piece {
      position: absolute;
@@ -97,9 +109,6 @@
  cg-board piece.fading {
      z-index: 1;
      opacity: 0.5;
-}
- .cg-wrap square.move-dest:hover {
-     background-color: rgba(20, 85, 30, 0.3);
 }
  .cg-wrap piece.ghost {
      opacity: 0.3;

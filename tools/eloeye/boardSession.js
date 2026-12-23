@@ -23,7 +23,16 @@ export class BoardSession {
         this.element.setAttribute('aria-label', 'EloEye chess board');
         const boardElement = document.createElement('div');
         boardElement.className = 'cg-wrap';
-        this.element.append(boardElement);
+        this.overlay = typeof document.createElementNS === 'function'
+            ? document.createElementNS('http://www.w3.org/2000/svg', 'svg') : null;
+        if(this.overlay) {
+            this.overlay.setAttribute('class', 'elo-board-arrows');
+            this.overlay.setAttribute('viewBox', '0 0 800 800');
+            this.overlay.setAttribute('aria-hidden', 'true');
+            this.element.append(boardElement, this.overlay);
+        } else {
+            this.element.append(boardElement);
+        }
         container.append(this.element);
         this.board = Chessground(boardElement, {
             coordinates: false, orientation: orientation === 'b' ? 'black' : 'white',
@@ -32,6 +41,11 @@ export class BoardSession {
             movable: { free: false, color: undefined, dests: new Map(),
                 events: { after: (from, to) => { this.moves.push([from, to]); this.notify(); } } }
         });
+        this.fitOverlay();
+        if(this.overlay && typeof ResizeObserver === 'function') {
+            this.resizeObserver = new ResizeObserver(() => this.fitOverlay());
+            this.resizeObserver.observe(this.element);
+        }
         this.channel = new BroadcastChannel(channelName);
         this.channel.onmessage = event => this.receive(event.data);
         this.timer = setInterval(() => {
@@ -40,12 +54,76 @@ export class BoardSession {
                 this.statuses.delete('connected');
                 this.markings.clear();
                 this.hints = null;
-                this.board.setAutoShapes([]);
+                this.clearOverlay();
             }
             this.sync();
         }, heartbeatMs);
         this.onHide = () => { this.destroy(); };
         window.addEventListener('pagehide', this.onHide);
+    }
+
+    fitOverlay() {
+        if(!this.overlay || typeof this.element.querySelector !== 'function') return;
+        const container = this.element.querySelector('cg-container');
+        if(!container) return;
+        const outer = this.element.getBoundingClientRect(), inner = container.getBoundingClientRect();
+        if(!inner.width) return;
+        Object.assign(this.overlay.style, {
+            left: `${inner.left - outer.left - this.element.clientLeft}px`,
+            top: `${inner.top - outer.top - this.element.clientTop}px`,
+            width: `${inner.width}px`,
+            height: `${inner.height}px`
+        });
+    }
+
+    clearOverlay() {
+        if(this.overlay) this.overlay.replaceChildren();
+    }
+
+    buildHintShape(marking) {
+        if(!this.overlay) return null;
+        const svgNs = 'http://www.w3.org/2000/svg';
+        const squareRe = /^[a-h][1-8]$/;
+        const white = this.orientation !== 'b';
+        const originOf = square => {
+            const file = square.charCodeAt(0) - 97, rank = Number(square[1]) - 1;
+            return white ? [file * 100, (7 - rank) * 100] : [(7 - file) * 100, rank * 100];
+        };
+        if(marking.shapeType === 'arrow') {
+            const from = marking.from ?? marking.shapeSquare?.[0];
+            const to = marking.to ?? marking.shapeSquare?.[1];
+            if(!squareRe.test(from || '') || !squareRe.test(to || '') || from === to) return null;
+            const [fx, fy] = originOf(from), [tx, ty] = originOf(to);
+            const x = fx + 50, y = fy + 50, ex = tx + 50, ey = ty + 50;
+            const distance = Math.hypot(ex - x, ey - y);
+            if(!distance) return null;
+            const dx = (ex - x) / distance, dy = (ey - y) / distance;
+            const raw = marking.shapeConfig || {};
+            const lineWidth = raw.lineWidth ?? 30;
+            const arrowheadWidth = raw.arrowheadWidth ?? 80;
+            const arrowheadHeight = raw.arrowheadHeight ?? 60;
+            const startOffset = raw.startOffset ?? 30;
+            const style = raw.style || 'stroke: rgb(0 0 0 / 50%); stroke-width: 0.5%; stroke-linejoin: round; fill: limegreen; opacity: 0.9;';
+            const halfLine = lineWidth / 2, halfHead = arrowheadWidth / 2, base = distance - arrowheadHeight;
+            const point = (along, across) => `${x + dx * along - dy * across},${y + dy * along + dx * across}`;
+            const polygon = document.createElementNS(svgNs, 'polygon');
+            polygon.setAttribute('points', [
+                point(startOffset, -halfLine), point(base, -halfLine), point(base, -halfHead),
+                point(distance, 0), point(base, halfHead), point(base, halfLine), point(startOffset, halfLine)
+            ].join(' '));
+            polygon.setAttribute('style', style);
+            return polygon;
+        }
+        const square = typeof marking.shapeSquare === 'string' ? marking.shapeSquare : null;
+        if(!square || !squareRe.test(square)) return null;
+        const [x, y] = originOf(square);
+        const rect = document.createElementNS(svgNs, 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', y);
+        rect.setAttribute('width', '100');
+        rect.setAttribute('height', '100');
+        rect.setAttribute('style', marking.shapeConfig?.style || 'opacity:0.75; stroke-width:0.5%; stroke:black; rx:2; ry:2; fill:limegreen;');
+        return rect;
     }
 
     notify() {
@@ -112,11 +190,14 @@ export class BoardSession {
             .flatMap(([, entries]) => entries);
         this.hints = { fen: this.position.fen, ...revealedHints(markings) };
         const own = markings.filter(marking => marking.category === 'move' && !marking.isOpponent && !marking.isFuture);
-        this.board.setAutoShapes(own.flatMap(marking => {
-            if(marking.shapeType === 'arrow') return [{ orig: marking.from, dest: marking.to, brush: 'green' }];
-            if(typeof marking.shapeSquare === 'string') return [{ orig: marking.shapeSquare, brush: 'green' }];
-            return [];
-        }));
+        const ordered = [
+            ...own.filter(marking => !marking.bringToFront),
+            ...own.filter(marking => marking.bringToFront)
+        ];
+        if(this.overlay) {
+            this.fitOverlay();
+            this.overlay.replaceChildren(...ordered.map(marking => this.buildHintShape(marking)).filter(Boolean));
+        }
     }
 
     get profilesReady() {
@@ -152,7 +233,7 @@ export class BoardSession {
             this.hints = null;
             this.analysis = null;
             this.markings.clear();
-            this.board.setAutoShapes([]);
+            this.clearOverlay();
         }
         this.moves.length = 0;
         this.board.set({
@@ -196,6 +277,8 @@ export class BoardSession {
     destroy() {
         if(this.destroyed) return this.destroyed;
         clearInterval(this.timer);
+        this.resizeObserver?.disconnect();
+        this.clearOverlay();
         window.removeEventListener('pagehide', this.onHide);
         this.error = new DOMException('Board closed', 'AbortError');
         this.notify();

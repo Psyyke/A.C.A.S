@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Saring buah yang ditampilkan",
         "[data-translation-hint-own-pieces]": "Buah sendiri",
         "[data-translation-hint-enemy-pieces]": "Buah lawan",
-        "[data-translation-hint-full]": "Langkah lengkap", "[data-translation-hint-piece]": "Hanya bidak", "[data-translation-hint-destination]": "Hanya tujuan",
+        "[data-translation-hint-full]": "Langkah lengkap",
+        "[data-translation-hint-piece]": "Hanya bidak",
+        "[data-translation-hint-destination]": "Hanya tujuan",
         "[data-translation-warning-moves]": "Langkah peringatan",
         "[data-translation-warning-moves-hint]": "Pilih langkah buruk mana yang ditandai",
         "[data-translation-hint-filter]": "Saring saran berdasarkan jenis buah yang bergerak",
@@ -64,7 +66,8 @@
         "#tos-title": "Selamat datang!",
         ".tos-description": "Senang kamu ada di sini! Userscript sudah terpasang dan A.C.A.S siap dipakai.\n\nSilakan lihat-lihat dan coba fiturnya santai saja. Mau cari bantuan main catur atau sekadar seru-seruan? Yuk, mulai!",
         "#tos-continue-button": "Mulai A.C.A.S",
-        "#tos-agreement-label": "Saya menyetujui [[terms|Ketentuan Layanan]] dan [[privacy|Kebijakan Privasi]].", ".tos-link": "Saya telah membaca dan setuju dengan Syarat dan Ketentuan.",
+        "#tos-agreement-label": "Saya menyetujui [[terms|Ketentuan Layanan]] dan [[privacy|Kebijakan Privasi]].",
+        ".tos-link": "Saya telah membaca dan setuju dengan Syarat dan Ketentuan.",
         ".tos-footer-small": "Dengan menggunakan A.C.A.S, Anda mengonfirmasi bahwa Anda telah membaca, memahami, dan setuju untuk mematuhi Syarat dan Ketentuan.",
         "#thanks-for-using-footer-text": "Terima kasih sudah memakai A.C.A.S, proyek yang dibuat dengan sepenuh hati oleh satu pengembang.",
         ".no-updates-disclaimer-text": "Jangan meminta pembaruan untuk ini",
@@ -128,6 +131,7 @@
         "*[data-translation-external-engine-2]": "Instal server A.C.A.S",
         "*[data-translation-external-engine-3]": "untuk menggunakan mesin eksternal",
         "*[data-translation-stat-ec]": "Perhitungan Mesin",
+        "*[data-translation-stat-up]": "Posisi unik",
         "*[data-translation-stat-ci]": "Instansi yang dibuat",
         "*[data-translation-stat-am]": "Menit aktif",
         ".stable-engine-tag": "Stabil",
@@ -157,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Pilih apa yang dikumpulkan profil ini"
     },
     "configTranslations": {
-        "showFutureMoves": ["Langkah berikutnya","Langkah yang diperkirakan mesin"],
-        "futureMoveCount": ["Jumlah langkah berikutnya"],
-        "futureMovesOnHover": ["Hanya saat hover","Tampilkan saat hover di bidak"],
-        "concealAssistanceActive": ["Sembunyikan bantuan", "Sembunyikan petunjuk dan jeda suara tanpa menghentikan analisis"],
-        "mediaKeepAlive": ["Audio latar belakang", "Mencoba menjaga aplikasi tetap aktif saat panel mengambang ditutup"],
-        "ghostScreenCapture": ["Baca layar dengan server", "Biarkan server lokal mencari dan membaca papan tanpa berbagi layar melalui peramban"],
-        "advancedSearchMode": ["Mode pencarian","Pilih batas pencarian"],
-        "advancedSearchMovetime": ["Waktu langkah mesin (ms)","Waktu per langkah"],
-        "pipSharedBoard": ["Bagikan Papan", "Gunakan satu papan bersama profil lain"],
-        "pipEval": ["Tampilkan Evaluasi", "Tampilkan bilah dan skor evaluasi di semua mode panel mengambang"],
-        "feedbackMoveCounts": ["Jumlah Langkah di Panel Mengambang", "Tampilkan jumlah penilaian langkah di luar mode belajar"],
-        "learningPvAnimation": ["Animasikan Kelanjutan Terbaik", "Animasikan kelanjutan terbaik di panel mengambang"],
-        "learningPvAnimationStopOnEnemyMove": ["Berhenti Setelah Langkah Lawan", "Hentikan animasi saat lawan melangkah"],
-        "learningMode": ["Mode belajar", "Tinjau langkah terakhirmu dengan mesin profil ini"],
-        "feedbackInPip": ["Umpan balik di panel mengambang", "Tampilkan umpan balik ringkas di panel mengambang"],
-        "feedbackEloEstimate": ["Perkiraan Elo & Akurasi", "Tampilkan perkiraan rating dan akurasi"],
-        "feedbackEmojis": ["Emoji penilaian", "Tampilkan emoji penilaian di samping langkahmu"],
-        "renderSquareAsDots": ["Gunakan titik di tengah", "Tampilkan warna petak sebagai titik kecil di tengah, bukan mewarnai seluruh petak"],
-        "hintDetail": ["Detail langkah", "Pilih informasi yang ditampilkan"],
-        "suggestEnemyPawn": ["Pion"], "suggestEnemyKnight": ["Kuda"], "suggestEnemyBishop": ["Gajah"], "suggestEnemyRook": ["Benteng"], "suggestEnemyQueen": ["Menteri"], "suggestEnemyKing": ["Raja"], "suggestEnemyOtherPieces": ["Buah lainnya"],
-        "suggestPawn": ["Pion"], "suggestKnight": ["Kuda"], "suggestBishop": ["Gajah"], "suggestRook": ["Benteng"], "suggestQueen": ["Menteri"], "suggestKing": ["Raja"], "suggestOtherPieces": ["Buah lainnya"],
-        "pipSan": ["Notasi langkah SAN", "Gunakan SAN di panel mengambang dan suara"],
-        "ttsAnnounceEnemyMoves": ["Umumkan langkah lawan", "Dengarkan langkah terakhir lawan"],
-        "ttsAnnounceEvaluation": ["Umumkan perubahan keunggulan", "Dengarkan saat mendapat atau kehilangan keunggulan"],
-        "ttsTranslateAudio": ["Terjemahkan audio", "Dengarkan langkah dalam bahasa yang dipilih"],
-        "engineEnabled": ["Diaktifkan", "Apakah mesin diaktifkan"],
-        "chessEngine": ["Mesin Catur", "Baca lebih lanjut di sini"],
-        "chessVariant": ["Varian Catur", "Baca lebih lanjut di sini"],
-        "useChess960": ["Catur Acak (Chess960)", "Buat mesin menggunakan varian catur Chess960"],
-        "engineElo": ["ELO Mesin", "Semakin tinggi angka, semakin kuat mesin"],
-        "moveSuggestionAmount": ["Saran gerakan", "Berapa banyak panah yang akan muncul"],
-        "maxMovetime": ["Waktu Gerakan Maksimal (ms)", "1000ms adalah 1 detik"],
-        "arrowOpacity": ["Opasitas Panah Gerakan (1 - 100%)", "Ubah opasitas panah gerakan yang ditampilkan"],
-        "autoMove": ["Gerakan Otomatis", "Untuk Chess.com. Gunakan hanya melawan bot"],
-        "autoMoveAfterUser": ["Setelah Pengguna", "Mulai Gerakan Otomatis setelah gerakan pengguna"],
-        "autoMoveLegit": ["Gaya bermain manusia", "Usahakan langkah otomatis lebih mirip permainan manusia"],
-        "autoMoveRandom": ["Mode Acak", "Mainkan gerakan lain selain yang terbaik"],
-        "displayMovesOnExternalSite": ["Gerakan di Situs Eksternal", "Tampilkan panah gerakan di papan situs catur (misalnya papan chess.com)"],
-        "engineNodes": ["Node Pencarian", "Lebih banyak node berarti lebih banyak pemikiran dari mesin tentang gerakan"],
-        "lc0Weight": ["Bobot Lc0", "Baca lebih lanjut di sini"],
-        "legitModeType": ["Gaya bermain", "Pilih gaya pemain yang ditiru oleh langkah otomatis"],
-        "openingBookName": ["Buku Pembukaan", "Muat buku pembukaan Polyglot (.bin) atau (.epd)"],
-        "bookMoveOpacity": ["Opasitas langkah buku (1 - 100%)", "Ubah opasitas panah buku pembukaan"],
-        "bookMoveColorHex": ["Warna gerakan buku", "Warna panah buku pembukaan"],
-        "alwaysMyTurn": ["Selalu Giliran Saya", "Paksa giliran selalu menjadi giliran Anda"],
-        "moveDisplayDelay": ["Tunda Gerakan (Ms)", "Tampilkan panah gerakan setelah waktu ini"],
-        "onlyCalculateOwnTurn": ["Hanya Giliran Sendiri", "Hanya dapatkan saran gerakan pada giliran Anda sendiri"],
-        "onlyShowTopMoves": ["Hanya Gerakan Terbaik", "Hanya tampilkan gerakan terbaik yang ditemukan mesin"],
-        "moveAsFilledSquares": ["Gunakan Kotak Berwarna", "Ubah panah gerakan menjadi kotak berwarna"],
-        "opponentArrowColorHex": ["Warna Panah Gerakan Lawan", "Warna panah gerakan lawan"],
-        "primaryArrowColorHex": ["Warna Panah Gerakan Utama", "Warna panah gerakan terbaik"],
-        "reverseSide": ["Balik Sisi", "Menghitung gerakan terbaik lawan"],
-        "mistakeArrowColorHex": ["Warna kesalahan", "Warna langkah yang lebih buruk"],
-        "blunderArrowColorHex": ["Warna blunder", "Warna langkah sangat buruk"],
-        "missArrowColorHex": ["Warna terlewat", "Warna langkah yang melewatkan skakmat"],
-        "onlyShowWarningMoves": ["Hanya langkah peringatan", "Sembunyikan semua langkah lain"],
-        "markMistakeMoves": ["Kesalahan", "Tandai kesalahan"],
-        "markBlunderMoves": ["Blunder", "Tandai blunder"],
-        "markMissMoves": ["Terlewat", "Tandai skakmat yang terlewat"],
-        "secondaryArrowColorHex": ["Warna Panah Gerakan Sekunder", "Warna panah gerakan lainnya"],
-        "ttsVoiceEnabled": ["Aktifkan TTS", "Dengarkan gerakan terbaik"],
-        "ttsVoiceSpeed": ["Kecepatan TTS (1 - 100)", "Semakin tinggi angka, semakin cepat kecepatan"],
-        "themeColorHex": ["Warna Tema"],
-        "boardColorHex": ["Warna Papan"],
-
-        "boardColorHex2": ["Warna Papan 2"],
-        "chessFont": ["Font Catur"],
-        "backgroundTextureClass": ["Tekstur Latar"],
-        "enableAdvancedElo": ["Aktifkan", "Aktifkan pengaturan elo lanjutan"],
-        "advancedElo": ["Elo (1320 - 3190)", "Mesin berusaha bermain pada tingkat ini"],
-        "advancedEloDepth": ["Kedalaman Pencarian (1 - 500)", "Seberapa dalam mesin akan mencari gerakan"],
-        "advancedEloSkill": ["Tingkat Keterampilan (0 - 40)", "Mengatur tingkat keterampilan mesin"],
-        "advancedEloThreads": ["Thread (1 - 32)", "Jumlah thread yang digunakan mesin multithread"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Batas memori dari tabel hash untuk mesin"],
-        "advancedEloMaxError": ["Maksimum Kesalahan (0 - 1000)", "(Tidak ada mesin yang tampaknya mendukung ini)"],
-        "advancedEloProbability": ["Probabilitas (0 - 1000)", "(Tidak ada mesin yang tampaknya mendukung ini)"],
-        "renderOnExternalSite": ["Tampilkan di Situs Eksternal", "Tampilkan di papan situs catur (misalnya papan chess.com)"],
-        "renderSquarePlayer": ["Kontrol Bidak Sendiri", "Tandai kotak yang dikontrol bidak Anda dengan hijau"],
-        "renderSquareEnemy": ["Kontrol Bidak Musuh", "Tandai kotak yang dikontrol bidak musuh dengan merah"],
-        "renderSquareContested": ["Kotak yang Diperebutkan", "Tandai kotak yang dikontrol kedua pemain dengan oranye"],
-        "renderSquareSafe": ["Petak Tak Terawasi", "Tandai dengan sian petak yang tidak dikontrol buah catur dari kedua pihak"],
-        "renderPiecePlayerCapture": ["Ancaman Tangkapan Bidak Sendiri", "Tampilkan 💧 pada bidak yang berisiko ditangkap"],
-        "renderPieceEnemyCapture": ["Ancaman Tangkapan Bidak Musuh", "Tampilkan 🩸 pada bidak yang harus Anda serang"],
-        "renderPieceLongRange": ["Penglihatan Diagonal","Tampilkan diagonal jarak jauh"],
-        "renderPieceLongRangeStraight": ["Penglihatan Kolom & Baris","Tampilkan kolom dan baris jarak jauh"],
-        "renderKnightVision": ["Penglihatan Kuda","Tampilkan petak yang dilihat kuda"],
-        "renderVisionSide": ["Sisi Penglihatan","Bidak milik siapa yang ditampilkan"],
-        "enableEveryPieceEvals": ["Tampilkan Kontribusi Setiap Bidak", "Lihat seberapa besar kontribusi setiap bidak terhadap posisi"],
-        "feedbackEngineDepth": ["Kedalaman Pencarian", "Seberapa dalam mesin umpan balik akan mencari"],
-        "enableEnemyFeedback": ["Nilai Musuh", "Berikan umpan balik tentang musuh juga"],
-        "enableMoveRatings": ["Peringkat Gerakan", "Tampilkan pemikiran mesin tentang gerakan"],
-        "feedbackOnExternalSite": ["Umpan Balik di Situs Eksternal", "Tampilkan umpan balik gerakan di papan situs catur (misalnya papan chess.com)"],
-        "webhookEnabled": ["Diaktifkan", "Izinkan profil ini mengirim pesan webhook"],
-        "webhookUrl": ["URL Webhook Discord", "Simpan URL ini dengan aman"],
-        "webhookMessageTemplate": ["Templat pesan", "Gunakan {variables} untuk memasukkan data catur"],
-        "webhookIncludeBoard": ["Sertakan foto papan", "Lampirkan gambar papan catur saat ini"],
-        "webhookIncludeRawUci": ["UCI mesin mentah", "Kirim baris UCI mesin mentah"],
-        "pip": ["Panel mengambang", "Penting! Membantu mencegah A.C.A.S macet!"],
-        "pipBoard": ["Tampilkan papan", "Alih-alih hanya teks, tampilkan seluruh papan"],
-        "pipQuality": ["Kualitas Panel Mengambang","Resolusi lebih rendah mungkin lebih cepat. Bawaan: 50%."],
-        "movesOnDemand": ["Langkah sesuai pilihan", "Hitung langkah untuk buah catur yang kamu pilih"],
-        "onlySuggestPieces": ["Sarankan buah catur saja", "Tunjukkan buah catur yang sebaiknya digerakkan, tanpa menyebut langkah tertentu"],
-        "isUserscriptGhost": ["Skrip Hantu","Jauhkan gambar A.C.A.S dari halaman catur"],
-        "ghostScreenOverlay": ["Gambar di layar","Gunakan server lokal untuk menggambar di luar halaman catur"],
-        "ghostScreenOffsetX": ["X: Pergeseran (px)",""],
-        "ghostScreenOffsetY": ["Y: Pergeseran (px)",""],
-        "useExternalChessEngine": ["Diaktifkan", "Apakah mesin catur eksternal diaktifkan"],
-        "instanceRestartTriggerCode": ["Tombol Mulai ulang", "Memulai ulang semua instance, berguna jika mogok"],
-        "concealAssistanceTriggerCode": ["Tombol Penyembunyian", "Tampilkan/sembunyikan fitur bantuan (mis. panah gerakan)"],
-        "engineEnemyElo": ["ELO Musuh", "Untuk permainan mesin yang lebih manusia"],
-        "concealAssistanceAutoDelayMs": ["Sembunyikan Otomatis (ms)", "Secara otomatis sembunyikan fitur bantuan setelah waktu ini"]
+        "showFutureMoves": [
+            "Langkah berikutnya",
+            "Langkah yang diperkirakan mesin"
+        ],
+        "futureMoveCount": [
+            "Jumlah langkah berikutnya"
+        ],
+        "futureMovesOnHover": [
+            "Hanya saat hover",
+            "Tampilkan saat hover di bidak"
+        ],
+        "concealAssistanceActive": [
+            "Sembunyikan bantuan",
+            "Sembunyikan petunjuk dan jeda suara tanpa menghentikan analisis"
+        ],
+        "mediaKeepAlive": [
+            "Audio latar belakang",
+            "Mencoba menjaga aplikasi tetap aktif saat panel mengambang ditutup"
+        ],
+        "ghostScreenCapture": [
+            "Baca layar dengan server",
+            "Biarkan server lokal mencari dan membaca papan tanpa berbagi layar melalui peramban"
+        ],
+        "advancedSearchMode": [
+            "Mode pencarian",
+            "Pilih batas pencarian"
+        ],
+        "advancedSearchMovetime": [
+            "Waktu langkah mesin (ms)",
+            "Waktu per langkah"
+        ],
+        "pipSharedBoard": [
+            "Bagikan Papan",
+            "Gunakan satu papan bersama profil lain"
+        ],
+        "pipEval": [
+            "Tampilkan Evaluasi",
+            "Tampilkan bilah dan skor evaluasi di semua mode panel mengambang"
+        ],
+        "feedbackMoveCounts": [
+            "Jumlah Langkah di Panel Mengambang",
+            "Tampilkan jumlah penilaian langkah di luar mode belajar"
+        ],
+        "learningPvAnimation": [
+            "Animasikan Kelanjutan Terbaik",
+            "Animasikan kelanjutan terbaik di panel mengambang"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Berhenti Setelah Langkah Lawan",
+            "Hentikan animasi saat lawan melangkah"
+        ],
+        "learningMode": [
+            "Mode belajar",
+            "Tinjau langkah terakhirmu dengan mesin profil ini"
+        ],
+        "feedbackInPip": [
+            "Umpan balik di panel mengambang",
+            "Tampilkan umpan balik ringkas di panel mengambang"
+        ],
+        "feedbackEloEstimate": [
+            "Perkiraan Elo & Akurasi",
+            "Tampilkan perkiraan rating dan akurasi"
+        ],
+        "feedbackEmojis": [
+            "Emoji penilaian",
+            "Tampilkan emoji penilaian di samping langkahmu"
+        ],
+        "renderSquareAsDots": [
+            "Gunakan titik di tengah",
+            "Tampilkan warna petak sebagai titik kecil di tengah, bukan mewarnai seluruh petak"
+        ],
+        "hintDetail": [
+            "Detail langkah",
+            "Pilih informasi yang ditampilkan"
+        ],
+        "suggestEnemyPawn": [
+            "Pion"
+        ],
+        "suggestEnemyKnight": [
+            "Kuda"
+        ],
+        "suggestEnemyBishop": [
+            "Gajah"
+        ],
+        "suggestEnemyRook": [
+            "Benteng"
+        ],
+        "suggestEnemyQueen": [
+            "Menteri"
+        ],
+        "suggestEnemyKing": [
+            "Raja"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Buah lainnya"
+        ],
+        "suggestPawn": [
+            "Pion"
+        ],
+        "suggestKnight": [
+            "Kuda"
+        ],
+        "suggestBishop": [
+            "Gajah"
+        ],
+        "suggestRook": [
+            "Benteng"
+        ],
+        "suggestQueen": [
+            "Menteri"
+        ],
+        "suggestKing": [
+            "Raja"
+        ],
+        "suggestOtherPieces": [
+            "Buah lainnya"
+        ],
+        "pipSan": [
+            "Notasi langkah SAN",
+            "Gunakan SAN di panel mengambang dan suara"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Umumkan langkah lawan",
+            "Dengarkan langkah terakhir lawan"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Umumkan perubahan keunggulan",
+            "Dengarkan saat mendapat atau kehilangan keunggulan"
+        ],
+        "ttsTranslateAudio": [
+            "Terjemahkan audio",
+            "Dengarkan langkah dalam bahasa yang dipilih"
+        ],
+        "engineEnabled": [
+            "Diaktifkan",
+            "Apakah mesin diaktifkan"
+        ],
+        "chessEngine": [
+            "Mesin Catur",
+            "Baca lebih lanjut di sini"
+        ],
+        "chessVariant": [
+            "Varian Catur",
+            "Baca lebih lanjut di sini"
+        ],
+        "useChess960": [
+            "Catur Acak (Chess960)",
+            "Buat mesin menggunakan varian catur Chess960"
+        ],
+        "engineElo": [
+            "ELO Mesin",
+            "Semakin tinggi angka, semakin kuat mesin"
+        ],
+        "moveSuggestionAmount": [
+            "Saran gerakan",
+            "Berapa banyak panah yang akan muncul"
+        ],
+        "maxMovetime": [
+            "Waktu Gerakan Maksimal (ms)",
+            "1000ms adalah 1 detik"
+        ],
+        "arrowOpacity": [
+            "Opasitas Panah Gerakan (1 - 100%)",
+            "Ubah opasitas panah gerakan yang ditampilkan"
+        ],
+        "autoMove": [
+            "Gerakan Otomatis",
+            "Untuk Chess.com. Gunakan hanya melawan bot"
+        ],
+        "autoMoveAfterUser": [
+            "Setelah Pengguna",
+            "Mulai Gerakan Otomatis setelah gerakan pengguna"
+        ],
+        "autoMoveLegit": [
+            "Gaya bermain manusia",
+            "Usahakan langkah otomatis lebih mirip permainan manusia"
+        ],
+        "autoMoveRandom": [
+            "Mode Acak",
+            "Mainkan gerakan lain selain yang terbaik"
+        ],
+        "displayMovesOnExternalSite": [
+            "Gerakan di Situs Eksternal",
+            "Tampilkan panah gerakan di papan situs catur (misalnya papan chess.com)"
+        ],
+        "engineNodes": [
+            "Node Pencarian",
+            "Lebih banyak node berarti lebih banyak pemikiran dari mesin tentang gerakan"
+        ],
+        "lc0Weight": [
+            "Bobot Lc0",
+            "Baca lebih lanjut di sini"
+        ],
+        "legitModeType": [
+            "Gaya bermain",
+            "Pilih gaya pemain yang ditiru oleh langkah otomatis"
+        ],
+        "openingBookName": [
+            "Buku Pembukaan",
+            "Muat buku pembukaan Polyglot (.bin) atau (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Opasitas langkah buku (1 - 100%)",
+            "Ubah opasitas panah buku pembukaan"
+        ],
+        "bookMoveColorHex": [
+            "Warna gerakan buku",
+            "Warna panah buku pembukaan"
+        ],
+        "alwaysMyTurn": [
+            "Selalu Giliran Saya",
+            "Paksa giliran selalu menjadi giliran Anda"
+        ],
+        "moveDisplayDelay": [
+            "Tunda Gerakan (Ms)",
+            "Tampilkan panah gerakan setelah waktu ini"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Hanya Giliran Sendiri",
+            "Hanya dapatkan saran gerakan pada giliran Anda sendiri"
+        ],
+        "onlyShowTopMoves": [
+            "Hanya Gerakan Terbaik",
+            "Hanya tampilkan gerakan terbaik yang ditemukan mesin"
+        ],
+        "moveAsFilledSquares": [
+            "Gunakan Kotak Berwarna",
+            "Ubah panah gerakan menjadi kotak berwarna"
+        ],
+        "opponentArrowColorHex": [
+            "Warna Panah Gerakan Lawan",
+            "Warna panah gerakan lawan"
+        ],
+        "primaryArrowColorHex": [
+            "Warna Panah Gerakan Utama",
+            "Warna panah gerakan terbaik"
+        ],
+        "reverseSide": [
+            "Balik Sisi",
+            "Menghitung gerakan terbaik lawan"
+        ],
+        "mistakeArrowColorHex": [
+            "Warna kesalahan",
+            "Warna langkah yang lebih buruk"
+        ],
+        "blunderArrowColorHex": [
+            "Warna blunder",
+            "Warna langkah sangat buruk"
+        ],
+        "missArrowColorHex": [
+            "Warna terlewat",
+            "Warna langkah yang melewatkan skakmat"
+        ],
+        "onlyShowWarningMoves": [
+            "Hanya langkah peringatan",
+            "Sembunyikan semua langkah lain"
+        ],
+        "markMistakeMoves": [
+            "Kesalahan",
+            "Tandai kesalahan"
+        ],
+        "markBlunderMoves": [
+            "Blunder",
+            "Tandai blunder"
+        ],
+        "markMissMoves": [
+            "Terlewat",
+            "Tandai skakmat yang terlewat"
+        ],
+        "secondaryArrowColorHex": [
+            "Warna Panah Gerakan Sekunder",
+            "Warna panah gerakan lainnya"
+        ],
+        "ttsVoiceEnabled": [
+            "Aktifkan TTS",
+            "Dengarkan gerakan terbaik"
+        ],
+        "ttsVoiceSpeed": [
+            "Kecepatan TTS (1 - 100)",
+            "Semakin tinggi angka, semakin cepat kecepatan"
+        ],
+        "themeColorHex": [
+            "Warna Tema"
+        ],
+        "boardColorHex": [
+            "Warna Papan"
+        ],
+        "boardColorHex2": [
+            "Warna Papan 2"
+        ],
+        "chessFont": [
+            "Font Catur"
+        ],
+        "backgroundTextureClass": [
+            "Tekstur Latar"
+        ],
+        "enableAdvancedElo": [
+            "Aktifkan",
+            "Aktifkan pengaturan elo lanjutan"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Mesin berusaha bermain pada tingkat ini"
+        ],
+        "advancedEloDepth": [
+            "Kedalaman Pencarian (1 - 500)",
+            "Seberapa dalam mesin akan mencari gerakan"
+        ],
+        "advancedEloSkill": [
+            "Tingkat Keterampilan (0 - 40)",
+            "Mengatur tingkat keterampilan mesin"
+        ],
+        "advancedEloThreads": [
+            "Thread (1 - 32)",
+            "Jumlah thread yang digunakan mesin multithread"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Batas memori dari tabel hash untuk mesin"
+        ],
+        "advancedEloMaxError": [
+            "Maksimum Kesalahan (0 - 1000)",
+            "(Tidak ada mesin yang tampaknya mendukung ini)"
+        ],
+        "advancedEloProbability": [
+            "Probabilitas (0 - 1000)",
+            "(Tidak ada mesin yang tampaknya mendukung ini)"
+        ],
+        "renderOnExternalSite": [
+            "Tampilkan di Situs Eksternal",
+            "Tampilkan di papan situs catur (misalnya papan chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "Kontrol Bidak Sendiri",
+            "Tandai kotak yang dikontrol bidak Anda dengan hijau"
+        ],
+        "renderSquareEnemy": [
+            "Kontrol Bidak Musuh",
+            "Tandai kotak yang dikontrol bidak musuh dengan merah"
+        ],
+        "renderSquareContested": [
+            "Kotak yang Diperebutkan",
+            "Tandai kotak yang dikontrol kedua pemain dengan oranye"
+        ],
+        "renderSquareSafe": [
+            "Petak Tak Terawasi",
+            "Tandai dengan sian petak yang tidak dikontrol buah catur dari kedua pihak"
+        ],
+        "renderPiecePlayerCapture": [
+            "Ancaman Tangkapan Bidak Sendiri",
+            "Tampilkan 💧 pada bidak yang berisiko ditangkap"
+        ],
+        "renderPieceEnemyCapture": [
+            "Ancaman Tangkapan Bidak Musuh",
+            "Tampilkan 🩸 pada bidak yang harus Anda serang"
+        ],
+        "renderPieceLongRange": [
+            "Penglihatan Diagonal",
+            "Tampilkan diagonal jarak jauh"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Penglihatan Kolom & Baris",
+            "Tampilkan kolom dan baris jarak jauh"
+        ],
+        "renderKnightVision": [
+            "Penglihatan Kuda",
+            "Tampilkan petak yang dilihat kuda"
+        ],
+        "renderVisionSide": [
+            "Sisi Penglihatan",
+            "Bidak milik siapa yang ditampilkan"
+        ],
+        "enableEveryPieceEvals": [
+            "Tampilkan Kontribusi Setiap Bidak",
+            "Lihat seberapa besar kontribusi setiap bidak terhadap posisi"
+        ],
+        "feedbackEngineDepth": [
+            "Kedalaman Pencarian",
+            "Seberapa dalam mesin umpan balik akan mencari"
+        ],
+        "enableEnemyFeedback": [
+            "Nilai Musuh",
+            "Berikan umpan balik tentang musuh juga"
+        ],
+        "enableMoveRatings": [
+            "Peringkat Gerakan",
+            "Tampilkan pemikiran mesin tentang gerakan"
+        ],
+        "feedbackOnExternalSite": [
+            "Umpan Balik di Situs Eksternal",
+            "Tampilkan umpan balik gerakan di papan situs catur (misalnya papan chess.com)"
+        ],
+        "webhookEnabled": [
+            "Diaktifkan",
+            "Izinkan profil ini mengirim pesan webhook"
+        ],
+        "webhookUrl": [
+            "URL Webhook Discord",
+            "Simpan URL ini dengan aman"
+        ],
+        "webhookMessageTemplate": [
+            "Templat pesan",
+            "Gunakan {variables} untuk memasukkan data catur"
+        ],
+        "webhookIncludeBoard": [
+            "Sertakan foto papan",
+            "Lampirkan gambar papan catur saat ini"
+        ],
+        "webhookIncludeRawUci": [
+            "UCI mesin mentah",
+            "Kirim baris UCI mesin mentah"
+        ],
+        "pip": [
+            "Panel mengambang",
+            "Penting! Membantu mencegah A.C.A.S macet!"
+        ],
+        "pipBoard": [
+            "Tampilkan papan",
+            "Alih-alih hanya teks, tampilkan seluruh papan"
+        ],
+        "pipQuality": [
+            "Kualitas Panel Mengambang",
+            "Resolusi lebih rendah mungkin lebih cepat. Bawaan: 50%."
+        ],
+        "movesOnDemand": [
+            "Langkah sesuai pilihan",
+            "Hitung langkah untuk buah catur yang kamu pilih"
+        ],
+        "onlySuggestPieces": [
+            "Sarankan buah catur saja",
+            "Tunjukkan buah catur yang sebaiknya digerakkan, tanpa menyebut langkah tertentu"
+        ],
+        "isUserscriptGhost": [
+            "Skrip Hantu",
+            "Jauhkan gambar A.C.A.S dari halaman catur"
+        ],
+        "ghostScreenOverlay": [
+            "Gambar di layar",
+            "Gunakan server lokal untuk menggambar di luar halaman catur"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Pergeseran (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Pergeseran (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Diaktifkan",
+            "Apakah mesin catur eksternal diaktifkan"
+        ],
+        "instanceRestartTriggerCode": [
+            "Tombol Mulai ulang",
+            "Memulai ulang semua instance, berguna jika mogok"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Tombol Penyembunyian",
+            "Tampilkan/sembunyikan fitur bantuan (mis. panah gerakan)"
+        ],
+        "engineEnemyElo": [
+            "ELO Musuh",
+            "Untuk permainan mesin yang lebih manusia"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Sembunyikan Otomatis (ms)",
+            "Secara otomatis sembunyikan fitur bantuan setelah waktu ini"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -309,6 +670,26 @@
             "screenPermission": "Izinkan Perekaman Layar untuk server kalkulasi di pengaturan macOS.",
             "noDisplays": "Gambar monitor tidak tersedia. Periksa izin perekaman layar."
         },
+        "localPlay": {
+            "button": "Main",
+            "name": "Main vs A.C.A.S",
+            "title": "Mainkan catur lokal melawan konfigurasi A.C.A.S Anda",
+            "undo": "Urungkan",
+            "undoTitle": "Batalkan langkah terakhir",
+            "flip": "Balik",
+            "flipTitle": "Tukar sisi",
+            "newGame": "Baru",
+            "newGameTitle": "Mulai permainan baru",
+            "close": "Tutup",
+            "closeTitle": "Tutup permainan",
+            "startFailed": "Gagal memulai permainan lokal.",
+            "checkmateWin": "Skakmat! Anda menang.",
+            "checkmateLoss": "Skakmat! A.C.A.S menang.",
+            "stalemate": "Seri (Pat)",
+            "repetition": "Seri (Pengulangan)",
+            "insufficientMaterial": "Seri (Material tidak cukup)",
+            "draw": "Seri"
+        },
         "serverUpdate": {
             "title": "Server perlu diperbarui",
             "message": "Perbarui server A.C.A.S lokal Anda ke versi {version} atau yang lebih baru, lalu mulai ulang. Versi lama mungkin tidak berfungsi dengan baik dengan aplikasi ini.",
@@ -325,7 +706,16 @@
             "dismiss": "Mengerti",
             "saveError": "Tips ini tidak dapat disimpan. Tips ini mungkin muncul lagi nanti."
         },
-        "ghostScreen": {"invalidOffset": "Masukkan pergeseran piksel bulat dari -1000 hingga 1000.", "tagline":"Atur pengalaman hantumu","inactive":"Aktifkan Skrip Hantu dan server lokal.","connecting":"Menghubungkan ke server lokal...","available":"Lapisan layar tersedia.","unavailable":"Lapisan layar tidak tersedia.","update":"Perbarui server lokal dan sambungkan lagi.","paused":"Lapisan layar dijeda. Terlalu banyak gambar atau server sibuk."},
+        "ghostScreen": {
+            "invalidOffset": "Masukkan pergeseran piksel bulat dari -1000 hingga 1000.",
+            "tagline": "Atur pengalaman hantumu",
+            "inactive": "Aktifkan Skrip Hantu dan server lokal.",
+            "connecting": "Menghubungkan ke server lokal...",
+            "available": "Lapisan layar tersedia.",
+            "unavailable": "Lapisan layar tidak tersedia.",
+            "update": "Perbarui server lokal dan sambungkan lagi.",
+            "paused": "Lapisan layar dijeda. Terlalu banyak gambar atau server sibuk."
+        },
         "pena": {
             "chattiness": "Komentar otomatis",
             "chattinessHint": "Seberapa sering Pena berbicara setelah langkah",
@@ -356,8 +746,8 @@
             "connectingLocalServer": "Menghubungkan ke server lokal...",
             "downloadPena": "Unduh Pena",
             "effortNone": "Tidak ada",
-            "coach": "Pelatih catur yang menjelaskan posisi",
-            "settingsSubtitle": "Pendidik Pribadi & Penasihat Neural",
+            "coach": "Pelatih catur Anda",
+            "settingsSubtitle": "Penasihat Neural yang Cukup Sering Salah",
             "closeSettings": "Tutup pengaturan Pena",
             "model": "Model",
             "savedModel": "Model tersimpan",
@@ -384,8 +774,6 @@
             "brief": "Singkat",
             "fullAdvice": "Saran lengkap",
             "explanationHint": "Dinamis memberikan lebih banyak detail, Singkat menjelaskan secara ringkas",
-            "hideMoves": "Jangan bocorkan langkah",
-            "hideMovesHint": "Pena berbagi ide dan hanya menyebut langkah jika diminta",
             "onlyAsked": "Bicara hanya saat ditanya",
             "onlyAskedHint": "Pena diam sampai Anda mengetik atau berbicara kepadanya",
             "liveTeaching": "Pengajaran langsung di papan",
@@ -585,13 +973,13 @@
             "temperatureHint": "0 menghasilkan jawaban konsisten, nilai lebih tinggi menambah variasi",
             "chessLora": "Chess LoRA",
             "loraPena": "Pena LoRA",
-            "loraOff": "Mati, gunakan Inkling biasa",
+            "loraOff": "Mati, gunakan Qwen biasa",
             "loraCustom": "LoRA Anda sendiri",
-            "loraUnpublished": "Belum diterbitkan, untuk sementara Inkling biasa digunakan",
+            "loraUnpublished": "Belum diterbitkan, untuk sementara Qwen biasa digunakan",
             "loraScale": "Kekuatan LoRA",
             "loraScaleHint": "1 adalah normal, 0 menonaktifkannya",
             "ownLora": "LoRA Anda sendiri",
-            "ownLoraHint": "Adaptor GGUF LoRA untuk Inkling 2 Mini",
+            "ownLoraHint": "Adaptor GGUF LoRA untuk Qwen3",
             "uploadLora": "Unggah LoRA",
             "uploadLoraLabel": "Unggah adaptor LoRA Anda sendiri",
             "removeLora": "Hapus LoRA tersimpan",
@@ -599,7 +987,71 @@
             "prompt": "Prompt",
             "systemPrompt": "Prompt sistem",
             "systemPromptHint": "Siapa Pena dan bagaimana cara bicaranya",
-            "resetPrompts": "Atur ulang prompt"
+            "resetPrompts": "Atur ulang prompt",
+            "minimalMode": "Versi minimal sedang berjalan",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Mode Pena",
+            "penaModeAuto": "Otomatis (Qwen3 4B / cadangan Minimal)",
+            "penaModeDesktop": "Pelatih Penuh (Server Lokal, Qwen3 4B)",
+            "penaModeLite": "WebGPU Browser (Qwen3 4B)",
+            "penaModeInstant": "Minimal (Instan, tanpa unduhan)",
+            "penaModeHint": "Otomatis terhubung ke server lokal Anda atau beralih ke mode Minimal",
+            "penaModeHintMobile": "Berjalan otomatis dalam mode WebGPU Browser atau Minimal",
+            "conceptDemoBadge": "Contoh Konsep (Permainan Aktif Tidak Berubah)",
+            "conceptDemoExit": "Kembali ke Permainan",
+            "conceptDemoSlide": "Slide {current}/{total}",
+            "conceptDemoStep": "{title}, Slide {current}/{total}",
+            "conceptDemoPrev": "Slide sebelumnya",
+            "conceptDemoNext": "Slide berikutnya",
+            "conceptDemoSlidesLabel": "Slide {title}",
+            "quickPromptsLabel": "Pertanyaan cepat pelatih",
+            "quickGroupMoves": "Langkah & Taktik",
+            "quickGroupStrategy": "Strategi & Posisi",
+            "quickGroupGame": "Evaluasi & Ulasan",
+            "quickBestMove": "Langkah terbaik",
+            "quickHint": "Petunjuk",
+            "quickWhy": "Kenapa?",
+            "quickThreats": "Ancaman",
+            "quickMyLastMove": "Langkah terakhirku",
+            "quickTheirLastMove": "Langkah terakhir lawan",
+            "quickMainPlan": "Rencana utama",
+            "quickTargets": "Target",
+            "quickWorstPiece": "Perwira terlemah",
+            "quickPawnBreak": "Dobrak pion",
+            "quickTrades": "Tukar perwira",
+            "quickKingSafety": "Keamanan raja",
+            "quickWhoBetter": "Siapa unggul?",
+            "quickEndgame": "Rencana endgame",
+            "quickExplainSimply": "Jelaskan sederhana",
+            "quickGameRecap": "Ringkasan permainan",
+            "quickMore": "Lainnya",
+            "quickDeeperClue": "Petunjuk lebih dalam",
+            "quickShowMove": "Tampilkan langkah",
+            "quickShowLine": "Tampilkan variasi",
+            "quickSecondOption": "Opsi ke-2",
+            "quickWhatIf": "Bagaimana jika...",
+            "quickConceptDemos": "Pelajaran konsep",
+            "whatIfTitle": "Uji langkah legal mana saja",
+            "whatIfClose": "Tutup",
+            "whatIfEmpty": "Tidak ada langkah legal untuk filter bidak ini.",
+            "filterAll": "Semua",
+            "filterPawn": "Pion",
+            "conceptPickerTitle": "Papan Mini Konsep Interaktif",
+            "voiceCommandsLabel": "Perintah suara selalu mendengarkan",
+            "voiceCommandsTitle": "Perintah suara (ucapkan nama tombol)",
+            "voiceCommandsUnsupported": "Perintah suara tidak didukung di browser ini.",
+            "voiceLoadingLocal": "Memuat model suara lokal...",
+            "voiceLoadingLocalProgress": "Memuat model suara lokal... {percent}%",
+            "voiceMicBlocked": "Izin mikrofon diblokir.",
+            "voiceMicMissing": "Mikrofon tidak ditemukan untuk perintah suara.",
+            "voiceNetworkError": "Tidak dapat terhubung ke layanan suara browser (periksa koneksi Anda).",
+            "voiceLocalError": "Tidak dapat memulai model suara lokal.",
+            "filterMovesLabel": "Filter langkah berdasarkan bidak"
         },
         "weightsRuntime": "Cara menjalankan",
         "weightsTrain": "Latih dengan DoppelMaia",
@@ -632,8 +1084,40 @@
         "suggestionMixPercentage": "Pilih angka dari 0 hingga 100",
         "variantSpeech": {
             "shoot": "lalu tembakkan panah ke {square}",
-            "names": { "pawn": "Pion", "lance": "Tombak", "silver": "Jenderal perak", "gold": "Jenderal emas", "cannon": "Meriam", "horse": "Kuda", "elephant": "Gajah", "advisor": "Penasihat", "general": "Jenderal", "chariot": "Kereta perang", "soldier": "Prajurit", "dragonHorse": "Kuda naga", "dragonKing": "Raja naga", "archbishop": "Uskup agung", "chancellor": "Kanselir", "amazon": "Amazon", "hawk": "Elang", "ferz": "Ferz", "wazir": "Wazir", "centaur": "Sentaurus", "commoner": "Rakyat biasa", "banner": "Panji", "drunkElephant": "Gajah mabuk", "crownPrince": "Putra mahkota", "dragon": "Naga", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
-            "drop": "Letakkan {piece} di {square}", "promoted": "{piece} yang dipromosikan", "promotionOnly": "promosi", "unknownPiece": "Buah {symbol}"
+            "names": {
+                "pawn": "Pion",
+                "lance": "Tombak",
+                "silver": "Jenderal perak",
+                "gold": "Jenderal emas",
+                "cannon": "Meriam",
+                "horse": "Kuda",
+                "elephant": "Gajah",
+                "advisor": "Penasihat",
+                "general": "Jenderal",
+                "chariot": "Kereta perang",
+                "soldier": "Prajurit",
+                "dragonHorse": "Kuda naga",
+                "dragonKing": "Raja naga",
+                "archbishop": "Uskup agung",
+                "chancellor": "Kanselir",
+                "amazon": "Amazon",
+                "hawk": "Elang",
+                "ferz": "Ferz",
+                "wazir": "Wazir",
+                "centaur": "Sentaurus",
+                "commoner": "Rakyat biasa",
+                "banner": "Panji",
+                "drunkElephant": "Gajah mabuk",
+                "crownPrince": "Putra mahkota",
+                "dragon": "Naga",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Ai wok"
+            },
+            "drop": "Letakkan {piece} di {square}",
+            "promoted": "{piece} yang dipromosikan",
+            "promotionOnly": "promosi",
+            "unknownPiece": "Buah {symbol}"
         },
         "personality": {
             "legacyNotice": "Preferensi lama dikonversi secara perkiraan. Rumus lama serta pengaturan khusus jam, warna, dan pembukaan tidak diterapkan kembali.",
@@ -649,51 +1133,181 @@
             "colors": "Warna",
             "colorsHint": "Tema dan papan",
             "closeColors": "Tutup pengaturan warna",
-            "customImage": "Gambar latar belakang khusus", "blur": "Keburaman gambar", "dim": "Peredupan gambar",
+            "customImage": "Gambar latar belakang khusus",
+            "blur": "Keburaman gambar",
+            "dim": "Peredupan gambar",
             "imageHint": "PNG, JPEG, WebP, GIF atau AVIF, hingga 10 MB. Hanya disimpan di browser ini, tidak disertakan dalam ekspor pengaturan.",
-            "noImage": "Belum ada gambar dipilih", "chooseImage": "Pilih gambar latar belakang", "removeImage": "Hapus gambar",
-            "noBook": "Belum ada buku dimuat", "chooseBook": "Pilih buku pembukaan", "removeBook": "Hapus buku pembukaan",
-            "loadingImage": "Memuat gambar tersimpan…", "imageUnavailable": "Gambar tersimpan tidak tersedia. Pilih gambar untuk mencoba lagi.",
-            "invalidImage": "Gambar ini tidak dapat dibaca.", "imageType": "Pilih gambar PNG, JPEG, WebP, GIF atau AVIF.", "imageSize": "Ukuran gambar harus 10 MB atau kurang.",
-            "imageSaveFailed": "Gagal menyimpan gambar latar belakang. Penyimpanan mungkin tidak tersedia atau penuh.", "imageRemoveFailed": "Gagal menghapus gambar latar belakang tersimpan.",
-            "bookRemoveFailed": "Gagal menghapus buku pembukaan.", "blurValue": "{value} piksel", "dimValue": "{value} persen",
+            "noImage": "Belum ada gambar dipilih",
+            "chooseImage": "Pilih gambar latar belakang",
+            "removeImage": "Hapus gambar",
+            "noBook": "Belum ada buku dimuat",
+            "chooseBook": "Pilih buku pembukaan",
+            "removeBook": "Hapus buku pembukaan",
+            "loadingImage": "Memuat gambar tersimpan…",
+            "imageUnavailable": "Gambar tersimpan tidak tersedia. Pilih gambar untuk mencoba lagi.",
+            "invalidImage": "Gambar ini tidak dapat dibaca.",
+            "imageType": "Pilih gambar PNG, JPEG, WebP, GIF atau AVIF.",
+            "imageSize": "Ukuran gambar harus 10 MB atau kurang.",
+            "imageSaveFailed": "Gagal menyimpan gambar latar belakang. Penyimpanan mungkin tidak tersedia atau penuh.",
+            "imageRemoveFailed": "Gagal menghapus gambar latar belakang tersimpan.",
+            "bookRemoveFailed": "Gagal menghapus buku pembukaan.",
+            "blurValue": "{value} piksel",
+            "dimValue": "{value} persen",
             "textures": {
-                "eclipse": "Gerhana", "pulsar": "Pulsar", "supernova": "Supernova",
+                "eclipse": "Gerhana",
+                "pulsar": "Pulsar",
+                "supernova": "Supernova",
                 "black-hole": "Lubang hitam",
-                "none": "Tidak ada", "chess": "Papan catur", "paper": "Kertas", "tartan": "Tartan", "boxes": "Kotak", "dotted": "Titik", "striped": "Garis", "circles": "Lingkaran",
-                "isometric": "Isometrik", "abstract": "Abstrak", "watercolor": "Cat air", "pastel-watercolor": "Cat air pastel", "frosted-glass": "Kaca buram", "liquid-glass": "Kaca cair", "theme-glass": "Kaca warna tema",
-                "rainbow": "Pelangi", "linen": "Linen", "woven": "Anyaman", "chevron": "Zigzag", "diamonds": "Belah ketupat", "blueprint": "Cetak biru", "waves": "Gelombang", "aurora": "Aurora", "topographic": "Garis kontur", "starfield": "Langit berbintang",
-                "nebula": "Nebula", "deep-space": "Antariksa jauh", "hologram": "Hologram", "orbital": "Orbit", "synthwave": "Synthwave", "cyberpunk": "Cyberpunk", "custom-image": "Gambar khusus"
+                "none": "Tidak ada",
+                "chess": "Papan catur",
+                "paper": "Kertas",
+                "tartan": "Tartan",
+                "boxes": "Kotak",
+                "dotted": "Titik",
+                "striped": "Garis",
+                "circles": "Lingkaran",
+                "isometric": "Isometrik",
+                "abstract": "Abstrak",
+                "watercolor": "Cat air",
+                "pastel-watercolor": "Cat air pastel",
+                "frosted-glass": "Kaca buram",
+                "liquid-glass": "Kaca cair",
+                "theme-glass": "Kaca warna tema",
+                "rainbow": "Pelangi",
+                "linen": "Linen",
+                "woven": "Anyaman",
+                "chevron": "Zigzag",
+                "diamonds": "Belah ketupat",
+                "blueprint": "Cetak biru",
+                "waves": "Gelombang",
+                "aurora": "Aurora",
+                "topographic": "Garis kontur",
+                "starfield": "Langit berbintang",
+                "nebula": "Nebula",
+                "deep-space": "Antariksa jauh",
+                "hologram": "Hologram",
+                "orbital": "Orbit",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Cyberpunk",
+                "custom-image": "Gambar khusus"
             }
         },
         "settingsNavbarGlobalSubtitle": "Pengaturan berlaku untuk semua instans",
         "settingsNavbarInstanceSubtitle": "Pengaturan hanya berlaku untuk instans \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Penilaian Maia 2/3 bersifat perkiraan. Gunakan Stockfish untuk analisis yang andal.",
-            "winningMessages": ["Ini mah kegampangan", "Bro, sesekali kalah dong", "Asli, gue kagum.", "Lu Magnus ya?", "Bro, santai dikit.", "Semua berkat gue… eh, lu.", "Minum air dulu sana", "WOOOOOOO!!!!!"],
-            "losingMessages": ["Kita tamat nih?", "Eee...", "Lu bisa lebih bagus.", "Next game, gas lah.", "Apaaaaaa??", "Tadi mainnya bagus kok", "Gapapa kok", "Magnus aja bisa blunder"],
+            "winningMessages": [
+                "Ini mah kegampangan",
+                "Bro, sesekali kalah dong",
+                "Asli, gue kagum.",
+                "Lu Magnus ya?",
+                "Bro, santai dikit.",
+                "Semua berkat gue… eh, lu.",
+                "Minum air dulu sana",
+                "WOOOOOOO!!!!!"
+            ],
+            "losingMessages": [
+                "Kita tamat nih?",
+                "Eee...",
+                "Lu bisa lebih bagus.",
+                "Next game, gas lah.",
+                "Apaaaaaa??",
+                "Tadi mainnya bagus kok",
+                "Gapapa kok",
+                "Magnus aja bisa blunder"
+            ],
             "drawMessage": "Seri, mainnya bagus",
-            "bookSummary": "sesuai buku", "bookSpeech": "Buku",
-            "summaryLabels": ["bersifat netral", "merupakan ketidakakuratan", "merupakan kesalahan", "merupakan kesalahan besar", "bersifat fatal", "merupakan langkah bagus", "merupakan langkah luar biasa", "merupakan langkah terbaik", "merupakan langkah lemah"],
-            "speechLabels": ["Netral", "Ketidakakuratan", "Kesalahan", "Kesalahan besar", "Fatal", "Bagus", "Luar biasa", "Terbaik", "Lemah"], "forcedSpeech": "Terpaksa",
-            "forcedSummary": "merupakan langkah terpaksa", "beatsEngine": "lebih baik dari mesin", "learningWaiting": "Mainkan satu langkah untuk melihat penilaiannya",
-            "learningUnavailable": "{move}: menunggu evaluasi", "recorded": "Evaluasi yang tersimpan mungkin memiliki kedalaman pencarian berbeda.",
-            "eloEstimate": "Perkiraan Elo", "accuracy": "Akurasi",
-            "yours": "Milikmu", "opponent": "Lawan", "played": "Dimainkan",
-            "labels": ["Netral", "Ketidakakuratan", "Kesalahan", "Kesalahan besar", "Fatal", "Langkah bagus", "Sangat baik", "Langkah terbaik", "Langkah lemah"],
-            "forced": "Langkah terpaksa", "provisional": "sementara", "eval": "Evaluasi", "best": "Terbaik", "loss": "Penurunan evaluasi",
-            "depth": "Kedalaman", "engine": "Mesin", "bestLine": "Lanjutan terbaik", "playedLine": "Lanjutan yang dimainkan", "critical": "Langkah kritis.",
-            "waiting": "Menunggu langkah tercatat.", "mismatch": "Riwayat langkah tidak cocok atau varian tidak didukung.",
-            "analyzing": "Menganalisis {move}…", "unavailable": "Evaluasi tidak tersedia."
+            "bookSummary": "sesuai buku",
+            "bookSpeech": "Buku",
+            "summaryLabels": [
+                "bersifat netral",
+                "merupakan ketidakakuratan",
+                "merupakan kesalahan",
+                "merupakan kesalahan besar",
+                "bersifat fatal",
+                "merupakan langkah bagus",
+                "merupakan langkah luar biasa",
+                "merupakan langkah terbaik",
+                "merupakan langkah lemah"
+            ],
+            "speechLabels": [
+                "Netral",
+                "Ketidakakuratan",
+                "Kesalahan",
+                "Kesalahan besar",
+                "Fatal",
+                "Bagus",
+                "Luar biasa",
+                "Terbaik",
+                "Lemah"
+            ],
+            "forcedSpeech": "Terpaksa",
+            "forcedSummary": "merupakan langkah terpaksa",
+            "beatsEngine": "lebih baik dari mesin",
+            "learningWaiting": "Mainkan satu langkah untuk melihat penilaiannya",
+            "learningUnavailable": "{move}: menunggu evaluasi",
+            "recorded": "Evaluasi yang tersimpan mungkin memiliki kedalaman pencarian berbeda.",
+            "eloEstimate": "Perkiraan Elo",
+            "accuracy": "Akurasi",
+            "yours": "Milikmu",
+            "opponent": "Lawan",
+            "played": "Dimainkan",
+            "labels": [
+                "Netral",
+                "Ketidakakuratan",
+                "Kesalahan",
+                "Kesalahan besar",
+                "Fatal",
+                "Langkah bagus",
+                "Sangat baik",
+                "Langkah terbaik",
+                "Langkah lemah"
+            ],
+            "forced": "Langkah terpaksa",
+            "provisional": "sementara",
+            "eval": "Evaluasi",
+            "best": "Terbaik",
+            "loss": "Penurunan evaluasi",
+            "depth": "Kedalaman",
+            "engine": "Mesin",
+            "bestLine": "Lanjutan terbaik",
+            "playedLine": "Lanjutan yang dimainkan",
+            "critical": "Langkah kritis.",
+            "waiting": "Menunggu langkah tercatat.",
+            "mismatch": "Riwayat langkah tidak cocok atau varian tidak didukung.",
+            "analyzing": "Menganalisis {move}…",
+            "unavailable": "Evaluasi tidak tersedia."
         },
         "moveSpeech": {
-            "hintPiece": "Gerakkan buah di {square}", "hintDestination": "Bergerak ke {square}", "hintsFiltered": "Saran disaring",
+            "hintPiece": "Gerakkan buah di {square}",
+            "hintDestination": "Bergerak ke {square}",
+            "hintsFiltered": "Saran disaring",
             "opponent": "Lawan: {move}",
-            "advantage": ["Anda tertinggal jauh", "Anda sedang kalah", "Anda sedikit tertinggal", "Posisi seimbang", "Anda sedikit unggul", "Anda sedang menang", "Anda unggul jauh"],
-            "lang": "id-ID", "pieces": { "K": "Raja", "Q": "Menteri", "R": "Benteng", "B": "Gajah", "N": "Kuda" },
-            "move": "{piece} ke {square}", "capture": "{piece} memakan di {square}", "origin": "{piece} dari {square}",
-            "promotion": "promosi menjadi {piece}", "castleKingside": "Rokade pendek", "castleQueenside": "Rokade panjang",
-            "check": "skak", "checkmate": "skakmat"
+            "advantage": [
+                "Anda tertinggal jauh",
+                "Anda sedang kalah",
+                "Anda sedikit tertinggal",
+                "Posisi seimbang",
+                "Anda sedikit unggul",
+                "Anda sedang menang",
+                "Anda unggul jauh"
+            ],
+            "lang": "id-ID",
+            "pieces": {
+                "K": "Raja",
+                "Q": "Menteri",
+                "R": "Benteng",
+                "B": "Gajah",
+                "N": "Kuda"
+            },
+            "move": "{piece} ke {square}",
+            "capture": "{piece} memakan di {square}",
+            "origin": "{piece} dari {square}",
+            "promotion": "promosi menjadi {piece}",
+            "castleKingside": "Rokade pendek",
+            "castleQueenside": "Rokade panjang",
+            "check": "skak",
+            "checkmate": "skakmat"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Waktu Langkah Lawan (ms)",
@@ -709,8 +1323,66 @@
             "addValuePointHint": "Tambahkan titik ke garis yang dipilih",
             "textStepHint": "Teks berubah pada setiap titik. Pilih opsi tersimpan atau masukkan teks khusus dan pilih Gunakan teks; label tidak diinterpolasi.",
             "invalidEngineText": "Opsi mesin ini tidak boleh berisi tanda kurung sudut atau karakter kontrol, maupun berupa kata khusus \"value\".",
-            "title": "Pengaturan dinamis", "subtitle": "Sesuaikan pengaturan dengan permainan", "addLine": "＋ Garis", "removeLine": "Hapus garis", "addPoint": "＋ Titik", "deletePoint": "Hapus titik", "curve": "Kurva", "selectLine": "Pilih garis", "step": "Bertangga", "linear": "Linear", "smooth": "Halus", "pieceCount": "Jumlah buah", "moveNumber": "Nomor langkah", "evaluation": "Evaluasi (keunggulanmu, cp)", "close": "Tutup editor", "variable": "Variabel grafik", "chooseSetting": "Pengaturan yang diedit", "zoomIn": "Perbesar", "zoomOut": "Perkecil", "fit": "Sesuaikan grafik", "coordinates": "Koordinat titik", "pointX": "Nilai X titik", "pointY": "Nilai Y titik",
-            "evaluationHint": "Negatif berarti kalah, nol seimbang, positif menang. Evaluasi utama terakhir yang selesai.", "fitHint": "Sesuaikan kedua sumbu dengan ruang di sekitar garis", "graphHint": "Seret titik dan ruang kosong. Cubit atau gulir untuk memperbesar. Panah menggeser titik, Shift sepuluh langkah, Delete menghapusnya.", "exitFullscreen": "Keluar layar penuh", "fullscreen": "Grafik layar penuh", "instance": "Instans", "equal": "Seimbang (0 cp)", "visibility": "Tampilkan dan terapkan kurva atau sembunyikan dan nonaktifkan", "enableLine": "Aktifkan dan tampilkan {setting} dari {profile}", "selectedLine": "Dipilih: {setting}, {profile}", "chooseLine": "Pilih {setting}, {profile}", "currentValue": "Nilai saat ini untuk {setting}", "otherVariable": "Tidak ada garis untuk {variable}. Kurva yang ada memakai ", "noLines": "Belum ada garis. Pilih pengaturan, lalu ＋ Garis.", "existingCurve": "Satu kurva per pengaturan dan profil mencegah konflik. Variabel: {variable}. Edit atau hapus kurva untuk menggantinya.", "addForProfile": "Tambahkan {setting} untuk {profile}", "enableFirst": "Aktifkan garis di legenda terlebih dahulu", "addPointHint": "Tambahkan titik bilangan bulat", "stepLocked": "Kurva bertangga wajib untuk pengaturan ini.", "editing": "Mengedit {setting} dari {profile}.", "removeFromProfile": "Hapus {setting} dari {profile}", "point": "Titik {number}", "selectPoint": "Pilih titik untuk mengedit koordinat.", "profileLines": "Garis profil untuk {setting}", "saveError": "Grafik tidak dapat disimpan. Periksa koneksi userscript.", "variableLink": "Buka kurva untuk {variable}", "removeConfirm": "Hapus garis {setting} dari profil \"{profile}\"?\n\nSemua titik dihapus dan nilai bawaan tersimpan dipulihkan.", "none": "Tidak ada", "savedDefault": "Bawaan tersimpan", "unavailable": "{value} (tidak tersedia)", "override": "Penggantian dinamis aktif: {value} ({variable}: {position}).", "waiting": "Kurva aktif · menunggu {variable}.", "defaultActive": "Kurva aktif · memakai bawaan tersimpan.", "disabled": "Kurva dinamis nonaktif.", "noCurve": "Tidak ada kurva dinamis aktif.", "description": "Nilai tersimpan: {value}. Kolom menyimpan nilai yang bisa diedit, digunakan tanpa kurva. Buka pengaturan dinamis untuk mengedit kurva.", "openSetting": "Buka pengaturan dinamis untuk {setting}"
+            "title": "Pengaturan dinamis",
+            "subtitle": "Sesuaikan pengaturan dengan permainan",
+            "addLine": "＋ Garis",
+            "removeLine": "Hapus garis",
+            "addPoint": "＋ Titik",
+            "deletePoint": "Hapus titik",
+            "curve": "Kurva",
+            "selectLine": "Pilih garis",
+            "step": "Bertangga",
+            "linear": "Linear",
+            "smooth": "Halus",
+            "pieceCount": "Jumlah buah",
+            "moveNumber": "Nomor langkah",
+            "evaluation": "Evaluasi (keunggulanmu, cp)",
+            "close": "Tutup editor",
+            "variable": "Variabel grafik",
+            "chooseSetting": "Pengaturan yang diedit",
+            "zoomIn": "Perbesar",
+            "zoomOut": "Perkecil",
+            "fit": "Sesuaikan grafik",
+            "coordinates": "Koordinat titik",
+            "pointX": "Nilai X titik",
+            "pointY": "Nilai Y titik",
+            "evaluationHint": "Negatif berarti kalah, nol seimbang, positif menang. Evaluasi utama terakhir yang selesai.",
+            "fitHint": "Sesuaikan kedua sumbu dengan ruang di sekitar garis",
+            "graphHint": "Seret titik dan ruang kosong. Cubit atau gulir untuk memperbesar. Panah menggeser titik, Shift sepuluh langkah, Delete menghapusnya.",
+            "exitFullscreen": "Keluar layar penuh",
+            "fullscreen": "Grafik layar penuh",
+            "instance": "Instans",
+            "equal": "Seimbang (0 cp)",
+            "visibility": "Tampilkan dan terapkan kurva atau sembunyikan dan nonaktifkan",
+            "enableLine": "Aktifkan dan tampilkan {setting} dari {profile}",
+            "selectedLine": "Dipilih: {setting}, {profile}",
+            "chooseLine": "Pilih {setting}, {profile}",
+            "currentValue": "Nilai saat ini untuk {setting}",
+            "otherVariable": "Tidak ada garis untuk {variable}. Kurva yang ada memakai ",
+            "noLines": "Belum ada garis. Pilih pengaturan, lalu ＋ Garis.",
+            "existingCurve": "Satu kurva per pengaturan dan profil mencegah konflik. Variabel: {variable}. Edit atau hapus kurva untuk menggantinya.",
+            "addForProfile": "Tambahkan {setting} untuk {profile}",
+            "enableFirst": "Aktifkan garis di legenda terlebih dahulu",
+            "addPointHint": "Tambahkan titik bilangan bulat",
+            "stepLocked": "Kurva bertangga wajib untuk pengaturan ini.",
+            "editing": "Mengedit {setting} dari {profile}.",
+            "removeFromProfile": "Hapus {setting} dari {profile}",
+            "point": "Titik {number}",
+            "selectPoint": "Pilih titik untuk mengedit koordinat.",
+            "profileLines": "Garis profil untuk {setting}",
+            "saveError": "Grafik tidak dapat disimpan. Periksa koneksi userscript.",
+            "variableLink": "Buka kurva untuk {variable}",
+            "removeConfirm": "Hapus garis {setting} dari profil \"{profile}\"?\n\nSemua titik dihapus dan nilai bawaan tersimpan dipulihkan.",
+            "none": "Tidak ada",
+            "savedDefault": "Bawaan tersimpan",
+            "unavailable": "{value} (tidak tersedia)",
+            "override": "Penggantian dinamis aktif: {value} ({variable}: {position}).",
+            "waiting": "Kurva aktif · menunggu {variable}.",
+            "defaultActive": "Kurva aktif · memakai bawaan tersimpan.",
+            "disabled": "Kurva dinamis nonaktif.",
+            "noCurve": "Tidak ada kurva dinamis aktif.",
+            "description": "Nilai tersimpan: {value}. Kolom menyimpan nilai yang bisa diedit, digunakan tanpa kurva. Buka pengaturan dinamis untuk mengedit kurva.",
+            "openSetting": "Buka pengaturan dinamis untuk {setting}"
         },
         "activityLog": {
             "showMilliseconds": "Tampilkan hanya detik dan milidetik",
@@ -721,10 +1393,36 @@
             "copyFailed": "Gagal menyalin: {error}",
             "enableLogging": "Pencatatan aktivitas NONAKTIF - klik untuk mengaktifkan",
             "disableLogging": "Pencatatan aktivitas aktif - klik untuk menonaktifkan",
-            "profile": "Profil", "engine": "Mesin", "site": "Situs", "externalEngine": "Mesin eksternal",
-            "search": "Cari", "searchPlaceholder": "Cari di log aktivitas…", "discordMessagePlaceholder": "Tulis pesan Discord Anda di sini…",
-            "title": "Log aktivitas", "subtitle": "Pesan mesin, perubahan dinamis, peringatan dan kesalahan", "show": "Tampilkan", "clear": "Bersihkan log", "filter": "Filter berdasarkan jenis", "all": "Semua aktivitas", "close": "Tutup log", "instance": "Instans", "empty": "Belum ada entri log.", "status": "{shown} ditampilkan · {total} total",
-            "types": { "engine-input": "Masukan mesin", "engine-output": "Keluaran mesin", "dynamic-change": "Perubahan dinamis", "setting-change": "Perubahan pengaturan", "engine": "Siklus mesin", "instance": "Siklus instans", "game": "Peristiwa permainan", "site": "Pesan situs", "warning": "Peringatan", "error": "Kesalahan", "app": "Peristiwa aplikasi" }
+            "profile": "Profil",
+            "engine": "Mesin",
+            "site": "Situs",
+            "externalEngine": "Mesin eksternal",
+            "search": "Cari",
+            "searchPlaceholder": "Cari di log aktivitas…",
+            "discordMessagePlaceholder": "Tulis pesan Discord Anda di sini…",
+            "title": "Log aktivitas",
+            "subtitle": "Pesan mesin, perubahan dinamis, peringatan dan kesalahan",
+            "show": "Tampilkan",
+            "clear": "Bersihkan log",
+            "filter": "Filter berdasarkan jenis",
+            "all": "Semua aktivitas",
+            "close": "Tutup log",
+            "instance": "Instans",
+            "empty": "Belum ada entri log.",
+            "status": "{shown} ditampilkan · {total} total",
+            "types": {
+                "engine-input": "Masukan mesin",
+                "engine-output": "Keluaran mesin",
+                "dynamic-change": "Perubahan dinamis",
+                "setting-change": "Perubahan pengaturan",
+                "engine": "Siklus mesin",
+                "instance": "Siklus instans",
+                "game": "Peristiwa permainan",
+                "site": "Pesan situs",
+                "warning": "Peringatan",
+                "error": "Kesalahan",
+                "app": "Peristiwa aplikasi"
+            }
         },
         "profileRemovalWarning": "Apakah Anda yakin ingin menghapus profil ini?\n\nTindakan ini tidak dapat dibatalkan.",
         "settingsResetWarning": "Apakah Anda yakin ingin mereset pengaturan?\n\nBAHAYA: Tindakan ini tidak dapat dibatalkan dan akan mereset seluruh konfigurasi Anda!",
@@ -780,5 +1478,7 @@
         "desInputSubtitle": "Pengaturan yang ditambahkan secara dinamis",
         "engineTextFileHint": "Tempel isi file, bukan lokasinya. Kosongkan untuk memakai nilai bawaan. Perubahan akan memulai ulang mesin."
     },
-    "contributors": ["Kecerdasan Buatan"]
+    "contributors": [
+        "Kecerdasan Buatan"
+    ]
 }

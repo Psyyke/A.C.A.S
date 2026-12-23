@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
     <script src="../../assets/js/domain-redirect.js"></script>
-    <title>EloEye / A.C.A.S</title>
+    <title>EloEye Chess Rating Estimator / A.C.A.S</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-    <meta name="description" content="Find out how strong your A.C.A.S setup is. It plays Maia 3 and works out an Elo from the results. Free, runs in your browser.">
+    <meta name="description" content="Test how strong your A.C.A.S setup really plays. EloEye matches it against Maia 3 and works out an Elo band right in your browser.">
     <meta name="keywords" content="engine elo, stockfish elo, chess engine rating, estimate engine elo, maia 3, chess tools">
-    <meta property="og:title" content="EloEye / A.C.A.S">
-    <meta property="og:description" content="Find out how strong your A.C.A.S setup is. It plays Maia 3 and works out an Elo from the results. Free, runs in your browser.">
+    <meta property="og:title" content="EloEye Chess Rating Estimator / A.C.A.S">
+    <meta property="og:description" content="Test how strong your A.C.A.S setup really plays. EloEye matches it against Maia 3 and works out an Elo band right in your browser.">
     <meta property="og:url" content="https://acaschess.com/tools/eloeye/">
     <meta property="og:site_name" content="A.C.A.S">
-    <meta property="og:image" content="https://acaschess.com/assets/images/main.png">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-eloeye-hero.jpg">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1903">
     <meta property="og:image:height" content="907">
     <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="EloEye / A.C.A.S">
-    <meta name="twitter:description" content="Find out how strong your A.C.A.S setup is. It plays Maia 3 and works out an Elo from the results. Free, runs in your browser.">
-    <meta name="twitter:image" content="https://acaschess.com/assets/images/main.png">
+    <meta name="twitter:title" content="EloEye Chess Rating Estimator / A.C.A.S">
+    <meta name="twitter:description" content="Test how strong your A.C.A.S setup really plays. EloEye matches it against Maia 3 and works out an Elo band right in your browser.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-eloeye-hero.jpg">
     <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="robots" content="max-image-preview:large">
     <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
@@ -58,6 +58,7 @@
                 <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
                 <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
@@ -78,7 +79,7 @@
             <article class="markdown-section-sub markdown-section elo-page" id="main">
                 <section class="elo-heading">
                     <div class="elo-heading-main">
-                        <h1 id="eloeye"><div>Elo<span>Eye</span></div> <svg width="36" height="36" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3-8 17-8 22 0-5 7-17 7-22 0Z"/><path d="m5 11-2-2m6 0L8 6m14 5 2-2"/><ellipse cx="14" cy="14.5" rx="4.5" ry="5.5" fill="currentColor" stroke="none"/><ellipse cx="12.5" cy="12.5" rx="1.5" ry="2" fill="white" stroke="none"/><circle cx="16" cy="16.5" r="0.9" fill="white" stroke="none"/></svg></h1>
+                        <h1 id="eloeye" class="page-heading"><div>Elo<span>Eye</span></div> <svg width="36" height="36" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3-8 17-8 22 0-5 7-17 7-22 0Z"/><path d="m5 11-2-2m6 0L8 6m14 5 2-2"/><ellipse cx="14" cy="14.5" rx="4.5" ry="5.5" fill="currentColor" stroke="none"/><ellipse cx="12.5" cy="12.5" rx="1.5" ry="2" fill="white" stroke="none"/><circle cx="16" cy="16.5" r="0.9" fill="white" stroke="none"/></svg></h1>
                         <ul id="connection" class="tool-connection" aria-label="GUI connection" aria-live="polite">
                             <li id="conn-gui" data-state="wait"><i class="bi bi-circle"></i><span>GUI not active</span></li>
                         </ul>
@@ -180,14 +181,14 @@
                 </section>
                 <section class="elo-guide" aria-labelledby="guide-title">
                     <h2 id="guide-title">How to use</h2>
-                    <p>Test your configured GUI profile against Maia 3, or play yourself.</p>
+                    <p>EloEye plays games against Maia 3 to give you a rough Elo estimate for your A.C.A.S setup, or for yourself if you want to play the games manually.</p>
                     <div class="elo-guide-layout">
                         <ol class="tool-steps">
-                            <li>Open the <a target="_blank" href="../../app/?eloeye">A.C.A.S GUI</a> and turn on the profiles you want to test. Use the same domain for both pages.</li>
-                            <li>Choose <strong>Config</strong> to play full move suggestions automatically, or <strong>Me</strong> to play yourself with hints.</li>
-                            <li>Keep both pages <strong>visible side by side</strong> and wait for the GUI active tick. No userscript or screen sharing needed</li>
-                            <li>Choose your board count and press <strong>Start</strong>. Fewer boards are easier on your device. The first run downloads about 45 MB. Resuming finishes the saved group before switching to your new board count.</li>
-                            <li>Leave both windows open until your result appears. If interrupted, return and resume with the same A.C.A.S setup.</li>
+                            <li>Open the <a target="_blank" href="../../app/?eloeye">A.C.A.S GUI</a> and turn on whatever profiles you want to test. Both pages need to be on the same domain.</li>
+                            <li>Pick <strong>Config</strong> to let EloEye play your A.C.A.S suggestions automatically, or <strong>Me</strong> if you want to play the moves yourself with hints.</li>
+                            <li>Keep both windows <strong>visible side by side</strong> and wait for the GUI active tick. You don't need the userscript or screen sharing for this.</li>
+                            <li>Pick how many boards to run at once and hit <strong>Start</strong>. Fewer boards are easier on your PC. The first run downloads about 45 MB for Maia 3. If you resume an older run, it finishes the saved batch first before switching to your new board count.</li>
+                            <li>Leave both windows visible until it finishes. If something interrupts you, you can come back and resume later with the same A.C.A.S setup.</li>
                         </ol>
                         <div class="elo-guide-art">
                             <div id="lottie-animation" aria-hidden="true"></div>
@@ -196,34 +197,34 @@
                     </div>
                 </section>
                 <section class="elo-guide" aria-labelledby="mix-guide-title">
-                    <h2 id="mix-guide-title">How to use the suggestion mix</h2>
-                    <p>Change one percentage and the others adjust for you. A few examples:</p>
+                    <h2 id="mix-guide-title">How the suggestion mix works</h2>
+                    <p>When you tweak one percentage, the other ones adjust automatically so everything adds up. A few quick examples:</p>
                     <ul>
-                        <li><strong>90% best, 10% alternatives:</strong> about 9 out of 10 picks use a top suggestion. The rest use another shown move, including possible mistakes or blunders.</li>
-                        <li><strong>80% best, 20% mistakes:</strong> turn on <strong>Choose alternative types</strong> to set this. No mistakes shown? Best gets every pick.</li>
-                        <li><strong>100% mistakes, but none shown:</strong> EloEye uses another shown move and warns you. It never invents moves. A 0% type is skipped unless nothing matches.</li>
+                        <li><strong>90% best, 10% alternatives:</strong> about 9 out of 10 moves come from a top suggestion, and the rest come from another shown move (which can include mistakes or blunders).</li>
+                        <li><strong>80% best, 20% mistakes:</strong> turn on <strong>Choose alternative types</strong> to pick specific categories like this. If the engine didn't show any mistakes in a position, it just falls back to the best move.</li>
+                        <li><strong>100% mistakes, when none are shown:</strong> EloEye picks another shown move instead and shows a quick warning. It never makes up moves on its own, and anything set to 0% gets skipped unless there's literally nothing else to pick.</li>
                     </ul>
-                    <p><strong>Safe secondary</strong> is a non-top move rated close to best, with no warning. <strong>Other / unclassified</strong> means we cannot call it safe. Engine labels are not guarantees.</p>
-                    <p>Profiles share one pool after they finish. Duplicate moves count once. Target-square-only hints do not block full moves. If labels disagree, the weaker one wins. Use time-limited searches and keep the same setup when resuming.</p>
+                    <p><strong>Safe secondary</strong> means a non-top move that's still close to best without a warning, while <strong>Other / unclassified</strong> just means there wasn't enough info to call it safe. Keep in mind engine labels are rough estimates, not promises.</p>
+                    <p>If you have multiple profiles running, they share one pool once they finish and duplicate moves only count once. Piece-only or square-only hints don't get in the way of full moves, and if two profiles disagree on how bad a move is, the harsher label wins. It's best to use time-limited searches and keep the same settings if you pause and resume.</p>
                 </section>
                 <section class="elo-guide" aria-labelledby="accuracy-guide-title">
-                    <h2 id="accuracy-guide-title">How many games?</h2>
-                    <p>More games usually narrow the estimate. For example, 1500 &plusmn;100 means roughly 1400 to 1600.</p>
+                    <h2 id="accuracy-guide-title">How many games does it take?</h2>
+                    <p>The more games EloEye plays, the tighter the estimate gets. For example, 1500 &plusmn;100 means your setup is probably somewhere between 1400 and 1600.</p>
                     <div class="elo-accuracy-table">
                         <table>
-                            <thead><tr><th scope="col">Elo range</th><th scope="col">About this many games</th></tr></thead>
+                            <thead><tr><th scope="col">Elo range</th><th scope="col">Roughly this many games</th></tr></thead>
                             <tbody>
                                 <tr><th scope="row">&plusmn;200</th><td>40</td></tr>
                                 <tr><th scope="row">&plusmn;150</th><td>70</td></tr>
                                 <tr><th scope="row">&plusmn;100</th><td>160 to 180</td></tr>
                                 <tr><th scope="row">&plusmn;75</th><td>300</td></tr>
                                 <tr><th scope="row">&plusmn;50</th><td>650</td></tr>
-                                <tr><th scope="row">&plusmn;25</th><td>About 2600 (over the game limit)</td></tr>
+                                <tr><th scope="row">&plusmn;25</th><td>About 2600 (past the 1000 game cap)</td></tr>
                             </tbody>
                         </table>
                     </div>
-                    <p>EloEye aims for &plusmn;25 and stops at 1000 games, even if the range is still wider. Maia opponents use 10-point rating steps, and the result shows whole Elo points. Extra digits do not mean extra certainty. These counts come from simulated results against similarly strong opponents. Real runs vary. More boards save time, not games. This compares your setup with Maia, not an official human Elo rating.</p>
-                    <p><strong>One Maia worker per board</strong> can help boards run faster on some devices, but uses much more memory. It loads up to ten copies of Maia instead of sharing one. Leave it off if your device slows down. This changes performance, not the opponent or scoring.</p>
+                    <p>EloEye aims for &plusmn;25 and stops at 1000 games even if the range is still wider than that. Maia steps in 10-point increments, and the table above is just based on simulated runs, so real runs will jump around a bit. Running more boards at once saves time, not games. Also remember this is comparing your setup against Maia 3, not an official Chess.com or Lichess human rating (see <a href="../../blog/why-chess-ratings-dont-match/">why chess ratings don't match across platforms</a>).</p>
+                    <p><strong>One Maia worker per board</strong> can speed things up if you have a fast PC with plenty of RAM, since it loads a separate copy of Maia for each board (up to ten). If your browser starts lagging, just leave it off. It only affects speed, not how Maia plays or how your Elo is scored.</p>
                 </section>
             </article>
             <!-- PAGE CONTENT ENDS -->

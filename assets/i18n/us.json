@@ -41,7 +41,9 @@
         "[data-translation-learning-hints]": "Filter shown pieces",
         "[data-translation-hint-own-pieces]": "Own pieces",
         "[data-translation-hint-enemy-pieces]": "Opponent pieces",
-        "[data-translation-hint-full]": "Full move", "[data-translation-hint-piece]": "Piece only", "[data-translation-hint-destination]": "Destination only",
+        "[data-translation-hint-full]": "Full move",
+        "[data-translation-hint-piece]": "Piece only",
+        "[data-translation-hint-destination]": "Destination only",
         "[data-translation-hint-captures]": "Captures only",
         "[data-translation-hint-movement]": "Non-captures only",
         "[data-translation-hint-captures-destination]": "Captures only, destination only",
@@ -78,7 +80,8 @@
         "#tos-title": "Welcome, my friend!",
         ".tos-description": "Glad you're here! Your userscript is installed, and A.C.A.S is ready to go.\n\nTake a look around, try out the features, and make yourself at home. Whether you want a helping hand or just a bit of fun, let's get started!",
         "#tos-continue-button": "Kickstart A.C.A.S",
-        "#tos-agreement-label": "I agree to the [[terms|Terms of Service]] and [[privacy|Privacy Policy]].", ".tos-link": "I have read and agree to the Terms of Service.",
+        "#tos-agreement-label": "I agree to the [[terms|Terms of Service]] and [[privacy|Privacy Policy]].",
+        ".tos-link": "I have read and agree to the Terms of Service.",
         ".tos-footer-small": "By using A.C.A.S, you confirm that you have read, understood, and agree to abide by the TOS.",
         "#thanks-for-using-footer-text": "Thanks for using A.C.A.S, a handcrafted project made by a solo developer.",
         ".no-updates-disclaimer-text": "Do not ask for updates for these",
@@ -139,7 +142,7 @@
         "*[data-translation-begging-text-4]": "That's quite a few games! Want to help keep the project going with a donation? We accept Monero,",
         "*[data-translation-external-engine-2]": "Install the A.C.A.S server",
         "*[data-translation-external-engine-3]": "to use external engines",
-        "*[data-translation-stat-ec]": "Engine Calculations",
+        "*[data-translation-stat-up]": "Unique positions",
         "*[data-translation-stat-ci]": "Created instances",
         "*[data-translation-stat-am]": "Active minutes",
         ".stable-engine-tag": "Stable",
@@ -157,122 +160,479 @@
         "#des-no-result-text": "Some settings are parsed dynamically from the engine's UCI output. Please open a chess board to start your engine and load the dynamic settings."
     },
     "configTranslations": {
-        "concealAssistanceActive": ["Conceal Assistance", "Hide hints and pause speech without stopping analysis"],
-        "ghostScreenCapture": ["Read screen with server", "Read the board locally, without browser sharing"],
-        "advancedSearchMode": ["Search mode","Choose search limit"],
-        "advancedSearchMovetime": ["Engine movetime (ms)","Time per move"],
-        "pipEval": ["Display Evaluation", "Show the evaluation bar and score in every floating panel mode"],
-        "feedbackMoveCounts": ["Move Counts In Floating Panel", "Show move rating counts outside learning mode"],
-        "learningPvAnimation": ["Animate Best Line", "Animate the best line in the floating panel"],
-        "learningPvAnimationStopOnEnemyMove": ["Stop After Enemy Move", "Stop the animation when the opponent moves"],
-        "renderSquareAsDots": ["Use centered dots", "Show square colors as small centered dots instead of full highlights"],
-        "hintDetail": ["Move detail", "Choose what to reveal"],
-        "suggestEnemyPawn": ["Pawn"], "suggestEnemyKnight": ["Knight"], "suggestEnemyBishop": ["Bishop"], "suggestEnemyRook": ["Rook"], "suggestEnemyQueen": ["Queen"], "suggestEnemyKing": ["King"], "suggestEnemyOtherPieces": ["Other pieces"],
-        "suggestPawn": ["Pawn"], "suggestKnight": ["Knight"], "suggestBishop": ["Bishop"], "suggestRook": ["Rook"], "suggestQueen": ["Queen"], "suggestKing": ["King"], "suggestOtherPieces": ["Other pieces"],
-        "ttsAnnounceEnemyMoves": ["Announce Opponent Moves", "Hear the move your opponent just played"],
-        "ttsAnnounceEvaluation": ["Announce Advantage Changes", "Hear when you gain or lose the advantage"],
-        "engineEnabled": ["Enabled", "Turn this engine on or off"],
-        "chessEngine": ["Chess Engine", "Read more here"],
-        "chessVariant": ["Chess Variant", "Read more here"],
-        "useChess960": ["Random Chess (Chess960)", "Use the Chess960 variant"],
-        "engineElo": ["Engine ELO", "Higher number, stronger engine"],
-        "webhookEnabled": ["Enabled", "Allow this profile to send webhook messages"],
-        "webhookUrl": ["Discord Webhook URL", "Keep this URL private"],
-        "webhookMessageTemplate": ["Message template", "Use {variables} to insert chess data"],
-        "webhookIncludeBoard": ["Include board image", "Attach an image of the current chess board"],
-        "webhookIncludeRawUci": ["Engine UCI as-is", "Send the engine UCI lines without modification"],
-        "moveSuggestionAmount": ["Move suggestions", "How many move suggestions will show up"],
-        "maxMovetime": ["Max Movetime (ms)", "1000ms is 1 second"],
-        "arrowOpacity": ["Move Opacity (1 - 100%)", "Change the opacity of the shown moves"],
-        "autoMove": ["Auto Move", "For Chess.com. Use only against bots"],
-        "autoMoveAfterUser": ["After User", "Start the Auto Move after user move"],
-        "autoMoveLegit": ["Human-like Play", "Try to make automatic moves resemble human play"],
-        "autoMoveRandom": ["Random Mode", "Play other moves than the best one"],
-        "displayMovesOnExternalSite": ["Moves On External Site", "Show move suggestions on chess site's board (e.g. chess.com's board)"],
-        "engineNodes": ["Search Nodes", "More nodes let the engine analyze more positions"],
-        "lc0Weight": ["Lc0 Weights", "Read more here"],
-        "legitModeType": ["Playing Style", "Choose the playing style for Auto Move"],
-        "openingBookName": ["Opening Book", "Load a Polyglot (.bin) or (.epd) opening book"],
-        "bookMoveOpacity": ["Book move opacity (1 - 100%)", "Change the opacity of the opening book arrows"],
-        "bookMoveColorHex": ["Book Move Color", "Opening book arrow color"],
-        "alwaysMyTurn": ["Always My Turn", "Force turn to be your turn"],
-        "moveDisplayDelay": ["Move Delay (Ms)", "Show the move suggestions after this time"],
-        "onlyCalculateOwnTurn": ["Only Own Turn", "Only get move suggestions on your own turn"],
-        "onlyShowTopMoves": ["Only Top Moves", "Only show the best move the engine found"],
-        "moveAsFilledSquares": ["Use Colored Squares", "Change move arrows into colored squares"],
-        "opponentArrowColorHex": ["Opponent Move Color", "Opponent move color"],
-        "primaryArrowColorHex": ["Primary Move Color", "Best move color"],
-        "reverseSide": ["Reverse Side", "Calculates the opponent's best moves"],
-        "secondaryArrowColorHex": ["Secondary Move Color", "Other move colors"],
-        "mistakeArrowColorHex": ["Mistake Color", "Worse move color"],
-        "blunderArrowColorHex": ["Blunder Color", "Very bad move color"],
-        "missArrowColorHex": ["Miss Color", "Missed mate move color"],
-        "onlyShowWarningMoves": ["Only Warning Moves", "Hide all other moves"],
-        "markMistakeMoves": ["Mistakes", "Mark mistakes"],
-        "markBlunderMoves": ["Blunders", "Mark blunders"],
-        "markMissMoves": ["Misses", "Mark missed mates"],
-        "showFutureMoves": ["Future moves", "Moves the engine expects next"],
-        "futureMoveCount": ["Future move count"],
-        "futureMovesOnHover": ["Only on hover", "Show them when hovering the piece"],
-        "ttsVoiceEnabled": ["Move TTS", "Hear best moves"],
-        "ttsTranslateAudio": ["Translate Audio", "Speak moves in your selected language"],
-        "ttsVoiceSpeed": ["TTS Speed (1 - 100)", "Higher number, faster speed"],
-        "themeColorHex": ["Theme Color"],
-        "boardColorHex": ["Board Color"],
-
-        "boardColorHex2": ["Board Color 2"],
-        "chessFont": ["Chess Font"],
-        "backgroundTextureClass": ["Bg Texture"],
-        "enableAdvancedElo": ["Enable", "Enable the advanced elo settings"],
-        "advancedElo": ["Elo (1320 - 3190)", "Engine tries to play at this level"],
-        "advancedEloDepth": ["Depth (1 - 500)", "How deep will the engine calculate"],
-        "advancedEloSkill": ["Skill Level (0 - 40)", "Sets the skill level of the engine"],
-        "advancedEloThreads": ["Threads (1 - 32)", "Sets how many threads a multithreaded engine will use"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Memory limit of the hashtable"],
-        "advancedEloMaxError": ["Maximum Error (0 - 1000)", "(No engines seem to support this)"],
-        "advancedEloProbability": ["Probability (0 - 1000)", "(No engines seem to support this)"],
-        "renderOnExternalSite": ["Render On External Site", "Render on chess site's board (e.g. chess.com's board)"],
-        "renderSquarePlayer": ["Own Piece Vision", "Highlight squares your pieces see with green"],
-        "renderSquareEnemy": ["Enemy Piece Vision", "Highlight squares enemy's pieces see with red"],
-        "renderSquareContested": ["Contested Squares", "Highlight contested squares with orange"],
-        "renderSquareSafe": ["Unwatched Squares", "Highlight squares neither side's pieces see with cyan"],
-        "renderPiecePlayerCapture": ["Own Piece Capture", "Display 💧 on pieces that are in danger of capture"],
-        "renderPieceEnemyCapture": ["Enemy Piece Capture", "Display 🩸 on pieces that you should attack"],
-        "renderPieceLongRange": ["Diagonal Vision","Show far-reaching diagonals"],
-        "renderPieceLongRangeStraight": ["File & Rank Vision","Show far-reaching files and ranks"],
-        "renderKnightVision": ["Knight Vision","Show squares knights see"],
-        "renderVisionSide": ["Vision Overlay Side","Whose pieces to show"],
-        "enableEveryPieceEvals": ["Show Piece Contributions", "See how much each piece is contributing to the position"],
-        "feedbackEngineDepth": ["Search Depth", "Fairy Stockfish 14 target depth"],
-        "learningMode": ["Learning Mode", "Review your last move using this profile's engine"],
-        "feedbackInPip": ["Feedback In Floating Panel", "Show compact feedback in the floating panel"],
-        "feedbackEmojis": ["Feedback Emojis", "Show rating emojis beside your moves"],
-        "feedbackEloEstimate": ["Estimated Elo & Accuracy", "Show approximate rating and accuracy"],
-        "enableEnemyFeedback": ["Rate Enemy", "Rate opponent moves"],
-        "enableMoveRatings": ["Move Ratings", "Compare your moves with the engine’s best"],
-        "feedbackOnExternalSite": ["Feedback On External Site", "Show move ratings on the external board"],
-        "pip": ["Floating Panel","Important! Stops A.C.A.S from freezing!"],
-        "mediaKeepAlive": ["Background Audio", "Tries to keep the app active when the panel is closed"],
-        "pipBoard": ["Display Board", "Instead of just text, display the entire board"],
-        "pipSharedBoard": ["Share Board", "Share one board with other profiles"],
-        "pipQuality": ["PiP Quality","Lower resolution might be faster. Default: 50%."],
-        "pipSan": ["SAN Move Notation", "Use SAN in PIP and Move TTS"],
-        "movesOnDemand": ["Moves On Demand", "Calculates moves for pieces you interact with"],
-        "onlySuggestPieces": ["Only Suggest Pieces", "Suggest which pieces to move, without showing specific moves"],
-        "isUserscriptGhost": ["Ghost Script", "Hide drawings on the chess page"],
-        "ghostScreenOverlay": ["Draw on screen","Use the local server to draw outside the chess page"],
-        "ghostScreenOffsetX": ["X: Offset (px)",""],
-        "ghostScreenOffsetY": ["Y: Offset (px)",""],
-        "useExternalChessEngine": ["Enabled", "Is the external engine enabled"],
-        "instanceRestartTriggerCode": ["Restart Trigger", "Restarts all instances, useful if they crash"],
-        "concealAssistanceTriggerCode": ["Concealment Trigger", "Hide/show assist features (e.g. move arrows)"],
-        "engineEnemyElo": ["Opponent Elo", "Help the engine play more like a human"],
-        "concealAssistanceAutoDelayMs": ["Auto Conceal (ms)", "Automatically conceal after this time"]
+        "concealAssistanceActive": [
+            "Conceal Assistance",
+            "Hide hints and pause speech without stopping analysis"
+        ],
+        "ghostScreenCapture": [
+            "Read screen with server",
+            "Read the board locally, without browser sharing"
+        ],
+        "advancedSearchMode": [
+            "Search mode",
+            "Choose search limit"
+        ],
+        "advancedSearchMovetime": [
+            "Engine movetime (ms)",
+            "Time per move"
+        ],
+        "pipEval": [
+            "Display Evaluation",
+            "Show the evaluation bar and score in every floating panel mode"
+        ],
+        "feedbackMoveCounts": [
+            "Move Counts In Floating Panel",
+            "Show move rating counts outside learning mode"
+        ],
+        "learningPvAnimation": [
+            "Animate Best Line",
+            "Animate the best line in the floating panel"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Stop After Enemy Move",
+            "Stop the animation when the opponent moves"
+        ],
+        "renderSquareAsDots": [
+            "Use centered dots",
+            "Show square colors as small centered dots instead of full highlights"
+        ],
+        "hintDetail": [
+            "Move detail",
+            "Choose what to reveal"
+        ],
+        "suggestEnemyPawn": [
+            "Pawn"
+        ],
+        "suggestEnemyKnight": [
+            "Knight"
+        ],
+        "suggestEnemyBishop": [
+            "Bishop"
+        ],
+        "suggestEnemyRook": [
+            "Rook"
+        ],
+        "suggestEnemyQueen": [
+            "Queen"
+        ],
+        "suggestEnemyKing": [
+            "King"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Other pieces"
+        ],
+        "suggestPawn": [
+            "Pawn"
+        ],
+        "suggestKnight": [
+            "Knight"
+        ],
+        "suggestBishop": [
+            "Bishop"
+        ],
+        "suggestRook": [
+            "Rook"
+        ],
+        "suggestQueen": [
+            "Queen"
+        ],
+        "suggestKing": [
+            "King"
+        ],
+        "suggestOtherPieces": [
+            "Other pieces"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Announce Opponent Moves",
+            "Hear the move your opponent just played"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Announce Advantage Changes",
+            "Hear when you gain or lose the advantage"
+        ],
+        "engineEnabled": [
+            "Enabled",
+            "Turn this engine on or off"
+        ],
+        "chessEngine": [
+            "Chess Engine",
+            "Read more here"
+        ],
+        "chessVariant": [
+            "Chess Variant",
+            "Read more here"
+        ],
+        "useChess960": [
+            "Random Chess (Chess960)",
+            "Use the Chess960 variant"
+        ],
+        "engineElo": [
+            "Engine ELO",
+            "Higher number, stronger engine"
+        ],
+        "webhookEnabled": [
+            "Enabled",
+            "Allow this profile to send webhook messages"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Keep this URL private"
+        ],
+        "webhookMessageTemplate": [
+            "Message template",
+            "Use {variables} to insert chess data"
+        ],
+        "webhookIncludeBoard": [
+            "Include board image",
+            "Attach an image of the current chess board"
+        ],
+        "webhookIncludeRawUci": [
+            "Engine UCI as-is",
+            "Send the engine UCI lines without modification"
+        ],
+        "moveSuggestionAmount": [
+            "Move suggestions",
+            "How many move suggestions will show up"
+        ],
+        "maxMovetime": [
+            "Max Movetime (ms)",
+            "1000ms is 1 second"
+        ],
+        "arrowOpacity": [
+            "Move Opacity (1 - 100%)",
+            "Change the opacity of the shown moves"
+        ],
+        "autoMove": [
+            "Auto Move",
+            "For Chess.com. Use only against bots"
+        ],
+        "autoMoveAfterUser": [
+            "After User",
+            "Start the Auto Move after user move"
+        ],
+        "autoMoveLegit": [
+            "Human-like Play",
+            "Try to make automatic moves resemble human play"
+        ],
+        "autoMoveRandom": [
+            "Random Mode",
+            "Play other moves than the best one"
+        ],
+        "displayMovesOnExternalSite": [
+            "Moves On External Site",
+            "Show move suggestions on chess site's board (e.g. chess.com's board)"
+        ],
+        "engineNodes": [
+            "Search Nodes",
+            "More nodes let the engine analyze more positions"
+        ],
+        "lc0Weight": [
+            "Lc0 Weights",
+            "Read more here"
+        ],
+        "legitModeType": [
+            "Playing Style",
+            "Choose the playing style for Auto Move"
+        ],
+        "openingBookName": [
+            "Opening Book",
+            "Load a Polyglot (.bin) or (.epd) opening book"
+        ],
+        "bookMoveOpacity": [
+            "Book move opacity (1 - 100%)",
+            "Change the opacity of the opening book arrows"
+        ],
+        "bookMoveColorHex": [
+            "Book Move Color",
+            "Opening book arrow color"
+        ],
+        "alwaysMyTurn": [
+            "Always My Turn",
+            "Force turn to be your turn"
+        ],
+        "moveDisplayDelay": [
+            "Move Delay (Ms)",
+            "Show the move suggestions after this time"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Only Own Turn",
+            "Only get move suggestions on your own turn"
+        ],
+        "onlyShowTopMoves": [
+            "Only Top Moves",
+            "Only show the best move the engine found"
+        ],
+        "moveAsFilledSquares": [
+            "Use Colored Squares",
+            "Change move arrows into colored squares"
+        ],
+        "opponentArrowColorHex": [
+            "Opponent Move Color",
+            "Opponent move color"
+        ],
+        "primaryArrowColorHex": [
+            "Primary Move Color",
+            "Best move color"
+        ],
+        "reverseSide": [
+            "Reverse Side",
+            "Calculates the opponent's best moves"
+        ],
+        "secondaryArrowColorHex": [
+            "Secondary Move Color",
+            "Other move colors"
+        ],
+        "mistakeArrowColorHex": [
+            "Mistake Color",
+            "Worse move color"
+        ],
+        "blunderArrowColorHex": [
+            "Blunder Color",
+            "Very bad move color"
+        ],
+        "missArrowColorHex": [
+            "Miss Color",
+            "Missed mate move color"
+        ],
+        "onlyShowWarningMoves": [
+            "Only Warning Moves",
+            "Hide all other moves"
+        ],
+        "markMistakeMoves": [
+            "Mistakes",
+            "Mark mistakes"
+        ],
+        "markBlunderMoves": [
+            "Blunders",
+            "Mark blunders"
+        ],
+        "markMissMoves": [
+            "Misses",
+            "Mark missed mates"
+        ],
+        "showFutureMoves": [
+            "Future moves",
+            "Moves the engine expects next"
+        ],
+        "futureMoveCount": [
+            "Future move count"
+        ],
+        "futureMovesOnHover": [
+            "Only on hover",
+            "Show them when hovering the piece"
+        ],
+        "ttsVoiceEnabled": [
+            "Move TTS",
+            "Hear best moves"
+        ],
+        "ttsTranslateAudio": [
+            "Translate Audio",
+            "Speak moves in your selected language"
+        ],
+        "ttsVoiceSpeed": [
+            "TTS Speed (1 - 100)",
+            "Higher number, faster speed"
+        ],
+        "themeColorHex": [
+            "Theme Color"
+        ],
+        "boardColorHex": [
+            "Board Color"
+        ],
+        "boardColorHex2": [
+            "Board Color 2"
+        ],
+        "chessFont": [
+            "Chess Font"
+        ],
+        "backgroundTextureClass": [
+            "Bg Texture"
+        ],
+        "enableAdvancedElo": [
+            "Enable",
+            "Enable the advanced elo settings"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Engine tries to play at this level"
+        ],
+        "advancedEloDepth": [
+            "Depth (1 - 500)",
+            "How deep will the engine calculate"
+        ],
+        "advancedEloSkill": [
+            "Skill Level (0 - 40)",
+            "Sets the skill level of the engine"
+        ],
+        "advancedEloThreads": [
+            "Threads (1 - 32)",
+            "Sets how many threads a multithreaded engine will use"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Memory limit of the hashtable"
+        ],
+        "advancedEloMaxError": [
+            "Maximum Error (0 - 1000)",
+            "(No engines seem to support this)"
+        ],
+        "advancedEloProbability": [
+            "Probability (0 - 1000)",
+            "(No engines seem to support this)"
+        ],
+        "renderOnExternalSite": [
+            "Render On External Site",
+            "Render on chess site's board (e.g. chess.com's board)"
+        ],
+        "renderSquarePlayer": [
+            "Own Piece Vision",
+            "Highlight squares your pieces see with green"
+        ],
+        "renderSquareEnemy": [
+            "Enemy Piece Vision",
+            "Highlight squares enemy's pieces see with red"
+        ],
+        "renderSquareContested": [
+            "Contested Squares",
+            "Highlight contested squares with orange"
+        ],
+        "renderSquareSafe": [
+            "Unwatched Squares",
+            "Highlight squares neither side's pieces see with cyan"
+        ],
+        "renderPiecePlayerCapture": [
+            "Own Piece Capture",
+            "Display 💧 on pieces that are in danger of capture"
+        ],
+        "renderPieceEnemyCapture": [
+            "Enemy Piece Capture",
+            "Display 🩸 on pieces that you should attack"
+        ],
+        "renderPieceLongRange": [
+            "Diagonal Vision",
+            "Show far-reaching diagonals"
+        ],
+        "renderPieceLongRangeStraight": [
+            "File & Rank Vision",
+            "Show far-reaching files and ranks"
+        ],
+        "renderKnightVision": [
+            "Knight Vision",
+            "Show squares knights see"
+        ],
+        "renderVisionSide": [
+            "Vision Overlay Side",
+            "Whose pieces to show"
+        ],
+        "enableEveryPieceEvals": [
+            "Show Piece Contributions",
+            "See how much each piece is contributing to the position"
+        ],
+        "feedbackEngineDepth": [
+            "Search Depth",
+            "Fairy Stockfish 14 target depth"
+        ],
+        "learningMode": [
+            "Learning Mode",
+            "Review your last move using this profile's engine"
+        ],
+        "feedbackInPip": [
+            "Feedback In Floating Panel",
+            "Show compact feedback in the floating panel"
+        ],
+        "feedbackEmojis": [
+            "Feedback Emojis",
+            "Show rating emojis beside your moves"
+        ],
+        "feedbackEloEstimate": [
+            "Estimated Elo & Accuracy",
+            "Show approximate rating and accuracy"
+        ],
+        "enableEnemyFeedback": [
+            "Rate Enemy",
+            "Rate opponent moves"
+        ],
+        "enableMoveRatings": [
+            "Move Ratings",
+            "Compare your moves with the engine’s best"
+        ],
+        "feedbackOnExternalSite": [
+            "Feedback On External Site",
+            "Show move ratings on the external board"
+        ],
+        "pip": [
+            "Floating Panel",
+            "Important! Stops A.C.A.S from freezing!"
+        ],
+        "mediaKeepAlive": [
+            "Background Audio",
+            "Tries to keep the app active when the panel is closed"
+        ],
+        "pipBoard": [
+            "Display Board",
+            "Instead of just text, display the entire board"
+        ],
+        "pipSharedBoard": [
+            "Share Board",
+            "Share one board with other profiles"
+        ],
+        "pipQuality": [
+            "PiP Quality",
+            "Lower resolution might be faster. Default: 50%."
+        ],
+        "pipSan": [
+            "SAN Move Notation",
+            "Use SAN in PIP and Move TTS"
+        ],
+        "movesOnDemand": [
+            "Moves On Demand",
+            "Calculates moves for pieces you interact with"
+        ],
+        "onlySuggestPieces": [
+            "Only Suggest Pieces",
+            "Suggest which pieces to move, without showing specific moves"
+        ],
+        "isUserscriptGhost": [
+            "Ghost Script",
+            "Hide drawings on the chess page"
+        ],
+        "ghostScreenOverlay": [
+            "Draw on screen",
+            "Use the local server to draw outside the chess page"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Offset (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Offset (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Enabled",
+            "Is the external engine enabled"
+        ],
+        "instanceRestartTriggerCode": [
+            "Restart Trigger",
+            "Restarts all instances, useful if they crash"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Concealment Trigger",
+            "Hide/show assist features (e.g. move arrows)"
+        ],
+        "engineEnemyElo": [
+            "Opponent Elo",
+            "Help the engine play more like a human"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Auto Conceal (ms)",
+            "Automatically conceal after this time"
+        ]
     },
     "translations": {
         "screenOnly": {
             "name": "Screen sharing mode",
-            "title": "Chess Analysis with A.C.A.S",
+            "title": "Chess Analysis / A.C.A.S",
             "banner": "{userscript} for faster and steadier moves (on phones too) or the {server} for a safer external desktop setup",
             "install": "Get the userscript",
             "dismiss": "Dismiss",
@@ -309,6 +669,26 @@
             "screenPermission": "Allow Screen Recording for the Calculation Server in macOS settings.",
             "noDisplays": "No display images available. Check screen recording permissions."
         },
+        "localPlay": {
+            "button": "Play",
+            "name": "Play vs A.C.A.S",
+            "title": "Play a local chess game against your A.C.A.S config",
+            "undo": "Undo",
+            "undoTitle": "Take back last move",
+            "flip": "Flip",
+            "flipTitle": "Switch sides",
+            "newGame": "New",
+            "newGameTitle": "Start a new game",
+            "close": "Close",
+            "closeTitle": "Close game",
+            "startFailed": "Could not start local game.",
+            "checkmateWin": "Checkmate! You win.",
+            "checkmateLoss": "Checkmate! A.C.A.S wins.",
+            "stalemate": "Draw (Stalemate)",
+            "repetition": "Draw (Repetition)",
+            "insufficientMaterial": "Draw (Insufficient material)",
+            "draw": "Draw"
+        },
         "serverUpdate": {
             "title": "Server update needed",
             "message": "Update your local A.C.A.S server to version {version} or newer, then restart it. Older versions may not work correctly with this app.",
@@ -325,7 +705,16 @@
             "dismiss": "Got it",
             "saveError": "Could not save this tip. It may appear again next time."
         },
-        "ghostScreen": {"invalidOffset": "Enter whole pixel offsets from -1000 to 1000.", "tagline":"Finetune your ghostly experience","inactive":"Turn on Ghost Script and the local server.","connecting":"Connecting to the local server...","available":"Screen overlay available.","unavailable":"Screen overlay unavailable.","update":"Update the local server and reconnect.","paused":"Screen overlay paused. Too many drawings or server busy."},
+        "ghostScreen": {
+            "invalidOffset": "Enter whole pixel offsets from -1000 to 1000.",
+            "tagline": "Finetune your ghostly experience",
+            "inactive": "Turn on Ghost Script and the local server.",
+            "connecting": "Connecting to the local server...",
+            "available": "Screen overlay available.",
+            "unavailable": "Screen overlay unavailable.",
+            "update": "Update the local server and reconnect.",
+            "paused": "Screen overlay paused. Too many drawings or server busy."
+        },
         "pena": {
             "chattiness": "Automatic comments",
             "chattinessHint": "How often Pena speaks after moves",
@@ -348,9 +737,8 @@
             "connectingLocalServer": "Connecting to the local server...",
             "downloadPena": "Download Pena",
             "effortNone": "None",
-            "coach": "A chess coach that explains the position",
-
-            "settingsSubtitle": "Personal Educator & Neural Advisor",
+            "coach": "Your chess coach",
+            "settingsSubtitle": "Pretty Educated Neural Advisor",
             "closeSettings": "Close Pena settings",
             "model": "Model",
             "savedModel": "Saved model",
@@ -377,8 +765,6 @@
             "brief": "Brief",
             "fullAdvice": "Full advice",
             "explanationHint": "Dynamic gives more detail, Brief keeps it short",
-            "hideMoves": "Don't give away moves",
-            "hideMovesHint": "Shares ideas instead of moves unless you ask",
             "onlyAsked": "Only talk when asked",
             "onlyAskedHint": "Pena stays quiet until you type or speak to it",
             "liveTeaching": "Live board teaching",
@@ -517,7 +903,89 @@
             "previousMove": "Previous move",
             "nextMove": "Next move",
             "closePreview": "Close preview",
-            "chatUnavailable": "This Pena package has no chat adapter yet. Download the latest package to chat with Pena."
+            "chatUnavailable": "This Pena package has no chat adapter yet. Download the latest package to chat with Pena.",
+            "minimalMode": "Minimal version running",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "conceptDemoBadge": "Concept Example (Live Game Untouched)",
+            "conceptDemoExit": "Back to Game",
+            "conceptDemoSlide": "Slide {current}/{total}",
+            "conceptDemoStep": "{title}, Slide {current}/{total}",
+            "conceptDemoPrev": "Previous slide",
+            "conceptDemoNext": "Next slide",
+            "conceptDemoSlidesLabel": "{title} slides",
+            "penaMode": "Pena mode",
+            "penaModeAuto": "Auto (Qwen3 4B / Minimal fallback)",
+            "penaModeDesktop": "Full Coach (Local Server, Qwen3 4B)",
+            "penaModeLite": "Browser WebGPU (Qwen3 4B)",
+            "penaModeInstant": "Minimal (Instant, zero download)",
+            "penaModeHint": "Auto connects to your local server or falls back to Minimal mode",
+            "penaModeHintMobile": "Runs automatically in Browser WebGPU or Minimal mode",
+            "quickPromptsLabel": "Quick coaching questions",
+            "quickGroupMoves": "Moves & Tactics",
+            "quickGroupStrategy": "Strategy & Position",
+            "quickGroupGame": "Evaluation & Review",
+            "quickBestMove": "Best move",
+            "quickHint": "Hint",
+            "quickWhy": "Why?",
+            "quickThreats": "Threats",
+            "quickMyLastMove": "My last move",
+            "quickTheirLastMove": "Their last move",
+            "quickMainPlan": "Main plan",
+            "quickTargets": "Targets",
+            "quickWorstPiece": "Worst piece",
+            "quickPawnBreak": "Pawn break",
+            "quickTrades": "Trades",
+            "quickKingSafety": "King safety",
+            "quickWhoBetter": "Who is better?",
+            "quickEndgame": "Endgame plan",
+            "quickExplainSimply": "Explain simply",
+            "quickGameRecap": "Game recap",
+            "quickMore": "More",
+            "visualDuration": "Visual duration (seconds)",
+            "visualDurationHint": "How long board marks remain before disappearing",
+            "zonosVoice": "ZONOS3 neural voice",
+            "zonosHint": "Downloads voice models when needed.",
+            "chooseZonosVoice": "ZONOS voice",
+            "browserVoiceAuto": "Automatic English voice",
+            "clearChat": "New chat",
+            "quickDeeperClue": "Deeper clue",
+            "quickShowMove": "Show move",
+            "quickShowLine": "Show line",
+            "quickSecondOption": "2nd option",
+            "quickWhatIf": "What if...",
+            "quickConceptDemos": "Concept lessons",
+            "whatIfTitle": "Test any legal move",
+            "whatIfClose": "Close",
+            "whatIfEmpty": "No legal moves for this piece filter.",
+            "filterAll": "All",
+            "filterPawn": "Pawn",
+            "conceptPickerTitle": "Interactive Concept Mini-Boards",
+            "zonosFallback": "ZONOS3 cannot use the GPU. Using browser speech instead.",
+            "browserVoiceUnavailable": "The selected browser voice is unavailable. Choose another voice.",
+            "savedVoiceUnavailable": "Saved voice unavailable",
+            "customZonosHint": "Use a permitted clip up to 60 seconds / 12 MiB (43 MiB download on first use)",
+            "importZonosVoice": "Import voice clip",
+            "removeZonosVoice": "Remove selected clip",
+            "zonosPreparing": "Preparing ZONOS3",
+            "zonosLoading": "Loading ZONOS3: {loaded} / {total} MiB",
+            "zonosCancelled": "Voice loading cancelled. It will try again when Pena speaks.",
+            "zonosError": "ZONOS3 could not load: {error}",
+            "contextFull": "That was a bit too much to read at once. Try asking again, or start a new chat.",
+            "voiceCommandsLabel": "Always-listening voice commands",
+            "voiceCommandsTitle": "Voice commands (say button names)",
+            "voiceCommandsUnsupported": "Voice commands are not supported in this browser.",
+            "voiceLoadingLocal": "Loading local voice model...",
+            "voiceLoadingLocalProgress": "Loading local voice model... {percent}%",
+            "voiceMicBlocked": "Microphone permission was blocked.",
+            "voiceMicMissing": "No microphone found for voice commands.",
+            "voiceNetworkError": "Browser speech service could not connect (check your connection).",
+            "voiceLocalError": "Could not start local voice model.",
+            "filterMovesLabel": "Filter moves by piece"
         },
         "weightsRuntime": "Runtime",
         "weightsTrain": "Train with DoppelMaia",
@@ -550,8 +1018,40 @@
         "suggestionMixPercentage": "Choose a number from 0 to 100",
         "variantSpeech": {
             "shoot": "then shoot an arrow to {square}",
-            "names": { "pawn": "Pawn", "lance": "Lance", "silver": "Silver general", "gold": "Gold general", "cannon": "Cannon", "horse": "Horse", "elephant": "Elephant", "advisor": "Advisor", "general": "General", "chariot": "Chariot", "soldier": "Soldier", "dragonHorse": "Dragon horse", "dragonKing": "Dragon king", "archbishop": "Archbishop", "chancellor": "Chancellor", "amazon": "Amazon", "hawk": "Hawk", "ferz": "Ferz", "wazir": "Wazir", "centaur": "Centaur", "commoner": "Commoner", "banner": "Banner", "drunkElephant": "Drunk elephant", "crownPrince": "Crown prince", "dragon": "Dragon", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
-            "drop": "Drop {piece} on {square}", "promoted": "Promoted {piece}", "promotionOnly": "promotes", "unknownPiece": "Piece {symbol}"
+            "names": {
+                "pawn": "Pawn",
+                "lance": "Lance",
+                "silver": "Silver general",
+                "gold": "Gold general",
+                "cannon": "Cannon",
+                "horse": "Horse",
+                "elephant": "Elephant",
+                "advisor": "Advisor",
+                "general": "General",
+                "chariot": "Chariot",
+                "soldier": "Soldier",
+                "dragonHorse": "Dragon horse",
+                "dragonKing": "Dragon king",
+                "archbishop": "Archbishop",
+                "chancellor": "Chancellor",
+                "amazon": "Amazon",
+                "hawk": "Hawk",
+                "ferz": "Ferz",
+                "wazir": "Wazir",
+                "centaur": "Centaur",
+                "commoner": "Commoner",
+                "banner": "Banner",
+                "drunkElephant": "Drunk elephant",
+                "crownPrince": "Crown prince",
+                "dragon": "Dragon",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Ai wok"
+            },
+            "drop": "Drop {piece} on {square}",
+            "promoted": "Promoted {piece}",
+            "promotionOnly": "promotes",
+            "unknownPiece": "Piece {symbol}"
         },
         "personality": {
             "legacyNotice": "Legacy preferences converted approximately. Legacy formulas, clock, color and opening overrides are not reproduced.",
@@ -567,53 +1067,181 @@
             "colors": "Colors",
             "colorsHint": "Theme and board",
             "closeColors": "Close color settings",
-            "customImage": "Custom Background Image", "blur": "Image Blur", "dim": "Image Dimming",
+            "customImage": "Custom Background Image",
+            "blur": "Image Blur",
+            "dim": "Image Dimming",
             "imageHint": "PNG, JPEG, WebP, GIF or AVIF, up to 10 MB. Saved only in this browser, not in settings exports.",
-            "noImage": "No image selected", "chooseImage": "Choose a background image", "removeImage": "Remove image",
-            "noBook": "No book loaded", "chooseBook": "Choose an opening book", "removeBook": "Remove opening book",
-            "loadingImage": "Loading saved image…", "imageUnavailable": "Saved image unavailable. Choose an image to try again.",
-            "invalidImage": "This image could not be read.", "imageType": "Choose a PNG, JPEG, WebP, GIF or AVIF image.", "imageSize": "The image must be 10 MB or smaller.",
-            "imageSaveFailed": "Could not save the background image. Storage may be unavailable or full.", "imageRemoveFailed": "Could not remove the saved background image.",
-            "bookRemoveFailed": "Could not remove the opening book.", "blurValue": "{value} pixels", "dimValue": "{value} percent",
+            "noImage": "No image selected",
+            "chooseImage": "Choose a background image",
+            "removeImage": "Remove image",
+            "noBook": "No book loaded",
+            "chooseBook": "Choose an opening book",
+            "removeBook": "Remove opening book",
+            "loadingImage": "Loading saved image…",
+            "imageUnavailable": "Saved image unavailable. Choose an image to try again.",
+            "invalidImage": "This image could not be read.",
+            "imageType": "Choose a PNG, JPEG, WebP, GIF or AVIF image.",
+            "imageSize": "The image must be 10 MB or smaller.",
+            "imageSaveFailed": "Could not save the background image. Storage may be unavailable or full.",
+            "imageRemoveFailed": "Could not remove the saved background image.",
+            "bookRemoveFailed": "Could not remove the opening book.",
+            "blurValue": "{value} pixels",
+            "dimValue": "{value} percent",
             "textures": {
-                "eclipse": "Eclipse", "pulsar": "Pulsar", "supernova": "Supernova",
+                "eclipse": "Eclipse",
+                "pulsar": "Pulsar",
+                "supernova": "Supernova",
                 "black-hole": "Black Hole",
-                "none": "None", "chess": "Chess", "paper": "Paper", "tartan": "Tartan", "boxes": "Boxes", "dotted": "Dotted", "striped": "Striped", "circles": "Circles",
-                "isometric": "Isometric", "abstract": "Abstract", "watercolor": "Watercolor", "pastel-watercolor": "Pastel Watercolor", "frosted-glass": "Frosted Glass", "liquid-glass": "Liquid Glass", "theme-glass": "Theme Glass",
-                "rainbow": "Rainbow", "linen": "Linen", "woven": "Woven", "chevron": "Chevron", "diamonds": "Diamonds", "blueprint": "Blueprint", "waves": "Waves", "aurora": "Aurora", "topographic": "Topographic", "starfield": "Starfield",
-                "nebula": "Nebula", "deep-space": "Deep Space", "hologram": "Hologram", "orbital": "Orbital", "synthwave": "Synthwave", "cyberpunk": "Cyberpunk", "custom-image": "Custom Image"
+                "none": "None",
+                "chess": "Chess",
+                "paper": "Paper",
+                "tartan": "Tartan",
+                "boxes": "Boxes",
+                "dotted": "Dotted",
+                "striped": "Striped",
+                "circles": "Circles",
+                "isometric": "Isometric",
+                "abstract": "Abstract",
+                "watercolor": "Watercolor",
+                "pastel-watercolor": "Pastel Watercolor",
+                "frosted-glass": "Frosted Glass",
+                "liquid-glass": "Liquid Glass",
+                "theme-glass": "Theme Glass",
+                "rainbow": "Rainbow",
+                "linen": "Linen",
+                "woven": "Woven",
+                "chevron": "Chevron",
+                "diamonds": "Diamonds",
+                "blueprint": "Blueprint",
+                "waves": "Waves",
+                "aurora": "Aurora",
+                "topographic": "Topographic",
+                "starfield": "Starfield",
+                "nebula": "Nebula",
+                "deep-space": "Deep Space",
+                "hologram": "Hologram",
+                "orbital": "Orbital",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Cyberpunk",
+                "custom-image": "Custom Image"
             }
         },
         "settingsNavbarGlobalSubtitle": "Settings affect every instance",
         "settingsNavbarInstanceSubtitle": "Settings only affect instance \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3 ratings are approximate. Use Stockfish for reliable reviews.",
-            "winningMessages": ["That was too easy", "Dude, lose sometimes", "I'm amazed, truly.", "Are you Magnus?", "Dude, chill.", "All due to m-, you.", "Drink some water", "WOOOOOOO!!!!!"],
-            "losingMessages": ["Are we cooked?", "Uhh...", "You can do better.", "Next match, cmon.", "Whaaaaaaaaa??", "You were playing well", "It's fine", "Even Magnus makes mistakes"],
+            "winningMessages": [
+                "That was too easy",
+                "Dude, lose sometimes",
+                "I'm amazed, truly.",
+                "Are you Magnus?",
+                "Dude, chill.",
+                "All due to m-, you.",
+                "Drink some water",
+                "WOOOOOOO!!!!!"
+            ],
+            "losingMessages": [
+                "Are we cooked?",
+                "Uhh...",
+                "You can do better.",
+                "Next match, cmon.",
+                "Whaaaaaaaaa??",
+                "You were playing well",
+                "It's fine",
+                "Even Magnus makes mistakes"
+            ],
             "drawMessage": "All even, good game",
-            "bookSummary": "was book", "bookSpeech": "Book",
-            "labels": ["Neutral", "Inaccuracy", "Mistake", "Blunder", "Catastrophic", "Good Move", "Excellent", "Best Move", "Weak Move"],
-            "summaryLabels": ["was neutral", "was an inaccuracy", "was a mistake", "was a blunder", "was catastrophic", "was good", "was excellent", "was best", "was weak"],
+            "bookSummary": "was book",
+            "bookSpeech": "Book",
+            "labels": [
+                "Neutral",
+                "Inaccuracy",
+                "Mistake",
+                "Blunder",
+                "Catastrophic",
+                "Good Move",
+                "Excellent",
+                "Best Move",
+                "Weak Move"
+            ],
+            "summaryLabels": [
+                "was neutral",
+                "was an inaccuracy",
+                "was a mistake",
+                "was a blunder",
+                "was catastrophic",
+                "was good",
+                "was excellent",
+                "was best",
+                "was weak"
+            ],
             "forcedSummary": "was forced",
             "beatsEngine": "was better than the engine",
             "learningWaiting": "Play a move to see feedback",
             "learningUnavailable": "{move}: waiting for evaluations",
             "recorded": "Recorded evaluations may have different search depths.",
-            "yours": "Yours", "opponent": "Opponent", "played": "Played", "eloEstimate": "Estimated Elo", "accuracy": "Accuracy",
-            "speechLabels": ["Neutral", "Inaccuracy", "Mistake", "Blunder", "Catastrophic", "Good", "Excellent", "Best", "Weak"], "forcedSpeech": "Forced",
-            "forced": "Forced Move", "provisional": "provisional", "eval": "Eval", "best": "Best", "loss": "Eval loss",
-            "depth": "Depth", "engine": "Engine", "bestLine": "Best line", "playedLine": "Played line", "critical": "Critical move.",
-            "waiting": "Waiting for a recorded move.", "mismatch": "Move history mismatch or unsupported variant.",
-            "analyzing": "Analyzing {move}…", "unavailable": "Evaluation unavailable."
+            "yours": "Yours",
+            "opponent": "Opponent",
+            "played": "Played",
+            "eloEstimate": "Estimated Elo",
+            "accuracy": "Accuracy",
+            "speechLabels": [
+                "Neutral",
+                "Inaccuracy",
+                "Mistake",
+                "Blunder",
+                "Catastrophic",
+                "Good",
+                "Excellent",
+                "Best",
+                "Weak"
+            ],
+            "forcedSpeech": "Forced",
+            "forced": "Forced Move",
+            "provisional": "provisional",
+            "eval": "Eval",
+            "best": "Best",
+            "loss": "Eval loss",
+            "depth": "Depth",
+            "engine": "Engine",
+            "bestLine": "Best line",
+            "playedLine": "Played line",
+            "critical": "Critical move.",
+            "waiting": "Waiting for a recorded move.",
+            "mismatch": "Move history mismatch or unsupported variant.",
+            "analyzing": "Analyzing {move}…",
+            "unavailable": "Evaluation unavailable."
         },
         "moveSpeech": {
-            "hintPiece": "Move the piece on {square}", "hintDestination": "Move to {square}", "hintsFiltered": "Suggestions filtered",
+            "hintPiece": "Move the piece on {square}",
+            "hintDestination": "Move to {square}",
+            "hintsFiltered": "Suggestions filtered",
             "opponent": "Opponent: {move}",
-            "advantage": ["You are losing badly", "You are losing", "You are slightly behind", "The position is equal", "You are slightly ahead", "You are winning", "You are winning decisively"],
-            "lang": "en-US", "pieces": { "K": "King", "Q": "Queen", "R": "Rook", "B": "Bishop", "N": "Knight" },
-            "move": "{piece} to {square}", "capture": "{piece} takes {square}", "origin": "{piece} from {square}",
-            "promotion": "promotes to {piece}", "castleKingside": "Castle kingside", "castleQueenside": "Castle queenside",
-            "check": "check", "checkmate": "checkmate"
+            "advantage": [
+                "You are losing badly",
+                "You are losing",
+                "You are slightly behind",
+                "The position is equal",
+                "You are slightly ahead",
+                "You are winning",
+                "You are winning decisively"
+            ],
+            "lang": "en-US",
+            "pieces": {
+                "K": "King",
+                "Q": "Queen",
+                "R": "Rook",
+                "B": "Bishop",
+                "N": "Knight"
+            },
+            "move": "{piece} to {square}",
+            "capture": "{piece} takes {square}",
+            "origin": "{piece} from {square}",
+            "promotion": "promotes to {piece}",
+            "castleKingside": "Castle kingside",
+            "castleQueenside": "Castle queenside",
+            "check": "check",
+            "checkmate": "checkmate"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Opponent Move Time (ms)",
@@ -697,18 +1325,37 @@
             "copiedLog": "Copied",
             "copiedEntries": "Copied {count} entries",
             "copyFailed": "Copy failed: {error}",
-            "profile": "Profile", "engine": "Engine", "site": "Site", "externalEngine": "External engine",
-            "title": "Activity Log", "subtitle": "Engine messages, dynamic changes, warnings and errors",
-            "show": "Show", "search": "Search", "searchPlaceholder": "Search log entries...",
+            "profile": "Profile",
+            "engine": "Engine",
+            "site": "Site",
+            "externalEngine": "External engine",
+            "title": "Activity Log",
+            "subtitle": "Engine messages, dynamic changes, warnings and errors",
+            "show": "Show",
+            "search": "Search",
+            "searchPlaceholder": "Search log entries...",
             "discordMessagePlaceholder": "Write your Discord message here...",
-            "clear": "Clear log", "filter": "Filter activity by type", "all": "All activity",
-            "close": "Close activity log", "instance": "Instance", "empty": "No log entries yet.",
-            "enableLogging": "Activity logging is OFF - click to enable", "disableLogging": "Activity logging is on - click to disable",
+            "clear": "Clear log",
+            "filter": "Filter activity by type",
+            "all": "All activity",
+            "close": "Close activity log",
+            "instance": "Instance",
+            "empty": "No log entries yet.",
+            "enableLogging": "Activity logging is OFF - click to enable",
+            "disableLogging": "Activity logging is on - click to disable",
             "status": "{shown} shown · {total} total",
             "types": {
-                "engine-input": "Engine input", "engine-output": "Engine output", "dynamic-change": "Dynamic changes",
-                "setting-change": "Setting changes", "engine": "Engine lifecycle", "instance": "Instance lifecycle",
-                "game": "Game events", "site": "Site messages", "warning": "Warnings", "error": "Errors", "app": "App events"
+                "engine-input": "Engine input",
+                "engine-output": "Engine output",
+                "dynamic-change": "Dynamic changes",
+                "setting-change": "Setting changes",
+                "engine": "Engine lifecycle",
+                "instance": "Instance lifecycle",
+                "game": "Game events",
+                "site": "Site messages",
+                "warning": "Warnings",
+                "error": "Errors",
+                "app": "App events"
             }
         },
         "profileRemovalWarning": "Are you sure you want to remove this profile?\n\nThis action cannot be reversed.",
@@ -765,5 +1412,7 @@
         "desInputSubtitle": "Dynamically added setting",
         "engineTextFileHint": "Paste contents, not a path. Leave empty for defaults. Changes restart the engine."
     },
-    "contributors": ["Haka"]
+    "contributors": [
+        "Haka"
+    ]
 }

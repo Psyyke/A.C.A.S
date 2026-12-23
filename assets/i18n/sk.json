@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Filtrovať zobrazené figúry",
         "[data-translation-hint-own-pieces]": "Vlastné figúry",
         "[data-translation-hint-enemy-pieces]": "Súperove figúry",
-        "[data-translation-hint-full]": "Celý ťah", "[data-translation-hint-piece]": "Iba figúra", "[data-translation-hint-destination]": "Iba cieľové pole",
+        "[data-translation-hint-full]": "Celý ťah",
+        "[data-translation-hint-piece]": "Iba figúra",
+        "[data-translation-hint-destination]": "Iba cieľové pole",
         "[data-translation-warning-moves]": "Varovné ťahy",
         "[data-translation-warning-moves-hint]": "Vyberte, ktoré zlé ťahy sa označujú",
         "[data-translation-hint-filter]": "Filtrovať návrhy podľa ťahajúcej figúry",
@@ -64,7 +66,8 @@
         "#tos-title": "Vitajte, priateľu!",
         ".tos-description": "Teší nás, že si tu! Používateľský skript je nainštalovaný a A.C.A.S je pripravený.\n\nPokojne sa rozhliadni a vyskúšaj všetky funkcie. Či už hľadáš pomoc so šachom, alebo len trochu zábavy, poďme na to!",
         "#tos-continue-button": "Spustiť A.C.A.S",
-        "#tos-agreement-label": "Súhlasím s [[terms|Podmienkami používania]] a [[privacy|Zásadami ochrany osobných údajov]].", ".tos-link": "Prečítal som si a súhlasím s Podmienkami služby.",
+        "#tos-agreement-label": "Súhlasím s [[terms|Podmienkami používania]] a [[privacy|Zásadami ochrany osobných údajov]].",
+        ".tos-link": "Prečítal som si a súhlasím s Podmienkami služby.",
         ".tos-footer-small": "Používaním A.C.A.S potvrdzujete, že ste si prečítali, porozumeli a súhlasíte s dodržiavaním TOS.",
         "#thanks-for-using-footer-text": "Ďakujeme, že používate A.C.A.S, ručne vyrobený projekt jedného vývojára.",
         ".no-updates-disclaimer-text": "Nežiadajte o aktualizácie pre toto",
@@ -125,6 +128,7 @@
         "*[data-translation-external-engine-2]": "Nainštalujte server A.C.A.S",
         "*[data-translation-external-engine-3]": "aby ste mohli používať externe motory",
         "*[data-translation-stat-ec]": "Výpočty motora",
+        "*[data-translation-stat-up]": "Unikátne pozície",
         "*[data-translation-stat-ci]": "Vytvorené inštancie",
         "*[data-translation-stat-am]": "Aktívne minúty",
         ".stable-engine-tag": "Stabilné",
@@ -157,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Vyberte, čo tento profil zúži"
     },
     "configTranslations": {
-        "showFutureMoves": ["Budúce ťahy","Ťahy, ktoré motor očakáva"],
-        "futureMoveCount": ["Počet budúcich ťahov"],
-        "futureMovesOnHover": ["Len pri prejdení myšou","Zobraziť pri prejdení myšou na figúrku"],
-        "concealAssistanceActive": ["Skryť pomoc", "Skryje nápovedu a pozastaví reč bez zastavenia analýzy"],
-        "mediaKeepAlive": ["Zvuk na pozadí", "Pokúsi sa udržať aplikáciu aktívnu pri zatvorenom plávajúcom paneli"],
-        "ghostScreenCapture": ["Čítať obrazovku pomocou servera", "Umožniť miestnemu serveru nájsť a prečítať šachovnicu bez zdieľania obrazovky v prehliadači"],
-        "advancedSearchMode": ["Režim vyhľadávania","Vyberte limit vyhľadávania"],
-        "advancedSearchMovetime": ["Čas enginu na ťah (ms)","Čas na každý ťah"],
-        "pipSharedBoard": ["Zdieľať šachovnicu", "Zdieľajte jednu šachovnicu s ďalšími profilmi"],
-        "pipEval": ["Zobraziť hodnotenie", "Zobraziť ukazovateľ a hodnotu hodnotenia vo všetkých režimoch plávajúceho panela"],
-        "feedbackMoveCounts": ["Počty ťahov v plávajúcom paneli", "Zobraziť počty hodnotení ťahov mimo režimu učenia"],
-        "learningPvAnimation": ["Animovať najlepšie pokračovanie", "Animovať najlepšie pokračovanie v plávajúcom paneli"],
-        "learningPvAnimationStopOnEnemyMove": ["Zastaviť po ťahu súpera", "Zastaviť animáciu, keď súper zahrá"],
-        "learningMode": ["Režim učenia", "Zhodnoťte svoj posledný ťah pomocou enginu tohto profilu"],
-        "feedbackInPip": ["Spätná väzba v plávajúcom paneli", "Zobrazovať stručnú spätnú väzbu v plávajúcom paneli"],
-        "feedbackEloEstimate": ["Odhad Elo a presnosť", "Zobraziť približné hodnotenie a presnosť"],
-        "feedbackEmojis": ["Emodži hodnotenia", "Zobrazovať emodži hodnotenia vedľa vašich ťahov"],
-        "renderSquareAsDots": ["Použiť bodky v strede", "Zobraziť farby polí ako malé bodky v strede namiesto zvýraznenia celého poľa"],
-        "hintDetail": ["Podrobnosť ťahu", "Vyberte, čo odhaliť"],
-        "suggestEnemyPawn": ["Pešiak"], "suggestEnemyKnight": ["Jazdec"], "suggestEnemyBishop": ["Strelec"], "suggestEnemyRook": ["Veža"], "suggestEnemyQueen": ["Dáma"], "suggestEnemyKing": ["Kráľ"], "suggestEnemyOtherPieces": ["Ostatné figúry"],
-        "suggestPawn": ["Pešiak"], "suggestKnight": ["Jazdec"], "suggestBishop": ["Strelec"], "suggestRook": ["Veža"], "suggestQueen": ["Dáma"], "suggestKing": ["Kráľ"], "suggestOtherPieces": ["Ostatné figúry"],
-        "pipSan": ["Notácia SAN", "Používať SAN v plávajúcom paneli a reči"],
-        "ttsAnnounceEnemyMoves": ["Oznamovať ťahy súpera", "Vypočujte si posledný ťah súpera"],
-        "ttsAnnounceEvaluation": ["Oznamovať zmeny výhody", "Vypočujte si, kedy získavate alebo strácate výhodu"],
-        "ttsTranslateAudio": ["Preložiť zvuk", "Počúvať ťahy vo vybranom jazyku"],
-        "engineEnabled": ["Povolené", "Je motor povolený?"],
-        "chessEngine": ["Šachový motor", "Prečítajte si viac tu"],
-        "chessVariant": ["Šachová varianta", "Prečítajte si viac tu"],
-        "useChess960": ["Náhodný šach (Chess960)", "Nechajte motor používať variantu šachu Chess960"],
-        "engineElo": ["ELO motora", "Vyššie číslo, silnejší motor"],
-        "webhookEnabled": ["Povolené", "Povoliť tomuto profilu odosielať webhook správy"],
-        "webhookUrl": ["Discord Webhook URL", "Udržujte túto URL v súkromí"],
-        "webhookMessageTemplate": ["Šablóna správy", "Použite {variables} na vloženie šachových údajov"],
-        "webhookIncludeBoard": ["Zahrnúť fotografiu dosky", "Priložiť fotografiu aktuálnej šachovnice"],
-        "webhookIncludeRawUci": ["Hrubé UCI motora", "Odoslať hrubé riadky UCI motora"],
-        "moveSuggestionAmount": ["Návrhy ťahov", "Počet šípok, ktoré sa zobrazia"],
-        "maxMovetime": ["Maximálny čas ťahu (ms)", "1000ms = 1 sekunda"],
-        "arrowOpacity": ["Priehľadnosť šípky ťahov (1 - 100%)", "Zmeňte priehľadnosť šípok ťahov"],
-        "autoMove": ["Automatický ťah", "Pre Chess.com. Používajte iba proti botom"],
-        "autoMoveAfterUser": ["Po používateľovi", "Spustite automatický ťah po ťahu používateľa"],
-        "autoMoveLegit": ["Ľudský štýl hry", "Snaží sa, aby automatické ťahy pripomínali hru človeka"],
-        "autoMoveRandom": ["Náhodný režim", "Hrajte iné ťahy okrem najlepšieho"],
-        "displayMovesOnExternalSite": ["Ťahy na externých stránkach", "Zobrazte šípky ťahov na stránke šachovej dosky (napr. na chess.com)"],
-        "engineNodes": ["Vyhľadávacie uzly", "Viac uzlov znamená viac premýšľania zo strany motora o ťahu"],
-        "lc0Weight": ["Hmotnosti Lc0", "Prečítajte si viac tu"],
-        "legitModeType": ["Štýl hry", "Vyber, aký typ hráča majú automatické ťahy napodobňovať"],
-        "openingBookName": ["Kniha otvorení", "Načítať knihu otvorení Polyglot (.bin) alebo (.epd)"],
-        "bookMoveOpacity": ["Priehľadnosť ťahov knihy (1 - 100%)", "Zmeňte priehľadnosť šípok knihy otvorení"],
-        "bookMoveColorHex": ["Farba ťahu knihy", "Farba šípok knihy otvorení"],
-        "alwaysMyTurn": ["Vždy je môj ťah", "Vynútiť, aby bol ťah vždy váš"],
-        "moveDisplayDelay": ["Zdržanie zobrazenia ťahu (ms)", "Zobrazte šípky ťahov po tomto čase"],
-        "onlyCalculateOwnTurn": ["Iba vlastný ťah", "Získajte návrhy ťahov iba vo vlastnom ťahu"],
-        "onlyShowTopMoves": ["Zobrazte iba najlepšie ťahy", "Zobrazte iba najlepší ťah, ktorý motor našiel"],
-        "moveAsFilledSquares": ["Použiť farebné štvorce", "Zmeňte šípky ťahov na farebné štvorce"],
-        "opponentArrowColorHex": ["Farba šípky ťahu súpera", "Farba šípky ťahu súpera"],
-        "primaryArrowColorHex": ["Farba primárnej šípky ťahu", "Farba najlepšieho ťahu"],
-        "reverseSide": ["Opačná strana", "Vypočítava najlepšie ťahy súpera"],
-        "mistakeArrowColorHex": ["Farba chýb", "Farba horších ťahov"],
-        "blunderArrowColorHex": ["Farba hrubých chýb", "Farba veľmi zlých ťahov"],
-        "missArrowColorHex": ["Farba premárnených šancí", "Farba ťahov, ktoré minú mat"],
-        "onlyShowWarningMoves": ["Iba varovné ťahy", "Skryť všetky ostatné ťahy"],
-        "markMistakeMoves": ["Chyby", "Označovať chyby"],
-        "markBlunderMoves": ["Hrubé chyby", "Označovať hrubé chyby"],
-        "markMissMoves": ["Premárnené šance", "Označovať minuté maty"],
-        "secondaryArrowColorHex": ["Farba sekundárnej šípky ťahu", "Farba iných šípok ťahov"],
-        "ttsVoiceEnabled": ["Hlas TTS", "Počujte najlepšie ťahy"],
-        "ttsVoiceSpeed": ["Rýchlosť TTS (1 - 100)", "Vyššie číslo, rýchlejšia rýchlosť"],
-        "themeColorHex": ["Farba témy"],
-        "boardColorHex": ["Farba šachovnice"],
-
-        "boardColorHex2": ["Farba šachovnice 2"],
-        "chessFont": ["Šachový font"],
-        "backgroundTextureClass": ["Textúra pozadia"],
-        "enableAdvancedElo": ["Povoliť", "Povoliť pokročilé nastavenia Elo"],
-        "advancedElo": ["Elo (1320 - 3190)", "Motor sa snaží hrať na tejto úrovni"],
-        "advancedEloDepth": ["Hĺbka vyhľadávania (1 - 500)", "Ako hlboko motor vypočítava"],
-        "advancedEloSkill": ["Úroveň zručností (0 - 40)", "Nastavuje úroveň zručností motora"],
-        "advancedEloThreads": ["Vlákna (1 - 32)", "Nastavuje, koľko vlákien použije multithreadovaný motor"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Limit pamäte hashtabuľky"],
-        "advancedEloMaxError": ["Maximálna chyba (0 - 1000)", "(Žiadne motory sa zdajú podporovať toto)"],
-        "advancedEloProbability": ["Pravdepodobnosť (0 - 1000)", "(Žiadne motory sa zdajú podporovať toto)"],
-        "renderOnExternalSite": ["Zobraziť na externom webe", "Zobraziť na šachovnici webovej stránky (napr. šachovnici chess.com)"],
-        "renderSquarePlayer": ["Kontrola vlastných figúr", "Zvýrazniť štvorce, ktoré kontrolujú vaše figúry zelenou"],
-        "renderSquareEnemy": ["Kontrola figúr súpera", "Zvýrazniť štvorce, ktoré kontrolujú figúry súpera červenou"],
-        "renderSquareContested": ["Súperené štvorce", "Zvýrazniť súperené štvorce oranžovou"],
-        "renderSquareSafe": ["Nekontrolované polia", "Azúrovou zvýrazniť polia, ktoré nekontrolujú figúry ani jednej strany"],
-        "renderPiecePlayerCapture": ["Hrozba zachytenia vlastných figúr", "Zobraziť 💧 na figúrach, ktoré sú v nebezpečenstve zachytenia"],
-        "renderPieceEnemyCapture": ["Hrozba zachytenia figúr súpera", "Zobraziť 🩸 na figúrach, na ktoré by ste mali zaútočiť"],
-        "renderPieceLongRange": ["Videnie po uhlopriečkach","Zobraziť dlhodosahové uhlopriečky"],
-        "renderPieceLongRangeStraight": ["Videnie stĺpcov a radov","Zobraziť dlhodosahové stĺpce a rady"],
-        "renderKnightVision": ["Videnie jazdca","Zobraziť polia, ktoré jazdci vidia"],
-        "renderVisionSide": ["Strana videnia","Čie figúry zobraziť"],
-        "enableEveryPieceEvals": ["Zobraziť prínos každej figúry", "Pozri, ako veľmi každá figúra prispieva k pozícii"],
-        "feedbackEngineDepth": ["Hĺbka vyhľadávania", "Ako hlboko bude motor spätnej väzby vyhľadávať"],
-        "enableEnemyFeedback": ["Ohodnotiť Súpera", "Poskytnúť spätnú väzbu aj o súperovi"],
-        "enableMoveRatings": ["Hodnotenia Ťahov", "Zobraziť myšlienky motora o ťahoch"],
-        "feedbackOnExternalSite": ["Spätná Väzba Na Externom Webe", "Zobraziť spätnú väzbu na šachovnici webovej stránky (napr. šachovnici chess.com)"],
-        "pip": ["Plávajúci panel", "Dôležité! Pomáha predchádzať zamŕzaniu A.C.A.S!"],
-        "pipBoard": ["Zobraziť šachovnicu", "Namiesto iba textu zobraziť celú šachovnicu"],
-        "pipQuality": ["Kvalita plávajúceho panela","Nižšie rozlíšenie môže byť rýchlejšie. Predvolené: 50 %."],
-        "movesOnDemand": ["Ťahy na požiadanie", "Vypočíta ťahy pre figúry, ktoré vyberieš"],
-        "onlySuggestPieces": ["Navrhovať iba figúry", "Ukáže, ktorou figúrou ťahať, bez návrhu konkrétneho ťahu"],
-        "isUserscriptGhost": ["Tajný skript","Nezobrazovať kresby A.C.A.S na šachovej stránke"],
-        "ghostScreenOverlay": ["Kresliť na obrazovku","Na kreslenie mimo šachovej stránky použite miestny server"],
-        "ghostScreenOffsetX": ["X: Posun (px)",""],
-        "ghostScreenOffsetY": ["Y: Posun (px)",""],
-        "useExternalChessEngine": ["Povolené", "Je povolený externý šachový engine"],
-        "instanceRestartTriggerCode": ["Tlačítko reštartu", "Reštartuje všetky inštancie, užitočné ak sa zrútia"],
-        "concealAssistanceTriggerCode": ["Kláves na skrytie", "Zobraziť alebo skryť funkcie pomoci, napríklad šípky ťahov"],
-        "engineEnemyElo": ["ELO Nepriateľa", "Pre ľudskejší hrací motor"],
-        "concealAssistanceAutoDelayMs": ["Automatické skrytie (ms)", "Automaticky skry funkcie pomoci po tomto čase"]
+        "showFutureMoves": [
+            "Budúce ťahy",
+            "Ťahy, ktoré motor očakáva"
+        ],
+        "futureMoveCount": [
+            "Počet budúcich ťahov"
+        ],
+        "futureMovesOnHover": [
+            "Len pri prejdení myšou",
+            "Zobraziť pri prejdení myšou na figúrku"
+        ],
+        "concealAssistanceActive": [
+            "Skryť pomoc",
+            "Skryje nápovedu a pozastaví reč bez zastavenia analýzy"
+        ],
+        "mediaKeepAlive": [
+            "Zvuk na pozadí",
+            "Pokúsi sa udržať aplikáciu aktívnu pri zatvorenom plávajúcom paneli"
+        ],
+        "ghostScreenCapture": [
+            "Čítať obrazovku pomocou servera",
+            "Umožniť miestnemu serveru nájsť a prečítať šachovnicu bez zdieľania obrazovky v prehliadači"
+        ],
+        "advancedSearchMode": [
+            "Režim vyhľadávania",
+            "Vyberte limit vyhľadávania"
+        ],
+        "advancedSearchMovetime": [
+            "Čas enginu na ťah (ms)",
+            "Čas na každý ťah"
+        ],
+        "pipSharedBoard": [
+            "Zdieľať šachovnicu",
+            "Zdieľajte jednu šachovnicu s ďalšími profilmi"
+        ],
+        "pipEval": [
+            "Zobraziť hodnotenie",
+            "Zobraziť ukazovateľ a hodnotu hodnotenia vo všetkých režimoch plávajúceho panela"
+        ],
+        "feedbackMoveCounts": [
+            "Počty ťahov v plávajúcom paneli",
+            "Zobraziť počty hodnotení ťahov mimo režimu učenia"
+        ],
+        "learningPvAnimation": [
+            "Animovať najlepšie pokračovanie",
+            "Animovať najlepšie pokračovanie v plávajúcom paneli"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Zastaviť po ťahu súpera",
+            "Zastaviť animáciu, keď súper zahrá"
+        ],
+        "learningMode": [
+            "Režim učenia",
+            "Zhodnoťte svoj posledný ťah pomocou enginu tohto profilu"
+        ],
+        "feedbackInPip": [
+            "Spätná väzba v plávajúcom paneli",
+            "Zobrazovať stručnú spätnú väzbu v plávajúcom paneli"
+        ],
+        "feedbackEloEstimate": [
+            "Odhad Elo a presnosť",
+            "Zobraziť približné hodnotenie a presnosť"
+        ],
+        "feedbackEmojis": [
+            "Emodži hodnotenia",
+            "Zobrazovať emodži hodnotenia vedľa vašich ťahov"
+        ],
+        "renderSquareAsDots": [
+            "Použiť bodky v strede",
+            "Zobraziť farby polí ako malé bodky v strede namiesto zvýraznenia celého poľa"
+        ],
+        "hintDetail": [
+            "Podrobnosť ťahu",
+            "Vyberte, čo odhaliť"
+        ],
+        "suggestEnemyPawn": [
+            "Pešiak"
+        ],
+        "suggestEnemyKnight": [
+            "Jazdec"
+        ],
+        "suggestEnemyBishop": [
+            "Strelec"
+        ],
+        "suggestEnemyRook": [
+            "Veža"
+        ],
+        "suggestEnemyQueen": [
+            "Dáma"
+        ],
+        "suggestEnemyKing": [
+            "Kráľ"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Ostatné figúry"
+        ],
+        "suggestPawn": [
+            "Pešiak"
+        ],
+        "suggestKnight": [
+            "Jazdec"
+        ],
+        "suggestBishop": [
+            "Strelec"
+        ],
+        "suggestRook": [
+            "Veža"
+        ],
+        "suggestQueen": [
+            "Dáma"
+        ],
+        "suggestKing": [
+            "Kráľ"
+        ],
+        "suggestOtherPieces": [
+            "Ostatné figúry"
+        ],
+        "pipSan": [
+            "Notácia SAN",
+            "Používať SAN v plávajúcom paneli a reči"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Oznamovať ťahy súpera",
+            "Vypočujte si posledný ťah súpera"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Oznamovať zmeny výhody",
+            "Vypočujte si, kedy získavate alebo strácate výhodu"
+        ],
+        "ttsTranslateAudio": [
+            "Preložiť zvuk",
+            "Počúvať ťahy vo vybranom jazyku"
+        ],
+        "engineEnabled": [
+            "Povolené",
+            "Je motor povolený?"
+        ],
+        "chessEngine": [
+            "Šachový motor",
+            "Prečítajte si viac tu"
+        ],
+        "chessVariant": [
+            "Šachová varianta",
+            "Prečítajte si viac tu"
+        ],
+        "useChess960": [
+            "Náhodný šach (Chess960)",
+            "Nechajte motor používať variantu šachu Chess960"
+        ],
+        "engineElo": [
+            "ELO motora",
+            "Vyššie číslo, silnejší motor"
+        ],
+        "webhookEnabled": [
+            "Povolené",
+            "Povoliť tomuto profilu odosielať webhook správy"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Udržujte túto URL v súkromí"
+        ],
+        "webhookMessageTemplate": [
+            "Šablóna správy",
+            "Použite {variables} na vloženie šachových údajov"
+        ],
+        "webhookIncludeBoard": [
+            "Zahrnúť fotografiu dosky",
+            "Priložiť fotografiu aktuálnej šachovnice"
+        ],
+        "webhookIncludeRawUci": [
+            "Hrubé UCI motora",
+            "Odoslať hrubé riadky UCI motora"
+        ],
+        "moveSuggestionAmount": [
+            "Návrhy ťahov",
+            "Počet šípok, ktoré sa zobrazia"
+        ],
+        "maxMovetime": [
+            "Maximálny čas ťahu (ms)",
+            "1000ms = 1 sekunda"
+        ],
+        "arrowOpacity": [
+            "Priehľadnosť šípky ťahov (1 - 100%)",
+            "Zmeňte priehľadnosť šípok ťahov"
+        ],
+        "autoMove": [
+            "Automatický ťah",
+            "Pre Chess.com. Používajte iba proti botom"
+        ],
+        "autoMoveAfterUser": [
+            "Po používateľovi",
+            "Spustite automatický ťah po ťahu používateľa"
+        ],
+        "autoMoveLegit": [
+            "Ľudský štýl hry",
+            "Snaží sa, aby automatické ťahy pripomínali hru človeka"
+        ],
+        "autoMoveRandom": [
+            "Náhodný režim",
+            "Hrajte iné ťahy okrem najlepšieho"
+        ],
+        "displayMovesOnExternalSite": [
+            "Ťahy na externých stránkach",
+            "Zobrazte šípky ťahov na stránke šachovej dosky (napr. na chess.com)"
+        ],
+        "engineNodes": [
+            "Vyhľadávacie uzly",
+            "Viac uzlov znamená viac premýšľania zo strany motora o ťahu"
+        ],
+        "lc0Weight": [
+            "Hmotnosti Lc0",
+            "Prečítajte si viac tu"
+        ],
+        "legitModeType": [
+            "Štýl hry",
+            "Vyber, aký typ hráča majú automatické ťahy napodobňovať"
+        ],
+        "openingBookName": [
+            "Kniha otvorení",
+            "Načítať knihu otvorení Polyglot (.bin) alebo (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Priehľadnosť ťahov knihy (1 - 100%)",
+            "Zmeňte priehľadnosť šípok knihy otvorení"
+        ],
+        "bookMoveColorHex": [
+            "Farba ťahu knihy",
+            "Farba šípok knihy otvorení"
+        ],
+        "alwaysMyTurn": [
+            "Vždy je môj ťah",
+            "Vynútiť, aby bol ťah vždy váš"
+        ],
+        "moveDisplayDelay": [
+            "Zdržanie zobrazenia ťahu (ms)",
+            "Zobrazte šípky ťahov po tomto čase"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Iba vlastný ťah",
+            "Získajte návrhy ťahov iba vo vlastnom ťahu"
+        ],
+        "onlyShowTopMoves": [
+            "Zobrazte iba najlepšie ťahy",
+            "Zobrazte iba najlepší ťah, ktorý motor našiel"
+        ],
+        "moveAsFilledSquares": [
+            "Použiť farebné štvorce",
+            "Zmeňte šípky ťahov na farebné štvorce"
+        ],
+        "opponentArrowColorHex": [
+            "Farba šípky ťahu súpera",
+            "Farba šípky ťahu súpera"
+        ],
+        "primaryArrowColorHex": [
+            "Farba primárnej šípky ťahu",
+            "Farba najlepšieho ťahu"
+        ],
+        "reverseSide": [
+            "Opačná strana",
+            "Vypočítava najlepšie ťahy súpera"
+        ],
+        "mistakeArrowColorHex": [
+            "Farba chýb",
+            "Farba horších ťahov"
+        ],
+        "blunderArrowColorHex": [
+            "Farba hrubých chýb",
+            "Farba veľmi zlých ťahov"
+        ],
+        "missArrowColorHex": [
+            "Farba premárnených šancí",
+            "Farba ťahov, ktoré minú mat"
+        ],
+        "onlyShowWarningMoves": [
+            "Iba varovné ťahy",
+            "Skryť všetky ostatné ťahy"
+        ],
+        "markMistakeMoves": [
+            "Chyby",
+            "Označovať chyby"
+        ],
+        "markBlunderMoves": [
+            "Hrubé chyby",
+            "Označovať hrubé chyby"
+        ],
+        "markMissMoves": [
+            "Premárnené šance",
+            "Označovať minuté maty"
+        ],
+        "secondaryArrowColorHex": [
+            "Farba sekundárnej šípky ťahu",
+            "Farba iných šípok ťahov"
+        ],
+        "ttsVoiceEnabled": [
+            "Hlas TTS",
+            "Počujte najlepšie ťahy"
+        ],
+        "ttsVoiceSpeed": [
+            "Rýchlosť TTS (1 - 100)",
+            "Vyššie číslo, rýchlejšia rýchlosť"
+        ],
+        "themeColorHex": [
+            "Farba témy"
+        ],
+        "boardColorHex": [
+            "Farba šachovnice"
+        ],
+        "boardColorHex2": [
+            "Farba šachovnice 2"
+        ],
+        "chessFont": [
+            "Šachový font"
+        ],
+        "backgroundTextureClass": [
+            "Textúra pozadia"
+        ],
+        "enableAdvancedElo": [
+            "Povoliť",
+            "Povoliť pokročilé nastavenia Elo"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Motor sa snaží hrať na tejto úrovni"
+        ],
+        "advancedEloDepth": [
+            "Hĺbka vyhľadávania (1 - 500)",
+            "Ako hlboko motor vypočítava"
+        ],
+        "advancedEloSkill": [
+            "Úroveň zručností (0 - 40)",
+            "Nastavuje úroveň zručností motora"
+        ],
+        "advancedEloThreads": [
+            "Vlákna (1 - 32)",
+            "Nastavuje, koľko vlákien použije multithreadovaný motor"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Limit pamäte hashtabuľky"
+        ],
+        "advancedEloMaxError": [
+            "Maximálna chyba (0 - 1000)",
+            "(Žiadne motory sa zdajú podporovať toto)"
+        ],
+        "advancedEloProbability": [
+            "Pravdepodobnosť (0 - 1000)",
+            "(Žiadne motory sa zdajú podporovať toto)"
+        ],
+        "renderOnExternalSite": [
+            "Zobraziť na externom webe",
+            "Zobraziť na šachovnici webovej stránky (napr. šachovnici chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "Kontrola vlastných figúr",
+            "Zvýrazniť štvorce, ktoré kontrolujú vaše figúry zelenou"
+        ],
+        "renderSquareEnemy": [
+            "Kontrola figúr súpera",
+            "Zvýrazniť štvorce, ktoré kontrolujú figúry súpera červenou"
+        ],
+        "renderSquareContested": [
+            "Súperené štvorce",
+            "Zvýrazniť súperené štvorce oranžovou"
+        ],
+        "renderSquareSafe": [
+            "Nekontrolované polia",
+            "Azúrovou zvýrazniť polia, ktoré nekontrolujú figúry ani jednej strany"
+        ],
+        "renderPiecePlayerCapture": [
+            "Hrozba zachytenia vlastných figúr",
+            "Zobraziť 💧 na figúrach, ktoré sú v nebezpečenstve zachytenia"
+        ],
+        "renderPieceEnemyCapture": [
+            "Hrozba zachytenia figúr súpera",
+            "Zobraziť 🩸 na figúrach, na ktoré by ste mali zaútočiť"
+        ],
+        "renderPieceLongRange": [
+            "Videnie po uhlopriečkach",
+            "Zobraziť dlhodosahové uhlopriečky"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Videnie stĺpcov a radov",
+            "Zobraziť dlhodosahové stĺpce a rady"
+        ],
+        "renderKnightVision": [
+            "Videnie jazdca",
+            "Zobraziť polia, ktoré jazdci vidia"
+        ],
+        "renderVisionSide": [
+            "Strana videnia",
+            "Čie figúry zobraziť"
+        ],
+        "enableEveryPieceEvals": [
+            "Zobraziť prínos každej figúry",
+            "Pozri, ako veľmi každá figúra prispieva k pozícii"
+        ],
+        "feedbackEngineDepth": [
+            "Hĺbka vyhľadávania",
+            "Ako hlboko bude motor spätnej väzby vyhľadávať"
+        ],
+        "enableEnemyFeedback": [
+            "Ohodnotiť Súpera",
+            "Poskytnúť spätnú väzbu aj o súperovi"
+        ],
+        "enableMoveRatings": [
+            "Hodnotenia Ťahov",
+            "Zobraziť myšlienky motora o ťahoch"
+        ],
+        "feedbackOnExternalSite": [
+            "Spätná Väzba Na Externom Webe",
+            "Zobraziť spätnú väzbu na šachovnici webovej stránky (napr. šachovnici chess.com)"
+        ],
+        "pip": [
+            "Plávajúci panel",
+            "Dôležité! Pomáha predchádzať zamŕzaniu A.C.A.S!"
+        ],
+        "pipBoard": [
+            "Zobraziť šachovnicu",
+            "Namiesto iba textu zobraziť celú šachovnicu"
+        ],
+        "pipQuality": [
+            "Kvalita plávajúceho panela",
+            "Nižšie rozlíšenie môže byť rýchlejšie. Predvolené: 50 %."
+        ],
+        "movesOnDemand": [
+            "Ťahy na požiadanie",
+            "Vypočíta ťahy pre figúry, ktoré vyberieš"
+        ],
+        "onlySuggestPieces": [
+            "Navrhovať iba figúry",
+            "Ukáže, ktorou figúrou ťahať, bez návrhu konkrétneho ťahu"
+        ],
+        "isUserscriptGhost": [
+            "Tajný skript",
+            "Nezobrazovať kresby A.C.A.S na šachovej stránke"
+        ],
+        "ghostScreenOverlay": [
+            "Kresliť na obrazovku",
+            "Na kreslenie mimo šachovej stránky použite miestny server"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Posun (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Posun (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Povolené",
+            "Je povolený externý šachový engine"
+        ],
+        "instanceRestartTriggerCode": [
+            "Tlačítko reštartu",
+            "Reštartuje všetky inštancie, užitočné ak sa zrútia"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Kláves na skrytie",
+            "Zobraziť alebo skryť funkcie pomoci, napríklad šípky ťahov"
+        ],
+        "engineEnemyElo": [
+            "ELO Nepriateľa",
+            "Pre ľudskejší hrací motor"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Automatické skrytie (ms)",
+            "Automaticky skry funkcie pomoci po tomto čase"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -309,6 +670,26 @@
             "screenPermission": "V nastaveniach macOS povoľte výpočtovému serveru nahrávanie obrazovky.",
             "noDisplays": "Nie sú dostupné obrazy monitorov. Skontrolujte oprávnenia na nahrávanie obrazovky."
         },
+        "localPlay": {
+            "button": "Hrať",
+            "name": "Hrať proti A.C.A.S",
+            "title": "Zahraj si lokálnu šachovú partiu proti svojej konfigurácii A.C.A.S",
+            "undo": "Späť",
+            "undoTitle": "Vrátiť posledný ťah",
+            "flip": "Otočiť",
+            "flipTitle": "Vymeniť strany",
+            "newGame": "Nová",
+            "newGameTitle": "Začať novú partiu",
+            "close": "Zavrieť",
+            "closeTitle": "Zavrieť partiu",
+            "startFailed": "Lokálnu hru sa nepodarilo spustiť.",
+            "checkmateWin": "Mat! Vyhral si.",
+            "checkmateLoss": "Mat! A.C.A.S vyhráva.",
+            "stalemate": "Remíza (Pat)",
+            "repetition": "Remíza (Opakovanie)",
+            "insufficientMaterial": "Remíza (Nedostatok materiálu)",
+            "draw": "Remíza"
+        },
         "serverUpdate": {
             "title": "Server potrebuje aktualizáciu",
             "message": "Aktualizujte lokálny server A.C.A.S na verziu {version} alebo novšiu a potom ho reštartujte. Staršie verzie nemusia s touto aplikáciou fungovať správne.",
@@ -325,7 +706,16 @@
             "dismiss": "Rozumiem",
             "saveError": "Tento tip sa nepodarilo uložiť. Nabudúce sa môže zobraziť znova."
         },
-        "ghostScreen": {"invalidOffset": "Zadajte celé hodnoty pixelov od -1000 do 1000.", "tagline":"Upravte si režim ducha","inactive":"Zapnite tajný skript a miestny server.","connecting":"Pripájanie k miestnemu serveru...","available":"Prekrytie obrazovky je dostupné.","unavailable":"Prekrytie obrazovky nie je dostupné.","update":"Aktualizujte miestny server a znova sa pripojte.","paused":"Prekrytie pozastavené. Príliš veľa kresieb alebo je server zaneprázdnený."},
+        "ghostScreen": {
+            "invalidOffset": "Zadajte celé hodnoty pixelov od -1000 do 1000.",
+            "tagline": "Upravte si režim ducha",
+            "inactive": "Zapnite tajný skript a miestny server.",
+            "connecting": "Pripájanie k miestnemu serveru...",
+            "available": "Prekrytie obrazovky je dostupné.",
+            "unavailable": "Prekrytie obrazovky nie je dostupné.",
+            "update": "Aktualizujte miestny server a znova sa pripojte.",
+            "paused": "Prekrytie pozastavené. Príliš veľa kresieb alebo je server zaneprázdnený."
+        },
         "pena": {
             "chattiness": "Automatické komentáre",
             "chattinessHint": "Ako často Pena hovorí po ťahoch",
@@ -356,8 +746,8 @@
             "connectingLocalServer": "Pripájanie k miestnemu serveru...",
             "downloadPena": "Stiahnuť Penu",
             "effortNone": "Žiadne",
-            "coach": "Šachový tréner, ktorý vysvetľuje pozíciu",
-            "settingsSubtitle": "Osobný pedagóg a neurónový poradca",
+            "coach": "Tvoj šachový tréner",
+            "settingsSubtitle": "Dosť omylný neurónový poradca",
             "closeSettings": "Zavrieť nastavenia Peny",
             "model": "Model",
             "savedModel": "Uložený model",
@@ -384,8 +774,6 @@
             "brief": "Stručné",
             "fullAdvice": "Úplná rada",
             "explanationHint": "Dynamické poskytuje viac detailov, stručné je krátke",
-            "hideMoves": "Neprezrádzať ťahy",
-            "hideMovesHint": "Pena zdieľa nápady a ťahy prezradí iba na požiadanie",
             "onlyAsked": "Hovoriť len na požiadanie",
             "onlyAskedHint": "Pena mlčí, kým niečo nenapíšete alebo nepoviete",
             "liveTeaching": "Živá výučba na šachovnici",
@@ -584,13 +972,13 @@
             "temperatureHint": "0 je predvídateľné, vyššia hodnota prináša väčšiu rozmanitosť",
             "chessLora": "Šachová LoRA",
             "loraPena": "LoRA Peny",
-            "loraOff": "Vypnutá, bežná Inkling",
+            "loraOff": "Vypnutá, bežná Qwen",
             "loraCustom": "Vlastná LoRA",
-            "loraUnpublished": "Zatiaľ nezverejnená; nateraz beží bežná Inkling",
+            "loraUnpublished": "Zatiaľ nezverejnená; nateraz beží bežná Qwen",
             "loraScale": "Sila LoRA",
             "loraScaleHint": "1 je bežná sila, 0 ju vypne",
             "ownLora": "Vlastná LoRA",
-            "ownLoraHint": "Adaptér LoRA vo formáte GGUF pre Inkling 2 Mini",
+            "ownLoraHint": "Adaptér LoRA vo formáte GGUF pre Qwen3",
             "uploadLora": "Nahrať LoRA",
             "uploadLoraLabel": "Nahrať vlastný adaptér LoRA",
             "removeLora": "Odstrániť uloženú LoRA",
@@ -599,7 +987,71 @@
             "systemPrompt": "Systémový prompt",
             "systemPromptHint": "Kto je Pena a ako komunikuje",
             "resetPrompts": "Obnoviť prompt",
-            "chatUnavailable": "Tento balík Peny zatiaľ nepodporuje chat. Ak chcete chatovať s Penou, stiahnite si najnovší balík."
+            "chatUnavailable": "Tento balík Peny zatiaľ nepodporuje chat. Ak chcete chatovať s Penou, stiahnite si najnovší balík.",
+            "minimalMode": "Beží minimálna verzia",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Režim Pena",
+            "penaModeAuto": "Auto (Qwen3 4B / záložný Minimálny)",
+            "penaModeDesktop": "Plný tréner (Lokálny server, Qwen3 4B)",
+            "penaModeLite": "WebGPU v prehliadači (Qwen3 4B)",
+            "penaModeInstant": "Minimálny (Okamžitý, bez sťahovania)",
+            "penaModeHint": "Auto sa pripojí k lokálnemu serveru alebo prepne do Minimálneho režimu",
+            "penaModeHintMobile": "Beží automaticky v režime WebGPU prehliadača alebo Minimálnom režime",
+            "conceptDemoBadge": "Ukážka konceptu (Aktuálna partia bez zmeny)",
+            "conceptDemoExit": "Späť do partie",
+            "conceptDemoSlide": "Snímka {current}/{total}",
+            "conceptDemoStep": "{title}, snímka {current}/{total}",
+            "conceptDemoPrev": "Predchádzajúca snímka",
+            "conceptDemoNext": "Ďalšia snímka",
+            "conceptDemoSlidesLabel": "Snímky: {title}",
+            "quickPromptsLabel": "Rýchle trénerské otázky",
+            "quickGroupMoves": "Ťahy a taktika",
+            "quickGroupStrategy": "Stratégia a pozícia",
+            "quickGroupGame": "Hodnotenie a prehľad",
+            "quickBestMove": "Najlepší ťah",
+            "quickHint": "Nápoveda",
+            "quickWhy": "Prečo?",
+            "quickThreats": "Hrozby",
+            "quickMyLastMove": "Môj posledný ťah",
+            "quickTheirLastMove": "Posledný ťah súpera",
+            "quickMainPlan": "Hlavný plán",
+            "quickTargets": "Ciele",
+            "quickWorstPiece": "Najhoršia figúra",
+            "quickPawnBreak": "Pešiakový prielom",
+            "quickTrades": "Výmeny",
+            "quickKingSafety": "Bezpečie kráľa",
+            "quickWhoBetter": "Kto stojí lepšie?",
+            "quickEndgame": "Plán koncovky",
+            "quickExplainSimply": "Vysvetliť jednoducho",
+            "quickGameRecap": "Zhrnutie partie",
+            "quickMore": "Viac",
+            "quickDeeperClue": "Presnejšia nápoveda",
+            "quickShowMove": "Ukázať ťah",
+            "quickShowLine": "Ukázať variant",
+            "quickSecondOption": "2. možnosť",
+            "quickWhatIf": "Čo keby...",
+            "quickConceptDemos": "Lekcie pojmov",
+            "whatIfTitle": "Otestovať ľubovoľný legálny ťah",
+            "whatIfClose": "Zavrieť",
+            "whatIfEmpty": "Pre tento filter figúr nie sú žiadne legálne ťahy.",
+            "filterAll": "Všetky",
+            "filterPawn": "Pešiak",
+            "conceptPickerTitle": "Interaktívne mini-šachovnice pojmov",
+            "voiceCommandsLabel": "Nepretržité hlasové príkazy",
+            "voiceCommandsTitle": "Hlasové príkazy (hovorte názvy tlačidiel)",
+            "voiceCommandsUnsupported": "Hlasové príkazy nie sú v tomto prehliadači podporované.",
+            "voiceLoadingLocal": "Načítava sa lokálny hlasový model...",
+            "voiceLoadingLocalProgress": "Načítava sa lokálny hlasový model... {percent}%",
+            "voiceMicBlocked": "Povolenie pre mikrofón bolo zablokované.",
+            "voiceMicMissing": "Pre hlasové príkazy sa nenašiel žiadny mikrofón.",
+            "voiceNetworkError": "Nepodarilo sa pripojiť k hlasovej službe prehliadača (skontrolujte pripojenie).",
+            "voiceLocalError": "Lokálny hlasový model sa nepodarilo spustiť.",
+            "filterMovesLabel": "Filtrovať ťahy podľa figúry"
         },
         "weightsRuntime": "Spôsob spúšťania",
         "weightsTrain": "Trénovať s DoppelMaia",
@@ -632,8 +1084,40 @@
         "suggestionMixPercentage": "Vyberte číslo od 0 do 100",
         "variantSpeech": {
             "shoot": "potom vystreliť šíp na {square}",
-            "names": { "pawn": "Pešiak", "lance": "Kopija", "silver": "Strieborný generál", "gold": "Zlatý generál", "cannon": "Delo", "horse": "Kôň", "elephant": "Slon", "advisor": "Radca", "general": "Generál", "chariot": "Bojový voz", "soldier": "Vojak", "dragonHorse": "Dračí kôň", "dragonKing": "Dračí kráľ", "archbishop": "Arcibiskup", "chancellor": "Kancelár", "amazon": "Amazonka", "hawk": "Jastrab", "ferz": "Ferz", "wazir": "Vezír", "centaur": "Kentaur", "commoner": "Obyčajný kráľ", "banner": "Zástava", "drunkElephant": "Opitý slon", "crownPrince": "Korunný princ", "dragon": "Drak", "met": "Met", "khon": "Khon", "aiwok": "Aj wok" },
-            "drop": "Nasadiť: {piece}, pole {square}", "promoted": "Premenená figúra: {piece}", "promotionOnly": "premena", "unknownPiece": "Figúra {symbol}"
+            "names": {
+                "pawn": "Pešiak",
+                "lance": "Kopija",
+                "silver": "Strieborný generál",
+                "gold": "Zlatý generál",
+                "cannon": "Delo",
+                "horse": "Kôň",
+                "elephant": "Slon",
+                "advisor": "Radca",
+                "general": "Generál",
+                "chariot": "Bojový voz",
+                "soldier": "Vojak",
+                "dragonHorse": "Dračí kôň",
+                "dragonKing": "Dračí kráľ",
+                "archbishop": "Arcibiskup",
+                "chancellor": "Kancelár",
+                "amazon": "Amazonka",
+                "hawk": "Jastrab",
+                "ferz": "Ferz",
+                "wazir": "Vezír",
+                "centaur": "Kentaur",
+                "commoner": "Obyčajný kráľ",
+                "banner": "Zástava",
+                "drunkElephant": "Opitý slon",
+                "crownPrince": "Korunný princ",
+                "dragon": "Drak",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Aj wok"
+            },
+            "drop": "Nasadiť: {piece}, pole {square}",
+            "promoted": "Premenená figúra: {piece}",
+            "promotionOnly": "premena",
+            "unknownPiece": "Figúra {symbol}"
         },
         "personality": {
             "legacyNotice": "Staršie preferencie boli prevedené približne. Staršie vzorce ani prepísania nastavení hodín, farby a otvorenia sa neobnovujú.",
@@ -649,51 +1133,181 @@
             "colors": "Farby",
             "colorsHint": "Motív a šachovnica",
             "closeColors": "Zavrieť nastavenia farieb",
-            "customImage": "Vlastný obrázok pozadia", "blur": "Rozmazanie obrázka", "dim": "Stmavenie obrázka",
+            "customImage": "Vlastný obrázok pozadia",
+            "blur": "Rozmazanie obrázka",
+            "dim": "Stmavenie obrázka",
             "imageHint": "PNG, JPEG, WebP, GIF alebo AVIF, do 10 MB. Uložené iba v tomto prehliadači, nie v exporte nastavení.",
-            "noImage": "Nie je vybraný obrázok", "chooseImage": "Vybrať obrázok pozadia", "removeImage": "Odstrániť obrázok",
-            "noBook": "Kniha nie je načítaná", "chooseBook": "Vybrať knihu otvorení", "removeBook": "Odstrániť knihu otvorení",
-            "loadingImage": "Načítava sa uložený obrázok…", "imageUnavailable": "Uložený obrázok nie je dostupný. Vyberte obrázok znova.",
-            "invalidImage": "Tento obrázok sa nedá prečítať.", "imageType": "Vyberte obrázok PNG, JPEG, WebP, GIF alebo AVIF.", "imageSize": "Obrázok nesmie byť väčší ako 10 MB.",
-            "imageSaveFailed": "Obrázok pozadia sa nepodarilo uložiť. Úložisko je nedostupné alebo plné.", "imageRemoveFailed": "Uložený obrázok pozadia sa nepodarilo odstrániť.",
-            "bookRemoveFailed": "Knihu otvorení sa nepodarilo odstrániť.", "blurValue": "{value} pixelov", "dimValue": "{value} percent",
+            "noImage": "Nie je vybraný obrázok",
+            "chooseImage": "Vybrať obrázok pozadia",
+            "removeImage": "Odstrániť obrázok",
+            "noBook": "Kniha nie je načítaná",
+            "chooseBook": "Vybrať knihu otvorení",
+            "removeBook": "Odstrániť knihu otvorení",
+            "loadingImage": "Načítava sa uložený obrázok…",
+            "imageUnavailable": "Uložený obrázok nie je dostupný. Vyberte obrázok znova.",
+            "invalidImage": "Tento obrázok sa nedá prečítať.",
+            "imageType": "Vyberte obrázok PNG, JPEG, WebP, GIF alebo AVIF.",
+            "imageSize": "Obrázok nesmie byť väčší ako 10 MB.",
+            "imageSaveFailed": "Obrázok pozadia sa nepodarilo uložiť. Úložisko je nedostupné alebo plné.",
+            "imageRemoveFailed": "Uložený obrázok pozadia sa nepodarilo odstrániť.",
+            "bookRemoveFailed": "Knihu otvorení sa nepodarilo odstrániť.",
+            "blurValue": "{value} pixelov",
+            "dimValue": "{value} percent",
             "textures": {
-                "eclipse": "Zatmenie", "pulsar": "Pulzar", "supernova": "Supernova",
+                "eclipse": "Zatmenie",
+                "pulsar": "Pulzar",
+                "supernova": "Supernova",
                 "black-hole": "Čierna diera",
-                "none": "Žiadna", "chess": "Šachovnica", "paper": "Papier", "tartan": "Tartan", "boxes": "Mriežka", "dotted": "Bodky", "striped": "Pruhy", "circles": "Kruhy",
-                "isometric": "Izometria", "abstract": "Abstraktné", "watercolor": "Akvarel", "pastel-watercolor": "Pastelový akvarel", "frosted-glass": "Matné sklo", "liquid-glass": "Tekuté sklo", "theme-glass": "Sklo vo farbe motívu",
-                "rainbow": "Dúha", "linen": "Ľan", "woven": "Tkanina", "chevron": "Cikcak", "diamonds": "Kosoštvorce", "blueprint": "Technický výkres", "waves": "Vlny", "aurora": "Polárna žiara", "topographic": "Vrstevnice", "starfield": "Hviezdne pole",
-                "nebula": "Hmlovina", "deep-space": "Hlboký vesmír", "hologram": "Hologram", "orbital": "Orbity", "synthwave": "Synthwave", "cyberpunk": "Kyberpunk", "custom-image": "Vlastný obrázok"
+                "none": "Žiadna",
+                "chess": "Šachovnica",
+                "paper": "Papier",
+                "tartan": "Tartan",
+                "boxes": "Mriežka",
+                "dotted": "Bodky",
+                "striped": "Pruhy",
+                "circles": "Kruhy",
+                "isometric": "Izometria",
+                "abstract": "Abstraktné",
+                "watercolor": "Akvarel",
+                "pastel-watercolor": "Pastelový akvarel",
+                "frosted-glass": "Matné sklo",
+                "liquid-glass": "Tekuté sklo",
+                "theme-glass": "Sklo vo farbe motívu",
+                "rainbow": "Dúha",
+                "linen": "Ľan",
+                "woven": "Tkanina",
+                "chevron": "Cikcak",
+                "diamonds": "Kosoštvorce",
+                "blueprint": "Technický výkres",
+                "waves": "Vlny",
+                "aurora": "Polárna žiara",
+                "topographic": "Vrstevnice",
+                "starfield": "Hviezdne pole",
+                "nebula": "Hmlovina",
+                "deep-space": "Hlboký vesmír",
+                "hologram": "Hologram",
+                "orbital": "Orbity",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Kyberpunk",
+                "custom-image": "Vlastný obrázok"
             }
         },
         "settingsNavbarGlobalSubtitle": "Nastavenia platia pre všetky inštancie",
         "settingsNavbarInstanceSubtitle": "Nastavenia platia iba pre inštanciu \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Hodnotenia Maia 2/3 sú približné. Na spoľahlivú analýzu použite Stockfish.",
-            "winningMessages": ["To bolo moc easy", "Kámo, občas aj prehraj", "Fakt nemám slov.", "Ty si Magnus?", "Kámo, trochu kľud.", "Všetko vďaka mne… teda tebe.", "Daj si trochu vody", "JOOOOOOO!!!!!"],
-            "losingMessages": ["Sme v háji?", "Ehm...", "Máš na viac.", "Ďalšia hra, poď.", "Čooooooo??", "Veď ti to šlo", "To je v pohode", "Aj Magnus robí chyby"],
+            "winningMessages": [
+                "To bolo moc easy",
+                "Kámo, občas aj prehraj",
+                "Fakt nemám slov.",
+                "Ty si Magnus?",
+                "Kámo, trochu kľud.",
+                "Všetko vďaka mne… teda tebe.",
+                "Daj si trochu vody",
+                "JOOOOOOO!!!!!"
+            ],
+            "losingMessages": [
+                "Sme v háji?",
+                "Ehm...",
+                "Máš na viac.",
+                "Ďalšia hra, poď.",
+                "Čooooooo??",
+                "Veď ti to šlo",
+                "To je v pohode",
+                "Aj Magnus robí chyby"
+            ],
             "drawMessage": "Remíza, pekná partia",
-            "bookSummary": "bol podľa knihy", "bookSpeech": "Podľa knihy",
-            "summaryLabels": ["bol neutrálny", "bol nepresnosťou", "bol chybou", "bol hrubou chybou", "bol katastrofálny", "bol dobrý", "bol výborný", "bol najlepší", "bol slabý"],
-            "speechLabels": ["Neutrálny", "Nepresnosť", "Chyba", "Hrubá chyba", "Katastrofálny", "Dobrý", "Výborný", "Najlepší", "Slabý"], "forcedSpeech": "Vynútený",
-            "forcedSummary": "bol vynútený", "beatsEngine": "bol lepší než engine", "learningWaiting": "Zahrajte ťah a zobrazí sa hodnotenie",
-            "learningUnavailable": "{move}: čakanie na hodnotenia", "recorded": "Zaznamenané hodnotenia môžu mať rôzne hĺbky vyhľadávania.",
-            "eloEstimate": "Odhad Elo", "accuracy": "Presnosť",
-            "yours": "Váš", "opponent": "Súper", "played": "Zahraný",
-            "labels": ["Neutrálny", "Nepresnosť", "Chyba", "Hrubá chyba", "Katastrofálny", "Dobrý ťah", "Výborný", "Najlepší ťah", "Slabý ťah"],
-            "forced": "Vynútený ťah", "provisional": "predbežné", "eval": "Hodnotenie", "best": "Najlepší", "loss": "Strata hodnotenia",
-            "depth": "Hĺbka", "engine": "Motor", "bestLine": "Najlepší variant", "playedLine": "Zahraný variant", "critical": "Kritický ťah.",
-            "waiting": "Čaká sa na zaznamenaný ťah.", "mismatch": "História ťahov nesúhlasí alebo variant nie je podporovaný.",
-            "analyzing": "Analyzujem {move}…", "unavailable": "Hodnotenie nie je dostupné."
+            "bookSummary": "bol podľa knihy",
+            "bookSpeech": "Podľa knihy",
+            "summaryLabels": [
+                "bol neutrálny",
+                "bol nepresnosťou",
+                "bol chybou",
+                "bol hrubou chybou",
+                "bol katastrofálny",
+                "bol dobrý",
+                "bol výborný",
+                "bol najlepší",
+                "bol slabý"
+            ],
+            "speechLabels": [
+                "Neutrálny",
+                "Nepresnosť",
+                "Chyba",
+                "Hrubá chyba",
+                "Katastrofálny",
+                "Dobrý",
+                "Výborný",
+                "Najlepší",
+                "Slabý"
+            ],
+            "forcedSpeech": "Vynútený",
+            "forcedSummary": "bol vynútený",
+            "beatsEngine": "bol lepší než engine",
+            "learningWaiting": "Zahrajte ťah a zobrazí sa hodnotenie",
+            "learningUnavailable": "{move}: čakanie na hodnotenia",
+            "recorded": "Zaznamenané hodnotenia môžu mať rôzne hĺbky vyhľadávania.",
+            "eloEstimate": "Odhad Elo",
+            "accuracy": "Presnosť",
+            "yours": "Váš",
+            "opponent": "Súper",
+            "played": "Zahraný",
+            "labels": [
+                "Neutrálny",
+                "Nepresnosť",
+                "Chyba",
+                "Hrubá chyba",
+                "Katastrofálny",
+                "Dobrý ťah",
+                "Výborný",
+                "Najlepší ťah",
+                "Slabý ťah"
+            ],
+            "forced": "Vynútený ťah",
+            "provisional": "predbežné",
+            "eval": "Hodnotenie",
+            "best": "Najlepší",
+            "loss": "Strata hodnotenia",
+            "depth": "Hĺbka",
+            "engine": "Motor",
+            "bestLine": "Najlepší variant",
+            "playedLine": "Zahraný variant",
+            "critical": "Kritický ťah.",
+            "waiting": "Čaká sa na zaznamenaný ťah.",
+            "mismatch": "História ťahov nesúhlasí alebo variant nie je podporovaný.",
+            "analyzing": "Analyzujem {move}…",
+            "unavailable": "Hodnotenie nie je dostupné."
         },
         "moveSpeech": {
-            "hintPiece": "Ťahajte figúrou na {square}", "hintDestination": "Ťahajte na {square}", "hintsFiltered": "Návrhy odfiltrované",
+            "hintPiece": "Ťahajte figúrou na {square}",
+            "hintDestination": "Ťahajte na {square}",
+            "hintsFiltered": "Návrhy odfiltrované",
             "opponent": "Súper: {move}",
-            "advantage": ["Výrazne prehrávate", "Prehrávate", "Máte miernu nevýhodu", "Pozícia je vyrovnaná", "Máte miernu výhodu", "Vyhrávate", "Výrazne vyhrávate"],
-            "lang": "sk-SK", "pieces": { "K": "Kráľ", "Q": "Dáma", "R": "Veža", "B": "Strelec", "N": "Jazdec" },
-            "move": "{piece} na {square}", "capture": "{piece} berie na {square}", "origin": "{piece} z {square}",
-            "promotion": "premena: {piece}", "castleKingside": "Malá rošáda", "castleQueenside": "Veľká rošáda",
-            "check": "šach", "checkmate": "mat"
+            "advantage": [
+                "Výrazne prehrávate",
+                "Prehrávate",
+                "Máte miernu nevýhodu",
+                "Pozícia je vyrovnaná",
+                "Máte miernu výhodu",
+                "Vyhrávate",
+                "Výrazne vyhrávate"
+            ],
+            "lang": "sk-SK",
+            "pieces": {
+                "K": "Kráľ",
+                "Q": "Dáma",
+                "R": "Veža",
+                "B": "Strelec",
+                "N": "Jazdec"
+            },
+            "move": "{piece} na {square}",
+            "capture": "{piece} berie na {square}",
+            "origin": "{piece} z {square}",
+            "promotion": "premena: {piece}",
+            "castleKingside": "Malá rošáda",
+            "castleQueenside": "Veľká rošáda",
+            "check": "šach",
+            "checkmate": "mat"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Čas ťahu súpera (ms)",
@@ -709,8 +1323,66 @@
             "addValuePointHint": "Pridať bod do vybranej čiary",
             "textStepHint": "Text sa mení v každom bode. Vyberte uloženú možnosť alebo zadajte vlastný text a zvoľte Použiť text; popisy sa neinterpolujú.",
             "invalidEngineText": "Táto voľba enginu nesmie obsahovať ostré zátvorky ani riadiace znaky a nesmie byť vyhradeným slovom \"value\".",
-            "title": "Dynamické nastavenia", "subtitle": "Prispôsobte nastavenia hre", "addLine": "＋ Čiara", "removeLine": "Odstrániť čiaru", "addPoint": "＋ Bod", "deletePoint": "Vymazať bod", "curve": "Krivka", "selectLine": "Vyberte čiaru", "step": "Stupňovitá", "linear": "Lineárna", "smooth": "Hladká", "pieceCount": "Počet figúr", "moveNumber": "Číslo ťahu", "evaluation": "Hodnotenie (vaša výhoda, cp)", "close": "Zavrieť editor", "variable": "Premenná grafu", "chooseSetting": "Nastavenie na úpravu", "zoomIn": "Priblížiť", "zoomOut": "Oddialiť", "fit": "Prispôsobiť graf", "coordinates": "Súradnice bodu", "pointX": "Hodnota X bodu", "pointY": "Hodnota Y bodu",
-            "evaluationHint": "Záporné hodnoty znamenajú prehru, nula rovnosť, kladné výhru. Posledné dokončené hlavné hodnotenie.", "fitHint": "Prispôsobiť obe osi s miestom okolo čiary", "graphHint": "Ťahajte body a prázdne miesto. Približujte posúvaním alebo gestom. Šípky posúvajú bod, Shift o desať krokov, Delete maže.", "exitFullscreen": "Opustiť celú obrazovku", "fullscreen": "Graf na celú obrazovku", "instance": "Inštancia", "equal": "Rovnosť (0 cp)", "visibility": "Zobraziť a použiť krivku alebo skryť a vypnúť", "enableLine": "Zapnúť a zobraziť {setting} z {profile}", "selectedLine": "Vybrané: {setting}, {profile}", "chooseLine": "Vybrať {setting}, {profile}", "currentValue": "Aktuálna hodnota {setting}", "otherVariable": "Žiadne čiary pre {variable}. Existujúce krivky používajú ", "noLines": "Žiadne čiary. Vyberte nastavenie, potom ＋ Čiara.", "existingCurve": "Jedna krivka na nastavenie a profil predchádza konfliktom. Premenná: {variable}. Pre zmenu krivku upravte alebo odstráňte.", "addForProfile": "Pridať {setting} pre {profile}", "enableFirst": "Najprv zapnite čiaru v legende", "addPointHint": "Pridať celočíselný bod", "stepLocked": "Toto nastavenie vyžaduje stupňovitú krivku.", "editing": "Úprava {setting} z {profile}.", "removeFromProfile": "Odstrániť {setting} z {profile}", "point": "Bod {number}", "selectPoint": "Vyberte bod na úpravu súradníc.", "profileLines": "Čiary profilov pre {setting}", "saveError": "Graf sa nedá uložiť. Skontrolujte spojenie s userscriptom.", "variableLink": "Otvoriť krivky pre {variable}", "removeConfirm": "Odstrániť čiaru {setting} z profilu \"{profile}\"?\n\nVšetky body sa vymažú a uložená predvolená hodnota sa obnoví.", "none": "Žiadne", "savedDefault": "Uložená predvolená hodnota", "unavailable": "{value} (nedostupné)", "override": "Dynamické prepísanie aktívne: {value} ({variable}: {position}).", "waiting": "Krivka zapnutá · čaká sa na {variable}.", "defaultActive": "Krivka zapnutá · používa sa uložená hodnota.", "disabled": "Dynamická krivka vypnutá.", "noCurve": "Žiadna dynamická krivka zapnutá.", "description": "Uložená hodnota: {value}. Pole uchováva upraviteľnú hodnotu používanú bez krivky. Krivku upravíte v dynamických nastaveniach.", "openSetting": "Otvoriť dynamické nastavenia pre {setting}"
+            "title": "Dynamické nastavenia",
+            "subtitle": "Prispôsobte nastavenia hre",
+            "addLine": "＋ Čiara",
+            "removeLine": "Odstrániť čiaru",
+            "addPoint": "＋ Bod",
+            "deletePoint": "Vymazať bod",
+            "curve": "Krivka",
+            "selectLine": "Vyberte čiaru",
+            "step": "Stupňovitá",
+            "linear": "Lineárna",
+            "smooth": "Hladká",
+            "pieceCount": "Počet figúr",
+            "moveNumber": "Číslo ťahu",
+            "evaluation": "Hodnotenie (vaša výhoda, cp)",
+            "close": "Zavrieť editor",
+            "variable": "Premenná grafu",
+            "chooseSetting": "Nastavenie na úpravu",
+            "zoomIn": "Priblížiť",
+            "zoomOut": "Oddialiť",
+            "fit": "Prispôsobiť graf",
+            "coordinates": "Súradnice bodu",
+            "pointX": "Hodnota X bodu",
+            "pointY": "Hodnota Y bodu",
+            "evaluationHint": "Záporné hodnoty znamenajú prehru, nula rovnosť, kladné výhru. Posledné dokončené hlavné hodnotenie.",
+            "fitHint": "Prispôsobiť obe osi s miestom okolo čiary",
+            "graphHint": "Ťahajte body a prázdne miesto. Približujte posúvaním alebo gestom. Šípky posúvajú bod, Shift o desať krokov, Delete maže.",
+            "exitFullscreen": "Opustiť celú obrazovku",
+            "fullscreen": "Graf na celú obrazovku",
+            "instance": "Inštancia",
+            "equal": "Rovnosť (0 cp)",
+            "visibility": "Zobraziť a použiť krivku alebo skryť a vypnúť",
+            "enableLine": "Zapnúť a zobraziť {setting} z {profile}",
+            "selectedLine": "Vybrané: {setting}, {profile}",
+            "chooseLine": "Vybrať {setting}, {profile}",
+            "currentValue": "Aktuálna hodnota {setting}",
+            "otherVariable": "Žiadne čiary pre {variable}. Existujúce krivky používajú ",
+            "noLines": "Žiadne čiary. Vyberte nastavenie, potom ＋ Čiara.",
+            "existingCurve": "Jedna krivka na nastavenie a profil predchádza konfliktom. Premenná: {variable}. Pre zmenu krivku upravte alebo odstráňte.",
+            "addForProfile": "Pridať {setting} pre {profile}",
+            "enableFirst": "Najprv zapnite čiaru v legende",
+            "addPointHint": "Pridať celočíselný bod",
+            "stepLocked": "Toto nastavenie vyžaduje stupňovitú krivku.",
+            "editing": "Úprava {setting} z {profile}.",
+            "removeFromProfile": "Odstrániť {setting} z {profile}",
+            "point": "Bod {number}",
+            "selectPoint": "Vyberte bod na úpravu súradníc.",
+            "profileLines": "Čiary profilov pre {setting}",
+            "saveError": "Graf sa nedá uložiť. Skontrolujte spojenie s userscriptom.",
+            "variableLink": "Otvoriť krivky pre {variable}",
+            "removeConfirm": "Odstrániť čiaru {setting} z profilu \"{profile}\"?\n\nVšetky body sa vymažú a uložená predvolená hodnota sa obnoví.",
+            "none": "Žiadne",
+            "savedDefault": "Uložená predvolená hodnota",
+            "unavailable": "{value} (nedostupné)",
+            "override": "Dynamické prepísanie aktívne: {value} ({variable}: {position}).",
+            "waiting": "Krivka zapnutá · čaká sa na {variable}.",
+            "defaultActive": "Krivka zapnutá · používa sa uložená hodnota.",
+            "disabled": "Dynamická krivka vypnutá.",
+            "noCurve": "Žiadna dynamická krivka zapnutá.",
+            "description": "Uložená hodnota: {value}. Pole uchováva upraviteľnú hodnotu používanú bez krivky. Krivku upravíte v dynamických nastaveniach.",
+            "openSetting": "Otvoriť dynamické nastavenia pre {setting}"
         },
         "activityLog": {
             "showMilliseconds": "Zobraziť iba sekundy a milisekundy",
@@ -721,10 +1393,36 @@
             "copyFailed": "Kopírovanie zlyhalo: {error}",
             "enableLogging": "Zaznamenávanie aktivít je VYPNUTÉ - kliknutím zapnete",
             "disableLogging": "Zaznamenávanie aktivít je zapnuté - kliknutím vypnete",
-            "profile": "Profil", "engine": "Engine", "site": "Web", "externalEngine": "Externý engine",
-            "search": "Hľadať", "searchPlaceholder": "Hľadať v denníku…", "discordMessagePlaceholder": "Sem napíšte správu pre Discord…",
-            "title": "Denník aktivít", "subtitle": "Správy enginu, dynamické zmeny, upozornenia a chyby", "show": "Zobraziť", "clear": "Vymazať denník", "filter": "Filtrovať podľa typu", "all": "Všetky aktivity", "close": "Zavrieť denník", "instance": "Inštancia", "empty": "Zatiaľ žiadne záznamy.", "status": "Zobrazené {shown} · spolu {total}",
-            "types": { "engine-input": "Vstup enginu", "engine-output": "Výstup enginu", "dynamic-change": "Dynamické zmeny", "setting-change": "Zmeny nastavení", "engine": "Životný cyklus enginu", "instance": "Životný cyklus inštancie", "game": "Herné udalosti", "site": "Správy webu", "warning": "Upozornenia", "error": "Chyby", "app": "Udalosti aplikácie" }
+            "profile": "Profil",
+            "engine": "Engine",
+            "site": "Web",
+            "externalEngine": "Externý engine",
+            "search": "Hľadať",
+            "searchPlaceholder": "Hľadať v denníku…",
+            "discordMessagePlaceholder": "Sem napíšte správu pre Discord…",
+            "title": "Denník aktivít",
+            "subtitle": "Správy enginu, dynamické zmeny, upozornenia a chyby",
+            "show": "Zobraziť",
+            "clear": "Vymazať denník",
+            "filter": "Filtrovať podľa typu",
+            "all": "Všetky aktivity",
+            "close": "Zavrieť denník",
+            "instance": "Inštancia",
+            "empty": "Zatiaľ žiadne záznamy.",
+            "status": "Zobrazené {shown} · spolu {total}",
+            "types": {
+                "engine-input": "Vstup enginu",
+                "engine-output": "Výstup enginu",
+                "dynamic-change": "Dynamické zmeny",
+                "setting-change": "Zmeny nastavení",
+                "engine": "Životný cyklus enginu",
+                "instance": "Životný cyklus inštancie",
+                "game": "Herné udalosti",
+                "site": "Správy webu",
+                "warning": "Upozornenia",
+                "error": "Chyby",
+                "app": "Udalosti aplikácie"
+            }
         },
         "profileRemovalWarning": "Ste si istí, že chcete odstrániť tento profil?\n\nTúto akciu nie je možné zrušiť.",
         "settingsResetWarning": "Ste si istí, že chcete resetovať nastavenia?\n\nNEBEZPEČENSTVO: Táto akcia je nezvratná a resetuje celé vaše nastavenia!",
@@ -787,5 +1485,7 @@
         "webSpeechUnsupported": "Tento prehliadač nepodporuje Web Speech API!",
         "engineTextFileHint": "Vložte obsah, nie cestu k súboru. Pre predvolené hodnoty nechajte prázdne. Zmeny reštartujú engine."
     },
-    "contributors": ["Umelá inteligencia"]
+    "contributors": [
+        "Umelá inteligencia"
+    ]
 }

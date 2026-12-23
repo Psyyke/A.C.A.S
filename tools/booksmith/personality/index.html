@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
     <script src="../../../assets/js/domain-redirect.js"></script>
-    <title>Chess Personality Books / A.C.A.S</title>
+    <title>PBookSmith Chess Personality Books / A.C.A.S</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-    <meta name="description" content="Build, test and export chess personalities with adjustable playing-style controls, game fitting and move analysis.">
+    <meta name="description" content="Build, test, and export .pbin chess personality books with playstyle sliders, game auto-fitting, and move analysis.">
     <meta name="keywords" content="chess personality builder, chess style, chess engine personality, chess personality test, PBIN">
-    <meta property="og:title" content="Chess Personality Builder | BookSmith">
-    <meta property="og:description" content="Build, test and export chess personalities with adjustable playing-style controls, game fitting and move analysis.">
+    <meta property="og:title" content="PBookSmith Chess Personality Books / A.C.A.S">
+    <meta property="og:description" content="Build, test, and export .pbin chess personality books with playstyle sliders, game auto-fitting, and move analysis.">
     <meta property="og:url" content="https://acaschess.com/tools/booksmith/personality/">
     <meta property="og:site_name" content="A.C.A.S">
-    <meta property="og:image" content="https://acaschess.com/assets/images/main.png">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-polyglot-hero.jpg">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1903">
     <meta property="og:image:height" content="907">
     <meta property="og:image:alt" content="A.C.A.S chess analysis interface.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Chess Personality Builder | BookSmith">
-    <meta name="twitter:description" content="Build, test and export chess personalities with adjustable playing-style controls, game fitting and move analysis.">
-    <meta name="twitter:image" content="https://acaschess.com/assets/images/main.png">
+    <meta name="twitter:title" content="PBookSmith Chess Personality Books / A.C.A.S">
+    <meta name="twitter:description" content="Build, test, and export .pbin chess personality books with playstyle sliders, game auto-fitting, and move analysis.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-polyglot-hero.jpg">
     <meta name="twitter:image:alt" content="A.C.A.S chess analysis interface.">
     <meta name="robots" content="max-image-preview:large">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BookSmith Chess Personality Builder","url":"https://acaschess.com/tools/booksmith/personality/","description":"Build, test and export chess personalities with adjustable playing-style controls, game fitting and move analysis.","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
@@ -61,6 +61,7 @@
                 <a href="../../../contributing/" class="fancy-btn" aria-label="Contribute"><i class="bi bi-heart"></i></a>
                 <a href="https://github.com/Psyyke/A.C.A.S" class="fancy-btn" aria-label="View source on GitHub"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
@@ -96,7 +97,7 @@
                 <section class="maia-workbench book-workbench" id="personality-panel" aria-label="Personality workspace" inert>
                     <div class="personality-introduction">
                         <h2 class="personality-intro-title">Personalized books</h2>
-                        <p class="personality-intro">Shape which moves A.C.A.S prefers. Build a style by hand or <a href="#autofit-panel">learn one from your games with Auto-fit</a>.</p>
+                        <p class="personality-intro">Build a style by hand or <a href="#autofit-panel">learn one from your games with Auto-fit</a>.</p>
                     </div>
                     <div class="personality-workspace" id="personality-workspace">
                         <div class="personality-rule-ghost personality-rule-ghost-basic" aria-hidden="true"></div>
@@ -113,7 +114,7 @@
                                 </div>
                                 <div class="personality-position">
                                     <div class="book-nav">
-                                        <button class="tool-button book-icon-button" id="personality-start" type="button" title="Starting position" aria-label="Starting position"><svg class="book-start-icon" viewBox="0 0 24 16" aria-hidden="true"><path d="M10 2 4 8 10 14 M20 2 14 8 20 14"></path></svg></button>
+                                        <button class="tool-button book-icon-button" id="personality-start" type="button" title="Starting position" aria-label="Starting position"><svg class="book-start-icon" viewBox="0 0 24 16" aria-hidden="true"><path d="M10 2 4 8 10 14"></path><path d="M20 2 14 8 20 14" opacity="0.4"></path></svg></button>
                                         <button class="tool-button book-icon-button" id="personality-back" type="button" title="Undo move" aria-label="Undo move"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
                                         <button class="tool-button book-icon-button" id="personality-play" type="button" title="Next move. Retrace the game or play the current suggestion. Right arrow also works." aria-label="Next move" disabled><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
                                         <button class="tool-button book-icon-button" id="personality-flip" type="button" title="Flip board" aria-label="Flip board"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></button>
@@ -235,30 +236,30 @@
                 <section class="elo-guide" id="personality-guide" aria-labelledby="personality-howto-title">
                     <h2 id="personality-howto-title">How to use</h2>
                     <ol class="tool-steps">
-                        <li><strong>Choose a style.</strong> Pick a preset or import a .pbin to get started. Want a fresh start? Choose "Default" to clear your current personality and any learned data at once.</li>
-                        <li><strong>Try the board.</strong> Play moves or paste a FEN to explore a position. The arrows show the top three suggestions, and the move list updates as you adjust your style.</li>
-                        <li><strong>Adjust the sliders.</strong> Move a habit slider right to favor it or left to avoid it. Double-click to reset it. On mobile, drag sideways to adjust or swipe to scroll.</li>
-                        <li><strong>Learn from games.</strong> Open "Auto-fit", choose a .pgn or .txt file and select a player. Review the results carefully before applying them, since doing so replaces your current personality.</li>
-                        <li><strong>Test your style.</strong> Open "Test personality" and press play to compare your style with the engine's usual choices. Press the <span class="personality-guide-icon-label">bookmark <i class="bi bi-bookmark" aria-hidden="true"></i></span> to save a test as "A", then test an edited version.</li>
-                        <li><strong>Use your personality.</strong> Give it a name and export a .pbin. <a href="../../../app/">Open app</a> and load it in the "<a href="../../../app/?shl=personality">Personality</a>" setting. For fitted personalities, check "<a id="personality-setup-details-link" href="#personality-engine-reminder">Setup details</a>" for the recommended engine settings.</li>
-                        <li id="personality-guide-habits" hidden><strong>Follow learned habits.</strong> Your personality has learned mistake rates. Open "<a href="../../../app/?shl=suggestionMixMode" target="_blank" rel="noopener noreferrer">Funneling</a>" in the app, choose "<a href="../../../app/?shl=suggestionMixMode" target="_blank" rel="noopener noreferrer">All suggestions</a>" and enable "<a href="../../../app/?shl=suggestionMixPersonality" target="_blank" rel="noopener noreferrer">Follow personality habits</a>" to use them, including weaker moves. Set "<a href="../../../app/?shl=moveSuggestionAmount" target="_blank" rel="noopener noreferrer">Move suggestions</a>" to at least 2, or set "MultiPV" in "<a href="../../../app/?shl=enableAdvancedElo" target="_blank" rel="noopener noreferrer">Advanced Elo</a>". More moves give "Funneling" more to choose from.<span id="personality-guide-candidates" hidden></span></li>
-                        <li><strong>Check your Elo.</strong> Once your setup is ready, use <a href="../../eloeye/">EloEye</a> to estimate the Elo of your final app configuration. It tests against Maia, so the result is an estimate against it.</li>
+                        <li><strong>Pick a starting point.</strong> Grab one of the presets or import a <code>.pbin</code> file. If you want to start from scratch, pick "Default" to wipe the current sliders and any learned data.</li>
+                        <li><strong>Mess around on the board.</strong> Play moves or paste a FEN to see how your style changes things live. The arrows show the top three moves and update right away as you move sliders.</li>
+                        <li><strong>Tweak the sliders.</strong> Push a habit right to encourage it or left to avoid it, and double-click any slider to reset it.</li>
+                        <li><strong>Fit from real games.</strong> Open "Auto-fit", load a <code>.pgn</code> or <code>.txt</code> file, and pick a player. Take a look at the preview before clicking Apply, since it overwrites your current sliders.</li>
+                        <li><strong>Test how much it actually changes.</strong> Open "Test personality" and hit play to pit your personality against the engine's normal play. You can hit the <span class="personality-guide-icon-label">bookmark <i class="bi bi-bookmark" aria-hidden="true"></i></span> to save a run as "A", tweak some sliders, and compare it against "B".</li>
+                        <li><strong>Use it in A.C.A.S.</strong> Name it, export the <code>.pbin</code>, <a href="../../../app/">open the app</a>, and load it under "<a href="../../../app/?shl=personality">Personality</a>". If you used Auto-fit, check "<a id="personality-setup-details-link" href="#personality-engine-reminder">Setup details</a>" for the engine settings that match it best.</li>
+                        <li id="personality-guide-habits" hidden><strong>Use learned mistake rates.</strong> Since this personality learned mistake habits from games, open "<a href="../../../app/?shl=suggestionMixMode" target="_blank" rel="noopener noreferrer">Funneling</a>" in the app, pick "<a href="../../../app/?shl=suggestionMixMode" target="_blank" rel="noopener noreferrer">All suggestions</a>", and turn on "<a href="../../../app/?shl=suggestionMixPersonality" target="_blank" rel="noopener noreferrer">Follow personality habits</a>". Make sure "<a href="../../../app/?shl=moveSuggestionAmount" target="_blank" rel="noopener noreferrer">Move suggestions</a>" is at least 2 (or raise MultiPV in "<a href="../../../app/?shl=enableAdvancedElo" target="_blank" rel="noopener noreferrer">Advanced Elo</a>") so Funneling actually has other moves to pick from.<span id="personality-guide-candidates" hidden></span></li>
+                        <li><strong>Check the Elo.</strong> Once everything feels right, you can run your finished A.C.A.S config through <a href="../../eloeye/">EloEye</a> to get a rough Elo estimate against Maia, or read <a href="../../../blog/how-to-make-an-engine-play-like-you/">How to Make a Chess Engine Play Like You</a> to see how <code>.pbin</code> styles stack with opening books and DoppelMaia.</li>
                     </ol>
                     <section aria-labelledby="personality-results-title">
-                        <h2 id="personality-results-title">Understanding your personality</h2>
-                        <p>Open <strong>Test personality</strong> at the bottom right and press play. The engine plays games with your personality on one side and its usual play on the other.</p>
-                        <p><strong>Changed</strong> counts how often the personality chooses a different move from the engine's first choice in the same position. Small percentages can still be interesting. Many positions have an obvious move, and sometimes the engine already prefers the moves your personality likes.</p>
-                        <p><strong>Style fit</strong> looks at positions where multiple moves are allowed by <strong>Max loss</strong> and the personality prefers some over others. Positions with no difference in preference are skipped. A higher score means the chosen moves were closer to its favorites, not necessarily stronger or more human.</p>
-                        <p>These preset examples use 20 games each with Stockfish 17 lite at depth 5, 8 candidates, Max loss 50 cp and the default Engine priority of 25. Results vary with the engine and positions.</p>
+                        <h2 id="personality-results-title">Reading the test results</h2>
+                        <p>When you run <strong>Test personality</strong> at the bottom right, the engine plays matches with your personality on one side and its normal self on the other so you can see if your sliders actually did anything.</p>
+                        <p><strong>Changed</strong> is how often your personality picked a different move than the engine's normal top choice. Don't worry if the number looks small at first, lots of positions only have one sensible move anyway, and half the time the engine already likes the same move your personality does.</p>
+                        <p><strong>Style fit</strong> only looks at positions where there were multiple decent moves (within your <strong>Max loss</strong>) and your personality actually cared which one got picked. A higher score just means it stayed closer to the habits you asked for, not that it played stronger.</p>
+                        <p>Just to give you a feel for the numbers, here's what a few built-in presets scored across 20 games each (Stockfish 17 lite, depth 5, 8 candidates, 50 cp Max loss, default Engine priority of 25). Your own numbers will shift depending on the engine and positions.</p>
                         <div class="personality-guide-visuals">
                             <div class="personality-guide-card">
                                 <table aria-label="How much changed?">
                                     <thead><tr><th scope="col">How much changed?</th><th scope="col">Style effect</th></tr></thead>
                                     <tbody>
-                                        <tr><th scope="row">Under 3%</th><td id="personality-effect-small" data-personality-style-help="The engine may already agree with your preferences, or Max loss may leave few alternatives. For more variation, try increasing Influence or Max loss. A higher Max loss can allow weaker moves.">Small</td></tr>
-                                        <tr><th scope="row">3% to under 7%</th><td id="personality-effect-subtle" data-personality-style-help="A preference can matter in the positions where it applies, even if most moves stay the same. Check the feature breakdown to see which habits appeared in your test.">Subtle</td></tr>
-                                        <tr><th scope="row">7% to under 12%</th><td id="personality-effect-clear" data-personality-style-help="Your preferences are influencing a noticeable share of decisions. Compare Style fit with Loss to see whether the choices favor your habits without more evaluation loss than you want.">Clear</td></tr>
-                                        <tr><th scope="row">12% or more</th><td id="personality-effect-strong" data-personality-style-help="Your personality often picks against the engine's first choice. A generous Max loss or learned mistake rates can contribute. Check Loss and the game moves, since more changes do not necessarily mean a better fit.">Strong</td></tr>
+                                        <tr><th scope="row">Under 3%</th><td id="personality-effect-small" data-personality-style-help="The engine already agrees with most of your preferences, or Max loss is too tight to leave alternatives. Try bumping up Influence or Max loss (just keep in mind higher Max loss allows weaker moves).">Small</td></tr>
+                                        <tr><th scope="row">3% to under 7%</th><td id="personality-effect-subtle" data-personality-style-help="Your habits are showing up in specific spots even if most moves stay the same. Check the breakdown to see which habits actually triggered.">Subtle</td></tr>
+                                        <tr><th scope="row">7% to under 12%</th><td id="personality-effect-clear" data-personality-style-help="Your sliders are making a noticeable difference. Compare Style fit with Loss to make sure you aren't giving up more eval than you want.">Clear</td></tr>
+                                        <tr><th scope="row">12% or more</th><td id="personality-effect-strong" data-personality-style-help="Your personality overrides the engine's first pick pretty often, usually from a generous Max loss or learned mistake rates. Check the actual games to make sure it still plays how you want.">Strong</td></tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -274,30 +275,28 @@
                                 </table>
                             </div>
                         </div>
-                        <p>Perfect agreement is hard. People can choose different moves in the same position depending on time pressure, mood or what they notice. Several moves may feel equally natural, so a different choice can still fit the player's style.</p>
+                        <p>Humans aren't consistent either, depending on time trouble, mood, or whatever catches our eye in the moment, so don't stress about getting a 100% match.</p>
                     </section>
                 </section>
                 <section class="elo-guide" id="personality-details-guide" aria-labelledby="personality-details-title">
                     <h2 id="personality-details-title">More details</h2>
                     <details>
                         <summary>Sliders and game phases</summary>
-                        <p>Positive rule weights favor a habit, negative weights avoid it. Zero is neutral. Double-click a slider to reset it. Dragging close to its default snaps into place.</p>
-                        <p>Game phases control when the style applies. Opening is through move 12, middlegame follows, and endgame starts when six or fewer knights, bishops, rooks and queens remain. Pawns and kings do not count toward that limit.</p>
+                        <p>Positive sliders push the engine toward a habit, negative ones push it away, and zero leaves it alone. Double-click any slider to reset it, or drag close to the default and it'll snap back.</p>
+                        <p>You can also control which phase of the game a style applies to. Opening covers up to move 12, middlegame comes after that, and endgame kicks in once six or fewer pieces (knights, bishops, rooks, queens) are left on the board.</p>
                     </details>
                     <details>
-                        <summary>Learning and exporting</summary>
-                        <p>Auto-fit can learn a personality from your games. Apply the result to edit it here. Export includes the saved personality shown under its name.</p>
-                        <p>Opening books stay unchanged. The app applies each personality to its own profile.</p>
-                        <p>Style sliders rank scored, fully shown engine moves in standard chess, within Max loss. Mates and unscored moves keep the engine order. Learning mode, warning-only moves, Chess960 and other variants do not use style ranking. History-based habits need the earlier moves to be available.</p>
-                        <p>With Funneling, the personality ranks moves within the selected category. Follow personality habits uses learned mistake rates when the file has them. Book moves keep their own weights.</p>
+                        <summary>How it works inside A.C.A.S</summary>
+                        <p>Your personality doesn't change your opening books, and each A.C.A.S profile can have its own personality file.</p>
+                        <p>In standard chess, the style sliders re-rank the engine's normal scored moves as long as they stay within your Max loss limit. Forced mates keep their normal order, and variants like Chess960 or Learning Mode don't use style ranking. If you use Funneling, the personality ranks moves inside whatever category Funneling picks, and enabling <strong>Follow personality habits</strong> uses any learned mistake rates stored in your <code>.pbin</code> file.</p>
                     </details>
                     <details>
-                        <summary>Testing a personality</summary>
-                        <p>Open <strong>Test personality</strong> at the bottom right of the screen to compare the saved personality with the same engine without its style. It never trains or changes the personality. Games reaching the move limit remain unfinished. A soft sound plays when a test finishes, if your browser allows audio.</p>
+                        <summary>About the built-in tester</summary>
+                        <p><strong>Test personality</strong> at the bottom right just tests your saved personality against the plain engine, it never edits or retrains anything. Games that hit the move cap end unfinished, and a quick chime plays when the test wraps up.</p>
                     </details>
                     <details>
                         <summary>Saving and backups</summary>
-                        <p>Changes and your personality board line save in this browser. Export .pbin makes a personality file for the app that you can import again here. Workspace backups on the <a href="../">opening books page</a> include your personality and opening books, but not the board line. Clear all removes both. Reload any other open BookSmith tabs after clearing or undoing it.</p>
+                        <p>Your sliders and board line save automatically in your browser. <strong>Export .pbin</strong> gives you a file to load in A.C.A.S or bring back here later. If you make a workspace backup on the <a href="../">opening books page</a>, it saves both your books and your personality together. Just reload any other open BookSmith tabs if you hit Clear all.</p>
                     </details>
                 </section>
             </article>

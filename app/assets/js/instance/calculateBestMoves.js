@@ -1,6 +1,5 @@
 import { setProfileBubbleStatus } from '../gui/profiles.js';
 import { updatePipData, updatePipHints } from '../gui/pip.js';
-import { incrementUserUsageStat } from '../gui/stats.js';
 import { setDynamicSettingsContext } from '../gui/dynamicSettings.js';
 import { Chess } from '../../engines/libraries/chessjs/chess.js';
 import { enginePosition, legalRootMoves } from './enginePosition.js';
@@ -126,10 +125,11 @@ export default async function calculateBestMoves(currentFen, config = {}) {
         const onlyCalculateOwnTurn = await this.getConfigValue(this.configKeys.onlyCalculateOwnTurn, profileName);
         // Turn and pieces must come from the same snapshot, not a newer incoming packet.
         const isPlayerTurn = currentFen.split(' ')[1] === isAttackingPlayerColor;
+        const screenshare = this.domain === 'Screenshare';
         if(!isCurrentCalculation()) return;
 
         // Do not calculate on enemy turn if the user has enabled "only calculate own turn"
-        if(!learning && onlyCalculateOwnTurn && !isPlayerTurn && !specificMovesObj && !skipValidityChecks) return;
+        if(!learning && onlyCalculateOwnTurn && !isPlayerTurn && !specificMovesObj && (screenshare || !skipValidityChecks)) return;
         // Do not calculate if pawn is on promotion square, it's "not a legal position" and engines can get stuck on it
         if(this.isPawnOnPromotionSquare(currentFen)) return;
         // Engine is still calculating, do not start any new calculation since,
@@ -140,7 +140,6 @@ export default async function calculateBestMoves(currentFen, config = {}) {
             return;
         }
 
-        const screenshare = this.domain === 'Screenshare';
         const alwaysMyTurn = !screenshare && await this.getConfigValue(this.configKeys.alwaysMyTurn, profileName);
 
         if(!isCurrentCalculation()) return;
@@ -310,7 +309,6 @@ export default async function calculateBestMoves(currentFen, config = {}) {
             if(screenshare && isCurrentCalculation()) setProfileBubbleStatus('warning', profileName, error.message);
             return;
         }
-        incrementUserUsageStat('engineCalculations');
         if(!isCurrentCalculation() || calculation.finished || calculation.stopRequested) return;
 
         const displayMovetime = search.engineMovetime && movetime > 0

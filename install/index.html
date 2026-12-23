@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
     <script src="../assets/js/domain-redirect.js"></script>
-    <title>Install / A.C.A.S</title>
+    <title>Install (Userscript, Screenshare or Desktop) / A.C.A.S</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-    <meta name="description" content="Learn how to install A.C.A.S">
+    <meta name="description" content="Set up A.C.A.S on desktop or mobile with the userscript, zero-install browser Screenshare, or the local Calculation Server.">
     <meta name="keywords" content="install chess assistant, userscript install, violentmonkey chess, tampermonkey chess, setup guide">
-    <meta property="og:title" content="Install / A.C.A.S">
-    <meta property="og:description" content="Learn how to install A.C.A.S">
+    <meta property="og:title" content="Install (Userscript, Screenshare or Desktop) / A.C.A.S">
+    <meta property="og:description" content="Set up A.C.A.S on desktop or mobile with the userscript, zero-install browser Screenshare, or the local Calculation Server.">
     <meta property="og:url" content="https://acaschess.com/install/">
     <meta property="og:site_name" content="A.C.A.S">
     <meta property="og:image" content="https://acaschess.com/assets/images/main.png">
@@ -17,8 +17,8 @@
     <meta property="og:image:height" content="907">
     <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Install / A.C.A.S">
-    <meta name="twitter:description" content="Learn how to install A.C.A.S">
+    <meta name="twitter:title" content="Install (Userscript, Screenshare or Desktop) / A.C.A.S">
+    <meta name="twitter:description" content="Set up A.C.A.S on desktop or mobile with the userscript, zero-install browser Screenshare, or the local Calculation Server.">
     <meta name="twitter:image" content="https://acaschess.com/assets/images/main.png">
     <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="robots" content="max-image-preview:large">
@@ -28,13 +28,13 @@
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://pagead2.googlesyndication.com">
     <link rel="stylesheet" type="text/css" href="../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/editorial.css">
     <link rel="stylesheet" href="../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="canonical" href="https://acaschess.com/install/">
     <meta property="og:type" content="website">
     <script type="text/javascript"src="../assets/js/tag-manager.js"></script>
     <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
-    <script async="" type="text/javascript" src="../index.js"></script>
     <script defer="" type="text/javascript" src="../assets/libraries/klaro/config.js"></script>
     <script defer="" type="text/javascript" src="../assets/libraries/klaro/klaro.js"></script>
     <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
@@ -53,6 +53,7 @@
                 <a href="../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
                 <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
@@ -74,7 +75,19 @@
             <!-- PAGE CONTENT -->
             <article class="markdown-section-sub markdown-section" id="main">
                 <section>
-                    <h1 id="installation-📦" class="page-heading"><span>Installation</span><span class="page-heading-icon" aria-hidden="true">&#x1F4E6;</span></h1><p>Simply open the <a target="_about" href="../app">GUI</a>, it will help you install A.C.A.S. More detailed information is below.</p>
+                    <h1 id="installation-📦">Installation</h1>
+                    <p>Open the <a target="_about" href="../app">GUI</a> and it walks you through setup automatically, or follow the step-by-step guide below.</p>
+                    <nav class="usage-subnav" aria-label="Install sections">
+                        <a href="#getting-started">Desktop Setup</a>
+                        <a href="#mobile-users">Mobile &amp; macOS</a>
+                        <a href="#desktop">External Engines</a>
+                        <a href="../usage/screenshare/">No-Install Screenshare</a>
+                    </nav>
+                    <div class="guide-glance">
+                        <div class="guide-glance-item"><span class="guide-glance-label">Recommended browser</span><span class="guide-glance-value">Chrome, Edge, or Brave (full Picture-in-Picture &amp; WebGPU support)</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Userscript manager</span><span class="guide-glance-value">Tampermonkey (enable Allow User Scripts on Chrome 138+)</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Skip userscript?</span><span class="guide-glance-value">Open <a href="../app/">/app/</a> and use <a href="../usage/screenshare/">Screenshare</a> straight away</span></div>
+                    </div>
                 </section>
                 <section>
                     <h2 id="getting-started">Getting Started</h2>
@@ -118,11 +131,11 @@
                     </ol>
                 </section>
                 <section>
-                    <p>Note that you need to play games in the browser. For example, A.C.A.S won't work in the Chess app. It functions the same way as on a desktop, but the challenge is finding a browser that supports extensions like Tampermonkey. We've recommended a few options above.</p><p class="tip"><strong>Both users</strong> should enable the <a target="_about" href="../app?shl=pip">Floating Panel</a> setting to prevent A.C.A.S freezing and not giving suggestions. Every time you start A.C.A.S, make sure to click the A.C.A.S page once to open the <a target="_about" href="../app?shl=pip">Floating Panel</a>! The panel needs to be visible in order to stop freezing.</p>
+                    <p>Note that you need to play games in the browser. For example, A.C.A.S won't work in the Chess app. It functions the same way as on a desktop, but the challenge is finding a browser that supports extensions like Tampermonkey. We've recommended a few options above.</p><p class="tip"><strong>Both users</strong> should enable the <a target="_about" href="../app?shl=pip">Floating Panel</a> setting to prevent A.C.A.S freezing and not giving suggestions. Every time you start A.C.A.S, make sure to click the A.C.A.S page once to open the <a target="_about" href="../app?shl=pip">Floating Panel</a>! The panel needs to be visible to stop freezing.</p>
                 </section>
                 <section>
                     <h2 id="desktop">External Engines</h2>
-                    <p>You can use external engines on A.C.A.S, learn more at the <a href="../usage/#external">usage page</a>. The local server allows you to run a chess engine locally on your machine, which opens up a lot of different engines you can use.</p>
+                    <p>You can use external engines on A.C.A.S, learn more at the <a href="../usage/calculation-server/">usage page</a>. The local server allows you to run a chess engine locally on your machine, which opens up a lot of different engines you can use.</p>
                     <p>Note that using external engines might be more unstable or even a bit slower than running a browser WASM engine. It depends on your computing power and the chess engine you're using.</p>
                 </section>
                 <section>
@@ -172,6 +185,5 @@
         </footer>
     </main>
     <script async="" src="../assets/js/site-additional-content.js"></script>
-    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
 </body>
 </html>

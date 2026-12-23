@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Getoonde stukken filteren",
         "[data-translation-hint-own-pieces]": "Eigen stukken",
         "[data-translation-hint-enemy-pieces]": "Stukken van de tegenstander",
-        "[data-translation-hint-full]": "Volledige zet", "[data-translation-hint-piece]": "Alleen stuk", "[data-translation-hint-destination]": "Alleen doelveld",
+        "[data-translation-hint-full]": "Volledige zet",
+        "[data-translation-hint-piece]": "Alleen stuk",
+        "[data-translation-hint-destination]": "Alleen doelveld",
         "[data-translation-warning-moves]": "Waarschuwingszetten",
         "[data-translation-warning-moves-hint]": "Kies welke slechte zetten worden gemarkeerd",
         "[data-translation-hint-filter]": "Filter suggesties op het bewegende stuk",
@@ -64,7 +66,8 @@
         "#tos-title": "Welkom, mijn vriend!",
         ".tos-description": "Leuk dat je er bent! Je userscript is geïnstalleerd en A.C.A.S staat klaar.\n\nKijk rustig rond en probeer de functies uit. Of je nu hulp bij het schaken zoekt of gewoon lekker wilt spelen: we gaan ervoor!",
         "#tos-continue-button": "Start A.C.A.S",
-        "#tos-agreement-label": "Ik ga akkoord met de [[terms|Servicevoorwaarden]] en het [[privacy|Privacybeleid]].", ".tos-link": "Ik heb de gebruiksvoorwaarden gelezen en ga akkoord.",
+        "#tos-agreement-label": "Ik ga akkoord met de [[terms|Servicevoorwaarden]] en het [[privacy|Privacybeleid]].",
+        ".tos-link": "Ik heb de gebruiksvoorwaarden gelezen en ga akkoord.",
         ".tos-footer-small": "Door A.C.A.S te gebruiken, bevestig je dat je de gebruiksvoorwaarden hebt gelezen, begrepen en ermee akkoord gaat.",
         "#thanks-for-using-footer-text": "Dank je wel voor het gebruik van A.C.A.S, een handgemaakt project van een solo-ontwikkelaar.",
         ".no-updates-disclaimer-text": "Vraag niet om updates voor deze",
@@ -125,6 +128,7 @@
         "*[data-translation-external-engine-2]": "Installeer de A.C.A.S-server",
         "*[data-translation-external-engine-3]": "om externe motoren te gebruiken",
         "*[data-translation-stat-ec]": "Motor berekeningen",
+        "*[data-translation-stat-up]": "Unieke stellingen",
         "*[data-translation-stat-ci]": "Gemaakte instanties",
         "*[data-translation-stat-am]": "Actieve minuten",
         ".stable-engine-tag": "Stabiel",
@@ -157,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Kies wat dit profiel bundelt"
     },
     "configTranslations": {
-        "showFutureMoves": ["Toekomstige zetten","Zetten die de engine verwacht"],
-        "futureMoveCount": ["Aantal toekomstige zetten"],
-        "futureMovesOnHover": ["Alleen bij hoveren","Toon ze bij hoveren over het stuk"],
-        "concealAssistanceActive": ["Hulp verbergen", "Verberg hints en pauzeer spraak zonder de analyse te stoppen"],
-        "mediaKeepAlive": ["Achtergrondaudio", "Probeert de app actief te houden wanneer het zwevende paneel gesloten is"],
-        "ghostScreenCapture": ["Scherm lezen met server", "Laat de lokale server het bord zoeken en lezen zonder schermdeling in de browser"],
-        "advancedSearchMode": ["Zoekmodus","Kies de zoeklimiet"],
-        "advancedSearchMovetime": ["Engine-denktijd (ms)","Tijd per zet"],
-        "pipSharedBoard": ["Bord delen", "Deel één bord met andere profielen"],
-        "pipEval": ["Evaluatie tonen", "Toon de evaluatiebalk en score in alle modi van het zwevende paneel"],
-        "feedbackMoveCounts": ["Zettentelling in zwevend paneel", "Toon aantallen zetbeoordelingen buiten de leermodus"],
-        "learningPvAnimation": ["Beste variant animeren", "Animeer de beste variant in het zwevende paneel"],
-        "learningPvAnimationStopOnEnemyMove": ["Stoppen na zet tegenstander", "Stop de animatie wanneer de tegenstander zet"],
-        "learningMode": ["Leermodus", "Bekijk je laatste zet met de engine van dit profiel"],
-        "feedbackInPip": ["Feedback in zwevend paneel", "Toon beknopte feedback in het zwevende paneel"],
-        "feedbackEloEstimate": ["Geschatte Elo & nauwkeurigheid", "Toon een geschatte rating en nauwkeurigheid"],
-        "feedbackEmojis": ["Feedbackemoji's", "Toon beoordelingsemoji's naast je zetten"],
-        "renderSquareAsDots": ["Gecentreerde stipjes gebruiken", "Toon veldkleuren als kleine stipjes in het midden in plaats van het hele veld te kleuren"],
-        "hintDetail": ["Zetdetails", "Kies wat wordt onthuld"],
-        "suggestEnemyPawn": ["Pion"], "suggestEnemyKnight": ["Paard"], "suggestEnemyBishop": ["Loper"], "suggestEnemyRook": ["Toren"], "suggestEnemyQueen": ["Dame"], "suggestEnemyKing": ["Koning"], "suggestEnemyOtherPieces": ["Andere stukken"],
-        "suggestPawn": ["Pion"], "suggestKnight": ["Paard"], "suggestBishop": ["Loper"], "suggestRook": ["Toren"], "suggestQueen": ["Dame"], "suggestKing": ["Koning"], "suggestOtherPieces": ["Andere stukken"],
-        "pipSan": ["SAN-zetnotatie", "Gebruik SAN in het zwevende paneel en de spraak"],
-        "ttsAnnounceEnemyMoves": ["Tegenstanderzetten aankondigen", "Hoor de laatste zet van je tegenstander"],
-        "ttsAnnounceEvaluation": ["Veranderingen in voordeel aankondigen", "Hoor wanneer je voordeel wint of verliest"],
-        "ttsTranslateAudio": ["Audio vertalen", "Hoor zetten in de geselecteerde taal"],
-        "engineEnabled": ["Ingeschakeld", "Is de engine ingeschakeld"],
-        "chessEngine": ["Schaakengine", "Lees hier meer"],
-        "chessVariant": ["Schaakvariant", "Lees hier meer"],
-        "useChess960": ["Willekeurig Schaak (Chess960)", "Laat de engine de Chess960 schaakvariant gebruiken"],
-        "engineElo": ["Engine ELO", "Hoger getal, sterkere engine"],
-        "moveSuggestionAmount": ["Zet Suggesties", "Hoeveel pijlen zullen er verschijnen"],
-        "maxMovetime": ["Maximale Zettijd (ms)", "1000ms is 1 seconde"],
-        "arrowOpacity": ["Zetpijl Doorzichtigheid (1 - 100%)", "Verander de doorzichtigheid van de zetpijlen"],
-        "autoMove": ["Automatisch Bewegen", "Voor Chess.com. Alleen tegen bots gebruiken"],
-        "autoMoveAfterUser": ["Na Gebruiker", "Start de automatische zet na de zet van de gebruiker"],
-        "autoMoveLegit": ["Menselijke speelstijl", "Probeer automatische zetten meer op menselijk spel te laten lijken"],
-        "autoMoveRandom": ["Willekeurige Modus", "Speel andere zetten dan de beste"],
-        "displayMovesOnExternalSite": ["Zetten Op Externe Site", "Toon zet pijlen op het bord van de schaaksite (bijv. chess.com)"],
-        "engineNodes": ["Zoek Knoop", "Meer knopen betekent meer nadenken van de engine over de zet"],
-        "lc0Weight": ["Lc0 Gewichten", "Lees hier meer"],
-        "legitModeType": ["Speelstijl", "Kies welk type speler de automatische zetten nabootsen"],
-        "openingBookName": ["Openingboek", "Laad een Polyglot-openingboek (.bin) of (.epd)"],
-        "bookMoveOpacity": ["Doorzichtigheid van boekzetten (1 - 100%)", "Wijzig de doorzichtigheid van de pijlen van het openingboek"],
-        "bookMoveColorHex": ["Kleur van boekzetten", "Kleur van de pijlen van het openingboek"],
-        "alwaysMyTurn": ["Altijd mijn beurt", "Forceer dat het altijd jouw beurt is"],
-        "moveDisplayDelay": ["Zet Vertraging (Ms)", "Toon de zetpijlen na deze tijd"],
-        "onlyCalculateOwnTurn": ["Alleen Eigen Zet", "Bereken alleen zet suggesties bij je eigen beurt"],
-        "onlyShowTopMoves": ["Alleen Top Zetten", "Toon alleen de beste zet die de engine heeft gevonden"],
-        "moveAsFilledSquares": ["Gekleurde velden gebruiken", "Vervang zetpijlen door gekleurde velden"],
-        "opponentArrowColorHex": ["Tegenstander Zetpijl Kleur", "Tegenstanders zetpijl kleur"],
-        "primaryArrowColorHex": ["Primaire Zetpijl Kleur", "Beste zet kleur"],
-        "reverseSide": ["Omgekeerde Kant", "Bereken de beste zetten van de tegenstander"],
-        "mistakeArrowColorHex": ["Kleur van fouten", "Kleur van slechtere zetten"],
-        "blunderArrowColorHex": ["Kleur van blunders", "Kleur van zeer slechte zetten"],
-        "missArrowColorHex": ["Kleur van gemiste kansen", "Kleur van zetten die mat missen"],
-        "onlyShowWarningMoves": ["Alleen waarschuwingszetten", "Verberg alle andere zetten"],
-        "markMistakeMoves": ["Fouten", "Fouten markeren"],
-        "markBlunderMoves": ["Blunders", "Blunders markeren"],
-        "markMissMoves": ["Gemiste kansen", "Gemiste matten markeren"],
-        "secondaryArrowColorHex": ["Secundaire Zetpijl Kleur", "Andere zetpijl kleur"],
-        "ttsVoiceEnabled": ["Zet TTS In", "Hoor de beste zetten"],
-        "ttsVoiceSpeed": ["TTS Snelheid (1 - 100)", "Hoger getal, snellere snelheid"],
-        "themeColorHex": ["Thema Kleur"],
-        "boardColorHex": ["Bord Kleur"],
-
-        "boardColorHex2": ["Bord Kleur 2"],
-        "chessFont": ["Schaaklettertype"],
-        "backgroundTextureClass": ["Achtergrondtextuur"],
-        "enableAdvancedElo": ["Inschakelen", "Schakel de geavanceerde Elo-instellingen in"],
-        "advancedElo": ["Elo (1320 - 3190)", "De engine probeert op dit niveau te spelen"],
-        "advancedEloDepth": ["Zoekdiepte (1 - 500)", "Hoe diep zal de engine berekenen"],
-        "advancedEloSkill": ["Vaardigheidsniveau (0 - 40)", "Stelt het vaardigheidsniveau van de engine in"],
-        "advancedEloThreads": ["Threads (1 - 32)", "Stelt in hoeveel threads een multithreaded engine zal gebruiken"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Geheugenlimiet van de hashtable"],
-        "advancedEloMaxError": ["Maximale Fout (0 - 1000)", "(Geen engines lijken dit te ondersteunen)"],
-        "advancedEloProbability": ["Waarschijnlijkheid (0 - 1000)", "(Geen engines lijken dit te ondersteunen)"],
-        "renderOnExternalSite": ["Weergeven Op Externe Site", "Weergeven op het bord van de schaaksite (bijv. het bord van chess.com)"],
-        "renderSquarePlayer": ["Velden die je stukken bestrijken", "Markeer de velden die je stukken bestrijken in het groen"],
-        "renderSquareEnemy": ["Velden die de tegenstander bestrijkt", "Markeer de velden die de stukken van de tegenstander bestrijken in het rood"],
-        "renderSquareContested": ["Betwiste velden", "Markeer velden die beide spelers bestrijken in het oranje"],
-        "renderSquareSafe": ["Onbewaakte velden", "Markeer velden die door stukken van geen van beide partijen worden bestreken in het cyaan"],
-        "renderPiecePlayerCapture": ["Bedreigde eigen stukken", "Toon 💧 op stukken die geslagen kunnen worden"],
-        "renderPieceEnemyCapture": ["Tegenstander Stuk Vangstbedreiging", "Toon 🩸 op stukken die je zou moeten aanvallen"],
-        "renderPieceLongRange": ["Diagonaal zicht","Toon verreikende diagonalen"],
-        "renderPieceLongRangeStraight": ["Lijn- en rijzicht","Toon verreikende lijnen en rijen"],
-        "renderKnightVision": ["Paardzicht","Toon velden die paarden zien"],
-        "renderVisionSide": ["Zichtzijde","Van wie de stukken worden getoond"],
-        "enableEveryPieceEvals": ["Bijdrage van elk stuk weergeven", "Zie hoeveel elk stuk bijdraagt aan de positie"],
-        "feedbackEngineDepth": ["Zoekdiepte", "Hoe diep zal de feedback engine zoeken"],
-        "enableEnemyFeedback": ["Beoordeel Tegenstander", "Geef ook feedback op de tegenstander"],
-        "enableMoveRatings": ["Zet Beoordelingen", "Toon de gedachten van de engine over zetten"],
-        "feedbackOnExternalSite": ["Feedback Op Externe Site", "Toon feedback op het bord van de schaaksite (bijv. chess.com's bord)"],
-        "webhookEnabled": ["Ingeschakeld", "Sta dit profiel toe webhook-berichten te verzenden"],
-        "webhookUrl": ["Discord Webhook URL", "Houd deze URL privé"],
-        "webhookMessageTemplate": ["Berichtsjabloon", "Gebruik {variables} om schaakgegevens in te voegen"],
-        "webhookIncludeBoard": ["Voeg bordfoto toe", "Voeg een afbeelding van het huidige schaakbord toe"],
-        "webhookIncludeRawUci": ["Ruwe engine-UCI", "Stuur ruwe engine-UCI-regels"],
-        "pip": ["Zwevend Paneel", "Belangrijk! Voorkomt dat A.C.A.S bevriest!"],
-        "pipBoard": ["Bord weergeven", "In plaats van alleen tekst, het volledige bord weergeven"],
-        "pipQuality": ["Kwaliteit zwevend paneel","Een lagere resolutie kan sneller zijn. Standaard: 50%."],
-        "movesOnDemand": ["Zetten op Aanvraag", "Berekent zetten voor de stukken waarmee je interageert"],
-        "onlySuggestPieces": ["Alleen stukken voorstellen", "Laat zien welk stuk je kunt verplaatsen, zonder een concrete zet voor te stellen"],
-        "isUserscriptGhost": ["Spookscript","Houd A.C.A.S-tekeningen buiten de schaakpagina"],
-        "ghostScreenOverlay": ["Op het scherm tekenen","Gebruik de lokale server om buiten de schaakpagina te tekenen"],
-        "ghostScreenOffsetX": ["X: Verschuiving (px)",""],
-        "ghostScreenOffsetY": ["Y: Verschuiving (px)",""],
-        "useExternalChessEngine": ["Ingeschakeld", "Is de externe schaakengine ingeschakeld"],
-        "instanceRestartTriggerCode": ["Herstart knop", "Herstart alle exemplaren, handig als ze crashen"],
-        "concealAssistanceTriggerCode": ["Verbergknop", "Hulpfuncties weergeven/verbergen (bijv. bewegingspijlen)"],
-        "engineEnemyElo": ["Tegenstander ELO", "Voor menselijker spel van de motor"],
-        "concealAssistanceAutoDelayMs": ["Automatisch verbergen (ms)", "Hulpfuncties na deze tijd automatisch verbergen"]
+        "showFutureMoves": [
+            "Toekomstige zetten",
+            "Zetten die de engine verwacht"
+        ],
+        "futureMoveCount": [
+            "Aantal toekomstige zetten"
+        ],
+        "futureMovesOnHover": [
+            "Alleen bij hoveren",
+            "Toon ze bij hoveren over het stuk"
+        ],
+        "concealAssistanceActive": [
+            "Hulp verbergen",
+            "Verberg hints en pauzeer spraak zonder de analyse te stoppen"
+        ],
+        "mediaKeepAlive": [
+            "Achtergrondaudio",
+            "Probeert de app actief te houden wanneer het zwevende paneel gesloten is"
+        ],
+        "ghostScreenCapture": [
+            "Scherm lezen met server",
+            "Laat de lokale server het bord zoeken en lezen zonder schermdeling in de browser"
+        ],
+        "advancedSearchMode": [
+            "Zoekmodus",
+            "Kies de zoeklimiet"
+        ],
+        "advancedSearchMovetime": [
+            "Engine-denktijd (ms)",
+            "Tijd per zet"
+        ],
+        "pipSharedBoard": [
+            "Bord delen",
+            "Deel één bord met andere profielen"
+        ],
+        "pipEval": [
+            "Evaluatie tonen",
+            "Toon de evaluatiebalk en score in alle modi van het zwevende paneel"
+        ],
+        "feedbackMoveCounts": [
+            "Zettentelling in zwevend paneel",
+            "Toon aantallen zetbeoordelingen buiten de leermodus"
+        ],
+        "learningPvAnimation": [
+            "Beste variant animeren",
+            "Animeer de beste variant in het zwevende paneel"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Stoppen na zet tegenstander",
+            "Stop de animatie wanneer de tegenstander zet"
+        ],
+        "learningMode": [
+            "Leermodus",
+            "Bekijk je laatste zet met de engine van dit profiel"
+        ],
+        "feedbackInPip": [
+            "Feedback in zwevend paneel",
+            "Toon beknopte feedback in het zwevende paneel"
+        ],
+        "feedbackEloEstimate": [
+            "Geschatte Elo & nauwkeurigheid",
+            "Toon een geschatte rating en nauwkeurigheid"
+        ],
+        "feedbackEmojis": [
+            "Feedbackemoji's",
+            "Toon beoordelingsemoji's naast je zetten"
+        ],
+        "renderSquareAsDots": [
+            "Gecentreerde stipjes gebruiken",
+            "Toon veldkleuren als kleine stipjes in het midden in plaats van het hele veld te kleuren"
+        ],
+        "hintDetail": [
+            "Zetdetails",
+            "Kies wat wordt onthuld"
+        ],
+        "suggestEnemyPawn": [
+            "Pion"
+        ],
+        "suggestEnemyKnight": [
+            "Paard"
+        ],
+        "suggestEnemyBishop": [
+            "Loper"
+        ],
+        "suggestEnemyRook": [
+            "Toren"
+        ],
+        "suggestEnemyQueen": [
+            "Dame"
+        ],
+        "suggestEnemyKing": [
+            "Koning"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Andere stukken"
+        ],
+        "suggestPawn": [
+            "Pion"
+        ],
+        "suggestKnight": [
+            "Paard"
+        ],
+        "suggestBishop": [
+            "Loper"
+        ],
+        "suggestRook": [
+            "Toren"
+        ],
+        "suggestQueen": [
+            "Dame"
+        ],
+        "suggestKing": [
+            "Koning"
+        ],
+        "suggestOtherPieces": [
+            "Andere stukken"
+        ],
+        "pipSan": [
+            "SAN-zetnotatie",
+            "Gebruik SAN in het zwevende paneel en de spraak"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Tegenstanderzetten aankondigen",
+            "Hoor de laatste zet van je tegenstander"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Veranderingen in voordeel aankondigen",
+            "Hoor wanneer je voordeel wint of verliest"
+        ],
+        "ttsTranslateAudio": [
+            "Audio vertalen",
+            "Hoor zetten in de geselecteerde taal"
+        ],
+        "engineEnabled": [
+            "Ingeschakeld",
+            "Is de engine ingeschakeld"
+        ],
+        "chessEngine": [
+            "Schaakengine",
+            "Lees hier meer"
+        ],
+        "chessVariant": [
+            "Schaakvariant",
+            "Lees hier meer"
+        ],
+        "useChess960": [
+            "Willekeurig Schaak (Chess960)",
+            "Laat de engine de Chess960 schaakvariant gebruiken"
+        ],
+        "engineElo": [
+            "Engine ELO",
+            "Hoger getal, sterkere engine"
+        ],
+        "moveSuggestionAmount": [
+            "Zet Suggesties",
+            "Hoeveel pijlen zullen er verschijnen"
+        ],
+        "maxMovetime": [
+            "Maximale Zettijd (ms)",
+            "1000ms is 1 seconde"
+        ],
+        "arrowOpacity": [
+            "Zetpijl Doorzichtigheid (1 - 100%)",
+            "Verander de doorzichtigheid van de zetpijlen"
+        ],
+        "autoMove": [
+            "Automatisch Bewegen",
+            "Voor Chess.com. Alleen tegen bots gebruiken"
+        ],
+        "autoMoveAfterUser": [
+            "Na Gebruiker",
+            "Start de automatische zet na de zet van de gebruiker"
+        ],
+        "autoMoveLegit": [
+            "Menselijke speelstijl",
+            "Probeer automatische zetten meer op menselijk spel te laten lijken"
+        ],
+        "autoMoveRandom": [
+            "Willekeurige Modus",
+            "Speel andere zetten dan de beste"
+        ],
+        "displayMovesOnExternalSite": [
+            "Zetten Op Externe Site",
+            "Toon zet pijlen op het bord van de schaaksite (bijv. chess.com)"
+        ],
+        "engineNodes": [
+            "Zoek Knoop",
+            "Meer knopen betekent meer nadenken van de engine over de zet"
+        ],
+        "lc0Weight": [
+            "Lc0 Gewichten",
+            "Lees hier meer"
+        ],
+        "legitModeType": [
+            "Speelstijl",
+            "Kies welk type speler de automatische zetten nabootsen"
+        ],
+        "openingBookName": [
+            "Openingboek",
+            "Laad een Polyglot-openingboek (.bin) of (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Doorzichtigheid van boekzetten (1 - 100%)",
+            "Wijzig de doorzichtigheid van de pijlen van het openingboek"
+        ],
+        "bookMoveColorHex": [
+            "Kleur van boekzetten",
+            "Kleur van de pijlen van het openingboek"
+        ],
+        "alwaysMyTurn": [
+            "Altijd mijn beurt",
+            "Forceer dat het altijd jouw beurt is"
+        ],
+        "moveDisplayDelay": [
+            "Zet Vertraging (Ms)",
+            "Toon de zetpijlen na deze tijd"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Alleen Eigen Zet",
+            "Bereken alleen zet suggesties bij je eigen beurt"
+        ],
+        "onlyShowTopMoves": [
+            "Alleen Top Zetten",
+            "Toon alleen de beste zet die de engine heeft gevonden"
+        ],
+        "moveAsFilledSquares": [
+            "Gekleurde velden gebruiken",
+            "Vervang zetpijlen door gekleurde velden"
+        ],
+        "opponentArrowColorHex": [
+            "Tegenstander Zetpijl Kleur",
+            "Tegenstanders zetpijl kleur"
+        ],
+        "primaryArrowColorHex": [
+            "Primaire Zetpijl Kleur",
+            "Beste zet kleur"
+        ],
+        "reverseSide": [
+            "Omgekeerde Kant",
+            "Bereken de beste zetten van de tegenstander"
+        ],
+        "mistakeArrowColorHex": [
+            "Kleur van fouten",
+            "Kleur van slechtere zetten"
+        ],
+        "blunderArrowColorHex": [
+            "Kleur van blunders",
+            "Kleur van zeer slechte zetten"
+        ],
+        "missArrowColorHex": [
+            "Kleur van gemiste kansen",
+            "Kleur van zetten die mat missen"
+        ],
+        "onlyShowWarningMoves": [
+            "Alleen waarschuwingszetten",
+            "Verberg alle andere zetten"
+        ],
+        "markMistakeMoves": [
+            "Fouten",
+            "Fouten markeren"
+        ],
+        "markBlunderMoves": [
+            "Blunders",
+            "Blunders markeren"
+        ],
+        "markMissMoves": [
+            "Gemiste kansen",
+            "Gemiste matten markeren"
+        ],
+        "secondaryArrowColorHex": [
+            "Secundaire Zetpijl Kleur",
+            "Andere zetpijl kleur"
+        ],
+        "ttsVoiceEnabled": [
+            "Zet TTS In",
+            "Hoor de beste zetten"
+        ],
+        "ttsVoiceSpeed": [
+            "TTS Snelheid (1 - 100)",
+            "Hoger getal, snellere snelheid"
+        ],
+        "themeColorHex": [
+            "Thema Kleur"
+        ],
+        "boardColorHex": [
+            "Bord Kleur"
+        ],
+        "boardColorHex2": [
+            "Bord Kleur 2"
+        ],
+        "chessFont": [
+            "Schaaklettertype"
+        ],
+        "backgroundTextureClass": [
+            "Achtergrondtextuur"
+        ],
+        "enableAdvancedElo": [
+            "Inschakelen",
+            "Schakel de geavanceerde Elo-instellingen in"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "De engine probeert op dit niveau te spelen"
+        ],
+        "advancedEloDepth": [
+            "Zoekdiepte (1 - 500)",
+            "Hoe diep zal de engine berekenen"
+        ],
+        "advancedEloSkill": [
+            "Vaardigheidsniveau (0 - 40)",
+            "Stelt het vaardigheidsniveau van de engine in"
+        ],
+        "advancedEloThreads": [
+            "Threads (1 - 32)",
+            "Stelt in hoeveel threads een multithreaded engine zal gebruiken"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Geheugenlimiet van de hashtable"
+        ],
+        "advancedEloMaxError": [
+            "Maximale Fout (0 - 1000)",
+            "(Geen engines lijken dit te ondersteunen)"
+        ],
+        "advancedEloProbability": [
+            "Waarschijnlijkheid (0 - 1000)",
+            "(Geen engines lijken dit te ondersteunen)"
+        ],
+        "renderOnExternalSite": [
+            "Weergeven Op Externe Site",
+            "Weergeven op het bord van de schaaksite (bijv. het bord van chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "Velden die je stukken bestrijken",
+            "Markeer de velden die je stukken bestrijken in het groen"
+        ],
+        "renderSquareEnemy": [
+            "Velden die de tegenstander bestrijkt",
+            "Markeer de velden die de stukken van de tegenstander bestrijken in het rood"
+        ],
+        "renderSquareContested": [
+            "Betwiste velden",
+            "Markeer velden die beide spelers bestrijken in het oranje"
+        ],
+        "renderSquareSafe": [
+            "Onbewaakte velden",
+            "Markeer velden die door stukken van geen van beide partijen worden bestreken in het cyaan"
+        ],
+        "renderPiecePlayerCapture": [
+            "Bedreigde eigen stukken",
+            "Toon 💧 op stukken die geslagen kunnen worden"
+        ],
+        "renderPieceEnemyCapture": [
+            "Tegenstander Stuk Vangstbedreiging",
+            "Toon 🩸 op stukken die je zou moeten aanvallen"
+        ],
+        "renderPieceLongRange": [
+            "Diagonaal zicht",
+            "Toon verreikende diagonalen"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Lijn- en rijzicht",
+            "Toon verreikende lijnen en rijen"
+        ],
+        "renderKnightVision": [
+            "Paardzicht",
+            "Toon velden die paarden zien"
+        ],
+        "renderVisionSide": [
+            "Zichtzijde",
+            "Van wie de stukken worden getoond"
+        ],
+        "enableEveryPieceEvals": [
+            "Bijdrage van elk stuk weergeven",
+            "Zie hoeveel elk stuk bijdraagt aan de positie"
+        ],
+        "feedbackEngineDepth": [
+            "Zoekdiepte",
+            "Hoe diep zal de feedback engine zoeken"
+        ],
+        "enableEnemyFeedback": [
+            "Beoordeel Tegenstander",
+            "Geef ook feedback op de tegenstander"
+        ],
+        "enableMoveRatings": [
+            "Zet Beoordelingen",
+            "Toon de gedachten van de engine over zetten"
+        ],
+        "feedbackOnExternalSite": [
+            "Feedback Op Externe Site",
+            "Toon feedback op het bord van de schaaksite (bijv. chess.com's bord)"
+        ],
+        "webhookEnabled": [
+            "Ingeschakeld",
+            "Sta dit profiel toe webhook-berichten te verzenden"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Houd deze URL privé"
+        ],
+        "webhookMessageTemplate": [
+            "Berichtsjabloon",
+            "Gebruik {variables} om schaakgegevens in te voegen"
+        ],
+        "webhookIncludeBoard": [
+            "Voeg bordfoto toe",
+            "Voeg een afbeelding van het huidige schaakbord toe"
+        ],
+        "webhookIncludeRawUci": [
+            "Ruwe engine-UCI",
+            "Stuur ruwe engine-UCI-regels"
+        ],
+        "pip": [
+            "Zwevend Paneel",
+            "Belangrijk! Voorkomt dat A.C.A.S bevriest!"
+        ],
+        "pipBoard": [
+            "Bord weergeven",
+            "In plaats van alleen tekst, het volledige bord weergeven"
+        ],
+        "pipQuality": [
+            "Kwaliteit zwevend paneel",
+            "Een lagere resolutie kan sneller zijn. Standaard: 50%."
+        ],
+        "movesOnDemand": [
+            "Zetten op Aanvraag",
+            "Berekent zetten voor de stukken waarmee je interageert"
+        ],
+        "onlySuggestPieces": [
+            "Alleen stukken voorstellen",
+            "Laat zien welk stuk je kunt verplaatsen, zonder een concrete zet voor te stellen"
+        ],
+        "isUserscriptGhost": [
+            "Spookscript",
+            "Houd A.C.A.S-tekeningen buiten de schaakpagina"
+        ],
+        "ghostScreenOverlay": [
+            "Op het scherm tekenen",
+            "Gebruik de lokale server om buiten de schaakpagina te tekenen"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Verschuiving (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Verschuiving (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Ingeschakeld",
+            "Is de externe schaakengine ingeschakeld"
+        ],
+        "instanceRestartTriggerCode": [
+            "Herstart knop",
+            "Herstart alle exemplaren, handig als ze crashen"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Verbergknop",
+            "Hulpfuncties weergeven/verbergen (bijv. bewegingspijlen)"
+        ],
+        "engineEnemyElo": [
+            "Tegenstander ELO",
+            "Voor menselijker spel van de motor"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Automatisch verbergen (ms)",
+            "Hulpfuncties na deze tijd automatisch verbergen"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -309,6 +670,26 @@
             "screenPermission": "Sta schermopname toe voor de rekenserver in de macOS-instellingen.",
             "noDisplays": "Geen beeldschermbeelden beschikbaar. Controleer de machtigingen voor schermopname."
         },
+        "localPlay": {
+            "button": "Speel",
+            "name": "Speel vs A.C.A.S",
+            "title": "Speel een lokaal schaakpotje tegen je A.C.A.S-configuratie",
+            "undo": "Ongedaan",
+            "undoTitle": "Laatste zet terugnemen",
+            "flip": "Draaien",
+            "flipTitle": "Wissel van kant",
+            "newGame": "Nieuw",
+            "newGameTitle": "Start een nieuw spel",
+            "close": "Sluiten",
+            "closeTitle": "Sluit spel",
+            "startFailed": "Kon lokaal spel niet starten.",
+            "checkmateWin": "Schaakmat! Jij wint.",
+            "checkmateLoss": "Schaakmat! A.C.A.S wint.",
+            "stalemate": "Remise (Pat)",
+            "repetition": "Remise (Herhaling)",
+            "insufficientMaterial": "Remise (Onvoldoende materiaal)",
+            "draw": "Remise"
+        },
         "serverUpdate": {
             "title": "De server moet worden bijgewerkt",
             "message": "Werk je lokale A.C.A.S-server bij naar versie {version} of nieuwer en start hem daarna opnieuw. Oudere versies werken mogelijk niet goed met deze app.",
@@ -325,7 +706,16 @@
             "dismiss": "Begrepen",
             "saveError": "Deze tip kon niet worden opgeslagen. Hij kan de volgende keer opnieuw verschijnen."
         },
-        "ghostScreen": {"invalidOffset": "Vul hele pixelwaarden van -1000 tot 1000 in.", "tagline":"Pas je spookervaring aan","inactive":"Schakel het spookscript en de lokale server in.","connecting":"Verbinden met de lokale server...","available":"Schermoverlay beschikbaar.","unavailable":"Schermoverlay niet beschikbaar.","update":"Werk de lokale server bij en verbind opnieuw.","paused":"Schermoverlay gepauzeerd. Te veel tekeningen of de server is bezet."},
+        "ghostScreen": {
+            "invalidOffset": "Vul hele pixelwaarden van -1000 tot 1000 in.",
+            "tagline": "Pas je spookervaring aan",
+            "inactive": "Schakel het spookscript en de lokale server in.",
+            "connecting": "Verbinden met de lokale server...",
+            "available": "Schermoverlay beschikbaar.",
+            "unavailable": "Schermoverlay niet beschikbaar.",
+            "update": "Werk de lokale server bij en verbind opnieuw.",
+            "paused": "Schermoverlay gepauzeerd. Te veel tekeningen of de server is bezet."
+        },
         "pena": {
             "chattiness": "Automatische opmerkingen",
             "chattinessHint": "Hoe vaak Pena na zetten praat",
@@ -356,8 +746,8 @@
             "connectingLocalServer": "Verbinden met de lokale server...",
             "downloadPena": "Pena downloaden",
             "effortNone": "Geen",
-            "coach": "Een schaakcoach die de stelling uitlegt",
-            "settingsSubtitle": "Persoonlijke docent & neurale adviseur",
+            "coach": "Jouw schaakcoach",
+            "settingsSubtitle": "Behoorlijk feilbare neurale adviseur",
             "closeSettings": "Pena-instellingen sluiten",
             "model": "Model",
             "savedModel": "Opgeslagen model",
@@ -384,8 +774,6 @@
             "brief": "Kort",
             "fullAdvice": "Volledig advies",
             "explanationHint": "Dynamisch geeft meer details, Kort houdt het bondig",
-            "hideMoves": "Zetten niet verklappen",
-            "hideMovesHint": "Pena deelt ideeën en geeft zetten alleen als je erom vraagt",
             "onlyAsked": "Alleen praten op verzoek",
             "onlyAskedHint": "Pena blijft stil tot je iets typt of zegt",
             "liveTeaching": "Live les op het bord",
@@ -585,13 +973,13 @@
             "temperatureHint": "0 is voorspelbaar; hogere waarden zorgen voor meer variatie",
             "chessLora": "Schaak-LoRA",
             "loraPena": "Pena-LoRA",
-            "loraOff": "Uit, standaard-Inkling",
+            "loraOff": "Uit, standaard-Qwen",
             "loraCustom": "Je eigen LoRA",
-            "loraUnpublished": "Nog niet gepubliceerd; voorlopig draait standaard-Inkling",
+            "loraUnpublished": "Nog niet gepubliceerd; voorlopig draait standaard-Qwen",
             "loraScale": "LoRA-sterkte",
             "loraScaleHint": "1 is normaal, 0 schakelt het uit",
             "ownLora": "Je eigen LoRA",
-            "ownLoraHint": "GGUF-LoRA-adapter voor Inkling 2 Mini",
+            "ownLoraHint": "GGUF-LoRA-adapter voor Qwen3",
             "uploadLora": "LoRA uploaden",
             "uploadLoraLabel": "Je eigen LoRA-adapter uploaden",
             "removeLora": "Opgeslagen LoRA verwijderen",
@@ -599,7 +987,71 @@
             "prompt": "Prompt",
             "systemPrompt": "Systeemprompt",
             "systemPromptHint": "Wie Pena is en hoe het praat",
-            "resetPrompts": "Prompt herstellen"
+            "resetPrompts": "Prompt herstellen",
+            "minimalMode": "Minimale versie actief",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena-modus",
+            "penaModeAuto": "Auto (Qwen3 4B / Minimaal als terugval)",
+            "penaModeDesktop": "Volledige coach (Lokale server, Qwen3 4B)",
+            "penaModeLite": "Browser WebGPU (Qwen3 4B)",
+            "penaModeInstant": "Minimaal (Direct, zonder download)",
+            "penaModeHint": "Auto verbindt met je lokale server of schakelt terug naar de modus Minimaal",
+            "penaModeHintMobile": "Draait automatisch in Browser WebGPU of de modus Minimaal",
+            "conceptDemoBadge": "Conceptvoorbeeld (Live partij ongewijzigd)",
+            "conceptDemoExit": "Terug naar partij",
+            "conceptDemoSlide": "Dia {current}/{total}",
+            "conceptDemoStep": "{title}, dia {current}/{total}",
+            "conceptDemoPrev": "Vorige dia",
+            "conceptDemoNext": "Volgende dia",
+            "conceptDemoSlidesLabel": "Dia's voor {title}",
+            "quickPromptsLabel": "Snelle coachvragen",
+            "quickGroupMoves": "Zetten & Tactiek",
+            "quickGroupStrategy": "Strategie & Stelling",
+            "quickGroupGame": "Evaluatie & Overzicht",
+            "quickBestMove": "Beste zet",
+            "quickHint": "Hint",
+            "quickWhy": "Waarom?",
+            "quickThreats": "Dreigingen",
+            "quickMyLastMove": "Mijn laatste zet",
+            "quickTheirLastMove": "Hun laatste zet",
+            "quickMainPlan": "Hoofdplan",
+            "quickTargets": "Doelwitten",
+            "quickWorstPiece": "Slechtste stuk",
+            "quickPawnBreak": "Piondoorbraak",
+            "quickTrades": "Ruilen",
+            "quickKingSafety": "Koningsveiligheid",
+            "quickWhoBetter": "Wie staat beter?",
+            "quickEndgame": "Eindspelplan",
+            "quickExplainSimply": "Simpel uitleggen",
+            "quickGameRecap": "Partijoverzicht",
+            "quickMore": "Meer",
+            "quickDeeperClue": "Diepere hint",
+            "quickShowMove": "Toon zet",
+            "quickShowLine": "Toon variant",
+            "quickSecondOption": "2e optie",
+            "quickWhatIf": "Wat als...",
+            "quickConceptDemos": "Conceptlessen",
+            "whatIfTitle": "Test elke geldige zet",
+            "whatIfClose": "Sluiten",
+            "whatIfEmpty": "Geen geldige zetten voor dit stukfilter.",
+            "filterAll": "Alle",
+            "filterPawn": "Pion",
+            "conceptPickerTitle": "Interactieve concept-miniborden",
+            "voiceCommandsLabel": "Altijd luisterende spraakopdrachten",
+            "voiceCommandsTitle": "Spraakopdrachten (zeg knopnamen)",
+            "voiceCommandsUnsupported": "Spraakopdrachten worden niet ondersteund in deze browser.",
+            "voiceLoadingLocal": "Lokaal spraakmodel laden...",
+            "voiceLoadingLocalProgress": "Lokaal spraakmodel laden... {percent}%",
+            "voiceMicBlocked": "Microfoontoestemming is geblokkeerd.",
+            "voiceMicMissing": "Geen microfoon gevonden voor spraakopdrachten.",
+            "voiceNetworkError": "Kan geen verbinding maken met de spraakservice van de browser (controleer je verbinding).",
+            "voiceLocalError": "Kan lokaal spraakmodel niet starten.",
+            "filterMovesLabel": "Zetten filteren op stuk"
         },
         "weightsRuntime": "Uitvoering",
         "weightsTrain": "Trainen met DoppelMaia",
@@ -632,8 +1084,40 @@
         "suggestionMixPercentage": "Kies een getal van 0 tot 100",
         "variantSpeech": {
             "shoot": "schiet daarna een pijl naar {square}",
-            "names": { "pawn": "Pion", "lance": "Lans", "silver": "Zilveren generaal", "gold": "Gouden generaal", "cannon": "Kanon", "horse": "Paard", "elephant": "Olifant", "advisor": "Adviseur", "general": "Generaal", "chariot": "Strijdwagen", "soldier": "Soldaat", "dragonHorse": "Drakenpaard", "dragonKing": "Drakenkoning", "archbishop": "Aartsbisschop", "chancellor": "Kanselier", "amazon": "Amazone", "hawk": "Havik", "ferz": "Ferz", "wazir": "Vizier", "centaur": "Centaur", "commoner": "Burger", "banner": "Vaandel", "drunkElephant": "Dronken olifant", "crownPrince": "Kroonprins", "dragon": "Draak", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
-            "drop": "Plaats {piece} op {square}", "promoted": "Gepromoveerde {piece}", "promotionOnly": "promoveert", "unknownPiece": "Stuk {symbol}"
+            "names": {
+                "pawn": "Pion",
+                "lance": "Lans",
+                "silver": "Zilveren generaal",
+                "gold": "Gouden generaal",
+                "cannon": "Kanon",
+                "horse": "Paard",
+                "elephant": "Olifant",
+                "advisor": "Adviseur",
+                "general": "Generaal",
+                "chariot": "Strijdwagen",
+                "soldier": "Soldaat",
+                "dragonHorse": "Drakenpaard",
+                "dragonKing": "Drakenkoning",
+                "archbishop": "Aartsbisschop",
+                "chancellor": "Kanselier",
+                "amazon": "Amazone",
+                "hawk": "Havik",
+                "ferz": "Ferz",
+                "wazir": "Vizier",
+                "centaur": "Centaur",
+                "commoner": "Burger",
+                "banner": "Vaandel",
+                "drunkElephant": "Dronken olifant",
+                "crownPrince": "Kroonprins",
+                "dragon": "Draak",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Ai wok"
+            },
+            "drop": "Plaats {piece} op {square}",
+            "promoted": "Gepromoveerde {piece}",
+            "promotionOnly": "promoveert",
+            "unknownPiece": "Stuk {symbol}"
         },
         "personality": {
             "legacyNotice": "Oude voorkeuren zijn bij benadering omgezet. Oude formules en afwijkende instellingen voor klok, kleur en opening worden niet overgenomen.",
@@ -649,51 +1133,181 @@
             "colors": "Kleuren",
             "colorsHint": "Thema en bord",
             "closeColors": "Kleurinstellingen sluiten",
-            "customImage": "Eigen achtergrondafbeelding", "blur": "Afbeeldingsvervaging", "dim": "Afbeeldingsverduistering",
+            "customImage": "Eigen achtergrondafbeelding",
+            "blur": "Afbeeldingsvervaging",
+            "dim": "Afbeeldingsverduistering",
             "imageHint": "PNG, JPEG, WebP, GIF of AVIF, maximaal 10 MB. Alleen in deze browser opgeslagen, niet in geëxporteerde instellingen.",
-            "noImage": "Geen afbeelding gekozen", "chooseImage": "Achtergrondafbeelding kiezen", "removeImage": "Afbeelding verwijderen",
-            "noBook": "Geen boek geladen", "chooseBook": "Openingsboek kiezen", "removeBook": "Openingsboek verwijderen",
-            "loadingImage": "Opgeslagen afbeelding laden…", "imageUnavailable": "Opgeslagen afbeelding niet beschikbaar. Kies opnieuw een afbeelding.",
-            "invalidImage": "Deze afbeelding kon niet worden gelezen.", "imageType": "Kies een PNG-, JPEG-, WebP-, GIF- of AVIF-afbeelding.", "imageSize": "De afbeelding mag maximaal 10 MB zijn.",
-            "imageSaveFailed": "De achtergrond kon niet worden opgeslagen. De opslag is mogelijk niet beschikbaar of vol.", "imageRemoveFailed": "De opgeslagen achtergrondafbeelding kon niet worden verwijderd.",
-            "bookRemoveFailed": "Het openingsboek kon niet worden verwijderd.", "blurValue": "{value} pixels", "dimValue": "{value} procent",
+            "noImage": "Geen afbeelding gekozen",
+            "chooseImage": "Achtergrondafbeelding kiezen",
+            "removeImage": "Afbeelding verwijderen",
+            "noBook": "Geen boek geladen",
+            "chooseBook": "Openingsboek kiezen",
+            "removeBook": "Openingsboek verwijderen",
+            "loadingImage": "Opgeslagen afbeelding laden…",
+            "imageUnavailable": "Opgeslagen afbeelding niet beschikbaar. Kies opnieuw een afbeelding.",
+            "invalidImage": "Deze afbeelding kon niet worden gelezen.",
+            "imageType": "Kies een PNG-, JPEG-, WebP-, GIF- of AVIF-afbeelding.",
+            "imageSize": "De afbeelding mag maximaal 10 MB zijn.",
+            "imageSaveFailed": "De achtergrond kon niet worden opgeslagen. De opslag is mogelijk niet beschikbaar of vol.",
+            "imageRemoveFailed": "De opgeslagen achtergrondafbeelding kon niet worden verwijderd.",
+            "bookRemoveFailed": "Het openingsboek kon niet worden verwijderd.",
+            "blurValue": "{value} pixels",
+            "dimValue": "{value} procent",
             "textures": {
-                "eclipse": "Zonsverduistering", "pulsar": "Pulsar", "supernova": "Supernova",
+                "eclipse": "Zonsverduistering",
+                "pulsar": "Pulsar",
+                "supernova": "Supernova",
                 "black-hole": "Zwart gat",
-                "none": "Geen", "chess": "Schaakbord", "paper": "Papier", "tartan": "Schotse ruit", "boxes": "Raster", "dotted": "Stippen", "striped": "Strepen", "circles": "Cirkels",
-                "isometric": "Isometrisch", "abstract": "Abstract", "watercolor": "Aquarel", "pastel-watercolor": "Pastelaquarel", "frosted-glass": "Matglas", "liquid-glass": "Vloeibaar glas", "theme-glass": "Glas in themakleur",
-                "rainbow": "Regenboog", "linen": "Linnen", "woven": "Geweven", "chevron": "Zigzag", "diamonds": "Ruiten", "blueprint": "Blauwdruk", "waves": "Golven", "aurora": "Poollicht", "topographic": "Hoogtelijnen", "starfield": "Sterrenveld",
-                "nebula": "Nevel", "deep-space": "Diepe ruimte", "hologram": "Hologram", "orbital": "Banen", "synthwave": "Synthwave", "cyberpunk": "Cyberpunk", "custom-image": "Eigen afbeelding"
+                "none": "Geen",
+                "chess": "Schaakbord",
+                "paper": "Papier",
+                "tartan": "Schotse ruit",
+                "boxes": "Raster",
+                "dotted": "Stippen",
+                "striped": "Strepen",
+                "circles": "Cirkels",
+                "isometric": "Isometrisch",
+                "abstract": "Abstract",
+                "watercolor": "Aquarel",
+                "pastel-watercolor": "Pastelaquarel",
+                "frosted-glass": "Matglas",
+                "liquid-glass": "Vloeibaar glas",
+                "theme-glass": "Glas in themakleur",
+                "rainbow": "Regenboog",
+                "linen": "Linnen",
+                "woven": "Geweven",
+                "chevron": "Zigzag",
+                "diamonds": "Ruiten",
+                "blueprint": "Blauwdruk",
+                "waves": "Golven",
+                "aurora": "Poollicht",
+                "topographic": "Hoogtelijnen",
+                "starfield": "Sterrenveld",
+                "nebula": "Nevel",
+                "deep-space": "Diepe ruimte",
+                "hologram": "Hologram",
+                "orbital": "Banen",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Cyberpunk",
+                "custom-image": "Eigen afbeelding"
             }
         },
         "settingsNavbarGlobalSubtitle": "De instellingen gelden voor alle instanties",
         "settingsNavbarInstanceSubtitle": "De instellingen gelden alleen voor instantie \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3-beoordelingen zijn benaderingen. Gebruik Stockfish voor betrouwbare analyses.",
-            "winningMessages": ["Dat was te makkelijk", "Bro, verlies ook eens", "Ik ben echt verbaasd.", "Ben jij Magnus?", "Bro, doe rustig.", "Allemaal dankzij mij… eh, jou.", "Drink ff wat water", "JAAAAAAA!!!!!"],
-            "losingMessages": ["Zijn we cooked?", "Uhh...", "Je kan beter.", "Volgend potje, kom op.", "Waaaaaaat??", "Je speelde best goed", "Geeft niks", "Zelfs Magnus maakt fouten"],
+            "winningMessages": [
+                "Dat was te makkelijk",
+                "Bro, verlies ook eens",
+                "Ik ben echt verbaasd.",
+                "Ben jij Magnus?",
+                "Bro, doe rustig.",
+                "Allemaal dankzij mij… eh, jou.",
+                "Drink ff wat water",
+                "JAAAAAAA!!!!!"
+            ],
+            "losingMessages": [
+                "Zijn we cooked?",
+                "Uhh...",
+                "Je kan beter.",
+                "Volgend potje, kom op.",
+                "Waaaaaaat??",
+                "Je speelde best goed",
+                "Geeft niks",
+                "Zelfs Magnus maakt fouten"
+            ],
             "drawMessage": "Remise, mooie partij",
-            "bookSummary": "was een boekzet", "bookSpeech": "Boekzet",
-            "summaryLabels": ["was neutraal", "was een onnauwkeurigheid", "was een fout", "was een blunder", "was rampzalig", "was goed", "was uitstekend", "was de beste", "was zwak"],
-            "speechLabels": ["Neutraal", "Onnauwkeurigheid", "Fout", "Blunder", "Rampzalig", "Goed", "Uitstekend", "Beste", "Zwak"], "forcedSpeech": "Gedwongen",
-            "forcedSummary": "was gedwongen", "beatsEngine": "was beter dan de engine", "learningWaiting": "Doe een zet om feedback te zien",
-            "learningUnavailable": "{move}: wachten op evaluaties", "recorded": "Opgeslagen evaluaties kunnen verschillende zoekdieptes hebben.",
-            "eloEstimate": "Geschatte Elo", "accuracy": "Nauwkeurigheid",
-            "yours": "Jouw zet", "opponent": "Tegenstander", "played": "Gespeeld",
-            "labels": ["Neutraal", "Onnauwkeurigheid", "Fout", "Blunder", "Catastrofaal", "Goede zet", "Uitstekend", "Beste zet", "Zwakke zet"],
-            "forced": "Gedwongen zet", "provisional": "voorlopig", "eval": "Evaluatie", "best": "Beste", "loss": "Evaluatieverlies",
-            "depth": "Diepte", "engine": "Engine", "bestLine": "Beste variant", "playedLine": "Gespeelde variant", "critical": "Kritieke zet.",
-            "waiting": "Wachten op een vastgelegde zet.", "mismatch": "Zetgeschiedenis klopt niet of variant wordt niet ondersteund.",
-            "analyzing": "Analyse van {move}…", "unavailable": "Evaluatie niet beschikbaar."
+            "bookSummary": "was een boekzet",
+            "bookSpeech": "Boekzet",
+            "summaryLabels": [
+                "was neutraal",
+                "was een onnauwkeurigheid",
+                "was een fout",
+                "was een blunder",
+                "was rampzalig",
+                "was goed",
+                "was uitstekend",
+                "was de beste",
+                "was zwak"
+            ],
+            "speechLabels": [
+                "Neutraal",
+                "Onnauwkeurigheid",
+                "Fout",
+                "Blunder",
+                "Rampzalig",
+                "Goed",
+                "Uitstekend",
+                "Beste",
+                "Zwak"
+            ],
+            "forcedSpeech": "Gedwongen",
+            "forcedSummary": "was gedwongen",
+            "beatsEngine": "was beter dan de engine",
+            "learningWaiting": "Doe een zet om feedback te zien",
+            "learningUnavailable": "{move}: wachten op evaluaties",
+            "recorded": "Opgeslagen evaluaties kunnen verschillende zoekdieptes hebben.",
+            "eloEstimate": "Geschatte Elo",
+            "accuracy": "Nauwkeurigheid",
+            "yours": "Jouw zet",
+            "opponent": "Tegenstander",
+            "played": "Gespeeld",
+            "labels": [
+                "Neutraal",
+                "Onnauwkeurigheid",
+                "Fout",
+                "Blunder",
+                "Catastrofaal",
+                "Goede zet",
+                "Uitstekend",
+                "Beste zet",
+                "Zwakke zet"
+            ],
+            "forced": "Gedwongen zet",
+            "provisional": "voorlopig",
+            "eval": "Evaluatie",
+            "best": "Beste",
+            "loss": "Evaluatieverlies",
+            "depth": "Diepte",
+            "engine": "Engine",
+            "bestLine": "Beste variant",
+            "playedLine": "Gespeelde variant",
+            "critical": "Kritieke zet.",
+            "waiting": "Wachten op een vastgelegde zet.",
+            "mismatch": "Zetgeschiedenis klopt niet of variant wordt niet ondersteund.",
+            "analyzing": "Analyse van {move}…",
+            "unavailable": "Evaluatie niet beschikbaar."
         },
         "moveSpeech": {
-            "hintPiece": "Verplaats het stuk op {square}", "hintDestination": "Zet naar {square}", "hintsFiltered": "Suggesties gefilterd",
+            "hintPiece": "Verplaats het stuk op {square}",
+            "hintDestination": "Zet naar {square}",
+            "hintsFiltered": "Suggesties gefilterd",
             "opponent": "Tegenstander: {move}",
-            "advantage": ["Je staat duidelijk verloren", "Je staat verloren", "Je staat iets slechter", "De stelling is gelijk", "Je staat iets beter", "Je staat gewonnen", "Je staat duidelijk gewonnen"],
-            "lang": "nl-NL", "pieces": { "K": "Koning", "Q": "Dame", "R": "Toren", "B": "Loper", "N": "Paard" },
-            "move": "{piece} naar {square}", "capture": "{piece} slaat op {square}", "origin": "{piece} van {square}",
-            "promotion": "promotie tot {piece}", "castleKingside": "Korte rokade", "castleQueenside": "Lange rokade",
-            "check": "schaak", "checkmate": "schaakmat"
+            "advantage": [
+                "Je staat duidelijk verloren",
+                "Je staat verloren",
+                "Je staat iets slechter",
+                "De stelling is gelijk",
+                "Je staat iets beter",
+                "Je staat gewonnen",
+                "Je staat duidelijk gewonnen"
+            ],
+            "lang": "nl-NL",
+            "pieces": {
+                "K": "Koning",
+                "Q": "Dame",
+                "R": "Toren",
+                "B": "Loper",
+                "N": "Paard"
+            },
+            "move": "{piece} naar {square}",
+            "capture": "{piece} slaat op {square}",
+            "origin": "{piece} van {square}",
+            "promotion": "promotie tot {piece}",
+            "castleKingside": "Korte rokade",
+            "castleQueenside": "Lange rokade",
+            "check": "schaak",
+            "checkmate": "schaakmat"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Zettijd tegenstander (ms)",
@@ -709,12 +1323,66 @@
             "addValuePointHint": "Een punt aan de geselecteerde lijn toevoegen",
             "textStepHint": "De tekst verandert bij elk punt. Kies een opgeslagen optie of voer aangepaste tekst in en kies Tekst gebruiken; labels worden niet geïnterpoleerd.",
             "invalidEngineText": "Deze engine-optie mag geen punthaken of besturingstekens bevatten en mag niet het gereserveerde woord \"value\" zijn.",
-            "title": "Dynamische instellingen", "subtitle": "Pas instellingen aan het spel aan", "addLine": "＋ Lijn", "removeLine": "Lijn verwijderen", "addPoint": "＋ Punt", "deletePoint": "Punt verwijderen", "curve": "Curve", "selectLine": "Selecteer een lijn", "step": "Trappen", "linear": "Lineair", "smooth": "Vloeiend",
-            "pieceCount": "Aantal stukken", "moveNumber": "Zetnummer", "evaluation": "Evaluatie (jouw voordeel, cp)", "close": "Editor sluiten", "variable": "Grafiekvariabele", "chooseSetting": "Instelling bewerken", "zoomIn": "Inzoomen", "zoomOut": "Uitzoomen", "fit": "Grafiek passend maken", "coordinates": "Puntcoördinaten", "pointX": "X-waarde van punt", "pointY": "Y-waarde van punt",
-            "evaluationHint": "Jouw voordeel: negatief is verlies, nul gelijk, positief winst. Gebruikt de laatst voltooide hoofdevaluatie.", "fitHint": "Beide assen passend maken met ruimte rond de lijn", "graphHint": "Sleep punten om ze te verplaatsen en lege ruimte om te pannen. Knijp of scroll om te zoomen. Pijlen verplaatsen het punt; Shift tien stappen. Delete verwijdert het.", "exitFullscreen": "Volledig scherm verlaten", "fullscreen": "Grafiek op volledig scherm", "instance": "Instantie", "equal": "Gelijk (0 cp)",
-            "visibility": "Curve tonen en toepassen of verbergen en uitschakelen", "enableLine": "{setting} van {profile} inschakelen en tonen", "selectedLine": "Geselecteerd: {setting}, {profile}", "chooseLine": "Selecteer {setting}, {profile}", "currentValue": "Huidige waarde van {setting}", "otherVariable": "Geen lijnen voor {variable}. Bestaande curves gebruiken ", "noLines": "Geen lijnen. Kies een instelling en daarna ＋ Lijn.", "existingCurve": "Eén curve per instelling en profiel voorkomt conflicten. Huidige variabele: {variable}. Bewerk of verwijder de curve om te wisselen.",
-            "addForProfile": "{setting} toevoegen voor {profile}", "enableFirst": "Schakel de lijn in de legenda in om punten toe te voegen", "addPointHint": "Punt met gehele waarden toevoegen", "stepLocked": "Trappen zijn vastgelegd voor deze instelling.", "editing": "{setting} van {profile} bewerken.", "removeFromProfile": "{setting} uit {profile} verwijderen", "point": "Punt {number}", "selectPoint": "Kies een punt om de coördinaten te bewerken.", "profileLines": "Profiellijnen voor {setting}",
-            "saveError": "Grafiek opslaan mislukt. Controleer de userscript-verbinding.", "variableLink": "Bestaande curves van {variable} openen", "removeConfirm": "Lijn {setting} uit profiel \"{profile}\" verwijderen?\n\nAlle punten worden verwijderd en de opgeslagen standaardwaarde wordt hersteld.", "none": "Geen", "savedDefault": "Opgeslagen standaard", "unavailable": "{value} (niet beschikbaar)", "override": "Dynamische overschrijving actief: {value} ({variable}: {position}).", "waiting": "Curve ingeschakeld · wachten op {variable}.", "defaultActive": "Curve ingeschakeld · opgeslagen standaard gebruikt.", "disabled": "Dynamische curve uitgeschakeld.", "noCurve": "Geen dynamische curve ingeschakeld.", "description": "Opgeslagen waarde: {value}. Het veld bewaart deze bewerkbare waarde voor gebruik zonder curve. Open dynamische instellingen om de curve te bewerken.", "openSetting": "Dynamische instellingen voor {setting} openen"
+            "title": "Dynamische instellingen",
+            "subtitle": "Pas instellingen aan het spel aan",
+            "addLine": "＋ Lijn",
+            "removeLine": "Lijn verwijderen",
+            "addPoint": "＋ Punt",
+            "deletePoint": "Punt verwijderen",
+            "curve": "Curve",
+            "selectLine": "Selecteer een lijn",
+            "step": "Trappen",
+            "linear": "Lineair",
+            "smooth": "Vloeiend",
+            "pieceCount": "Aantal stukken",
+            "moveNumber": "Zetnummer",
+            "evaluation": "Evaluatie (jouw voordeel, cp)",
+            "close": "Editor sluiten",
+            "variable": "Grafiekvariabele",
+            "chooseSetting": "Instelling bewerken",
+            "zoomIn": "Inzoomen",
+            "zoomOut": "Uitzoomen",
+            "fit": "Grafiek passend maken",
+            "coordinates": "Puntcoördinaten",
+            "pointX": "X-waarde van punt",
+            "pointY": "Y-waarde van punt",
+            "evaluationHint": "Jouw voordeel: negatief is verlies, nul gelijk, positief winst. Gebruikt de laatst voltooide hoofdevaluatie.",
+            "fitHint": "Beide assen passend maken met ruimte rond de lijn",
+            "graphHint": "Sleep punten om ze te verplaatsen en lege ruimte om te pannen. Knijp of scroll om te zoomen. Pijlen verplaatsen het punt; Shift tien stappen. Delete verwijdert het.",
+            "exitFullscreen": "Volledig scherm verlaten",
+            "fullscreen": "Grafiek op volledig scherm",
+            "instance": "Instantie",
+            "equal": "Gelijk (0 cp)",
+            "visibility": "Curve tonen en toepassen of verbergen en uitschakelen",
+            "enableLine": "{setting} van {profile} inschakelen en tonen",
+            "selectedLine": "Geselecteerd: {setting}, {profile}",
+            "chooseLine": "Selecteer {setting}, {profile}",
+            "currentValue": "Huidige waarde van {setting}",
+            "otherVariable": "Geen lijnen voor {variable}. Bestaande curves gebruiken ",
+            "noLines": "Geen lijnen. Kies een instelling en daarna ＋ Lijn.",
+            "existingCurve": "Eén curve per instelling en profiel voorkomt conflicten. Huidige variabele: {variable}. Bewerk of verwijder de curve om te wisselen.",
+            "addForProfile": "{setting} toevoegen voor {profile}",
+            "enableFirst": "Schakel de lijn in de legenda in om punten toe te voegen",
+            "addPointHint": "Punt met gehele waarden toevoegen",
+            "stepLocked": "Trappen zijn vastgelegd voor deze instelling.",
+            "editing": "{setting} van {profile} bewerken.",
+            "removeFromProfile": "{setting} uit {profile} verwijderen",
+            "point": "Punt {number}",
+            "selectPoint": "Kies een punt om de coördinaten te bewerken.",
+            "profileLines": "Profiellijnen voor {setting}",
+            "saveError": "Grafiek opslaan mislukt. Controleer de userscript-verbinding.",
+            "variableLink": "Bestaande curves van {variable} openen",
+            "removeConfirm": "Lijn {setting} uit profiel \"{profile}\" verwijderen?\n\nAlle punten worden verwijderd en de opgeslagen standaardwaarde wordt hersteld.",
+            "none": "Geen",
+            "savedDefault": "Opgeslagen standaard",
+            "unavailable": "{value} (niet beschikbaar)",
+            "override": "Dynamische overschrijving actief: {value} ({variable}: {position}).",
+            "waiting": "Curve ingeschakeld · wachten op {variable}.",
+            "defaultActive": "Curve ingeschakeld · opgeslagen standaard gebruikt.",
+            "disabled": "Dynamische curve uitgeschakeld.",
+            "noCurve": "Geen dynamische curve ingeschakeld.",
+            "description": "Opgeslagen waarde: {value}. Het veld bewaart deze bewerkbare waarde voor gebruik zonder curve. Open dynamische instellingen om de curve te bewerken.",
+            "openSetting": "Dynamische instellingen voor {setting} openen"
         },
         "activityLog": {
             "showMilliseconds": "Alleen seconden en milliseconden tonen",
@@ -725,10 +1393,36 @@
             "copyFailed": "Kopiëren mislukt: {error}",
             "enableLogging": "Activiteitenregistratie staat UIT - klik om in te schakelen",
             "disableLogging": "Activiteitenregistratie staat aan - klik om uit te schakelen",
-            "profile": "Profiel", "engine": "Engine", "site": "Website", "externalEngine": "Externe engine",
-            "search": "Zoeken", "searchPlaceholder": "Log doorzoeken…", "discordMessagePlaceholder": "Typ hier je Discord-bericht…",
-            "title": "Activiteitenlogboek", "subtitle": "Engineberichten, dynamische wijzigingen, waarschuwingen en fouten", "show": "Toon", "clear": "Logboek wissen", "filter": "Filter op type", "all": "Alle activiteit", "close": "Logboek sluiten", "instance": "Instantie", "empty": "Nog geen vermeldingen.", "status": "{shown} getoond · {total} totaal",
-            "types": { "engine-input": "Engine-invoer", "engine-output": "Engine-uitvoer", "dynamic-change": "Dynamische wijzigingen", "setting-change": "Instellingswijzigingen", "engine": "Enginelevenscyclus", "instance": "Instantielevenscyclus", "game": "Spelgebeurtenissen", "site": "Siteberichten", "warning": "Waarschuwingen", "error": "Fouten", "app": "Appgebeurtenissen" }
+            "profile": "Profiel",
+            "engine": "Engine",
+            "site": "Website",
+            "externalEngine": "Externe engine",
+            "search": "Zoeken",
+            "searchPlaceholder": "Log doorzoeken…",
+            "discordMessagePlaceholder": "Typ hier je Discord-bericht…",
+            "title": "Activiteitenlogboek",
+            "subtitle": "Engineberichten, dynamische wijzigingen, waarschuwingen en fouten",
+            "show": "Toon",
+            "clear": "Logboek wissen",
+            "filter": "Filter op type",
+            "all": "Alle activiteit",
+            "close": "Logboek sluiten",
+            "instance": "Instantie",
+            "empty": "Nog geen vermeldingen.",
+            "status": "{shown} getoond · {total} totaal",
+            "types": {
+                "engine-input": "Engine-invoer",
+                "engine-output": "Engine-uitvoer",
+                "dynamic-change": "Dynamische wijzigingen",
+                "setting-change": "Instellingswijzigingen",
+                "engine": "Enginelevenscyclus",
+                "instance": "Instantielevenscyclus",
+                "game": "Spelgebeurtenissen",
+                "site": "Siteberichten",
+                "warning": "Waarschuwingen",
+                "error": "Fouten",
+                "app": "Appgebeurtenissen"
+            }
         },
         "profileRemovalWarning": "Weet je zeker dat je dit profiel wilt verwijderen?\n\nDeze actie kan niet ongedaan worden gemaakt.",
         "settingsResetWarning": "Weet je zeker dat je de instellingen wilt resetten?\n\nLet op: hiermee reset je al je instellingen. Dit kun je niet ongedaan maken!",
@@ -784,5 +1478,7 @@
         "desInputSubtitle": "Dynamisch toegevoegde instelling",
         "engineTextFileHint": "Plak de inhoud, geen pad. Laat leeg voor standaardwaarden. Wijzigingen starten de engine opnieuw."
     },
-    "contributors": ["Kunstmatige intelligentie"]
+    "contributors": [
+        "Kunstmatige intelligentie"
+    ]
 }

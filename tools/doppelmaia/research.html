@@ -4,6 +4,8 @@
     <script src="../../assets/js/domain-redirect.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
     <title>DoppelMaia Research Notebook / A.C.A.S</title>
     <meta name="description" content="What personal chess training can learn, how many games it needs, browser training times and the evidence behind DoppelMaia.">
     <link rel="canonical" href="https://acaschess.com/tools/doppelmaia/research.html">
@@ -16,6 +18,9 @@
     <link rel="stylesheet" href="personalized-maia.css">
     <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css">
     <link rel="icon" href="../../favicon.ico">
+    <script defer type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
 </head>
 <body>
     <main>
@@ -29,6 +34,7 @@
                 <a href="../" aria-current="page" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
                 <a href="https://github.com/Psyyke/A.C.A.S" class="fancy-btn" aria-label="View source on GitHub"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
@@ -253,19 +259,19 @@
                     <p>Keep <code>WEBGPU_MATMUL_PROGRAM_TYPE=3</code> and <code>WEBGPU_CPU_FORWARD=false</code>. Automatic SplitK previously produced incorrect transposed gradient products. Preserve the source rounded constants even with Float32 arithmetic. Changing these choices requires new forward, gradient and training checks.</p>
                     <h3>Where the code lives</h3>
                     <ul>
-                        <li><a href="data.js">Game preparation</a> and <a href="preparation.js">the import flow</a> handle parsing, whole game splits and the position budget.</li>
-                        <li><a href="maia3-transformer.js">The differentiable model</a> and <a href="transformer-training.js">the training loop</a> contain the browser method.</li>
-                        <li><a href="maia3-model.js">Model conversion</a> preserves learned weights while changing the history wrapper and exporting compatible graphs.</li>
-                        <li><a href="../../app/assets/engines/Maia3/tensor.js">Shared encoding</a>, <a href="../../app/assets/engines/Maia3/maiaEngine.js">engine history</a> and <a href="../../app/assets/engines/Maia3/maiaWorker.js">the actual app worker</a> keep inference aligned.</li>
-                        <li><a href="experiments/context_training.py">Native training</a> and <a href="experiments/context_evaluation.py">source checks and held out evaluation</a> reproduce the development comparison.</li>
-                        <li><a href="experiments/phase_review.py">Phase analysis</a> describes the already examined predictions without fitting new models to them.</li>
-                        <li><a href="experiments/game_budget_study.py">The game budget comparison</a> tests smaller training libraries on fixed development validation boards.</li>
-                        <li><a href="experiments/creative_study.py">The creative screen</a> tries different training recipes and checkpoint averages. <a href="experiments/creative_holdout.py">The later source collector</a> and <a href="experiments/creative_evaluate.py">frozen comparisons</a> keep subsequent confirmation separate from development.</li>
-                        <li><a href="experiments/creative_app_reference.py">Later candidate references</a> reuse the <a href="experiments/finetune_browser.mjs">actual app parity runner</a> rather than inventing a separate browser inference path.</li>
-                        <li><a href="personality.js">Personality objectives</a> and <a href="personality-evidence.json">curated evidence</a> retain the exact tested configurations. Picker descriptions are display text, not new model settings.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/data.js" target="_blank" rel="noopener noreferrer">Game preparation</a> and <a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/preparation.js" target="_blank" rel="noopener noreferrer">the import flow</a> handle parsing, whole game splits and the position budget.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/maia3-transformer.js" target="_blank" rel="noopener noreferrer">The differentiable model</a> and <a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/transformer-training.js" target="_blank" rel="noopener noreferrer">the training loop</a> contain the browser method.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/maia3-model.js" target="_blank" rel="noopener noreferrer">Model conversion</a> preserves learned weights while changing the history wrapper and exporting compatible graphs.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/app/assets/engines/Maia3/tensor.js" target="_blank" rel="noopener noreferrer">Shared encoding</a>, <a href="https://github.com/Psyyke/A.C.A.S/blob/main/app/assets/engines/Maia3/maiaEngine.js" target="_blank" rel="noopener noreferrer">engine history</a> and <a href="https://github.com/Psyyke/A.C.A.S/blob/main/app/assets/engines/Maia3/maiaWorker.js" target="_blank" rel="noopener noreferrer">the actual app worker</a> keep inference aligned.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/context_training.py" target="_blank" rel="noopener noreferrer">Native training</a> and <a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/context_evaluation.py" target="_blank" rel="noopener noreferrer">source checks and held out evaluation</a> reproduce the development comparison.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/phase_review.py" target="_blank" rel="noopener noreferrer">Phase analysis</a> describes the already examined predictions without fitting new models to them.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/game_budget_study.py" target="_blank" rel="noopener noreferrer">The game budget comparison</a> tests smaller training libraries on fixed development validation boards.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/creative_study.py" target="_blank" rel="noopener noreferrer">The creative screen</a> tries different training recipes and checkpoint averages. <a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/creative_holdout.py" target="_blank" rel="noopener noreferrer">The later source collector</a> and <a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/creative_evaluate.py" target="_blank" rel="noopener noreferrer">frozen comparisons</a> keep subsequent confirmation separate from development.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/creative_app_reference.py" target="_blank" rel="noopener noreferrer">Later candidate references</a> reuse the <a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/finetune_browser.mjs" target="_blank" rel="noopener noreferrer">actual app parity runner</a> rather than inventing a separate browser inference path.</li>
+                        <li><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/personality.js" target="_blank" rel="noopener noreferrer">Personality objectives</a> and <a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/personality-evidence.json" target="_blank" rel="noopener noreferrer">curated evidence</a> retain the exact tested configurations. Picker descriptions are display text, not new model settings.</li>
                     </ul>
                     <h3>Reproduce without erasing the evidence</h3>
-                    <p>Use the pinned CUDA environment from the <a href="experiments/finetune_README.md#reproduction">native reproduction notes</a>. Set <code>$python</code> to its Python executable. Run commands from the repository root and keep large GPU jobs serial. Windows commit capacity can run out even when physical RAM appears available.</p>
+                    <p>Use the pinned CUDA environment from the <a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/finetune_README.md#reproduction" target="_blank" rel="noopener noreferrer">native reproduction notes</a>. Set <code>$python</code> to its Python executable. Run commands from the repository root and keep large GPU jobs serial. Windows commit capacity can run out even when physical RAM appears available.</p>
                     <pre><code>&amp; $python tools\doppelmaia\experiments\phase_review_test.py
 &amp; $python tools\doppelmaia\experiments\game_budget_test.py
 &amp; $python tools\doppelmaia\experiments\phase_review.py temp\doppelmaia-unseen-v4\data\human-dataset.json temp\doppelmaia-unseen-v4\evaluation-v2 temp\doppelmaia-research-20261110\phase-review.json
@@ -276,7 +282,7 @@ node --test --test-concurrency=1 tests\doppelmaia-history.test.mjs tests\doppelm
                     <p>The local detailed review and downloadable selected models are under <code>temp\doppelmaia-unseen-v4\evaluation-v2</code>. The interpretation and timing work is under <code>temp\doppelmaia-research-20261110</code>. The latest screen, complete followup, later source games and frozen comparisons are under <code>temp\doppelmaia-creative-20261110</code>. These local research artifacts are not assumed to be installed on the public website.</p>
                     <p>Preparing the six-account development dataset required scanning 72 million archive games. Training used 159,546 personal moves, not the whole archive. Source checks cover 206,262 examples from 7,097 original games. Training, validation and test have global chronological boundaries. Checkpoints, source snapshots, model hashes and raw predictions remain available.</p>
                     <p>Do not edit the preserved experiment sources and continue into the same output folder. Use a new folder for changed data, code or settings. Preserve the BOT-account corrections, unsuccessful experiments and the distinction between validation findings and results on untouched test games.</p>
-                    <p><a href="README.md">Detailed technical archive</a> and <a href="experiments/finetune_README.md">native experiment notes</a> contain the longer history.</p>
+                    <p><a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/README.md" target="_blank" rel="noopener noreferrer">Detailed technical archive</a> and <a href="https://github.com/Psyyke/A.C.A.S/blob/main/tools/doppelmaia/experiments/finetune_README.md" target="_blank" rel="noopener noreferrer">native experiment notes</a> contain the longer history.</p>
                 </section>
             </article>
         </div>

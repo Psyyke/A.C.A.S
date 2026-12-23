@@ -27,13 +27,11 @@
         body { margin: 0; min-height: 100vh; display: flex; padding: 16px; color: #000; font: 18px/1.5 monospace; background-color: #c5b8a575;
             background-image: linear-gradient(45deg, rgba(0, 0, 0, 0.05) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.05) 75%, rgba(0, 0, 0, 0.05)), linear-gradient(45deg, rgba(0, 0, 0, 0.05) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.05) 75%, rgba(0, 0, 0, 0.05));
             background-size: 122.4px 122.4px; background-position: 0 0, 61.2px 61.2px; }
+        body * { -webkit-text-stroke: 0.5px currentColor; }
         p { margin: 12px 0; }
         .tool-note { font-size: 16px; }
         .tool-note a { color: #000; font-weight: 700; }
-        .tool-panel { position: relative; isolation: isolate; width: 100%; max-width: 900px; min-width: 0; margin: auto; padding: 24px; border: 5px solid transparent; border-bottom-width: 15px; border-radius: 12px;
-            background-image: linear-gradient(90deg, #a8761a 0%, #f0cf62 25%, #d9a830 50%, #a8761a 75%, #a8761a 100%);
-            background-origin: border-box; background-size: 360px 100%; animation: panelGoldShift 4s linear infinite; }
-        .tool-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: white; pointer-events: none; }
+        .tool-panel { position: relative; width: 100%; max-width: 900px; min-width: 0; margin: auto; padding: 24px; border: 3px solid #121212; border-bottom-width: 7px; border-radius: 8px; background: white; }
         .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
         .tool-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 700; }
         input, select, .tool-button { width: 100%; padding: 12px 14px; color: #000; background: white; border: 2px solid #000; border-bottom-width: 5px; border-radius: 5px; font: 600 16px/1.4 monospace; }
@@ -43,21 +41,21 @@
         .install-button { background-color: #d9ac36;
             background-image: linear-gradient(90deg, #e3b844 0%, #fbe38a 25%, #f6d365 50%, #e3b844 75%, #e3b844 100%), linear-gradient(90deg, #a8761a 0%, #f0cf62 25%, #d9a830 50%, #a8761a 75%, #a8761a 100%);
             background-origin: padding-box, border-box; background-clip: padding-box, border-box; background-size: 360px 100%, 360px 100%;
-            color: #3b2808; text-shadow: 0 1px 0 #ffefb8a6; font-weight: 900; border-color: transparent; padding-left: 28px; padding-right: 28px; animation: installGoldShift 4s linear infinite; }
-        @keyframes panelGoldShift { from { background-position: 0 0; } to { background-position: 360px 0; } }
+            color: #3b2808; text-shadow: 0 1px 0 #ffefb8a6; font-weight: 900; -webkit-text-stroke: 1px rgb(0 0 0); border-color: transparent; padding-left: 28px; padding-right: 28px; animation: installGoldShift 4s linear infinite; }
         @keyframes installGoldShift { from { background-position: 0 0, 0 0; } to { background-position: 360px 0, 360px 0; } }
         button:hover:not(:disabled), .tool-button:hover { filter: brightness(1.05); }
         .install-button:hover:not(:disabled) { filter: brightness(1.08) saturate(1.1); box-shadow: 0 0 10px rgb(255 214 90 / 45%); }
-        .tool-button:active:not(:disabled) { min-height: 0; border-bottom-width: 2px; transform: translateY(3px); margin-bottom: 3px; }
+        .tool-button:active:not(:disabled) { min-height: 51px; border-bottom-width: 2px; transform: translateY(3px); margin-bottom: 3px; }
         .install-button:active:not(:disabled) { box-shadow: 0 0 8px rgb(255 214 90 / 50%); animation-duration: 2s; }
-        @media (prefers-reduced-motion: reduce) { .tool-panel, .install-button { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .install-button { animation: none; } }
         :focus-visible { outline: 3px solid #5f8895; outline-offset: 3px; }
         :disabled { opacity: 0.55; cursor: not-allowed; }
         .more-options { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgb(33 58 67 / 18%); }
         #status { overflow-wrap: anywhere; font-size: 16px; font-weight: 700; }
         #status[data-error="true"] { color: #9c2525; }
         @media (max-width: 768px) {
-            .tool-panel { padding: 18px; }
+            body { padding: 0; background: white; }
+            .tool-panel { max-width: none; min-height: 100vh; margin: 0; padding: 18px; border: 0; border-radius: 0; }
         }
         @media (max-width: 480px) { .fields { grid-template-columns: minmax(0, 1fr); } .actions > * { width: 100%; } }
     </style>

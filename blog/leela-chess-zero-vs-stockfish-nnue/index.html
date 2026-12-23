@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Leela Chess Zero vs. Stockfish NNUE: MCTS vs Alpha-Beta / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="How Lc0 policy + MCTS search differs from Stockfish NNUE alpha-beta pruning, why depth-1 Stockfish misses mate in 1, and why 1-node policy nets work.">
+    <meta property="og:title" content="Leela Chess Zero vs. Stockfish NNUE: MCTS vs Alpha-Beta / A.C.A.S">
+    <meta property="og:description" content="How Lc0 policy + MCTS search differs from Stockfish NNUE alpha-beta pruning, why depth-1 Stockfish misses mate in 1, and why 1-node policy nets work.">
+    <meta property="og:url" content="https://acaschess.com/blog/leela-chess-zero-vs-stockfish-nnue/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-lc0-vs-stockfish-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of a cool cat wearing round sunglasses beside a delicate bonsai tree and a small wind-up mechanical fish">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Leela Chess Zero vs. Stockfish NNUE: MCTS vs Alpha-Beta / A.C.A.S">
+    <meta name="twitter:description" content="How Lc0 policy + MCTS search differs from Stockfish NNUE alpha-beta pruning, why depth-1 Stockfish misses mate in 1, and why 1-node policy nets work.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-lc0-vs-stockfish-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of a cool cat wearing round sunglasses beside a delicate bonsai tree and a small wind-up mechanical fish">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/leela-chess-zero-vs-stockfish-nnue/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Leela Chess Zero vs. Stockfish NNUE: How MCTS Policy Nets Think Differently","description":"How Lc0 policy + MCTS search differs from Stockfish NNUE alpha-beta pruning, why depth-1 Stockfish misses mate in 1, and why 1-node policy nets work.","datePublished":"2026-12-07","url":"https://acaschess.com/blog/leela-chess-zero-vs-stockfish-nnue/","image":"https://acaschess.com/assets/images/blog/blog-lc0-vs-stockfish-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/leela-chess-zero-vs-stockfish-nnue/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Leela Chess Zero vs. Stockfish NNUE","item":"https://acaschess.com/blog/leela-chess-zero-vs-stockfish-nnue/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-lc0-vs-stockfish-hero.jpg" alt="Hand-drawn ink sketch of a cool cat wearing round sunglasses beside a delicate bonsai tree and a small wind-up mechanical fish">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Leela Chess Zero vs. Stockfish NNUE</span>
+                    </nav>
+                    <h1>Leela Chess Zero vs. Stockfish NNUE: MCTS vs. Alpha-Beta</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>6 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>Both Leela and Stockfish use neural networks now, so the old "neural vs brute-force" split hasn't been true since 2020. The real difference is how they search. Stockfish pairs a fast value-only NNUE network (~1 million nodes/sec in WASM) with alpha-beta pruning to refute tactics. Leela runs a much larger policy-and-value network inside Monte Carlo Tree Search (MCTS) to focus visits on the few best-looking moves.</p>
+                    <p>A.C.A.S runs Stockfish, Lc0 (via ONNX Runtime), and Maia 3 in the same browser tab, and you can convert custom Lc0 weights with <a href="../../tools/leela2onnx/">Leela to ONNX</a>.</p>
+
+                    <h2>Value-only (Stockfish NNUE) vs. Policy + Value (Lc0 / Maia)</h2>
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Stockfish 18 (Alpha-Beta + NNUE)</th>
+                                    <th>Leela Chess Zero (MCTS + Policy/Value Net)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>What the net outputs</strong></td>
+                                    <td>One scalar score (value only) for a leaf position</td>
+                                    <td>A probability for <em>every</em> legal move (policy head) plus Win/Draw/Loss odds (value head)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Nodes per second (browser CPU)</strong></td>
+                                    <td>~570,000 to 1,150,000 nodes/sec</td>
+                                    <td>~20 to 400 nodes/sec (huge transformer/convnet per node; needs WebGPU/GPU to fly)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>How it searches</strong></td>
+                                    <td>Iterative deepening Alpha-Beta pruning: checks every legal branch to depth D, aggressively pruning refutations</td>
+                                    <td>Selective PUCT Monte Carlo Tree Search: spends 90% of visits exploring the 2 or 3 highest-policy ideas deeply</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>At 1 node (zero lookahead)</strong></td>
+                                    <td>Cannot even pick a move without evaluating every child</td>
+                                    <td>Policy head already plays ~1600 to 2200+ chess without looking a single ply ahead</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Depth-1 Stockfish walking into mate in 1</h2>
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-horizon-depth1.svg" alt="Board where depth-1 Stockfish 18 Lite plays Rxc4 walking into mate in 1 Qxc1 while depth 2 plays Rd1">
+                        <div>
+                            <p>Strip tree search away from an alpha-beta engine and it goes blind to forcing replies. In <code>6k1/5ppp/8/8/2b5/8/1q3PPP/2R3K1 w - - 0 1</code>, White's back rank is undefended while Black's queen eyes <code>c1</code>.</p>
+                            <p>At <strong><code>depth 1</code></strong> (17 nodes), <strong>Stockfish 18 Lite</strong> plays <strong><code>Rxc4??</code></strong> (red arrow), grabbing the bishop and walking straight into <code>Qxc1#</code>. At <code>depth 2</code> (113 nodes), it switches to <code>Rd1</code> (green arrow) to guard the back rank.</p>
+                        </div>
+                    </div>
+
+                    <!-- Editable SVG Chart: Node Growth & Horizon Escape -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 244" role="img" aria-label="Chart showing Stockfish 18 Lite nodes searched from depth 1 (17 nodes, blundering Rxc4) up to depth 12 (10,059 nodes) on the back-rank trap">
+                            <rect x="0" y="0" width="760" height="244" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Alpha-Beta Depth Scaling on the Back-Rank Trap (Stockfish 18 Lite)</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="13" font-weight="600" fill="#5b747e">Depth 1 misses mate in 1; depth 2 escapes, and eval settles by depth 8.</text>
+
+                            <!-- Horizontal log-ish visual bars for depth 1, 2, 4, 8, 12 -->
+                            <line x1="175" y1="62" x2="175" y2="216" stroke="#8da7ad" stroke-width="1.5"/>
+
+                            <text x="165" y="83" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#a62b2b">Depth 1 (17 nodes)</text>
+                            <rect x="175" y="68" width="28" height="20" rx="3" fill="#c95b5b"/>
+                            <text x="211" y="83" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#a62b2b">Plays Rxc4?? (walks into Qxc1# mate in 1)</text>
+
+                            <text x="165" y="116" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Depth 2 (113 nodes)</text>
+                            <rect x="175" y="101" width="74" height="20" rx="3" fill="#2c7a5b"/>
+                            <text x="257" y="116" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">Plays Rd1 (-3.34) saves back rank</text>
+
+                            <text x="165" y="149" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Depth 4 (161 nodes)</text>
+                            <rect x="175" y="134" width="110" height="20" rx="3" fill="#2c7a5b"/>
+                            <text x="293" y="149" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Plays Rd1 (-3.74)</text>
+
+                            <text x="165" y="182" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Depth 8 (1,323 nodes)</text>
+                            <rect x="175" y="167" width="245" height="20" rx="3" fill="#4d7785"/>
+                            <text x="428" y="182" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Plays Rd1 (-5.50, sees full loss)</text>
+
+                            <text x="165" y="215" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Depth 12 (10.1k nodes)</text>
+                            <rect x="175" y="200" width="415" height="20" rx="3" fill="#213a43"/>
+                            <text x="598" y="215" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Plays Re1 (-5.56)</text>
+                        </svg>
+                        <figcaption>Measured directly on Stockfish 18 Lite: alpha-beta depends on multi-ply search to catch forcing replies, whereas a policy network bakes pattern recognition straight into node 1.</figcaption>
+                    </figure>
+
+                    <h2>Why 1-node policy nets work without search</h2>
+                    <p>At <strong>Search Nodes = 1</strong>, Lc0 does zero tree search. It passes the board (plus its last 8 plies of history) through the neural net once and picks the top move from its 1,858-move policy head. With more nodes, PUCT picks which move <span class="acas-math-inline" data-latex="a"><i>a</i></span> to expand next by balancing average value against policy-weighted exploration:</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="\operatorname{PUCT}(s, a) = Q(s, a) + c_{\mathrm{puct}}\, P(s, a)\,\frac{\sqrt{\sum_{b} N(s, b)}}{1 + N(s, a)}" data-fallback="PUCT(s, a) = Q(s, a) + c_puct * P(s, a) * sqrt(sum_b N(s, b)) / (1 + N(s, a))" role="math" aria-label="PUCT of s and a equals Q of s and a plus c_puct times P of s and a times the square root of the sum over b of N of s and b, divided by 1 plus N of s and a"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="Q(s, a)"><i>Q</i>(<i>s</i>, <i>a</i>)</span> is the mean backed-up value of move <span class="acas-math-inline" data-latex="a"><i>a</i></span> in position <span class="acas-math-inline" data-latex="s"><i>s</i></span>, <span class="acas-math-inline" data-latex="P(s, a)"><i>P</i>(<i>s</i>, <i>a</i>)</span> is the neural network's prior policy probability for move <span class="acas-math-inline" data-latex="a"><i>a</i></span>, <span class="acas-math-inline" data-latex="N(s, a)"><i>N</i>(<i>s</i>, <i>a</i>)</span> is its visit count, and <span class="acas-math-inline" data-latex="c_{\mathrm{puct}}"><i>c</i><sub>puct</sub></span> controls exploration weight.</p>
+                    </div>
+
+                    <p>Because the net has already seen millions of games, back-rank mates, development squares, and knight forks are baked into <span class="acas-math-inline" data-latex="P(s, a)"><i>P</i>(<i>s</i>, <i>a</i>)</span> before any search happens.</p>
+                    <ul>
+                        <li><strong>Stockfish NNUE wins on browser CPUs and sharp tactics.</strong> At over 1,000,000 nodes/sec in WASM, it verifies 18-ply forcing lines without needing a GPU.</li>
+                        <li><strong>Lc0 and Maia win on intuition and human-like play.</strong> Even at 1 node, a policy head mimics human habits (which is why <a href="../../tools/doppelmaia/">DoppelMaia</a> fine-tunes Maia 3 instead of Stockfish), and on a GPU with MCTS, Lc0 handles closed fortresses and long positional squeezes well.</li>
+                    </ul>
+                    <p>To try real Lc0 weights in your browser, drop any <code>.pb.gz</code> file into <a href="../../tools/leela2onnx/">Leela to ONNX</a> and load it in A.C.A.S.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../can-chess-engines-have-playing-styles/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">Can Chess Engines Have Real Playing Styles?</span></a>
+                        <a href="../reading-chessboards-from-screen-pixels/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Reading a Chessboard From Screen Pixels in 2 ms</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

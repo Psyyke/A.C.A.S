@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>How Engine Elo Limiting Works (Why 1200 Bots Throw) / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Testing Stockfish 18 Lite across UCI_Elo, fixed Depth, Search Nodes, and Funneling: why UCI_Elo 1350 hangs knights and why Maia 3 needs 1 node.">
+    <meta property="og:title" content="How Engine Elo Limiting Works (Why 1200 Bots Throw) / A.C.A.S">
+    <meta property="og:description" content="Testing Stockfish 18 Lite across UCI_Elo, fixed Depth, Search Nodes, and Funneling: why UCI_Elo 1350 hangs knights and why Maia 3 needs 1 node.">
+    <meta property="og:url" content="https://acaschess.com/blog/how-engine-elo-limiting-works/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-elo-limiting-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn pencil sketch showing a knight fork attacking a king and rook on a mini board alongside a white queen diving into a trash can">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Engine Elo Limiting Works (Why 1200 Bots Throw) / A.C.A.S">
+    <meta name="twitter:description" content="Testing Stockfish 18 Lite across UCI_Elo, fixed Depth, Search Nodes, and Funneling: why UCI_Elo 1350 hangs knights and why Maia 3 needs 1 node.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-elo-limiting-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn pencil sketch showing a knight fork attacking a king and rook on a mini board alongside a white queen diving into a trash can">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/how-engine-elo-limiting-works/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Why '1200 Elo' Stockfish Plays Nothing Like a 1200 Human","description":"Testing Stockfish 18 Lite across UCI_Elo, fixed Depth, Search Nodes, and Funneling: why UCI_Elo 1350 hangs knights and why Maia 3 needs 1 node.","datePublished":"2026-12-14","url":"https://acaschess.com/blog/how-engine-elo-limiting-works/","image":"https://acaschess.com/assets/images/blog/blog-elo-limiting-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/how-engine-elo-limiting-works/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"How Engine Elo Limiting Works","item":"https://acaschess.com/blog/how-engine-elo-limiting-works/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-elo-limiting-hero.jpg" alt="Hand-drawn pencil sketch showing a knight fork attacking a king and rook on a mini board alongside a white queen diving into a trash can">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>How Engine Elo Limiting Works</span>
+                    </nav>
+                    <h1>Why "1200 Elo" Stockfish Plays Nothing Like a 1200 Human</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>6 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>If you set Stockfish to 1200 Elo, it plays like a grandmaster for ten moves and then randomly hangs a knight into three defenders. Lowering the rating slider does not give it a beginner brain. It still understands chess at 3400+ strength, so to average 1200 Elo it rolls dice and picks a bad move on purpose every so often.</p>
+
+                    <h2>Why 1350 Stockfish throws pieces</h2>
+                    <p>Dragging <a target="_blank" href="../../app/?shl=engineElo">Engine Elo</a> to 1350 turns on Stockfish's built-in strength limiter. Instead of evaluating the board worse, it looks at its top moves, adds random noise to their scores, and hopes a worse move floats to the top often enough to drop its win rate.</p>
+                    <p>Engines measure mistakes in <em>centipawns</em> (100 cp = one pawn). At 1350, Stockfish's average mistake looks fine, but compare its median move against its worst 5% and the rollercoaster jumps right out:</p>
+
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 286" role="img" aria-label="Grouped bar chart comparing median centipawn loss against 95th-percentile blunder spikes across Stockfish throttling modes">
+                            <rect x="0" y="0" width="760" height="286" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Typical Move Loss vs. Worst Blunders (Stockfish 18 Lite)</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">24 test positions compared against a depth-12 reference search, measured in centipawns.</text>
+
+                            <rect x="218" y="55" width="13" height="11" rx="2" fill="#2c7a5b"/>
+                            <text x="236" y="65" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">Median move (50th pct)</text>
+                            <rect x="406" y="55" width="13" height="11" rx="2" fill="#c95b5b"/>
+                            <text x="424" y="65" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#213a43">95th-percentile loss</text>
+
+                            <line x1="200" y1="78" x2="200" y2="250" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="300" y1="78" x2="300" y2="250" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="400" y1="78" x2="400" y2="250" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="500" y1="78" x2="500" y2="250" stroke="#e6eef0" stroke-width="1"/>
+
+                            <text x="190" y="99" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">UCI_Elo = 1350</text>
+                            <rect x="200" y="84" width="9" height="11" rx="2.5" fill="#2c7a5b"/>
+                            <text x="216" y="94" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">9 cp median</text>
+                            <rect x="200" y="97" width="321" height="11" rx="2.5" fill="#c95b5b"/>
+                            <text x="529" y="107" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#a62b2b">321 cp (14.6% &ge;200 cp)</text>
+
+                            <text x="190" y="135" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Fixed Depth = 2</text>
+                            <rect x="200" y="120" width="4" height="11" rx="2" fill="#2c7a5b"/>
+                            <text x="210" y="130" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">0 cp median</text>
+                            <rect x="200" y="133" width="321" height="11" rx="2.5" fill="#d49526"/>
+                            <text x="529" y="143" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#9a640d">321 cp (misses 3-ply)</text>
+
+                            <text x="190" y="171" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Search Nodes = 50</text>
+                            <rect x="200" y="156" width="4" height="11" rx="2" fill="#2c7a5b"/>
+                            <text x="210" y="166" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">0 cp median</text>
+                            <rect x="200" y="169" width="302" height="11" rx="2.5" fill="#d49526"/>
+                            <text x="510" y="179" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#9a640d">302 cp (endgames)</text>
+
+                            <text x="190" y="207" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Search Nodes = 250</text>
+                            <rect x="200" y="192" width="4" height="11" rx="2" fill="#2c7a5b"/>
+                            <rect x="200" y="205" width="71" height="11" rx="2.5" fill="#4d7785"/>
+                            <text x="279" y="214" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">71 cp p95 (~2300+ strength)</text>
+
+                            <text x="190" y="243" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#196b47">Funneling Mix</text>
+                            <rect x="200" y="228" width="4" height="11" rx="2" fill="#2c7a5b"/>
+                            <rect x="200" y="241" width="88" height="11" rx="2.5" fill="#2c7a5b"/>
+                            <text x="296" y="250" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">Capped by move category</text>
+
+                            <text x="200" y="271" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0 cp</text>
+                            <text x="300" y="271" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">100 cp</text>
+                            <text x="400" y="271" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">200 cp</text>
+                            <text x="500" y="271" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">300 cp</text>
+                        </svg>
+                        <figcaption>At <code>UCI_Elo = 1350</code>, half of Stockfish's moves lose almost nothing (9 cp or less), while roughly one in seven moves throws away two to four pawns.</figcaption>
+                    </figure>
+
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-uci-elo-throw.svg" alt="Queen Gambit position where Stockfish UCI_Elo 1350 plays Nxd5 in red losing a full knight while normal Bxd6 is shown in green">
+                        <div>
+                            <p>On move 8 here, any normal 1350 player sees Black's bishop aiming at <code>b4</code> and trades with <code>Bxd6</code> (green arrow) or retreats.</p>
+                            <p>Stockfish at 1350 played <strong><code>Nxd5</code></strong> (red arrow), dropping its knight onto a square guarded by two pawns and a knight. Humans miss forks and pins, not a knight jumping into three defenders on move 8. That only happens because the limiter has to throw a piece occasionally to stay at 1350.</p>
+                        </div>
+                    </div>
+
+                    <h2>Capping lookahead instead of adding noise</h2>
+                    <p>With <a target="_blank" href="../../app/?shl=enableAdvancedElo">Advanced Elo</a>, you can skip the dice rolls and limit how far Stockfish looks ahead using <a target="_blank" href="../../app/?shl=advancedEloDepth">Search Depth</a> (half-moves ahead) or <a target="_blank" href="../../app/?shl=engineNodes">Search Nodes</a> (total positions checked).</p>
+                    <p>Capping depth at 2 half-moves stops the random piece throws. Stockfish plays normal developing moves and only misses tactics three or more moves deep. Capping nodes is weirder: Stockfish's neural eval is strong enough that 250 nodes still plays like a master in crowded middlegames, then falls apart in bare endgames where you have to count pawn races. (That's why <a href="../dynamic-chess-settings-and-profiles/">Dynamic Settings</a> curves exist.)</p>
+
+                    <h2>Why Maia 3 breaks if you let it search</h2>
+                    <p>For an 1100 to 1900 opponent that misses tactics the way people actually do, <a target="_blank" href="../../app/?shl=chessEngine">Maia 3</a> takes the opposite route. It was trained on millions of human games to predict what an 1100, 1500, or 1900 player plays on first sight.</p>
+                    <p>If you raise <a target="_blank" href="../../app/?shl=engineNodes">Search Nodes</a> above <code>1</code> on Maia 3, A.C.A.S warns you not to. Maia's 1300 rating assumes <strong>zero lookahead</strong>. Give it 50 or 200 nodes of search and it peeks two moves ahead, spots the trap a 1300 human would walk into, and stops playing like a 1300. If you want human move ideas without hanging pieces, use <strong>Fusion</strong>: 1-node Maia suggests the moves, and Stockfish vetoes the big blunders.</p>
+
+                    <h2>Picking a setup in A.C.A.S</h2>
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Goal</th>
+                                    <th>Recommended Settings</th>
+                                    <th>How It Behaves</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Human-like 1100 to 1900 play</strong></td>
+                                    <td><a target="_blank" href="../../app/?shl=chessEngine">Maia 3</a> + <a target="_blank" href="../../app/?shl=engineElo">Engine Elo</a> + <a target="_blank" href="../../app/?shl=engineNodes">Search Nodes = 1</a></td>
+                                    <td>Follows learned human move probabilities and blind spots without random noise rolls</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Human ideas without piece hangs</strong></td>
+                                    <td><strong>Fusion</strong> (<a target="_blank" href="../../app/?shl=chessEngine">Chess Engine</a>)</td>
+                                    <td>Maia 3 proposes human candidates at 1 node while Stockfish 18 Lite vetoes big drops</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Varied Stockfish lines without throws</strong></td>
+                                    <td>Stockfish + <a target="_blank" href="../../app/?shl=suggestionMixMode">Funneling</a> (e.g. 80% best, 20% safe secondary)</td>
+                                    <td>Mixes in natural second-best moves within ~100 cp instead of hanging a knight on move 8</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Consistent 2-to-3-ply horizon</strong></td>
+                                    <td><a target="_blank" href="../../app/?shl=enableAdvancedElo">Advanced Elo</a> + <a target="_blank" href="../../app/?shl=advancedEloDepth">Search Depth = 2 or 3</a></td>
+                                    <td>Consistent shallow lookahead with clean quiet moves and zero <code>UCI_Elo</code> dice rolls</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>To check what rating your custom settings actually play at, run a batch of test games in <a href="../../tools/eloeye/">EloEye</a>.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../how-to-make-an-engine-play-like-you/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">How to Make a Chess Engine Play Like You</span></a>
+                        <a href="../building-pena-local-chess-coach/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Pena Devlog: Pinned Defenders, &lt;think&gt; Injection, and Voice</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="rook" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

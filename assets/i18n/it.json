@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Filtra i pezzi mostrati",
         "[data-translation-hint-own-pieces]": "Pezzi propri",
         "[data-translation-hint-enemy-pieces]": "Pezzi avversari",
-        "[data-translation-hint-full]": "Mossa completa", "[data-translation-hint-piece]": "Solo pezzo", "[data-translation-hint-destination]": "Solo destinazione",
+        "[data-translation-hint-full]": "Mossa completa",
+        "[data-translation-hint-piece]": "Solo pezzo",
+        "[data-translation-hint-destination]": "Solo destinazione",
         "[data-translation-warning-moves]": "Mosse di avviso",
         "[data-translation-warning-moves-hint]": "Scegli quali mosse cattive vengono segnate",
         "[data-translation-hint-filter]": "Filtra i suggerimenti per il pezzo mosso",
@@ -64,7 +66,8 @@
         "#tos-title": "Benvenuto, amico mio!",
         ".tos-description": "Che bello averti qui! Lo script utente è installato e A.C.A.S è pronto a partire.\n\nDai un'occhiata e prova le funzioni con calma. Che tu voglia una mano con gli scacchi o solo un po' di divertimento, cominciamo!",
         "#tos-continue-button": "Avvia A.C.A.S",
-        "#tos-agreement-label": "Accetto i [[terms|Termini di servizio]] e l’[[privacy|Informativa sulla privacy]].", ".tos-link": "Ho letto e accetto i Termini di Servizio.",
+        "#tos-agreement-label": "Accetto i [[terms|Termini di servizio]] e l’[[privacy|Informativa sulla privacy]].",
+        ".tos-link": "Ho letto e accetto i Termini di Servizio.",
         ".tos-footer-small": "Usando A.C.A.S, confermi di aver letto, compreso e accettato di rispettare i TOS.",
         "#thanks-for-using-footer-text": "Grazie per usare A.C.A.S, un progetto curato con passione da un solo sviluppatore.",
         ".no-updates-disclaimer-text": "Non chiedere aggiornamenti per questi",
@@ -125,6 +128,7 @@
         "*[data-translation-external-engine-2]": "Installa il server A.C.A.S",
         "*[data-translation-external-engine-3]": "per usare motori esterni",
         "*[data-translation-stat-ec]": "Calcoli del motore",
+        "*[data-translation-stat-up]": "Posizioni uniche",
         "*[data-translation-stat-ci]": "Istanze create",
         "*[data-translation-stat-am]": "Minuti attivi",
         ".stable-engine-tag": "Stabile",
@@ -157,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Scegli cosa convoglia questo profilo"
     },
     "configTranslations": {
-        "showFutureMoves": ["Mosse future","Mosse che il motore si aspetta"],
-        "futureMoveCount": ["Numero di mosse future"],
-        "futureMovesOnHover": ["Solo al passaggio del mouse","Mostrale passando sul pezzo"],
-        "concealAssistanceActive": ["Nascondi gli aiuti", "Nasconde i suggerimenti e mette in pausa la voce senza fermare l’analisi"],
-        "mediaKeepAlive": ["Audio in sottofondo", "Prova a mantenere attiva l’app quando il pannello flottante è chiuso"],
-        "ghostScreenCapture": ["Leggi lo schermo con il server", "Consenti al server locale di trovare e leggere la scacchiera senza condividere lo schermo nel browser"],
-        "advancedSearchMode": ["Modalità di ricerca","Scegli il limite di ricerca"],
-        "advancedSearchMovetime": ["Tempo del motore (ms)","Tempo per mossa"],
-        "pipSharedBoard": ["Condividi scacchiera", "Condividi una scacchiera con altri profili"],
-        "pipEval": ["Mostra valutazione", "Mostra la barra e il punteggio di valutazione in tutte le modalità del pannello mobile"],
-        "feedbackMoveCounts": ["Conteggio mosse nel pannello mobile", "Mostra i conteggi delle valutazioni fuori dalla modalità apprendimento"],
-        "learningPvAnimation": ["Anima la variante migliore", "Anima la variante migliore nel pannello mobile"],
-        "learningPvAnimationStopOnEnemyMove": ["Ferma dopo la mossa avversaria", "Ferma l’animazione quando l’avversario muove"],
-        "learningMode": ["Modalità apprendimento", "Rivedi la tua ultima mossa con il motore di questo profilo"],
-        "feedbackInPip": ["Feedback nel pannello mobile", "Mostra un feedback sintetico nel pannello mobile"],
-        "feedbackEloEstimate": ["Elo stimato e precisione", "Mostra una valutazione approssimativa e la precisione"],
-        "feedbackEmojis": ["Emoji di valutazione", "Mostra le emoji di valutazione accanto alle tue mosse"],
-        "renderSquareAsDots": ["Usa punti centrati", "Mostra i colori come piccoli punti al centro invece di colorare l'intera casa"],
-        "hintDetail": ["Dettaglio mossa", "Scegli cosa rivelare"],
-        "suggestEnemyPawn": ["Pedone"], "suggestEnemyKnight": ["Cavallo"], "suggestEnemyBishop": ["Alfiere"], "suggestEnemyRook": ["Torre"], "suggestEnemyQueen": ["Donna"], "suggestEnemyKing": ["Re"], "suggestEnemyOtherPieces": ["Altri pezzi"],
-        "suggestPawn": ["Pedone"], "suggestKnight": ["Cavallo"], "suggestBishop": ["Alfiere"], "suggestRook": ["Torre"], "suggestQueen": ["Donna"], "suggestKing": ["Re"], "suggestOtherPieces": ["Altri pezzi"],
-        "pipSan": ["Notazione SAN", "Usa SAN nel pannello flottante e nella voce"],
-        "ttsAnnounceEnemyMoves": ["Annuncia le mosse avversarie", "Ascolta l’ultima mossa dell’avversario"],
-        "ttsAnnounceEvaluation": ["Annuncia i cambiamenti di vantaggio", "Ascolta quando guadagni o perdi vantaggio"],
-        "ttsTranslateAudio": ["Traduci audio", "Ascolta le mosse nella lingua selezionata"],
-        "engineEnabled": ["Abilitato", "Il motore è abilitato"],
-        "chessEngine": ["Motore di scacchi", "Leggi di più qui"],
-        "chessVariant": ["Variante di scacchi", "Leggi di più qui"],
-        "useChess960": ["Scacchi Casuali (Chess960)", "Fai usare al motore la variante di scacchi Chess960"],
-        "engineElo": ["ELO del Motore", "Numero più alto, motore più forte"],
-        "moveSuggestionAmount": ["Suggerimenti per mossa", "Quante frecce appariranno"],
-        "maxMovetime": ["Tempo massimo per mossa (ms)", "1000 ms è 1 secondo"],
-        "arrowOpacity": ["Opacità delle frecce di movimento (1 - 100%)", "Cambia l'opacità delle frecce di movimento mostrate"],
-        "autoMove": ["Mossa automatica", "Per Chess.com. Usato solo contro bot"],
-        "autoMoveAfterUser": ["Dopo l'utente", "Inizia la mossa automatica dopo che l'utente fa la mossa"],
-        "autoMoveLegit": ["Stile di gioco umano", "Prova a rendere le mosse automatiche più simili al gioco di una persona"],
-        "autoMoveRandom": ["Modalità Casuale", "Fai mosse diverse dalla migliore"],
-        "displayMovesOnExternalSite": ["Mosse sul sito esterno", "Mostra le frecce delle mosse sulla scacchiera del sito, ad esempio chess.com"],
-        "engineNodes": ["Nodi di ricerca", "Più nodi significa più riflessione sul movimento da parte del motore"],
-        "lc0Weight": ["Pesatura Lc0", "Leggi di più qui"],
-        "legitModeType": ["Stile di gioco", "Scegli il tipo di giocatore che le mosse automatiche devono imitare"],
-        "openingBookName": ["Libro di aperture", "Carica un libro di aperture Polyglot (.bin) o (.epd)"],
-        "bookMoveOpacity": ["Opacità delle mosse del libro (1 - 100%)", "Cambia l'opacità delle frecce del libro di aperture"],
-        "bookMoveColorHex": ["Colore delle mosse del libro", "Colore delle frecce del libro di aperture"],
-        "alwaysMyTurn": ["Sempre il mio turno", "Forza il turno a essere sempre il tuo"],
-        "moveDisplayDelay": ["Ritardo della mossa (ms)", "Mostra le frecce delle mosse dopo questo tempo"],
-        "onlyCalculateOwnTurn": ["Solo il turno dell'utente", "Ottieni suggerimenti per mosse solo nel tuo turno"],
-        "onlyShowTopMoves": ["Mostra solo le mosse migliori", "Mostra solo la mossa migliore trovata dal motore"],
-        "moveAsFilledSquares": ["Usa quadrati colorati", "Trasforma le frecce delle mosse in quadrati colorati"],
-        "opponentArrowColorHex": ["Colore freccia di movimento avversario", "Colore delle frecce di movimento dell'avversario"],
-        "primaryArrowColorHex": ["Colore freccia di movimento principale", "Colore della freccia della mossa migliore"],
-        "reverseSide": ["Inverti lato", "Calcola le migliori mosse dell'avversario"],
-        "mistakeArrowColorHex": ["Colore degli errori", "Colore delle mosse peggiori"],
-        "blunderArrowColorHex": ["Colore delle gaffe", "Colore delle mosse pessime"],
-        "missArrowColorHex": ["Colore delle occasioni mancate", "Colore delle mosse che mancano il matto"],
-        "onlyShowWarningMoves": ["Solo mosse di avviso", "Nascondi tutte le altre mosse"],
-        "markMistakeMoves": ["Errori", "Segna gli errori"],
-        "markBlunderMoves": ["Gaffe", "Segna le gaffe"],
-        "markMissMoves": ["Occasioni mancate", "Segna i matti mancati"],
-        "secondaryArrowColorHex": ["Colore freccia di movimento secondaria", "Colore delle frecce di altre mosse"],
-        "ttsVoiceEnabled": ["Voce TTS", "Ascolta le mosse migliori"],
-        "ttsVoiceSpeed": ["Velocità voce TTS (1 - 100)", "Numero più alto, velocità maggiore"],
-        "themeColorHex": ["Colore del tema"],
-        "boardColorHex": ["Colore della scacchiera"],
-
-        "boardColorHex2": ["Colore della scacchiera 2"],
-        "chessFont": ["Carattere dei pezzi"],
-        "backgroundTextureClass": ["Testura di sfondo"],
-        "enableAdvancedElo": ["Abilita", "Abilita le impostazioni elo avanzate"],
-        "advancedElo": ["Elo (1320 - 3190)", "Il motore tenta di giocare a questo livello"],
-        "advancedEloDepth": ["Profondità di ricerca (1 - 500)", "Quanto profondamente il motore cercherà le mosse"],
-        "advancedEloSkill": ["Livello di abilità (0 - 40)", "Imposta il livello di abilità del motore"],
-        "advancedEloThreads": ["Thread (1 - 32)", "Imposta quanti thread un motore multithreaded userà"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Limite di memoria della tabella hash per il motore"],
-        "advancedEloMaxError": ["Errore massimo (0 - 1000)", "(Nessun motore sembra supportare questo)"],
-        "advancedEloProbability": ["Probabilità (0 - 1000)", "(Nessun motore sembra supportare questo)"],
-        "renderOnExternalSite": ["Mostra sul sito esterno", "Mostra gli indicatori sulla scacchiera del sito, ad esempio chess.com"],
-        "renderSquarePlayer": ["Controllo dei pezzi propri", "Evidenzia i quadrati che i tuoi pezzi controllano con il verde"],
-        "renderSquareEnemy": ["Controllo dei pezzi nemici", "Evidenzia i quadrati che i pezzi nemici controllano con il rosso"],
-        "renderSquareContested": ["Quadrati contesi", "Evidenzia i quadrati che entrambi i giocatori controllano con l'arancione"],
-        "renderSquareSafe": ["Case incontrollate", "Evidenzia in ciano le case che non sono controllate dai pezzi di nessuno dei due schieramenti"],
-        "renderPiecePlayerCapture": ["Minaccia di cattura dei pezzi propri", "Mostra 💧 sui pezzi che sono in pericolo di cattura"],
-        "renderPieceEnemyCapture": ["Minaccia di cattura dei pezzi nemici", "Mostra 🩸 sui pezzi che dovresti attaccare"],
-        "renderPieceLongRange": ["Visione diagonale","Mostra le diagonali a lungo raggio"],
-        "renderPieceLongRangeStraight": ["Visione colonne e traverse","Mostra colonne e traverse a lungo raggio"],
-        "renderKnightVision": ["Visione del cavallo","Mostra le case viste dai cavalli"],
-        "renderVisionSide": ["Lato della visione","Di chi mostrare i pezzi"],
-        "enableEveryPieceEvals": ["Mostra contributo di ogni pezzo", "Guarda quanto ogni pezzo contribuisce alla posizione"],
-        "feedbackEngineDepth": ["Profondità di ricerca", "Quanto in profondità cercherà il motore di feedback"],
-        "enableEnemyFeedback": ["Valuta avversario", "Dai feedback anche sull'avversario"],
-        "enableMoveRatings": ["Valutazioni delle mosse", "Mostra i pensieri del motore sulle mosse"],
-        "feedbackOnExternalSite": ["Feedback su sito esterno", "Mostra feedback delle mosse sulla scacchiera del sito di scacchi (ad esempio la scacchiera di chess.com)"],
-        "webhookEnabled": ["Abilitato", "Permetti a questo profilo di inviare messaggi webhook"],
-        "webhookUrl": ["URL del webhook Discord", "Tieni privato questo URL"],
-        "webhookMessageTemplate": ["Modello messaggio", "Usa {variables} per inserire dati degli scacchi"],
-        "webhookIncludeBoard": ["Includi foto della scacchiera", "Allega un'immagine della scacchiera corrente"],
-        "webhookIncludeRawUci": ["UCI grezzo del motore", "Invia righe UCI grezze del motore"],
-        "pip": ["Pannello fluttuante", "Importante! Impedisce ad A.C.A.S di bloccarsi!"],
-        "pipBoard": ["Mostra la scacchiera", "Invece di solo testo, mostra l'intera scacchiera"],
-        "pipQuality": ["Qualità del pannello fluttuante","Una risoluzione più bassa potrebbe essere più veloce. Predefinita: 50%."],
-        "movesOnDemand": ["Mosse su Richiesta", "Calcola le mosse per i pezzi con cui interagisci"],
-        "onlySuggestPieces": ["Suggerisci solo i pezzi", "Indica quale pezzo muovere, senza suggerire una mossa precisa"],
-        "isUserscriptGhost": ["Script Fantasma","Mantieni i disegni di A.C.A.S fuori dalla pagina degli scacchi"],
-        "ghostScreenOverlay": ["Disegna sullo schermo","Usa il server locale per disegnare fuori dalla pagina degli scacchi"],
-        "ghostScreenOffsetX": ["X: Spostamento (px)",""],
-        "ghostScreenOffsetY": ["Y: Spostamento (px)",""],
-        "useExternalChessEngine": ["Abilitato", "Il motore esterno del gioco degli scacchi è abilitato"],
-        "instanceRestartTriggerCode": ["Pulsante Riavvio", "Riavvia tutte le istanze, utile se si bloccano"],
-        "concealAssistanceTriggerCode": ["Pulsante Occultamento", "Mostra/nascondi le funzioni di assistenza (es. frecce di mossa)"],
-        "engineEnemyElo": ["ELO Nemico", "Per un gioco del motore più umano"],
-        "concealAssistanceAutoDelayMs": ["Occultamento automatico (ms)", "Nascondi automaticamente le funzioni di assistenza dopo questo tempo"]
+        "showFutureMoves": [
+            "Mosse future",
+            "Mosse che il motore si aspetta"
+        ],
+        "futureMoveCount": [
+            "Numero di mosse future"
+        ],
+        "futureMovesOnHover": [
+            "Solo al passaggio del mouse",
+            "Mostrale passando sul pezzo"
+        ],
+        "concealAssistanceActive": [
+            "Nascondi gli aiuti",
+            "Nasconde i suggerimenti e mette in pausa la voce senza fermare l’analisi"
+        ],
+        "mediaKeepAlive": [
+            "Audio in sottofondo",
+            "Prova a mantenere attiva l’app quando il pannello flottante è chiuso"
+        ],
+        "ghostScreenCapture": [
+            "Leggi lo schermo con il server",
+            "Consenti al server locale di trovare e leggere la scacchiera senza condividere lo schermo nel browser"
+        ],
+        "advancedSearchMode": [
+            "Modalità di ricerca",
+            "Scegli il limite di ricerca"
+        ],
+        "advancedSearchMovetime": [
+            "Tempo del motore (ms)",
+            "Tempo per mossa"
+        ],
+        "pipSharedBoard": [
+            "Condividi scacchiera",
+            "Condividi una scacchiera con altri profili"
+        ],
+        "pipEval": [
+            "Mostra valutazione",
+            "Mostra la barra e il punteggio di valutazione in tutte le modalità del pannello mobile"
+        ],
+        "feedbackMoveCounts": [
+            "Conteggio mosse nel pannello mobile",
+            "Mostra i conteggi delle valutazioni fuori dalla modalità apprendimento"
+        ],
+        "learningPvAnimation": [
+            "Anima la variante migliore",
+            "Anima la variante migliore nel pannello mobile"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Ferma dopo la mossa avversaria",
+            "Ferma l’animazione quando l’avversario muove"
+        ],
+        "learningMode": [
+            "Modalità apprendimento",
+            "Rivedi la tua ultima mossa con il motore di questo profilo"
+        ],
+        "feedbackInPip": [
+            "Feedback nel pannello mobile",
+            "Mostra un feedback sintetico nel pannello mobile"
+        ],
+        "feedbackEloEstimate": [
+            "Elo stimato e precisione",
+            "Mostra una valutazione approssimativa e la precisione"
+        ],
+        "feedbackEmojis": [
+            "Emoji di valutazione",
+            "Mostra le emoji di valutazione accanto alle tue mosse"
+        ],
+        "renderSquareAsDots": [
+            "Usa punti centrati",
+            "Mostra i colori come piccoli punti al centro invece di colorare l'intera casa"
+        ],
+        "hintDetail": [
+            "Dettaglio mossa",
+            "Scegli cosa rivelare"
+        ],
+        "suggestEnemyPawn": [
+            "Pedone"
+        ],
+        "suggestEnemyKnight": [
+            "Cavallo"
+        ],
+        "suggestEnemyBishop": [
+            "Alfiere"
+        ],
+        "suggestEnemyRook": [
+            "Torre"
+        ],
+        "suggestEnemyQueen": [
+            "Donna"
+        ],
+        "suggestEnemyKing": [
+            "Re"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Altri pezzi"
+        ],
+        "suggestPawn": [
+            "Pedone"
+        ],
+        "suggestKnight": [
+            "Cavallo"
+        ],
+        "suggestBishop": [
+            "Alfiere"
+        ],
+        "suggestRook": [
+            "Torre"
+        ],
+        "suggestQueen": [
+            "Donna"
+        ],
+        "suggestKing": [
+            "Re"
+        ],
+        "suggestOtherPieces": [
+            "Altri pezzi"
+        ],
+        "pipSan": [
+            "Notazione SAN",
+            "Usa SAN nel pannello flottante e nella voce"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Annuncia le mosse avversarie",
+            "Ascolta l’ultima mossa dell’avversario"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Annuncia i cambiamenti di vantaggio",
+            "Ascolta quando guadagni o perdi vantaggio"
+        ],
+        "ttsTranslateAudio": [
+            "Traduci audio",
+            "Ascolta le mosse nella lingua selezionata"
+        ],
+        "engineEnabled": [
+            "Abilitato",
+            "Il motore è abilitato"
+        ],
+        "chessEngine": [
+            "Motore di scacchi",
+            "Leggi di più qui"
+        ],
+        "chessVariant": [
+            "Variante di scacchi",
+            "Leggi di più qui"
+        ],
+        "useChess960": [
+            "Scacchi Casuali (Chess960)",
+            "Fai usare al motore la variante di scacchi Chess960"
+        ],
+        "engineElo": [
+            "ELO del Motore",
+            "Numero più alto, motore più forte"
+        ],
+        "moveSuggestionAmount": [
+            "Suggerimenti per mossa",
+            "Quante frecce appariranno"
+        ],
+        "maxMovetime": [
+            "Tempo massimo per mossa (ms)",
+            "1000 ms è 1 secondo"
+        ],
+        "arrowOpacity": [
+            "Opacità delle frecce di movimento (1 - 100%)",
+            "Cambia l'opacità delle frecce di movimento mostrate"
+        ],
+        "autoMove": [
+            "Mossa automatica",
+            "Per Chess.com. Usato solo contro bot"
+        ],
+        "autoMoveAfterUser": [
+            "Dopo l'utente",
+            "Inizia la mossa automatica dopo che l'utente fa la mossa"
+        ],
+        "autoMoveLegit": [
+            "Stile di gioco umano",
+            "Prova a rendere le mosse automatiche più simili al gioco di una persona"
+        ],
+        "autoMoveRandom": [
+            "Modalità Casuale",
+            "Fai mosse diverse dalla migliore"
+        ],
+        "displayMovesOnExternalSite": [
+            "Mosse sul sito esterno",
+            "Mostra le frecce delle mosse sulla scacchiera del sito, ad esempio chess.com"
+        ],
+        "engineNodes": [
+            "Nodi di ricerca",
+            "Più nodi significa più riflessione sul movimento da parte del motore"
+        ],
+        "lc0Weight": [
+            "Pesatura Lc0",
+            "Leggi di più qui"
+        ],
+        "legitModeType": [
+            "Stile di gioco",
+            "Scegli il tipo di giocatore che le mosse automatiche devono imitare"
+        ],
+        "openingBookName": [
+            "Libro di aperture",
+            "Carica un libro di aperture Polyglot (.bin) o (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Opacità delle mosse del libro (1 - 100%)",
+            "Cambia l'opacità delle frecce del libro di aperture"
+        ],
+        "bookMoveColorHex": [
+            "Colore delle mosse del libro",
+            "Colore delle frecce del libro di aperture"
+        ],
+        "alwaysMyTurn": [
+            "Sempre il mio turno",
+            "Forza il turno a essere sempre il tuo"
+        ],
+        "moveDisplayDelay": [
+            "Ritardo della mossa (ms)",
+            "Mostra le frecce delle mosse dopo questo tempo"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Solo il turno dell'utente",
+            "Ottieni suggerimenti per mosse solo nel tuo turno"
+        ],
+        "onlyShowTopMoves": [
+            "Mostra solo le mosse migliori",
+            "Mostra solo la mossa migliore trovata dal motore"
+        ],
+        "moveAsFilledSquares": [
+            "Usa quadrati colorati",
+            "Trasforma le frecce delle mosse in quadrati colorati"
+        ],
+        "opponentArrowColorHex": [
+            "Colore freccia di movimento avversario",
+            "Colore delle frecce di movimento dell'avversario"
+        ],
+        "primaryArrowColorHex": [
+            "Colore freccia di movimento principale",
+            "Colore della freccia della mossa migliore"
+        ],
+        "reverseSide": [
+            "Inverti lato",
+            "Calcola le migliori mosse dell'avversario"
+        ],
+        "mistakeArrowColorHex": [
+            "Colore degli errori",
+            "Colore delle mosse peggiori"
+        ],
+        "blunderArrowColorHex": [
+            "Colore delle gaffe",
+            "Colore delle mosse pessime"
+        ],
+        "missArrowColorHex": [
+            "Colore delle occasioni mancate",
+            "Colore delle mosse che mancano il matto"
+        ],
+        "onlyShowWarningMoves": [
+            "Solo mosse di avviso",
+            "Nascondi tutte le altre mosse"
+        ],
+        "markMistakeMoves": [
+            "Errori",
+            "Segna gli errori"
+        ],
+        "markBlunderMoves": [
+            "Gaffe",
+            "Segna le gaffe"
+        ],
+        "markMissMoves": [
+            "Occasioni mancate",
+            "Segna i matti mancati"
+        ],
+        "secondaryArrowColorHex": [
+            "Colore freccia di movimento secondaria",
+            "Colore delle frecce di altre mosse"
+        ],
+        "ttsVoiceEnabled": [
+            "Voce TTS",
+            "Ascolta le mosse migliori"
+        ],
+        "ttsVoiceSpeed": [
+            "Velocità voce TTS (1 - 100)",
+            "Numero più alto, velocità maggiore"
+        ],
+        "themeColorHex": [
+            "Colore del tema"
+        ],
+        "boardColorHex": [
+            "Colore della scacchiera"
+        ],
+        "boardColorHex2": [
+            "Colore della scacchiera 2"
+        ],
+        "chessFont": [
+            "Carattere dei pezzi"
+        ],
+        "backgroundTextureClass": [
+            "Testura di sfondo"
+        ],
+        "enableAdvancedElo": [
+            "Abilita",
+            "Abilita le impostazioni elo avanzate"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Il motore tenta di giocare a questo livello"
+        ],
+        "advancedEloDepth": [
+            "Profondità di ricerca (1 - 500)",
+            "Quanto profondamente il motore cercherà le mosse"
+        ],
+        "advancedEloSkill": [
+            "Livello di abilità (0 - 40)",
+            "Imposta il livello di abilità del motore"
+        ],
+        "advancedEloThreads": [
+            "Thread (1 - 32)",
+            "Imposta quanti thread un motore multithreaded userà"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Limite di memoria della tabella hash per il motore"
+        ],
+        "advancedEloMaxError": [
+            "Errore massimo (0 - 1000)",
+            "(Nessun motore sembra supportare questo)"
+        ],
+        "advancedEloProbability": [
+            "Probabilità (0 - 1000)",
+            "(Nessun motore sembra supportare questo)"
+        ],
+        "renderOnExternalSite": [
+            "Mostra sul sito esterno",
+            "Mostra gli indicatori sulla scacchiera del sito, ad esempio chess.com"
+        ],
+        "renderSquarePlayer": [
+            "Controllo dei pezzi propri",
+            "Evidenzia i quadrati che i tuoi pezzi controllano con il verde"
+        ],
+        "renderSquareEnemy": [
+            "Controllo dei pezzi nemici",
+            "Evidenzia i quadrati che i pezzi nemici controllano con il rosso"
+        ],
+        "renderSquareContested": [
+            "Quadrati contesi",
+            "Evidenzia i quadrati che entrambi i giocatori controllano con l'arancione"
+        ],
+        "renderSquareSafe": [
+            "Case incontrollate",
+            "Evidenzia in ciano le case che non sono controllate dai pezzi di nessuno dei due schieramenti"
+        ],
+        "renderPiecePlayerCapture": [
+            "Minaccia di cattura dei pezzi propri",
+            "Mostra 💧 sui pezzi che sono in pericolo di cattura"
+        ],
+        "renderPieceEnemyCapture": [
+            "Minaccia di cattura dei pezzi nemici",
+            "Mostra 🩸 sui pezzi che dovresti attaccare"
+        ],
+        "renderPieceLongRange": [
+            "Visione diagonale",
+            "Mostra le diagonali a lungo raggio"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Visione colonne e traverse",
+            "Mostra colonne e traverse a lungo raggio"
+        ],
+        "renderKnightVision": [
+            "Visione del cavallo",
+            "Mostra le case viste dai cavalli"
+        ],
+        "renderVisionSide": [
+            "Lato della visione",
+            "Di chi mostrare i pezzi"
+        ],
+        "enableEveryPieceEvals": [
+            "Mostra contributo di ogni pezzo",
+            "Guarda quanto ogni pezzo contribuisce alla posizione"
+        ],
+        "feedbackEngineDepth": [
+            "Profondità di ricerca",
+            "Quanto in profondità cercherà il motore di feedback"
+        ],
+        "enableEnemyFeedback": [
+            "Valuta avversario",
+            "Dai feedback anche sull'avversario"
+        ],
+        "enableMoveRatings": [
+            "Valutazioni delle mosse",
+            "Mostra i pensieri del motore sulle mosse"
+        ],
+        "feedbackOnExternalSite": [
+            "Feedback su sito esterno",
+            "Mostra feedback delle mosse sulla scacchiera del sito di scacchi (ad esempio la scacchiera di chess.com)"
+        ],
+        "webhookEnabled": [
+            "Abilitato",
+            "Permetti a questo profilo di inviare messaggi webhook"
+        ],
+        "webhookUrl": [
+            "URL del webhook Discord",
+            "Tieni privato questo URL"
+        ],
+        "webhookMessageTemplate": [
+            "Modello messaggio",
+            "Usa {variables} per inserire dati degli scacchi"
+        ],
+        "webhookIncludeBoard": [
+            "Includi foto della scacchiera",
+            "Allega un'immagine della scacchiera corrente"
+        ],
+        "webhookIncludeRawUci": [
+            "UCI grezzo del motore",
+            "Invia righe UCI grezze del motore"
+        ],
+        "pip": [
+            "Pannello fluttuante",
+            "Importante! Impedisce ad A.C.A.S di bloccarsi!"
+        ],
+        "pipBoard": [
+            "Mostra la scacchiera",
+            "Invece di solo testo, mostra l'intera scacchiera"
+        ],
+        "pipQuality": [
+            "Qualità del pannello fluttuante",
+            "Una risoluzione più bassa potrebbe essere più veloce. Predefinita: 50%."
+        ],
+        "movesOnDemand": [
+            "Mosse su Richiesta",
+            "Calcola le mosse per i pezzi con cui interagisci"
+        ],
+        "onlySuggestPieces": [
+            "Suggerisci solo i pezzi",
+            "Indica quale pezzo muovere, senza suggerire una mossa precisa"
+        ],
+        "isUserscriptGhost": [
+            "Script Fantasma",
+            "Mantieni i disegni di A.C.A.S fuori dalla pagina degli scacchi"
+        ],
+        "ghostScreenOverlay": [
+            "Disegna sullo schermo",
+            "Usa il server locale per disegnare fuori dalla pagina degli scacchi"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Spostamento (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Spostamento (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Abilitato",
+            "Il motore esterno del gioco degli scacchi è abilitato"
+        ],
+        "instanceRestartTriggerCode": [
+            "Pulsante Riavvio",
+            "Riavvia tutte le istanze, utile se si bloccano"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Pulsante Occultamento",
+            "Mostra/nascondi le funzioni di assistenza (es. frecce di mossa)"
+        ],
+        "engineEnemyElo": [
+            "ELO Nemico",
+            "Per un gioco del motore più umano"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Occultamento automatico (ms)",
+            "Nascondi automaticamente le funzioni di assistenza dopo questo tempo"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -309,6 +670,26 @@
             "screenPermission": "Consenti la registrazione dello schermo per il server di calcolo nelle impostazioni di macOS.",
             "noDisplays": "Nessuna immagine dei monitor disponibile. Controlla i permessi di registrazione dello schermo."
         },
+        "localPlay": {
+            "button": "Gioca",
+            "name": "Gioca vs A.C.A.S",
+            "title": "Gioca una partita locale contro la tua configurazione A.C.A.S",
+            "undo": "Annulla",
+            "undoTitle": "Annulla l'ultima mossa",
+            "flip": "Capovolgi",
+            "flipTitle": "Cambia lato",
+            "newGame": "Nuova",
+            "newGameTitle": "Inizia una nuova partita",
+            "close": "Chiudi",
+            "closeTitle": "Chiudi partita",
+            "startFailed": "Impossibile avviare la partita locale.",
+            "checkmateWin": "Scacco matto! Hai vinto.",
+            "checkmateLoss": "Scacco matto! Vince A.C.A.S.",
+            "stalemate": "Patta (Stallo)",
+            "repetition": "Patta (Ripetizione)",
+            "insufficientMaterial": "Patta (Materiale insufficiente)",
+            "draw": "Patta"
+        },
         "serverUpdate": {
             "title": "Il server va aggiornato",
             "message": "Aggiorna il server locale A.C.A.S alla versione {version} o successiva, poi riavvialo. Le versioni precedenti potrebbero non funzionare correttamente con questa app.",
@@ -325,7 +706,16 @@
             "dismiss": "Ho capito",
             "saveError": "Non è stato possibile salvare questo avviso. Potrebbe riapparire la prossima volta."
         },
-        "ghostScreen": {"invalidOffset": "Inserisci valori interi di pixel tra -1000 e 1000.", "tagline":"Personalizza la tua esperienza fantasma","inactive":"Attiva lo Script Fantasma e il server locale.","connecting":"Connessione al server locale...","available":"Sovrapposizione sullo schermo disponibile.","unavailable":"Sovrapposizione sullo schermo non disponibile.","update":"Aggiorna il server locale e riconnettiti.","paused":"Sovrapposizione in pausa. Troppi disegni o server occupato."},
+        "ghostScreen": {
+            "invalidOffset": "Inserisci valori interi di pixel tra -1000 e 1000.",
+            "tagline": "Personalizza la tua esperienza fantasma",
+            "inactive": "Attiva lo Script Fantasma e il server locale.",
+            "connecting": "Connessione al server locale...",
+            "available": "Sovrapposizione sullo schermo disponibile.",
+            "unavailable": "Sovrapposizione sullo schermo non disponibile.",
+            "update": "Aggiorna il server locale e riconnettiti.",
+            "paused": "Sovrapposizione in pausa. Troppi disegni o server occupato."
+        },
         "pena": {
             "chattiness": "Commenti automatici",
             "chattinessHint": "Quanto spesso Pena parla dopo le mosse",
@@ -356,8 +746,8 @@
             "connectingLocalServer": "Connessione al server locale...",
             "downloadPena": "Scarica Pena",
             "effortNone": "Nessuno",
-            "coach": "Un allenatore di scacchi che spiega la posizione",
-            "settingsSubtitle": "Educatore personale e consulente neurale",
+            "coach": "Il tuo allenatore di scacchi",
+            "settingsSubtitle": "Consulente neurale piuttosto fallace",
             "closeSettings": "Chiudi le impostazioni di Pena",
             "model": "Modello",
             "savedModel": "Modello salvato",
@@ -384,8 +774,6 @@
             "brief": "Breve",
             "fullAdvice": "Consiglio completo",
             "explanationHint": "Dinamica offre più dettagli, Breve è più concisa",
-            "hideMoves": "Non rivelare le mosse",
-            "hideMovesHint": "Pena condivide idee e rivela le mosse solo se glielo chiedi",
             "onlyAsked": "Parla solo se interpellata",
             "onlyAskedHint": "Pena resta in silenzio finché non scrivi o parli",
             "liveTeaching": "Insegnamento dal vivo sulla scacchiera",
@@ -585,13 +973,13 @@
             "temperatureHint": "0 rende le risposte prevedibili; valori più alti aggiungono varietà",
             "chessLora": "LoRA per gli scacchi",
             "loraPena": "LoRA di Pena",
-            "loraOff": "Disattivato, Inkling standard",
+            "loraOff": "Disattivato, Qwen standard",
             "loraCustom": "Il tuo LoRA",
-            "loraUnpublished": "Non ancora pubblicato; per ora viene eseguito Inkling standard",
+            "loraUnpublished": "Non ancora pubblicato; per ora viene eseguito Qwen standard",
             "loraScale": "Intensità LoRA",
             "loraScaleHint": "1 è il valore normale, 0 lo disattiva",
             "ownLora": "Il tuo LoRA",
-            "ownLoraHint": "Adattatore LoRA GGUF per Inkling 2 Mini",
+            "ownLoraHint": "Adattatore LoRA GGUF per Qwen3",
             "uploadLora": "Carica LoRA",
             "uploadLoraLabel": "Carica il tuo adattatore LoRA",
             "removeLora": "Rimuovi LoRA salvato",
@@ -599,7 +987,71 @@
             "prompt": "Prompt",
             "systemPrompt": "Prompt di sistema",
             "systemPromptHint": "Chi è Pena e come parla",
-            "resetPrompts": "Reimposta il prompt"
+            "resetPrompts": "Reimposta il prompt",
+            "minimalMode": "Versione minima attiva",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Modalità Pena",
+            "penaModeAuto": "Auto (Qwen3 4B / riserva Minimale)",
+            "penaModeDesktop": "Coach completo (Server locale, Qwen3 4B)",
+            "penaModeLite": "WebGPU nel browser (Qwen3 4B)",
+            "penaModeInstant": "Minimale (Istantanea, nessun download)",
+            "penaModeHint": "Auto si collega al server locale o passa alla modalità Minimale",
+            "penaModeHintMobile": "Si avvia automaticamente in modalità WebGPU del browser o Minimale",
+            "conceptDemoBadge": "Esempio di concetto (Partita in corso intatta)",
+            "conceptDemoExit": "Torna alla partita",
+            "conceptDemoSlide": "Diapositiva {current}/{total}",
+            "conceptDemoStep": "{title}, Diapositiva {current}/{total}",
+            "conceptDemoPrev": "Diapositiva precedente",
+            "conceptDemoNext": "Diapositiva successiva",
+            "conceptDemoSlidesLabel": "Diapositive di {title}",
+            "quickPromptsLabel": "Domande rapide per il coach",
+            "quickGroupMoves": "Mosse e tattica",
+            "quickGroupStrategy": "Strategia e posizione",
+            "quickGroupGame": "Valutazione e riepilogo",
+            "quickBestMove": "Mossa migliore",
+            "quickHint": "Indizio",
+            "quickWhy": "Perché?",
+            "quickThreats": "Minacce",
+            "quickMyLastMove": "La mia ultima mossa",
+            "quickTheirLastMove": "La loro ultima mossa",
+            "quickMainPlan": "Piano principale",
+            "quickTargets": "Obiettivi",
+            "quickWorstPiece": "Pezzo peggiore",
+            "quickPawnBreak": "Spinta di rottura",
+            "quickTrades": "Cambi",
+            "quickKingSafety": "Sicurezza del re",
+            "quickWhoBetter": "Chi sta meglio?",
+            "quickEndgame": "Piano di finale",
+            "quickExplainSimply": "Spiega semplice",
+            "quickGameRecap": "Riepilogo partita",
+            "quickMore": "Altro",
+            "quickDeeperClue": "Indizio più preciso",
+            "quickShowMove": "Mostra mossa",
+            "quickShowLine": "Mostra variante",
+            "quickSecondOption": "2ª opzione",
+            "quickWhatIf": "E se...",
+            "quickConceptDemos": "Lezioni sui concetti",
+            "whatIfTitle": "Prova qualsiasi mossa legale",
+            "whatIfClose": "Chiudi",
+            "whatIfEmpty": "Nessuna mossa legale per questo filtro.",
+            "filterAll": "Tutti",
+            "filterPawn": "Pedone",
+            "conceptPickerTitle": "Mini-scacchiere interattive dei concetti",
+            "voiceCommandsLabel": "Comandi vocali sempre attivi",
+            "voiceCommandsTitle": "Comandi vocali (pronuncia i nomi dei pulsanti)",
+            "voiceCommandsUnsupported": "I comandi vocali non sono supportati in questo browser.",
+            "voiceLoadingLocal": "Caricamento del modello vocale locale...",
+            "voiceLoadingLocalProgress": "Caricamento del modello vocale locale... {percent}%",
+            "voiceMicBlocked": "L'autorizzazione del microfono è stata bloccata.",
+            "voiceMicMissing": "Nessun microfono trovato per i comandi vocali.",
+            "voiceNetworkError": "Impossibile connettersi al servizio vocale del browser (controlla la connessione).",
+            "voiceLocalError": "Impossibile avviare il modello vocale locale.",
+            "filterMovesLabel": "Filtra mosse per pezzo"
         },
         "weightsRuntime": "Esecuzione",
         "weightsTrain": "Allena con DoppelMaia",
@@ -632,8 +1084,40 @@
         "suggestionMixPercentage": "Scegli un numero da 0 a 100",
         "variantSpeech": {
             "shoot": "poi scocca una freccia in {square}",
-            "names": { "pawn": "Pedone", "lance": "Lancia", "silver": "Generale d'argento", "gold": "Generale d'oro", "cannon": "Cannone", "horse": "Cavallo", "elephant": "Elefante", "advisor": "Consigliere", "general": "Generale", "chariot": "Carro", "soldier": "Soldato", "dragonHorse": "Cavallo drago", "dragonKing": "Re drago", "archbishop": "Arcivescovo", "chancellor": "Cancelliere", "amazon": "Amazzone", "hawk": "Falco", "ferz": "Ferz", "wazir": "Visir", "centaur": "Centauro", "commoner": "Popolano", "banner": "Stendardo", "drunkElephant": "Elefante ubriaco", "crownPrince": "Principe ereditario", "dragon": "Drago", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
-            "drop": "Posiziona {piece} in {square}", "promoted": "{piece} promosso", "promotionOnly": "promozione", "unknownPiece": "Pezzo {symbol}"
+            "names": {
+                "pawn": "Pedone",
+                "lance": "Lancia",
+                "silver": "Generale d'argento",
+                "gold": "Generale d'oro",
+                "cannon": "Cannone",
+                "horse": "Cavallo",
+                "elephant": "Elefante",
+                "advisor": "Consigliere",
+                "general": "Generale",
+                "chariot": "Carro",
+                "soldier": "Soldato",
+                "dragonHorse": "Cavallo drago",
+                "dragonKing": "Re drago",
+                "archbishop": "Arcivescovo",
+                "chancellor": "Cancelliere",
+                "amazon": "Amazzone",
+                "hawk": "Falco",
+                "ferz": "Ferz",
+                "wazir": "Visir",
+                "centaur": "Centauro",
+                "commoner": "Popolano",
+                "banner": "Stendardo",
+                "drunkElephant": "Elefante ubriaco",
+                "crownPrince": "Principe ereditario",
+                "dragon": "Drago",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Ai wok"
+            },
+            "drop": "Posiziona {piece} in {square}",
+            "promoted": "{piece} promosso",
+            "promotionOnly": "promozione",
+            "unknownPiece": "Pezzo {symbol}"
         },
         "personality": {
             "legacyNotice": "Le preferenze precedenti sono state convertite in modo approssimativo. Le vecchie formule e le impostazioni sostitutive per orologio, colore e apertura non vengono riprodotte.",
@@ -649,51 +1133,181 @@
             "colors": "Colori",
             "colorsHint": "Tema e scacchiera",
             "closeColors": "Chiudi le impostazioni dei colori",
-            "customImage": "Immagine di sfondo personalizzata", "blur": "Sfocatura immagine", "dim": "Oscuramento immagine",
+            "customImage": "Immagine di sfondo personalizzata",
+            "blur": "Sfocatura immagine",
+            "dim": "Oscuramento immagine",
             "imageHint": "PNG, JPEG, WebP, GIF o AVIF, fino a 10 MB. Salvata solo in questo browser, non nelle impostazioni esportate.",
-            "noImage": "Nessuna immagine selezionata", "chooseImage": "Scegli un’immagine di sfondo", "removeImage": "Rimuovi immagine",
-            "noBook": "Nessun libro caricato", "chooseBook": "Scegli un libro di aperture", "removeBook": "Rimuovi libro di aperture",
-            "loadingImage": "Caricamento dell’immagine salvata…", "imageUnavailable": "Immagine salvata non disponibile. Scegli un’immagine per riprovare.",
-            "invalidImage": "Impossibile leggere questa immagine.", "imageType": "Scegli un’immagine PNG, JPEG, WebP, GIF o AVIF.", "imageSize": "L’immagine non deve superare 10 MB.",
-            "imageSaveFailed": "Impossibile salvare l’immagine di sfondo. La memoria potrebbe essere piena o non disponibile.", "imageRemoveFailed": "Impossibile rimuovere l’immagine di sfondo salvata.",
-            "bookRemoveFailed": "Impossibile rimuovere il libro di aperture.", "blurValue": "{value} pixel", "dimValue": "{value} percento",
+            "noImage": "Nessuna immagine selezionata",
+            "chooseImage": "Scegli un’immagine di sfondo",
+            "removeImage": "Rimuovi immagine",
+            "noBook": "Nessun libro caricato",
+            "chooseBook": "Scegli un libro di aperture",
+            "removeBook": "Rimuovi libro di aperture",
+            "loadingImage": "Caricamento dell’immagine salvata…",
+            "imageUnavailable": "Immagine salvata non disponibile. Scegli un’immagine per riprovare.",
+            "invalidImage": "Impossibile leggere questa immagine.",
+            "imageType": "Scegli un’immagine PNG, JPEG, WebP, GIF o AVIF.",
+            "imageSize": "L’immagine non deve superare 10 MB.",
+            "imageSaveFailed": "Impossibile salvare l’immagine di sfondo. La memoria potrebbe essere piena o non disponibile.",
+            "imageRemoveFailed": "Impossibile rimuovere l’immagine di sfondo salvata.",
+            "bookRemoveFailed": "Impossibile rimuovere il libro di aperture.",
+            "blurValue": "{value} pixel",
+            "dimValue": "{value} percento",
             "textures": {
-                "eclipse": "Eclissi", "pulsar": "Pulsar", "supernova": "Supernova",
+                "eclipse": "Eclissi",
+                "pulsar": "Pulsar",
+                "supernova": "Supernova",
                 "black-hole": "Buco nero",
-                "none": "Nessuna", "chess": "Scacchiera", "paper": "Carta", "tartan": "Tartan", "boxes": "Griglia", "dotted": "Puntini", "striped": "Righe", "circles": "Cerchi",
-                "isometric": "Isometrico", "abstract": "Astratto", "watercolor": "Acquerello", "pastel-watercolor": "Acquerello pastello", "frosted-glass": "Vetro smerigliato", "liquid-glass": "Vetro liquido", "theme-glass": "Vetro del tema",
-                "rainbow": "Arcobaleno", "linen": "Lino", "woven": "Tessuto", "chevron": "Zigzag", "diamonds": "Rombi", "blueprint": "Disegno tecnico", "waves": "Onde", "aurora": "Aurora", "topographic": "Topografico", "starfield": "Campo stellare",
-                "nebula": "Nebulosa", "deep-space": "Spazio profondo", "hologram": "Ologramma", "orbital": "Orbitale", "synthwave": "Synthwave", "cyberpunk": "Cyberpunk", "custom-image": "Immagine personalizzata"
+                "none": "Nessuna",
+                "chess": "Scacchiera",
+                "paper": "Carta",
+                "tartan": "Tartan",
+                "boxes": "Griglia",
+                "dotted": "Puntini",
+                "striped": "Righe",
+                "circles": "Cerchi",
+                "isometric": "Isometrico",
+                "abstract": "Astratto",
+                "watercolor": "Acquerello",
+                "pastel-watercolor": "Acquerello pastello",
+                "frosted-glass": "Vetro smerigliato",
+                "liquid-glass": "Vetro liquido",
+                "theme-glass": "Vetro del tema",
+                "rainbow": "Arcobaleno",
+                "linen": "Lino",
+                "woven": "Tessuto",
+                "chevron": "Zigzag",
+                "diamonds": "Rombi",
+                "blueprint": "Disegno tecnico",
+                "waves": "Onde",
+                "aurora": "Aurora",
+                "topographic": "Topografico",
+                "starfield": "Campo stellare",
+                "nebula": "Nebulosa",
+                "deep-space": "Spazio profondo",
+                "hologram": "Ologramma",
+                "orbital": "Orbitale",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Cyberpunk",
+                "custom-image": "Immagine personalizzata"
             }
         },
         "settingsNavbarGlobalSubtitle": "Le impostazioni si applicano a tutte le istanze",
         "settingsNavbarInstanceSubtitle": "Le impostazioni si applicano solo all’istanza \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Le valutazioni di Maia 2/3 sono approssimative. Usa Stockfish per analisi affidabili.",
-            "winningMessages": ["Era fin troppo facile", "Bro, perdi ogni tanto", "Mi stupisci, sul serio.", "Ma sei Magnus?", "Bro, datti una calmata.", "Tutto merito mio… cioè, tuo.", "Bevi un po' d'acqua", "DAJEEEEEE!!!!!"],
-            "losingMessages": ["Siamo fritti?", "Ehm...", "Puoi fare di meglio.", "Dai, prossima partita.", "Cosaaaaaaa??", "Stavi giocando bene", "Ci sta", "Pure Magnus sbaglia"],
+            "winningMessages": [
+                "Era fin troppo facile",
+                "Bro, perdi ogni tanto",
+                "Mi stupisci, sul serio.",
+                "Ma sei Magnus?",
+                "Bro, datti una calmata.",
+                "Tutto merito mio… cioè, tuo.",
+                "Bevi un po' d'acqua",
+                "DAJEEEEEE!!!!!"
+            ],
+            "losingMessages": [
+                "Siamo fritti?",
+                "Ehm...",
+                "Puoi fare di meglio.",
+                "Dai, prossima partita.",
+                "Cosaaaaaaa??",
+                "Stavi giocando bene",
+                "Ci sta",
+                "Pure Magnus sbaglia"
+            ],
             "drawMessage": "Patta, bella partita",
-            "bookSummary": "era da libro", "bookSpeech": "Da libro",
-            "summaryLabels": ["era neutra", "era un'imprecisione", "era un errore", "era un errore grave", "era catastrofica", "era buona", "era eccellente", "era la migliore", "era debole"],
-            "speechLabels": ["Neutra", "Imprecisione", "Errore", "Errore grave", "Catastrofica", "Buona", "Eccellente", "La migliore", "Debole"], "forcedSpeech": "Forzata",
-            "forcedSummary": "era forzata", "beatsEngine": "era meglio del motore", "learningWaiting": "Gioca una mossa per vedere la valutazione",
-            "learningUnavailable": "{move}: in attesa delle valutazioni", "recorded": "Le valutazioni registrate possono avere profondità di ricerca diverse.",
-            "eloEstimate": "Elo stimato", "accuracy": "Precisione",
-            "yours": "Tua", "opponent": "Avversario", "played": "Giocata",
-            "labels": ["Neutra", "Imprecisione", "Errore", "Errore grave", "Catastrofica", "Buona mossa", "Eccellente", "Mossa migliore", "Mossa debole"],
-            "forced": "Mossa forzata", "provisional": "provvisoria", "eval": "Valutazione", "best": "Migliore", "loss": "Perdita di valutazione",
-            "depth": "Profondità", "engine": "Motore", "bestLine": "Variante migliore", "playedLine": "Variante giocata", "critical": "Mossa critica.",
-            "waiting": "In attesa di una mossa registrata.", "mismatch": "Cronologia incoerente o variante non supportata.",
-            "analyzing": "Analisi di {move}…", "unavailable": "Valutazione non disponibile."
+            "bookSummary": "era da libro",
+            "bookSpeech": "Da libro",
+            "summaryLabels": [
+                "era neutra",
+                "era un'imprecisione",
+                "era un errore",
+                "era un errore grave",
+                "era catastrofica",
+                "era buona",
+                "era eccellente",
+                "era la migliore",
+                "era debole"
+            ],
+            "speechLabels": [
+                "Neutra",
+                "Imprecisione",
+                "Errore",
+                "Errore grave",
+                "Catastrofica",
+                "Buona",
+                "Eccellente",
+                "La migliore",
+                "Debole"
+            ],
+            "forcedSpeech": "Forzata",
+            "forcedSummary": "era forzata",
+            "beatsEngine": "era meglio del motore",
+            "learningWaiting": "Gioca una mossa per vedere la valutazione",
+            "learningUnavailable": "{move}: in attesa delle valutazioni",
+            "recorded": "Le valutazioni registrate possono avere profondità di ricerca diverse.",
+            "eloEstimate": "Elo stimato",
+            "accuracy": "Precisione",
+            "yours": "Tua",
+            "opponent": "Avversario",
+            "played": "Giocata",
+            "labels": [
+                "Neutra",
+                "Imprecisione",
+                "Errore",
+                "Errore grave",
+                "Catastrofica",
+                "Buona mossa",
+                "Eccellente",
+                "Mossa migliore",
+                "Mossa debole"
+            ],
+            "forced": "Mossa forzata",
+            "provisional": "provvisoria",
+            "eval": "Valutazione",
+            "best": "Migliore",
+            "loss": "Perdita di valutazione",
+            "depth": "Profondità",
+            "engine": "Motore",
+            "bestLine": "Variante migliore",
+            "playedLine": "Variante giocata",
+            "critical": "Mossa critica.",
+            "waiting": "In attesa di una mossa registrata.",
+            "mismatch": "Cronologia incoerente o variante non supportata.",
+            "analyzing": "Analisi di {move}…",
+            "unavailable": "Valutazione non disponibile."
         },
         "moveSpeech": {
-            "hintPiece": "Muovi il pezzo in {square}", "hintDestination": "Muovi in {square}", "hintsFiltered": "Proposte filtrate",
+            "hintPiece": "Muovi il pezzo in {square}",
+            "hintDestination": "Muovi in {square}",
+            "hintsFiltered": "Proposte filtrate",
             "opponent": "Avversario: {move}",
-            "advantage": ["Stai perdendo nettamente", "Stai perdendo", "Sei leggermente in svantaggio", "La posizione è pari", "Sei leggermente in vantaggio", "Stai vincendo", "Stai vincendo nettamente"],
-            "lang": "it-IT", "pieces": { "K": "Re", "Q": "Donna", "R": "Torre", "B": "Alfiere", "N": "Cavallo" },
-            "move": "{piece} in {square}", "capture": "{piece} cattura in {square}", "origin": "{piece} da {square}",
-            "promotion": "promozione a {piece}", "castleKingside": "Arrocco corto", "castleQueenside": "Arrocco lungo",
-            "check": "scacco", "checkmate": "scacco matto"
+            "advantage": [
+                "Stai perdendo nettamente",
+                "Stai perdendo",
+                "Sei leggermente in svantaggio",
+                "La posizione è pari",
+                "Sei leggermente in vantaggio",
+                "Stai vincendo",
+                "Stai vincendo nettamente"
+            ],
+            "lang": "it-IT",
+            "pieces": {
+                "K": "Re",
+                "Q": "Donna",
+                "R": "Torre",
+                "B": "Alfiere",
+                "N": "Cavallo"
+            },
+            "move": "{piece} in {square}",
+            "capture": "{piece} cattura in {square}",
+            "origin": "{piece} da {square}",
+            "promotion": "promozione a {piece}",
+            "castleKingside": "Arrocco corto",
+            "castleQueenside": "Arrocco lungo",
+            "check": "scacco",
+            "checkmate": "scacco matto"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Tempo della mossa avversaria (ms)",
@@ -709,12 +1323,66 @@
             "addValuePointHint": "Aggiungi un punto alla linea selezionata",
             "textStepHint": "Il testo cambia a ogni punto. Seleziona un'opzione salvata o inserisci un testo personalizzato e scegli Usa testo; le etichette non vengono interpolate.",
             "invalidEngineText": "Questa opzione del motore non può contenere parentesi angolari o caratteri di controllo, né essere la parola riservata \"value\".",
-            "title": "Impostazioni dinamiche", "subtitle": "Adatta le impostazioni alla partita", "addLine": "＋ Linea", "removeLine": "Rimuovi linea", "addPoint": "＋ Punto", "deletePoint": "Elimina punto", "curve": "Curva", "selectLine": "Seleziona una linea", "step": "Gradini", "linear": "Lineare", "smooth": "Morbida",
-            "pieceCount": "Numero di pezzi", "moveNumber": "Numero della mossa", "evaluation": "Valutazione (tuo vantaggio, cp)", "close": "Chiudi editor", "variable": "Variabile del grafico", "chooseSetting": "Impostazione da modificare", "zoomIn": "Ingrandisci", "zoomOut": "Riduci", "fit": "Adatta grafico", "coordinates": "Coordinate del punto", "pointX": "Valore X del punto", "pointY": "Valore Y del punto",
-            "evaluationHint": "Il tuo vantaggio: negativo indica sconfitta, zero parità, positivo vittoria. Usa l’ultima valutazione principale completata.", "fitHint": "Adatta entrambi gli assi con spazio intorno alla linea", "graphHint": "Trascina i punti per spostarli e lo spazio vuoto per muovere la vista. Pizzica o scorri per lo zoom. Le frecce spostano il punto; Maiusc di dieci passi. Canc lo elimina.", "exitFullscreen": "Esci dallo schermo intero", "fullscreen": "Grafico a schermo intero", "instance": "Istanza", "equal": "Parità (0 cp)",
-            "visibility": "Mostra e applica la curva o nascondila e disattivala", "enableLine": "Attiva e mostra {setting} di {profile}", "selectedLine": "Selezionato: {setting}, {profile}", "chooseLine": "Seleziona {setting}, {profile}", "currentValue": "Valore attuale di {setting}", "otherVariable": "Nessuna linea per {variable}. Le curve esistenti usano ", "noLines": "Nessuna linea. Scegli un’impostazione, poi ＋ Linea.", "existingCurve": "Una curva per impostazione e profilo evita conflitti. Variabile attuale: {variable}. Modifica o rimuovi la curva per cambiarla.",
-            "addForProfile": "Aggiungi {setting} per {profile}", "enableFirst": "Attiva la linea nella legenda per aggiungere un punto", "addPointHint": "Aggiungi un punto intero", "stepLocked": "I gradini sono obbligatori per questa impostazione.", "editing": "Modifica di {setting} di {profile}.", "removeFromProfile": "Rimuovi {setting} da {profile}", "point": "Punto {number}", "selectPoint": "Seleziona un punto per modificarne le coordinate.", "profileLines": "Linee dei profili di {setting}",
-            "saveError": "Impossibile salvare il grafico. Controlla la connessione al userscript.", "variableLink": "Apri le curve di {variable}", "removeConfirm": "Rimuovere la linea {setting} dal profilo \"{profile}\"?\n\nTutti i punti saranno eliminati e il valore salvato sarà ripristinato.", "none": "Nessuno", "savedDefault": "Valore salvato", "unavailable": "{value} (non disponibile)", "override": "Sostituzione dinamica attiva: {value} ({variable}: {position}).", "waiting": "Curva attiva · in attesa di {variable}.", "defaultActive": "Curva attiva · valore salvato in uso.", "disabled": "Curva dinamica disattivata.", "noCurve": "Nessuna curva dinamica attiva.", "description": "Valore salvato: {value}. Il campo mantiene questo valore modificabile, usato senza curve. Apri le impostazioni dinamiche per modificare la curva.", "openSetting": "Apri impostazioni dinamiche di {setting}"
+            "title": "Impostazioni dinamiche",
+            "subtitle": "Adatta le impostazioni alla partita",
+            "addLine": "＋ Linea",
+            "removeLine": "Rimuovi linea",
+            "addPoint": "＋ Punto",
+            "deletePoint": "Elimina punto",
+            "curve": "Curva",
+            "selectLine": "Seleziona una linea",
+            "step": "Gradini",
+            "linear": "Lineare",
+            "smooth": "Morbida",
+            "pieceCount": "Numero di pezzi",
+            "moveNumber": "Numero della mossa",
+            "evaluation": "Valutazione (tuo vantaggio, cp)",
+            "close": "Chiudi editor",
+            "variable": "Variabile del grafico",
+            "chooseSetting": "Impostazione da modificare",
+            "zoomIn": "Ingrandisci",
+            "zoomOut": "Riduci",
+            "fit": "Adatta grafico",
+            "coordinates": "Coordinate del punto",
+            "pointX": "Valore X del punto",
+            "pointY": "Valore Y del punto",
+            "evaluationHint": "Il tuo vantaggio: negativo indica sconfitta, zero parità, positivo vittoria. Usa l’ultima valutazione principale completata.",
+            "fitHint": "Adatta entrambi gli assi con spazio intorno alla linea",
+            "graphHint": "Trascina i punti per spostarli e lo spazio vuoto per muovere la vista. Pizzica o scorri per lo zoom. Le frecce spostano il punto; Maiusc di dieci passi. Canc lo elimina.",
+            "exitFullscreen": "Esci dallo schermo intero",
+            "fullscreen": "Grafico a schermo intero",
+            "instance": "Istanza",
+            "equal": "Parità (0 cp)",
+            "visibility": "Mostra e applica la curva o nascondila e disattivala",
+            "enableLine": "Attiva e mostra {setting} di {profile}",
+            "selectedLine": "Selezionato: {setting}, {profile}",
+            "chooseLine": "Seleziona {setting}, {profile}",
+            "currentValue": "Valore attuale di {setting}",
+            "otherVariable": "Nessuna linea per {variable}. Le curve esistenti usano ",
+            "noLines": "Nessuna linea. Scegli un’impostazione, poi ＋ Linea.",
+            "existingCurve": "Una curva per impostazione e profilo evita conflitti. Variabile attuale: {variable}. Modifica o rimuovi la curva per cambiarla.",
+            "addForProfile": "Aggiungi {setting} per {profile}",
+            "enableFirst": "Attiva la linea nella legenda per aggiungere un punto",
+            "addPointHint": "Aggiungi un punto intero",
+            "stepLocked": "I gradini sono obbligatori per questa impostazione.",
+            "editing": "Modifica di {setting} di {profile}.",
+            "removeFromProfile": "Rimuovi {setting} da {profile}",
+            "point": "Punto {number}",
+            "selectPoint": "Seleziona un punto per modificarne le coordinate.",
+            "profileLines": "Linee dei profili di {setting}",
+            "saveError": "Impossibile salvare il grafico. Controlla la connessione al userscript.",
+            "variableLink": "Apri le curve di {variable}",
+            "removeConfirm": "Rimuovere la linea {setting} dal profilo \"{profile}\"?\n\nTutti i punti saranno eliminati e il valore salvato sarà ripristinato.",
+            "none": "Nessuno",
+            "savedDefault": "Valore salvato",
+            "unavailable": "{value} (non disponibile)",
+            "override": "Sostituzione dinamica attiva: {value} ({variable}: {position}).",
+            "waiting": "Curva attiva · in attesa di {variable}.",
+            "defaultActive": "Curva attiva · valore salvato in uso.",
+            "disabled": "Curva dinamica disattivata.",
+            "noCurve": "Nessuna curva dinamica attiva.",
+            "description": "Valore salvato: {value}. Il campo mantiene questo valore modificabile, usato senza curve. Apri le impostazioni dinamiche per modificare la curva.",
+            "openSetting": "Apri impostazioni dinamiche di {setting}"
         },
         "activityLog": {
             "showMilliseconds": "Mostra solo secondi e millisecondi",
@@ -725,10 +1393,36 @@
             "copyFailed": "Copia non riuscita: {error}",
             "enableLogging": "La registrazione delle attività è DISATTIVATA - fai clic per attivarla",
             "disableLogging": "La registrazione delle attività è attiva - fai clic per disattivarla",
-            "profile": "Profilo", "engine": "Motore", "site": "Sito", "externalEngine": "Motore esterno",
-            "search": "Cerca", "searchPlaceholder": "Cerca nel registro…", "discordMessagePlaceholder": "Scrivi qui il tuo messaggio Discord…",
-            "title": "Registro attività", "subtitle": "Messaggi del motore, modifiche dinamiche, avvisi ed errori", "show": "Mostra", "clear": "Svuota registro", "filter": "Filtra per tipo", "all": "Tutte le attività", "close": "Chiudi registro", "instance": "Istanza", "empty": "Nessuna voce ancora.", "status": "{shown} visibili · {total} totali",
-            "types": { "engine-input": "Input del motore", "engine-output": "Output del motore", "dynamic-change": "Modifiche dinamiche", "setting-change": "Modifiche alle impostazioni", "engine": "Ciclo del motore", "instance": "Ciclo dell’istanza", "game": "Eventi di partita", "site": "Messaggi del sito", "warning": "Avvisi", "error": "Errori", "app": "Eventi dell’app" }
+            "profile": "Profilo",
+            "engine": "Motore",
+            "site": "Sito",
+            "externalEngine": "Motore esterno",
+            "search": "Cerca",
+            "searchPlaceholder": "Cerca nel registro…",
+            "discordMessagePlaceholder": "Scrivi qui il tuo messaggio Discord…",
+            "title": "Registro attività",
+            "subtitle": "Messaggi del motore, modifiche dinamiche, avvisi ed errori",
+            "show": "Mostra",
+            "clear": "Svuota registro",
+            "filter": "Filtra per tipo",
+            "all": "Tutte le attività",
+            "close": "Chiudi registro",
+            "instance": "Istanza",
+            "empty": "Nessuna voce ancora.",
+            "status": "{shown} visibili · {total} totali",
+            "types": {
+                "engine-input": "Input del motore",
+                "engine-output": "Output del motore",
+                "dynamic-change": "Modifiche dinamiche",
+                "setting-change": "Modifiche alle impostazioni",
+                "engine": "Ciclo del motore",
+                "instance": "Ciclo dell’istanza",
+                "game": "Eventi di partita",
+                "site": "Messaggi del sito",
+                "warning": "Avvisi",
+                "error": "Errori",
+                "app": "Eventi dell’app"
+            }
         },
         "profileRemovalWarning": "Sei sicuro di voler rimuovere questo profilo?\n\nQuesta azione non può essere annullata.",
         "settingsResetWarning": "Sei sicuro di voler ripristinare le impostazioni?\n\nATTENZIONE: Questa azione è irreversibile e ripristinerà tutta la tua configurazione!",
@@ -784,5 +1478,7 @@
         "desInputSubtitle": "Impostazione aggiunta dinamicamente",
         "engineTextFileHint": "Incolla il contenuto, non un percorso. Lascia vuoto per usare i valori predefiniti. Le modifiche riavviano il motore."
     },
-    "contributors": ["Intelligenza Artificiale"]
+    "contributors": [
+        "Intelligenza Artificiale"
+    ]
 }

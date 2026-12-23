@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Can Chess Engines Have Real Playing Styles? / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Comparing three chess engine personality systems: Rodent V evaluation weights, Fusion Maia + Stockfish style reranking, and PBookSmith PBIN models.">
+    <meta property="og:title" content="Can Chess Engines Have Real Playing Styles? / A.C.A.S">
+    <meta property="og:description" content="Comparing three chess engine personality systems: Rodent V evaluation weights, Fusion Maia + Stockfish style reranking, and PBookSmith PBIN models.">
+    <meta property="og:url" content="https://acaschess.com/blog/can-chess-engines-have-playing-styles/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-personalities-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn chalk sketch of a white chess knight beneath three playing style hats: a plumed helmet, graduation cap with glasses, and castle crown">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Can Chess Engines Have Real Playing Styles? / A.C.A.S">
+    <meta name="twitter:description" content="Comparing three chess engine personality systems: Rodent V evaluation weights, Fusion Maia + Stockfish style reranking, and PBookSmith PBIN models.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-personalities-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn chalk sketch of a white chess knight beneath three playing style hats: a plumed helmet, graduation cap with glasses, and castle crown">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/can-chess-engines-have-playing-styles/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Can Chess Engines Have Real Playing Styles?","description":"Comparing three chess engine personality systems: Rodent V evaluation weights, Fusion Maia + Stockfish style reranking, and PBookSmith PBIN models.","datePublished":"2026-12-08","url":"https://acaschess.com/blog/can-chess-engines-have-playing-styles/","image":"https://acaschess.com/assets/images/blog/blog-personalities-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/can-chess-engines-have-playing-styles/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Can Chess Engines Have Playing Styles?","item":"https://acaschess.com/blog/can-chess-engines-have-playing-styles/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-personalities-hero.jpg" alt="Hand-drawn chalk sketch of a white chess knight beneath three playing style hats: a plumed helmet, graduation cap with glasses, and castle crown">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Can Chess Engines Have Playing Styles?</span>
+                    </nav>
+                    <h1>Can Chess Engines Have Real Playing Styles?</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>6 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>Modern neural engines made playing styles harder to build because king safety and pawn structure are tangled inside millions of weights. There is no slider labeled "love sacrifices."</p>
+                    <p>You can still make an engine play attacking, positional, or defensive chess without hanging pieces by reordering only the moves that stay inside a strict centipawn budget:</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="\text{Score}(m) = \text{Eval}(m) + \text{Style Bonus}(m), \qquad \text{requiring } \text{Eval}(\text{best}) - \text{Eval}(m) \le \text{Budget}" data-fallback="Score(m) = Eval(m) + Style Bonus(m), requiring Eval(best) - Eval(m) <= Budget" role="math" aria-label="Score of move m equals Eval of m plus Style Bonus of m, requiring Eval of best minus Eval of m is less than or equal to Budget"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="\text{Eval}(m)">Eval(<i>m</i>)</span> is Stockfish's centipawn score for move <span class="acas-math-inline" data-latex="m"><i>m</i></span>, <span class="acas-math-inline" data-latex="\text{Style Bonus}(m)">Style Bonus(<i>m</i>)</span> rewards style motifs (pawn storms, king shelter, queen trades), and <span class="acas-math-inline" data-latex="\text{Budget}">Budget</span> caps the max centipawn drop (about 4 to 48 cp) so the engine never blunders just to look flashy. In A.C.A.S, I ended up shipping three different ways to do this.</p>
+                    </div>
+
+                    <h2>Three ways to do it</h2>
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Architecture</th>
+                                    <th>How It Creates Style</th>
+                                    <th>Strength vs. Style Tradeoff</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1. Hybrid Evaluation (Rodent V)</strong></td>
+                                    <td>Mixes handcrafted eval terms (<code>hceWeight</code>: <code>OwnSafety</code>, <code>OppSafety</code>, <code>kingTropism</code>, <code>likesClosed</code>) with a 768-neuron NNUE (<code>nnueWeight</code>) inside the search tree itself</td>
+                                    <td>Deeply alters multi-move plans (presets like <code>tal_hybrid</code>, <code>nimzoid</code>, <code>chaotic</code>), at the cost of non-neutral eval scores</td>
+                                </tr>
+                                <tr class="row-highlight">
+                                    <td><strong>2. Safe Candidate Reranking (Fusion)</strong></td>
+                                    <td>Stockfish scores the top candidates, drops anything outside a centipawn loss budget, and applies style bonuses (pawn storms, queen trades, king shelter) to reorder the safe moves</td>
+                                    <td>Keeps Stockfish evaluations completely honest while nudging move choice inside a controllable safety window</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3. Learned PGN Habits (PBookSmith)</strong></td>
+                                    <td>Extracts 35 move features + 30 positional motifs (BinProp) + a 16-unit neural context model from your own PGN games into a portable <code>.pbin</code> file</td>
+                                    <td>Captures real personal preferences (flank pushes, early retreats, trade appetite) plus an opening memory up to 10,000 positions</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Same position, three different moves</h2>
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-style-divergence.svg" alt="Italian middlegame showing three Fusion personalities choosing Na4 in green, Bg5 in blue, and h3 in amber">
+                        <div>
+                            <p>I ran Stockfish 18 Lite (MultiPV 8, depth 12) on this quiet Italian middlegame and passed its top eight moves through seven Fusion personalities:</p>
+                            <ul>
+                                <li><strong>Balanced / Bunker Goblin / Queen Retirement Club</strong> kept Stockfish's #1 move <code>Na4</code> (<code>0 cp</code> loss), chasing the <code>c5</code> bishop.</li>
+                                <li><strong>Positional</strong> and <strong>Caffeinated Squirrel</strong> picked <code>Bg5</code> (<code>18 cp</code> cost, <code>+0.70</code> to <code>+1.80</code> style bonus), developing with a pin.</li>
+                                <li><strong>Aggressive</strong> picked <code>h3</code> (<code>19 cp</code> cost, <code>+0.50</code> style bonus), prepping a kingside pawn push.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Editable SVG Chart: Style Cost & Divergence Across Test Positions -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 250" role="img" aria-label="Bar chart showing centipawn cost and style bonus across Fusion personalities on Italian middlegame and queen-tension test boards">
+                            <rect x="0" y="0" width="760" height="250" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">What "Playing With Style" Costs in Centipawns</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="13" font-weight="600" fill="#5b747e">Centipawn cost vs. Stockfish #1 when Fusion reorders MultiPV 8 (depth 12).</text>
+
+                            <!-- Gridlines x=230 (0 cp) to x=670 (60 cp) -> 7.33px per cp -->
+                            <line x1="230" y1="62" x2="230" y2="212" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="340" y1="62" x2="340" y2="212" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="450" y1="62" x2="450" y2="212" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="560" y1="62" x2="560" y2="212" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="670" y1="62" x2="670" y2="212" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Row 1: Balanced / Solid (0 cp -> Na4 / Qe1) -->
+                            <text x="220" y="84" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Balanced / Solid (Na4, Qe1)</text>
+                            <rect x="230" y="68" width="10" height="20" rx="3" fill="#2c7a5b"/>
+                            <text x="248" y="83" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">0 cp (keeps engine #1)</text>
+
+                            <!-- Row 2: Bunker Goblin on opposite-side castling (4 cp -> Nxd5) -->
+                            <text x="220" y="118" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Bunker Goblin (Nxd5 trade)</text>
+                            <rect x="230" y="102" width="29.3" height="20" rx="3" fill="#4d7785"/>
+                            <text x="267" y="117" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">4 cp (avoids open file)</text>
+
+                            <!-- Row 3: Caffeinated Squirrel / Positional (18 cp -> Bg5) -->
+                            <text x="220" y="152" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Caffeinated Squirrel (Bg5)</text>
+                            <rect x="230" y="136" width="132" height="20" rx="3" fill="#d49526"/>
+                            <text x="370" y="151" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">18 cp (development + pin)</text>
+
+                            <!-- Row 4: Positional on Queen Tension (48 cp -> Nd5) -->
+                            <text x="220" y="186" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Positional (Nd5 central leap)</text>
+                            <rect x="230" y="170" width="352" height="20" rx="3" fill="#213a43"/>
+                            <text x="590" y="185" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">48 cp (central outpost)</text>
+
+                            <text x="230" y="232" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0 cp</text>
+                            <text x="340" y="232" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">15 cp</text>
+                            <text x="450" y="232" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">30 cp</text>
+                            <text x="560" y="232" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">45 cp</text>
+                            <text x="670" y="232" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">60 cp</text>
+                        </svg>
+                        <figcaption>Small 4 to 48 centipawn nudges inside a strict tactical safety window completely change the feel of a game without hanging pieces.</figcaption>
+                    </figure>
+
+                    <h2>Why the safety cap matters</h2>
+                    <p>If you tell a naive script to add +200 centipawns to every check and queen sacrifice, it will chuck its queen into a guarded pawn on move 7. Real style lives in near-equal moves separated by 10 to 45 centipawns: castling vs. pushing <code>g4</code>, trading queens vs. keeping tension, or retreating a bishop vs. pinning a knight.</p>
+                    <p>That is why Fusion and <a href="../../tools/booksmith/personality/">PBookSmith</a> cap style bonuses inside a configurable <strong>Max Loss</strong> window. When only one move saves a piece, even <em>Caffeinated Squirrel</em> plays the quiet defense. When several moves are roughly equal, the style kicks in.</p>
+                    <p>You can test this yourself with <a href="../../usage/engines/#rodent-v">Rodent V's presets</a> (<code>tal_hybrid</code> vs. <code>nimzoid</code> is a good contrast), <a href="../../usage/engines/#fusion-personalities">Fusion's presets</a>, or your own PGNs in <a href="../../tools/booksmith/personality/">PBookSmith</a>.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../how-deep-to-study-chess-openings/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">How Deep Should You Study Chess Openings?</span></a>
+                        <a href="../leela-chess-zero-vs-stockfish-nnue/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Leela Chess Zero vs. Stockfish NNUE: MCTS vs. Alpha-Beta</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

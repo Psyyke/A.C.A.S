@@ -14,8 +14,8 @@
 .elo-page details > summary {
     width: fit-content;
     max-width: 100%;
-    font-weight: 500;
-    font-size: 15px;
+    font-weight: 600;
+    font-size: 14px;
     -webkit-user-select: none;
     user-select: none;
     cursor: pointer;
@@ -23,6 +23,31 @@
 }
 .elo-page details[open] {
     outline-color: rgb(33 58 67 / 28%);
+}
+/* Crisp tactile card dropdowns for bottom FAQ / guide sections across A.C.A.S tool pages */
+.elo-page .elo-guide details {
+    margin-block: 12px;
+    padding: 12px 15px;
+    background: #ffffff;
+    outline: none;
+    border: 2px solid #213a43;
+    border-bottom-width: 4px;
+    border-radius: 5px;
+}
+.elo-page .elo-guide details > summary {
+    width: 100%;
+    font-family: "Mona Sans", sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: #213a43;
+}
+.elo-page .elo-guide details[open] > summary {
+    margin-bottom: 8px;
+}
+.elo-page .elo-guide details > p:last-child,
+.elo-page .elo-guide details > ul:last-child,
+.elo-page .elo-guide details > ol:last-child {
+    margin-bottom: 2px;
 }
 .tool-connection {
     list-style: none;
@@ -204,10 +229,10 @@
 }
 :is(.elo-accuracy-table, .personality-guide-card) {
     min-width: 0;
-    background: white;
-    border: 1px solid #d5dfe2;
-    border-bottom: 3px solid #9aafb3;
-    border-radius: 4px;
+    background: #ffffff;
+    border: 1.5px solid #8da7ad;
+    border-bottom: 4px solid #8da7ad;
+    border-radius: 6px;
 }
 .elo-accuracy-table { overflow-x: auto; }
 .personality-guide-card { overflow: hidden; }
@@ -218,7 +243,7 @@
     border: 0;
     border-collapse: collapse;
     color: #213a43;
-    font: 600 16px/1.5 "Rubik", sans-serif;
+    font: 500 14.5px/1.45 "Rubik", sans-serif;
     font-variant-numeric: tabular-nums;
 }
 :is(.elo-accuracy-table, .book-page .personality-guide-card) tr {
@@ -228,19 +253,23 @@
     font: inherit;
 }
 :is(.elo-accuracy-table, .book-page .personality-guide-card) :is(th, td) {
-    padding: 6px 10px;
+    padding: 9px 14px;
     border: 0;
-    border-bottom: 1px solid #dce5e6;
+    border-bottom: 1px solid #e6eef0;
     text-align: left;
     vertical-align: middle;
     font: inherit;
     overflow-wrap: anywhere;
 }
 :is(.elo-accuracy-table, .book-page .personality-guide-card) thead {
-    background: #eef4f3;
+    background: #f2f7f8;
 }
 :is(.elo-accuracy-table, .book-page .personality-guide-card) thead th {
-    font-weight: 700;
+    padding: 10px 14px;
+    text-align: center;
+    border-bottom: 1.5px solid #cfdbe0;
+    font: 700 13.5px/1.2 "Mona Sans", sans-serif;
+    color: #1f3942;
 }
 :is(.elo-accuracy-table, .book-page .personality-guide-card) tbody tr:last-child > * {
     border-bottom: 0;
@@ -260,7 +289,7 @@
     width: 100%;
 }
 .markdown-section.elo-page > section:first-child {
-    margin: 20px 20px 0;
+    margin: 20px 32px 14px;
 }
 .elo-page #eloeye {
     display: flex;
@@ -276,6 +305,30 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 16px;
+}
+@media (max-width: 768px) {
+    .elo-heading {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    .elo-heading-main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+    }
+    .elo-heading-main > h1,
+    .elo-heading-main .doppelmaia-title {
+        justify-content: center;
+        text-align: center;
+    }
+    .elo-checkpoint {
+        align-items: center;
+        text-align: center;
+    }
 }
 .markdown-section section.elo-tool-section {
     width: auto;
@@ -300,18 +353,27 @@
 .elo-checkpoint p {
     margin: 0;
     font-size: 14px;
+    font-weight: 600;
     line-height: 1.5;
     max-width: 300px;
 }
 .elo-checkpoint .tool-button {
-    padding: 6px 12px;
-    font-size: 16px;
-    min-height: 46px;
+    box-sizing: border-box;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 14px;
+    border-color: #8da7ad;
+    border-bottom-width: 4px;
+    font-size: 14.5px;
+    font-weight: 700;
+}
+.elo-checkpoint .tool-button:hover:not(:disabled) {
+    border-color: #213a43;
 }
 .tool-board-opponent {
     margin-left: auto;
     font-size: inherit;
-    font-weight: 500;
+    font-weight: 600;
     font-stretch: normal;
 }
 .elo-heading-main .tool-connection {
@@ -321,22 +383,24 @@
 }
 .elo-heading-main .tool-connection li {
     display: grid;
-    grid-template-columns: 22px minmax(0, 1fr);
+    grid-template-columns: 20px minmax(0, 1fr);
     grid-template-rows: auto;
-    align-items: start;
-    align-content: start;
+    align-items: center;
+    align-content: center;
     gap: 2px 8px;
     padding: 0;
     border: 0;
-    font-size: 16px;
+    font-family: "Rubik", "IBM Plex Sans", sans-serif;
+    font-size: 15px;
     font-weight: 600;
     line-height: 1.4;
+    color: #213a43;
 }
 .elo-heading-main .tool-connection i {
-    width: 22px;
-    height: 24px;
-    font-size: 20px;
-    transform: translateY(-2px);
+    width: 20px;
+    height: 20px;
+    font-size: 18px;
+    transform: none;
 }
 .elo-tool .tool-form {
     order: 1;
@@ -346,23 +410,42 @@
     justify-content: flex-start;
     align-items: flex-end;
     gap: 12px 14px;
+    box-sizing: border-box;
     width: 100%;
     margin: 0;
+    padding: 18px 20px;
     max-width: none;
+    background: #ffffff;
+    border: 2px solid #8da7ad;
+    border-bottom-width: 5px;
+    border-radius: 6px;
 }
 .elo-tool .tool-field {
     order: 1;
     min-width: 0;
     margin: 0;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #213a43;
 }
 .elo-tool .tool-field:first-child {
     flex: 0 1 300px;
 }
 .elo-tool .tool-field select,
 .elo-tool .tool-field input {
+    box-sizing: border-box;
     min-width: 0;
-    height: 46px;
-    padding: 8px 10px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 11px;
+    font-size: 14.5px;
+    border-color: #8da7ad;
+    border-bottom-width: 3px;
+}
+.elo-tool .tool-field select:focus,
+.elo-tool .tool-field input:focus {
+    border-color: #213a43;
 }
 .elo-tool .tool-field select:disabled,
 .elo-tool .tool-field input:disabled {
@@ -372,23 +455,28 @@
     -webkit-text-fill-color: #213a43;
 }
 .elo-tool .tool-field > span {
-    line-height: 20px;
+    line-height: 1.3;
     white-space: nowrap;
 }
 .elo-tool #boards {
-    width: 80px;
+    width: 78px;
 }
 .elo-run-plan {
     order: 1;
     align-self: end;
     margin: 0;
     color: #4f6881;
-    font-size: 16px;
+    font-family: "Rubik", "IBM Plex Sans", sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
     line-height: 1.5;
     text-align: center;
 }
 .elo-tool .tool-error,
 .elo-tool .tool-record {
+    font-family: "Rubik", "IBM Plex Sans", sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
     text-align: center;
 }
 .elo-tool-wide,
@@ -403,21 +491,29 @@
 .elo-tool .elo-actions {
     order: 1;
     display: flex;
-    flex: 0 0 100px;
+    flex: 0 0 auto;
+    min-width: 108px;
     margin: 0 0 0 auto;
 }
 .elo-actions > button {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
     width: 100%;
-    height: 46px;
-    min-height: 46px;
-    padding: 0 12px;
-    border-bottom-width: 5px;
-    font-size: 16px;
-    line-height: 1;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 20px;
+    border-bottom-width: 4px;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.elo-actions > .tool-button {
+    border-color: #8da7ad;
+}
+.elo-actions > .tool-button:hover:not(:disabled) {
+    border-color: #213a43;
 }
 .elo-tool .tool-run {
     order: 3;
@@ -486,6 +582,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     min-height: 54px;
     line-height: 1.4;
     cursor: pointer;
@@ -536,7 +633,7 @@
     min-width: 0;
     max-width: 100%;
     overflow-wrap: anywhere;
-    font-weight: 400;
+    font-weight: 600;
 }
 .tool-button:hover {
     background-color: rgb(0 0 0 / 5%);
@@ -554,12 +651,18 @@
 .markdown-section .install-button:active:not(:disabled) {
     border-color: transparent;
 }
-.markdown-section .elo-checkpoint > .tool-button:active:not(:disabled) {
-    min-height: 43px;
+.markdown-section .elo-checkpoint .tool-button:active:not(:disabled),
+.markdown-section .elo-checkpoint .tool-file-control input:not(:disabled):active + .tool-button {
+    height: 40px;
+    min-height: 40px;
+    transform: translateY(2px);
+    margin-bottom: 2px;
 }
 .markdown-section .elo-actions > button:active:not(:disabled) {
-    height: 43px;
-    min-height: 43px;
+    height: 40px;
+    min-height: 40px;
+    transform: translateY(2px);
+    margin-bottom: 2px;
 }
 .tool-actions {
     display: flex;
@@ -597,6 +700,7 @@
 .tool-record {
     margin: 4px 0;
     font-size: 16px;
+    font-weight: 600;
 }
 .tool-record {
     color: #4f6881;
@@ -634,7 +738,7 @@
 }
 .elo-tool .elo-time-status {
     font-size: 14px;
-    font-weight: 400;
+    font-weight: 600;
     color: #4f6881;
     line-height: 1.5;
 }
@@ -776,6 +880,7 @@
 .tool-details {
     margin: 0;
     font-size: 16px;
+    font-weight: 600;
 }
 .tool-details {
     margin-top: 10px;
@@ -854,6 +959,7 @@
 }
 .tool-note {
     font-size: 14px;
+    font-weight: 600;
     max-width: 460px;
     margin-left: auto;
     margin-right: auto;
@@ -869,6 +975,9 @@
     grid-template-columns: minmax(0, 1fr);
 }
 .markdown-section .elo-tool .tool-board {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     box-sizing: border-box;
     width: 100%;
     height: auto;
@@ -894,7 +1003,7 @@
     font-stretch: normal;
     color: inherit;
     font-size: inherit;
-    font-weight: 500;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 .tool-board-surface {
@@ -918,58 +1027,85 @@
     color: rgb(33 58 67 / 22%);
     font-family: "Mona Sans";
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
 }
 .elo-tool .tool-form > #personality {
-    order: 1;
+    order: 2;
     min-inline-size: 0;
     box-sizing: border-box;
-    padding: 12px;
+    padding: 10px 14px;
+    background: #f8fbfc;
+    border: 1.5px solid #cfdbe0;
+    border-radius: 5px;
+    outline: none;
+}
+.elo-tool .tool-form > #personality[open] {
+    padding-bottom: 14px;
+    border-color: #9cb5bd;
 }
 .elo-tool #personality > summary {
     width: fit-content;
     max-width: 100%;
-    padding: 12px 0;
+    padding: 2px 0;
     cursor: pointer;
-    font-weight: 600;
+    font-family: "Mona Sans", sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #213a43;
     user-select: none;
 }
 .elo-tool #mix-summary {
     display: block;
-    margin-left: 18px;
+    margin: 2px 0 0 17px;
     color: #4f6881;
-    font-size: 14px;
-    font-weight: 400;
+    font-family: "Rubik", "IBM Plex Sans", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
 }
-.elo-tool #personality[open] {
-    padding-bottom: 16px;
+.elo-tool #personality[open] > summary {
+    margin-bottom: 10px;
 }
 .elo-mix-toggle {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin: 14px 0;
-    font-size: 16px;
+    gap: 10px;
+    margin: 6px 0 2px;
+    font-family: "Rubik", "IBM Plex Sans", sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #213a43;
     width: fit-content;
     max-width: 100%;
     user-select: none;
     cursor: pointer;
 }
 .elo-mix-toggle .checkbox-container {
-    --checkbox-face-inset: -2px -2px -4px;
+    --checkbox-face-inset: 0;
     width: 28px;
     height: 28px;
     --settings-input-border-radius: 5px;
     --settings-input-main-bg-color: #fff;
-    --settings-input-border-width: 2px 2px 4px;
+    --settings-input-border-width: 1.5px 1.5px 3.5px;
     --settings-input-border-style: solid;
-    --settings-input-border-color: #213a43;
+    --settings-input-border-color: #8da7ad;
     flex-shrink: 0;
+}
+.elo-mix-toggle:hover .checkbox-container,
+.elo-mix-toggle .checkbox-container:has(input:checked) {
+    --settings-input-border-color: #213a43;
 }
 .elo-mix-toggle .checkbox-fill {
     background-color: transparent;
-    color: #213a43;
-    font-size: 20px;
+}
+.elo-mix-toggle .checkbox-container:not(.live-checkbox) > .checkbox-fill::after {
+    width: 62%;
+    height: 62%;
+    max-width: 16px;
+    max-height: 16px;
+    background: #213a43;
+    -webkit-mask: center / contain no-repeat url("../app/assets/images/icons/check.svg");
+    mask: center / contain no-repeat url("../app/assets/images/icons/check.svg");
+    filter: none;
 }
 .elo-mix-toggle .checkbox-container:has(input:focus-visible) {
     outline: 3px solid #5f8895;
@@ -1006,6 +1142,19 @@
     height: 100%;
     border: 0;
 }
+.elo-tool .board-session cg-container {
+    width: 100% !important;
+    height: 100% !important;
+}
+.board-session .elo-board-arrows {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
 .tool-boards[data-mode="manual"] .board-session cg-container {
     /* Override the shared board's pan-y rule only for human play. */
     touch-action: none !important;
@@ -1020,13 +1169,11 @@ main {
 }
 main > .content {
     flex: 1;
-    background: linear-gradient(to bottom, transparent, #fcfeff 260px);
-}
-main > .content:has(.tool-cards) {
-    background: linear-gradient(to bottom, transparent, #fcfeff min(260px, 40%), #fcfeff max(calc(100% - 180px), 60%), transparent);
+    display: flex;
+    flex-direction: column;
 }
 main > .content > .markdown-section {
-    background: transparent;
+    flex: 1;
 }
 @media (max-width: 768px) {
     main {
@@ -1050,6 +1197,7 @@ main > .content > .markdown-section {
     }
     .elo-tool .tool-form {
         gap: 12px;
+        padding: 16px;
     }
     .elo-tool .tool-form > .tool-field {
         flex: 0 0 100%;
@@ -1120,4 +1268,264 @@ main > .content > .markdown-section {
         padding-left: 6px;
         padding-right: 6px;
     }
+}
+
+/* ==========================================================================
+   Dark Mode: Tools Hub & EloEye Workbench — Deep Neutral Charcoal
+   ========================================================================== */
+html[data-site-theme="dark"] .elo-page details {
+    outline-color: rgba(204, 204, 204, 0.16);
+}
+
+html[data-site-theme="dark"] .elo-page details[open] {
+    outline-color: rgba(204, 204, 204, 0.26);
+}
+
+html[data-site-theme="dark"] .elo-page .elo-guide details {
+    background: var(--site-surface, #161616);
+    border-color: var(--site-border-strong, #414141);
+}
+
+html[data-site-theme="dark"] .elo-page .elo-guide details > summary {
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .tool-connection li {
+    border-bottom-color: var(--site-divider, #272727);
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .tool-connection small,
+html[data-site-theme="dark"] .tool-connection [data-state="wait"] i {
+    color: var(--site-ink-muted, #9f9f9f);
+}
+
+html[data-site-theme="dark"] .tool-connection [data-state="ok"] i {
+    color: #5fd3a2;
+}
+
+html[data-site-theme="dark"] .tool-connection [data-state="bad"] i {
+    color: #f58e8e;
+}
+
+html[data-site-theme="dark"] .markdown-section .tool-cards .tool-card,
+html[data-site-theme="dark"] .markdown-section .tool-cards .tool-card:hover {
+    color: var(--site-ink, #f3f3f3);
+    background-color: var(--site-surface, #161616);
+    border-color: var(--site-border-strong, #414141);
+}
+
+html[data-site-theme="dark"] .markdown-section .tool-cards .tool-card p {
+    color: var(--site-ink-body, #cccccc);
+}
+
+html[data-site-theme="dark"] .markdown-section .tool-cards .tool-card:hover {
+    background-color: var(--site-surface-hover, #2a2a2a);
+    border-color: #5d5d5d;
+}
+
+html[data-site-theme="dark"] .markdown-section .tool-cards .tool-card:active {
+    border-color: #747474;
+}
+
+html[data-site-theme="dark"] .tool-card:focus-visible,
+html[data-site-theme="dark"] .tool-field select:focus-visible,
+html[data-site-theme="dark"] .tool-field input:focus-visible,
+html[data-site-theme="dark"] .tool-button:focus-visible,
+html[data-site-theme="dark"] .install-button:focus-visible,
+html[data-site-theme="dark"] .tool-file-control input:focus-visible + .tool-button {
+    outline-color: #9a9a9a;
+}
+
+html[data-site-theme="dark"] .tool-card h2 svg :is([fill="white"], [fill="#fff"], [fill="#ffffff"]):not(mask *) {
+    fill: var(--site-surface, #161616) !important;
+}
+
+html[data-site-theme="dark"] .tool-card:hover h2 svg :is([fill="white"], [fill="#fff"], [fill="#ffffff"]):not(mask *) {
+    fill: var(--site-surface-hover, #2a2a2a) !important;
+}
+
+html[data-site-theme="dark"] #eloeye svg :is([fill="white"], [fill="#fff"], [fill="#ffffff"]):not(mask *) {
+    fill: var(--site-canvas, #0f0f0f) !important;
+}
+
+html[data-site-theme="dark"] .markdown-section .tool-group-divider {
+    border-top-color: var(--site-divider, #272727);
+}
+
+html[data-site-theme="dark"] :is(.elo-accuracy-table, .personality-guide-card) {
+    background: var(--site-surface, #161616);
+    border-color: #373737;
+    border-bottom-color: #484848;
+}
+
+html[data-site-theme="dark"] :is(.elo-accuracy-table, .book-page .personality-guide-card) table {
+    color: var(--site-ink-body, #dadada);
+}
+
+html[data-site-theme="dark"] :is(.elo-accuracy-table, .book-page .personality-guide-card) :is(th, td) {
+    border-bottom-color: #272727;
+}
+
+html[data-site-theme="dark"] :is(.elo-accuracy-table, .book-page .personality-guide-card) thead {
+    background: #212121;
+}
+
+html[data-site-theme="dark"] :is(.elo-accuracy-table, .book-page .personality-guide-card) thead th {
+    border-bottom-color: #343434;
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .elo-heading-main .tool-connection li {
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .elo-tool .tool-form {
+    background: var(--site-surface, #161616);
+    border-color: #3d3d3d;
+}
+
+html[data-site-theme="dark"] .elo-tool .tool-field,
+html[data-site-theme="dark"] .tool-field {
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .tool-field select,
+html[data-site-theme="dark"] .tool-field input,
+html[data-site-theme="dark"] .elo-tool .tool-field select,
+html[data-site-theme="dark"] .elo-tool .tool-field input,
+html[data-site-theme="dark"] .tool-button:not(.install-button),
+html[data-site-theme="dark"] .elo-checkpoint .tool-button:not(.install-button),
+html[data-site-theme="dark"] .elo-actions > .tool-button:not(.install-button) {
+    color: var(--site-ink, #f3f3f3);
+    background-color: #161616;
+    border-color: #424242;
+}
+
+html[data-site-theme="dark"] .tool-button:not(.install-button),
+html[data-site-theme="dark"] .elo-checkpoint .tool-button:not(.install-button),
+html[data-site-theme="dark"] .elo-actions > .tool-button:not(.install-button) {
+    background-color: #1f1f1f;
+}
+
+html[data-site-theme="dark"] .tool-button:not(.install-button):hover,
+html[data-site-theme="dark"] .elo-checkpoint .tool-button:not(.install-button):hover:not(:disabled),
+html[data-site-theme="dark"] .elo-actions > .tool-button:not(.install-button):hover:not(:disabled),
+html[data-site-theme="dark"] .tool-file-control:has(input:not(:disabled)):hover .tool-button:not(.install-button) {
+    background-color: #2a2a2a;
+    border-color: #5d5d5d;
+}
+
+html[data-site-theme="dark"] .markdown-section a.tool-button {
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .markdown-section .tool-button:not(.install-button):active:not(:disabled),
+html[data-site-theme="dark"] .markdown-section .tool-file-control input:not(:disabled):active + .tool-button:not(.install-button) {
+    border-color: #747474;
+}
+
+html[data-site-theme="dark"] .elo-tool .tool-field select:focus,
+html[data-site-theme="dark"] .elo-tool .tool-field input:focus {
+    border-color: #7a7a7a;
+}
+
+html[data-site-theme="dark"] .elo-tool .tool-field select:disabled,
+html[data-site-theme="dark"] .elo-tool .tool-field input:disabled {
+    -webkit-text-fill-color: var(--site-ink-muted, #9f9f9f);
+}
+
+html[data-site-theme="dark"] .tool-field select:not([multiple]):not([size]),
+html[data-site-theme="dark"] .elo-tool .tool-field select:not([multiple]):not([size]) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23e4e4e4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+html[data-site-theme="dark"] .tool-field input:invalid {
+    border-color: #e06c6c;
+}
+
+html[data-site-theme="dark"] .tool-error {
+    color: #f58e8e;
+}
+
+html[data-site-theme="dark"] .elo-run-plan,
+html[data-site-theme="dark"] .tool-record,
+html[data-site-theme="dark"] .elo-match-status,
+html[data-site-theme="dark"] .elo-tool .elo-time-status,
+html[data-site-theme="dark"] .tool-details,
+html[data-site-theme="dark"] .tool-result-label,
+html[data-site-theme="dark"] .elo-result-page .tool-note,
+html[data-site-theme="dark"] .tool-board-heading,
+html[data-site-theme="dark"] .elo-tool #mix-summary {
+    color: var(--site-ink-muted, #9f9f9f);
+}
+
+html[data-site-theme="dark"] .tool-result {
+    background-color: var(--site-surface, #161616);
+    border-color: var(--site-border-strong, #414141);
+}
+
+html[data-site-theme="dark"] .elo-live-estimate #live-range:not([hidden]) + .elo-estimate-status,
+html[data-site-theme="dark"] .tool-result-record {
+    border-top-color: var(--site-divider, #272727);
+}
+
+html[data-site-theme="dark"] .elo-range-chart,
+html[data-site-theme="dark"] .elo-range-chart svg {
+    color: var(--site-ink-muted, #9f9f9f);
+    fill: var(--site-ink-muted, #9f9f9f);
+}
+
+html[data-site-theme="dark"] .elo-chart-grid {
+    stroke: rgba(204, 204, 204, 0.13);
+}
+
+html[data-site-theme="dark"] .elo-chart-current-label {
+    fill: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .elo-chart-selected-point {
+    stroke: #161616;
+}
+
+html[data-site-theme="dark"] .elo-chart-readout {
+    border-color: #3a3a3a;
+    background: #161616;
+    color: var(--site-ink-body, #dadada);
+}
+
+html[data-site-theme="dark"] .tool-board-surface {
+    border-color: rgba(204, 204, 204, 0.16);
+}
+
+html[data-site-theme="dark"] .tool-board-empty {
+    color: rgba(204, 204, 204, 0.34);
+}
+
+html[data-site-theme="dark"] .elo-tool .tool-form > #personality {
+    background: #161616;
+    border-color: #333333;
+}
+
+html[data-site-theme="dark"] .elo-tool .tool-form > #personality[open] {
+    border-color: #484848;
+}
+
+html[data-site-theme="dark"] .elo-tool #personality > summary,
+html[data-site-theme="dark"] .elo-mix-toggle {
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .elo-mix-toggle .checkbox-container {
+    --settings-input-main-bg-color: #161616;
+    --settings-input-border-color: #424242;
+}
+
+html[data-site-theme="dark"] .elo-mix-toggle:hover .checkbox-container,
+html[data-site-theme="dark"] .elo-mix-toggle .checkbox-container:has(input:checked) {
+    --settings-input-border-color: #797979;
+}
+
+html[data-site-theme="dark"] .elo-mix-toggle .checkbox-container:not(.live-checkbox) > .checkbox-fill::after {
+    background: #f3f3f3;
 }

@@ -1,5 +1,6 @@
 import { key2pos, pieceClasses as pieceNameOf, createEl, posToTranslate as posToTranslateFromBounds, translate, dropOrigOf, isKey, } from './util.js';
 import { whitePov } from './board.js';
+import { createElement as createSVG, setAttributes } from './svg.js';
 // ported from https://github.com/lichess-org/lichobile/blob/master/src/chessground/render.ts
 // in case of bugs, blame @veloce
 export function render(s) {
@@ -87,7 +88,9 @@ export function render(s) {
                 const squareNode = createEl('square', className);
                 squareNode.cgKey = sk;
                 translate(squareNode, translation);
-                boardEl.insertBefore(squareNode, boardEl.firstChild);
+                const squaresSvg = s.dom.elements.squaresSvg;
+                const refNode = squaresSvg && squaresSvg.parentNode === boardEl ? squaresSvg.nextSibling : boardEl.firstChild;
+                boardEl.insertBefore(squareNode, refNode);
             }
         }
     }
@@ -140,6 +143,76 @@ export function render(s) {
         removeNodes(s, nodes);
     for (const nodes of movedSquares.values())
         removeNodes(s, nodes);
+    renderSquaresSvg(s, squares, asWhite);
+}
+function renderSquaresSvg(s, squares, asWhite) {
+    const svg = s.dom.elements.squaresSvg;
+    if (!svg)
+        return;
+    const g = svg.lastChild;
+    const bd = s.dimensions;
+    const expectedViewBox = `0 0 ${bd.width} ${bd.height}`;
+    if (svg.getAttribute('viewBox') !== expectedViewBox)
+        svg.setAttribute('viewBox', expectedViewBox);
+    const desired = [];
+    for (const [sk, className] of squares) {
+        const pos = key2pos(sk);
+        const x = asWhite ? pos[0] : bd.width - 1 - pos[0];
+        const y = asWhite ? bd.height - 1 - pos[1] : pos[1];
+        const tokens = className.split(' ');
+        const has = (c) => tokens.includes(c);
+        const base = has('current-premove') ? 'current-premove'
+            : has('selected') ? 'selected'
+                : has('last-move') ? 'last-move'
+                    : null;
+        if (base)
+            desired.push([x, y, base]);
+        if (has('check'))
+            desired.push([x, y, 'check']);
+        if (has('move-dest'))
+            desired.push([x, y, has('oc') ? 'move-dest oc' : 'move-dest']);
+        if (has('premove-dest'))
+            desired.push([x, y, has('oc') ? 'premove-dest oc' : 'premove-dest']);
+    }
+    const existing = new Map();
+    let child = g.firstChild;
+    while (child) {
+        existing.set(child.cgSquareId, child);
+        child = child.nextSibling;
+    }
+    const kept = new Set();
+    let cursor = g.firstChild;
+    for (const [x, y, cls] of desired) {
+        const id = `${x},${y},${cls}`;
+        kept.add(id);
+        let rect = existing.get(id);
+        if (!rect) {
+            const attrs = {
+                class: cls,
+                x: String(x),
+                y: String(y),
+                width: '1',
+                height: '1',
+            };
+            const fill = svg.cgSquareFills && svg.cgSquareFills[cls];
+            if (fill)
+                attrs.fill = fill;
+            rect = setAttributes(createSVG('rect'), attrs);
+            rect.cgSquareId = id;
+        }
+        if (rect === cursor) {
+            cursor = cursor.nextSibling;
+        }
+        else {
+            g.insertBefore(rect, cursor);
+        }
+    }
+    while (cursor) {
+        const next = cursor.nextSibling;
+        if (!kept.has(cursor.cgSquareId))
+            g.removeChild(cursor);
+        cursor = next;
+    }
 }
 export function renderResized(s) {
     const asWhite = whitePov(s), posToTranslate = posToTranslateFromBounds(s.dom.bounds(), s.dimensions);

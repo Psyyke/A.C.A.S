@@ -1,7 +1,8 @@
 import loadEngine from './instance/loadEngine.js';
 import engineMessageProcessor from './instance/engineMessageProcessor.js';
 import renderMetric from './instance/renderMetric.js';
-import renderFeedback, { clearFeedback } from './instance/renderFeedback.js';
+import { LOCAL_PLAY_DOMAIN } from './gui/localPlayTranslations.js';
+import renderFeedback, { clearFeedback, syncFeedbackContainerState } from './instance/renderFeedback.js';
 import Interface from './instance/Interface.js';
 import updateSettings from './instance/updateSettings.js';
 import calculateBestMoves from './instance/calculateBestMoves.js';
@@ -352,7 +353,7 @@ export default class AcasInstance {
                     await this.syncDynamicSettings(data.profile, [data.key]);
                     if(this.currentFen && this.pV[data.profile]?.engineSettingsReady) {
                         this.engineStopCalculating(data.profile, 'Dynamic graph changed');
-                        await this.renderMetric(this.currentFen, data.profile).catch(console.error);
+                        await this.renderMetric(this.currentFen).catch(console.error);
                         this.pV[data.profile]?.pendingCalculations?.forEach(calculation => { calculation.fen = null; });
                         this.calculateBestMoves(this.currentFen, { specificProfileName: data.profile, skipValidityChecks: true });
                     }
@@ -415,6 +416,7 @@ export default class AcasInstance {
         this.pV[profileName].analysisKey = this.analysisRevision;
         this.pV[profileName].startupConfig = resolvedConfig;
         if(this.instanceClosed) { delete this.pV[profileName]; return; }
+        syncFeedbackContainerState(this);
         this.effectiveSettings ??= new Map();
         const profile = resolvedConfig ? { config: resolvedConfig } : await GET_PROFILE_FOR_INSTANCE(profileName, this.instanceID);
         if(profile) this.effectiveSettings.set(profileName, structuredClone(profile.config));
@@ -1077,6 +1079,18 @@ export default class AcasInstance {
         return false;
     }
 
+    getHumanPlayerColor() {
+        if(this.domain === LOCAL_PLAY_DOMAIN) {
+            const orientation = String(this.boardState.boardOrientation || '').toLowerCase()[0];
+            if(orientation === 'w' || orientation === 'b') return orientation;
+            const engineSide = String(this.boardState.playerColor || '').toLowerCase()[0];
+            if(engineSide === 'w' || engineSide === 'b') return engineSide === 'b' ? 'w' : 'b';
+            return 'w';
+        }
+        const playerColor = String(this.boardState.playerColor || '').toLowerCase()[0];
+        return playerColor === 'b' ? 'b' : 'w';
+    }
+
     async getPlayerColor(profile) {
         const playerColor = this.boardState.playerColor;
 
@@ -1588,6 +1602,7 @@ export default class AcasInstance {
                 delete this.pV[i];
             }
             delete this.pV[i];
+            syncFeedbackContainerState(this);
         } else if(typeof i === 'number') {
             if(i >= 0 && i < this.engines.length) {
                 // Engine objects are built with profileName, not profile. This was always
@@ -1683,6 +1698,15 @@ export default class AcasInstance {
         if(this.MoveEval) {
             this.MoveEval.terminate();
             this.MoveEval = null;
+        }
+
+        if(this.metricState) {
+            clearTimeout(this.metricState.stalePieceEvalTimer);
+            this.metricState.stalePieceEvalTimer = null;
+            removeMetricShapes(this.BoardDrawer, this.metricState.activeMetrics);
+            removeMetricShapes(this.BoardDrawer, this.metricState.activePieceEvalDisplays);
+            this.metricState.activeMetrics = [];
+            this.metricState.activePieceEvalDisplays = [];
         }
 
         if(this.BoardPiecesEval) {

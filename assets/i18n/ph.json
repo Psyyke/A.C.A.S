@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Salain ang ipinapakitang piyesa",
         "[data-translation-hint-own-pieces]": "Sariling mga piyesa",
         "[data-translation-hint-enemy-pieces]": "Mga piyesa ng kalaban",
-        "[data-translation-hint-full]": "Buong galaw", "[data-translation-hint-piece]": "Piyesa lamang", "[data-translation-hint-destination]": "Patutunguhan lamang",
+        "[data-translation-hint-full]": "Buong galaw",
+        "[data-translation-hint-piece]": "Piyesa lamang",
+        "[data-translation-hint-destination]": "Patutunguhan lamang",
         "[data-translation-warning-moves]": "Mga babalang galaw",
         "[data-translation-warning-moves-hint]": "Piliin kung aling mga masamang galaw ang mamarkahan",
         "[data-translation-hint-filter]": "Salain ang mga mungkahi ayon sa gumagalaw na piyesa",
@@ -64,7 +66,8 @@
         "#tos-title": "Maligayang pagdating, kaibigan!",
         ".tos-description": "Buti nandito ka! Naka-install na ang userscript at ready nang gamitin ang A.C.A.S.\n\nTingin-tingin ka muna at subukan ang mga feature. Kailangan mo man ng tulong sa chess o gusto mo lang mag-enjoy, tara na!",
         "#tos-continue-button": "Simulan ang A.C.A.S",
-        "#tos-agreement-label": "Sumasang-ayon ako sa [[terms|Mga Tuntunin ng Serbisyo]] at [[privacy|Patakaran sa Privacy]].", ".tos-link": "Nabasa ko at sumasang-ayon ako sa Mga Tuntunin ng Serbisyo.",
+        "#tos-agreement-label": "Sumasang-ayon ako sa [[terms|Mga Tuntunin ng Serbisyo]] at [[privacy|Patakaran sa Privacy]].",
+        ".tos-link": "Nabasa ko at sumasang-ayon ako sa Mga Tuntunin ng Serbisyo.",
         ".tos-footer-small": "Sa paggamit ng A.C.A.S, kinukumpirma mo na nabasa mo, naintindihan mo, at sumasang-ayon ka sa pagsunod sa TOS.",
         "#thanks-for-using-footer-text": "Salamat sa paggamit ng A.C.A.S, isang proyekto na ginawa ng isang developer.",
         ".no-updates-disclaimer-text": "Huwag humiling ng mga update para dito",
@@ -125,6 +128,7 @@
         "*[data-translation-external-engine-2]": "I-install ang A.C.A.S server",
         "*[data-translation-external-engine-3]": "upang gamitin ang mga external engine",
         "*[data-translation-stat-ec]": "Mga kalkulasyon ng engine",
+        "*[data-translation-stat-up]": "Natatanging posisyon",
         "*[data-translation-stat-ci]": "Mga instance na likha",
         "*[data-translation-stat-am]": "Aktibong minuto",
         ".stable-engine-tag": "Stable",
@@ -157,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Piliin kung ano ang ibubunot ng profile na ito"
     },
     "configTranslations": {
-        "showFutureMoves": ["Mga susunod na tira","Mga tirang inaasahan ng engine"],
-        "futureMoveCount": ["Bilang ng susunod na tira"],
-        "futureMovesOnHover": ["Kapag naka-hover lang","Ipakita kapag naka-hover sa piyesa"],
-        "concealAssistanceActive": ["Itago ang tulong", "Itago ang mga pahiwatig at ihinto muna ang boses habang tuloy ang pagsusuri"],
-        "mediaKeepAlive": ["Audio sa background", "Sinusubukang panatilihing aktibo ang app kapag sarado ang floating panel"],
-        "ghostScreenCapture": ["Basahin ang screen gamit ang server", "Hayaan ang lokal na server na hanapin at basahin ang board nang hindi nagbabahagi ng screen sa browser"],
-        "advancedSearchMode": ["Mode ng paghahanap","Piliin ang limitasyon ng paghahanap"],
-        "advancedSearchMovetime": ["Oras ng engine (ms)","Oras bawat tira"],
-        "pipSharedBoard": ["Ibahagi ang board", "Gumamit ng iisang board kasama ang ibang profile"],
-        "pipEval": ["Ipakita ang Ebalwasyon", "Ipakita ang bar at iskor ng ebalwasyon sa lahat ng mode ng lumulutang na panel"],
-        "feedbackMoveCounts": ["Bilang ng tira sa floating panel", "Ipakita ang bilang ng rating ng mga tira sa labas ng learning mode"],
-        "learningPvAnimation": ["I-animate ang Pinakamahusay na Linya", "I-animate ang pinakamahusay na linya sa lumulutang na panel"],
-        "learningPvAnimationStopOnEnemyMove": ["Ihinto Pagkatapos Tumira ng Kalaban", "Ihinto ang animation kapag tumira ang kalaban"],
-        "learningMode": ["Mode ng pag-aaral", "Suriin ang huli mong galaw gamit ang engine ng profile na ito"],
-        "feedbackInPip": ["Puna sa lumulutang na panel", "Magpakita ng maikling puna sa lumulutang na panel"],
-        "feedbackEloEstimate": ["Tinatayang Elo at Katumpakan", "Ipakita ang tinatayang rating at katumpakan"],
-        "feedbackEmojis": ["Mga emoji ng puna", "Magpakita ng mga emoji ng marka sa tabi ng iyong mga galaw"],
-        "renderSquareAsDots": ["Gumamit ng mga tuldok sa gitna", "Ipakita ang mga kulay bilang maliliit na tuldok sa gitna sa halip na kulayan ang buong parisukat"],
-        "hintDetail": ["Detalye ng galaw", "Piliin kung ano ang ipapakita"],
-        "suggestEnemyPawn": ["Pawn"], "suggestEnemyKnight": ["Kabayo"], "suggestEnemyBishop": ["Obispo"], "suggestEnemyRook": ["Tore"], "suggestEnemyQueen": ["Reyna"], "suggestEnemyKing": ["Hari"], "suggestEnemyOtherPieces": ["Iba pang piyesa"],
-        "suggestPawn": ["Pawn"], "suggestKnight": ["Kabayo"], "suggestBishop": ["Obispo"], "suggestRook": ["Tore"], "suggestQueen": ["Reyna"], "suggestKing": ["Hari"], "suggestOtherPieces": ["Iba pang piyesa"],
-        "pipSan": ["Notasyong SAN", "Gamitin ang SAN sa lumulutang na panel at boses"],
-        "ttsAnnounceEnemyMoves": ["Ipahayag ang tira ng kalaban", "Pakinggan ang huling tira ng kalaban"],
-        "ttsAnnounceEvaluation": ["Ipahayag ang pagbabago ng lamang", "Pakinggan kapag lumalamang o nahuhuli ka"],
-        "ttsTranslateAudio": ["Isalin ang audio", "Pakinggan ang mga tira sa napiling wika"],
-        "engineEnabled": ["Aktibo", "Ang engine ba ay aktibo?"],
-        "chessEngine": ["Chess Engine", "Magbasa pa dito"],
-        "chessVariant": ["Chess Variant", "Magbasa pa dito"],
-        "useChess960": ["Random Chess (Chess960)", "Payagan ang engine na gumamit ng Chess960 chess variant"],
-        "engineElo": ["ELO ng Engine", "Mas mataas na numero, mas malakas na engine"],
-        "moveSuggestionAmount": ["Mga Suhestyon sa Galaw", "Bilang ng mga arrow na ipapakita"],
-        "maxMovetime": ["Max na Oras ng Galaw (ms)", "1000ms = 1 segundo"],
-        "arrowOpacity": ["Opacity ng Arrow ng Galaw (1 - 100%)", "Baguhin ang opacity ng mga arrow ng galaw"],
-        "autoMove": ["Awtomatikong Galaw", "Para sa Chess.com. Gamitin lamang laban sa mga bot"],
-        "autoMoveAfterUser": ["Pagkatapos ng User", "Simulan ang awtomatikong galaw pagkatapos ng galaw ng user"],
-        "autoMoveLegit": ["Legit na Mode", "Subukang gawing mas lehitimo ang awtomatikong galaw"],
-        "autoMoveRandom": ["Random na Mode", "Maglaro ng ibang mga galaw maliban sa pinakamahusay"],
-        "displayMovesOnExternalSite": ["Mga Galaw sa Panlabas na Site", "Ipakita ang mga arrow ng galaw sa chess board site (hal. sa chess.com)"],
-        "engineNodes": ["Mga Search Node", "Mas maraming node, mas maraming pag-iisip ng engine tungkol sa galaw"],
-        "lc0Weight": ["Mga Timbang ng Lc0", "Magbasa pa dito"],
-        "legitModeType": ["Uri ng Legit na Mode", "Anong uri ng manlalaro ang dapat maglaro ng awtomatikong galaw"],
-        "openingBookName": ["Opening book", "Mag-load ng Polyglot (.bin) o (.epd) opening book"],
-        "bookMoveOpacity": ["Opacity ng Book Move (1 - 100%)", "Baguhin ang opacity ng mga arrow ng opening book"],
-        "bookMoveColorHex": ["Kulay ng Book Move", "Kulay ng mga arrow ng opening book"],
-        "alwaysMyTurn": ["Laging Aking Turn", "Puwersahin ang turn na laging ikaw ang gagawa"],
-        "moveDisplayDelay": ["Delay sa Pagpapakita ng Galaw (ms)", "Ipakita ang mga arrow ng galaw pagkatapos ng oras na ito"],
-        "onlyCalculateOwnTurn": ["Tanging Sariling Galaw", "Kumuha ng mga suhestyon sa galaw lamang sa sariling galaw"],
-        "onlyShowTopMoves": ["Ipakita lamang ang mga Nangungunang Galaw", "Ipakita lamang ang pinakamahusay na galaw na natagpuan ng engine"],
-        "moveAsFilledSquares": ["Gumamit ng Kulay na Squares", "Baguhin ang mga arrow ng galaw sa kulay na squares"],
-        "opponentArrowColorHex": ["Kulay ng Arrow ng Galaw ng Kalaban", "Kulay ng arrow ng galaw ng kalaban"],
-        "primaryArrowColorHex": ["Kulay ng Pangunahing Arrow ng Galaw", "Kulay ng pinakamahusay na galaw"],
-        "reverseSide": ["Baligtad na Gilid", "Binibilang ang pinakamahusay na mga galaw ng kalaban"],
-        "mistakeArrowColorHex": ["Kulay ng pagkakamali", "Kulay ng mas masamang galaw"],
-        "blunderArrowColorHex": ["Kulay ng malaking pagkakamali", "Kulay ng napakasamang galaw"],
-        "missArrowColorHex": ["Kulay ng namiss", "Kulay ng galaw na nakamiss ng mate"],
-        "onlyShowWarningMoves": ["Mga babalang galaw lang", "Itago ang lahat ng ibang galaw"],
-        "markMistakeMoves": ["Mga pagkakamali", "Markahan ang mga pagkakamali"],
-        "markBlunderMoves": ["Mga malaking pagkakamali", "Markahan ang mga malaking pagkakamali"],
-        "markMissMoves": ["Mga namiss", "Markahan ang mga namiss na mate"],
-        "secondaryArrowColorHex": ["Kulay ng Sekundaryong Arrow ng Galaw", "Kulay ng ibang mga arrow ng galaw"],
-        "ttsVoiceEnabled": ["TTS Voice", "Pakinggan ang pinakamahusay na mga galaw"],
-        "ttsVoiceSpeed": ["Bilis ng TTS (1 - 100)", "Mas mataas na numero, mas mabilis na bilis"],
-        "themeColorHex": ["Kulay ng Tema"],
-        "boardColorHex": ["Kulay ng Board"],
-
-        "boardColorHex2": ["Kulay ng Board 2"],
-        "chessFont": ["Font ng Chess"],
-        "backgroundTextureClass": ["Textura ng Background"],
-        "enableAdvancedElo": ["I-enable", "I-enable ang mga setting ng advanced elo"],
-        "advancedElo": ["Elo (1320 - 3190)", "Ang engine ay sinusubukan na maglaro sa antas na ito"],
-        "advancedEloDepth": ["Lalim ng Paghahanap (1 - 500)", "Kung gaano kalalim ang engine sa paghahanap"],
-        "advancedEloSkill": ["Antas ng Kasanayan (0 - 40)", "Nagtatakda sa antas ng kasanayan ng engine"],
-        "advancedEloThreads": ["Mga Thread (1 - 32)", "Nagtatakda sa bilang ng mga thread na gagamitin ng isang engine na may maraming thread"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Limit ng memory ng hashtable"],
-        "advancedEloMaxError": ["Maximum Error (0 - 1000)", "(Walang mga engine na mukhang sumusuporta sa ito)"],
-        "advancedEloProbability": ["Probability (0 - 1000)", "(Walang mga engine na mukhang sumusuporta sa ito)"],
-        "renderOnExternalSite": ["I-render sa Panlabas na Site", "I-render sa board ng chess site (hal. sa board ng chess.com)"],
-        "renderSquarePlayer": ["Kontrol ng Piyesa Mo", "Ihighlight ang mga square na kinokontrol ng mga piyesa mo ng berde"],
-        "renderSquareEnemy": ["Kontrol ng Piyesa ng Kalaban", "Ihighlight ang mga square na kinokontrol ng mga piyesa ng kalaban ng pula"],
-        "renderSquareContested": ["Mga Square na Pinag-aagawan", "Ihighlight ang mga square na pinag-aagawan ng orange"],
-        "renderSquareSafe": ["Mga Square na Walang Bantay", "Ihighlight sa cyan ang mga square na hindi kontrolado ng mga piyesa ng alinmang panig"],
-        "renderPiecePlayerCapture": ["Mga piyesa mong nanganganib", "Ipakita ang 💧 sa mga piyesang nanganganib makain"],
-        "renderPieceEnemyCapture": ["Mga piyesa ng kalaban na dapat atakihin", "Ipakita ang 🩸 sa mga piyesang dapat mong atakihin"],
-        "renderPieceLongRange": ["Dayagonal na Paningin","Ipakita ang malalayong dayagonal"],
-        "renderPieceLongRangeStraight": ["Paningin sa File at Rank","Ipakita ang malalayong file at rank"],
-        "renderKnightVision": ["Paningin ng Kabayo","Ipakita ang mga square na nakikita ng mga kabayo"],
-        "renderVisionSide": ["Panig ng Paningin","Kaninong piyesa ang ipapakita"],
-        "enableEveryPieceEvals": ["Ipakita ang Kontribusyon ng Bawat Piyesa", "Tingnan kung gaano kaimportante ang bawat piyesa sa posisyon"],
-        "feedbackEngineDepth": ["Lalim ng Paghahanap", "Kung gaano kalalim ang feedback engine sa paghahanap"],
-        "enableEnemyFeedback": ["Rate ang Kalaban", "Magbigay din ng feedback sa kalaban"],
-        "enableMoveRatings": ["Mga Rating ng Galaw", "Ipakita ang mga iniisip ng engine tungkol sa mga galaw"],
-        "feedbackOnExternalSite": ["Feedback sa Panlabas na Site", "Ipakita ang feedback sa board ng chess site (hal. sa board ng chess.com)"],
-        "webhookEnabled": ["Pinagana", "Payagan ang profile na ito na magpadala ng webhook na mensahe"],
-        "webhookUrl": ["Discord Webhook URL", "Panatilihin pribado ang URL na ito"],
-        "webhookMessageTemplate": ["Template ng mensahe", "Gamitin ang {variables} para maglagay ng chess data"],
-        "webhookIncludeBoard": ["Isama ang larawan ng board", "Maglakip ng larawan ng kasalukuyang chess board"],
-        "webhookIncludeRawUci": ["Hilaw na UCI ng engine", "Magpadala ng hilaw na UCI lines ng engine"],
-        "pip": ["Floating Panel", "Mahalaga! Pinipigilan ang A.C.A.S na mag-freeze!"],
-        "pipBoard": ["Ipakita ang board", "Ipakita ang buong chess board sa halip na text lang"],
-        "pipQuality": ["Kalidad ng Floating Panel","Maaaring mas mabilis ang mas mababang resolusyon. Default: 50%."],
-        "movesOnDemand": ["Mga tira kapag pumili ka", "Kalkulahin ang mga tira para sa mga piyesang pinipili mo"],
-        "onlySuggestPieces": ["Piyesa lang ang imungkahi", "Ipakita kung aling piyesa ang dapat ilipat, pero hindi ang eksaktong tira"],
-        "isUserscriptGhost": ["Tagong Script","Panatilihin ang mga guhit ng A.C.A.S sa labas ng chess page"],
-        "ghostScreenOverlay": ["Gumuhit sa screen","Gamitin ang lokal na server para gumuhit sa labas ng chess page"],
-        "ghostScreenOffsetX": ["X: Offset (px)",""],
-        "ghostScreenOffsetY": ["Y: Offset (px)",""],
-        "useExternalChessEngine": ["Pinagana", "Ang external na engine ng chess ay pinagana na"],
-        "instanceRestartTriggerCode": ["Key para mag-restart", "I-restart ang lahat ng instance kapag nag-crash ang mga ito"],
-        "concealAssistanceTriggerCode": ["Key para magtago", "Ipakita o itago ang mga pantulong na feature, gaya ng mga arrow ng tira"],
-        "engineEnemyElo": ["ELO ng Kaaway", "Para sa mas natural na laro ng engine"],
-        "concealAssistanceAutoDelayMs": ["Awtomatikong Itago (ms)", "Awtomatikong itago ang mga feature ng tulong pagkatapos ng oras na ito"]
+        "showFutureMoves": [
+            "Mga susunod na tira",
+            "Mga tirang inaasahan ng engine"
+        ],
+        "futureMoveCount": [
+            "Bilang ng susunod na tira"
+        ],
+        "futureMovesOnHover": [
+            "Kapag naka-hover lang",
+            "Ipakita kapag naka-hover sa piyesa"
+        ],
+        "concealAssistanceActive": [
+            "Itago ang tulong",
+            "Itago ang mga pahiwatig at ihinto muna ang boses habang tuloy ang pagsusuri"
+        ],
+        "mediaKeepAlive": [
+            "Audio sa background",
+            "Sinusubukang panatilihing aktibo ang app kapag sarado ang floating panel"
+        ],
+        "ghostScreenCapture": [
+            "Basahin ang screen gamit ang server",
+            "Hayaan ang lokal na server na hanapin at basahin ang board nang hindi nagbabahagi ng screen sa browser"
+        ],
+        "advancedSearchMode": [
+            "Mode ng paghahanap",
+            "Piliin ang limitasyon ng paghahanap"
+        ],
+        "advancedSearchMovetime": [
+            "Oras ng engine (ms)",
+            "Oras bawat tira"
+        ],
+        "pipSharedBoard": [
+            "Ibahagi ang board",
+            "Gumamit ng iisang board kasama ang ibang profile"
+        ],
+        "pipEval": [
+            "Ipakita ang Ebalwasyon",
+            "Ipakita ang bar at iskor ng ebalwasyon sa lahat ng mode ng lumulutang na panel"
+        ],
+        "feedbackMoveCounts": [
+            "Bilang ng tira sa floating panel",
+            "Ipakita ang bilang ng rating ng mga tira sa labas ng learning mode"
+        ],
+        "learningPvAnimation": [
+            "I-animate ang Pinakamahusay na Linya",
+            "I-animate ang pinakamahusay na linya sa lumulutang na panel"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Ihinto Pagkatapos Tumira ng Kalaban",
+            "Ihinto ang animation kapag tumira ang kalaban"
+        ],
+        "learningMode": [
+            "Mode ng pag-aaral",
+            "Suriin ang huli mong galaw gamit ang engine ng profile na ito"
+        ],
+        "feedbackInPip": [
+            "Puna sa lumulutang na panel",
+            "Magpakita ng maikling puna sa lumulutang na panel"
+        ],
+        "feedbackEloEstimate": [
+            "Tinatayang Elo at Katumpakan",
+            "Ipakita ang tinatayang rating at katumpakan"
+        ],
+        "feedbackEmojis": [
+            "Mga emoji ng puna",
+            "Magpakita ng mga emoji ng marka sa tabi ng iyong mga galaw"
+        ],
+        "renderSquareAsDots": [
+            "Gumamit ng mga tuldok sa gitna",
+            "Ipakita ang mga kulay bilang maliliit na tuldok sa gitna sa halip na kulayan ang buong parisukat"
+        ],
+        "hintDetail": [
+            "Detalye ng galaw",
+            "Piliin kung ano ang ipapakita"
+        ],
+        "suggestEnemyPawn": [
+            "Pawn"
+        ],
+        "suggestEnemyKnight": [
+            "Kabayo"
+        ],
+        "suggestEnemyBishop": [
+            "Obispo"
+        ],
+        "suggestEnemyRook": [
+            "Tore"
+        ],
+        "suggestEnemyQueen": [
+            "Reyna"
+        ],
+        "suggestEnemyKing": [
+            "Hari"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Iba pang piyesa"
+        ],
+        "suggestPawn": [
+            "Pawn"
+        ],
+        "suggestKnight": [
+            "Kabayo"
+        ],
+        "suggestBishop": [
+            "Obispo"
+        ],
+        "suggestRook": [
+            "Tore"
+        ],
+        "suggestQueen": [
+            "Reyna"
+        ],
+        "suggestKing": [
+            "Hari"
+        ],
+        "suggestOtherPieces": [
+            "Iba pang piyesa"
+        ],
+        "pipSan": [
+            "Notasyong SAN",
+            "Gamitin ang SAN sa lumulutang na panel at boses"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Ipahayag ang tira ng kalaban",
+            "Pakinggan ang huling tira ng kalaban"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Ipahayag ang pagbabago ng lamang",
+            "Pakinggan kapag lumalamang o nahuhuli ka"
+        ],
+        "ttsTranslateAudio": [
+            "Isalin ang audio",
+            "Pakinggan ang mga tira sa napiling wika"
+        ],
+        "engineEnabled": [
+            "Aktibo",
+            "Ang engine ba ay aktibo?"
+        ],
+        "chessEngine": [
+            "Chess Engine",
+            "Magbasa pa dito"
+        ],
+        "chessVariant": [
+            "Chess Variant",
+            "Magbasa pa dito"
+        ],
+        "useChess960": [
+            "Random Chess (Chess960)",
+            "Payagan ang engine na gumamit ng Chess960 chess variant"
+        ],
+        "engineElo": [
+            "ELO ng Engine",
+            "Mas mataas na numero, mas malakas na engine"
+        ],
+        "moveSuggestionAmount": [
+            "Mga Suhestyon sa Galaw",
+            "Bilang ng mga arrow na ipapakita"
+        ],
+        "maxMovetime": [
+            "Max na Oras ng Galaw (ms)",
+            "1000ms = 1 segundo"
+        ],
+        "arrowOpacity": [
+            "Opacity ng Arrow ng Galaw (1 - 100%)",
+            "Baguhin ang opacity ng mga arrow ng galaw"
+        ],
+        "autoMove": [
+            "Awtomatikong Galaw",
+            "Para sa Chess.com. Gamitin lamang laban sa mga bot"
+        ],
+        "autoMoveAfterUser": [
+            "Pagkatapos ng User",
+            "Simulan ang awtomatikong galaw pagkatapos ng galaw ng user"
+        ],
+        "autoMoveLegit": [
+            "Legit na Mode",
+            "Subukang gawing mas lehitimo ang awtomatikong galaw"
+        ],
+        "autoMoveRandom": [
+            "Random na Mode",
+            "Maglaro ng ibang mga galaw maliban sa pinakamahusay"
+        ],
+        "displayMovesOnExternalSite": [
+            "Mga Galaw sa Panlabas na Site",
+            "Ipakita ang mga arrow ng galaw sa chess board site (hal. sa chess.com)"
+        ],
+        "engineNodes": [
+            "Mga Search Node",
+            "Mas maraming node, mas maraming pag-iisip ng engine tungkol sa galaw"
+        ],
+        "lc0Weight": [
+            "Mga Timbang ng Lc0",
+            "Magbasa pa dito"
+        ],
+        "legitModeType": [
+            "Uri ng Legit na Mode",
+            "Anong uri ng manlalaro ang dapat maglaro ng awtomatikong galaw"
+        ],
+        "openingBookName": [
+            "Opening book",
+            "Mag-load ng Polyglot (.bin) o (.epd) opening book"
+        ],
+        "bookMoveOpacity": [
+            "Opacity ng Book Move (1 - 100%)",
+            "Baguhin ang opacity ng mga arrow ng opening book"
+        ],
+        "bookMoveColorHex": [
+            "Kulay ng Book Move",
+            "Kulay ng mga arrow ng opening book"
+        ],
+        "alwaysMyTurn": [
+            "Laging Aking Turn",
+            "Puwersahin ang turn na laging ikaw ang gagawa"
+        ],
+        "moveDisplayDelay": [
+            "Delay sa Pagpapakita ng Galaw (ms)",
+            "Ipakita ang mga arrow ng galaw pagkatapos ng oras na ito"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Tanging Sariling Galaw",
+            "Kumuha ng mga suhestyon sa galaw lamang sa sariling galaw"
+        ],
+        "onlyShowTopMoves": [
+            "Ipakita lamang ang mga Nangungunang Galaw",
+            "Ipakita lamang ang pinakamahusay na galaw na natagpuan ng engine"
+        ],
+        "moveAsFilledSquares": [
+            "Gumamit ng Kulay na Squares",
+            "Baguhin ang mga arrow ng galaw sa kulay na squares"
+        ],
+        "opponentArrowColorHex": [
+            "Kulay ng Arrow ng Galaw ng Kalaban",
+            "Kulay ng arrow ng galaw ng kalaban"
+        ],
+        "primaryArrowColorHex": [
+            "Kulay ng Pangunahing Arrow ng Galaw",
+            "Kulay ng pinakamahusay na galaw"
+        ],
+        "reverseSide": [
+            "Baligtad na Gilid",
+            "Binibilang ang pinakamahusay na mga galaw ng kalaban"
+        ],
+        "mistakeArrowColorHex": [
+            "Kulay ng pagkakamali",
+            "Kulay ng mas masamang galaw"
+        ],
+        "blunderArrowColorHex": [
+            "Kulay ng malaking pagkakamali",
+            "Kulay ng napakasamang galaw"
+        ],
+        "missArrowColorHex": [
+            "Kulay ng namiss",
+            "Kulay ng galaw na nakamiss ng mate"
+        ],
+        "onlyShowWarningMoves": [
+            "Mga babalang galaw lang",
+            "Itago ang lahat ng ibang galaw"
+        ],
+        "markMistakeMoves": [
+            "Mga pagkakamali",
+            "Markahan ang mga pagkakamali"
+        ],
+        "markBlunderMoves": [
+            "Mga malaking pagkakamali",
+            "Markahan ang mga malaking pagkakamali"
+        ],
+        "markMissMoves": [
+            "Mga namiss",
+            "Markahan ang mga namiss na mate"
+        ],
+        "secondaryArrowColorHex": [
+            "Kulay ng Sekundaryong Arrow ng Galaw",
+            "Kulay ng ibang mga arrow ng galaw"
+        ],
+        "ttsVoiceEnabled": [
+            "TTS Voice",
+            "Pakinggan ang pinakamahusay na mga galaw"
+        ],
+        "ttsVoiceSpeed": [
+            "Bilis ng TTS (1 - 100)",
+            "Mas mataas na numero, mas mabilis na bilis"
+        ],
+        "themeColorHex": [
+            "Kulay ng Tema"
+        ],
+        "boardColorHex": [
+            "Kulay ng Board"
+        ],
+        "boardColorHex2": [
+            "Kulay ng Board 2"
+        ],
+        "chessFont": [
+            "Font ng Chess"
+        ],
+        "backgroundTextureClass": [
+            "Textura ng Background"
+        ],
+        "enableAdvancedElo": [
+            "I-enable",
+            "I-enable ang mga setting ng advanced elo"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Ang engine ay sinusubukan na maglaro sa antas na ito"
+        ],
+        "advancedEloDepth": [
+            "Lalim ng Paghahanap (1 - 500)",
+            "Kung gaano kalalim ang engine sa paghahanap"
+        ],
+        "advancedEloSkill": [
+            "Antas ng Kasanayan (0 - 40)",
+            "Nagtatakda sa antas ng kasanayan ng engine"
+        ],
+        "advancedEloThreads": [
+            "Mga Thread (1 - 32)",
+            "Nagtatakda sa bilang ng mga thread na gagamitin ng isang engine na may maraming thread"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Limit ng memory ng hashtable"
+        ],
+        "advancedEloMaxError": [
+            "Maximum Error (0 - 1000)",
+            "(Walang mga engine na mukhang sumusuporta sa ito)"
+        ],
+        "advancedEloProbability": [
+            "Probability (0 - 1000)",
+            "(Walang mga engine na mukhang sumusuporta sa ito)"
+        ],
+        "renderOnExternalSite": [
+            "I-render sa Panlabas na Site",
+            "I-render sa board ng chess site (hal. sa board ng chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "Kontrol ng Piyesa Mo",
+            "Ihighlight ang mga square na kinokontrol ng mga piyesa mo ng berde"
+        ],
+        "renderSquareEnemy": [
+            "Kontrol ng Piyesa ng Kalaban",
+            "Ihighlight ang mga square na kinokontrol ng mga piyesa ng kalaban ng pula"
+        ],
+        "renderSquareContested": [
+            "Mga Square na Pinag-aagawan",
+            "Ihighlight ang mga square na pinag-aagawan ng orange"
+        ],
+        "renderSquareSafe": [
+            "Mga Square na Walang Bantay",
+            "Ihighlight sa cyan ang mga square na hindi kontrolado ng mga piyesa ng alinmang panig"
+        ],
+        "renderPiecePlayerCapture": [
+            "Mga piyesa mong nanganganib",
+            "Ipakita ang 💧 sa mga piyesang nanganganib makain"
+        ],
+        "renderPieceEnemyCapture": [
+            "Mga piyesa ng kalaban na dapat atakihin",
+            "Ipakita ang 🩸 sa mga piyesang dapat mong atakihin"
+        ],
+        "renderPieceLongRange": [
+            "Dayagonal na Paningin",
+            "Ipakita ang malalayong dayagonal"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Paningin sa File at Rank",
+            "Ipakita ang malalayong file at rank"
+        ],
+        "renderKnightVision": [
+            "Paningin ng Kabayo",
+            "Ipakita ang mga square na nakikita ng mga kabayo"
+        ],
+        "renderVisionSide": [
+            "Panig ng Paningin",
+            "Kaninong piyesa ang ipapakita"
+        ],
+        "enableEveryPieceEvals": [
+            "Ipakita ang Kontribusyon ng Bawat Piyesa",
+            "Tingnan kung gaano kaimportante ang bawat piyesa sa posisyon"
+        ],
+        "feedbackEngineDepth": [
+            "Lalim ng Paghahanap",
+            "Kung gaano kalalim ang feedback engine sa paghahanap"
+        ],
+        "enableEnemyFeedback": [
+            "Rate ang Kalaban",
+            "Magbigay din ng feedback sa kalaban"
+        ],
+        "enableMoveRatings": [
+            "Mga Rating ng Galaw",
+            "Ipakita ang mga iniisip ng engine tungkol sa mga galaw"
+        ],
+        "feedbackOnExternalSite": [
+            "Feedback sa Panlabas na Site",
+            "Ipakita ang feedback sa board ng chess site (hal. sa board ng chess.com)"
+        ],
+        "webhookEnabled": [
+            "Pinagana",
+            "Payagan ang profile na ito na magpadala ng webhook na mensahe"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Panatilihin pribado ang URL na ito"
+        ],
+        "webhookMessageTemplate": [
+            "Template ng mensahe",
+            "Gamitin ang {variables} para maglagay ng chess data"
+        ],
+        "webhookIncludeBoard": [
+            "Isama ang larawan ng board",
+            "Maglakip ng larawan ng kasalukuyang chess board"
+        ],
+        "webhookIncludeRawUci": [
+            "Hilaw na UCI ng engine",
+            "Magpadala ng hilaw na UCI lines ng engine"
+        ],
+        "pip": [
+            "Floating Panel",
+            "Mahalaga! Pinipigilan ang A.C.A.S na mag-freeze!"
+        ],
+        "pipBoard": [
+            "Ipakita ang board",
+            "Ipakita ang buong chess board sa halip na text lang"
+        ],
+        "pipQuality": [
+            "Kalidad ng Floating Panel",
+            "Maaaring mas mabilis ang mas mababang resolusyon. Default: 50%."
+        ],
+        "movesOnDemand": [
+            "Mga tira kapag pumili ka",
+            "Kalkulahin ang mga tira para sa mga piyesang pinipili mo"
+        ],
+        "onlySuggestPieces": [
+            "Piyesa lang ang imungkahi",
+            "Ipakita kung aling piyesa ang dapat ilipat, pero hindi ang eksaktong tira"
+        ],
+        "isUserscriptGhost": [
+            "Tagong Script",
+            "Panatilihin ang mga guhit ng A.C.A.S sa labas ng chess page"
+        ],
+        "ghostScreenOverlay": [
+            "Gumuhit sa screen",
+            "Gamitin ang lokal na server para gumuhit sa labas ng chess page"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Offset (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Offset (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Pinagana",
+            "Ang external na engine ng chess ay pinagana na"
+        ],
+        "instanceRestartTriggerCode": [
+            "Key para mag-restart",
+            "I-restart ang lahat ng instance kapag nag-crash ang mga ito"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Key para magtago",
+            "Ipakita o itago ang mga pantulong na feature, gaya ng mga arrow ng tira"
+        ],
+        "engineEnemyElo": [
+            "ELO ng Kaaway",
+            "Para sa mas natural na laro ng engine"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Awtomatikong Itago (ms)",
+            "Awtomatikong itago ang mga feature ng tulong pagkatapos ng oras na ito"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -309,6 +670,26 @@
             "screenPermission": "Payagan ang pagrekord ng screen para sa server ng pagkalkula sa mga setting ng macOS.",
             "noDisplays": "Walang makuhang larawan ng mga display. Tingnan ang mga pahintulot sa pagrekord ng screen."
         },
+        "localPlay": {
+            "button": "Maglaro",
+            "name": "Maglaro vs A.C.A.S",
+            "title": "Maglaro ng lokal na chess laban sa iyong A.C.A.S config",
+            "undo": "I-undo",
+            "undoTitle": "Ibalik ang huling tira",
+            "flip": "Baligtarin",
+            "flipTitle": "Magpalit ng panig",
+            "newGame": "Bago",
+            "newGameTitle": "Magsimula ng bagong laro",
+            "close": "Isara",
+            "closeTitle": "Isara ang laro",
+            "startFailed": "Hindi masimulan ang lokal na laro.",
+            "checkmateWin": "Checkmate! Panalo ka.",
+            "checkmateLoss": "Checkmate! Panalo ang A.C.A.S.",
+            "stalemate": "Tabla (Stalemate)",
+            "repetition": "Tabla (Pag-uulit)",
+            "insufficientMaterial": "Tabla (Kulang ang piyesa)",
+            "draw": "Tabla"
+        },
         "serverUpdate": {
             "title": "Kailangang i-update ang server",
             "message": "I-update ang lokal mong A.C.A.S server sa bersyon {version} o mas bago, saka i-restart ito. Maaaring hindi gumana nang maayos ang mga lumang bersyon sa app na ito.",
@@ -325,7 +706,16 @@
             "dismiss": "Gets ko na",
             "saveError": "Hindi na-save ang tip na ito. Baka lumabas ulit ito sa susunod."
         },
-        "ghostScreen": {"invalidOffset": "Maglagay ng buong pixel offset mula -1000 hanggang 1000.", "tagline":"Ayusin ang iyong ghost experience","inactive":"I-on ang Tagong Script at ang lokal na server.","connecting":"Kumokonekta sa lokal na server...","available":"Available ang screen overlay.","unavailable":"Hindi available ang screen overlay.","update":"I-update ang lokal na server at muling kumonekta.","paused":"Naka-pause ang screen overlay. Sobra ang mga guhit o abala ang server."},
+        "ghostScreen": {
+            "invalidOffset": "Maglagay ng buong pixel offset mula -1000 hanggang 1000.",
+            "tagline": "Ayusin ang iyong ghost experience",
+            "inactive": "I-on ang Tagong Script at ang lokal na server.",
+            "connecting": "Kumokonekta sa lokal na server...",
+            "available": "Available ang screen overlay.",
+            "unavailable": "Hindi available ang screen overlay.",
+            "update": "I-update ang lokal na server at muling kumonekta.",
+            "paused": "Naka-pause ang screen overlay. Sobra ang mga guhit o abala ang server."
+        },
         "pena": {
             "chattiness": "Mga awtomatikong komento",
             "chattinessHint": "Gaano kadalas magsalita si Pena pagkatapos ng mga tira",
@@ -356,8 +746,8 @@
             "connectingLocalServer": "Kumokonekta sa lokal na server...",
             "downloadPena": "I-download ang Pena",
             "effortNone": "Wala",
-            "coach": "Isang chess coach na nagpapaliwanag ng posisyon",
-            "settingsSubtitle": "Personal na Tagapagturo at Neural na Tagapayo",
+            "coach": "Ang iyong chess coach",
+            "settingsSubtitle": "Neural na Tagapayong Medyo Madalas Magkamali",
             "closeSettings": "Isara ang mga setting ng Pena",
             "model": "Modelo",
             "savedModel": "Naka-save na modelo",
@@ -384,8 +774,6 @@
             "brief": "Maikli",
             "fullAdvice": "Buong payo",
             "explanationHint": "Mas detalyado ang Dinamiko, mas maikli naman ang Maikli",
-            "hideMoves": "Huwag ibunyag ang mga tira",
-            "hideMovesHint": "Nagbabahagi si Pena ng mga ideya at nagsasabi lang ng tira kapag tinanong",
             "onlyAsked": "Magsalita lang kapag tinanong",
             "onlyAskedHint": "Tahimik si Pena hanggang mag-type o makipag-usap ka",
             "liveTeaching": "Live na pagtuturo sa board",
@@ -585,13 +973,13 @@
             "temperatureHint": "0 para sa tiyak na sagot; mas mataas para sa mas maraming pagkakaiba-iba",
             "chessLora": "Chess LoRA",
             "loraPena": "Pena LoRA",
-            "loraOff": "Naka-off, karaniwang Inkling ang gamitin",
+            "loraOff": "Naka-off, karaniwang Qwen ang gamitin",
             "loraCustom": "Sarili mong LoRA",
-            "loraUnpublished": "Hindi pa nailalathala, kaya karaniwang Inkling muna ang gagamitin",
+            "loraUnpublished": "Hindi pa nailalathala, kaya karaniwang Qwen muna ang gagamitin",
             "loraScale": "Lakas ng LoRA",
             "loraScaleHint": "1 ang normal, 0 ang naka-off",
             "ownLora": "Sarili mong LoRA",
-            "ownLoraHint": "GGUF LoRA adapter para sa Inkling 2 Mini",
+            "ownLoraHint": "GGUF LoRA adapter para sa Qwen3",
             "uploadLora": "Mag-upload ng LoRA",
             "uploadLoraLabel": "Mag-upload ng sarili mong LoRA adapter",
             "removeLora": "Alisin ang naka-save na LoRA",
@@ -599,7 +987,71 @@
             "prompt": "Prompt",
             "systemPrompt": "System prompt",
             "systemPromptHint": "Kung sino si Pena at paano siya magsalita",
-            "resetPrompts": "I-reset ang prompt"
+            "resetPrompts": "I-reset ang prompt",
+            "minimalMode": "Tumatakbo ang minimal na bersyon",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Mode ng Pena",
+            "penaModeAuto": "Auto (Qwen3 4B / Minimal fallback)",
+            "penaModeDesktop": "Buong Coach (Lokal na Server, Qwen3 4B)",
+            "penaModeLite": "Browser WebGPU (Qwen3 4B)",
+            "penaModeInstant": "Minimal (Agaran, walang download)",
+            "penaModeHint": "Kumokonekta ang Auto sa lokal mong server o lumilipat sa Minimal mode",
+            "penaModeHintMobile": "Awtomatikong tumatakbo sa Browser WebGPU o Minimal mode",
+            "conceptDemoBadge": "Halimbawa ng Konsepto (Hindi Nababago ang Laro)",
+            "conceptDemoExit": "Bumalik sa Laro",
+            "conceptDemoSlide": "Slide {current}/{total}",
+            "conceptDemoStep": "{title}, Slide {current}/{total}",
+            "conceptDemoPrev": "Nakaraang slide",
+            "conceptDemoNext": "Susunod na slide",
+            "conceptDemoSlidesLabel": "Mga slide ng {title}",
+            "quickPromptsLabel": "Mabilisang tanong sa coach",
+            "quickGroupMoves": "Mga Galaw at Taktika",
+            "quickGroupStrategy": "Estratehiya at Posisyon",
+            "quickGroupGame": "Pagsusuri at Buod",
+            "quickBestMove": "Pinakamagandang galaw",
+            "quickHint": "Pahiwatig",
+            "quickWhy": "Bakit?",
+            "quickThreats": "Mga banta",
+            "quickMyLastMove": "Huling galaw ko",
+            "quickTheirLastMove": "Huling galaw nila",
+            "quickMainPlan": "Pangunahing plano",
+            "quickTargets": "Mga target",
+            "quickWorstPiece": "Pinakamahinang piyesa",
+            "quickPawnBreak": "Pawn break",
+            "quickTrades": "Palitan",
+            "quickKingSafety": "Kaligtasan ng hari",
+            "quickWhoBetter": "Sino ang lamang?",
+            "quickEndgame": "Plano sa endgame",
+            "quickExplainSimply": "Simpleng paliwanag",
+            "quickGameRecap": "Buod ng laro",
+            "quickMore": "Higit pa",
+            "quickDeeperClue": "Mas malalim na pahiwatig",
+            "quickShowMove": "Ipakita ang tira",
+            "quickShowLine": "Ipakita ang linya",
+            "quickSecondOption": "Ika-2 opsyon",
+            "quickWhatIf": "Paano kung...",
+            "quickConceptDemos": "Mga aralin sa konsepto",
+            "whatIfTitle": "Subukan ang anumang legal na tira",
+            "whatIfClose": "Isara",
+            "whatIfEmpty": "Walang legal na tira para sa filter na ito.",
+            "filterAll": "Lahat",
+            "filterPawn": "Pawn",
+            "conceptPickerTitle": "Interaktibong Mini-Board ng Konsepto",
+            "voiceCommandsLabel": "Laging nakikinig na voice commands",
+            "voiceCommandsTitle": "Mga voice command (sabihin ang pangalan ng mga button)",
+            "voiceCommandsUnsupported": "Hindi sinusuportahan ang voice commands sa browser na ito.",
+            "voiceLoadingLocal": "Nilo-load ang lokal na voice model...",
+            "voiceLoadingLocalProgress": "Nilo-load ang lokal na voice model... {percent}%",
+            "voiceMicBlocked": "Na-block ang pahintulot sa mikropono.",
+            "voiceMicMissing": "Walang nakitang mikropono para sa mga voice command.",
+            "voiceNetworkError": "Hindi makakonekta sa speech service ng browser (suriin ang iyong koneksyon).",
+            "voiceLocalError": "Hindi masimulan ang lokal na voice model.",
+            "filterMovesLabel": "I-filter ang mga tira ayon sa piyesa"
         },
         "weightsRuntime": "Paraan ng pagpapatakbo",
         "weightsTrain": "Magsanay gamit ang DoppelMaia",
@@ -632,8 +1084,40 @@
         "suggestionMixPercentage": "Pumili ng bilang mula 0 hanggang 100",
         "variantSpeech": {
             "shoot": "pagkatapos ay magpana sa {square}",
-            "names": { "pawn": "Sundalo", "lance": "Sibat", "silver": "Heneral na pilak", "gold": "Heneral na ginto", "cannon": "Kanyon", "horse": "Kabayo", "elephant": "Elepante", "advisor": "Tagapayo", "general": "Heneral", "chariot": "Karwahe", "soldier": "Sundalo", "dragonHorse": "Kabayong dragon", "dragonKing": "Haring dragon", "archbishop": "Arsobispo", "chancellor": "Kansilyer", "amazon": "Amazona", "hawk": "Lawin", "ferz": "Fers", "wazir": "Wasir", "centaur": "Sentauro", "commoner": "Karaniwang tao", "banner": "Bandila", "drunkElephant": "Lasing na elepante", "crownPrince": "Prinsipeng tagapagmana", "dragon": "Dragon", "met": "Met", "khon": "Kon", "aiwok": "Ay wok" },
-            "drop": "Ilagay ang {piece} sa {square}", "promoted": "Naitaas na {piece}", "promotionOnly": "pagtaas ng ranggo", "unknownPiece": "Piyesa {symbol}"
+            "names": {
+                "pawn": "Sundalo",
+                "lance": "Sibat",
+                "silver": "Heneral na pilak",
+                "gold": "Heneral na ginto",
+                "cannon": "Kanyon",
+                "horse": "Kabayo",
+                "elephant": "Elepante",
+                "advisor": "Tagapayo",
+                "general": "Heneral",
+                "chariot": "Karwahe",
+                "soldier": "Sundalo",
+                "dragonHorse": "Kabayong dragon",
+                "dragonKing": "Haring dragon",
+                "archbishop": "Arsobispo",
+                "chancellor": "Kansilyer",
+                "amazon": "Amazona",
+                "hawk": "Lawin",
+                "ferz": "Fers",
+                "wazir": "Wasir",
+                "centaur": "Sentauro",
+                "commoner": "Karaniwang tao",
+                "banner": "Bandila",
+                "drunkElephant": "Lasing na elepante",
+                "crownPrince": "Prinsipeng tagapagmana",
+                "dragon": "Dragon",
+                "met": "Met",
+                "khon": "Kon",
+                "aiwok": "Ay wok"
+            },
+            "drop": "Ilagay ang {piece} sa {square}",
+            "promoted": "Naitaas na {piece}",
+            "promotionOnly": "pagtaas ng ranggo",
+            "unknownPiece": "Piyesa {symbol}"
         },
         "personality": {
             "legacyNotice": "Tinatayang na-convert ang mga dating kagustuhan. Hindi muling inilalapat ang mga dating formula at override para sa orasan, kulay at opening.",
@@ -649,51 +1133,181 @@
             "colors": "Mga kulay",
             "colorsHint": "Tema at board",
             "closeColors": "Isara ang mga setting ng kulay",
-            "customImage": "Pasadyang larawan sa background", "blur": "Pagkalabo ng larawan", "dim": "Pagdilim ng larawan",
+            "customImage": "Pasadyang larawan sa background",
+            "blur": "Pagkalabo ng larawan",
+            "dim": "Pagdilim ng larawan",
             "imageHint": "PNG, JPEG, WebP, GIF o AVIF, hanggang 10 MB. Sa browser na ito lang naka-save, hindi kasama sa na-export na mga setting.",
-            "noImage": "Walang napiling larawan", "chooseImage": "Pumili ng larawan sa background", "removeImage": "Alisin ang larawan",
-            "noBook": "Walang na-load na aklat", "chooseBook": "Pumili ng aklat ng mga pambungad", "removeBook": "Alisin ang aklat ng mga pambungad",
-            "loadingImage": "Nilo-load ang naka-save na larawan…", "imageUnavailable": "Hindi magamit ang naka-save na larawan. Pumili ng larawan upang subukang muli.",
-            "invalidImage": "Hindi mabasa ang larawang ito.", "imageType": "Pumili ng PNG, JPEG, WebP, GIF o AVIF na larawan.", "imageSize": "Dapat 10 MB o mas maliit ang larawan.",
-            "imageSaveFailed": "Hindi ma-save ang larawan sa background. Maaaring puno o hindi magamit ang storage.", "imageRemoveFailed": "Hindi maalis ang naka-save na larawan sa background.",
-            "bookRemoveFailed": "Hindi maalis ang aklat ng mga pambungad.", "blurValue": "{value} pixel", "dimValue": "{value} porsiyento",
+            "noImage": "Walang napiling larawan",
+            "chooseImage": "Pumili ng larawan sa background",
+            "removeImage": "Alisin ang larawan",
+            "noBook": "Walang na-load na aklat",
+            "chooseBook": "Pumili ng aklat ng mga pambungad",
+            "removeBook": "Alisin ang aklat ng mga pambungad",
+            "loadingImage": "Nilo-load ang naka-save na larawan…",
+            "imageUnavailable": "Hindi magamit ang naka-save na larawan. Pumili ng larawan upang subukang muli.",
+            "invalidImage": "Hindi mabasa ang larawang ito.",
+            "imageType": "Pumili ng PNG, JPEG, WebP, GIF o AVIF na larawan.",
+            "imageSize": "Dapat 10 MB o mas maliit ang larawan.",
+            "imageSaveFailed": "Hindi ma-save ang larawan sa background. Maaaring puno o hindi magamit ang storage.",
+            "imageRemoveFailed": "Hindi maalis ang naka-save na larawan sa background.",
+            "bookRemoveFailed": "Hindi maalis ang aklat ng mga pambungad.",
+            "blurValue": "{value} pixel",
+            "dimValue": "{value} porsiyento",
             "textures": {
-                "eclipse": "Eklipse", "pulsar": "Pulsar", "supernova": "Supernova",
+                "eclipse": "Eklipse",
+                "pulsar": "Pulsar",
+                "supernova": "Supernova",
                 "black-hole": "Black Hole",
-                "none": "Wala", "chess": "Chessboard", "paper": "Papel", "tartan": "Tartan", "boxes": "Mga kahon", "dotted": "Mga tuldok", "striped": "Mga guhit", "circles": "Mga bilog",
-                "isometric": "Isometriko", "abstract": "Abstrakto", "watercolor": "Akvarela", "pastel-watercolor": "Pastel na akvarela", "frosted-glass": "Malabong salamin", "liquid-glass": "Likidong salamin", "theme-glass": "Salaming kulay ng tema",
-                "rainbow": "Bahaghari", "linen": "Linen", "woven": "Habi", "chevron": "Zigzag", "diamonds": "Mga rombo", "blueprint": "Teknikal na plano", "waves": "Mga alon", "aurora": "Aurora", "topographic": "Mga linyang topograpiko", "starfield": "Langit na mabituin",
-                "nebula": "Nebula", "deep-space": "Kalaliman ng kalawakan", "hologram": "Hologram", "orbital": "Mga orbita", "synthwave": "Synthwave", "cyberpunk": "Cyberpunk", "custom-image": "Pasadyang larawan"
+                "none": "Wala",
+                "chess": "Chessboard",
+                "paper": "Papel",
+                "tartan": "Tartan",
+                "boxes": "Mga kahon",
+                "dotted": "Mga tuldok",
+                "striped": "Mga guhit",
+                "circles": "Mga bilog",
+                "isometric": "Isometriko",
+                "abstract": "Abstrakto",
+                "watercolor": "Akvarela",
+                "pastel-watercolor": "Pastel na akvarela",
+                "frosted-glass": "Malabong salamin",
+                "liquid-glass": "Likidong salamin",
+                "theme-glass": "Salaming kulay ng tema",
+                "rainbow": "Bahaghari",
+                "linen": "Linen",
+                "woven": "Habi",
+                "chevron": "Zigzag",
+                "diamonds": "Mga rombo",
+                "blueprint": "Teknikal na plano",
+                "waves": "Mga alon",
+                "aurora": "Aurora",
+                "topographic": "Mga linyang topograpiko",
+                "starfield": "Langit na mabituin",
+                "nebula": "Nebula",
+                "deep-space": "Kalaliman ng kalawakan",
+                "hologram": "Hologram",
+                "orbital": "Mga orbita",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Cyberpunk",
+                "custom-image": "Pasadyang larawan"
             }
         },
         "settingsNavbarGlobalSubtitle": "Nalalapat ang mga setting sa lahat ng instance",
         "settingsNavbarInstanceSubtitle": "Nalalapat lang ang mga setting sa instance na \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Tantiya lang ang mga rating ng Maia 2/3. Gamitin ang Stockfish para sa maaasahang pagsusuri.",
-            "winningMessages": ["Sobrang dali naman nun", "Bro, talo rin minsan", "Bilib ako, legit.", "Ikaw ba si Magnus?", "Bro, chill ka lang.", "Dahil sa akin… este, sa 'yo.", "Inom ka munang tubig", "WOOOOOOO!!!!!"],
-            "losingMessages": ["Luto na ba tayo?", "Uhh...", "Kaya mo pang galingan.", "Next game, tara na.", "Anoooooo??", "Ganda naman ng laro mo", "Okay lang yan", "Si Magnus nagkakamali rin"],
+            "winningMessages": [
+                "Sobrang dali naman nun",
+                "Bro, talo rin minsan",
+                "Bilib ako, legit.",
+                "Ikaw ba si Magnus?",
+                "Bro, chill ka lang.",
+                "Dahil sa akin… este, sa 'yo.",
+                "Inom ka munang tubig",
+                "WOOOOOOO!!!!!"
+            ],
+            "losingMessages": [
+                "Luto na ba tayo?",
+                "Uhh...",
+                "Kaya mo pang galingan.",
+                "Next game, tara na.",
+                "Anoooooo??",
+                "Ganda naman ng laro mo",
+                "Okay lang yan",
+                "Si Magnus nagkakamali rin"
+            ],
             "drawMessage": "Tabla, ganda ng laro",
-            "bookSummary": "ay mula sa aklat", "bookSpeech": "Mula sa aklat",
-            "summaryLabels": ["ay neutral", "ay hindi tumpak", "ay isang pagkakamali", "ay isang malaking pagkakamali", "ay mapaminsala", "ay maganda", "ay napakahusay", "ang pinakamahusay", "ay mahina"],
-            "speechLabels": ["Neutral", "Hindi tumpak", "Pagkakamali", "Malaking pagkakamali", "Mapaminsala", "Maganda", "Napakahusay", "Pinakamahusay", "Mahina"], "forcedSpeech": "Sapilitan",
-            "forcedSummary": "ay sapilitan", "beatsEngine": "ay mas mahusay kaysa engine", "learningWaiting": "Gumawa ng galaw para makita ang puna",
-            "learningUnavailable": "{move}: naghihintay ng mga pagsusuri", "recorded": "Maaaring magkaiba ang lalim ng paghahanap ng mga naitalang pagsusuri.",
-            "eloEstimate": "Tinatayang Elo", "accuracy": "Katumpakan",
-            "yours": "Sa iyo", "opponent": "Kalaban", "played": "Nilaro",
-            "labels": ["Neutral", "Hindi eksakto", "Pagkakamali", "Malaking pagkakamali", "Napakasama", "Magandang tira", "Napakahusay", "Pinakamahusay na tira", "Mahinang tira"],
-            "forced": "Sapilitang tira", "provisional": "pansamantala", "eval": "Pagsusuri", "best": "Pinakamahusay", "loss": "Nawalang halaga",
-            "depth": "Lalim", "engine": "Engine", "bestLine": "Pinakamahusay na kasunod", "playedLine": "Nilarong kasunod", "critical": "Mahalagang tira.",
-            "waiting": "Naghihintay ng naitalang tira.", "mismatch": "Hindi tugma ang kasaysayan o hindi suportado ang variant.",
-            "analyzing": "Sinusuri ang {move}…", "unavailable": "Walang pagsusuri."
+            "bookSummary": "ay mula sa aklat",
+            "bookSpeech": "Mula sa aklat",
+            "summaryLabels": [
+                "ay neutral",
+                "ay hindi tumpak",
+                "ay isang pagkakamali",
+                "ay isang malaking pagkakamali",
+                "ay mapaminsala",
+                "ay maganda",
+                "ay napakahusay",
+                "ang pinakamahusay",
+                "ay mahina"
+            ],
+            "speechLabels": [
+                "Neutral",
+                "Hindi tumpak",
+                "Pagkakamali",
+                "Malaking pagkakamali",
+                "Mapaminsala",
+                "Maganda",
+                "Napakahusay",
+                "Pinakamahusay",
+                "Mahina"
+            ],
+            "forcedSpeech": "Sapilitan",
+            "forcedSummary": "ay sapilitan",
+            "beatsEngine": "ay mas mahusay kaysa engine",
+            "learningWaiting": "Gumawa ng galaw para makita ang puna",
+            "learningUnavailable": "{move}: naghihintay ng mga pagsusuri",
+            "recorded": "Maaaring magkaiba ang lalim ng paghahanap ng mga naitalang pagsusuri.",
+            "eloEstimate": "Tinatayang Elo",
+            "accuracy": "Katumpakan",
+            "yours": "Sa iyo",
+            "opponent": "Kalaban",
+            "played": "Nilaro",
+            "labels": [
+                "Neutral",
+                "Hindi eksakto",
+                "Pagkakamali",
+                "Malaking pagkakamali",
+                "Napakasama",
+                "Magandang tira",
+                "Napakahusay",
+                "Pinakamahusay na tira",
+                "Mahinang tira"
+            ],
+            "forced": "Sapilitang tira",
+            "provisional": "pansamantala",
+            "eval": "Pagsusuri",
+            "best": "Pinakamahusay",
+            "loss": "Nawalang halaga",
+            "depth": "Lalim",
+            "engine": "Engine",
+            "bestLine": "Pinakamahusay na kasunod",
+            "playedLine": "Nilarong kasunod",
+            "critical": "Mahalagang tira.",
+            "waiting": "Naghihintay ng naitalang tira.",
+            "mismatch": "Hindi tugma ang kasaysayan o hindi suportado ang variant.",
+            "analyzing": "Sinusuri ang {move}…",
+            "unavailable": "Walang pagsusuri."
         },
         "moveSpeech": {
-            "hintPiece": "Igalaw ang piyesa sa {square}", "hintDestination": "Lumipat sa {square}", "hintsFiltered": "Mga mungkahi sinala",
+            "hintPiece": "Igalaw ang piyesa sa {square}",
+            "hintDestination": "Lumipat sa {square}",
+            "hintsFiltered": "Mga mungkahi sinala",
             "opponent": "Kalaban: {move}",
-            "advantage": ["Malaki ang lamang ng kalaban", "Natatalo ka", "Bahagya kang nahuhuli", "Pantay ang posisyon", "Bahagya kang lamang", "Nananalo ka", "Malaki ang lamang mo"],
-            "lang": "fil-PH", "pieces": { "K": "Hari", "Q": "Reyna", "R": "Tore", "B": "Obispo", "N": "Kabayo" },
-            "move": "{piece} sa {square}", "capture": "{piece} kumukuha sa {square}", "origin": "{piece} mula sa {square}",
-            "promotion": "promosyon sa {piece}", "castleKingside": "Castling sa panig ng hari", "castleQueenside": "Castling sa panig ng reyna",
-            "check": "check", "checkmate": "checkmate"
+            "advantage": [
+                "Malaki ang lamang ng kalaban",
+                "Natatalo ka",
+                "Bahagya kang nahuhuli",
+                "Pantay ang posisyon",
+                "Bahagya kang lamang",
+                "Nananalo ka",
+                "Malaki ang lamang mo"
+            ],
+            "lang": "fil-PH",
+            "pieces": {
+                "K": "Hari",
+                "Q": "Reyna",
+                "R": "Tore",
+                "B": "Obispo",
+                "N": "Kabayo"
+            },
+            "move": "{piece} sa {square}",
+            "capture": "{piece} kumukuha sa {square}",
+            "origin": "{piece} mula sa {square}",
+            "promotion": "promosyon sa {piece}",
+            "castleKingside": "Castling sa panig ng hari",
+            "castleQueenside": "Castling sa panig ng reyna",
+            "check": "check",
+            "checkmate": "checkmate"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Oras ng Tira ng Kalaban (ms)",
@@ -709,8 +1323,66 @@
             "addValuePointHint": "Magdagdag ng punto sa napiling linya",
             "textStepHint": "Nagbabago ang teksto sa bawat punto. Pumili ng naka-save na opsyon o maglagay ng pasadyang teksto at piliin ang Gamitin ang teksto; hindi iniinterpolate ang mga label.",
             "invalidEngineText": "Hindi maaaring maglaman ang opsyong ito ng engine ng mga panandang mas maliit o mas malaki o control character, o maging ang nakalaang salitang \"value\".",
-            "title": "Mga dinamikong setting", "subtitle": "Iangkop ang setting sa laro", "addLine": "＋ Linya", "removeLine": "Alisin ang linya", "addPoint": "＋ Punto", "deletePoint": "Burahin ang punto", "curve": "Kurba", "selectLine": "Pumili ng linya", "step": "Hagdan", "linear": "Linear", "smooth": "Makinis", "pieceCount": "Bilang ng piyesa", "moveNumber": "Numero ng tira", "evaluation": "Pagsusuri (iyong lamang, cp)", "close": "Isara ang editor", "variable": "Variable ng graph", "chooseSetting": "Setting na ie-edit", "zoomIn": "Palakihin", "zoomOut": "Paliitin", "fit": "Iangkop ang graph", "coordinates": "Coordinate ng punto", "pointX": "X value ng punto", "pointY": "Y value ng punto",
-            "evaluationHint": "Negatibo ay dehado, zero ay pantay, positibo ay lamang. Huling nakumpletong pangunahing pagsusuri.", "fitHint": "Iangkop ang dalawang axis na may puwang sa paligid ng linya", "graphHint": "I-drag ang mga punto at bakanteng lugar. Mag-pinch o mag-scroll para mag-zoom. Arrow keys ang galaw ng punto, Shift sampung hakbang, Delete ang burahin.", "exitFullscreen": "Lumabas sa buong screen", "fullscreen": "Graph sa buong screen", "instance": "Instance", "equal": "Pantay (0 cp)", "visibility": "Ipakita at gamitin ang kurba o itago at huwag paganahin", "enableLine": "Paganahin at ipakita ang {setting} mula sa {profile}", "selectedLine": "Napili: {setting}, {profile}", "chooseLine": "Piliin ang {setting}, {profile}", "currentValue": "Kasalukuyang halaga ng {setting}", "otherVariable": "Walang linya para sa {variable}. Ang mga kurba ay gumagamit ng ", "noLines": "Wala pang linya. Pumili ng setting, pagkatapos ＋ Linya.", "existingCurve": "Isang kurba bawat setting at profile ang umiiwas sa salungatan. Variable: {variable}. I-edit o alisin ang kurba para palitan.", "addForProfile": "Idagdag ang {setting} para sa {profile}", "enableFirst": "Paganahin muna ang linya sa legend", "addPointHint": "Magdagdag ng puntong buumbilang", "stepLocked": "Hagdan lang ang maaaring gamitin sa setting na ito.", "editing": "Ine-edit ang {setting} mula sa {profile}.", "removeFromProfile": "Alisin ang {setting} mula sa {profile}", "point": "Punto {number}", "selectPoint": "Pumili ng punto upang i-edit ang coordinate.", "profileLines": "Mga linya ng profile para sa {setting}", "saveError": "Hindi ma-save ang graph. Suriin ang koneksyon sa userscript.", "variableLink": "Buksan ang mga kurba para sa {variable}", "removeConfirm": "Alisin ang linyang {setting} mula sa profile na \"{profile}\"?\n\nMabubura ang lahat ng punto at maibabalik ang naka-save na default.", "none": "Wala", "savedDefault": "Naka-save na default", "unavailable": "{value} (hindi available)", "override": "Aktibo ang dinamikong override: {value} ({variable}: {position}).", "waiting": "Aktibo ang kurba · hinihintay ang {variable}.", "defaultActive": "Aktibo ang kurba · gamit ang naka-save na default.", "disabled": "Hindi aktibo ang dinamikong kurba.", "noCurve": "Walang aktibong dinamikong kurba.", "description": "Naka-save na halaga: {value}. Pinananatili ng field ang nae-edit na halagang ginagamit kapag walang kurba. Buksan ang dinamikong setting para i-edit ang kurba.", "openSetting": "Buksan ang dinamikong setting para sa {setting}"
+            "title": "Mga dinamikong setting",
+            "subtitle": "Iangkop ang setting sa laro",
+            "addLine": "＋ Linya",
+            "removeLine": "Alisin ang linya",
+            "addPoint": "＋ Punto",
+            "deletePoint": "Burahin ang punto",
+            "curve": "Kurba",
+            "selectLine": "Pumili ng linya",
+            "step": "Hagdan",
+            "linear": "Linear",
+            "smooth": "Makinis",
+            "pieceCount": "Bilang ng piyesa",
+            "moveNumber": "Numero ng tira",
+            "evaluation": "Pagsusuri (iyong lamang, cp)",
+            "close": "Isara ang editor",
+            "variable": "Variable ng graph",
+            "chooseSetting": "Setting na ie-edit",
+            "zoomIn": "Palakihin",
+            "zoomOut": "Paliitin",
+            "fit": "Iangkop ang graph",
+            "coordinates": "Coordinate ng punto",
+            "pointX": "X value ng punto",
+            "pointY": "Y value ng punto",
+            "evaluationHint": "Negatibo ay dehado, zero ay pantay, positibo ay lamang. Huling nakumpletong pangunahing pagsusuri.",
+            "fitHint": "Iangkop ang dalawang axis na may puwang sa paligid ng linya",
+            "graphHint": "I-drag ang mga punto at bakanteng lugar. Mag-pinch o mag-scroll para mag-zoom. Arrow keys ang galaw ng punto, Shift sampung hakbang, Delete ang burahin.",
+            "exitFullscreen": "Lumabas sa buong screen",
+            "fullscreen": "Graph sa buong screen",
+            "instance": "Instance",
+            "equal": "Pantay (0 cp)",
+            "visibility": "Ipakita at gamitin ang kurba o itago at huwag paganahin",
+            "enableLine": "Paganahin at ipakita ang {setting} mula sa {profile}",
+            "selectedLine": "Napili: {setting}, {profile}",
+            "chooseLine": "Piliin ang {setting}, {profile}",
+            "currentValue": "Kasalukuyang halaga ng {setting}",
+            "otherVariable": "Walang linya para sa {variable}. Ang mga kurba ay gumagamit ng ",
+            "noLines": "Wala pang linya. Pumili ng setting, pagkatapos ＋ Linya.",
+            "existingCurve": "Isang kurba bawat setting at profile ang umiiwas sa salungatan. Variable: {variable}. I-edit o alisin ang kurba para palitan.",
+            "addForProfile": "Idagdag ang {setting} para sa {profile}",
+            "enableFirst": "Paganahin muna ang linya sa legend",
+            "addPointHint": "Magdagdag ng puntong buumbilang",
+            "stepLocked": "Hagdan lang ang maaaring gamitin sa setting na ito.",
+            "editing": "Ine-edit ang {setting} mula sa {profile}.",
+            "removeFromProfile": "Alisin ang {setting} mula sa {profile}",
+            "point": "Punto {number}",
+            "selectPoint": "Pumili ng punto upang i-edit ang coordinate.",
+            "profileLines": "Mga linya ng profile para sa {setting}",
+            "saveError": "Hindi ma-save ang graph. Suriin ang koneksyon sa userscript.",
+            "variableLink": "Buksan ang mga kurba para sa {variable}",
+            "removeConfirm": "Alisin ang linyang {setting} mula sa profile na \"{profile}\"?\n\nMabubura ang lahat ng punto at maibabalik ang naka-save na default.",
+            "none": "Wala",
+            "savedDefault": "Naka-save na default",
+            "unavailable": "{value} (hindi available)",
+            "override": "Aktibo ang dinamikong override: {value} ({variable}: {position}).",
+            "waiting": "Aktibo ang kurba · hinihintay ang {variable}.",
+            "defaultActive": "Aktibo ang kurba · gamit ang naka-save na default.",
+            "disabled": "Hindi aktibo ang dinamikong kurba.",
+            "noCurve": "Walang aktibong dinamikong kurba.",
+            "description": "Naka-save na halaga: {value}. Pinananatili ng field ang nae-edit na halagang ginagamit kapag walang kurba. Buksan ang dinamikong setting para i-edit ang kurba.",
+            "openSetting": "Buksan ang dinamikong setting para sa {setting}"
         },
         "activityLog": {
             "showMilliseconds": "Ipakita lamang ang segundo at millisecond",
@@ -721,10 +1393,36 @@
             "copyFailed": "Hindi makopya: {error}",
             "enableLogging": "NAKA-OFF ang pagtatala ng aktibidad - i-click para i-on",
             "disableLogging": "Naka-on ang pagtatala ng aktibidad - i-click para i-off",
-            "profile": "Profile", "engine": "Engine", "site": "Site", "externalEngine": "Panlabas na engine",
-            "search": "Maghanap", "searchPlaceholder": "Maghanap sa log…", "discordMessagePlaceholder": "Isulat dito ang iyong mensahe sa Discord…",
-            "title": "Talaan ng aktibidad", "subtitle": "Mga mensahe ng engine, dinamikong pagbabago, babala at error", "show": "Ipakita", "clear": "Burahin ang talaan", "filter": "I-filter ayon sa uri", "all": "Lahat ng aktibidad", "close": "Isara ang talaan", "instance": "Instance", "empty": "Wala pang tala.", "status": "{shown} ipinakita · {total} kabuuan",
-            "types": { "engine-input": "Input ng engine", "engine-output": "Output ng engine", "dynamic-change": "Dinamikong pagbabago", "setting-change": "Pagbabago ng setting", "engine": "Siklo ng engine", "instance": "Siklo ng instance", "game": "Mga kaganapan sa laro", "site": "Mga mensahe ng site", "warning": "Mga babala", "error": "Mga error", "app": "Mga kaganapan ng app" }
+            "profile": "Profile",
+            "engine": "Engine",
+            "site": "Site",
+            "externalEngine": "Panlabas na engine",
+            "search": "Maghanap",
+            "searchPlaceholder": "Maghanap sa log…",
+            "discordMessagePlaceholder": "Isulat dito ang iyong mensahe sa Discord…",
+            "title": "Talaan ng aktibidad",
+            "subtitle": "Mga mensahe ng engine, dinamikong pagbabago, babala at error",
+            "show": "Ipakita",
+            "clear": "Burahin ang talaan",
+            "filter": "I-filter ayon sa uri",
+            "all": "Lahat ng aktibidad",
+            "close": "Isara ang talaan",
+            "instance": "Instance",
+            "empty": "Wala pang tala.",
+            "status": "{shown} ipinakita · {total} kabuuan",
+            "types": {
+                "engine-input": "Input ng engine",
+                "engine-output": "Output ng engine",
+                "dynamic-change": "Dinamikong pagbabago",
+                "setting-change": "Pagbabago ng setting",
+                "engine": "Siklo ng engine",
+                "instance": "Siklo ng instance",
+                "game": "Mga kaganapan sa laro",
+                "site": "Mga mensahe ng site",
+                "warning": "Mga babala",
+                "error": "Mga error",
+                "app": "Mga kaganapan ng app"
+            }
         },
         "profileRemovalWarning": "Sigurado ka bang nais mong alisin ang profile na ito?\n\nAng aksyong ito ay hindi maibabalik.",
         "settingsResetWarning": "Sigurado ka bang nais mong i-reset ang mga setting?\n\nPANGANIB: Ang aksyong ito ay hindi maibabalik at i-reset ang lahat ng iyong configuration!",
@@ -780,5 +1478,7 @@
         "webSpeechUnsupported": "Hindi suportado ng browser na ito ang Web Speech API!",
         "engineTextFileHint": "I-paste ang nilalaman, hindi ang path. Iwanang blangko para sa mga default. Ire-restart ng mga pagbabago ang engine."
     },
-    "contributors": ["Artipisyal na Intelihensiya"]
+    "contributors": [
+        "Artipisyal na Intelihensiya"
+    ]
 }

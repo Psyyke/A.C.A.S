@@ -10,3 +10,5 @@ __pycache__/
 /tools-dev/pena-runtime/qwen-*.json
 /tools-dev/pena-runtime/qwen-*.jsonl
 /tools-dev/pena-runtime/qwen-*/
+.agents/
+debug.log

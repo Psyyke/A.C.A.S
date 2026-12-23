@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "表示する駒を絞り込む",
         "[data-translation-hint-own-pieces]": "自分の駒",
         "[data-translation-hint-enemy-pieces]": "相手の駒",
-        "[data-translation-hint-full]": "手をすべて表示", "[data-translation-hint-piece]": "駒のみ", "[data-translation-hint-destination]": "移動先のみ",
+        "[data-translation-hint-full]": "手をすべて表示",
+        "[data-translation-hint-piece]": "駒のみ",
+        "[data-translation-hint-destination]": "移動先のみ",
         "[data-translation-warning-moves]": "警告の手",
         "[data-translation-warning-moves-hint]": "マークする悪手を選択",
         "[data-translation-hint-filter]": "動かす駒の種類で候補を絞り込みます",
@@ -64,7 +66,8 @@
         "#tos-title": "ようこそ！",
         ".tos-description": "来てくれてありがとうございます！ユーザースクリプトがインストールされ、A.C.A.Sの準備が整いました。\n\n気になる機能を、ぜひ気軽に試してみてください。チェスの手助けがほしいときも、ちょっと楽しみたいときも、さっそく始めましょう！",
         "#tos-continue-button": "A.C.A.Sを開始",
-        "#tos-agreement-label": "[[terms|利用規約]]および[[privacy|プライバシーポリシー]]に同意します。", ".tos-link": "利用規約に同意します。",
+        "#tos-agreement-label": "[[terms|利用規約]]および[[privacy|プライバシーポリシー]]に同意します。",
+        ".tos-link": "利用規約に同意します。",
         ".tos-footer-small": "A.C.A.Sを使用することで、あなたは利用規約を読み、理解し、遵守することに同意したことになります。",
         "#thanks-for-using-footer-text": "A.C.A.Sをご利用いただきありがとうございます。開発者が一人で、こつこつ作っているプロジェクトです。",
         ".no-updates-disclaimer-text": "これらの更新についてはリクエストしないでください",
@@ -115,7 +118,8 @@
         "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "自分の駒",
         "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "相手の駒",
         "*[data-translation-pieces-text]": "駒",
-        "*[data-translation-move-display-settings]": "手の提案設定",        "*[data-translation-begging-title]": "ありがとうございました!",
+        "*[data-translation-move-display-settings]": "手の提案設定",
+        "*[data-translation-begging-title]": "ありがとうございました!",
         "*[data-translation-begging-subtitle]": "A.C.A.S が好きなんですね :)",
         "*[data-translation-begging-text]": "A.C.A.Sの開発には、かなりの時間がかかります。少しでも役に立って、楽しく使ってもらえていたらうれしいです！",
         "*[data-translation-begging-text-2]": "A.C.A.S を",
@@ -124,8 +128,10 @@
         "*[data-translation-external-engine-2]": "A.C.A.S サーバーをインストールしてください",
         "*[data-translation-external-engine-3]": "外部エンジンを使用する",
         "*[data-translation-stat-ec]": "エンジン計算",
+        "*[data-translation-stat-up]": "ユニーク局面",
         "*[data-translation-stat-ci]": "作成されたインスタンス",
-        "*[data-translation-stat-am]": "アクティブな分",        ".stable-engine-tag": "安定",
+        "*[data-translation-stat-am]": "アクティブな分",
+        ".stable-engine-tag": "安定",
         ".variants-engine-tag": "バリアント",
         ".realistic-engine-tag": "リアル",
         ".unstable-engine-tag": "不安定",
@@ -155,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "このプロファイルで絞り込む内容を選択"
     },
     "configTranslations": {
-        "showFutureMoves": ["先の手","エンジンが予想する次の手"],
-        "futureMoveCount": ["先の手の数"],
-        "futureMovesOnHover": ["ホバー時のみ","駒にホバーしたときに表示"],
-        "concealAssistanceActive": ["アシストを隠す", "解析を続けたままヒントを隠し音声を一時停止"],
-        "mediaKeepAlive": ["バックグラウンド音声", "フローティングパネルを閉じている間もアプリの動作維持を試みる"],
-        "ghostScreenCapture": ["サーバーで画面を読み取る", "ブラウザーで画面を共有せずに、ローカルサーバーで盤面を探して読み取ります"],
-        "advancedSearchMode": ["探索モード","探索の制限を選択"],
-        "advancedSearchMovetime": ["エンジンの思考時間（ミリ秒）","1手あたりの時間"],
-        "pipSharedBoard": ["盤を共有", "他のプロファイルと一つの盤を共有します"],
-        "pipEval": ["評価を表示", "フローティングパネルのすべてのモードで評価バーと評価値を表示します"],
-        "feedbackMoveCounts": ["フローティングパネルの手数集計", "学習モード以外で指し手の評価回数を表示"],
-        "learningPvAnimation": ["最善手順のアニメーション", "フローティングパネルで最善手順をアニメーション表示します"],
-        "learningPvAnimationStopOnEnemyMove": ["相手の着手後に停止", "相手が指したらアニメーションを停止します"],
-        "learningMode": ["学習モード", "このプロファイルのエンジンで直前の指し手を振り返ります"],
-        "feedbackInPip": ["フローティングパネルのフィードバック", "フローティングパネルに簡潔なフィードバックを表示します"],
-        "feedbackEloEstimate": ["推定Eloと精度", "おおよそのレーティングと精度を表示"],
-        "feedbackEmojis": ["評価の絵文字", "指し手の横に評価の絵文字を表示します"],
-        "renderSquareAsDots": ["中央のドットを使う", "マス全体を塗る代わりに中央に小さな色付きドットを表示"],
-        "hintDetail": ["手の詳細", "表示する情報を選択します"],
-        "suggestEnemyPawn": ["ポーン"], "suggestEnemyKnight": ["ナイト"], "suggestEnemyBishop": ["ビショップ"], "suggestEnemyRook": ["ルーク"], "suggestEnemyQueen": ["クイーン"], "suggestEnemyKing": ["キング"], "suggestEnemyOtherPieces": ["その他の駒"],
-        "suggestPawn": ["ポーン"], "suggestKnight": ["ナイト"], "suggestBishop": ["ビショップ"], "suggestRook": ["ルーク"], "suggestQueen": ["クイーン"], "suggestKing": ["キング"], "suggestOtherPieces": ["その他の駒"],
-        "pipSan": ["SAN棋譜表記", "フローティングパネルと音声でSANを使用"],
-        "ttsAnnounceEnemyMoves": ["相手の手を読み上げる", "相手が指した直前の手を聞く"],
-        "ttsAnnounceEvaluation": ["形勢の変化を読み上げる", "優勢や劣勢への変化を聞く"],
-        "ttsTranslateAudio": ["音声を翻訳", "選択した言語で手を読み上げる"],
-        "engineEnabled": ["有効", "エンジンは有効ですか"],
-        "chessEngine": ["チェスエンジン", "詳細はこちらを参照"],
-        "chessVariant": ["チェスバリアント", "詳細はこちらを参照"],
-        "useChess960": ["ランダムチェス (Chess960)", "エンジンがChess960バリアントを使用するように設定します"],
-        "engineElo": ["エンジンELO", "数値が高いほど、エンジンが強くなります"],
-        "moveSuggestionAmount": ["手の提案数", "表示する矢印の数"],
-        "maxMovetime": ["最大思考時間 (ms)", "1000msは1秒です"],
-        "arrowOpacity": ["手の矢印の透明度 (1 - 100%)", "表示される手の矢印の透明度を変更します"],
-        "autoMove": ["自動指し手", "Chess.com用です。ボットとの対局でのみ使用してください"],
-        "autoMoveAfterUser": ["ユーザー後", "ユーザーの手後に自動移動を開始します"],
-        "autoMoveLegit": ["人間らしいプレイ", "自動指し手を人間のプレイに近づけます"],
-        "autoMoveRandom": ["ランダムモード", "最善手以外の動きをします"],
-        "displayMovesOnExternalSite": ["外部サイトの手表示", "チェスサイトのボードに手の矢印を表示します (例: chess.comのボード)"],
-        "engineNodes": ["検索ノード", "ノードが多いほどエンジンが動きを考えます"],
-        "lc0Weight": ["Lc0重み", "詳細はこちらを参照"],
-        "legitModeType": ["プレイスタイル", "自動指し手がまねるプレイヤーのスタイルを選びます"],
-        "openingBookName": ["オープニングブック", "Polyglot (.bin) または (.epd) のオープニングブックを読み込む"],
-        "bookMoveOpacity": ["ブック手の透明度 (1 - 100%)", "オープニングブックの矢印の透明度を変更"],
-        "bookMoveColorHex": ["ブック手の色", "オープニングブックの矢印の色"],
-        "alwaysMyTurn": ["常に自分の手番", "手番を常にあなたの手番に強制"],
-        "moveDisplayDelay": ["手の表示遅延 (ms)", "この時間後に手の矢印を表示します"],
-        "onlyCalculateOwnTurn": ["自分のターンのみ", "自分のターンでのみ手の提案を取得します"],
-        "onlyShowTopMoves": ["最良手のみ表示", "エンジンが見つけた最良手のみ表示"],
-        "moveAsFilledSquares": ["色付き四角形を使用", "手の矢印を色付き四角形に変更"],
-        "opponentArrowColorHex": ["対戦相手の手の矢印色", "対戦相手の手の矢印の色"],
-        "primaryArrowColorHex": ["主要な手の矢印色", "最良手の矢印の色"],
-        "reverseSide": ["反転側", "相手の最良手を計算します"],
-        "mistakeArrowColorHex": ["ミスの色", "悪い手の色"],
-        "blunderArrowColorHex": ["大悪手の色", "非常に悪い手の色"],
-        "missArrowColorHex": ["見逃しの色", "詰みを逃す手の色"],
-        "onlyShowWarningMoves": ["警告の手のみ", "その他の手をすべて非表示"],
-        "markMistakeMoves": ["ミス", "ミスをマーク"],
-        "markBlunderMoves": ["大悪手", "大悪手をマーク"],
-        "markMissMoves": ["見逃し", "見逃した詰みをマーク"],
-        "secondaryArrowColorHex": ["二次的な手の矢印色", "その他の手の矢印の色"],
-        "ttsVoiceEnabled": ["手音声合成", "最良手を音声で聞く"],
-        "ttsVoiceSpeed": ["音声速度 (1 - 100)", "数値が高いほど速度が速くなります"],
-        "themeColorHex": ["テーマ色"],
-        "boardColorHex": ["ボード色"],
-
-        "boardColorHex2": ["ボード色 2"],
-        "chessFont": ["チェスフォント"],
-        "backgroundTextureClass": ["背景テクスチャ"],
-        "enableAdvancedElo": ["高度なELO設定を有効にする", "高度なELO設定を有効にします"],
-        "advancedElo": ["ELO (1320 - 3190)", "エンジンがこのレベルでプレイを試みます"],
-        "advancedEloDepth": ["検索深度 (1 - 500)", "エンジンがどれだけ深く手を検索するか"],
-        "advancedEloSkill": ["スキルレベル (0 - 40)", "エンジンのスキルレベルを設定します"],
-        "advancedEloThreads": ["スレッド (1 - 32)", "マルチスレッドエンジンが使用するスレッドの数を設定します"],
-        "advancedEloHash": ["ハッシュ (1 - 33554432MB)", "エンジンのハッシュテーブルのメモリ制限"],
-        "advancedEloMaxError": ["最大誤差 (0 - 1000)", "(どのエンジンもこれをサポートしないようです)"],
-        "advancedEloProbability": ["確率 (0 - 1000)", "(どのエンジンもこれをサポートしないようです)"],
-        "renderOnExternalSite": ["外部サイトにレンダリング", "チェスサイトのボードにレンダリング (例: chess.comのボード)"],
-        "renderSquarePlayer": ["自分の駒が利くマス", "自分の駒が利いているマスを緑色で強調します"],
-        "renderSquareEnemy": ["相手の駒が利くマス", "相手の駒が利いているマスを赤色で強調します"],
-        "renderSquareContested": ["双方の駒が利くマス", "双方の駒が利いているマスをオレンジ色で強調します"],
-        "renderSquareSafe": ["利きのないマス", "どちらの側の駒も利いていないマスをシアン色で強調します"],
-        "renderPiecePlayerCapture": ["自分の駒の捕獲の脅威", "捕獲の危険にある駒に💧を表示"],
-        "renderPieceEnemyCapture": ["敵の駒の捕獲の脅威", "攻撃すべき駒に🩸を表示"],
-        "renderPieceLongRange": ["斜め視界","遠くまで届く斜めのラインを表示"],
-        "renderPieceLongRangeStraight": ["縦横視界","遠くまで届く縦横のラインを表示"],
-        "renderKnightVision": ["ナイト視界","ナイトが見えるマスを表示"],
-        "renderVisionSide": ["視界の対象","どちらの駒を表示するか"],
-        "enableEveryPieceEvals": ["各駒の貢献を表示", "それぞれの駒が局面にどれだけ貢献しているかを確認"],
-        "feedbackEngineDepth": ["検索深度", "フィードバックエンジンがどれだけ深く検索するか"],
-        "enableEnemyFeedback": ["敵を評価", "敵についてもフィードバックを提供"],
-        "enableMoveRatings": ["手の評価", "エンジンの手についての考えを表示"],
-        "feedbackOnExternalSite": ["外部サイトでのフィードバック", "チェスサイトのボード（例：chess.comのボード）で手のフィードバックを表示"],
-        "webhookEnabled": ["有効", "このプロフィールで webhook メッセージを送信できるようにする"],
-        "webhookUrl": ["Discord Webhook URL", "このURLは非公開にしてください"],
-        "webhookMessageTemplate": ["メッセージテンプレート", "{variables} を使ってチェスのデータを挿入"],
-        "webhookIncludeBoard": ["盤面画像を含める", "現在のチェス盤の画像を添付"],
-        "webhookIncludeRawUci": ["生のエンジンUCI", "生のエンジン UCI 行を送信"],
-        "pip": ["フローティングパネル", "重要！A.C.A.Sのフリーズを防ぎます！"],
-        "pipBoard": ["盤を表示", "テキストだけでなく盤全体を表示する"],
-        "pipQuality": ["フローティングパネルの画質","解像度を下げると動作が速くなる場合があります。初期値：50%。"],
-        "movesOnDemand": ["駒を選んで候補手を表示", "選んだ駒の候補手を計算します"],
-        "onlySuggestPieces": ["駒のみ提案", "どの駒を動かすかだけを示し、具体的な指し手は表示しません"],
-        "isUserscriptGhost": ["ゴーストスクリプト","A.C.A.S の描画をチェスページに表示しない"],
-        "ghostScreenOverlay": ["画面に描画","ローカルサーバーを使ってチェスページの外に描画"],
-        "ghostScreenOffsetX": ["X: オフセット (px)",""],
-        "ghostScreenOffsetY": ["Y: オフセット (px)",""],
-        "useExternalChessEngine": ["有効", "外部チェスエンジンは有効ですか"],
-        "instanceRestartTriggerCode": ["再起動ボタン", "すべてのインスタンスを再起動します。クラッシュした場合に便利です"],
-        "concealAssistanceTriggerCode": ["非表示ボタン", "支援機能を表示/非表示（例：移動矢印）"],
-        "engineEnemyElo": ["敵のELO", "より人間的なエンジン動作のために"],
-        "concealAssistanceAutoDelayMs": ["自動非表示（ミリ秒）", "この時間後に自動的に支援機能を非表示"]
+        "showFutureMoves": [
+            "先の手",
+            "エンジンが予想する次の手"
+        ],
+        "futureMoveCount": [
+            "先の手の数"
+        ],
+        "futureMovesOnHover": [
+            "ホバー時のみ",
+            "駒にホバーしたときに表示"
+        ],
+        "concealAssistanceActive": [
+            "アシストを隠す",
+            "解析を続けたままヒントを隠し音声を一時停止"
+        ],
+        "mediaKeepAlive": [
+            "バックグラウンド音声",
+            "フローティングパネルを閉じている間もアプリの動作維持を試みる"
+        ],
+        "ghostScreenCapture": [
+            "サーバーで画面を読み取る",
+            "ブラウザーで画面を共有せずに、ローカルサーバーで盤面を探して読み取ります"
+        ],
+        "advancedSearchMode": [
+            "探索モード",
+            "探索の制限を選択"
+        ],
+        "advancedSearchMovetime": [
+            "エンジンの思考時間（ミリ秒）",
+            "1手あたりの時間"
+        ],
+        "pipSharedBoard": [
+            "盤を共有",
+            "他のプロファイルと一つの盤を共有します"
+        ],
+        "pipEval": [
+            "評価を表示",
+            "フローティングパネルのすべてのモードで評価バーと評価値を表示します"
+        ],
+        "feedbackMoveCounts": [
+            "フローティングパネルの手数集計",
+            "学習モード以外で指し手の評価回数を表示"
+        ],
+        "learningPvAnimation": [
+            "最善手順のアニメーション",
+            "フローティングパネルで最善手順をアニメーション表示します"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "相手の着手後に停止",
+            "相手が指したらアニメーションを停止します"
+        ],
+        "learningMode": [
+            "学習モード",
+            "このプロファイルのエンジンで直前の指し手を振り返ります"
+        ],
+        "feedbackInPip": [
+            "フローティングパネルのフィードバック",
+            "フローティングパネルに簡潔なフィードバックを表示します"
+        ],
+        "feedbackEloEstimate": [
+            "推定Eloと精度",
+            "おおよそのレーティングと精度を表示"
+        ],
+        "feedbackEmojis": [
+            "評価の絵文字",
+            "指し手の横に評価の絵文字を表示します"
+        ],
+        "renderSquareAsDots": [
+            "中央のドットを使う",
+            "マス全体を塗る代わりに中央に小さな色付きドットを表示"
+        ],
+        "hintDetail": [
+            "手の詳細",
+            "表示する情報を選択します"
+        ],
+        "suggestEnemyPawn": [
+            "ポーン"
+        ],
+        "suggestEnemyKnight": [
+            "ナイト"
+        ],
+        "suggestEnemyBishop": [
+            "ビショップ"
+        ],
+        "suggestEnemyRook": [
+            "ルーク"
+        ],
+        "suggestEnemyQueen": [
+            "クイーン"
+        ],
+        "suggestEnemyKing": [
+            "キング"
+        ],
+        "suggestEnemyOtherPieces": [
+            "その他の駒"
+        ],
+        "suggestPawn": [
+            "ポーン"
+        ],
+        "suggestKnight": [
+            "ナイト"
+        ],
+        "suggestBishop": [
+            "ビショップ"
+        ],
+        "suggestRook": [
+            "ルーク"
+        ],
+        "suggestQueen": [
+            "クイーン"
+        ],
+        "suggestKing": [
+            "キング"
+        ],
+        "suggestOtherPieces": [
+            "その他の駒"
+        ],
+        "pipSan": [
+            "SAN棋譜表記",
+            "フローティングパネルと音声でSANを使用"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "相手の手を読み上げる",
+            "相手が指した直前の手を聞く"
+        ],
+        "ttsAnnounceEvaluation": [
+            "形勢の変化を読み上げる",
+            "優勢や劣勢への変化を聞く"
+        ],
+        "ttsTranslateAudio": [
+            "音声を翻訳",
+            "選択した言語で手を読み上げる"
+        ],
+        "engineEnabled": [
+            "有効",
+            "エンジンは有効ですか"
+        ],
+        "chessEngine": [
+            "チェスエンジン",
+            "詳細はこちらを参照"
+        ],
+        "chessVariant": [
+            "チェスバリアント",
+            "詳細はこちらを参照"
+        ],
+        "useChess960": [
+            "ランダムチェス (Chess960)",
+            "エンジンがChess960バリアントを使用するように設定します"
+        ],
+        "engineElo": [
+            "エンジンELO",
+            "数値が高いほど、エンジンが強くなります"
+        ],
+        "moveSuggestionAmount": [
+            "手の提案数",
+            "表示する矢印の数"
+        ],
+        "maxMovetime": [
+            "最大思考時間 (ms)",
+            "1000msは1秒です"
+        ],
+        "arrowOpacity": [
+            "手の矢印の透明度 (1 - 100%)",
+            "表示される手の矢印の透明度を変更します"
+        ],
+        "autoMove": [
+            "自動指し手",
+            "Chess.com用です。ボットとの対局でのみ使用してください"
+        ],
+        "autoMoveAfterUser": [
+            "ユーザー後",
+            "ユーザーの手後に自動移動を開始します"
+        ],
+        "autoMoveLegit": [
+            "人間らしいプレイ",
+            "自動指し手を人間のプレイに近づけます"
+        ],
+        "autoMoveRandom": [
+            "ランダムモード",
+            "最善手以外の動きをします"
+        ],
+        "displayMovesOnExternalSite": [
+            "外部サイトの手表示",
+            "チェスサイトのボードに手の矢印を表示します (例: chess.comのボード)"
+        ],
+        "engineNodes": [
+            "検索ノード",
+            "ノードが多いほどエンジンが動きを考えます"
+        ],
+        "lc0Weight": [
+            "Lc0重み",
+            "詳細はこちらを参照"
+        ],
+        "legitModeType": [
+            "プレイスタイル",
+            "自動指し手がまねるプレイヤーのスタイルを選びます"
+        ],
+        "openingBookName": [
+            "オープニングブック",
+            "Polyglot (.bin) または (.epd) のオープニングブックを読み込む"
+        ],
+        "bookMoveOpacity": [
+            "ブック手の透明度 (1 - 100%)",
+            "オープニングブックの矢印の透明度を変更"
+        ],
+        "bookMoveColorHex": [
+            "ブック手の色",
+            "オープニングブックの矢印の色"
+        ],
+        "alwaysMyTurn": [
+            "常に自分の手番",
+            "手番を常にあなたの手番に強制"
+        ],
+        "moveDisplayDelay": [
+            "手の表示遅延 (ms)",
+            "この時間後に手の矢印を表示します"
+        ],
+        "onlyCalculateOwnTurn": [
+            "自分のターンのみ",
+            "自分のターンでのみ手の提案を取得します"
+        ],
+        "onlyShowTopMoves": [
+            "最良手のみ表示",
+            "エンジンが見つけた最良手のみ表示"
+        ],
+        "moveAsFilledSquares": [
+            "色付き四角形を使用",
+            "手の矢印を色付き四角形に変更"
+        ],
+        "opponentArrowColorHex": [
+            "対戦相手の手の矢印色",
+            "対戦相手の手の矢印の色"
+        ],
+        "primaryArrowColorHex": [
+            "主要な手の矢印色",
+            "最良手の矢印の色"
+        ],
+        "reverseSide": [
+            "反転側",
+            "相手の最良手を計算します"
+        ],
+        "mistakeArrowColorHex": [
+            "ミスの色",
+            "悪い手の色"
+        ],
+        "blunderArrowColorHex": [
+            "大悪手の色",
+            "非常に悪い手の色"
+        ],
+        "missArrowColorHex": [
+            "見逃しの色",
+            "詰みを逃す手の色"
+        ],
+        "onlyShowWarningMoves": [
+            "警告の手のみ",
+            "その他の手をすべて非表示"
+        ],
+        "markMistakeMoves": [
+            "ミス",
+            "ミスをマーク"
+        ],
+        "markBlunderMoves": [
+            "大悪手",
+            "大悪手をマーク"
+        ],
+        "markMissMoves": [
+            "見逃し",
+            "見逃した詰みをマーク"
+        ],
+        "secondaryArrowColorHex": [
+            "二次的な手の矢印色",
+            "その他の手の矢印の色"
+        ],
+        "ttsVoiceEnabled": [
+            "手音声合成",
+            "最良手を音声で聞く"
+        ],
+        "ttsVoiceSpeed": [
+            "音声速度 (1 - 100)",
+            "数値が高いほど速度が速くなります"
+        ],
+        "themeColorHex": [
+            "テーマ色"
+        ],
+        "boardColorHex": [
+            "ボード色"
+        ],
+        "boardColorHex2": [
+            "ボード色 2"
+        ],
+        "chessFont": [
+            "チェスフォント"
+        ],
+        "backgroundTextureClass": [
+            "背景テクスチャ"
+        ],
+        "enableAdvancedElo": [
+            "高度なELO設定を有効にする",
+            "高度なELO設定を有効にします"
+        ],
+        "advancedElo": [
+            "ELO (1320 - 3190)",
+            "エンジンがこのレベルでプレイを試みます"
+        ],
+        "advancedEloDepth": [
+            "検索深度 (1 - 500)",
+            "エンジンがどれだけ深く手を検索するか"
+        ],
+        "advancedEloSkill": [
+            "スキルレベル (0 - 40)",
+            "エンジンのスキルレベルを設定します"
+        ],
+        "advancedEloThreads": [
+            "スレッド (1 - 32)",
+            "マルチスレッドエンジンが使用するスレッドの数を設定します"
+        ],
+        "advancedEloHash": [
+            "ハッシュ (1 - 33554432MB)",
+            "エンジンのハッシュテーブルのメモリ制限"
+        ],
+        "advancedEloMaxError": [
+            "最大誤差 (0 - 1000)",
+            "(どのエンジンもこれをサポートしないようです)"
+        ],
+        "advancedEloProbability": [
+            "確率 (0 - 1000)",
+            "(どのエンジンもこれをサポートしないようです)"
+        ],
+        "renderOnExternalSite": [
+            "外部サイトにレンダリング",
+            "チェスサイトのボードにレンダリング (例: chess.comのボード)"
+        ],
+        "renderSquarePlayer": [
+            "自分の駒が利くマス",
+            "自分の駒が利いているマスを緑色で強調します"
+        ],
+        "renderSquareEnemy": [
+            "相手の駒が利くマス",
+            "相手の駒が利いているマスを赤色で強調します"
+        ],
+        "renderSquareContested": [
+            "双方の駒が利くマス",
+            "双方の駒が利いているマスをオレンジ色で強調します"
+        ],
+        "renderSquareSafe": [
+            "利きのないマス",
+            "どちらの側の駒も利いていないマスをシアン色で強調します"
+        ],
+        "renderPiecePlayerCapture": [
+            "自分の駒の捕獲の脅威",
+            "捕獲の危険にある駒に💧を表示"
+        ],
+        "renderPieceEnemyCapture": [
+            "敵の駒の捕獲の脅威",
+            "攻撃すべき駒に🩸を表示"
+        ],
+        "renderPieceLongRange": [
+            "斜め視界",
+            "遠くまで届く斜めのラインを表示"
+        ],
+        "renderPieceLongRangeStraight": [
+            "縦横視界",
+            "遠くまで届く縦横のラインを表示"
+        ],
+        "renderKnightVision": [
+            "ナイト視界",
+            "ナイトが見えるマスを表示"
+        ],
+        "renderVisionSide": [
+            "視界の対象",
+            "どちらの駒を表示するか"
+        ],
+        "enableEveryPieceEvals": [
+            "各駒の貢献を表示",
+            "それぞれの駒が局面にどれだけ貢献しているかを確認"
+        ],
+        "feedbackEngineDepth": [
+            "検索深度",
+            "フィードバックエンジンがどれだけ深く検索するか"
+        ],
+        "enableEnemyFeedback": [
+            "敵を評価",
+            "敵についてもフィードバックを提供"
+        ],
+        "enableMoveRatings": [
+            "手の評価",
+            "エンジンの手についての考えを表示"
+        ],
+        "feedbackOnExternalSite": [
+            "外部サイトでのフィードバック",
+            "チェスサイトのボード（例：chess.comのボード）で手のフィードバックを表示"
+        ],
+        "webhookEnabled": [
+            "有効",
+            "このプロフィールで webhook メッセージを送信できるようにする"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "このURLは非公開にしてください"
+        ],
+        "webhookMessageTemplate": [
+            "メッセージテンプレート",
+            "{variables} を使ってチェスのデータを挿入"
+        ],
+        "webhookIncludeBoard": [
+            "盤面画像を含める",
+            "現在のチェス盤の画像を添付"
+        ],
+        "webhookIncludeRawUci": [
+            "生のエンジンUCI",
+            "生のエンジン UCI 行を送信"
+        ],
+        "pip": [
+            "フローティングパネル",
+            "重要！A.C.A.Sのフリーズを防ぎます！"
+        ],
+        "pipBoard": [
+            "盤を表示",
+            "テキストだけでなく盤全体を表示する"
+        ],
+        "pipQuality": [
+            "フローティングパネルの画質",
+            "解像度を下げると動作が速くなる場合があります。初期値：50%。"
+        ],
+        "movesOnDemand": [
+            "駒を選んで候補手を表示",
+            "選んだ駒の候補手を計算します"
+        ],
+        "onlySuggestPieces": [
+            "駒のみ提案",
+            "どの駒を動かすかだけを示し、具体的な指し手は表示しません"
+        ],
+        "isUserscriptGhost": [
+            "ゴーストスクリプト",
+            "A.C.A.S の描画をチェスページに表示しない"
+        ],
+        "ghostScreenOverlay": [
+            "画面に描画",
+            "ローカルサーバーを使ってチェスページの外に描画"
+        ],
+        "ghostScreenOffsetX": [
+            "X: オフセット (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: オフセット (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "有効",
+            "外部チェスエンジンは有効ですか"
+        ],
+        "instanceRestartTriggerCode": [
+            "再起動ボタン",
+            "すべてのインスタンスを再起動します。クラッシュした場合に便利です"
+        ],
+        "concealAssistanceTriggerCode": [
+            "非表示ボタン",
+            "支援機能を表示/非表示（例：移動矢印）"
+        ],
+        "engineEnemyElo": [
+            "敵のELO",
+            "より人間的なエンジン動作のために"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "自動非表示（ミリ秒）",
+            "この時間後に自動的に支援機能を非表示"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -307,6 +670,26 @@
             "screenPermission": "macOS の設定で、計算サーバーに画面収録を許可してください。",
             "noDisplays": "ディスプレイの画像を取得できません。画面収録の権限を確認してください。"
         },
+        "localPlay": {
+            "button": "対戦",
+            "name": "A.C.A.Sと対戦",
+            "title": "現在のA.C.A.S設定とローカル対局する",
+            "undo": "待った",
+            "undoTitle": "直前の手を戻す",
+            "flip": "反転",
+            "flipTitle": "先手・後手を入れ替える",
+            "newGame": "新規",
+            "newGameTitle": "新しい対局を始める",
+            "close": "閉じる",
+            "closeTitle": "対局を閉じる",
+            "startFailed": "ローカル対局を開始できませんでした。",
+            "checkmateWin": "チェックメイト！あなたの勝ちです。",
+            "checkmateLoss": "チェックメイト！A.C.A.Sの勝ちです。",
+            "stalemate": "引き分け（ステイルメイト）",
+            "repetition": "引き分け（千日手）",
+            "insufficientMaterial": "引き分け（戦力不足）",
+            "draw": "引き分け"
+        },
         "serverUpdate": {
             "title": "サーバーの更新が必要です",
             "message": "ローカルの A.C.A.S サーバーをバージョン {version} 以降に更新してから再起動してください。古いバージョンでは、このアプリが正常に動作しない場合があります。",
@@ -323,7 +706,16 @@
             "dismiss": "わかりました",
             "saveError": "このお知らせを保存できませんでした。次回も表示される場合があります。"
         },
-        "ghostScreen": {"invalidOffset": "-1000 から 1000 の整数ピクセルを入力してください。", "tagline":"ゴースト体験を調整","inactive":"ゴーストスクリプトとローカルサーバーを有効にしてください。","connecting":"ローカルサーバーに接続中...","available":"画面オーバーレイを利用できます。","unavailable":"画面オーバーレイを利用できません。","update":"ローカルサーバーを更新して再接続してください。","paused":"画面オーバーレイを一時停止しました。描画が多すぎるかサーバーがビジーです。"},
+        "ghostScreen": {
+            "invalidOffset": "-1000 から 1000 の整数ピクセルを入力してください。",
+            "tagline": "ゴースト体験を調整",
+            "inactive": "ゴーストスクリプトとローカルサーバーを有効にしてください。",
+            "connecting": "ローカルサーバーに接続中...",
+            "available": "画面オーバーレイを利用できます。",
+            "unavailable": "画面オーバーレイを利用できません。",
+            "update": "ローカルサーバーを更新して再接続してください。",
+            "paused": "画面オーバーレイを一時停止しました。描画が多すぎるかサーバーがビジーです。"
+        },
         "pena": {
             "chattiness": "自動コメント",
             "chattinessHint": "着手後に Pena が話す頻度",
@@ -354,8 +746,8 @@
             "connectingLocalServer": "ローカルサーバーに接続中...",
             "downloadPena": "Pena をダウンロード",
             "effortNone": "なし",
-            "coach": "局面を解説するチェスコーチ",
-            "settingsSubtitle": "パーソナル教育者 & ニューラルアドバイザー",
+            "coach": "あなたのチェスコーチ",
+            "settingsSubtitle": "かなり間違えるニューラルアドバイザー",
             "closeSettings": "Pena の設定を閉じる",
             "model": "モデル",
             "savedModel": "保存済みモデル",
@@ -382,8 +774,6 @@
             "brief": "簡潔",
             "fullAdvice": "詳しいアドバイス",
             "explanationHint": "動的は詳しく、簡潔は短く説明",
-            "hideMoves": "手を明かさない",
-            "hideMovesHint": "Pena は考え方を伝え、手は尋ねられたときだけ教えます",
             "onlyAsked": "質問されたときだけ話す",
             "onlyAskedHint": "入力または発話するまで Pena は黙っています",
             "liveTeaching": "盤面でリアルタイム指導",
@@ -583,13 +973,13 @@
             "temperatureHint": "0 は安定した回答、値を上げると多様になります",
             "chessLora": "チェス LoRA",
             "loraPena": "Pena LoRA",
-            "loraOff": "オフ（標準の Inkling）",
+            "loraOff": "オフ（標準の Qwen）",
             "loraCustom": "自分の LoRA",
-            "loraUnpublished": "未公開のため、現在は標準の Inkling を使用します",
+            "loraUnpublished": "未公開のため、現在は標準の Qwen を使用します",
             "loraScale": "LoRA の強さ",
             "loraScaleHint": "1 は標準、0 は無効",
             "ownLora": "自分の LoRA",
-            "ownLoraHint": "Inkling 2 Mini 用 GGUF LoRA アダプター",
+            "ownLoraHint": "Qwen3 用 GGUF LoRA アダプター",
             "uploadLora": "LoRA をアップロード",
             "uploadLoraLabel": "自分の LoRA アダプターをアップロード",
             "removeLora": "保存済み LoRA を削除",
@@ -597,7 +987,71 @@
             "prompt": "プロンプト",
             "systemPrompt": "システムプロンプト",
             "systemPromptHint": "Pena の役割と話し方",
-            "resetPrompts": "プロンプトをリセット"
+            "resetPrompts": "プロンプトをリセット",
+            "minimalMode": "最小バージョンを実行中",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena モード",
+            "penaModeAuto": "自動 (Qwen3 4B / ミニマルへフォールバック)",
+            "penaModeDesktop": "フルコーチ (ローカルサーバー、Qwen3 4B)",
+            "penaModeLite": "ブラウザ WebGPU (Qwen3 4B)",
+            "penaModeInstant": "ミニマル (即時、ダウンロード不要)",
+            "penaModeHint": "自動ではローカルサーバーに接続し、接続できない場合はミニマルモードになります",
+            "penaModeHintMobile": "ブラウザ WebGPU またはミニマルモードで自動実行されます",
+            "conceptDemoBadge": "コンセプト例 (現在の対局には影響しません)",
+            "conceptDemoExit": "対局に戻る",
+            "conceptDemoSlide": "スライド {current}/{total}",
+            "conceptDemoStep": "{title}、スライド {current}/{total}",
+            "conceptDemoPrev": "前のスライド",
+            "conceptDemoNext": "次のスライド",
+            "conceptDemoSlidesLabel": "{title} のスライド",
+            "quickPromptsLabel": "クイックコーチ質問",
+            "quickGroupMoves": "手と戦術",
+            "quickGroupStrategy": "戦略と局面",
+            "quickGroupGame": "評価と振り返り",
+            "quickBestMove": "最善手",
+            "quickHint": "ヒント",
+            "quickWhy": "なぜ？",
+            "quickThreats": "脅威",
+            "quickMyLastMove": "自分の直前の手",
+            "quickTheirLastMove": "相手の直前の手",
+            "quickMainPlan": "主な計画",
+            "quickTargets": "狙いどころ",
+            "quickWorstPiece": "働きの弱い駒",
+            "quickPawnBreak": "ポーンブレイク",
+            "quickTrades": "駒交換",
+            "quickKingSafety": "キングの安全",
+            "quickWhoBetter": "どちらが有利？",
+            "quickEndgame": "終盤の計画",
+            "quickExplainSimply": "やさしく説明",
+            "quickGameRecap": "対局まとめ",
+            "quickMore": "もっと見る",
+            "quickDeeperClue": "さらに詳しいヒント",
+            "quickShowMove": "手を表示",
+            "quickShowLine": "手順を表示",
+            "quickSecondOption": "第2候補",
+            "quickWhatIf": "もし...",
+            "quickConceptDemos": "コンセプト講座",
+            "whatIfTitle": "任意の合法手を試す",
+            "whatIfClose": "閉じる",
+            "whatIfEmpty": "この駒フィルターに合法手はありません。",
+            "filterAll": "すべて",
+            "filterPawn": "ポーン",
+            "conceptPickerTitle": "インタラクティブ概念ミニ盤",
+            "voiceCommandsLabel": "常時リスニング音声コマンド",
+            "voiceCommandsTitle": "音声コマンド（ボタン名を話す）",
+            "voiceCommandsUnsupported": "このブラウザーは音声コマンドに対応していません。",
+            "voiceLoadingLocal": "ローカル音声モデルを読み込み中...",
+            "voiceLoadingLocalProgress": "ローカル音声モデルを読み込み中... {percent}%",
+            "voiceMicBlocked": "マイクの権限がブロックされました。",
+            "voiceMicMissing": "音声コマンド用のマイクが見つかりません。",
+            "voiceNetworkError": "ブラウザーの音声サービスに接続できませんでした（接続を確認してください）。",
+            "voiceLocalError": "ローカル音声モデルを起動できませんでした。",
+            "filterMovesLabel": "駒で手を絞り込む"
         },
         "weightsRuntime": "実行方式",
         "weightsTrain": "DoppelMaia で学習",
@@ -630,9 +1084,51 @@
         "suggestionMixPercentage": "0から100の数値を選んでください",
         "variantSpeech": {
             "shoot": "続いて{square}に矢を放つ",
-            "names": { "pawn": "ポーン", "lance": "きょうしゃ", "silver": "ぎんしょう", "gold": "きんしょう", "cannon": "パオ", "horse": "マー", "elephant": "シャン", "advisor": "シー", "general": "しょう", "chariot": "チュー", "soldier": "ピン", "dragonHorse": "りゅうま", "dragonKing": "りゅうおう", "archbishop": "アーチビショップ", "chancellor": "チャンセラー", "amazon": "アマゾン", "hawk": "ホーク", "ferz": "フェルズ", "wazir": "ワジール", "centaur": "ケンタウロス", "commoner": "コモナー", "banner": "バナー", "drunkElephant": "すいぞう", "crownPrince": "たいし", "dragon": "ドラゴン", "met": "メット", "khon": "コーン", "aiwok": "アイウォック" },
-            "shogi": { "K": "おうしょう", "R": "ひしゃ", "B": "かくぎょう", "N": "けいま", "P": "ふひょう", "+P": "ときん", "+L": "なりきょう", "+N": "なりけい", "+S": "なりぎん" },
-            "drop": "{piece}を{square}に打つ", "promoted": "成った{piece}", "promotionOnly": "成る", "unknownPiece": "駒{symbol}"
+            "names": {
+                "pawn": "ポーン",
+                "lance": "きょうしゃ",
+                "silver": "ぎんしょう",
+                "gold": "きんしょう",
+                "cannon": "パオ",
+                "horse": "マー",
+                "elephant": "シャン",
+                "advisor": "シー",
+                "general": "しょう",
+                "chariot": "チュー",
+                "soldier": "ピン",
+                "dragonHorse": "りゅうま",
+                "dragonKing": "りゅうおう",
+                "archbishop": "アーチビショップ",
+                "chancellor": "チャンセラー",
+                "amazon": "アマゾン",
+                "hawk": "ホーク",
+                "ferz": "フェルズ",
+                "wazir": "ワジール",
+                "centaur": "ケンタウロス",
+                "commoner": "コモナー",
+                "banner": "バナー",
+                "drunkElephant": "すいぞう",
+                "crownPrince": "たいし",
+                "dragon": "ドラゴン",
+                "met": "メット",
+                "khon": "コーン",
+                "aiwok": "アイウォック"
+            },
+            "shogi": {
+                "K": "おうしょう",
+                "R": "ひしゃ",
+                "B": "かくぎょう",
+                "N": "けいま",
+                "P": "ふひょう",
+                "+P": "ときん",
+                "+L": "なりきょう",
+                "+N": "なりけい",
+                "+S": "なりぎん"
+            },
+            "drop": "{piece}を{square}に打つ",
+            "promoted": "成った{piece}",
+            "promotionOnly": "成る",
+            "unknownPiece": "駒{symbol}"
         },
         "personality": {
             "legacyNotice": "旧形式の設定は近似的に変換されました。旧形式の計算式や、時計・色・オープニングに関する上書き設定は再現されません。",
@@ -648,51 +1144,181 @@
             "colors": "色",
             "colorsHint": "テーマと盤面",
             "closeColors": "色の設定を閉じる",
-            "customImage": "カスタム背景画像", "blur": "画像のぼかし", "dim": "画像の暗さ",
+            "customImage": "カスタム背景画像",
+            "blur": "画像のぼかし",
+            "dim": "画像の暗さ",
             "imageHint": "PNG、JPEG、WebP、GIF、AVIF（最大10 MB）。このブラウザーにのみ保存され、設定のエクスポートには含まれません。",
-            "noImage": "画像未選択", "chooseImage": "背景画像を選択", "removeImage": "画像を削除",
-            "noBook": "定跡書未読み込み", "chooseBook": "定跡書を選択", "removeBook": "定跡書を削除",
-            "loadingImage": "保存済み画像を読み込み中…", "imageUnavailable": "保存済み画像を利用できません。画像を選び直してください。",
-            "invalidImage": "この画像を読み込めませんでした。", "imageType": "PNG、JPEG、WebP、GIF、AVIF画像を選択してください。", "imageSize": "画像は10 MB以下にしてください。",
-            "imageSaveFailed": "背景画像を保存できませんでした。保存領域が利用できないか、容量不足の可能性があります。", "imageRemoveFailed": "保存済み背景画像を削除できませんでした。",
-            "bookRemoveFailed": "定跡書を削除できませんでした。", "blurValue": "{value} ピクセル", "dimValue": "{value} パーセント",
+            "noImage": "画像未選択",
+            "chooseImage": "背景画像を選択",
+            "removeImage": "画像を削除",
+            "noBook": "定跡書未読み込み",
+            "chooseBook": "定跡書を選択",
+            "removeBook": "定跡書を削除",
+            "loadingImage": "保存済み画像を読み込み中…",
+            "imageUnavailable": "保存済み画像を利用できません。画像を選び直してください。",
+            "invalidImage": "この画像を読み込めませんでした。",
+            "imageType": "PNG、JPEG、WebP、GIF、AVIF画像を選択してください。",
+            "imageSize": "画像は10 MB以下にしてください。",
+            "imageSaveFailed": "背景画像を保存できませんでした。保存領域が利用できないか、容量不足の可能性があります。",
+            "imageRemoveFailed": "保存済み背景画像を削除できませんでした。",
+            "bookRemoveFailed": "定跡書を削除できませんでした。",
+            "blurValue": "{value} ピクセル",
+            "dimValue": "{value} パーセント",
             "textures": {
-                "eclipse": "日食", "pulsar": "パルサー", "supernova": "超新星",
+                "eclipse": "日食",
+                "pulsar": "パルサー",
+                "supernova": "超新星",
                 "black-hole": "ブラックホール",
-                "none": "なし", "chess": "チェッカー", "paper": "紙", "tartan": "タータン", "boxes": "格子", "dotted": "ドット", "striped": "ストライプ", "circles": "円",
-                "isometric": "アイソメトリック", "abstract": "抽象", "watercolor": "水彩", "pastel-watercolor": "パステル水彩", "frosted-glass": "すりガラス", "liquid-glass": "リキッドガラス", "theme-glass": "テーマカラーガラス",
-                "rainbow": "虹", "linen": "リネン", "woven": "織物", "chevron": "シェブロン", "diamonds": "ひし形", "blueprint": "設計図", "waves": "波", "aurora": "オーロラ", "topographic": "等高線", "starfield": "星空",
-                "nebula": "星雲", "deep-space": "深宇宙", "hologram": "ホログラム", "orbital": "軌道", "synthwave": "シンセウェーブ", "cyberpunk": "サイバーパンク", "custom-image": "カスタム画像"
+                "none": "なし",
+                "chess": "チェッカー",
+                "paper": "紙",
+                "tartan": "タータン",
+                "boxes": "格子",
+                "dotted": "ドット",
+                "striped": "ストライプ",
+                "circles": "円",
+                "isometric": "アイソメトリック",
+                "abstract": "抽象",
+                "watercolor": "水彩",
+                "pastel-watercolor": "パステル水彩",
+                "frosted-glass": "すりガラス",
+                "liquid-glass": "リキッドガラス",
+                "theme-glass": "テーマカラーガラス",
+                "rainbow": "虹",
+                "linen": "リネン",
+                "woven": "織物",
+                "chevron": "シェブロン",
+                "diamonds": "ひし形",
+                "blueprint": "設計図",
+                "waves": "波",
+                "aurora": "オーロラ",
+                "topographic": "等高線",
+                "starfield": "星空",
+                "nebula": "星雲",
+                "deep-space": "深宇宙",
+                "hologram": "ホログラム",
+                "orbital": "軌道",
+                "synthwave": "シンセウェーブ",
+                "cyberpunk": "サイバーパンク",
+                "custom-image": "カスタム画像"
             }
         },
         "settingsNavbarGlobalSubtitle": "設定はすべてのインスタンスに適用されます",
         "settingsNavbarInstanceSubtitle": "設定はインスタンス「{instanceID}」にのみ適用されます",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3 の評価は概算です。信頼できる分析には Stockfish を使用してください。",
-            "winningMessages": ["余裕すぎたな", "たまには負けてあげなよ", "マジで見惚れたわ。", "もしかしてマグヌス？", "ちょ、落ち着いて。", "全部こっちの手柄…いや、そっちの。", "水でも飲も", "うおおおおお！！！！！"],
-            "losingMessages": ["うちら詰んだ？", "えーっと…", "もっとやれるっしょ。", "ほら、次いこ。", "はああああ？？", "いい感じだったよ", "ドンマイ", "マグヌスだってミスるよ"],
+            "winningMessages": [
+                "余裕すぎたな",
+                "たまには負けてあげなよ",
+                "マジで見惚れたわ。",
+                "もしかしてマグヌス？",
+                "ちょ、落ち着いて。",
+                "全部こっちの手柄…いや、そっちの。",
+                "水でも飲も",
+                "うおおおおお！！！！！"
+            ],
+            "losingMessages": [
+                "うちら詰んだ？",
+                "えーっと…",
+                "もっとやれるっしょ。",
+                "ほら、次いこ。",
+                "はああああ？？",
+                "いい感じだったよ",
+                "ドンマイ",
+                "マグヌスだってミスるよ"
+            ],
             "drawMessage": "引き分け、おつかれさま",
-            "bookSummary": "は定跡手でした", "bookSpeech": "定跡",
-            "summaryLabels": ["は中立的な手でした", "は不正確な手でした", "はミスでした", "は大悪手でした", "は致命的な手でした", "は好手でした", "は優れた手でした", "は最善手でした", "は弱い手でした"],
-            "speechLabels": ["中立", "不正確", "ミス", "大ミス", "致命的", "良い", "優秀", "最善", "弱い"], "forcedSpeech": "強制",
-            "forcedSummary": "は強制手でした", "beatsEngine": "はエンジンより良い手でした", "learningWaiting": "駒を動かすとフィードバックが表示されます",
-            "learningUnavailable": "{move}：評価を待っています", "recorded": "記録された評価は探索深度が異なる場合があります。",
-            "eloEstimate": "推定Elo", "accuracy": "精度",
-            "yours": "自分", "opponent": "相手", "played": "実際の指し手",
-            "labels": ["中立", "不正確", "ミス", "大悪手", "致命的", "好手", "優秀", "最善手", "弱い手"],
-            "forced": "唯一の合法手", "provisional": "暫定", "eval": "評価", "best": "最善", "loss": "評価値の低下",
-            "depth": "深さ", "engine": "エンジン", "bestLine": "最善の変化", "playedLine": "実戦の変化", "critical": "重要な手。",
-            "waiting": "記録された手を待っています。", "mismatch": "手の履歴が一致しないか、非対応の変則チェスです。",
-            "analyzing": "{move}を解析中…", "unavailable": "評価を取得できません。"
+            "bookSummary": "は定跡手でした",
+            "bookSpeech": "定跡",
+            "summaryLabels": [
+                "は中立的な手でした",
+                "は不正確な手でした",
+                "はミスでした",
+                "は大悪手でした",
+                "は致命的な手でした",
+                "は好手でした",
+                "は優れた手でした",
+                "は最善手でした",
+                "は弱い手でした"
+            ],
+            "speechLabels": [
+                "中立",
+                "不正確",
+                "ミス",
+                "大ミス",
+                "致命的",
+                "良い",
+                "優秀",
+                "最善",
+                "弱い"
+            ],
+            "forcedSpeech": "強制",
+            "forcedSummary": "は強制手でした",
+            "beatsEngine": "はエンジンより良い手でした",
+            "learningWaiting": "駒を動かすとフィードバックが表示されます",
+            "learningUnavailable": "{move}：評価を待っています",
+            "recorded": "記録された評価は探索深度が異なる場合があります。",
+            "eloEstimate": "推定Elo",
+            "accuracy": "精度",
+            "yours": "自分",
+            "opponent": "相手",
+            "played": "実際の指し手",
+            "labels": [
+                "中立",
+                "不正確",
+                "ミス",
+                "大悪手",
+                "致命的",
+                "好手",
+                "優秀",
+                "最善手",
+                "弱い手"
+            ],
+            "forced": "唯一の合法手",
+            "provisional": "暫定",
+            "eval": "評価",
+            "best": "最善",
+            "loss": "評価値の低下",
+            "depth": "深さ",
+            "engine": "エンジン",
+            "bestLine": "最善の変化",
+            "playedLine": "実戦の変化",
+            "critical": "重要な手。",
+            "waiting": "記録された手を待っています。",
+            "mismatch": "手の履歴が一致しないか、非対応の変則チェスです。",
+            "analyzing": "{move}を解析中…",
+            "unavailable": "評価を取得できません。"
         },
         "moveSpeech": {
-            "hintPiece": "{square}の駒を動かしてください", "hintDestination": "{square}に動かしてください", "hintsFiltered": "候補手はフィルターで非表示",
+            "hintPiece": "{square}の駒を動かしてください",
+            "hintDestination": "{square}に動かしてください",
+            "hintsFiltered": "候補手はフィルターで非表示",
             "opponent": "相手：{move}",
-            "advantage": ["大きく劣勢です", "劣勢です", "やや劣勢です", "互角です", "やや優勢です", "優勢です", "大きく優勢です"],
-            "lang": "ja-JP", "pieces": { "K": "キング", "Q": "クイーン", "R": "ルーク", "B": "ビショップ", "N": "ナイト" },
-            "move": "{piece}を{square}へ", "capture": "{piece}が{square}で取る", "origin": "{square}からの{piece}",
-            "promotion": "{piece}に昇格", "castleKingside": "キングサイドのキャスリング", "castleQueenside": "クイーンサイドのキャスリング",
-            "check": "チェック", "checkmate": "チェックメイト"
+            "advantage": [
+                "大きく劣勢です",
+                "劣勢です",
+                "やや劣勢です",
+                "互角です",
+                "やや優勢です",
+                "優勢です",
+                "大きく優勢です"
+            ],
+            "lang": "ja-JP",
+            "pieces": {
+                "K": "キング",
+                "Q": "クイーン",
+                "R": "ルーク",
+                "B": "ビショップ",
+                "N": "ナイト"
+            },
+            "move": "{piece}を{square}へ",
+            "capture": "{piece}が{square}で取る",
+            "origin": "{square}からの{piece}",
+            "promotion": "{piece}に昇格",
+            "castleKingside": "キングサイドのキャスリング",
+            "castleQueenside": "クイーンサイドのキャスリング",
+            "check": "チェック",
+            "checkmate": "チェックメイト"
         },
         "dynamicSettings": {
             "opponentMoveTime": "相手の着手時間（ミリ秒）",
@@ -708,8 +1334,66 @@
             "addValuePointHint": "選択した線に点を追加",
             "textStepHint": "テキストは各点で切り替わります。保存済みの選択肢を選ぶか、カスタムテキストを入力して「テキストを使用」を選択してください。ラベルは補間されません。",
             "invalidEngineText": "このエンジン設定には山括弧や制御文字を含めることはできず、予約語「value」も使用できません。",
-            "title": "動的設定", "subtitle": "対局に応じて設定を変更", "addLine": "＋ 線", "removeLine": "線を削除", "addPoint": "＋ 点", "deletePoint": "点を削除", "curve": "曲線", "selectLine": "線を選択", "step": "段階", "linear": "線形", "smooth": "滑らか", "pieceCount": "駒の数", "moveNumber": "手数", "evaluation": "評価（自分の優位、cp）", "close": "編集を閉じる", "variable": "グラフの変数", "chooseSetting": "編集する設定", "zoomIn": "拡大", "zoomOut": "縮小", "fit": "全体を表示", "coordinates": "選択した点の座標", "pointX": "点の X 値", "pointY": "点の Y 値",
-            "evaluationHint": "負の値は劣勢、ゼロは互角、正の値は優勢。直近の完了した主評価を使用します。", "fitHint": "線の周囲に余白を設け両軸を調整", "graphHint": "点をドラッグして移動、空白をドラッグして表示を移動。ピンチやスクロールで拡大縮小。矢印キーで点を移動、Shift で十段階、Delete で削除。", "exitFullscreen": "全画面を終了", "fullscreen": "全画面グラフ", "instance": "インスタンス", "equal": "互角（0 cp）", "visibility": "曲線を表示して適用、または非表示にして無効化", "enableLine": "{profile} の {setting} を有効にして表示", "selectedLine": "選択済み：{setting}、{profile}", "chooseLine": "{setting}、{profile} を選択", "currentValue": "{setting} の現在値", "otherVariable": "{variable} の線はありません。既存の曲線：", "noLines": "線はありません。設定を選び、＋ 線を押してください。", "existingCurve": "設定とプロファイルごとに曲線は一つです。現在の変数：{variable}。変更するには曲線を編集または削除。", "addForProfile": "{profile} に {setting} を追加", "enableFirst": "凡例で線を有効にしてください", "addPointHint": "整数の点を追加", "stepLocked": "この設定は段階補間に固定されています。", "editing": "{profile} の {setting} を編集中。", "removeFromProfile": "{profile} から {setting} を削除", "point": "点 {number}", "selectPoint": "座標を編集する点を選択。", "profileLines": "{setting} のプロファイル線", "saveError": "グラフを保存できません。ユーザースクリプトの接続を確認してください。", "variableLink": "{variable} の既存の曲線を開く", "removeConfirm": "プロファイル「{profile}」の {setting} の線を削除しますか？\n\nすべての点が削除され、保存済みの既定値に戻ります。", "none": "なし", "savedDefault": "保存済みの既定値", "unavailable": "{value}（利用不可）", "override": "動的な上書き有効：{value}（{variable}：{position}）。", "waiting": "曲線有効 · {variable} を待機中。", "defaultActive": "曲線有効 · 保存済みの既定値を使用。", "disabled": "動的曲線は無効です。", "noCurve": "有効な動的曲線はありません。", "description": "保存値：{value}。曲線が適用されない場合、この編集可能な値を使います。動的設定で曲線を編集できます。", "openSetting": "{setting} の動的設定を開く"
+            "title": "動的設定",
+            "subtitle": "対局に応じて設定を変更",
+            "addLine": "＋ 線",
+            "removeLine": "線を削除",
+            "addPoint": "＋ 点",
+            "deletePoint": "点を削除",
+            "curve": "曲線",
+            "selectLine": "線を選択",
+            "step": "段階",
+            "linear": "線形",
+            "smooth": "滑らか",
+            "pieceCount": "駒の数",
+            "moveNumber": "手数",
+            "evaluation": "評価（自分の優位、cp）",
+            "close": "編集を閉じる",
+            "variable": "グラフの変数",
+            "chooseSetting": "編集する設定",
+            "zoomIn": "拡大",
+            "zoomOut": "縮小",
+            "fit": "全体を表示",
+            "coordinates": "選択した点の座標",
+            "pointX": "点の X 値",
+            "pointY": "点の Y 値",
+            "evaluationHint": "負の値は劣勢、ゼロは互角、正の値は優勢。直近の完了した主評価を使用します。",
+            "fitHint": "線の周囲に余白を設け両軸を調整",
+            "graphHint": "点をドラッグして移動、空白をドラッグして表示を移動。ピンチやスクロールで拡大縮小。矢印キーで点を移動、Shift で十段階、Delete で削除。",
+            "exitFullscreen": "全画面を終了",
+            "fullscreen": "全画面グラフ",
+            "instance": "インスタンス",
+            "equal": "互角（0 cp）",
+            "visibility": "曲線を表示して適用、または非表示にして無効化",
+            "enableLine": "{profile} の {setting} を有効にして表示",
+            "selectedLine": "選択済み：{setting}、{profile}",
+            "chooseLine": "{setting}、{profile} を選択",
+            "currentValue": "{setting} の現在値",
+            "otherVariable": "{variable} の線はありません。既存の曲線：",
+            "noLines": "線はありません。設定を選び、＋ 線を押してください。",
+            "existingCurve": "設定とプロファイルごとに曲線は一つです。現在の変数：{variable}。変更するには曲線を編集または削除。",
+            "addForProfile": "{profile} に {setting} を追加",
+            "enableFirst": "凡例で線を有効にしてください",
+            "addPointHint": "整数の点を追加",
+            "stepLocked": "この設定は段階補間に固定されています。",
+            "editing": "{profile} の {setting} を編集中。",
+            "removeFromProfile": "{profile} から {setting} を削除",
+            "point": "点 {number}",
+            "selectPoint": "座標を編集する点を選択。",
+            "profileLines": "{setting} のプロファイル線",
+            "saveError": "グラフを保存できません。ユーザースクリプトの接続を確認してください。",
+            "variableLink": "{variable} の既存の曲線を開く",
+            "removeConfirm": "プロファイル「{profile}」の {setting} の線を削除しますか？\n\nすべての点が削除され、保存済みの既定値に戻ります。",
+            "none": "なし",
+            "savedDefault": "保存済みの既定値",
+            "unavailable": "{value}（利用不可）",
+            "override": "動的な上書き有効：{value}（{variable}：{position}）。",
+            "waiting": "曲線有効 · {variable} を待機中。",
+            "defaultActive": "曲線有効 · 保存済みの既定値を使用。",
+            "disabled": "動的曲線は無効です。",
+            "noCurve": "有効な動的曲線はありません。",
+            "description": "保存値：{value}。曲線が適用されない場合、この編集可能な値を使います。動的設定で曲線を編集できます。",
+            "openSetting": "{setting} の動的設定を開く"
         },
         "activityLog": {
             "showMilliseconds": "秒とミリ秒のみ表示",
@@ -720,10 +1404,36 @@
             "copyFailed": "コピーに失敗しました：{error}",
             "enableLogging": "活動の記録はオフです - クリックして有効化",
             "disableLogging": "活動の記録はオンです - クリックして無効化",
-            "profile": "プロフィール", "engine": "エンジン", "site": "サイト", "externalEngine": "外部エンジン",
-            "search": "検索", "searchPlaceholder": "ログを検索…", "discordMessagePlaceholder": "Discordに送信するメッセージを入力…",
-            "title": "活動ログ", "subtitle": "エンジンのメッセージ、動的変更、警告とエラー", "show": "表示", "clear": "ログを消去", "filter": "種類で絞り込み", "all": "すべての活動", "close": "ログを閉じる", "instance": "インスタンス", "empty": "ログはまだありません。", "status": "{shown} 件表示 · 合計 {total} 件",
-            "types": { "engine-input": "エンジン入力", "engine-output": "エンジン出力", "dynamic-change": "動的変更", "setting-change": "設定変更", "engine": "エンジンの状態", "instance": "インスタンスの状態", "game": "対局イベント", "site": "サイトのメッセージ", "warning": "警告", "error": "エラー", "app": "アプリのイベント" }
+            "profile": "プロフィール",
+            "engine": "エンジン",
+            "site": "サイト",
+            "externalEngine": "外部エンジン",
+            "search": "検索",
+            "searchPlaceholder": "ログを検索…",
+            "discordMessagePlaceholder": "Discordに送信するメッセージを入力…",
+            "title": "活動ログ",
+            "subtitle": "エンジンのメッセージ、動的変更、警告とエラー",
+            "show": "表示",
+            "clear": "ログを消去",
+            "filter": "種類で絞り込み",
+            "all": "すべての活動",
+            "close": "ログを閉じる",
+            "instance": "インスタンス",
+            "empty": "ログはまだありません。",
+            "status": "{shown} 件表示 · 合計 {total} 件",
+            "types": {
+                "engine-input": "エンジン入力",
+                "engine-output": "エンジン出力",
+                "dynamic-change": "動的変更",
+                "setting-change": "設定変更",
+                "engine": "エンジンの状態",
+                "instance": "インスタンスの状態",
+                "game": "対局イベント",
+                "site": "サイトのメッセージ",
+                "warning": "警告",
+                "error": "エラー",
+                "app": "アプリのイベント"
+            }
         },
         "profileRemovalWarning": "このプロフィールを削除してもよろしいですか？\n\nこの操作は取り消せません。",
         "settingsResetWarning": "設定をリセットしてもよろしいですか？\n\n注意: この操作は元に戻せず、すべての設定がリセットされます！",
@@ -779,5 +1489,7 @@
         "desInputSubtitle": "動的に追加された設定",
         "engineTextFileHint": "ファイルの内容を貼り付けてください。パスではありません。空欄なら既定値を使用します。変更するとエンジンが再起動します。"
     },
-    "contributors": ["人工知能"]
+    "contributors": [
+        "人工知能"
+    ]
 }

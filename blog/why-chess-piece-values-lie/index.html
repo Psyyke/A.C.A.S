@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Why the 1-3-3-5-9 Piece Value Rule Lies / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Deleting pieces one by one in Stockfish 18 to measure their real pawn value: rooks worth 10.7 vs 0.7 pawns, negative-value blockers, and SEE traps.">
+    <meta property="og:title" content="Why the 1-3-3-5-9 Piece Value Rule Lies / A.C.A.S">
+    <meta property="og:description" content="Deleting pieces one by one in Stockfish 18 to measure their real pawn value: rooks worth 10.7 vs 0.7 pawns, negative-value blockers, and SEE traps.">
+    <meta property="og:url" content="https://acaschess.com/blog/why-chess-piece-values-lie/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-piece-values-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of a balance scale where a single glowing passed pawn outweighs a chess rook and two pawns">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why the 1-3-3-5-9 Piece Value Rule Lies / A.C.A.S">
+    <meta name="twitter:description" content="Deleting pieces one by one in Stockfish 18 to measure their real pawn value: rooks worth 10.7 vs 0.7 pawns, negative-value blockers, and SEE traps.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-piece-values-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of a balance scale where a single glowing passed pawn outweighs a chess rook and two pawns">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/why-chess-piece-values-lie/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Why the 1-3-3-5-9 Piece Value Rule Lies (Measured by Deleting Pieces)","description":"Deleting pieces one by one in Stockfish 18 to measure their real pawn value: rooks worth 10.7 vs 0.7 pawns, negative-value blockers, and SEE traps.","datePublished":"2026-12-10","url":"https://acaschess.com/blog/why-chess-piece-values-lie/","image":"https://acaschess.com/assets/images/blog/blog-piece-values-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/why-chess-piece-values-lie/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Why Piece Values Lie","item":"https://acaschess.com/blog/why-chess-piece-values-lie/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-piece-values-hero.jpg" alt="Hand-drawn ink sketch of a balance scale where a single glowing passed pawn outweighs a chess rook and two pawns">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Why Piece Values Lie</span>
+                    </nav>
+                    <h1>Why the 1-3-3-5-9 Piece Value Rule Lies</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>7 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>Pawn = 1, Knight = 3, Bishop = 3, Rook = 5, Queen = 9. That table is fine for your first week so you don't trade a rook for a knight, but treating those numbers as fixed rules will cost you games.</p>
+                    <p>A.C.A.S has an experimental setting called <a href="../../usage/visuals-and-privacy/#⚙️-piece-contributions">Show Piece Contributions</a>. Instead of using the textbook numbers, it deletes one piece at a time from the board, re-runs the engine, and checks how much the eval drops:</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="\Delta E_p = E(B) - E\bigl(B \setminus \{p\}\bigr)" data-fallback="Delta E_p = E(B) - E(B \ {p})" role="math" aria-label="Delta E sub p equals E of B minus E of B without piece p"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="\Delta E_p">&Delta;<i>E<sub>p</sub></i></span> is the measured pawn-unit contribution of piece <span class="acas-math-inline" data-latex="p"><i>p</i></span> for its side, <span class="acas-math-inline" data-latex="E(B)"><i>E</i>(<i>B</i>)</span> is Stockfish's evaluation of the full board <span class="acas-math-inline" data-latex="B"><i>B</i></span>, and <span class="acas-math-inline" data-latex="E(B \setminus \{p\})"><i>E</i>(<i>B</i> &setminus; {<i>p</i>})</span> is the evaluation after deleting piece <span class="acas-math-inline" data-latex="p"><i>p</i></span> from the FEN.</p>
+                    </div>
+                    <p>In my Stockfish 18 Lite depth-14 piece-deletion tests, an active 7th-rank rook measured <strong>10.74 pawns</strong> while a trapped corner rook on the exact same board measured <strong>0.72 pawns</strong>. A 6th-rank passed pawn measured <strong>6.75 pawns</strong>, and friendly pieces blocking checkmate or promotion actually dropped below zero.</p>
+
+                    <!-- Editable SVG Chart: Textbook Value vs Measured Stockfish 18 Contribution -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 288" role="img" aria-label="Grouped bar chart comparing textbook 1-3-3-5-9 piece values against measured Stockfish 18 Lite depth-14 counterfactual pawn contributions">
+                            <rect x="0" y="0" width="760" height="288" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Textbook Value vs. Measured Engine Contribution (Pawns)</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="13" font-weight="600" fill="#5b747e">Stockfish 18 Lite (depth 14): score with piece minus score with that piece deleted from the FEN.</text>
+
+                            <!-- Legend -->
+                            <g transform="translate(216, 65)">
+                                <rect x="0" y="-9" width="14" height="10" rx="2" fill="#9bb2ba"/>
+                                <text x="20" y="0" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#355059">Textbook (1 / 3 / 5)</text>
+                                <rect x="170" y="-9" width="14" height="10" rx="2" fill="#2c7a5b"/>
+                                <text x="190" y="0" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Measured Engine Value</text>
+                            </g>
+
+                            <!-- Gridlines: x=240 (0) to x=680 (12 pawns) -> 36.67px per pawn -->
+                            <line x1="240" y1="78" x2="240" y2="254" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="350" y1="78" x2="350" y2="254" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="460" y1="78" x2="460" y2="254" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="570" y1="78" x2="570" y2="254" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="680" y1="78" x2="680" y2="254" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Row 1: 7th-rank Rook (5 -> 10.74) -->
+                            <text x="230" y="100" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">7th-rank Rook (d7)</text>
+                            <rect x="240" y="84" width="183.3" height="11" rx="2.5" fill="#9bb2ba"/>
+                            <rect x="240" y="97" width="393.8" height="14" rx="3" fill="#196b47"/>
+                            <text x="641" y="108" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">+10.74</text>
+
+                            <!-- Row 2: Trapped corner Rook (5 -> 0.72) -->
+                            <text x="230" y="135" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Trapped corner Rook (h8)</text>
+                            <rect x="240" y="119" width="183.3" height="11" rx="2.5" fill="#9bb2ba"/>
+                            <rect x="240" y="132" width="26.4" height="14" rx="3" fill="#c95b5b"/>
+                            <text x="274" y="143" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#a62b2b">+0.72 (same board!)</text>
+
+                            <!-- Row 3: 6th-rank passed Pawn (1 -> 6.75) -->
+                            <text x="230" y="170" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Passed Pawn on 6th (e6)</text>
+                            <rect x="240" y="154" width="36.7" height="11" rx="2.5" fill="#9bb2ba"/>
+                            <rect x="240" y="167" width="247.5" height="14" rx="3" fill="#2c7a5b"/>
+                            <text x="495" y="178" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">+6.75</text>
+
+                            <!-- Row 4: Outpost central Knight (3 -> 4.51) -->
+                            <text x="230" y="205" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Outpost Knight (d4)</text>
+                            <rect x="240" y="189" width="110" height="11" rx="2.5" fill="#9bb2ba"/>
+                            <rect x="240" y="202" width="165.4" height="14" rx="3" fill="#2c7a5b"/>
+                            <text x="413" y="213" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">+4.51</text>
+
+                            <!-- Row 5: Quiet Pawn on g3 (1 -> 1.14) -->
+                            <text x="230" y="240" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Quiet flank Pawn (g3)</text>
+                            <rect x="240" y="224" width="36.7" height="11" rx="2.5" fill="#9bb2ba"/>
+                            <rect x="240" y="237" width="41.8" height="14" rx="3" fill="#4d7785"/>
+                            <text x="289" y="248" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#355059">+1.14</text>
+
+                            <text x="240" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0</text>
+                            <text x="350" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">3</text>
+                            <text x="460" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">6</text>
+                            <text x="570" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">9</text>
+                            <text x="680" y="274" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">12 pawns</text>
+                        </svg>
+                        <figcaption>Two rooks on the exact same board differed by 15x in measured contribution (+10.74 vs +0.72), while a protected passed pawn on the 6th rank outscored a textbook rook (+6.75).</figcaption>
+                    </figure>
+
+                    <h2>Two rooks on the same board: +10.74 vs +0.72</h2>
+                    <div class="board-compare-grid">
+                        <div class="board-compare-row">
+                            <img loading="lazy" src="../../assets/images/blog/board-piece-rooks.svg" alt="Rook endgame showing White active rook on d7 worth 10.74 pawns versus Black trapped corner rook on h8 worth 0.72 pawns">
+                            <div class="board-compare-text">
+                                <h3 class="board-compare-title">A 15x gap between two "equal" rooks</h3>
+                                <p>Material is dead even: one rook and five pawns each. Yet White's rook on <code>d7</code> cuts off Black's king and attacks <code>b7</code> and <code>f7</code>, giving White <code>+5.39</code>.</p>
+                                <p>Delete White's <code>d7</code> rook and the eval flips to <code>-5.35</code> (a <span class="verdict-good">+10.74 pawn</span> contribution). Put <code>d7</code> back and delete Black's stuck corner rook on <code>h8</code> instead: the score barely moves from <code>+5.39</code> to <code>+6.11</code> (<span class="verdict-bad">+0.72 pawns</span>). Black's rook is worth less than a pawn because it never gets into the game.</p>
+                            </div>
+                        </div>
+
+                        <div class="board-compare-row">
+                            <img loading="lazy" src="../../assets/images/blog/board-piece-liability.svg" alt="White bishop on e4 blocking own rook on e1 from back-rank checkmate Rxe8">
+                            <div class="board-compare-text">
+                                <h3 class="board-compare-title">When a piece has negative value</h3>
+                                <p>Deleting one of your <em>own</em> pieces can actually make your position better. Here White's bishop on <code>e4</code> blocks <code>Re1</code>. With the bishop there, White still wins with <code>Bxh7+</code> (<code>+4.56</code>).</p>
+                                <p>Delete White's <code>e4</code> bishop and <code>Rxe8#</code> is instant checkmate. Same thing if your own knight sits on <code>a8</code> blocking an <code>a7</code> pawn: removing your knight turns a <code>+7.57</code> endgame grind into instant promotion. Sometimes a piece on the wrong square is worse than an empty square.</p>
+                            </div>
+                        </div>
+
+                        <div class="board-compare-row">
+                            <img loading="lazy" src="../../assets/images/blog/board-piece-see-trap.svg" alt="Static Exchange Evaluation trap on d5 where three White attackers still lose material to two Black defenders">
+                            <div class="board-compare-text">
+                                <h3 class="board-compare-title">Why "3 attackers vs 2 defenders" still loses</h3>
+                                <p>Counting attackers vs. defenders also breaks down fast. Here White hits Black's <code>d5</code> pawn with three pieces (<code>Bg2</code>, <code>Qd3</code>, <code>Rd1</code>), and Black only defends it with two (<code>e6</code> pawn and <code>Nf6</code>).</p>
+                                <p>A.C.A.S's Static Exchange Evaluation scores taking on <code>d5</code> as <strong>0 gain</strong> (and <code>Bxd5 exd5</code> actually loses two points of material). The cheapest attacker has to go in first, and White's cheapest attacker is a 3-point bishop trading into a 1-point pawn. Put a White pawn on <code>c4</code> and the exact same code flips the score to <strong>+1 pawn won</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="board-compare-row">
+                            <img loading="lazy" src="../../assets/images/blog/board-piece-passed-pawn.svg" alt="Endgame showing White protected passed pawn on e6 in green promoting toward e7 while the quiet g3 pawn sits in blue">
+                            <div class="board-compare-text">
+                                <h3 class="board-compare-title">Why a 6th-rank passed pawn is worth +6.75</h3>
+                                <p>Pawns swing even harder in the endgame. White's protected passed pawn on <code>e6</code> (green) is worth <strong>+6.75</strong> pawns because it is two squares from queening and ties down Black's king.</p>
+                                <p>On the same board, White's quiet <code>g3</code> pawn (blue) is only worth <strong>+1.14</strong>. Calling both of them "1 point" misses a 5.6-pawn difference.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>What to check instead of 1-3-3-5-9</h2>
+                    <ul>
+                        <li><strong>Price passed pawns by rank, not as "1".</strong> White's <code>e6</code> passer was worth <code>+6.75</code> while <code>g3</code> was <code>+1.14</code>. Trading a minor piece to stop a 6th-rank passer is often a bargain.</li>
+                        <li><strong>Check which piece is actually working before you trade.</strong> Trading a strong outpost knight (<code>+4.51</code> in my closed-center test) for a locked-in bishop just because "3 = 3" gives away your best piece for their worst.</li>
+                        <li><strong>Check capture order, not just attacker count.</strong> Static Exchange Evaluation always captures with the cheapest piece first and lets either side stop trading. If your rook or queen is at the front of the line, extra attackers behind it usually won't save the trade.</li>
+                    </ul>
+                    <p>You can turn on live capture warnings and experimental piece contributions in A.C.A.S under <a href="../../usage/visuals-and-privacy/#render-settings">Render Settings</a>, or drop tricky trades into <a href="../../coach/">PenaCoach</a> to see why the eval drops.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../where-club-players-blunder-in-chess/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">Where Club Players Actually Blunder in Chess</span></a>
+                        <a href="../classical-stockfish-vs-nnue-benchmark/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Classical Stockfish vs. Modern NNUE: 10 Years Tested</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

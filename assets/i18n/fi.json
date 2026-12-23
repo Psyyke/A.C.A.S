@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Suodata näytettävät nappulat",
         "[data-translation-hint-own-pieces]": "Omat nappulat",
         "[data-translation-hint-enemy-pieces]": "Vastustajan nappulat",
-        "[data-translation-hint-full]": "Koko siirto", "[data-translation-hint-piece]": "Vain nappula", "[data-translation-hint-destination]": "Vain kohderuutu",
+        "[data-translation-hint-full]": "Koko siirto",
+        "[data-translation-hint-piece]": "Vain nappula",
+        "[data-translation-hint-destination]": "Vain kohderuutu",
         "[data-translation-warning-moves]": "Varoitussiirrot",
         "[data-translation-warning-moves-hint]": "Valitse, mitkä huonot siirrot merkitään",
         "[data-translation-hint-filter]": "Suodata ehdotukset siirtyvän nappulan mukaan",
@@ -64,7 +66,8 @@
         "#tos-title": "Tervetuloa!",
         ".tos-description": "Kiva kun tulit! Käyttäjäskripti on asennettu ja A.C.A.S on valmiina käyttöön.\n\nTutustu rauhassa ominaisuuksiin ja kokeile, mitä niillä voi tehdä. Kaipasitpa apua shakkiin tai ihan vain hauskaa pelihetkeä, tästä se lähtee!",
         "#tos-continue-button": "Käynnistä A.C.A.S",
-        "#tos-agreement-label": "Hyväksyn [[terms|Käyttöehdot]] ja [[privacy|Tietosuojakäytännön]].", ".tos-link": "Olen lukenut ja hyväksyn käyttöehdot.",
+        "#tos-agreement-label": "Hyväksyn [[terms|Käyttöehdot]] ja [[privacy|Tietosuojakäytännön]].",
+        ".tos-link": "Olen lukenut ja hyväksyn käyttöehdot.",
         ".tos-footer-small": "Käyttämällä A.C.A.S:ia vahvistat, että olet lukenut, ymmärtänyt ja suostut noudattamaan käyttöehtoja.",
         "#thanks-for-using-footer-text": "Kiitos, että käytät A.C.A.S:ia, käsityönä tehtyä projektia, jonka on luonut yksi kehittäjä.",
         ".no-updates-disclaimer-text": "Älä kysy päivityksiä näihin",
@@ -115,7 +118,8 @@
         "#vision-side-dropdown .dropdown-item[data-value=\"own\"]": "Omat nappulat",
         "#vision-side-dropdown .dropdown-item[data-value=\"enemy\"]": "Vastustajan nappulat",
         "*[data-translation-pieces-text]": "Nappulat",
-        "*[data-translation-move-display-settings]": "Siirtoehdotusten asetukset",        "*[data-translation-begging-title]": "Kiitos!",
+        "*[data-translation-move-display-settings]": "Siirtoehdotusten asetukset",
+        "*[data-translation-begging-title]": "Kiitos!",
         "*[data-translation-begging-subtitle]": "Näyttää siltä, että pidit A.C.A.S:sta :)",
         "*[data-translation-begging-text]": "A.C.A.S:n kehittäminen vie paljon aikaa! Toivottavasti tämä työ on ollut sinulle arvokasta ja olet nauttinut sen käytöstä!",
         "*[data-translation-begging-text-2]": "Olet käyttänyt A.C.A.S:ta",
@@ -124,8 +128,10 @@
         "*[data-translation-external-engine-2]": "Asenna A.C.A.S palvelin",
         "*[data-translation-external-engine-3]": "ulkoisten moottorien käyttämistä varten",
         "*[data-translation-stat-ec]": "Moottorin laskelmat",
+        "*[data-translation-stat-up]": "Uniikit asemat",
         "*[data-translation-stat-ci]": "Luodut instanssit",
-        "*[data-translation-stat-am]": "Aktiivit minuutit",        ".stable-engine-tag": "Vakaa",
+        "*[data-translation-stat-am]": "Aktiivit minuutit",
+        ".stable-engine-tag": "Vakaa",
         ".variants-engine-tag": "Variantit",
         ".realistic-engine-tag": "Realistinen",
         ".unstable-engine-tag": "Epävakaa",
@@ -155,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Valitse, mitä tämä profiili kerää"
     },
     "configTranslations": {
-        "showFutureMoves": ["Tulevat siirrot","Siirrot, joita moottori odottaa"],
-        "futureMoveCount": ["Tulevien siirtojen määrä"],
-        "futureMovesOnHover": ["Vain hoveroidessa","Näytä kun hiiri on nappulan päällä"],
-        "concealAssistanceActive": ["Piilota avustus", "Piilota vihjeet ja keskeytä puhe pysäyttämättä analyysiä"],
-        "mediaKeepAlive": ["Taustaääni", "Yrittää pitää sovelluksen käynnissä kun kelluva paneeli on suljettu"],
-        "ghostScreenCapture": ["Lue näyttö palvelimella", "Anna paikallisen palvelimen löytää ja lukea pelilauta ilman näytön jakamista selaimessa"],
-        "advancedSearchMode": ["Hakutila","Valitse haun raja"],
-        "advancedSearchMovetime": ["Moottorin miettimisaika (ms)","Aika siirtoa kohden"],
-        "pipSharedBoard": ["Jaa lauta", "Käytä samaa lautaa muiden profiilien kanssa"],
-        "pipEval": ["Näytä arvio", "Näytä arviopalkki ja arvioluku kelluvan paneelin kaikissa tiloissa"],
-        "feedbackMoveCounts": ["Siirtolaskuri kelluvassa paneelissa", "Näytä siirtoarvioiden määrät oppimistilan ulkopuolella"],
-        "learningPvAnimation": ["Animoi paras jatko", "Animoi paras jatko kelluvassa paneelissa"],
-        "learningPvAnimationStopOnEnemyMove": ["Pysäytä vastustajan siirron jälkeen", "Pysäytä animaatio, kun vastustaja siirtää"],
-        "learningMode": ["Oppimistila", "Tarkastele viimeisintä siirtoasi tämän profiilin moottorilla"],
-        "feedbackInPip": ["Palaute kelluvassa paneelissa", "Näytä tiivis palaute kelluvassa paneelissa"],
-        "feedbackEloEstimate": ["Arvioitu Elo ja tarkkuus", "Näytä likimääräinen luokitus ja tarkkuus"],
-        "feedbackEmojis": ["Palautteen emojit", "Näytä arviointiemojit siirtojesi vieressä"],
-        "renderSquareAsDots": ["Käytä keskipisteitä", "Näytä ruutujen värit pieninä pisteinä keskellä koko ruudun korostamisen sijaan"],
-        "hintDetail": ["Siirron tarkkuus", "Valitse mitä paljastetaan"],
-        "suggestEnemyPawn": ["Sotilas"], "suggestEnemyKnight": ["Ratsu"], "suggestEnemyBishop": ["Lähetti"], "suggestEnemyRook": ["Torni"], "suggestEnemyQueen": ["Kuningatar"], "suggestEnemyKing": ["Kuningas"], "suggestEnemyOtherPieces": ["Muut nappulat"],
-        "suggestPawn": ["Sotilas"], "suggestKnight": ["Ratsu"], "suggestBishop": ["Lähetti"], "suggestRook": ["Torni"], "suggestQueen": ["Kuningatar"], "suggestKing": ["Kuningas"], "suggestOtherPieces": ["Muut nappulat"],
-        "pipSan": ["SAN-siirtomerkintä", "Käytä SAN-merkintää kelluvassa paneelissa ja puheessa"],
-        "ttsAnnounceEnemyMoves": ["Vastustajan siirtojen selostus", "Kuule vastustajan viimeisin siirto"],
-        "ttsAnnounceEvaluation": ["Aseman muutosten selostus", "Kuule, kun pääset voitolle tai joudut tappiolle"],
-        "ttsTranslateAudio": ["Käännä puhe", "Kuule siirrot valitsemallasi kielellä"],
-        "engineEnabled": ["Päällä", "Onko moottori päällä"],
-        "chessEngine": ["Shakkimoottori", "Lue lisää täältä"],
-        "chessVariant": ["Shakin variantti", "Lue lisää täältä"],
-        "useChess960": ["Satunnainen shakki (Chess960)", "Anna moottorin käyttää Chess960 shakin varianttia"],
-        "engineElo": ["Moottorin ELO", "Korkeampi luku, vahvempi moottori"],
-        "moveSuggestionAmount": ["Siirtoehdotuksia", "Kuinka monta nuolta näytetään"],
-        "maxMovetime": ["Maksimi siirtoaika (ms)", "1000ms on 1 sekunti"],
-        "arrowOpacity": ["Siirtonuolen läpinäkyvyys (1 - 100%)", "Muuta näytettävien siirtojen läpinäkyvyyttä"],
-        "autoMove": ["Automaattiset siirrot", "Chess.comille. Käytä vain botteja vastaan"],
-        "autoMoveAfterUser": ["Käyttäjän jälkeen", "Aloita automaattinen siirto käyttäjän siirron jälkeen"],
-        "autoMoveLegit": ["Ihmismäinen pelityyli", "Pyri tekemään automaattisista siirroista ihmisen pelin kaltaisia"],
-        "autoMoveRandom": ["Satunnainen tila", "Pelaa muita siirtoja kuin paras mahdollinen"],
-        "displayMovesOnExternalSite": ["Siirrot ulkoisella sivustolla", "Näytä siirron nuolia shakin sivustolla (esim. chess.comin laudalla)"],
-        "engineNodes": ["Hakusolmut", "Suurempi solmumäärä antaa moottorin tutkia enemmän asemia"],
-        "lc0Weight": ["Lc0 painot", "Lue lisää täältä"],
-        "legitModeType": ["Pelityyli", "Valitse, millaista pelaajaa automaattiset siirrot jäljittelevät"],
-        "openingBookName": ["Avauskirja", "Lataa Polyglot-avauskirja (.bin) tai (.epd)"],
-        "bookMoveOpacity": ["Avauskirjan siirtojen läpinäkyvyys (1 - 100%)", "Muuta avaustiedoston nuolien läpinäkyvyyttä"],
-        "bookMoveColorHex": ["Avauskirjan siirron väri", "Avauskirjan nuolien väri"],
-        "alwaysMyTurn": ["Aina minun vuoroni", "Pakota vuoro aina sinun vuoroksesi"],
-        "moveDisplayDelay": ["Siirron viive (ms)", "Näytä siirtonuolet tämän ajan kuluttua"],
-        "onlyCalculateOwnTurn": ["Vain oma vuoro", "Hae siirtoehdotuksia vain omassa vuorossasi"],
-        "onlyShowTopMoves": ["Vain parhaat siirrot", "Näytä vain paras siirto, jonka moottori löysi"],
-        "moveAsFilledSquares": ["Käytä väritettyjä ruutuja", "Muuta siirtonuolet väritetyiksi ruuduiksi laudalla"],
-        "opponentArrowColorHex": ["Vastustajan siirtonuolen väri", "Vastustajan siirtojen nuolten väri"],
-        "primaryArrowColorHex": ["Ensisijaisen siirtonuolen väri", "Parhaan siirron nuolen väri"],
-        "reverseSide": ["Käänteinen puoli", "Laske vastustajan parhaat siirrot"],
-        "secondaryArrowColorHex": ["Toissijaisen siirtonuolen väri", "Muiden siirtojen nuolten väri"],
-        "mistakeArrowColorHex": ["Virheen väri", "Huonomman siirron väri"],
-        "blunderArrowColorHex": ["Töppäyksen väri", "Erittäin huonon siirron väri"],
-        "missArrowColorHex": ["Ohitetun matin väri", "Ohitetun matin siirron väri"],
-        "onlyShowWarningMoves": ["Vain varoitussiirrot", "Piilota kaikki muut siirrot"],
-        "markMistakeMoves": ["Virheet", "Merkitse virheet"],
-        "markBlunderMoves": ["Töppäykset", "Merkitse töppäykset"],
-        "markMissMoves": ["Ohitetut matit", "Merkitse ohitetut matit"],
-        "ttsVoiceEnabled": ["Siirtojen TTS", "Kuule parhaat siirrot"],
-        "ttsVoiceSpeed": ["Puheen nopeus (1 - 100)", "Suurempi luku nopeuttaa puhetta"],
-        "themeColorHex": ["Teeman väri"],
-        "boardColorHex": ["Laudan väri"],
-
-        "boardColorHex2": ["Laudan väri 2"],
-        "chessFont": ["Shakkiteema"],
-        "backgroundTextureClass": ["Taustan tekstuuri"],
-        "enableAdvancedElo": ["Ota käyttöön", "Ota käyttöön edistyneet Elo-asetukset"],
-        "advancedElo": ["Elo (1320 - 3190)", "Moottori pyrkii pelaamaan tällä tasolla"],
-        "advancedEloDepth": ["Hakusyvyys (1 - 500)", "Kuinka syvälle moottori hakee siirtoja"],
-        "advancedEloSkill": ["Taitotaso (0 - 40)", "Asettaa moottorin taitotason"],
-        "advancedEloThreads": ["Säikeet (1 - 32)", "Monisäikeisen moottorin käyttämien säikeiden määrä"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Hashtaulun muistirajoitus moottorille"],
-        "advancedEloMaxError": ["Maksimivirhe (0 - 1000)", "(Ei näytä, että moottorit tukisi tätä)"],
-        "advancedEloProbability": ["Todennäköisyys (0 - 1000)", "(Ei näytä, että moottorit tukisi tätä)"],
-        "renderOnExternalSite": ["Piirrä ulkoiselle sivustolle", "Piirrä shakkipelin sivuston laudalle (esim. chess.comin laudalle)"],
-        "renderSquarePlayer": ["Oman nappulan kontrolli", "Korostaa vihreällä ruudut, joita omat nappulat kontrolloivat"],
-        "renderSquareEnemy": ["Vastustajan nappulan kontrolli", "Korostaa punaisella ruudut, joita vastustajan nappulat kontrolloivat"],
-        "renderSquareContested": ["Kiistellyt ruudut", "Korostaa oranssilla ruudut, joita molemmat pelaajat kontrolloivat"],
-        "renderSquareSafe": ["Valvomattomat ruudut", "Korostaa turkoosilla ruudut, joita kummankaan puolen nappulat eivät hallitse"],
-        "renderPiecePlayerCapture": ["Uhatut omat nappulat", "Näyttää 💧 nappuloissa, jotka ovat vaarassa tulla syödyiksi"],
-        "renderPieceEnemyCapture": ["Vastustajan nappulan kaappausuhka", "Näyttää 🩸 nappuloilla, joihin kannattaa hyökätä"],
-        "renderPieceLongRange": ["Diagonaalinäkö","Näytä kauas ulottuvat diagonaalit"],
-        "renderPieceLongRangeStraight": ["Linjojen ja rivien näkö","Näytä kauas ulottuvat linjat ja rivit"],
-        "renderKnightVision": ["Ratsun näkö","Näytä ruudut, jotka ratsut näkevät"],
-        "renderVisionSide": ["Näkyvyyden puoli","Kenen nappulat näytetään"],
-        "enableEveryPieceEvals": ["Näytä jokaisen nappulan osuus", "Näe, kuinka paljon jokainen nappula vaikuttaa asemaan"],
-        "feedbackEngineDepth": ["Hakusyvyys", "Kuinka syvälle palautteen antava moottori hakee siirtoja"],
-        "enableEnemyFeedback": ["Arvioi vastustajan siirrot", "Anna palautetta myös vastustajan siirroista"],
-        "enableMoveRatings": ["Siirtojen arvioinnit", "Näytä moottorin arvio siirtojen laadusta"],
-        "feedbackOnExternalSite": ["Palautetta ulkoisella sivustolla", "Näytä siirtojen palautetta shakkisivuston laudalla (esim. chess.comin laudalla)"],
-        "webhookEnabled": ["Käytössä", "Salli tämän profiilin lähettää webhook-viestejä"],
-        "webhookUrl": ["Discord Webhook URL", "Pidä tämä URL salassa"],
-        "webhookMessageTemplate": ["Viestipohja", "Käytä {variables} lisätäksesi tietoja"],
-        "webhookIncludeBoard": ["Sisällytä laudan kuva", "Liitä nykyisen shakki-laudan kuva"],
-        "webhookIncludeRawUci": ["Moottorin UCI sellaisenaan", "Lähetä moottorin UCI-rivit sellaisenaan"],
-        "pip": ["Kelluva paneeli", "Tärkeä! Estää A.C.A.S:n jäätymisen!"],
-        "pipBoard": ["Näytä lauta", "Näytä koko lauta pelkän tekstin sijaan"],
-        "pipQuality": ["Kelluvan paneelin laatu","Pienempi tarkkuus voi olla nopeampi. Oletus: 50 %."],
-        "movesOnDemand": ["Siirrot pyynnöllä", "Laskee siirtoja nappuloille, joiden kanssa vuorovaikutat"],
-        "onlySuggestPieces": ["Ehdota vain nappuloita", "Näytä, mitä nappuloita kannattaa siirtää, mutta älä ehdota tarkkoja siirtoja"],
-        "isUserscriptGhost": ["Suojamoodi","Pidä A.C.A.S:n piirrokset poissa shakkisivulta"],
-        "ghostScreenOverlay": ["Piirrä näytölle","Piirrä shakkisivun ulkopuolelle paikallisella palvelimella"],
-        "ghostScreenOffsetX": ["X: Siirtymä (px)",""],
-        "ghostScreenOffsetY": ["Y: Siirtymä (px)",""],
-        "useExternalChessEngine": ["Käytössä", "Ota ulkoinen shakkimoottori käyttöön"],
-        "instanceRestartTriggerCode": ["Käynnistyspainike", "Käynnistää kaikki instanssit uudelleen, hyödyllinen jos ne kaatuvat"],
-        "concealAssistanceTriggerCode": ["Piilotuspainike", "Näytä/piilota avustajatoiminnot (esim. liikkumisnuolet)"],
-        "engineEnemyElo": ["Vastustajan ELO", "Tekee moottorin pelaamisen realistisemmaksi"],
-        "concealAssistanceAutoDelayMs": ["Automaattinen piilotus (ms)", "Piilota avustajatoiminnot automaattisesti tämän ajan jälkeen"]
+        "showFutureMoves": [
+            "Tulevat siirrot",
+            "Siirrot, joita moottori odottaa"
+        ],
+        "futureMoveCount": [
+            "Tulevien siirtojen määrä"
+        ],
+        "futureMovesOnHover": [
+            "Vain hoveroidessa",
+            "Näytä kun hiiri on nappulan päällä"
+        ],
+        "concealAssistanceActive": [
+            "Piilota avustus",
+            "Piilota vihjeet ja keskeytä puhe pysäyttämättä analyysiä"
+        ],
+        "mediaKeepAlive": [
+            "Taustaääni",
+            "Yrittää pitää sovelluksen käynnissä kun kelluva paneeli on suljettu"
+        ],
+        "ghostScreenCapture": [
+            "Lue näyttö palvelimella",
+            "Anna paikallisen palvelimen löytää ja lukea pelilauta ilman näytön jakamista selaimessa"
+        ],
+        "advancedSearchMode": [
+            "Hakutila",
+            "Valitse haun raja"
+        ],
+        "advancedSearchMovetime": [
+            "Moottorin miettimisaika (ms)",
+            "Aika siirtoa kohden"
+        ],
+        "pipSharedBoard": [
+            "Jaa lauta",
+            "Käytä samaa lautaa muiden profiilien kanssa"
+        ],
+        "pipEval": [
+            "Näytä arvio",
+            "Näytä arviopalkki ja arvioluku kelluvan paneelin kaikissa tiloissa"
+        ],
+        "feedbackMoveCounts": [
+            "Siirtolaskuri kelluvassa paneelissa",
+            "Näytä siirtoarvioiden määrät oppimistilan ulkopuolella"
+        ],
+        "learningPvAnimation": [
+            "Animoi paras jatko",
+            "Animoi paras jatko kelluvassa paneelissa"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Pysäytä vastustajan siirron jälkeen",
+            "Pysäytä animaatio, kun vastustaja siirtää"
+        ],
+        "learningMode": [
+            "Oppimistila",
+            "Tarkastele viimeisintä siirtoasi tämän profiilin moottorilla"
+        ],
+        "feedbackInPip": [
+            "Palaute kelluvassa paneelissa",
+            "Näytä tiivis palaute kelluvassa paneelissa"
+        ],
+        "feedbackEloEstimate": [
+            "Arvioitu Elo ja tarkkuus",
+            "Näytä likimääräinen luokitus ja tarkkuus"
+        ],
+        "feedbackEmojis": [
+            "Palautteen emojit",
+            "Näytä arviointiemojit siirtojesi vieressä"
+        ],
+        "renderSquareAsDots": [
+            "Käytä keskipisteitä",
+            "Näytä ruutujen värit pieninä pisteinä keskellä koko ruudun korostamisen sijaan"
+        ],
+        "hintDetail": [
+            "Siirron tarkkuus",
+            "Valitse mitä paljastetaan"
+        ],
+        "suggestEnemyPawn": [
+            "Sotilas"
+        ],
+        "suggestEnemyKnight": [
+            "Ratsu"
+        ],
+        "suggestEnemyBishop": [
+            "Lähetti"
+        ],
+        "suggestEnemyRook": [
+            "Torni"
+        ],
+        "suggestEnemyQueen": [
+            "Kuningatar"
+        ],
+        "suggestEnemyKing": [
+            "Kuningas"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Muut nappulat"
+        ],
+        "suggestPawn": [
+            "Sotilas"
+        ],
+        "suggestKnight": [
+            "Ratsu"
+        ],
+        "suggestBishop": [
+            "Lähetti"
+        ],
+        "suggestRook": [
+            "Torni"
+        ],
+        "suggestQueen": [
+            "Kuningatar"
+        ],
+        "suggestKing": [
+            "Kuningas"
+        ],
+        "suggestOtherPieces": [
+            "Muut nappulat"
+        ],
+        "pipSan": [
+            "SAN-siirtomerkintä",
+            "Käytä SAN-merkintää kelluvassa paneelissa ja puheessa"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Vastustajan siirtojen selostus",
+            "Kuule vastustajan viimeisin siirto"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Aseman muutosten selostus",
+            "Kuule, kun pääset voitolle tai joudut tappiolle"
+        ],
+        "ttsTranslateAudio": [
+            "Käännä puhe",
+            "Kuule siirrot valitsemallasi kielellä"
+        ],
+        "engineEnabled": [
+            "Päällä",
+            "Onko moottori päällä"
+        ],
+        "chessEngine": [
+            "Shakkimoottori",
+            "Lue lisää täältä"
+        ],
+        "chessVariant": [
+            "Shakin variantti",
+            "Lue lisää täältä"
+        ],
+        "useChess960": [
+            "Satunnainen shakki (Chess960)",
+            "Anna moottorin käyttää Chess960 shakin varianttia"
+        ],
+        "engineElo": [
+            "Moottorin ELO",
+            "Korkeampi luku, vahvempi moottori"
+        ],
+        "moveSuggestionAmount": [
+            "Siirtoehdotuksia",
+            "Kuinka monta nuolta näytetään"
+        ],
+        "maxMovetime": [
+            "Maksimi siirtoaika (ms)",
+            "1000ms on 1 sekunti"
+        ],
+        "arrowOpacity": [
+            "Siirtonuolen läpinäkyvyys (1 - 100%)",
+            "Muuta näytettävien siirtojen läpinäkyvyyttä"
+        ],
+        "autoMove": [
+            "Automaattiset siirrot",
+            "Chess.comille. Käytä vain botteja vastaan"
+        ],
+        "autoMoveAfterUser": [
+            "Käyttäjän jälkeen",
+            "Aloita automaattinen siirto käyttäjän siirron jälkeen"
+        ],
+        "autoMoveLegit": [
+            "Ihmismäinen pelityyli",
+            "Pyri tekemään automaattisista siirroista ihmisen pelin kaltaisia"
+        ],
+        "autoMoveRandom": [
+            "Satunnainen tila",
+            "Pelaa muita siirtoja kuin paras mahdollinen"
+        ],
+        "displayMovesOnExternalSite": [
+            "Siirrot ulkoisella sivustolla",
+            "Näytä siirron nuolia shakin sivustolla (esim. chess.comin laudalla)"
+        ],
+        "engineNodes": [
+            "Hakusolmut",
+            "Suurempi solmumäärä antaa moottorin tutkia enemmän asemia"
+        ],
+        "lc0Weight": [
+            "Lc0 painot",
+            "Lue lisää täältä"
+        ],
+        "legitModeType": [
+            "Pelityyli",
+            "Valitse, millaista pelaajaa automaattiset siirrot jäljittelevät"
+        ],
+        "openingBookName": [
+            "Avauskirja",
+            "Lataa Polyglot-avauskirja (.bin) tai (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Avauskirjan siirtojen läpinäkyvyys (1 - 100%)",
+            "Muuta avaustiedoston nuolien läpinäkyvyyttä"
+        ],
+        "bookMoveColorHex": [
+            "Avauskirjan siirron väri",
+            "Avauskirjan nuolien väri"
+        ],
+        "alwaysMyTurn": [
+            "Aina minun vuoroni",
+            "Pakota vuoro aina sinun vuoroksesi"
+        ],
+        "moveDisplayDelay": [
+            "Siirron viive (ms)",
+            "Näytä siirtonuolet tämän ajan kuluttua"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Vain oma vuoro",
+            "Hae siirtoehdotuksia vain omassa vuorossasi"
+        ],
+        "onlyShowTopMoves": [
+            "Vain parhaat siirrot",
+            "Näytä vain paras siirto, jonka moottori löysi"
+        ],
+        "moveAsFilledSquares": [
+            "Käytä väritettyjä ruutuja",
+            "Muuta siirtonuolet väritetyiksi ruuduiksi laudalla"
+        ],
+        "opponentArrowColorHex": [
+            "Vastustajan siirtonuolen väri",
+            "Vastustajan siirtojen nuolten väri"
+        ],
+        "primaryArrowColorHex": [
+            "Ensisijaisen siirtonuolen väri",
+            "Parhaan siirron nuolen väri"
+        ],
+        "reverseSide": [
+            "Käänteinen puoli",
+            "Laske vastustajan parhaat siirrot"
+        ],
+        "secondaryArrowColorHex": [
+            "Toissijaisen siirtonuolen väri",
+            "Muiden siirtojen nuolten väri"
+        ],
+        "mistakeArrowColorHex": [
+            "Virheen väri",
+            "Huonomman siirron väri"
+        ],
+        "blunderArrowColorHex": [
+            "Töppäyksen väri",
+            "Erittäin huonon siirron väri"
+        ],
+        "missArrowColorHex": [
+            "Ohitetun matin väri",
+            "Ohitetun matin siirron väri"
+        ],
+        "onlyShowWarningMoves": [
+            "Vain varoitussiirrot",
+            "Piilota kaikki muut siirrot"
+        ],
+        "markMistakeMoves": [
+            "Virheet",
+            "Merkitse virheet"
+        ],
+        "markBlunderMoves": [
+            "Töppäykset",
+            "Merkitse töppäykset"
+        ],
+        "markMissMoves": [
+            "Ohitetut matit",
+            "Merkitse ohitetut matit"
+        ],
+        "ttsVoiceEnabled": [
+            "Siirtojen TTS",
+            "Kuule parhaat siirrot"
+        ],
+        "ttsVoiceSpeed": [
+            "Puheen nopeus (1 - 100)",
+            "Suurempi luku nopeuttaa puhetta"
+        ],
+        "themeColorHex": [
+            "Teeman väri"
+        ],
+        "boardColorHex": [
+            "Laudan väri"
+        ],
+        "boardColorHex2": [
+            "Laudan väri 2"
+        ],
+        "chessFont": [
+            "Shakkiteema"
+        ],
+        "backgroundTextureClass": [
+            "Taustan tekstuuri"
+        ],
+        "enableAdvancedElo": [
+            "Ota käyttöön",
+            "Ota käyttöön edistyneet Elo-asetukset"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Moottori pyrkii pelaamaan tällä tasolla"
+        ],
+        "advancedEloDepth": [
+            "Hakusyvyys (1 - 500)",
+            "Kuinka syvälle moottori hakee siirtoja"
+        ],
+        "advancedEloSkill": [
+            "Taitotaso (0 - 40)",
+            "Asettaa moottorin taitotason"
+        ],
+        "advancedEloThreads": [
+            "Säikeet (1 - 32)",
+            "Monisäikeisen moottorin käyttämien säikeiden määrä"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Hashtaulun muistirajoitus moottorille"
+        ],
+        "advancedEloMaxError": [
+            "Maksimivirhe (0 - 1000)",
+            "(Ei näytä, että moottorit tukisi tätä)"
+        ],
+        "advancedEloProbability": [
+            "Todennäköisyys (0 - 1000)",
+            "(Ei näytä, että moottorit tukisi tätä)"
+        ],
+        "renderOnExternalSite": [
+            "Piirrä ulkoiselle sivustolle",
+            "Piirrä shakkipelin sivuston laudalle (esim. chess.comin laudalle)"
+        ],
+        "renderSquarePlayer": [
+            "Oman nappulan kontrolli",
+            "Korostaa vihreällä ruudut, joita omat nappulat kontrolloivat"
+        ],
+        "renderSquareEnemy": [
+            "Vastustajan nappulan kontrolli",
+            "Korostaa punaisella ruudut, joita vastustajan nappulat kontrolloivat"
+        ],
+        "renderSquareContested": [
+            "Kiistellyt ruudut",
+            "Korostaa oranssilla ruudut, joita molemmat pelaajat kontrolloivat"
+        ],
+        "renderSquareSafe": [
+            "Valvomattomat ruudut",
+            "Korostaa turkoosilla ruudut, joita kummankaan puolen nappulat eivät hallitse"
+        ],
+        "renderPiecePlayerCapture": [
+            "Uhatut omat nappulat",
+            "Näyttää 💧 nappuloissa, jotka ovat vaarassa tulla syödyiksi"
+        ],
+        "renderPieceEnemyCapture": [
+            "Vastustajan nappulan kaappausuhka",
+            "Näyttää 🩸 nappuloilla, joihin kannattaa hyökätä"
+        ],
+        "renderPieceLongRange": [
+            "Diagonaalinäkö",
+            "Näytä kauas ulottuvat diagonaalit"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Linjojen ja rivien näkö",
+            "Näytä kauas ulottuvat linjat ja rivit"
+        ],
+        "renderKnightVision": [
+            "Ratsun näkö",
+            "Näytä ruudut, jotka ratsut näkevät"
+        ],
+        "renderVisionSide": [
+            "Näkyvyyden puoli",
+            "Kenen nappulat näytetään"
+        ],
+        "enableEveryPieceEvals": [
+            "Näytä jokaisen nappulan osuus",
+            "Näe, kuinka paljon jokainen nappula vaikuttaa asemaan"
+        ],
+        "feedbackEngineDepth": [
+            "Hakusyvyys",
+            "Kuinka syvälle palautteen antava moottori hakee siirtoja"
+        ],
+        "enableEnemyFeedback": [
+            "Arvioi vastustajan siirrot",
+            "Anna palautetta myös vastustajan siirroista"
+        ],
+        "enableMoveRatings": [
+            "Siirtojen arvioinnit",
+            "Näytä moottorin arvio siirtojen laadusta"
+        ],
+        "feedbackOnExternalSite": [
+            "Palautetta ulkoisella sivustolla",
+            "Näytä siirtojen palautetta shakkisivuston laudalla (esim. chess.comin laudalla)"
+        ],
+        "webhookEnabled": [
+            "Käytössä",
+            "Salli tämän profiilin lähettää webhook-viestejä"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Pidä tämä URL salassa"
+        ],
+        "webhookMessageTemplate": [
+            "Viestipohja",
+            "Käytä {variables} lisätäksesi tietoja"
+        ],
+        "webhookIncludeBoard": [
+            "Sisällytä laudan kuva",
+            "Liitä nykyisen shakki-laudan kuva"
+        ],
+        "webhookIncludeRawUci": [
+            "Moottorin UCI sellaisenaan",
+            "Lähetä moottorin UCI-rivit sellaisenaan"
+        ],
+        "pip": [
+            "Kelluva paneeli",
+            "Tärkeä! Estää A.C.A.S:n jäätymisen!"
+        ],
+        "pipBoard": [
+            "Näytä lauta",
+            "Näytä koko lauta pelkän tekstin sijaan"
+        ],
+        "pipQuality": [
+            "Kelluvan paneelin laatu",
+            "Pienempi tarkkuus voi olla nopeampi. Oletus: 50 %."
+        ],
+        "movesOnDemand": [
+            "Siirrot pyynnöllä",
+            "Laskee siirtoja nappuloille, joiden kanssa vuorovaikutat"
+        ],
+        "onlySuggestPieces": [
+            "Ehdota vain nappuloita",
+            "Näytä, mitä nappuloita kannattaa siirtää, mutta älä ehdota tarkkoja siirtoja"
+        ],
+        "isUserscriptGhost": [
+            "Suojamoodi",
+            "Pidä A.C.A.S:n piirrokset poissa shakkisivulta"
+        ],
+        "ghostScreenOverlay": [
+            "Piirrä näytölle",
+            "Piirrä shakkisivun ulkopuolelle paikallisella palvelimella"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Siirtymä (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Siirtymä (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Käytössä",
+            "Ota ulkoinen shakkimoottori käyttöön"
+        ],
+        "instanceRestartTriggerCode": [
+            "Käynnistyspainike",
+            "Käynnistää kaikki instanssit uudelleen, hyödyllinen jos ne kaatuvat"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Piilotuspainike",
+            "Näytä/piilota avustajatoiminnot (esim. liikkumisnuolet)"
+        ],
+        "engineEnemyElo": [
+            "Vastustajan ELO",
+            "Tekee moottorin pelaamisen realistisemmaksi"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Automaattinen piilotus (ms)",
+            "Piilota avustajatoiminnot automaattisesti tämän ajan jälkeen"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -307,6 +670,26 @@
             "screenPermission": "Salli laskentapalvelimelle näytön tallennus macOS:n asetuksista.",
             "noDisplays": "Näyttökuvia ei ole saatavilla. Tarkista näytön tallennuksen käyttöoikeudet."
         },
+        "localPlay": {
+            "button": "Pelaa",
+            "name": "Pelaa A.C.A.S:ia vastaan",
+            "title": "Pelaa paikallinen shakkipeli omaa A.C.A.S-asetustasi vastaan",
+            "undo": "Kumoa",
+            "undoTitle": "Peruuta viimeisin siirto",
+            "flip": "Käännä",
+            "flipTitle": "Vaihda puolta",
+            "newGame": "Uusi",
+            "newGameTitle": "Aloita uusi peli",
+            "close": "Sulje",
+            "closeTitle": "Sulje peli",
+            "startFailed": "Paikallista peliä ei voitu aloittaa.",
+            "checkmateWin": "Matti! Voitit.",
+            "checkmateLoss": "Matti! A.C.A.S voitti.",
+            "stalemate": "Tasapeli (Patti)",
+            "repetition": "Tasapeli (Toisto)",
+            "insufficientMaterial": "Tasapeli (Riittämätön materiaali)",
+            "draw": "Tasapeli"
+        },
         "serverUpdate": {
             "title": "Palvelin kaipaa päivitystä",
             "message": "Päivitä paikallinen A.C.A.S-palvelimesi versioon {version} tai uudempaan ja käynnistä se sitten uudelleen. Vanhemmat versiot eivät välttämättä toimi tämän sovelluksen kanssa oikein.",
@@ -323,7 +706,16 @@
             "dismiss": "Selvä",
             "saveError": "Vinkkiä ei voitu tallentaa. Se saattaa näkyä uudelleen seuraavalla kerralla."
         },
-        "ghostScreen": {"invalidOffset": "Anna kokonaiset pikselisiirtymät väliltä -1000–1000.", "tagline":"Hienosäädä haamukokemustasi","inactive":"Ota suojamoodi ja paikallinen palvelin käyttöön.","connecting":"Yhdistetään paikalliseen palvelimeen...","available":"Näyttöpeite käytettävissä.","unavailable":"Näyttöpeite ei ole käytettävissä.","update":"Päivitä paikallinen palvelin ja yhdistä uudelleen.","paused":"Näyttöpeite pysäytetty. Liikaa piirroksia tai palvelin on varattu."},
+        "ghostScreen": {
+            "invalidOffset": "Anna kokonaiset pikselisiirtymät väliltä -1000–1000.",
+            "tagline": "Hienosäädä haamukokemustasi",
+            "inactive": "Ota suojamoodi ja paikallinen palvelin käyttöön.",
+            "connecting": "Yhdistetään paikalliseen palvelimeen...",
+            "available": "Näyttöpeite käytettävissä.",
+            "unavailable": "Näyttöpeite ei ole käytettävissä.",
+            "update": "Päivitä paikallinen palvelin ja yhdistä uudelleen.",
+            "paused": "Näyttöpeite pysäytetty. Liikaa piirroksia tai palvelin on varattu."
+        },
         "pena": {
             "localReply": "Vastaus löytyi paikallisesta muistista tai sanastosta, eikä kielimallia tarvittu.",
             "loadingLc0Evidence": "Ladataan paikallista LC0-verkkoa opetuksen tueksi…",
@@ -393,13 +785,13 @@
             "chessLora": "Shakki-LoRA",
             "loraMode": "LoRA",
             "loraPena": "Penan LoRA",
-            "loraOff": "Pois, pelkkä Inkling",
+            "loraOff": "Pois, pelkkä Qwen",
             "loraCustom": "Oma LoRA",
-            "loraUnpublished": "Ei vielä julkaistu, käytössä on pelkkä Inkling",
+            "loraUnpublished": "Ei vielä julkaistu, käytössä on pelkkä Qwen",
             "loraScale": "LoRAn voimakkuus",
             "loraScaleHint": "Yksi on normaali ja nolla kytkee pois",
             "ownLora": "Oma LoRA",
-            "ownLoraHint": "Inkling 2 Minin GGUF-LoRA-sovitin",
+            "ownLoraHint": "Qwen3:n GGUF-LoRA-sovitin",
             "uploadLora": "Lataa LoRA",
             "uploadLoraLabel": "Lataa oma LoRA-sovitin",
             "removeLora": "Poista tallennettu LoRA",
@@ -420,8 +812,8 @@
             "connectingLocalServer": "Yhdistetään paikalliseen palvelimeen...",
             "downloadPena": "Lataa Pena",
             "effortNone": "Ei mitään",
-            "coach": "Shakkivalmentaja, joka selittää aseman",
-            "settingsSubtitle": "Henkilökohtainen opettaja ja neuraalinen neuvonantaja",
+            "coach": "Shakkivalmentajasi",
+            "settingsSubtitle": "Melko erehtyväinen neuraalinen neuvonantaja",
             "closeSettings": "Sulje Penan asetukset",
             "model": "Malli",
             "savedModel": "Tallennettu malli",
@@ -448,8 +840,6 @@
             "brief": "Lyhyt",
             "fullAdvice": "Täydellinen neuvo",
             "explanationHint": "Mukautuva antaa enemmän yksityiskohtia, lyhyt pysyy tiiviinä",
-            "hideMoves": "Älä paljasta siirtoja",
-            "hideMovesHint": "Pena kertoo ideoita ja paljastaa siirron vain kysyttäessä",
             "onlyAsked": "Puhu vain kysyttäessä",
             "onlyAskedHint": "Pena pysyy hiljaa, kunnes kirjoitat tai puhut sille",
             "chattiness": "Automaattiset kommentit",
@@ -597,7 +987,71 @@
             "chessCoaching": "Shakkivalmennus",
             "chessCoachingHint": "Laudan faktat, moottorit ja vastausten tarkistus. Pois päältä puhut pelkän mallin kanssa",
             "chattingRaw": "Juttelet pelkän mallin kanssa…",
-            "coachingUnchecked": "Shakkivalmennus on pois päältä, joten mitään ei tarkisteta."
+            "coachingUnchecked": "Shakkivalmennus on pois päältä, joten mitään ei tarkisteta.",
+            "minimalMode": "Minimaalinen versio käytössä",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena-tila",
+            "penaModeAuto": "Automaattinen (Qwen3 4B / Minimaalinen varatila)",
+            "penaModeDesktop": "Täysi valmentaja (Paikallinen palvelin, Qwen3 4B)",
+            "penaModeLite": "Selaimen WebGPU (Qwen3 4B)",
+            "penaModeInstant": "Minimaalinen (Välitön, ei latausta)",
+            "penaModeHint": "Automaattinen yhdistää paikalliseen palvelimeen tai käyttää Minimaalista tilaa",
+            "penaModeHintMobile": "Käyttää automaattisesti selaimen WebGPU-tilaa tai Minimaalista tilaa",
+            "conceptDemoBadge": "Konseptiesimerkki (Käynnissä oleva peli säilyy ennallaan)",
+            "conceptDemoExit": "Takaisin peliin",
+            "conceptDemoSlide": "Dia {current}/{total}",
+            "conceptDemoStep": "{title}, dia {current}/{total}",
+            "conceptDemoPrev": "Edellinen dia",
+            "conceptDemoNext": "Seuraava dia",
+            "conceptDemoSlidesLabel": "{title} -diat",
+            "quickPromptsLabel": "Nopeat valmentajakysymykset",
+            "quickGroupMoves": "Siirrot ja taktiikka",
+            "quickGroupStrategy": "Strategia ja asema",
+            "quickGroupGame": "Arviointi ja katsaus",
+            "quickBestMove": "Paras siirto",
+            "quickHint": "Vihje",
+            "quickWhy": "Miksi?",
+            "quickThreats": "Uhat",
+            "quickMyLastMove": "Viime siirtoni",
+            "quickTheirLastMove": "Vastustajan viime siirto",
+            "quickMainPlan": "Pääsuunnitelma",
+            "quickTargets": "Kohteet",
+            "quickWorstPiece": "Heikoin nappula",
+            "quickPawnBreak": "Sotilasmurto",
+            "quickTrades": "Vaihdot",
+            "quickKingSafety": "Kuninkaan turvallisuus",
+            "quickWhoBetter": "Kumpi on edellä?",
+            "quickEndgame": "Loppupelisuunnitelma",
+            "quickExplainSimply": "Selitä yksinkertaisesti",
+            "quickGameRecap": "Pelin yhteenveto",
+            "quickMore": "Lisää",
+            "quickDeeperClue": "Tarkempi vihje",
+            "quickShowMove": "Näytä siirto",
+            "quickShowLine": "Näytä jatko",
+            "quickSecondOption": "2. vaihtoehto",
+            "quickWhatIf": "Entä jos...",
+            "quickConceptDemos": "Konseptitunnit",
+            "whatIfTitle": "Testaa mikä tahansa laillinen siirto",
+            "whatIfClose": "Sulje",
+            "whatIfEmpty": "Ei laillisia siirtoja tälle nappulasuodattimelle.",
+            "filterAll": "Kaikki",
+            "filterPawn": "Sotilas",
+            "conceptPickerTitle": "Interaktiiviset konseptilaudat",
+            "voiceCommandsLabel": "Jatkuvasti kuuntelevat äänikomennot",
+            "voiceCommandsTitle": "Äänikomennot (sano painikkeiden nimiä)",
+            "voiceCommandsUnsupported": "Tämä selain ei tue äänikomentoja.",
+            "voiceLoadingLocal": "Ladataan paikallista äänimallia...",
+            "voiceLoadingLocalProgress": "Ladataan paikallista äänimallia... {percent}%",
+            "voiceMicBlocked": "Mikrofonin käyttöoikeus estettiin.",
+            "voiceMicMissing": "Mikrofonia ei löytynyt äänikomennoille.",
+            "voiceNetworkError": "Selaimen puhepalveluun ei saatu yhteyttä (tarkista yhteys).",
+            "voiceLocalError": "Paikallista äänimallia ei voitu käynnistää.",
+            "filterMovesLabel": "Suodata siirrot nappulan mukaan"
         },
         "weightsRuntime": "Suoritustapa",
         "weightsTrain": "Opeta DoppelMaialla",
@@ -630,8 +1084,40 @@
         "suggestionMixPercentage": "Valitse luku väliltä 0–100",
         "variantSpeech": {
             "shoot": "ammu sitten nuoli ruutuun {square}",
-            "names": { "pawn": "Sotilas", "lance": "Peitsi", "silver": "Hopeakenraali", "gold": "Kultakenraali", "cannon": "Tykki", "horse": "Hevonen", "elephant": "Norsu", "advisor": "Neuvonantaja", "general": "Kenraali", "chariot": "Sotavaunu", "soldier": "Sotilas", "dragonHorse": "Lohikäärmehevonen", "dragonKing": "Lohikäärmekuningas", "archbishop": "Arkkipiispa", "chancellor": "Kansleri", "amazon": "Amatsoni", "hawk": "Haukka", "ferz": "Ferssi", "wazir": "Visiiri", "centaur": "Kentauri", "commoner": "Tavallinen kuningas", "banner": "Lippu", "drunkElephant": "Juopunut norsu", "crownPrince": "Kruununprinssi", "dragon": "Lohikäärme", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
-            "drop": "Pudota {piece} ruutuun {square}", "promoted": "Korotettu {piece}", "promotionOnly": "korotus", "unknownPiece": "Nappula {symbol}"
+            "names": {
+                "pawn": "Sotilas",
+                "lance": "Peitsi",
+                "silver": "Hopeakenraali",
+                "gold": "Kultakenraali",
+                "cannon": "Tykki",
+                "horse": "Hevonen",
+                "elephant": "Norsu",
+                "advisor": "Neuvonantaja",
+                "general": "Kenraali",
+                "chariot": "Sotavaunu",
+                "soldier": "Sotilas",
+                "dragonHorse": "Lohikäärmehevonen",
+                "dragonKing": "Lohikäärmekuningas",
+                "archbishop": "Arkkipiispa",
+                "chancellor": "Kansleri",
+                "amazon": "Amatsoni",
+                "hawk": "Haukka",
+                "ferz": "Ferssi",
+                "wazir": "Visiiri",
+                "centaur": "Kentauri",
+                "commoner": "Tavallinen kuningas",
+                "banner": "Lippu",
+                "drunkElephant": "Juopunut norsu",
+                "crownPrince": "Kruununprinssi",
+                "dragon": "Lohikäärme",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Ai wok"
+            },
+            "drop": "Pudota {piece} ruutuun {square}",
+            "promoted": "Korotettu {piece}",
+            "promotionOnly": "korotus",
+            "unknownPiece": "Nappula {symbol}"
         },
         "personality": {
             "legacyNotice": "Vanhat asetukset on muunnettu likimääräisesti. Vanhoja kaavoja eikä kellon, värin ja avauksen ohitusasetuksia palauteta.",
@@ -647,51 +1133,181 @@
             "colors": "Värit",
             "colorsHint": "Teema ja lauta",
             "closeColors": "Sulje väriasetukset",
-            "customImage": "Oma taustakuva", "blur": "Kuvan sumennus", "dim": "Kuvan tummennus",
+            "customImage": "Oma taustakuva",
+            "blur": "Kuvan sumennus",
+            "dim": "Kuvan tummennus",
             "imageHint": "PNG, JPEG, WebP, GIF tai AVIF, enintään 10 Mt. Tallennetaan vain tähän selaimeen, ei vietyihin asetuksiin.",
-            "noImage": "Kuvaa ei ole valittu", "chooseImage": "Valitse taustakuva", "removeImage": "Poista kuva",
-            "noBook": "Kirjaa ei ole ladattu", "chooseBook": "Valitse avauskirja", "removeBook": "Poista avauskirja",
-            "loadingImage": "Ladataan tallennettua kuvaa…", "imageUnavailable": "Tallennettu kuva ei ole käytettävissä. Valitse kuva uudelleen.",
-            "invalidImage": "Tätä kuvaa ei voitu lukea.", "imageType": "Valitse PNG-, JPEG-, WebP-, GIF- tai AVIF-kuva.", "imageSize": "Kuvan koko saa olla enintään 10 Mt.",
-            "imageSaveFailed": "Taustakuvaa ei voitu tallentaa. Tallennustila ei ehkä ole käytettävissä tai se on täynnä.", "imageRemoveFailed": "Tallennettua taustakuvaa ei voitu poistaa.",
-            "bookRemoveFailed": "Avauskirjaa ei voitu poistaa.", "blurValue": "{value} pikseliä", "dimValue": "{value} prosenttia",
+            "noImage": "Kuvaa ei ole valittu",
+            "chooseImage": "Valitse taustakuva",
+            "removeImage": "Poista kuva",
+            "noBook": "Kirjaa ei ole ladattu",
+            "chooseBook": "Valitse avauskirja",
+            "removeBook": "Poista avauskirja",
+            "loadingImage": "Ladataan tallennettua kuvaa…",
+            "imageUnavailable": "Tallennettu kuva ei ole käytettävissä. Valitse kuva uudelleen.",
+            "invalidImage": "Tätä kuvaa ei voitu lukea.",
+            "imageType": "Valitse PNG-, JPEG-, WebP-, GIF- tai AVIF-kuva.",
+            "imageSize": "Kuvan koko saa olla enintään 10 Mt.",
+            "imageSaveFailed": "Taustakuvaa ei voitu tallentaa. Tallennustila ei ehkä ole käytettävissä tai se on täynnä.",
+            "imageRemoveFailed": "Tallennettua taustakuvaa ei voitu poistaa.",
+            "bookRemoveFailed": "Avauskirjaa ei voitu poistaa.",
+            "blurValue": "{value} pikseliä",
+            "dimValue": "{value} prosenttia",
             "textures": {
-                "eclipse": "Auringonpimennys", "pulsar": "Pulsari", "supernova": "Supernova",
+                "eclipse": "Auringonpimennys",
+                "pulsar": "Pulsari",
+                "supernova": "Supernova",
                 "black-hole": "Musta aukko",
-                "none": "Ei mitään", "chess": "Shakkiruutu", "paper": "Paperi", "tartan": "Tartaani", "boxes": "Ruudukko", "dotted": "Pisteet", "striped": "Raidat", "circles": "Ympyrät",
-                "isometric": "Isometrinen", "abstract": "Abstrakti", "watercolor": "Vesiväri", "pastel-watercolor": "Pastellivesiväri", "frosted-glass": "Huurrelasi", "liquid-glass": "Nestemäinen lasi", "theme-glass": "Teemanvärinen lasi",
-                "rainbow": "Sateenkaari", "linen": "Pellava", "woven": "Kudos", "chevron": "Siksak", "diamonds": "Vinoneliöt", "blueprint": "Piirustus", "waves": "Aallot", "aurora": "Revontulet", "topographic": "Korkeuskäyrät", "starfield": "Tähtitaivas",
-                "nebula": "Tähtisumu", "deep-space": "Syvä avaruus", "hologram": "Hologrammi", "orbital": "Kiertoradat", "synthwave": "Synthwave", "cyberpunk": "Kyberpunk", "custom-image": "Oma kuva"
+                "none": "Ei mitään",
+                "chess": "Shakkiruutu",
+                "paper": "Paperi",
+                "tartan": "Tartaani",
+                "boxes": "Ruudukko",
+                "dotted": "Pisteet",
+                "striped": "Raidat",
+                "circles": "Ympyrät",
+                "isometric": "Isometrinen",
+                "abstract": "Abstrakti",
+                "watercolor": "Vesiväri",
+                "pastel-watercolor": "Pastellivesiväri",
+                "frosted-glass": "Huurrelasi",
+                "liquid-glass": "Nestemäinen lasi",
+                "theme-glass": "Teemanvärinen lasi",
+                "rainbow": "Sateenkaari",
+                "linen": "Pellava",
+                "woven": "Kudos",
+                "chevron": "Siksak",
+                "diamonds": "Vinoneliöt",
+                "blueprint": "Piirustus",
+                "waves": "Aallot",
+                "aurora": "Revontulet",
+                "topographic": "Korkeuskäyrät",
+                "starfield": "Tähtitaivas",
+                "nebula": "Tähtisumu",
+                "deep-space": "Syvä avaruus",
+                "hologram": "Hologrammi",
+                "orbital": "Kiertoradat",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Kyberpunk",
+                "custom-image": "Oma kuva"
             }
         },
         "settingsNavbarGlobalSubtitle": "Asetukset vaikuttavat kaikkiin instansseihin",
         "settingsNavbarInstanceSubtitle": "Asetukset vaikuttavat vain instanssiin \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3:n arviot ovat suuntaa antavia. Käytä Stockfishia luotettavaan analyysiin.",
-            "winningMessages": ["Tää oli liian helppo", "Bro, hävii joskus", "Oon oikeesti ihan sanaton.", "Ooks sä Magnus?", "Bro, ota iisisti.", "Mun ansiota… siis sun.", "Juo vähän vettä", "JESSSSS!!!!!"],
-            "losingMessages": ["Ollaanks me pulassa?", "Öö...", "Sä pystyt parempaan.", "Seuraava peli, noni.", "Mitäähhhhh??", "Sähän pelasit hyvin", "Ei se mitään", "Magnuskin tekee mokia"],
+            "winningMessages": [
+                "Tää oli liian helppo",
+                "Bro, hävii joskus",
+                "Oon oikeesti ihan sanaton.",
+                "Ooks sä Magnus?",
+                "Bro, ota iisisti.",
+                "Mun ansiota… siis sun.",
+                "Juo vähän vettä",
+                "JESSSSS!!!!!"
+            ],
+            "losingMessages": [
+                "Ollaanks me pulassa?",
+                "Öö...",
+                "Sä pystyt parempaan.",
+                "Seuraava peli, noni.",
+                "Mitäähhhhh??",
+                "Sähän pelasit hyvin",
+                "Ei se mitään",
+                "Magnuskin tekee mokia"
+            ],
             "drawMessage": "Tasapeli, hyvä peli",
-            "bookSummary": "oli kirjasiirto", "bookSpeech": "Kirjasiirto",
-            "summaryLabels": ["oli neutraali", "oli epätarkkuus", "oli virhe", "oli vakava virhe", "oli katastrofaalinen", "oli hyvä", "oli erinomainen", "oli paras", "oli heikko"],
-            "speechLabels": ["Neutraali", "Epätarkkuus", "Virhe", "Vakava virhe", "Katastrofaalinen", "Hyvä", "Erinomainen", "Paras", "Heikko"], "forcedSpeech": "Pakotettu",
-            "forcedSummary": "oli pakotettu", "beatsEngine": "oli moottoria parempi", "learningWaiting": "Tee siirto nähdäksesi palautteen",
-            "learningUnavailable": "{move}: odotetaan arvioita", "recorded": "Tallennettujen arvioiden hakusyvyydet voivat vaihdella.",
-            "eloEstimate": "Arvioitu Elo", "accuracy": "Tarkkuus",
-            "yours": "Omasi", "opponent": "Vastustaja", "played": "Pelattu",
-            "labels": ["Neutraali", "Epätarkkuus", "Virhe", "Vakava virhe", "Katastrofaalinen", "Hyvä siirto", "Erinomainen", "Paras siirto", "Heikko siirto"],
-            "forced": "Pakotettu siirto", "provisional": "alustava", "eval": "Arvio", "best": "Paras", "loss": "Arvion menetys",
-            "depth": "Syvyys", "engine": "Moottori", "bestLine": "Paras jatko", "playedLine": "Pelattu jatko", "critical": "Kriittinen siirto.",
-            "waiting": "Odotetaan tallennettua siirtoa.", "mismatch": "Siirtohistoria ei täsmää tai varianttia ei tueta.",
-            "analyzing": "Analysoidaan {move}…", "unavailable": "Arvio ei ole saatavilla."
+            "bookSummary": "oli kirjasiirto",
+            "bookSpeech": "Kirjasiirto",
+            "summaryLabels": [
+                "oli neutraali",
+                "oli epätarkkuus",
+                "oli virhe",
+                "oli vakava virhe",
+                "oli katastrofaalinen",
+                "oli hyvä",
+                "oli erinomainen",
+                "oli paras",
+                "oli heikko"
+            ],
+            "speechLabels": [
+                "Neutraali",
+                "Epätarkkuus",
+                "Virhe",
+                "Vakava virhe",
+                "Katastrofaalinen",
+                "Hyvä",
+                "Erinomainen",
+                "Paras",
+                "Heikko"
+            ],
+            "forcedSpeech": "Pakotettu",
+            "forcedSummary": "oli pakotettu",
+            "beatsEngine": "oli moottoria parempi",
+            "learningWaiting": "Tee siirto nähdäksesi palautteen",
+            "learningUnavailable": "{move}: odotetaan arvioita",
+            "recorded": "Tallennettujen arvioiden hakusyvyydet voivat vaihdella.",
+            "eloEstimate": "Arvioitu Elo",
+            "accuracy": "Tarkkuus",
+            "yours": "Omasi",
+            "opponent": "Vastustaja",
+            "played": "Pelattu",
+            "labels": [
+                "Neutraali",
+                "Epätarkkuus",
+                "Virhe",
+                "Vakava virhe",
+                "Katastrofaalinen",
+                "Hyvä siirto",
+                "Erinomainen",
+                "Paras siirto",
+                "Heikko siirto"
+            ],
+            "forced": "Pakotettu siirto",
+            "provisional": "alustava",
+            "eval": "Arvio",
+            "best": "Paras",
+            "loss": "Arvion menetys",
+            "depth": "Syvyys",
+            "engine": "Moottori",
+            "bestLine": "Paras jatko",
+            "playedLine": "Pelattu jatko",
+            "critical": "Kriittinen siirto.",
+            "waiting": "Odotetaan tallennettua siirtoa.",
+            "mismatch": "Siirtohistoria ei täsmää tai varianttia ei tueta.",
+            "analyzing": "Analysoidaan {move}…",
+            "unavailable": "Arvio ei ole saatavilla."
         },
         "moveSpeech": {
-            "hintPiece": "Siirrä ruudussa {square} olevaa nappulaa", "hintDestination": "Siirrä ruutuun {square}", "hintsFiltered": "Ehdotukset suodatettu",
+            "hintPiece": "Siirrä ruudussa {square} olevaa nappulaa",
+            "hintDestination": "Siirrä ruutuun {square}",
+            "hintsFiltered": "Ehdotukset suodatettu",
             "opponent": "Vastustaja: {move}",
-            "advantage": ["Olet vahvasti tappiolla", "Olet häviämässä", "Olet hieman tappiolla", "Asema on tasan", "Olet hieman voitolla", "Olet voittamassa", "Olet vahvasti voitolla"],
-            "lang": "fi-FI", "pieces": { "K": "Kuningas", "Q": "Daami", "R": "Torni", "B": "Lähetti", "N": "Ratsu" },
-            "move": "{piece} ruutuun {square}", "capture": "{piece} lyö ruutuun {square}", "origin": "{piece} ruudusta {square}",
-            "promotion": "korotus: {piece}", "castleKingside": "Lyhyt linnoitus", "castleQueenside": "Pitkä linnoitus",
-            "check": "shakki", "checkmate": "shakkimatti"
+            "advantage": [
+                "Olet vahvasti tappiolla",
+                "Olet häviämässä",
+                "Olet hieman tappiolla",
+                "Asema on tasan",
+                "Olet hieman voitolla",
+                "Olet voittamassa",
+                "Olet vahvasti voitolla"
+            ],
+            "lang": "fi-FI",
+            "pieces": {
+                "K": "Kuningas",
+                "Q": "Daami",
+                "R": "Torni",
+                "B": "Lähetti",
+                "N": "Ratsu"
+            },
+            "move": "{piece} ruutuun {square}",
+            "capture": "{piece} lyö ruutuun {square}",
+            "origin": "{piece} ruudusta {square}",
+            "promotion": "korotus: {piece}",
+            "castleKingside": "Lyhyt linnoitus",
+            "castleQueenside": "Pitkä linnoitus",
+            "check": "shakki",
+            "checkmate": "shakkimatti"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Vastustajan siirtoaika (ms)",
@@ -707,32 +1323,64 @@
             "addValuePointHint": "Lisää piste valittuun viivaan",
             "textStepHint": "Teksti vaihtuu kussakin pisteessä. Valitse tallennettu vaihtoehto tai kirjoita mukautettu teksti ja valitse Käytä tekstiä; tekstejä ei interpoloida.",
             "invalidEngineText": "Tämä moottorin asetus ei saa sisältää kulmasulkeita tai ohjausmerkkejä eikä olla varattu sana \"value\".",
-            "title": "Dynaamiset asetukset", "subtitle": "Asetukset muuttuvat pelin mukana",
-            "addLine": "＋ Viiva", "removeLine": "Poista viiva", "addPoint": "＋ Piste", "deletePoint": "Poista piste",
-            "curve": "Käyrä", "selectLine": "Valitse viiva", "step": "Porras", "linear": "Lineaarinen", "smooth": "Sileä",
-            "pieceCount": "Nappuloiden määrä", "moveNumber": "Siirron numero", "evaluation": "Arvio (oma etu, cp)",
-            "close": "Sulje kuvaajaeditori", "variable": "Kuvaajan muuttuja", "chooseSetting": "Tarkasteltava asetus",
-            "zoomIn": "Lähennä", "zoomOut": "Loitonna", "fit": "Sovita kuvaaja", "coordinates": "Valitun pisteen koordinaatit",
-            "pointX": "Pisteen X-arvo", "pointY": "Pisteen Y-arvo",
+            "title": "Dynaamiset asetukset",
+            "subtitle": "Asetukset muuttuvat pelin mukana",
+            "addLine": "＋ Viiva",
+            "removeLine": "Poista viiva",
+            "addPoint": "＋ Piste",
+            "deletePoint": "Poista piste",
+            "curve": "Käyrä",
+            "selectLine": "Valitse viiva",
+            "step": "Porras",
+            "linear": "Lineaarinen",
+            "smooth": "Sileä",
+            "pieceCount": "Nappuloiden määrä",
+            "moveNumber": "Siirron numero",
+            "evaluation": "Arvio (oma etu, cp)",
+            "close": "Sulje kuvaajaeditori",
+            "variable": "Kuvaajan muuttuja",
+            "chooseSetting": "Tarkasteltava asetus",
+            "zoomIn": "Lähennä",
+            "zoomOut": "Loitonna",
+            "fit": "Sovita kuvaaja",
+            "coordinates": "Valitun pisteen koordinaatit",
+            "pointX": "Pisteen X-arvo",
+            "pointY": "Pisteen Y-arvo",
             "evaluationHint": "Oma etu: negatiivinen tarkoittaa tappiota, nolla tasatilannetta ja positiivinen voittoa. Käyttää viimeisintä valmista pääarviota.",
             "fitHint": "Sovita molemmat akselit ja jätä tilaa viivan ympärille",
             "graphHint": "Siirrä pisteitä vetämällä. Panoroi vetämällä tyhjää aluetta, zoomaa nipistämällä tai vierittämällä. Nuolinäppäimet siirtävät pistettä, Shift kymmenen askelta. Delete poistaa sen.",
-            "exitFullscreen": "Poistu koko näytöstä", "fullscreen": "Koko näytön kuvaaja", "instance": "Instanssi", "equal": "Tasatilanne (0 cp)",
+            "exitFullscreen": "Poistu koko näytöstä",
+            "fullscreen": "Koko näytön kuvaaja",
+            "instance": "Instanssi",
+            "equal": "Tasatilanne (0 cp)",
             "visibility": "Näytä ja käytä käyrää tai piilota ja poista se käytöstä",
-            "enableLine": "Näytä ja ota käyttöön {setting}, profiili {profile}", "selectedLine": "Valittu: {setting}, {profile}",
-            "chooseLine": "Valitse {setting}, {profile}", "currentValue": "Asetuksen {setting} nykyinen arvo",
+            "enableLine": "Näytä ja ota käyttöön {setting}, profiili {profile}",
+            "selectedLine": "Valittu: {setting}, {profile}",
+            "chooseLine": "Valitse {setting}, {profile}",
+            "currentValue": "Asetuksen {setting} nykyinen arvo",
             "otherVariable": "Muuttujalle {variable} ei ole viivoja. Nykyiset käyrät käyttävät: ",
             "noLines": "Ei profiiliviivoja. Valitse asetus ja sitten ＋ Viiva.",
             "existingCurve": "Yksi käyrä per asetus ja profiili ehkäisee ristiriitoja. Nykyinen muuttuja: {variable}. Muokkaa tai poista käyrä vaihtaaksesi muuttujaa.",
-            "addForProfile": "Lisää {setting} profiilille {profile}", "enableFirst": "Ota viiva käyttöön selitteestä ennen pisteen lisäämistä",
-            "addPointHint": "Lisää kokonaislukupiste valitulle viivalle", "stepLocked": "Porras on lukittu tälle asetukselle.",
-            "editing": "Muokataan: {setting}, profiili {profile}.", "removeFromProfile": "Poista {setting} profiilista {profile}",
-            "point": "Piste {number}", "selectPoint": "Valitse piste muokataksesi koordinaatteja.", "profileLines": "Asetuksen {setting} profiiliviivat",
-            "saveError": "Kuvaajan tallennus epäonnistui. Tarkista userscript-yhteys.", "variableLink": "Avaa muuttujan {variable} nykyiset käyrät",
+            "addForProfile": "Lisää {setting} profiilille {profile}",
+            "enableFirst": "Ota viiva käyttöön selitteestä ennen pisteen lisäämistä",
+            "addPointHint": "Lisää kokonaislukupiste valitulle viivalle",
+            "stepLocked": "Porras on lukittu tälle asetukselle.",
+            "editing": "Muokataan: {setting}, profiili {profile}.",
+            "removeFromProfile": "Poista {setting} profiilista {profile}",
+            "point": "Piste {number}",
+            "selectPoint": "Valitse piste muokataksesi koordinaatteja.",
+            "profileLines": "Asetuksen {setting} profiiliviivat",
+            "saveError": "Kuvaajan tallennus epäonnistui. Tarkista userscript-yhteys.",
+            "variableLink": "Avaa muuttujan {variable} nykyiset käyrät",
             "removeConfirm": "Poistetaanko asetuksen {setting} viiva profiilista \"{profile}\"?\n\nKaikki pisteet poistetaan ja tallennettu oletusarvo palautetaan.",
-            "none": "Ei mitään", "savedDefault": "Tallennettu oletus", "unavailable": "{value} (ei saatavilla)",
-            "override": "Dynaaminen ohitus käytössä: {value} ({variable}: {position}).", "waiting": "Käyrä käytössä · odotetaan muuttujaa {variable}.",
-            "defaultActive": "Käyrä käytössä · käytetään tallennettua oletusta.", "disabled": "Dynaaminen käyrä pois käytöstä.", "noCurve": "Ei dynaamista käyrää käytössä.",
+            "none": "Ei mitään",
+            "savedDefault": "Tallennettu oletus",
+            "unavailable": "{value} (ei saatavilla)",
+            "override": "Dynaaminen ohitus käytössä: {value} ({variable}: {position}).",
+            "waiting": "Käyrä käytössä · odotetaan muuttujaa {variable}.",
+            "defaultActive": "Käyrä käytössä · käytetään tallennettua oletusta.",
+            "disabled": "Dynaaminen käyrä pois käytöstä.",
+            "noCurve": "Ei dynaamista käyrää käytössä.",
             "description": "Tallennettu arvo: {value}. Kenttä säilyttää muokattavan arvon, jota käytetään ilman käyrää. Muokkaa käyrää dynaamisista asetuksista.",
             "openSetting": "Avaa asetuksen {setting} dynaamiset asetukset"
         },
@@ -745,16 +1393,35 @@
             "copyFailed": "Kopiointi epäonnistui: {error}",
             "enableLogging": "Toimintaloki on POIS käytöstä - ota käyttöön napsauttamalla",
             "disableLogging": "Toimintaloki on käytössä - poista käytöstä napsauttamalla",
-            "profile": "Profiili", "engine": "Moottori", "site": "Sivusto", "externalEngine": "Ulkoinen moottori",
-            "search": "Hae", "searchPlaceholder": "Hae lokista…", "discordMessagePlaceholder": "Kirjoita Discord-viestisi tähän…",
-            "title": "Tapahtumaloki", "subtitle": "Moottoriviestit, dynaamiset muutokset, varoitukset ja virheet",
-            "show": "Näytä", "clear": "Tyhjennä loki", "filter": "Suodata tapahtumatyypin mukaan", "all": "Kaikki tapahtumat",
-            "close": "Sulje tapahtumaloki", "instance": "Instanssi", "empty": "Ei vielä lokimerkintöjä.",
+            "profile": "Profiili",
+            "engine": "Moottori",
+            "site": "Sivusto",
+            "externalEngine": "Ulkoinen moottori",
+            "search": "Hae",
+            "searchPlaceholder": "Hae lokista…",
+            "discordMessagePlaceholder": "Kirjoita Discord-viestisi tähän…",
+            "title": "Tapahtumaloki",
+            "subtitle": "Moottoriviestit, dynaamiset muutokset, varoitukset ja virheet",
+            "show": "Näytä",
+            "clear": "Tyhjennä loki",
+            "filter": "Suodata tapahtumatyypin mukaan",
+            "all": "Kaikki tapahtumat",
+            "close": "Sulje tapahtumaloki",
+            "instance": "Instanssi",
+            "empty": "Ei vielä lokimerkintöjä.",
             "status": "Näytetään {shown} · yhteensä {total}",
             "types": {
-                "engine-input": "Moottorin syöte", "engine-output": "Moottorin tuloste", "dynamic-change": "Dynaamiset muutokset",
-                "setting-change": "Asetusmuutokset", "engine": "Moottorin elinkaari", "instance": "Instanssin elinkaari",
-                "game": "Pelitapahtumat", "site": "Sivuston viestit", "warning": "Varoitukset", "error": "Virheet", "app": "Sovelluksen tapahtumat"
+                "engine-input": "Moottorin syöte",
+                "engine-output": "Moottorin tuloste",
+                "dynamic-change": "Dynaamiset muutokset",
+                "setting-change": "Asetusmuutokset",
+                "engine": "Moottorin elinkaari",
+                "instance": "Instanssin elinkaari",
+                "game": "Pelitapahtumat",
+                "site": "Sivuston viestit",
+                "warning": "Varoitukset",
+                "error": "Virheet",
+                "app": "Sovelluksen tapahtumat"
             }
         },
         "profileRemovalWarning": "Oletko varma, että haluat poistaa tämän profiilin?\n\nTätä toimintoa ei voi peruuttaa.",
@@ -811,5 +1478,7 @@
         "desInputSubtitle": "Dynaamisesti lisätty asetus",
         "engineTextFileHint": "Liitä sisältö, älä tiedostopolkua. Jätä tyhjäksi oletusarvoja varten. Muutokset käynnistävät moottorin uudelleen."
     },
-    "contributors": ["Haka"]
+    "contributors": [
+        "Haka"
+    ]
 }

@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Filtrera visade pjäser",
         "[data-translation-hint-own-pieces]": "Egna pjäser",
         "[data-translation-hint-enemy-pieces]": "Motståndarens pjäser",
-        "[data-translation-hint-full]": "Hela draget", "[data-translation-hint-piece]": "Endast pjäs", "[data-translation-hint-destination]": "Endast målruta",
+        "[data-translation-hint-full]": "Hela draget",
+        "[data-translation-hint-piece]": "Endast pjäs",
+        "[data-translation-hint-destination]": "Endast målruta",
         "[data-translation-warning-moves]": "Varningsdrag",
         "[data-translation-warning-moves-hint]": "Välj vilka dåliga drag som markeras",
         "[data-translation-hint-filter]": "Filtrera förslag efter pjäsen som flyttas",
@@ -64,7 +66,8 @@
         "#tos-title": "Välkommen, min vän!",
         ".tos-description": "Kul att du är här! Användarskriptet är installerat och A.C.A.S är redo att köra.\n\nKika runt och prova funktionerna i lugn och ro. Vill du ha hjälp med schacket eller bara spela en stund? Då kör vi!",
         "#tos-continue-button": "Starta A.C.A.S",
-        "#tos-agreement-label": "Jag godkänner [[terms|Användarvillkoren]] och [[privacy|Integritetspolicyn]].", ".tos-link": "Jag har läst och godkänner användarvillkoren.",
+        "#tos-agreement-label": "Jag godkänner [[terms|Användarvillkoren]] och [[privacy|Integritetspolicyn]].",
+        ".tos-link": "Jag har läst och godkänner användarvillkoren.",
         ".tos-footer-small": "Genom att använda A.C.A.S bekräftar du att du har läst, förstått och godkänner att följa användarvillkoren.",
         "#thanks-for-using-footer-text": "Tack för att du använder A.C.A.S, ett handgjort projekt från en solo-utvecklare.",
         ".no-updates-disclaimer-text": "Fråga inte efter uppdateringar för dessa",
@@ -125,6 +128,7 @@
         "*[data-translation-external-engine-2]": "Installera A.C.A.S-servern",
         "*[data-translation-external-engine-3]": "för att använda externa motorer",
         "*[data-translation-stat-ec]": "Motorberäkningar",
+        "*[data-translation-stat-up]": "Unika ställningar",
         "*[data-translation-stat-ci]": "Skapade instanser",
         "*[data-translation-stat-am]": "Aktiva minuter",
         ".stable-engine-tag": "Stabil",
@@ -157,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Välj vad den här profilen samlar"
     },
     "configTranslations": {
-        "showFutureMoves": ["Framtida drag","Drag som motorn förväntar sig"],
-        "futureMoveCount": ["Antal framtida drag"],
-        "futureMovesOnHover": ["Bara vid hovring","Visa när du hovrar över pjäsen"],
-        "concealAssistanceActive": ["Dölj hjälpen", "Dölj tips och pausa tal utan att stoppa analysen"],
-        "mediaKeepAlive": ["Bakgrundsljud", "Försöker hålla appen aktiv när den flytande panelen är stängd"],
-        "ghostScreenCapture": ["Läs skärmen med servern", "Låt den lokala servern hitta och läsa brädet utan skärmdelning i webbläsaren"],
-        "advancedSearchMode": ["Sökläge","Välj sökgräns"],
-        "advancedSearchMovetime": ["Motorns betänketid (ms)","Tid per drag"],
-        "pipSharedBoard": ["Dela bräde", "Dela ett bräde med andra profiler"],
-        "pipEval": ["Visa utvärdering", "Visa utvärderingsstapeln och poängen i alla lägen för den flytande panelen"],
-        "feedbackMoveCounts": ["Dragräknare i flytande panel", "Visa antalet dragbetyg utanför inlärningsläget"],
-        "learningPvAnimation": ["Animera bästa varianten", "Animera den bästa varianten i den flytande panelen"],
-        "learningPvAnimationStopOnEnemyMove": ["Stoppa efter motståndarens drag", "Stoppa animeringen när motståndaren gör ett drag"],
-        "learningMode": ["Inlärningsläge", "Granska ditt senaste drag med motorn i den här profilen"],
-        "feedbackInPip": ["Återkoppling i flytande panel", "Visa kortfattad återkoppling i den flytande panelen"],
-        "feedbackEloEstimate": ["Uppskattad Elo och noggrannhet", "Visa ungefärligt betyg och noggrannhet"],
-        "feedbackEmojis": ["Bedömningsemojier", "Visa bedömningsemojier bredvid dina drag"],
-        "renderSquareAsDots": ["Använd centrerade prickar", "Visa rutornas färger som små prickar i mitten i stället för att färga hela rutan"],
-        "hintDetail": ["Dragets detaljnivå", "Välj vad som avslöjas"],
-        "suggestEnemyPawn": ["Bonde"], "suggestEnemyKnight": ["Springare"], "suggestEnemyBishop": ["Löpare"], "suggestEnemyRook": ["Torn"], "suggestEnemyQueen": ["Dam"], "suggestEnemyKing": ["Kung"], "suggestEnemyOtherPieces": ["Andra pjäser"],
-        "suggestPawn": ["Bonde"], "suggestKnight": ["Springare"], "suggestBishop": ["Löpare"], "suggestRook": ["Torn"], "suggestQueen": ["Dam"], "suggestKing": ["Kung"], "suggestOtherPieces": ["Andra pjäser"],
-        "pipSan": ["SAN-dragnotation", "Använd SAN i den flytande panelen och talet"],
-        "ttsAnnounceEnemyMoves": ["Läs upp motståndarens drag", "Hör motståndarens senaste drag"],
-        "ttsAnnounceEvaluation": ["Läs upp förändringar i fördel", "Hör när du får eller förlorar fördelen"],
-        "ttsTranslateAudio": ["Översätt ljud", "Hör dragen på det valda språket"],
-        "engineEnabled": ["Aktiverad", "Är motorn aktiverad"],
-        "chessEngine": ["Schackmotor", "Läs mer här"],
-        "chessVariant": ["Schackvariant", "Läs mer här"],
-        "useChess960": ["Slumpmässigt Schack (Chess960)", "Få motorn att använda Chess960 schackvariant"],
-        "engineElo": ["Motor ELO", "Högre tal, starkare motor"],
-        "webhookEnabled": ["Aktiverat", "Tillåt detta profil att skicka webhook-meddelanden"],
-        "webhookUrl": ["Discord Webhook URL", "Håll denna URL privat"],
-        "webhookMessageTemplate": ["Meddelandemall", "Använd {variables} för att infoga schackdata"],
-        "webhookIncludeBoard": ["Inkludera brädfoto", "Bifoga en bild av nuvarande schackbräde"],
-        "webhookIncludeRawUci": ["Rå UCI för motor", "Skicka råa UCI-rader för motorn"],
-        "moveSuggestionAmount": ["Dragförslag", "Hur många pilar ska visas"],
-        "maxMovetime": ["Maximalt Dragtid (ms)", "1000 ms är 1 sekund"],
-        "arrowOpacity": ["Dragpilar Opacitet (1 - 100%)", "Ändra dragpilarnas opacitet"],
-        "autoMove": ["Automatiskt Drag", "För Chess.com. Använd endast mot bots"],
-        "autoMoveAfterUser": ["Efter Användare", "Starta Auto Move efter användardrag"],
-        "autoMoveLegit": ["Mänsklig spelstil", "Försök få automatiska drag att likna mänskligt spel"],
-        "autoMoveRandom": ["Slumpmässigt Läge", "Spela andra drag än det bästa"],
-        "displayMovesOnExternalSite": ["Visa Drag På Extern Sajt", "Visa pilförslag på schackbrädets externsida (t.ex. chess.com bräda)"],
-        "engineNodes": ["Sök-noder", "Fler noder innebär mer tänkande från motorn"],
-        "lc0Weight": ["Lc0 Vikt", "Läs mer här"],
-        "legitModeType": ["Spelstil", "Välj vilken typ av spelare de automatiska dragen ska efterlikna"],
-        "openingBookName": ["Öppningsbok", "Ladda en Polyglot-öppningsbok (.bin) eller (.epd)"],
-        "bookMoveOpacity": ["Öppningsbokens opacitet (1 - 100%)", "Ändra opaciteten för öppningsbokens pilar"],
-        "bookMoveColorHex": ["Öppningsboksfärg", "Färg på öppningsbokens pilar"],
-        "alwaysMyTurn": ["Alltid min tur", "Tvinga spelet att alltid vara din tur"],
-        "moveDisplayDelay": ["Dragfördröjning (ms)", "Visa dragpil efter denna tid"],
-        "onlyCalculateOwnTurn": ["Endast Eget Drag", "Endast få dragförslag på ditt eget drag"],
-        "onlyShowTopMoves": ["Endast Toppdrag", "Visa endast det bästa draget motorn har hittat"],
-        "moveAsFilledSquares": ["Använd Färgade Rutor", "Ändra dragpilar till färgade rutor"],
-        "opponentArrowColorHex": ["Motståndarens Dragpilfärg", "Motståndarens dragpilfärg"],
-        "primaryArrowColorHex": ["Primär Dragpilfärg", "Färg för bästa draget"],
-        "reverseSide": ["Omvänd Sida", "Beräknar motståndarens bästa drag"],
-        "mistakeArrowColorHex": ["Färg för misstag", "Färg för sämre drag"],
-        "blunderArrowColorHex": ["Färg för grova misstag", "Färg för mycket dåliga drag"],
-        "missArrowColorHex": ["Färg för missade chanser", "Färg för drag som missar matt"],
-        "onlyShowWarningMoves": ["Endast varningsdrag", "Dölj alla andra drag"],
-        "markMistakeMoves": ["Misstag", "Markera misstag"],
-        "markBlunderMoves": ["Grova misstag", "Markera grova misstag"],
-        "markMissMoves": ["Missade chanser", "Markera missade mattar"],
-        "secondaryArrowColorHex": ["Sekundär Dragpilfärg", "Färg för andra dragpilar"],
-        "ttsVoiceEnabled": ["Drag TTS", "Hör bästa draget"],
-        "ttsVoiceSpeed": ["TTS Hastighet (1 - 100)", "Högre tal, snabbare hastighet"],
-        "themeColorHex": ["Temafärg"],
-        "boardColorHex": ["Brädfärg"],
-
-        "boardColorHex2": ["Brädfärg 2"],
-        "chessFont": ["Schackfont"],
-        "backgroundTextureClass": ["Bakgrundstextur"],
-        "enableAdvancedElo": ["Aktivera", "Aktivera avancerade Elo-inställningar"],
-        "advancedElo": ["Elo (1320 - 3190)", "Motorn försöker att spela på denna nivå"],
-        "advancedEloDepth": ["Sökdjup (1 - 500)", "Hur djupt kommer motorn att beräkna"],
-        "advancedEloSkill": ["Färdighetsnivå (0 - 40)", "Ange färdighetsnivån för motorn"],
-        "advancedEloThreads": ["Trådar (1 - 32)", "Ange hur många trådar en multitrådad motor kommer att använda"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Minnesgräns för hashtabellen"],
-        "advancedEloMaxError": ["Maximalt Fel (0 - 1000)", "(Inga motorer verkar att stödja detta)"],
-        "advancedEloProbability": ["Sannolikhet (0 - 1000)", "(Inga motorer verkar att stödja detta)"],
-        "renderOnExternalSite": ["Rendera på extern webbplats", "Rendera på schackwebbplatsens bräda (t.ex. chess.com:s bräda)"],
-        "renderSquarePlayer": ["Rutor dina pjäser kontrollerar", "Markera rutorna dina pjäser kontrollerar med grönt"],
-        "renderSquareEnemy": ["Rutor motståndaren kontrollerar", "Markera rutorna motståndarens pjäser kontrollerar med rött"],
-        "renderSquareContested": ["Omtvistade rutor", "Markera rutor som båda spelarna kontrollerar med orange"],
-        "renderSquareSafe": ["Obevakade rutor", "Markera rutor som ingendera sidans pjäser kontrollerar med cyan"],
-        "renderPiecePlayerCapture": ["Hotade egna pjäser", "Visa 💧 på pjäser som riskerar att bli slagna"],
-        "renderPieceEnemyCapture": ["Motståndarens pjäsfångsthot", "Visa 🩸 på pjäser som du bör attackera"],
-        "renderPieceLongRange": ["Diagonalsyn","Visa långväga diagonaler"],
-        "renderPieceLongRangeStraight": ["Linje- och radsyn","Visa långväga linjer och rader"],
-        "renderKnightVision": ["Springarsyn","Visa rutor som springare ser"],
-        "renderVisionSide": ["Synsida","Vems pjäser som visas"],
-        "enableEveryPieceEvals": ["Visa varje pjäss bidrag", "Se hur mycket varje pjäs bidrar till positionen"],
-        "feedbackEngineDepth": ["Sökdjup", "Hur djupt kommer feedbackmotorn att söka"],
-        "enableEnemyFeedback": ["Betygsätt Motståndare", "Ge feedback även om motståndaren"],
-        "enableMoveRatings": ["Dragbetyg", "Visa motorns tankar om drag"],
-        "feedbackOnExternalSite": ["Feedback På Extern Webbplats", "Visa feedback på schackwebbplatsens bräda (t.ex. chess.com:s bräda)"],
-        "pip": ["Flytande Panel", "Viktigt! Förhindrar att A.C.A.S fryser!"],
-        "pipBoard": ["Visa brädet", "Visa hela brädet istället för bara text"],
-        "pipQuality": ["Kvalitet på flytande panel","Lägre upplösning kan vara snabbare. Standard: 50 %."],
-        "movesOnDemand": ["Drag på Begäran", "Beräknar drag för pjäser du interagerar med"],
-        "onlySuggestPieces": ["Föreslå bara pjäser", "Visa vilken pjäs du bör flytta, utan att föreslå ett specifikt drag"],
-        "isUserscriptGhost": ["Spökskript","Håll A.C.A.S-ritningar borta från schacksidan"],
-        "ghostScreenOverlay": ["Rita på skärmen","Använd den lokala servern för att rita utanför schacksidan"],
-        "ghostScreenOffsetX": ["X: Förskjutning (px)",""],
-        "ghostScreenOffsetY": ["Y: Förskjutning (px)",""],
-        "useExternalChessEngine": ["Aktiverad", "Är den externa schackmotorn aktiverad"],
-        "instanceRestartTriggerCode": ["Omstartsknapp", "Startar om alla instanser, användbart om de kraschar"],
-        "concealAssistanceTriggerCode": ["Dölj-knapp", "Visa eller dölj hjälpfunktioner, till exempel dragpilar"],
-        "engineEnemyElo": ["Motståndarens Elo", "Hjälper motorn att spela mer som en människa"],
-        "concealAssistanceAutoDelayMs": ["Dölj automatiskt (ms)", "Dölj hjälpfunktionerna automatiskt efter denna tid"]
+        "showFutureMoves": [
+            "Framtida drag",
+            "Drag som motorn förväntar sig"
+        ],
+        "futureMoveCount": [
+            "Antal framtida drag"
+        ],
+        "futureMovesOnHover": [
+            "Bara vid hovring",
+            "Visa när du hovrar över pjäsen"
+        ],
+        "concealAssistanceActive": [
+            "Dölj hjälpen",
+            "Dölj tips och pausa tal utan att stoppa analysen"
+        ],
+        "mediaKeepAlive": [
+            "Bakgrundsljud",
+            "Försöker hålla appen aktiv när den flytande panelen är stängd"
+        ],
+        "ghostScreenCapture": [
+            "Läs skärmen med servern",
+            "Låt den lokala servern hitta och läsa brädet utan skärmdelning i webbläsaren"
+        ],
+        "advancedSearchMode": [
+            "Sökläge",
+            "Välj sökgräns"
+        ],
+        "advancedSearchMovetime": [
+            "Motorns betänketid (ms)",
+            "Tid per drag"
+        ],
+        "pipSharedBoard": [
+            "Dela bräde",
+            "Dela ett bräde med andra profiler"
+        ],
+        "pipEval": [
+            "Visa utvärdering",
+            "Visa utvärderingsstapeln och poängen i alla lägen för den flytande panelen"
+        ],
+        "feedbackMoveCounts": [
+            "Dragräknare i flytande panel",
+            "Visa antalet dragbetyg utanför inlärningsläget"
+        ],
+        "learningPvAnimation": [
+            "Animera bästa varianten",
+            "Animera den bästa varianten i den flytande panelen"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Stoppa efter motståndarens drag",
+            "Stoppa animeringen när motståndaren gör ett drag"
+        ],
+        "learningMode": [
+            "Inlärningsläge",
+            "Granska ditt senaste drag med motorn i den här profilen"
+        ],
+        "feedbackInPip": [
+            "Återkoppling i flytande panel",
+            "Visa kortfattad återkoppling i den flytande panelen"
+        ],
+        "feedbackEloEstimate": [
+            "Uppskattad Elo och noggrannhet",
+            "Visa ungefärligt betyg och noggrannhet"
+        ],
+        "feedbackEmojis": [
+            "Bedömningsemojier",
+            "Visa bedömningsemojier bredvid dina drag"
+        ],
+        "renderSquareAsDots": [
+            "Använd centrerade prickar",
+            "Visa rutornas färger som små prickar i mitten i stället för att färga hela rutan"
+        ],
+        "hintDetail": [
+            "Dragets detaljnivå",
+            "Välj vad som avslöjas"
+        ],
+        "suggestEnemyPawn": [
+            "Bonde"
+        ],
+        "suggestEnemyKnight": [
+            "Springare"
+        ],
+        "suggestEnemyBishop": [
+            "Löpare"
+        ],
+        "suggestEnemyRook": [
+            "Torn"
+        ],
+        "suggestEnemyQueen": [
+            "Dam"
+        ],
+        "suggestEnemyKing": [
+            "Kung"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Andra pjäser"
+        ],
+        "suggestPawn": [
+            "Bonde"
+        ],
+        "suggestKnight": [
+            "Springare"
+        ],
+        "suggestBishop": [
+            "Löpare"
+        ],
+        "suggestRook": [
+            "Torn"
+        ],
+        "suggestQueen": [
+            "Dam"
+        ],
+        "suggestKing": [
+            "Kung"
+        ],
+        "suggestOtherPieces": [
+            "Andra pjäser"
+        ],
+        "pipSan": [
+            "SAN-dragnotation",
+            "Använd SAN i den flytande panelen och talet"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Läs upp motståndarens drag",
+            "Hör motståndarens senaste drag"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Läs upp förändringar i fördel",
+            "Hör när du får eller förlorar fördelen"
+        ],
+        "ttsTranslateAudio": [
+            "Översätt ljud",
+            "Hör dragen på det valda språket"
+        ],
+        "engineEnabled": [
+            "Aktiverad",
+            "Är motorn aktiverad"
+        ],
+        "chessEngine": [
+            "Schackmotor",
+            "Läs mer här"
+        ],
+        "chessVariant": [
+            "Schackvariant",
+            "Läs mer här"
+        ],
+        "useChess960": [
+            "Slumpmässigt Schack (Chess960)",
+            "Få motorn att använda Chess960 schackvariant"
+        ],
+        "engineElo": [
+            "Motor ELO",
+            "Högre tal, starkare motor"
+        ],
+        "webhookEnabled": [
+            "Aktiverat",
+            "Tillåt detta profil att skicka webhook-meddelanden"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Håll denna URL privat"
+        ],
+        "webhookMessageTemplate": [
+            "Meddelandemall",
+            "Använd {variables} för att infoga schackdata"
+        ],
+        "webhookIncludeBoard": [
+            "Inkludera brädfoto",
+            "Bifoga en bild av nuvarande schackbräde"
+        ],
+        "webhookIncludeRawUci": [
+            "Rå UCI för motor",
+            "Skicka råa UCI-rader för motorn"
+        ],
+        "moveSuggestionAmount": [
+            "Dragförslag",
+            "Hur många pilar ska visas"
+        ],
+        "maxMovetime": [
+            "Maximalt Dragtid (ms)",
+            "1000 ms är 1 sekund"
+        ],
+        "arrowOpacity": [
+            "Dragpilar Opacitet (1 - 100%)",
+            "Ändra dragpilarnas opacitet"
+        ],
+        "autoMove": [
+            "Automatiskt Drag",
+            "För Chess.com. Använd endast mot bots"
+        ],
+        "autoMoveAfterUser": [
+            "Efter Användare",
+            "Starta Auto Move efter användardrag"
+        ],
+        "autoMoveLegit": [
+            "Mänsklig spelstil",
+            "Försök få automatiska drag att likna mänskligt spel"
+        ],
+        "autoMoveRandom": [
+            "Slumpmässigt Läge",
+            "Spela andra drag än det bästa"
+        ],
+        "displayMovesOnExternalSite": [
+            "Visa Drag På Extern Sajt",
+            "Visa pilförslag på schackbrädets externsida (t.ex. chess.com bräda)"
+        ],
+        "engineNodes": [
+            "Sök-noder",
+            "Fler noder innebär mer tänkande från motorn"
+        ],
+        "lc0Weight": [
+            "Lc0 Vikt",
+            "Läs mer här"
+        ],
+        "legitModeType": [
+            "Spelstil",
+            "Välj vilken typ av spelare de automatiska dragen ska efterlikna"
+        ],
+        "openingBookName": [
+            "Öppningsbok",
+            "Ladda en Polyglot-öppningsbok (.bin) eller (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Öppningsbokens opacitet (1 - 100%)",
+            "Ändra opaciteten för öppningsbokens pilar"
+        ],
+        "bookMoveColorHex": [
+            "Öppningsboksfärg",
+            "Färg på öppningsbokens pilar"
+        ],
+        "alwaysMyTurn": [
+            "Alltid min tur",
+            "Tvinga spelet att alltid vara din tur"
+        ],
+        "moveDisplayDelay": [
+            "Dragfördröjning (ms)",
+            "Visa dragpil efter denna tid"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Endast Eget Drag",
+            "Endast få dragförslag på ditt eget drag"
+        ],
+        "onlyShowTopMoves": [
+            "Endast Toppdrag",
+            "Visa endast det bästa draget motorn har hittat"
+        ],
+        "moveAsFilledSquares": [
+            "Använd Färgade Rutor",
+            "Ändra dragpilar till färgade rutor"
+        ],
+        "opponentArrowColorHex": [
+            "Motståndarens Dragpilfärg",
+            "Motståndarens dragpilfärg"
+        ],
+        "primaryArrowColorHex": [
+            "Primär Dragpilfärg",
+            "Färg för bästa draget"
+        ],
+        "reverseSide": [
+            "Omvänd Sida",
+            "Beräknar motståndarens bästa drag"
+        ],
+        "mistakeArrowColorHex": [
+            "Färg för misstag",
+            "Färg för sämre drag"
+        ],
+        "blunderArrowColorHex": [
+            "Färg för grova misstag",
+            "Färg för mycket dåliga drag"
+        ],
+        "missArrowColorHex": [
+            "Färg för missade chanser",
+            "Färg för drag som missar matt"
+        ],
+        "onlyShowWarningMoves": [
+            "Endast varningsdrag",
+            "Dölj alla andra drag"
+        ],
+        "markMistakeMoves": [
+            "Misstag",
+            "Markera misstag"
+        ],
+        "markBlunderMoves": [
+            "Grova misstag",
+            "Markera grova misstag"
+        ],
+        "markMissMoves": [
+            "Missade chanser",
+            "Markera missade mattar"
+        ],
+        "secondaryArrowColorHex": [
+            "Sekundär Dragpilfärg",
+            "Färg för andra dragpilar"
+        ],
+        "ttsVoiceEnabled": [
+            "Drag TTS",
+            "Hör bästa draget"
+        ],
+        "ttsVoiceSpeed": [
+            "TTS Hastighet (1 - 100)",
+            "Högre tal, snabbare hastighet"
+        ],
+        "themeColorHex": [
+            "Temafärg"
+        ],
+        "boardColorHex": [
+            "Brädfärg"
+        ],
+        "boardColorHex2": [
+            "Brädfärg 2"
+        ],
+        "chessFont": [
+            "Schackfont"
+        ],
+        "backgroundTextureClass": [
+            "Bakgrundstextur"
+        ],
+        "enableAdvancedElo": [
+            "Aktivera",
+            "Aktivera avancerade Elo-inställningar"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Motorn försöker att spela på denna nivå"
+        ],
+        "advancedEloDepth": [
+            "Sökdjup (1 - 500)",
+            "Hur djupt kommer motorn att beräkna"
+        ],
+        "advancedEloSkill": [
+            "Färdighetsnivå (0 - 40)",
+            "Ange färdighetsnivån för motorn"
+        ],
+        "advancedEloThreads": [
+            "Trådar (1 - 32)",
+            "Ange hur många trådar en multitrådad motor kommer att använda"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Minnesgräns för hashtabellen"
+        ],
+        "advancedEloMaxError": [
+            "Maximalt Fel (0 - 1000)",
+            "(Inga motorer verkar att stödja detta)"
+        ],
+        "advancedEloProbability": [
+            "Sannolikhet (0 - 1000)",
+            "(Inga motorer verkar att stödja detta)"
+        ],
+        "renderOnExternalSite": [
+            "Rendera på extern webbplats",
+            "Rendera på schackwebbplatsens bräda (t.ex. chess.com:s bräda)"
+        ],
+        "renderSquarePlayer": [
+            "Rutor dina pjäser kontrollerar",
+            "Markera rutorna dina pjäser kontrollerar med grönt"
+        ],
+        "renderSquareEnemy": [
+            "Rutor motståndaren kontrollerar",
+            "Markera rutorna motståndarens pjäser kontrollerar med rött"
+        ],
+        "renderSquareContested": [
+            "Omtvistade rutor",
+            "Markera rutor som båda spelarna kontrollerar med orange"
+        ],
+        "renderSquareSafe": [
+            "Obevakade rutor",
+            "Markera rutor som ingendera sidans pjäser kontrollerar med cyan"
+        ],
+        "renderPiecePlayerCapture": [
+            "Hotade egna pjäser",
+            "Visa 💧 på pjäser som riskerar att bli slagna"
+        ],
+        "renderPieceEnemyCapture": [
+            "Motståndarens pjäsfångsthot",
+            "Visa 🩸 på pjäser som du bör attackera"
+        ],
+        "renderPieceLongRange": [
+            "Diagonalsyn",
+            "Visa långväga diagonaler"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Linje- och radsyn",
+            "Visa långväga linjer och rader"
+        ],
+        "renderKnightVision": [
+            "Springarsyn",
+            "Visa rutor som springare ser"
+        ],
+        "renderVisionSide": [
+            "Synsida",
+            "Vems pjäser som visas"
+        ],
+        "enableEveryPieceEvals": [
+            "Visa varje pjäss bidrag",
+            "Se hur mycket varje pjäs bidrar till positionen"
+        ],
+        "feedbackEngineDepth": [
+            "Sökdjup",
+            "Hur djupt kommer feedbackmotorn att söka"
+        ],
+        "enableEnemyFeedback": [
+            "Betygsätt Motståndare",
+            "Ge feedback även om motståndaren"
+        ],
+        "enableMoveRatings": [
+            "Dragbetyg",
+            "Visa motorns tankar om drag"
+        ],
+        "feedbackOnExternalSite": [
+            "Feedback På Extern Webbplats",
+            "Visa feedback på schackwebbplatsens bräda (t.ex. chess.com:s bräda)"
+        ],
+        "pip": [
+            "Flytande Panel",
+            "Viktigt! Förhindrar att A.C.A.S fryser!"
+        ],
+        "pipBoard": [
+            "Visa brädet",
+            "Visa hela brädet istället för bara text"
+        ],
+        "pipQuality": [
+            "Kvalitet på flytande panel",
+            "Lägre upplösning kan vara snabbare. Standard: 50 %."
+        ],
+        "movesOnDemand": [
+            "Drag på Begäran",
+            "Beräknar drag för pjäser du interagerar med"
+        ],
+        "onlySuggestPieces": [
+            "Föreslå bara pjäser",
+            "Visa vilken pjäs du bör flytta, utan att föreslå ett specifikt drag"
+        ],
+        "isUserscriptGhost": [
+            "Spökskript",
+            "Håll A.C.A.S-ritningar borta från schacksidan"
+        ],
+        "ghostScreenOverlay": [
+            "Rita på skärmen",
+            "Använd den lokala servern för att rita utanför schacksidan"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Förskjutning (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Förskjutning (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Aktiverad",
+            "Är den externa schackmotorn aktiverad"
+        ],
+        "instanceRestartTriggerCode": [
+            "Omstartsknapp",
+            "Startar om alla instanser, användbart om de kraschar"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Dölj-knapp",
+            "Visa eller dölj hjälpfunktioner, till exempel dragpilar"
+        ],
+        "engineEnemyElo": [
+            "Motståndarens Elo",
+            "Hjälper motorn att spela mer som en människa"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Dölj automatiskt (ms)",
+            "Dölj hjälpfunktionerna automatiskt efter denna tid"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -309,6 +670,26 @@
             "screenPermission": "Tillåt skärminspelning för beräkningsservern i macOS-inställningarna.",
             "noDisplays": "Inga bilder från bildskärmar är tillgängliga. Kontrollera behörigheterna för skärminspelning."
         },
+        "localPlay": {
+            "button": "Spela",
+            "name": "Spela mot A.C.A.S",
+            "title": "Spela ett lokalt schackparti mot din A.C.A.S-konfiguration",
+            "undo": "Ångra",
+            "undoTitle": "Ta tillbaka senaste draget",
+            "flip": "Vänd",
+            "flipTitle": "Byt sida",
+            "newGame": "Nytt",
+            "newGameTitle": "Starta nytt parti",
+            "close": "Stäng",
+            "closeTitle": "Stäng parti",
+            "startFailed": "Kunde inte starta lokalt spel.",
+            "checkmateWin": "Schackmatt! Du vann.",
+            "checkmateLoss": "Schackmatt! A.C.A.S vann.",
+            "stalemate": "Remi (Patt)",
+            "repetition": "Remi (Upprepning)",
+            "insufficientMaterial": "Remi (Otillräckligt material)",
+            "draw": "Remi"
+        },
         "serverUpdate": {
             "title": "Servern behöver uppdateras",
             "message": "Uppdatera din lokala A.C.A.S-server till version {version} eller senare och starta sedan om den. Äldre versioner kanske inte fungerar rätt med den här appen.",
@@ -325,7 +706,16 @@
             "dismiss": "Jag förstår",
             "saveError": "Det gick inte att spara tipset. Det kan visas igen nästa gång."
         },
-        "ghostScreen": {"invalidOffset": "Ange hela pixelvärden från -1000 till 1000.", "tagline":"Anpassa din spökupplevelse","inactive":"Aktivera spökskriptet och den lokala servern.","connecting":"Ansluter till den lokala servern...","available":"Skärmöverlägg tillgängligt.","unavailable":"Skärmöverlägg inte tillgängligt.","update":"Uppdatera den lokala servern och anslut igen.","paused":"Skärmöverlägget pausat. För många ritningar eller servern är upptagen."},
+        "ghostScreen": {
+            "invalidOffset": "Ange hela pixelvärden från -1000 till 1000.",
+            "tagline": "Anpassa din spökupplevelse",
+            "inactive": "Aktivera spökskriptet och den lokala servern.",
+            "connecting": "Ansluter till den lokala servern...",
+            "available": "Skärmöverlägg tillgängligt.",
+            "unavailable": "Skärmöverlägg inte tillgängligt.",
+            "update": "Uppdatera den lokala servern och anslut igen.",
+            "paused": "Skärmöverlägget pausat. För många ritningar eller servern är upptagen."
+        },
         "pena": {
             "chattiness": "Automatiska kommentarer",
             "chattinessHint": "Hur ofta Pena pratar efter drag",
@@ -356,8 +746,8 @@
             "connectingLocalServer": "Ansluter till den lokala servern...",
             "downloadPena": "Ladda ner Pena",
             "effortNone": "Ingen",
-            "coach": "En schacktränare som förklarar ställningen",
-            "settingsSubtitle": "Personlig pedagog och neural rådgivare",
+            "coach": "Din schacktränare",
+            "settingsSubtitle": "Ganska felande neural rådgivare",
             "closeSettings": "Stäng Pena-inställningar",
             "model": "Modell",
             "savedModel": "Sparad modell",
@@ -384,8 +774,6 @@
             "brief": "Kort",
             "fullAdvice": "Fullständiga råd",
             "explanationHint": "Dynamisk ger mer detaljer, Kort håller det kortfattat",
-            "hideMoves": "Avslöja inte drag",
-            "hideMovesHint": "Pena delar idéer och visar bara drag om du frågar",
             "onlyAsked": "Tala bara vid frågor",
             "onlyAskedHint": "Pena håller tyst tills du skriver eller talar",
             "liveTeaching": "Direktundervisning på brädet",
@@ -585,13 +973,13 @@
             "temperatureHint": "0 ger förutsägbara svar; högre värden ger mer variation",
             "chessLora": "Schack-LoRA",
             "loraPena": "Pena-LoRA",
-            "loraOff": "Av, vanlig Inkling",
+            "loraOff": "Av, vanlig Qwen",
             "loraCustom": "Din egen LoRA",
-            "loraUnpublished": "Inte publicerad än; vanlig Inkling körs tills vidare",
+            "loraUnpublished": "Inte publicerad än; vanlig Qwen körs tills vidare",
             "loraScale": "LoRA-styrka",
             "loraScaleHint": "1 är normalt, 0 stänger av",
             "ownLora": "Din egen LoRA",
-            "ownLoraHint": "GGUF-LoRA-adapter för Inkling 2 Mini",
+            "ownLoraHint": "GGUF-LoRA-adapter för Qwen3",
             "uploadLora": "Ladda upp LoRA",
             "uploadLoraLabel": "Ladda upp din egen LoRA-adapter",
             "removeLora": "Ta bort sparad LoRA",
@@ -599,7 +987,71 @@
             "prompt": "Prompt",
             "systemPrompt": "Systemprompt",
             "systemPromptHint": "Vem Pena är och hur den talar",
-            "resetPrompts": "Återställ prompt"
+            "resetPrompts": "Återställ prompt",
+            "minimalMode": "Minimal version körs",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena-läge",
+            "penaModeAuto": "Auto (Qwen3 4B / Minimal reserv)",
+            "penaModeDesktop": "Full tränare (Lokal server, Qwen3 4B)",
+            "penaModeLite": "Webbläsare WebGPU (Qwen3 4B)",
+            "penaModeInstant": "Minimal (Direkt, ingen nedladdning)",
+            "penaModeHint": "Auto ansluter till din lokala server eller faller tillbaka på Minimal-läge",
+            "penaModeHintMobile": "Körs automatiskt i Webbläsare WebGPU eller Minimal-läge",
+            "conceptDemoBadge": "Konceptexempel (Pågående parti orört)",
+            "conceptDemoExit": "Tillbaka till partiet",
+            "conceptDemoSlide": "Bild {current}/{total}",
+            "conceptDemoStep": "{title}, bild {current}/{total}",
+            "conceptDemoPrev": "Föregående bild",
+            "conceptDemoNext": "Nästa bild",
+            "conceptDemoSlidesLabel": "Bilder för {title}",
+            "quickPromptsLabel": "Snabba tränarfrågor",
+            "quickGroupMoves": "Drag & Taktik",
+            "quickGroupStrategy": "Strategi & Ställning",
+            "quickGroupGame": "Utvärdering & Översikt",
+            "quickBestMove": "Bästa draget",
+            "quickHint": "Ledtråd",
+            "quickWhy": "Varför?",
+            "quickThreats": "Hot",
+            "quickMyLastMove": "Mitt senaste drag",
+            "quickTheirLastMove": "Deras senaste drag",
+            "quickMainPlan": "Huvudplan",
+            "quickTargets": "Mål",
+            "quickWorstPiece": "Sämsta pjäsen",
+            "quickPawnBreak": "Bondegenombrott",
+            "quickTrades": "Avbyten",
+            "quickKingSafety": "Kungsäkerhet",
+            "quickWhoBetter": "Vem står bäst?",
+            "quickEndgame": "Slutspelsplan",
+            "quickExplainSimply": "Förklara enkelt",
+            "quickGameRecap": "Sammanfattning",
+            "quickMore": "Mer",
+            "quickDeeperClue": "Djupare ledtråd",
+            "quickShowMove": "Visa drag",
+            "quickShowLine": "Visa variant",
+            "quickSecondOption": "2:a alternativ",
+            "quickWhatIf": "Vad händer om...",
+            "quickConceptDemos": "Konceptlektioner",
+            "whatIfTitle": "Testa valfritt giltigt drag",
+            "whatIfClose": "Stäng",
+            "whatIfEmpty": "Inga giltiga drag för detta pjäsfilter.",
+            "filterAll": "Alla",
+            "filterPawn": "Bonde",
+            "conceptPickerTitle": "Interaktiva konceptbräden",
+            "voiceCommandsLabel": "Alltid lyssnande röstkommandon",
+            "voiceCommandsTitle": "Röstkommandon (säg knappnamn)",
+            "voiceCommandsUnsupported": "Röstkommandon stöds inte i den här webbläsaren.",
+            "voiceLoadingLocal": "Laddar lokal röstmodell...",
+            "voiceLoadingLocalProgress": "Laddar lokal röstmodell... {percent}%",
+            "voiceMicBlocked": "Mikrofonbehörigheten blockerades.",
+            "voiceMicMissing": "Ingen mikrofon hittades för röstkommandon.",
+            "voiceNetworkError": "Kunde inte ansluta till webbläsarens rösttjänst (kontrollera anslutningen).",
+            "voiceLocalError": "Kunde inte starta den lokala röstmodellen.",
+            "filterMovesLabel": "Filtrera drag efter pjäs"
         },
         "weightsRuntime": "Körläge",
         "weightsTrain": "Träna med DoppelMaia",
@@ -632,8 +1084,40 @@
         "suggestionMixPercentage": "Välj ett tal från 0 till 100",
         "variantSpeech": {
             "shoot": "skjut sedan en pil till {square}",
-            "names": { "pawn": "Bonde", "lance": "Lans", "silver": "Silvergeneral", "gold": "Guldgeneral", "cannon": "Kanon", "horse": "Häst", "elephant": "Elefant", "advisor": "Rådgivare", "general": "General", "chariot": "Stridsvagn", "soldier": "Soldat", "dragonHorse": "Drakhäst", "dragonKing": "Drakkung", "archbishop": "Ärkebiskop", "chancellor": "Kansler", "amazon": "Amason", "hawk": "Hök", "ferz": "Fers", "wazir": "Visir", "centaur": "Kentaur", "commoner": "Borgare", "banner": "Fana", "drunkElephant": "Berusad elefant", "crownPrince": "Kronprins", "dragon": "Drake", "met": "Met", "khon": "Khon", "aiwok": "Ai wok" },
-            "drop": "Sätt {piece} på {square}", "promoted": "Promoverad {piece}", "promotionOnly": "promoveras", "unknownPiece": "Pjäs {symbol}"
+            "names": {
+                "pawn": "Bonde",
+                "lance": "Lans",
+                "silver": "Silvergeneral",
+                "gold": "Guldgeneral",
+                "cannon": "Kanon",
+                "horse": "Häst",
+                "elephant": "Elefant",
+                "advisor": "Rådgivare",
+                "general": "General",
+                "chariot": "Stridsvagn",
+                "soldier": "Soldat",
+                "dragonHorse": "Drakhäst",
+                "dragonKing": "Drakkung",
+                "archbishop": "Ärkebiskop",
+                "chancellor": "Kansler",
+                "amazon": "Amason",
+                "hawk": "Hök",
+                "ferz": "Fers",
+                "wazir": "Visir",
+                "centaur": "Kentaur",
+                "commoner": "Borgare",
+                "banner": "Fana",
+                "drunkElephant": "Berusad elefant",
+                "crownPrince": "Kronprins",
+                "dragon": "Drake",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Ai wok"
+            },
+            "drop": "Sätt {piece} på {square}",
+            "promoted": "Promoverad {piece}",
+            "promotionOnly": "promoveras",
+            "unknownPiece": "Pjäs {symbol}"
         },
         "personality": {
             "legacyNotice": "Äldre inställningar har konverterats ungefärligt. Äldre formler och åsidosättningar för klocka, färg och öppning återskapas inte.",
@@ -649,51 +1133,181 @@
             "colors": "Färger",
             "colorsHint": "Tema och bräde",
             "closeColors": "Stäng färginställningar",
-            "customImage": "Egen bakgrundsbild", "blur": "Bildoskärpa", "dim": "Bildmörkning",
+            "customImage": "Egen bakgrundsbild",
+            "blur": "Bildoskärpa",
+            "dim": "Bildmörkning",
             "imageHint": "PNG, JPEG, WebP, GIF eller AVIF, högst 10 MB. Sparas bara i den här webbläsaren, inte i exporterade inställningar.",
-            "noImage": "Ingen bild vald", "chooseImage": "Välj bakgrundsbild", "removeImage": "Ta bort bild",
-            "noBook": "Ingen bok inläst", "chooseBook": "Välj öppningsbok", "removeBook": "Ta bort öppningsbok",
-            "loadingImage": "Läser in sparad bild…", "imageUnavailable": "Den sparade bilden är inte tillgänglig. Välj en bild igen.",
-            "invalidImage": "Bilden kunde inte läsas.", "imageType": "Välj en PNG-, JPEG-, WebP-, GIF- eller AVIF-bild.", "imageSize": "Bilden får vara högst 10 MB.",
-            "imageSaveFailed": "Bakgrundsbilden kunde inte sparas. Lagringen kan vara otillgänglig eller full.", "imageRemoveFailed": "Den sparade bakgrundsbilden kunde inte tas bort.",
-            "bookRemoveFailed": "Öppningsboken kunde inte tas bort.", "blurValue": "{value} pixlar", "dimValue": "{value} procent",
+            "noImage": "Ingen bild vald",
+            "chooseImage": "Välj bakgrundsbild",
+            "removeImage": "Ta bort bild",
+            "noBook": "Ingen bok inläst",
+            "chooseBook": "Välj öppningsbok",
+            "removeBook": "Ta bort öppningsbok",
+            "loadingImage": "Läser in sparad bild…",
+            "imageUnavailable": "Den sparade bilden är inte tillgänglig. Välj en bild igen.",
+            "invalidImage": "Bilden kunde inte läsas.",
+            "imageType": "Välj en PNG-, JPEG-, WebP-, GIF- eller AVIF-bild.",
+            "imageSize": "Bilden får vara högst 10 MB.",
+            "imageSaveFailed": "Bakgrundsbilden kunde inte sparas. Lagringen kan vara otillgänglig eller full.",
+            "imageRemoveFailed": "Den sparade bakgrundsbilden kunde inte tas bort.",
+            "bookRemoveFailed": "Öppningsboken kunde inte tas bort.",
+            "blurValue": "{value} pixlar",
+            "dimValue": "{value} procent",
             "textures": {
-                "eclipse": "Solförmörkelse", "pulsar": "Pulsar", "supernova": "Supernova",
+                "eclipse": "Solförmörkelse",
+                "pulsar": "Pulsar",
+                "supernova": "Supernova",
                 "black-hole": "Svart hål",
-                "none": "Ingen", "chess": "Schackrutor", "paper": "Papper", "tartan": "Skotskrutigt", "boxes": "Rutnät", "dotted": "Prickar", "striped": "Ränder", "circles": "Cirklar",
-                "isometric": "Isometrisk", "abstract": "Abstrakt", "watercolor": "Akvarell", "pastel-watercolor": "Pastellakvarell", "frosted-glass": "Frostat glas", "liquid-glass": "Flytande glas", "theme-glass": "Glas i temafärg",
-                "rainbow": "Regnbåge", "linen": "Linne", "woven": "Vävt", "chevron": "Sicksack", "diamonds": "Rombmönster", "blueprint": "Ritning", "waves": "Vågor", "aurora": "Norrsken", "topographic": "Höjdkurvor", "starfield": "Stjärnfält",
-                "nebula": "Nebulosa", "deep-space": "Djupa rymden", "hologram": "Hologram", "orbital": "Omloppsbanor", "synthwave": "Synthwave", "cyberpunk": "Cyberpunk", "custom-image": "Egen bild"
+                "none": "Ingen",
+                "chess": "Schackrutor",
+                "paper": "Papper",
+                "tartan": "Skotskrutigt",
+                "boxes": "Rutnät",
+                "dotted": "Prickar",
+                "striped": "Ränder",
+                "circles": "Cirklar",
+                "isometric": "Isometrisk",
+                "abstract": "Abstrakt",
+                "watercolor": "Akvarell",
+                "pastel-watercolor": "Pastellakvarell",
+                "frosted-glass": "Frostat glas",
+                "liquid-glass": "Flytande glas",
+                "theme-glass": "Glas i temafärg",
+                "rainbow": "Regnbåge",
+                "linen": "Linne",
+                "woven": "Vävt",
+                "chevron": "Sicksack",
+                "diamonds": "Rombmönster",
+                "blueprint": "Ritning",
+                "waves": "Vågor",
+                "aurora": "Norrsken",
+                "topographic": "Höjdkurvor",
+                "starfield": "Stjärnfält",
+                "nebula": "Nebulosa",
+                "deep-space": "Djupa rymden",
+                "hologram": "Hologram",
+                "orbital": "Omloppsbanor",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Cyberpunk",
+                "custom-image": "Egen bild"
             }
         },
         "settingsNavbarGlobalSubtitle": "Inställningarna gäller alla instanser",
         "settingsNavbarInstanceSubtitle": "Inställningarna gäller endast instansen \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Maia 2/3-bedömningar är ungefärliga. Använd Stockfish för tillförlitlig analys.",
-            "winningMessages": ["Det var för lätt", "Bro, förlora nån gång", "Är faktiskt helt paff.", "Är du Magnus?", "Bro, chilla lite.", "Allt tack vare mig… äh, dig.", "Drick lite vatten", "JAAAAAAA!!!!!"],
-            "losingMessages": ["Är vi körda?", "Öhh...", "Du kan bättre.", "Nästa match, kom igen.", "Vaaaaaaad??", "Du spelade ju bra", "Det är lugnt", "Även Magnus gör misstag"],
+            "winningMessages": [
+                "Det var för lätt",
+                "Bro, förlora nån gång",
+                "Är faktiskt helt paff.",
+                "Är du Magnus?",
+                "Bro, chilla lite.",
+                "Allt tack vare mig… äh, dig.",
+                "Drick lite vatten",
+                "JAAAAAAA!!!!!"
+            ],
+            "losingMessages": [
+                "Är vi körda?",
+                "Öhh...",
+                "Du kan bättre.",
+                "Nästa match, kom igen.",
+                "Vaaaaaaad??",
+                "Du spelade ju bra",
+                "Det är lugnt",
+                "Även Magnus gör misstag"
+            ],
             "drawMessage": "Remi, bra parti",
-            "bookSummary": "var ett bokdrag", "bookSpeech": "Bokdrag",
-            "summaryLabels": ["var neutralt", "var en inexakthet", "var ett misstag", "var en blunder", "var katastrofalt", "var bra", "var utmärkt", "var bäst", "var svagt"],
-            "speechLabels": ["Neutralt", "Inexakthet", "Misstag", "Blunder", "Katastrofalt", "Bra", "Utmärkt", "Bäst", "Svagt"], "forcedSpeech": "Framtvingat",
-            "forcedSummary": "var framtvingat", "beatsEngine": "var bättre än motorn", "learningWaiting": "Gör ett drag för att se återkopplingen",
-            "learningUnavailable": "{move}: väntar på bedömningar", "recorded": "Sparade bedömningar kan ha olika sökdjup.",
-            "eloEstimate": "Uppskattad Elo", "accuracy": "Noggrannhet",
-            "yours": "Ditt", "opponent": "Motståndare", "played": "Spelat",
-            "labels": ["Neutralt", "Oexakthet", "Misstag", "Grovt misstag", "Katastrofalt", "Bra drag", "Utmärkt", "Bästa drag", "Svagt drag"],
-            "forced": "Tvunget drag", "provisional": "preliminärt", "eval": "Utvärdering", "best": "Bäst", "loss": "Utvärderingsförlust",
-            "depth": "Djup", "engine": "Motor", "bestLine": "Bästa variant", "playedLine": "Spelad variant", "critical": "Kritiskt drag.",
-            "waiting": "Väntar på ett registrerat drag.", "mismatch": "Draghistoriken stämmer inte eller varianten stöds inte.",
-            "analyzing": "Analyserar {move}…", "unavailable": "Utvärdering saknas."
+            "bookSummary": "var ett bokdrag",
+            "bookSpeech": "Bokdrag",
+            "summaryLabels": [
+                "var neutralt",
+                "var en inexakthet",
+                "var ett misstag",
+                "var en blunder",
+                "var katastrofalt",
+                "var bra",
+                "var utmärkt",
+                "var bäst",
+                "var svagt"
+            ],
+            "speechLabels": [
+                "Neutralt",
+                "Inexakthet",
+                "Misstag",
+                "Blunder",
+                "Katastrofalt",
+                "Bra",
+                "Utmärkt",
+                "Bäst",
+                "Svagt"
+            ],
+            "forcedSpeech": "Framtvingat",
+            "forcedSummary": "var framtvingat",
+            "beatsEngine": "var bättre än motorn",
+            "learningWaiting": "Gör ett drag för att se återkopplingen",
+            "learningUnavailable": "{move}: väntar på bedömningar",
+            "recorded": "Sparade bedömningar kan ha olika sökdjup.",
+            "eloEstimate": "Uppskattad Elo",
+            "accuracy": "Noggrannhet",
+            "yours": "Ditt",
+            "opponent": "Motståndare",
+            "played": "Spelat",
+            "labels": [
+                "Neutralt",
+                "Oexakthet",
+                "Misstag",
+                "Grovt misstag",
+                "Katastrofalt",
+                "Bra drag",
+                "Utmärkt",
+                "Bästa drag",
+                "Svagt drag"
+            ],
+            "forced": "Tvunget drag",
+            "provisional": "preliminärt",
+            "eval": "Utvärdering",
+            "best": "Bäst",
+            "loss": "Utvärderingsförlust",
+            "depth": "Djup",
+            "engine": "Motor",
+            "bestLine": "Bästa variant",
+            "playedLine": "Spelad variant",
+            "critical": "Kritiskt drag.",
+            "waiting": "Väntar på ett registrerat drag.",
+            "mismatch": "Draghistoriken stämmer inte eller varianten stöds inte.",
+            "analyzing": "Analyserar {move}…",
+            "unavailable": "Utvärdering saknas."
         },
         "moveSpeech": {
-            "hintPiece": "Flytta pjäsen på {square}", "hintDestination": "Flytta till {square}", "hintsFiltered": "Förslag filtrerade",
+            "hintPiece": "Flytta pjäsen på {square}",
+            "hintDestination": "Flytta till {square}",
+            "hintsFiltered": "Förslag filtrerade",
             "opponent": "Motståndaren: {move}",
-            "advantage": ["Du står klart på förlust", "Du håller på att förlora", "Du ligger lite efter", "Ställningen är jämn", "Du ligger lite före", "Du håller på att vinna", "Du står klart på vinst"],
-            "lang": "sv-SE", "pieces": { "K": "Kung", "Q": "Dam", "R": "Torn", "B": "Löpare", "N": "Springare" },
-            "move": "{piece} till {square}", "capture": "{piece} slår på {square}", "origin": "{piece} från {square}",
-            "promotion": "förvandling till {piece}", "castleKingside": "Kort rockad", "castleQueenside": "Lång rockad",
-            "check": "schack", "checkmate": "schackmatt"
+            "advantage": [
+                "Du står klart på förlust",
+                "Du håller på att förlora",
+                "Du ligger lite efter",
+                "Ställningen är jämn",
+                "Du ligger lite före",
+                "Du håller på att vinna",
+                "Du står klart på vinst"
+            ],
+            "lang": "sv-SE",
+            "pieces": {
+                "K": "Kung",
+                "Q": "Dam",
+                "R": "Torn",
+                "B": "Löpare",
+                "N": "Springare"
+            },
+            "move": "{piece} till {square}",
+            "capture": "{piece} slår på {square}",
+            "origin": "{piece} från {square}",
+            "promotion": "förvandling till {piece}",
+            "castleKingside": "Kort rockad",
+            "castleQueenside": "Lång rockad",
+            "check": "schack",
+            "checkmate": "schackmatt"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Motståndarens dragtid (ms)",
@@ -709,8 +1323,66 @@
             "addValuePointHint": "Lägg till en punkt på den valda linjen",
             "textStepHint": "Texten ändras vid varje punkt. Välj ett sparat alternativ eller skriv anpassad text och välj Använd text; etiketter interpoleras inte.",
             "invalidEngineText": "Detta motoralternativ får inte innehålla vinkelparenteser eller kontrolltecken eller vara det reserverade ordet \"value\".",
-            "title": "Dynamiska inställningar", "subtitle": "Anpassa inställningar till spelet", "addLine": "＋ Linje", "removeLine": "Ta bort linje", "addPoint": "＋ Punkt", "deletePoint": "Ta bort punkt", "curve": "Kurva", "selectLine": "Välj linje", "step": "Steg", "linear": "Linjär", "smooth": "Mjuk", "pieceCount": "Antal pjäser", "moveNumber": "Dragnummer", "evaluation": "Utvärdering (din fördel, cp)", "close": "Stäng redigeraren", "variable": "Grafvariabel", "chooseSetting": "Inställning att redigera", "zoomIn": "Zooma in", "zoomOut": "Zooma ut", "fit": "Anpassa grafen", "coordinates": "Punktkoordinater", "pointX": "Punktens X-värde", "pointY": "Punktens Y-värde",
-            "evaluationHint": "Negativt innebär underläge, noll jämnt, positivt överläge. Senast färdiga primära utvärdering.", "fitHint": "Anpassa båda axlarna med utrymme runt linjen", "graphHint": "Dra punkter för att flytta dem och tom yta för att panorera. Nyp eller rulla för att zooma. Piltangenter flyttar punkten, Skift tio steg, Delete tar bort den.", "exitFullscreen": "Avsluta helskärm", "fullscreen": "Graf i helskärm", "instance": "Instans", "equal": "Jämnt (0 cp)", "visibility": "Visa och tillämpa kurvan eller dölj och inaktivera", "enableLine": "Aktivera och visa {setting} från {profile}", "selectedLine": "Vald: {setting}, {profile}", "chooseLine": "Välj {setting}, {profile}", "currentValue": "Aktuellt värde för {setting}", "otherVariable": "Inga linjer för {variable}. Befintliga kurvor använder ", "noLines": "Inga linjer. Välj en inställning och sedan ＋ Linje.", "existingCurve": "En kurva per inställning och profil förhindrar konflikter. Variabel: {variable}. Redigera eller ta bort kurvan för att byta.", "addForProfile": "Lägg till {setting} för {profile}", "enableFirst": "Aktivera linjen i teckenförklaringen först", "addPointHint": "Lägg till en heltalspunkt", "stepLocked": "Steg är låst för denna inställning.", "editing": "Redigerar {setting} från {profile}.", "removeFromProfile": "Ta bort {setting} från {profile}", "point": "Punkt {number}", "selectPoint": "Välj en punkt för att redigera koordinaterna.", "profileLines": "Profillinjer för {setting}", "saveError": "Kunde inte spara grafen. Kontrollera userscript-anslutningen.", "variableLink": "Öppna befintliga kurvor för {variable}", "removeConfirm": "Ta bort linjen {setting} från profilen \"{profile}\"?\n\nAlla punkter tas bort och det sparade standardvärdet återställs.", "none": "Ingen", "savedDefault": "Sparat standardvärde", "unavailable": "{value} (otillgängligt)", "override": "Dynamisk åsidosättning aktiv: {value} ({variable}: {position}).", "waiting": "Kurva aktiverad · väntar på {variable}.", "defaultActive": "Kurva aktiverad · använder sparat standardvärde.", "disabled": "Dynamisk kurva inaktiverad.", "noCurve": "Ingen dynamisk kurva aktiverad.", "description": "Sparat värde: {value}. Fältet behåller detta redigerbara värde för användning utan kurva. Öppna dynamiska inställningar för att redigera kurvan.", "openSetting": "Öppna dynamiska inställningar för {setting}"
+            "title": "Dynamiska inställningar",
+            "subtitle": "Anpassa inställningar till spelet",
+            "addLine": "＋ Linje",
+            "removeLine": "Ta bort linje",
+            "addPoint": "＋ Punkt",
+            "deletePoint": "Ta bort punkt",
+            "curve": "Kurva",
+            "selectLine": "Välj linje",
+            "step": "Steg",
+            "linear": "Linjär",
+            "smooth": "Mjuk",
+            "pieceCount": "Antal pjäser",
+            "moveNumber": "Dragnummer",
+            "evaluation": "Utvärdering (din fördel, cp)",
+            "close": "Stäng redigeraren",
+            "variable": "Grafvariabel",
+            "chooseSetting": "Inställning att redigera",
+            "zoomIn": "Zooma in",
+            "zoomOut": "Zooma ut",
+            "fit": "Anpassa grafen",
+            "coordinates": "Punktkoordinater",
+            "pointX": "Punktens X-värde",
+            "pointY": "Punktens Y-värde",
+            "evaluationHint": "Negativt innebär underläge, noll jämnt, positivt överläge. Senast färdiga primära utvärdering.",
+            "fitHint": "Anpassa båda axlarna med utrymme runt linjen",
+            "graphHint": "Dra punkter för att flytta dem och tom yta för att panorera. Nyp eller rulla för att zooma. Piltangenter flyttar punkten, Skift tio steg, Delete tar bort den.",
+            "exitFullscreen": "Avsluta helskärm",
+            "fullscreen": "Graf i helskärm",
+            "instance": "Instans",
+            "equal": "Jämnt (0 cp)",
+            "visibility": "Visa och tillämpa kurvan eller dölj och inaktivera",
+            "enableLine": "Aktivera och visa {setting} från {profile}",
+            "selectedLine": "Vald: {setting}, {profile}",
+            "chooseLine": "Välj {setting}, {profile}",
+            "currentValue": "Aktuellt värde för {setting}",
+            "otherVariable": "Inga linjer för {variable}. Befintliga kurvor använder ",
+            "noLines": "Inga linjer. Välj en inställning och sedan ＋ Linje.",
+            "existingCurve": "En kurva per inställning och profil förhindrar konflikter. Variabel: {variable}. Redigera eller ta bort kurvan för att byta.",
+            "addForProfile": "Lägg till {setting} för {profile}",
+            "enableFirst": "Aktivera linjen i teckenförklaringen först",
+            "addPointHint": "Lägg till en heltalspunkt",
+            "stepLocked": "Steg är låst för denna inställning.",
+            "editing": "Redigerar {setting} från {profile}.",
+            "removeFromProfile": "Ta bort {setting} från {profile}",
+            "point": "Punkt {number}",
+            "selectPoint": "Välj en punkt för att redigera koordinaterna.",
+            "profileLines": "Profillinjer för {setting}",
+            "saveError": "Kunde inte spara grafen. Kontrollera userscript-anslutningen.",
+            "variableLink": "Öppna befintliga kurvor för {variable}",
+            "removeConfirm": "Ta bort linjen {setting} från profilen \"{profile}\"?\n\nAlla punkter tas bort och det sparade standardvärdet återställs.",
+            "none": "Ingen",
+            "savedDefault": "Sparat standardvärde",
+            "unavailable": "{value} (otillgängligt)",
+            "override": "Dynamisk åsidosättning aktiv: {value} ({variable}: {position}).",
+            "waiting": "Kurva aktiverad · väntar på {variable}.",
+            "defaultActive": "Kurva aktiverad · använder sparat standardvärde.",
+            "disabled": "Dynamisk kurva inaktiverad.",
+            "noCurve": "Ingen dynamisk kurva aktiverad.",
+            "description": "Sparat värde: {value}. Fältet behåller detta redigerbara värde för användning utan kurva. Öppna dynamiska inställningar för att redigera kurvan.",
+            "openSetting": "Öppna dynamiska inställningar för {setting}"
         },
         "activityLog": {
             "showMilliseconds": "Visa endast sekunder och millisekunder",
@@ -721,10 +1393,36 @@
             "copyFailed": "Kopiering misslyckades: {error}",
             "enableLogging": "Aktivitetsloggning är AV - klicka för att aktivera",
             "disableLogging": "Aktivitetsloggning är på - klicka för att inaktivera",
-            "profile": "Profil", "engine": "Motor", "site": "Webbplats", "externalEngine": "Extern motor",
-            "search": "Sök", "searchPlaceholder": "Sök i loggen…", "discordMessagePlaceholder": "Skriv ditt Discord-meddelande här…",
-            "title": "Aktivitetslogg", "subtitle": "Motormeddelanden, dynamiska ändringar, varningar och fel", "show": "Visa", "clear": "Rensa loggen", "filter": "Filtrera efter typ", "all": "All aktivitet", "close": "Stäng loggen", "instance": "Instans", "empty": "Inga loggposter ännu.", "status": "{shown} visas · {total} totalt",
-            "types": { "engine-input": "Motorindata", "engine-output": "Motorutdata", "dynamic-change": "Dynamiska ändringar", "setting-change": "Inställningsändringar", "engine": "Motorns livscykel", "instance": "Instansens livscykel", "game": "Spelhändelser", "site": "Webbplatsmeddelanden", "warning": "Varningar", "error": "Fel", "app": "Apphändelser" }
+            "profile": "Profil",
+            "engine": "Motor",
+            "site": "Webbplats",
+            "externalEngine": "Extern motor",
+            "search": "Sök",
+            "searchPlaceholder": "Sök i loggen…",
+            "discordMessagePlaceholder": "Skriv ditt Discord-meddelande här…",
+            "title": "Aktivitetslogg",
+            "subtitle": "Motormeddelanden, dynamiska ändringar, varningar och fel",
+            "show": "Visa",
+            "clear": "Rensa loggen",
+            "filter": "Filtrera efter typ",
+            "all": "All aktivitet",
+            "close": "Stäng loggen",
+            "instance": "Instans",
+            "empty": "Inga loggposter ännu.",
+            "status": "{shown} visas · {total} totalt",
+            "types": {
+                "engine-input": "Motorindata",
+                "engine-output": "Motorutdata",
+                "dynamic-change": "Dynamiska ändringar",
+                "setting-change": "Inställningsändringar",
+                "engine": "Motorns livscykel",
+                "instance": "Instansens livscykel",
+                "game": "Spelhändelser",
+                "site": "Webbplatsmeddelanden",
+                "warning": "Varningar",
+                "error": "Fel",
+                "app": "Apphändelser"
+            }
         },
         "profileRemovalWarning": "Är du säker på att du vill ta bort denna profil?\n\nDenna åtgärd kan inte ångras.",
         "settingsResetWarning": "Är du säker på att du vill återställa inställningarna?\n\nVARNING: Denna åtgärd är oåterkallelig och kommer att återställa hela din konfiguration!",
@@ -780,5 +1478,7 @@
         "webSpeechUnsupported": "Den här webbläsaren stöder inte Web Speech API!",
         "engineTextFileHint": "Klistra in innehållet, inte en sökväg. Lämna tomt för standardvärden. Ändringar startar om motorn."
     },
-    "contributors": ["Artificiell intelligens"]
+    "contributors": [
+        "Artificiell intelligens"
+    ]
 }

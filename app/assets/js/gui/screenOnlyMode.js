@@ -5,7 +5,7 @@ const maxTimeout = 2 ** 31 - 1;
 export function screenOnlyText(key) {
     return TRANS_OBJ?.screenOnly?.[key] ?? {
         name: 'Screen sharing mode',
-        title: 'Chess Analysis with A.C.A.S',
+        title: 'Chess Analysis / A.C.A.S',
         banner: '{userscript} for faster and steadier moves (on phones too) or the {server} for a safer external desktop setup',
         install: 'Get the userscript',
         dismiss: 'Dismiss',

@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
     <script src="../assets/js/domain-redirect.js"></script>
-    <title>Help / A.C.A.S</title>
+    <title>Help &amp; Troubleshooting / A.C.A.S</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-    <meta name="description" content="Common questions, troubleshooting and external server help for A.C.A.S.">
+    <meta name="description" content="Fixes for common A.C.A.S issues: userscript not connecting, paused suggestions, screenshare board reading, and Calculation Server ports.">
     <meta name="keywords" content="acas troubleshooting, chess assistant not working, fix chess userscript, frozen tab, no move suggestions">
-    <meta property="og:title" content="Help / A.C.A.S">
-    <meta property="og:description" content="Common questions, troubleshooting and external server help for A.C.A.S.">
+    <meta property="og:title" content="Help &amp; Troubleshooting / A.C.A.S">
+    <meta property="og:description" content="Fixes for common A.C.A.S issues: userscript not connecting, paused suggestions, screenshare board reading, and Calculation Server ports.">
     <meta property="og:url" content="https://acaschess.com/troubleshoot/">
     <meta property="og:site_name" content="A.C.A.S">
     <meta property="og:image" content="https://acaschess.com/assets/images/main.png">
@@ -17,8 +17,8 @@
     <meta property="og:image:height" content="907">
     <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Help / A.C.A.S">
-    <meta name="twitter:description" content="Common questions, troubleshooting and external server help for A.C.A.S.">
+    <meta name="twitter:title" content="Help &amp; Troubleshooting / A.C.A.S">
+    <meta name="twitter:description" content="Fixes for common A.C.A.S issues: userscript not connecting, paused suggestions, screenshare board reading, and Calculation Server ports.">
     <meta name="twitter:image" content="https://acaschess.com/assets/images/main.png">
     <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
     <meta name="robots" content="max-image-preview:large">
@@ -28,13 +28,13 @@
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://pagead2.googlesyndication.com">
     <link rel="stylesheet" type="text/css" href="../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/editorial.css">
     <link rel="stylesheet" href="../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="canonical" href="https://acaschess.com/troubleshoot/">
     <meta property="og:type" content="website">
     <script type="text/javascript"src="../assets/js/tag-manager.js"></script>
     <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
-    <script async="" type="text/javascript" src="../index.js"></script>
     <script defer="" type="text/javascript" src="../assets/libraries/klaro/config.js"></script>
     <script defer="" type="text/javascript" src="../assets/libraries/klaro/klaro.js"></script>
     <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
@@ -53,6 +53,7 @@
                 <a href="../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
                 <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
@@ -74,7 +75,68 @@
             <!-- PAGE CONTENT -->
             <article class="markdown-section-sub markdown-section" id="main">
             <section>
-                <h1 id="help-🛠️" class="page-heading"><span>Help</span><span class="page-heading-icon" aria-hidden="true">&#x1F6DF;</span></h1><p><a href="#not-working">Something not working?</a> / <a href="#pena">Pena AI</a> / <a href="#faq">Common questions</a> / <a href="#external-server">External server</a></p><p class="tip">Browsers freeze code execution on inactive pages, you need to visit the GUI tab from time to time, <strong>keep it at least partly visible on a separate window</strong> or <strong>use the <a target="_about" href="../app?shl=pip">Floating Panel</a> setting</strong>. This prevents A.C.A.S from freezing and not giving any move suggestions.</p>
+                <h1 id="help-🛠️">Help</h1>
+                <nav class="usage-subnav" aria-label="Help sections">
+                    <a href="#quick-fixes">Quick Fixes</a>
+                    <a href="#not-working">Board &amp; Userscript</a>
+                    <a href="#pena">Pena AI</a>
+                    <a href="#faq">Common Questions</a>
+                    <a href="#external-server">External Server</a>
+                </nav>
+                <div id="lottie-animation"></div>
+                <p class="tip">Browsers freeze code execution on inactive pages, so keep the GUI tab visible in a separate window or enable the <a target="_about" href="../app?shl=pip">Floating Panel</a>. That stops A.C.A.S from sleeping while you focus on the chess tab.</p>
+            </section>
+
+            <section>
+                <h2 id="quick-fixes">Quick symptom checker</h2>
+                <div class="acas-table-wrap">
+                    <table class="acas-table">
+                        <thead>
+                            <tr>
+                                <th>Symptom</th>
+                                <th>Usual cause</th>
+                                <th>Quick fix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Suggestions stop after switching tabs</strong></td>
+                                <td>Browser throttled the hidden GUI tab</td>
+                                <td>Enable <a target="_about" href="../app?shl=pip">Floating Panel</a> or place two windows side by side</td>
+                            </tr>
+                            <tr>
+                                <td><strong>No arrows on Chess.com / Lichess</strong></td>
+                                <td>External overlay switch off or Concealment active</td>
+                                <td>Turn on <a target="_about" href="../app?shl=displayMovesOnExternalSite">Moves On External Site</a> and refresh the chess tab</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Board reads wrong pieces on Chess.com</strong></td>
+                                <td>Arcade piece animations enabled</td>
+                                <td>Set Chess.com <em>Piece Animations</em> to <strong>None</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>GUI says userscript isn't installed</strong></td>
+                                <td>Chrome 138+ "Allow User Scripts" permission off</td>
+                                <td>Enable <em>Allow User Scripts</em> in Tampermonkey extension settings and restart Chrome</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pena has no voice audio</strong></td>
+                                <td>Browser autoplay block or missing WebGPU for ZONOS3</td>
+                                <td>Click the speaker icon once, or switch to Browser voice in <a href="#pena">Pena settings</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Local server shows OFFLINE</strong></td>
+                                <td>Port mismatch or blocked local network access</td>
+                                <td>Match the port (default 2800) and allow local network permission in browser site settings</td>
+                            </tr>
+                            <tr>
+                                <td><strong>No moves shown during a check</strong></td>
+                                <td>Engine check-crash guard skipped the position (or wrong turn detected)</td>
+                                <td>See <a href="#why-are-moves-skipped-in-check">Why moves are skipped in check</a> below</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
 
             <section>
@@ -82,15 +144,15 @@
                 <p>Before <a href="https://github.com/Psyyke/A.C.A.S/issues" target="_blank" rel="noopener">making an issue</a>, please read these.</p>
                 <ul>
                     <li><p>Make sure the <a target="_about" href="../app">GUI</a> is active. Do not close the tab.</p></li>
-                    <li><p>Not seeing any moves displayed on the chess site? Make sure <a target="_about" href="../app?shl=displayMovesOnExternalSite">Display Moves On External Site</a> is enabled, then refresh the chess site. If assistance appears and then disappears, check the <a href="../usage/#⚙️-concealment">concealment settings</a>, which can temporarily hide arrows and feedback.</p></li>
+                    <li><p>Not seeing any moves displayed on the chess site? Make sure <a target="_about" href="../app?shl=displayMovesOnExternalSite">Display Moves On External Site</a> is enabled, then refresh the chess site. If assistance appears and then disappears, check the <a href="../usage/visuals-and-privacy/#⚙️-concealment">concealment settings</a>, which can temporarily hide arrows and feedback.</p></li>
                     <li><p>Are you trying to play variants on Chess.com? If so, it's not currently supported very well since I had to rush the project, sorry! Other sites with variants might also be buggy, you can make an issue about that if you want.</p></li>
                     <li><p>Make sure you did <strong>NOT</strong> set "<em>Piece Animations</em>" to "<em>Arcade</em>" on <strong>Chess.com</strong> board settings! Set the "<em>Piece Animations</em>" to "<em>None</em>" so that A.C.A.S can parse the board correctly. Thanks!</p></li>
                     <li>
                         <p>If A.C.A.S complains having no userscript even though it is installed, press down the "shift" key, and then click your browser's refresh button to perform a hard refresh, hopefully clearing the wrongly cached state.</p>
-                        <ul><p>
-                            <li><strong>IMPORTANT:</strong> For users of the Tampermonkey extension (version 5.3+) in a Chrome-based browser, enabling either the "Allow User Scripts" toggle (available in Chrome 138+ via extension settings) or Developer Mode is required.
-                            <a href="https://www.tampermonkey.net/faq.php#Q209" target="_blank" rel="noopener">(Q209: Permission to execute userscripts)</a>.</li>
-                        </p></ul>
+                        <ul>
+                            <li><p><strong>IMPORTANT:</strong> For users of the Tampermonkey extension (version 5.3+) in a Chrome-based browser, enabling either the "Allow User Scripts" toggle (available in Chrome 138+ via extension settings) or Developer Mode is required.
+                            <a href="https://www.tampermonkey.net/faq.php#Q209" target="_blank" rel="noopener">(Q209: Permission to execute userscripts)</a>.</p></li>
+                        </ul>
                     </li>
                     <li><p>Some users are having issues with Firefox and Tampermonkey, so if you're using Firefox you can try Violentmonkey instead of Tampermonkey (on desktop only). Make sure to also use the "Floating Panel" setting if your suggestions appear slowly or the connection stops randomly.</p></li>
                     <li><p><strong>Mobile:</strong> Violentmonkey has known connection issues on mobile devices (the connection between the chess site and the GUI can stop after a few minutes). Please use Tampermonkey instead.</p></li>
@@ -98,7 +160,7 @@
                     <li><p>Nothing is helping? Restart your PC. Try Tampermonkey and a Chromium based browser, such as Chrome. Use the default settings. Keep two windows open at the same time next to each other, one having the GUI and one the chess site.</p></li>
                 </ul>
                 <p>Otherwise, it could be a bug, please make an issue <a href="https://github.com/Psyyke/A.C.A.S/issues/new" target="_blank" rel="noopener">here</a>. Please attempt to figure out what steps or situations usually causes the bug so that it could be replicated by the developers.</p>
-                <blockquote>
+                <div class="tip tip-orange">
                     <p>When making an issue, please be descriptive! Mention,</p>
                     <ul>
                         <li>The chess site and the variant you were playing.</li>
@@ -106,48 +168,34 @@
                         <li>What did you do for the bug to happen, does it happen often? How could I reproduce it?</li>
                         <li>You can also include a screenshot of the browser console (e.g. <code>CTRL + SHIFT + I</code> or right click, inspect, and go to the console tab), look for <strong>grey underlined text</strong> at the beginning of a red background area, on the right side of the screen, which has the word 'A.C.A.S'. That's an error from the userscript.</li>
                     </ul>
-                </blockquote>
+                </div>
             </section>
             <section>
-                <h2 id="pena">Pena AI not working?</h2>
-                <p>Pena's AI runs in the A.C.A.S local server, not in the browser. Here are the usual fixes.</p>
+                <h2 id="pena">Pena Coach not working?</h2>
+                <p>Pena runs locally in your browser with deterministic board analysis and a pre-computed knowledge pack, so there is no language model download to set up. Here are the usual things that trip people up.</p>
                 <ul>
-                    <li><p><strong>Can't connect.</strong> The app server isn't running or can't be reached. Open it and check that the external engine server port in the GUI matches the app server. Pena retries automatically, or you can press Reconnect in his chat. There is no browser AI fallback.</p></li>
-                    <li><p><strong>Pena isn't running.</strong> If the app server is open, press Download Pena or Start Pena in the chat. Errors show up there and as a toast in the app server.</p></li>
-                    <li><p><strong>The download stopped.</strong> Press the button again and it carries on where it left off. Pena needs about 10 GB of free disk space. A file that fails its checksum is deleted and fetched again.</p></li>
-                    <li><p><strong>The browser blocks the connection.</strong> Allow local network access for the A.C.A.S page when prompted. The model service binds only to your own computer. Microphone use still needs HTTPS or localhost.</p></li>
-                    <li><p><strong>The runtime won't start.</strong> Update your graphics driver first. NVIDIA uses CUDA, AMD and Intel use Vulkan, and Macs use Metal. If your card still fails, set Backend to CPU only under Advanced in the app server's Pena AI panel and press Apply &amp; start. It's slow but works anywhere.</p></li>
-                    <li><p><strong>Your own model or adapter won't load.</strong> Use a GGUF supported by the llama-server build you picked under Advanced, with a working chat template. A LoRA must match its base model. Other models are allowed, but not every model understands chess evidence equally well.</p></li>
-                    <li><p><strong>The graphics card ran out of memory or the driver reset.</strong> Stop Pena in the app server, close heavy games or other AI tools, and start him again. Under Advanced, a shorter context or fewer GPU layers can help if it still doesn't fit.</p></li>
-                    <li><p><strong>He's quiet.</strong> He only comments on moves during a standard chess match, but you can chat with him any time. If Only talk when asked is on, he waits until you type or speak to him.</p></li>
-                    <li><p><strong>Pena is missing on mobile.</strong> This is intentional. Pena is hidden and disabled on phones and tablets even when an imported configuration enables him. Narrow desktop windows still work.</p></li>
-                    <li><p><strong>He's slow.</strong> With a match open he first gathers Stockfish, LC0 and Maia evidence, which takes a while, especially for the first answer. A higher Thinking effort also adds time. Set it to Auto or Low, or lower the Evidence amount, for quicker replies.</p></li>
-                    <li><p><strong>The mic does nothing.</strong> Allow microphone access for the GUI page. If the position changes while you're talking, Pena asks you to try again so the answer matches the board.</p></li>
-                    <li><p><strong>No sound.</strong> Browsers block audio until you interact with the page, so click Read aloud once. Pena speaks English, so pick an English voice.</p></li>
-                    <li><p><strong>An answer is withheld.</strong> Pena holds an answer back if it cites evidence he wasn't given, leaks internal model markup or can't fit the position into his context. Try a shorter or more specific question. Answers that do come through can still be wrong, so treat them as a second opinion.</p></li>
-                    <li><p><strong>He doesn't know the clock or your opponent.</strong> That's expected. A.C.A.S can't see the site's clock, time control, ratings or player names, so Pena can't either.</p></li>
+                    <li><p><strong>Pena is quiet.</strong> Automatic alerts only fire for notable mistakes or hanging tactics in standard chess. If <strong>Only talk when asked</strong> is on, Pena waits until you click a coaching button.</p></li>
+                    <li><p><strong>Coaching buttons are hidden.</strong> The buttons appear once a standard chess match (or Play vs A.C.A.S) is open and sending board positions. Non-standard variants are not supported by Pena.</p></li>
+                    <li><p><strong>No sound.</strong> Browsers block audio until you click somewhere on the page first, so toggle the speaker button once. If the built-in ZONOS3 voice cannot load or your device lacks WebGPU, switch to Browser voice in Pena settings.</p></li>
+                    <li><p><strong>Pena doesn't know the clock or opponent rating.</strong> That is normal. A.C.A.S does not read the chess site's clock, time control, or player names, so Pena cannot see them either.</p></li>
                 </ul>
             </section>
                 <section id="faq" itemscope itemtype="https://schema.org/FAQPage">
                     <h2 id="common-questions">Common questions</h2>
                     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h2 id="is-this-a-chess-cheat" itemprop="name">Is A.C.A.S a chess cheat?</h2>
+                        <h2 id="fair-play-and-intended-use" itemprop="name">Can I use A.C.A.S in rated online games?</h2>
                         <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
                             <p itemprop="text">
-                                <b>Do NOT abuse A.C.A.S, use it to actually learn.</b> While we support the most popular chess websites like Chess.com and Lichess.org, A.C.A.S is not intended to be used against other players without their consent. It is not ethical to use it to cheat, and you risk getting banned. The intended use is for self-improvement, analysis, or playing by yourself. There's many ways you can use A.C.A.S to learn.
+                                <b>No.</b> A.C.A.S is built for learning, studying positions, practicing against bots, and reviewing games, not for gaining an unfair advantage against other players. Always respect the fair-play policies of Chess.com, Lichess, and any other site you play on.
                             </p>
                         </div>
                     </div>
 
                     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h2 id="how-to-play-more-legit" itemprop="name">How do I play more legitimately with A.C.A.S?</h2>
+                        <h2 id="how-to-learn-with-acas" itemprop="name">What is the best setup for learning and studying?</h2>
                         <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
                             <p itemprop="text">
-                                To play legitimately, vary your move times, avoid perfect accuracy, allow position swings, be mindful of "blurs" (switching browser tabs), balance speed and accuracy, limit fast moves in long games, match your rating, avoid showing extreme consistency, and... ugh, so many things.
-                            </p>
-                            <p>
-                               AI detection systems track these types of behavioral patterns to spot unfair play, so it's best to play honestly. Sooner or later <b>you will get banned</b> for following engine moves directly. Don't be that guy.
-                                For learning purposes, you can disable the <a target="_about" href="../app?shl=displayMovesOnExternalSite">Moves On External Site</a> setting to only see advice when you choose, allowing you to improve your skills naturally.
+                                Turn on <a href="../usage/learning-and-pena/#⚙️-learning-mode">Learning Mode</a> so suggestions stay hidden until after you play your move, then review mistakes right in the Floating Panel. You can also set <a href="../usage/settings/#⚙️-move-detail">Move Detail</a> to Piece-only so you still calculate the destination square yourself, or enable <a href="../usage/learning-and-pena/#pena">Pena AI</a> with "Don't give away moves" to get plain-English hints and threat explanations.
                             </p>
                         </div>
                     </div>
@@ -156,25 +204,7 @@
                         <h2 id="why-is-it-not-working" itemprop="name">Why is A.C.A.S not working for me?</h2>
                         <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
                             <p itemprop="text">
-                                If A.C.A.S is not working, the supported site may have changed or become unsupported. Please report issues so we can make updates. It's also possible that edge cases (<i>such as unusual devices or rare Linux distributions</i>) may cause problems. Our goal is for A.C.A.S to work on most devices, so inform us if you encounter persistent issues. Before reporting or giving negative reviews, please read the <a href="#not-working">help</a> page.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h2 id="does-this-have-an-automove-setting" itemprop="name">Does A.C.A.S have an automove setting?</h2>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">
-                                Yes, A.C.A.S offers an automove setting (a bot that can play for you) which is currently only supported on Chess.com. This setting is hidden by default to prevent misuse, as most people would use automove in online matches, which is against Terms of Service. Automove exists mainly for debugging and quality control. For developer instructions, see the <a href="../development">development</a> page.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h2 id="why-did-i-get-banned-wasn39t-this-impossible-to-detect" itemprop="name">Why did I get banned?</h2>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">
-                                Chess engines play differently than humans, making it easy for detection systems to catch statistical anomalies. For example, <b>chess.com bans around 16,000 players for fair play abuse each month</b>. They're quite good at detecting engines. As the saying goes, <b>you're not him</b>, so don't think you can get away with abusing A.C.A.S.
+                                If A.C.A.S stops reading a board, the chess site may have updated its HTML layout. Check the troubleshooting list above first (especially keeping the GUI tab active or using the Floating Panel). If it still fails, open an issue on GitHub with your browser, chess site, and console log so we can update the board parser.
                             </p>
                         </div>
                     </div>
@@ -183,42 +213,17 @@
                         <h2 id="why-is-en-passant-missing" itemprop="name">Why isn't an en passant move suggested?</h2>
                         <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
                             <p itemprop="text">
-                                En passant is legal only on the move immediately after an opponent advances a pawn by two squares. If A.C.A.S starts tracking a game mid-position or reconnects after a refresh, it may not have enough move history to reconstruct that temporary right. Keep A.C.A.S connected from the start of the game; if it misses the relevant move history, the engine cannot suggest an en passant move that the tracked position does not mark as legal.
+                                En passant is only legal right after an opponent pushes a pawn two squares. If you open A.C.A.S mid-game or refresh the page right after that pawn move, A.C.A.S didn't see the previous position so it has no way of knowing en passant is legal. Keep A.C.A.S connected from the start of the game so it sees every move.
                             </p>
                         </div>
                     </div>
 
                     <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h2 id="chess-engine-terms-explained" itemprop="name">What do common chess engine terms mean?</h2>
+                        <h2 id="why-are-moves-skipped-in-check" itemprop="name">Why does A.C.A.S skip moves when a king is in check?</h2>
                         <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <dl>
-                                <dt><strong>Move</strong></dt>
-                                <dd>A "move" in a chess engine refers to each time a piece is moved from one square to another.</dd>
-
-                                <dt><strong>Half-Move (Ply)</strong></dt>
-                                <dd>A single action by one player. A complete turn has two plies: one for White and one for Black.</dd>
-
-                                <dt><strong>Depth</strong></dt>
-                                <dd>The number of plies (half-moves) the engine analyzes ahead. A higher depth leads to stronger moves but takes more time.</dd>
-
-                                <dt><strong>Evaluation (Eval)</strong></dt>
-                                <dd>A numerical value indicating who is ahead in a position. Positive means White is better; negative means Black is better. A.C.A.S shows this visually with a bar next to the board.</dd>
-
-                                <dt><strong>Nodes</strong></dt>
-                                <dd>The number of positions the engine has checked. More nodes means deeper and more accurate calculations.</dd>
-
-                                <dt><strong>NNUE (Neural Network)</strong></dt>
-                                <dd>A neural network-based evaluation, letting engines make more human-like and accurate assessments of a position.</dd>
-
-                                <dt><strong>Movetime</strong></dt>
-                                <dd>The time given for the engine to think before making a move. More time generally gives stronger moves.</dd>
-
-                                <dt><strong>Chess Elo (Rating)</strong></dt>
-                                <dd>A numerical measurement of a player’s or engine’s playing strength. Beginners: under 1000; club players: 1600–2200; grandmasters: above 2500; top engines: above 3500.</dd>
-
-                                <dt><strong>FEN</strong></dt>
-                                <dd>Forsyth–Edwards Notation: describes the exact position of all pieces on the chess board using a standard string. Example starting position: <code>rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR</code></dd>
-                            </dl>
+                            <p itemprop="text">
+                                Standard chess engines crash if they are handed a position where the side to move is already attacking the opponent's king (which can happen briefly when a board update or turn detection lags during a check). To stop the engine from crashing, A.C.A.S intentionally skips calculating that position until the board state settles. If you also notice the engine occasionally showing only one move or playing obvious blunders, check your <a href="../usage/engines/#⚙️-engine-elo">Engine Elo</a> and <a href="../usage/settings/#⚙️-move-suggestions">Move Suggestions</a> settings: lower Elo caps (especially on Stockfish) intentionally weaken moves, and forced check evasions only have one or a few legal replies.
+                            </p>
                         </div>
                     </div>
                 </section>
@@ -230,19 +235,19 @@
             <ol>
                 <li><strong>Google Chrome / Edge</strong>
                     <ul>
-                        <li>Click the lock/config icon in the address bar → <a href="chrome://settings/content/siteDetails?site=https%3A%2F%2Facaschess.com" target="_blank"><strong>Site settings</strong></a>.</li>
+                        <li>Click the lock/config icon in the address bar <svg class="inline-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg> <a href="chrome://settings/content/siteDetails?site=https%3A%2F%2Facaschess.com" target="_blank"><strong>Site settings</strong></a>.</li>
                         <li>Enable <strong>Local network access</strong> and <strong>Installable / Apps on device</strong> permissions.</li>
                     </ul>
                 </li>
                 <li><strong>Mozilla Firefox</strong>
                     <ul>
-                        <li>Click the shield or lock icon → <strong>Permissions</strong>.</li>
+                        <li>Click the shield or lock icon <svg class="inline-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg> <strong>Permissions</strong>.</li>
                         <li>Allow <strong>Local network</strong> and <strong>Device access</strong>.</li>
                     </ul>
                 </li>
                 <li><strong>Safari (macOS / iOS)</strong>
                     <ul>
-                        <li>Open <strong>Settings → Safari → Advanced → Experimental Features</strong> (macOS) or <strong>Settings → Safari</strong> (iOS).</li>
+                        <li>Open <strong>Settings <svg class="inline-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg> Safari <svg class="inline-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg> Advanced <svg class="inline-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg> Experimental Features</strong> (macOS) or <strong>Settings <svg class="inline-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg> Safari</strong> (iOS).</li>
                         <li>Ensure <strong>Local network access</strong> is enabled.</li>
                     </ul>
                 </li>
@@ -292,7 +297,7 @@
             </div>
         </footer>
     </main>
-    <script async="" src="../assets/js/site-additional-content.js"></script>
-    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+    <script defer="" src="../assets/libraries/bodymovin/lottie.js"></script>
+    <script defer="" src="../assets/js/site-additional-content.js"></script>
 </body>
 </html>

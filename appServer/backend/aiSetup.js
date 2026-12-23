@@ -6,36 +6,78 @@ import { chmod, mkdir, readdir, readFile, rename, rm, stat, statfs, writeFile } 
 import path from 'node:path';
 
 // Everything Pena downloads is pinned by size and SHA-256, so a changed upstream
-// file can never be run. Official llama.cpp builds run Atomic's inkling2_loop
-// layout from b12633 on.
+// file can never be run.
 const RUNTIME_TAG = 'b12633';
 const RUNTIME_BASE = `https://github.com/ggml-org/llama.cpp/releases/download/${RUNTIME_TAG}/`;
 const asset = (name, bytes, sha256) => Object.freeze({ name, bytes, sha256, url: RUNTIME_BASE + name });
 
-export const PENA_LORA = Object.freeze({
-    name: 'pena-lora.gguf', bytes: 39387680,
-    sha256: '7601536b68f9e7c10999daa0306a0430ce5d1fe4943ec570a7ee1918a9e992a4',
-    url: 'https://huggingface.co/Hakorr/Pena/resolve/499376296cc03cb4c964bf1a148371f1150ae3f2/pena-lora.gguf'
+// Verified GPLv3-compatible (Apache-2.0) Pena models pinned by exact size and SHA-256.
+// All desktop models default to enableThinking: false (empirically proven zero <think> leaks & better coaching).
+export const QWEN3_4B_MODEL = Object.freeze({
+    name: 'Qwen3-4B-Q4_K_M.gguf', bytes: 2497281312,
+    sha256: 'f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a',
+    url: 'https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf',
+    license: 'Apache-2.0', vramGB: 3.3, minVramMiB: 4000, recommended: true, enableThinking: false
 });
-// The adapter includes the refusal-removal edit, so it needs the matching plain base. It's opt-in through Advanced.
-export const LORA_BASE_MODEL = Object.freeze({
-    name: 'Inkling-2-Mini-AD-IQ2_M.gguf', bytes: 8665091680,
-    sha256: '7321d77bd62fb1b4ee620ec12e677a4b4b99668d083c1e6e350fd1c3376e29bf',
-    url: 'https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF/resolve/4f0c56af7e0c242e620be6394983d245b8c3fd27/Inkling-2-Mini-AD-IQ2_M.gguf'
+export const QWEN3_4B_2507_MODEL = Object.freeze({
+    name: 'Qwen3-4B-Instruct-2507-Q4_K_M.gguf', bytes: 2497281120,
+    sha256: '3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597',
+    url: 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf',
+    license: 'Apache-2.0', vramGB: 3.3, minVramMiB: 4000, recommended: true, enableThinking: false
 });
-// The default: uncensored Inkling on its own. In local tests the LoRA misread piece geometry far more often.
-const UNCENSORED_MODEL = Object.freeze({
-    name: 'Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf', bytes: 8665091680,
-    sha256: 'fca99d488bff5d401c8bc6b0110c5377c743f0ffb3a6d19c1ae4a3b9071fa2cd',
-    url: 'https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF/resolve/82b34b9b0e5bc2e3e7b6d617ec8cc3e0f9692ee2/Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf'
+export const QWEN3_8B_MODEL = Object.freeze({
+    name: 'Qwen3-8B-Q4_K_M.gguf', bytes: 5027784512,
+    sha256: '120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4',
+    url: 'https://huggingface.co/unsloth/Qwen3-8B-GGUF/resolve/a6adef130ffb23ddaf1a62fec9dced968c9bc482/Qwen3-8B-Q4_K_M.gguf',
+    license: 'Apache-2.0', vramGB: 5.8, minVramMiB: 7500, recommended: false, enableThinking: false
 });
-// Opt-in through Advanced: a dense Gemma 4 12B with its refusals abliterated. Thinking stays off like Inkling.
-const GEMMA_MODEL = Object.freeze({
-    name: 'gemma-4-12B-it-uncensored-Q4_K_M.gguf', bytes: 7381382208,
-    sha256: '6f78e675eddd0f1ec8079ba4f66193880e14dfcb42002b6bd72c18ad7c365494',
-    url: 'https://huggingface.co/TrevorJS/gemma-4-12B-it-uncensored-GGUF/resolve/d878d412b001a720b9a62eaac432d00aac9d1b4f/gemma-4-12B-it-uncensored-Q4_K_M.gguf'
+export const QWEN3_14B_MODEL = Object.freeze({
+    name: 'Qwen3-14B-Q4_K_M.gguf', bytes: 9001753984,
+    sha256: '5eaa0870bd81ed3b58a630a271234cfa604e43ffb3a19cd68e54a80dd9d52a66',
+    url: 'https://huggingface.co/unsloth/Qwen3-14B-GGUF/resolve/a04a82c4739b3ef5fa6da7d10261db2c67dd1985/Qwen3-14B-Q4_K_M.gguf',
+    license: 'Apache-2.0', vramGB: 9.8, minVramMiB: 13500, recommended: false, enableThinking: false
 });
-export const PENA_MODELS = Object.freeze({ inkling: UNCENSORED_MODEL, gemma: GEMMA_MODEL });
+export const RECOMMENDED_DESKTOP_MODEL = QWEN3_4B_2507_MODEL;
+
+export const PENA_MODELS = Object.freeze({
+    'qwen3-4b': QWEN3_4B_MODEL,
+    'qwen3-4b-2507': QWEN3_4B_2507_MODEL,
+    'qwen3-8b': QWEN3_8B_MODEL,
+    'qwen3-14b': QWEN3_14B_MODEL
+});
+
+// Optional local LoRA-v5 adapters for desktop calculation-server experiments (exact size and SHA-256).
+const PENA_LORA_BASE = 'https://huggingface.co/Hakorr/pena-coach-qwen3/resolve/main/';
+export const PENA_LORA_PRESETS = Object.freeze({
+    'qwen3-4b-2507': Object.freeze({
+        name: 'pena-coach-qwen3-4b-2507-v5-q8_0.gguf',
+        bytes: 70224256,
+        sha256: 'b3064aae25c1898784d6b9121a8343a985af437e585b37e199ded1a9e2030474',
+        url: `${PENA_LORA_BASE}pena-coach-qwen3-4b-2507-v5-q8_0.gguf`,
+        baseModel: 'qwen3-4b-2507',
+        scale: 1.0,
+        version: 'v5'
+    }),
+    'qwen3-8b': Object.freeze({
+        name: 'pena-coach-qwen3-8b-v5-q8_0.gguf',
+        bytes: 92784960,
+        sha256: '9970660e1b40268f305bdf8a5fd393de89a187b635b1ad5dfe78ff4e81c7aad5',
+        url: `${PENA_LORA_BASE}pena-coach-qwen3-8b-v5-q8_0.gguf`,
+        baseModel: 'qwen3-8b',
+        scale: 1.0,
+        version: 'v5'
+    })
+});
+
+export function chooseRecommendedDesktopModel({ totalVramMiB = null, hasGpu = true, hasLoraFor = null } = {}) {
+    const loraAvailable = id => (typeof hasLoraFor === 'function' ? Boolean(hasLoraFor(id)) : Boolean(hasLoraFor?.[id]));
+    const vram = Number.isFinite(totalVramMiB) ? totalVramMiB : null;
+    if(!hasGpu || (vram !== null && vram < 4000)) return 'pena-director-instant';
+    if(vram === null) return 'qwen3-4b-2507';
+    if(vram >= 13500) return loraAvailable('qwen3-8b') ? 'qwen3-8b' : 'qwen3-14b';
+    if(vram >= 7500) return 'qwen3-8b';
+    return 'qwen3-4b-2507';
+}
 
 export const PENA_RELEASE = Object.freeze({
     runtimeTag: RUNTIME_TAG,
@@ -67,9 +109,10 @@ export const PENA_RELEASE = Object.freeze({
         'darwin-x64-cpu': { backend: 'cpu', files: [
             asset('llama-b12633-bin-macos-x64.tar.gz', 12382012, '42e69b4d89531197ec0551f288347a71856c4613e52030196486b888c82b8892')] }
     }),
-    model: UNCENSORED_MODEL,
+    model: QWEN3_4B_2507_MODEL,
     models: PENA_MODELS,
-    lora: null
+    lora: PENA_LORA_PRESETS['qwen3-4b-2507'],
+    loras: PENA_LORA_PRESETS
 });
 
 export function chooseRuntime({ platform, arch, nvidiaDriver = 0, preference = 'auto' }) {
@@ -172,19 +215,25 @@ export class PenaSetup extends EventEmitter {
 
     customMode(settings = this.getSettings()) { return Boolean(settings.executablePath && settings.modelPath); }
 
-    // The release with the model picked in settings, falling back to the release's own default.
+    // The release with the model picked in settings, automatically paired with its matching Pena LoRA-v5 adapter.
     chosenRelease(settings = this.getSettings()) {
-        const model = this.release.models?.[settings.model] || this.release.model;
-        return model === this.release.model ? this.release : { ...this.release, model };
+        const hasRequested = Boolean(settings.model && this.release.models?.[settings.model]);
+        const modelKey = hasRequested ? settings.model : 'qwen3-4b-2507';
+        const model = hasRequested ? this.release.models[modelKey] : this.release.model;
+        const lora = this.release.loras?.[modelKey] ?? (model === this.release.model ? this.release.lora : null);
+        return { ...this.release, model, lora: lora || null };
     }
 
     // Only paths this class recorded after a verified install count as installed.
     installed(settings = this.getSettings()) {
-        const { runtime, models, lora } = this.manifest;
+        const { runtime, models, lora, loras } = this.manifest;
         const release = this.chosenRelease(settings);
+        const loraOk = !release.lora
+            || loras?.[release.lora.name] === release.lora.sha256
+            || lora?.sha256 === release.lora.sha256;
         return Boolean(runtime?.tag === release.runtimeTag && runtime.executable
             && models?.[release.model.name] === release.model.sha256
-            && (!release.lora || lora?.sha256 === release.lora.sha256));
+            && loraOk);
     }
 
     status() {
@@ -292,8 +341,10 @@ export class PenaSetup extends EventEmitter {
         const modelReady = this.manifest.models?.[release.model.name] === release.model.sha256
             && await stat(modelPath).then(s => s.size === release.model.bytes, () => false);
         const loraPath = release.lora ? this.file('models', release.lora.name) : '';
-        const loraReady = !release.lora || this.manifest.lora?.sha256 === release.lora.sha256
-            && await stat(loraPath).then(s => s.size === release.lora.bytes, () => false);
+        const loraHashMatches = release.lora
+            && (this.manifest.loras?.[release.lora.name] === release.lora.sha256 || this.manifest.lora?.sha256 === release.lora.sha256);
+        const loraReady = !release.lora || (loraHashMatches
+            && await stat(loraPath).then(s => s.size === release.lora.bytes, () => false));
 
         const downloads = [
             ...(runtimeReady ? [] : build.files.map(file => ({ file, item: 'runtime' }))),
@@ -348,13 +399,20 @@ export class PenaSetup extends EventEmitter {
             if(!file || ready) continue;
             await rename(this.downloadPath(file), target);
             if(item === 'model') this.manifest.models = { ...this.manifest.models, [file.name]: file.sha256 };
-            else this.manifest.lora = { name: file.name, sha256: file.sha256 };
+            else {
+                this.manifest.lora = { name: file.name, sha256: file.sha256 };
+                this.manifest.loras = { ...this.manifest.loras, [file.name]: file.sha256 };
+            }
             await this.saveManifest();
         }
         if(!release.lora && this.manifest.lora) { delete this.manifest.lora; await this.saveManifest(); }
-        // Every model you can pick stays on disk, so switching back doesn't download it again.
-        const keep = new Set([...Object.values(this.release.models || {}), release.model, release.lora]
-            .filter(Boolean).map(file => file.name));
+        // Every model and LoRA you can pick stays on disk, so switching back doesn't download it again.
+        const keep = new Set([
+            ...Object.values(this.release.models || {}),
+            ...Object.values(this.release.loras || {}),
+            release.model,
+            release.lora
+        ].filter(Boolean).map(file => file.name));
         const models = Object.fromEntries(Object.entries(this.manifest.models || {}).filter(([name]) => keep.has(name)));
         if(Object.keys(models).length !== Object.keys(this.manifest.models || {}).length) {
             this.manifest.models = models;

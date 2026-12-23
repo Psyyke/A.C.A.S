@@ -1,4 +1,3 @@
-import { incrementUserUsageStat } from './gui/stats.js';
 import { variantConfig, parseVariantMove, positionKey, parseVariantFen } from './misc/variantPosition.js';
 import { formatMoveNotation, getMoveSan, cacheMoveSan, createVariantSan } from './misc/moveNotation.js';
 import { getEngineWorkerConfig } from './instance/engineWorker.js';
@@ -285,7 +284,6 @@ export default class FairyAnalysis {
             try {
                 this.setOption('MultiPV', multiPV);
                 this.uci('position fen ' + job.fen);
-                try { incrementUserUsageStat('engineCalculations'); } catch(error) {}
                 this.uci(`go depth ${depth}${moves?.length ? ` searchmoves ${moves.join(' ')}` : ''}`);
             } catch(error) {
                 this.rebootEngine(error);

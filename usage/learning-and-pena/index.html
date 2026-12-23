@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Learning Mode, Move Ratings &amp; Pena AI / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Review moves after playing with Learning Mode, track Move Ratings and estimated Elo, get coaching from Pena AI, and set up Move TTS.">
+    <meta property="og:title" content="Learning Mode, Move Ratings &amp; Pena AI / A.C.A.S">
+    <meta property="og:description" content="Review moves after playing with Learning Mode, track Move Ratings and estimated Elo, get coaching from Pena AI, and set up Move TTS.">
+    <meta property="og:url" content="https://acaschess.com/usage/learning-and-pena/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-pena-hero.jpg">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1903">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Learning Mode, Move Ratings &amp; Pena AI / A.C.A.S">
+    <meta name="twitter:description" content="Review moves after playing with Learning Mode, track Move Ratings and estimated Elo, get coaching from Pena AI, and set up Move TTS.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-pena-hero.jpg">
+    <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/usage/learning-and-pena/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Learning Mode, Move Ratings, Pena AI & Voice | A.C.A.S Usage Guide","description":"Review your moves after playing with Learning Mode, track Move Ratings and estimated Elo, coach live with Pena AI, and set up spoken Move TTS.","mainEntityOfPage":"https://acaschess.com/usage/learning-and-pena/","image":"https://acaschess.com/assets/images/main.png","author":{"@type":"Person","name":"Haka"},"about":{"@type":"SoftwareApplication","name":"A.C.A.S","applicationCategory":"GameApplication","operatingSystem":"Web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Usage Guide","item":"https://acaschess.com/usage/"},{"@type":"ListItem","position":3,"name":"Learning & Pena","item":"https://acaschess.com/usage/learning-and-pena/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/" aria-current="page"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content">
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Usage Guide</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Learning & Pena</span>
+                    </nav>
+                    <h1>Learning Mode, Move Ratings &amp; Pena AI</h1>
+                    <nav class="usage-subnav" aria-label="Usage sections">
+                        <a href="../">Overview</a>
+                        <a href="../screenshare/">Screenshare</a>
+                        <a href="../calculation-server/">Local Server</a>
+                        <a href="../engines/">Engines & Books</a>
+                        <a href="../settings/">Settings & Timing</a>
+                        <a href="../learning-and-pena/" aria-current="page">Learning & Pena</a>
+                        <a href="../visuals-and-privacy/">Visuals & Privacy</a>
+                    </nav>
+                    <div class="guide-glance">
+                        <div class="guide-glance-item"><span class="guide-glance-label">Learning Mode</span><span class="guide-glance-value">Hides live hints and reviews your move only after you play it</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Pena AI Coach</span><span class="guide-glance-value">Stockfish-verified explanations, synced arrows, and voice (100% local)</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Move Ratings</span><span class="guide-glance-value">Grades moves by win-chance drop plus Maia 3 single-game Elo estimates</span></div>
+                    </div>
+                </section>
+                <section id="usage-finder" class="usage-finder" data-search-index="../../assets/data/site-search-index.json" data-site-root="../../" data-current-page="usage/learning-and-pena/">
+                    <button type="button" class="usage-finder-toggle" aria-expanded="false" aria-controls="usage-finder-panel"><i class="bi bi-search"></i><span>Find on this page</span><i class="bi bi-chevron-up usage-finder-chevron"></i></button>
+                    <div class="usage-finder-panel" id="usage-finder-panel">
+                        <input id="usage-finder-input" type="search" placeholder="Search this guide..." autocomplete="off" spellcheck="false" aria-label="Search this guide">
+                        <div class="usage-finder-list"></div>
+                        <p class="usage-finder-empty" hidden>Nothing here matches that. Try the <a href="../">Usage Guide overview</a> or <a href="../../troubleshoot/">Help</a>.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2 id="⚙️-learning-mode">Learning Mode</h2>
+                    <p><a target="_blank" href="../../app?shl=learningMode">Learning Mode</a> reviews a move <strong>after you've played it</strong> instead of telling you what to play. The GUI shows the position before your last move, the profile's engine suggestions and a rating of the move you played. The board being one move behind is intentional!</p>
+                    <p>It uses the engine selected in that profile with its Elo and search settings, so a Maia review can differ from a Stockfish review. Ordinary Move Ratings use a separate Fairy Stockfish engine instead. Keep A.C.A.S connected while playing, because it needs the recorded positions.</p>
+                    <p class="tip">Learning Mode may not work well with Maia 2 or 3. Their ratings give an approximate idea of the likely outcome. Try Stockfish for more reliable tactical reviews.</p>
+                    <p>Live move arrows and opening book hints from a learning profile aren't sent to the chess site's board. Move TTS reads the move's rating instead of the next suggestion. Learning profiles also ignore Moves On Demand, Only Own Turn and Always My Turn so both sides of the position get recorded.</p>
+
+                    <h3>Display Board and Evaluation</h3>
+                    <p>The <a target="_blank" href="../../app?shl=pipBoard">Display Board</a> checkbox in Floating Panel settings controls the board in both normal and Learning Mode. Turn it off for a compact learning panel with the opening, rating counts and move feedback. <a target="_blank" href="../../app?shl=pipEval">Display Evaluation</a> separately controls the evaluation bar and score in every mode. The GUI's main board and move review work as usual.</p>
+                    <p>Hiding the board pauses the panel's animation and disables the animation controls without clearing your saved choices. Showing it again resumes the animation when a review is available. It doesn't close the panel or affect its keep-alive purpose.</p>
+
+                    <h3>Animate Best Line</h3>
+                    <p><a target="_blank" href="../../app?shl=learningPvAnimation">Animate Best Line</a> replays the engine's preferred continuation in the Floating Panel when it found a different move from yours. A line is a sequence of moves and replies. Display Board must be enabled to see it.</p>
+                    <p><a target="_blank" href="../../app?shl=learningPvAnimationStopOnEnemyMove">Stop After Enemy Move</a> ends the replay when the opponent plays their real reply. Disable it to keep watching the review until your next move.</p>
+                    <p class="tip">Learning Mode belongs to a profile and doesn't disable other profiles that still give live suggestions. If you only want reviews, turn those off.</p>
+
+                    <h2 id="⚙️-feedback">Move Ratings and Feedback</h2>
+                    <p><a target="_blank" href="../../app?shl=enableMoveRatings">Move Ratings</a> compare your played move with the best move found by a separate Fairy Stockfish engine. <a target="_blank" href="../../app?shl=enableEnemyFeedback">Opponent Ratings</a> do the same for the other player. These review moves already played and don't predict the next one.</p>
+                    <p><a target="_blank" href="../../app?shl=feedbackEngineDepth">Search Depth</a> in Feedback Settings controls the separate review engine. Higher depth gives a better look at the position but takes longer and uses more processing power. Your main engine keeps its own search settings. In Learning Mode, the selected profile's engine does the review instead.</p>
+                    <p>Ratings compare how much winning chance your move lost relative to the engine's top pick, including forced mates:</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="\Delta W = W(\text{best move}) - W(\text{your move})" data-fallback="Delta W = W(best move) - W(your move)" role="math" aria-label="Delta W equals W of best move minus W of your move"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="W(\cdot) \in [0\%, 100\%]"><i>W</i>(&middot;) &isin; [0%, 100%]</span> is the position's estimated winning chance after a move and <span class="acas-math-inline" data-latex="\Delta W">&Delta;<i>W</i></span> is the win-chance drop used to assign the label below. Labels are calculated by A.C.A.S rather than the chess site, so they won't always match the site's post-game review.</p>
+                    </div>
+                    <ul>
+                        <li><a target="_blank" href="../../app?shl=feedbackOnExternalSite">Feedback On External Site</a> puts the move rating badge directly on the chess site's board (independent of Moves On External Site and Render On External Site).</li>
+                        <li><a target="_blank" href="../../app?shl=feedbackEmojis">Feedback Emojis</a> toggles the rating icons beside moves (covering Best, Better than engine, Excellent, Good, Neutral, Weak, Inaccuracy, Mistake, Blunder, Catastrophic, and Book moves). Turning them off doesn't stop the review.</li>
+                        <li><a target="_blank" href="../../app?shl=feedbackInPip">Feedback In Floating Panel</a> shows compact move feedback inside the Picture-in-Picture window.</li>
+                        <li><a target="_blank" href="../../app?shl=feedbackMoveCounts">Move Counts In Floating Panel</a> adds running totals for each rating category outside Learning Mode (enable Feedback In Floating Panel too).</li>
+                    </ul>
+
+                    <!-- Editable A.C.A.S-styled SVG Chart: Win-chance grading thresholds from moveGrade.js -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 218" role="img" aria-label="Horizontal scale showing A.C.A.S move rating bands from Best under 0.75 percent win chance loss up to Catastrophic at 35 percent and above">
+                            <rect x="0" y="0" width="760" height="218" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17.5" font-weight="800" fill="#213a43">Move Rating Cutoffs by Win-Chance Lost (moveGrade.js)</text>
+                            <text x="380" text-anchor="middle" y="42" font-family="Rubik, sans-serif" font-size="13" font-weight="600" fill="#5b747e">Exact thresholds used by Learning Mode and Move Ratings. See our eval math post for the full curve.</text>
+
+                            <line x1="175" y1="56" x2="175" y2="192" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="300" y1="56" x2="300" y2="192" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="425" y1="56" x2="425" y2="192" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="550" y1="56" x2="550" y2="192" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="675" y1="56" x2="675" y2="192" stroke="#e6eef0" stroke-width="1"/>
+
+                            <text x="165" y="75" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#213a43">Best / Excellent</text>
+                            <rect x="175" y="62" width="12" height="17" rx="3" fill="#196b47"/>
+                            <text x="194" y="75" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">&lt; 0.75%</text>
+
+                            <text x="165" y="100" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#213a43">Good</text>
+                            <rect x="175" y="87" width="24" height="17" rx="3" fill="#2c7a5b"/>
+                            <text x="206" y="100" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#2c7a5b">&lt; 1.75%</text>
+
+                            <text x="165" y="125" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#213a43">Weak / Neutral</text>
+                            <rect x="175" y="112" width="63" height="17" rx="3" fill="#4d7785"/>
+                            <text x="245" y="125" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">1.75% to 5%</text>
+
+                            <text x="165" y="150" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#213a43">Inaccuracy / Mistake</text>
+                            <rect x="175" y="137" width="125" height="17" rx="3" fill="#8da7ad"/>
+                            <rect x="300" y="137" width="125" height="17" rx="3" fill="#d9921e"/>
+                            <text x="433" y="150" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">5-10% / 10-20%</text>
+
+                            <text x="165" y="175" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#213a43">Blunder / Catastrophic</text>
+                            <rect x="175" y="162" width="263" height="17" rx="3" fill="#c95b5b"/>
+                            <rect x="438" y="162" width="237" height="17" rx="3" fill="#a62b2b"/>
+                            <text x="682" y="175" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">20-35%+</text>
+
+                            <text x="175" y="208" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0%</text>
+                            <text x="300" y="208" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">10%</text>
+                            <text x="425" y="208" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">20%</text>
+                            <text x="550" y="208" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">30%</text>
+                            <text x="675" y="208" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">40%</text>
+                        </svg>
+                        <figcaption>Read <a href="../../blog/how-chess-eval-and-blunders-work/">How Chess Eval Bars and Blunder Ratings Work</a> for the exact S-curve math behind these bands.</figcaption>
+                    </figure>
+
+                    <h3>Estimated Elo and Accuracy</h3>
+                    <p><a target="_blank" href="../../app?shl=feedbackEloEstimate">Estimated Elo &amp; Accuracy</a> shows a live ballpark rating and accuracy percentage like <code>Elo 1500 (87%)</code>. It has its own checkbox and works even with Move Ratings and Learning Mode turned off, reviewing moves quietly in the background without showing badges.</p>
+                    <p>In standard chess, Maia 3 estimates your Elo (600 to 2600) by checking which rating level would most likely play your moves once at least 6 moves have been played after move 4. Before Maia has enough moves, or in chess variants, A.C.A.S falls back to a simpler score based on advantage lost against Fairy Stockfish. Normal mode estimates both players, while Learning Mode scores only your reviewed moves.</p>
+                    <p class="tip">Treat the single-game Elo as a rough ballpark, not your true rating. One blunder can swing a game's estimate, and bots don't always play like humans at their stated rating.</p>
+
+
+                    <h2 id="pena">Pena Coach</h2>
+                    <p>Pena is your local chess coach inside A.C.A.S. Instead of only drawing engine arrows, Pena explains plans, points out threats, draws teaching arrows synced to each sentence, and walks you through key turning points after a game. Coaching is English-only and covers standard chess.</p>
+
+                    <h3>Getting started</h3>
+                    <p>Turn on <a target="_blank" href="../../app?shl=penaEnabled">Pena</a> in the GUI settings. There is no language model to download or GPU setup needed. Pena runs right away in your browser using deterministic board analysis and a compact pre-computed knowledge pack:</p>
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Part</th>
+                                    <th>Runs where</th>
+                                    <th>What it does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Board analysis</strong></td>
+                                    <td>Local JavaScript</td>
+                                    <td>Checks piece safety, pins, exchanges, threats, king shelter, and pawn breaks directly on the board</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Knowledge pack</strong></td>
+                                    <td>Local cached shards</td>
+                                    <td>Opening plans, trap alerts, endgame rules, and coaching explanations with zero runtime LLM</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Voice (optional)</strong></td>
+                                    <td>Browser or ZONOS3</td>
+                                    <td>Reads explanations aloud using ZONOS3 (downloaded only when turned on) or your browser's English voice</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>To use Pena directly without attaching to a chess site, open the <a href="../../coach/">standalone PenaCoach page</a>. It runs the same coaching engine and knowledge pack with FEN or PGN loading, What-if testing, multi-step Why? explanations, concept lessons, and game review.</p>
+
+                    <h3>Using Pena</h3>
+                    <p>During a live game (or in Play vs A.C.A.S), Pena offers adaptive question buttons for hints, plans, threats, worst pieces, pawn breaks, trades, king safety, targets, and endgames. Open <strong>What if...</strong> to test any legal move before playing it, open <strong>Concept lessons</strong> for interactive mini-boards, or click <strong>Review game</strong> to step through the turning points after a match.</p>
+                    <p>Because Pena computes every move, square, and tactic directly from the board instead of asking a chatbot to guess, it never invents illegal moves or missing pieces. It still cannot see the chess site's clock, ratings, or player names.</p>
+
+                    <h3>Pena settings</h3>
+                    <p>Click the settings cog next to Pena in the GUI to tweak how it behaves:</p>
+                    <ul>
+                        <li><strong>Only talk when asked:</strong> turns off automatic blunder alerts so Pena stays quiet until you click a coaching button.</li>
+                        <li><strong>Live board teaching:</strong> draws arrows, highlights, and step-by-step example line previews over the board synced to the sentence Pena is explaining.</li>
+                        <li><strong>Automatic comments:</strong> sets how often Pena speaks up after moves during a game (Quiet, Normal, or Chatty).</li>
+                        <li><strong>Voice:</strong> toggle the speaker icon to hear Pena talk. Use the built-in ZONOS3 voice (runs locally in your browser and accepts a custom voice clip), fall back to your browser's built-in English voice, or mute it.</li>
+                    </ul>
+
+                    <h3>Privacy</h3>
+                    <p>Everything runs locally in your browser. A.C.A.S does not send your positions or coaching clicks to a server. If anything breaks or looks quiet, check the <a href="../../troubleshoot/#pena">Pena troubleshooting section</a> on the help page.</p>
+
+                    <h2 id="⚙️-move-tts">Move TTS and Spoken Announcements</h2>
+                    <p><a target="_blank" href="../../app?shl=ttsVoiceEnabled">Move TTS</a> reads suggested moves aloud. TTS means text-to-speech. Choose a voice and speed in the Audible settings. Available voices depend on your browser and device.</p>
+                    <p><a target="_blank" href="../../app?shl=ttsAnnounceEnemyMoves">Announce Opponent Moves</a> reads the move the opponent <strong>just played</strong>. <a target="_blank" href="../../app?shl=ttsAnnounceEvaluation">Announce Advantage Changes</a> tells you when the position shifts between states like equal, winning or losing instead of reading every small update. Both have their own switches, so you can hear them without spoken move suggestions.</p>
+                    <p><a target="_blank" href="../../app?shl=ttsTranslateAudio">Translate Audio</a> uses your selected GUI language where translations exist. Pick a voice for that language too. In Learning Mode, speech is limited to the move's rating.</p>
+
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Guide navigation">
+                    <a href="../settings/" class="pager-prev"><span class="pager-label">Previous guide</span><span class="pager-title">Profiles, Timing, Curves &amp; Funneling</span></a>
+                    <a href="../visuals-and-privacy/" class="pager-next"><span class="pager-label">Next guide</span><span class="pager-title">Colors, Board Vision &amp; Ghost Script</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="knight" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script defer="" src="../../assets/js/site-additional-content.js"></script>
+    <script defer="" src="../../assets/js/usage-finder.js"></script>
+</body>
+</html>

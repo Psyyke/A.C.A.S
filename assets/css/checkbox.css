@@ -60,6 +60,21 @@
     opacity: 0.02;
     pointer-events: none;
 }
+.checkbox-container:not(.live-checkbox) > .checkbox-fill {
+    font-size: 0;
+    line-height: 0;
+    color: transparent;
+}
+.checkbox-container:not(.live-checkbox) > .checkbox-fill::after {
+    content: "";
+    display: block;
+    width: 68%;
+    height: 68%;
+    max-width: 26px;
+    max-height: 26px;
+    background: center / contain no-repeat url("../../app/assets/images/icons/check.svg");
+    filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.28));
+}
 .checkbox-container input[type="checkbox"]:checked + .checkbox-fill {
     opacity: 1;
 }

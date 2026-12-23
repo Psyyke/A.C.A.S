@@ -5,10 +5,9 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, stat, writeFile, mkdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { PenaSetup, chooseRuntime, PENA_RELEASE, PENA_LORA, LORA_BASE_MODEL } from '../appServer/backend/aiSetup.js';
+import { PenaSetup, chooseRuntime, chooseRecommendedDesktopModel, PENA_RELEASE, QWEN3_4B_2507_MODEL, PENA_LORA_PRESETS } from '../appServer/backend/aiSetup.js';
 import { attachAIClient, AI_DEFAULTS, buildLlamaArgs, normalizeAISettings } from '../appServer/backend/nativeAI.js';
-import { browserModel, browserModelFileUrl, penaLora } from '../app/assets/engines/pena-v2/models.js';
-import { setupView } from '../app/assets/engines/pena-v2/setup-view.js';
+import { isOpenEndedConversationQuestion, buildOpenEndedMentorPrompt } from '../app/assets/engines/pena-v2/human-voice-composer.js';
 
 const bytes = text => Buffer.from(text);
 const sha = data => createHash('sha256').update(data).digest('hex');
@@ -126,20 +125,21 @@ test('a published LoRA is downloaded with its base model and passed to the serve
     await assert.rejects(stat(path.join(root, 'models', 'pena.gguf')));
 });
 
-test('a fresh user gets uncensored Inkling with no LoRA and without selecting any local files', async t => {
-    assert.equal(PENA_RELEASE.model.url, browserModelFileUrl);
-    assert.equal(PENA_RELEASE.model.sha256, browserModel.sha256);
-    assert.equal(PENA_RELEASE.models.inkling, PENA_RELEASE.model, 'Inkling stays the default pick');
-    assert.equal(PENA_RELEASE.lora, null);
-    assert.equal(PENA_LORA.url, penaLora.url);
-    assert.equal(LORA_BASE_MODEL.url, penaLora.base.url);
-    assert.notEqual(LORA_BASE_MODEL.sha256, PENA_RELEASE.model.sha256);
+test('a fresh user gets Qwen3-4B-2507 with optional LoRA preset and without selecting any local files', async t => {
+    assert.equal(PENA_RELEASE.models['qwen3-4b-2507'], PENA_RELEASE.model, 'Qwen3-4B-Instruct-2507 is the default model');
+    assert.deepEqual(Object.keys(PENA_RELEASE.models), ['qwen3-4b', 'qwen3-4b-2507', 'qwen3-8b', 'qwen3-14b']);
+    for (const [id, m] of Object.entries(PENA_RELEASE.models)) {
+        assert.equal(m.enableThinking, false, `${id} defaults to non-thinking mode`);
+        assert.match(m.sha256, /^[0-9a-f]{64}$/, `${id} has valid SHA-256 pin`);
+    }
+    assert.equal(PENA_RELEASE.model, QWEN3_4B_2507_MODEL);
+    assert.equal(PENA_RELEASE.lora, PENA_LORA_PRESETS['qwen3-4b-2507']);
     const runtime = PENA_RELEASE.builds['win32-x64-vulkan'];
     const publicModel = { ...PENA_RELEASE.model, bytes: modelData.length, sha256: sha(modelData) };
     const publicRelease = { ...PENA_RELEASE,
         builds: { 'win32-x64-vulkan': { ...runtime, files: [
             { ...runtime.files[0], bytes: runtimeZip.length, sha256: sha(runtimeZip) }] } },
-        model: publicModel, models: { ...PENA_RELEASE.models, inkling: publicModel }
+        model: publicModel, models: { ...PENA_RELEASE.models, 'qwen3-4b-2507': publicModel }, lora: null, loras: {}
     };
     const downloads = new Map([
         [runtime.files[0].url, runtimeZip],
@@ -159,33 +159,35 @@ test('a fresh user gets uncensored Inkling with no LoRA and without selecting an
     assert.equal((await setup.run()).state, 'ready');
     assert.deepEqual(requests.map(request => request.url), [...downloads.keys()]);
     const launch = host.starts[0];
-    assert.equal(launch.modelPath, path.join(root, 'models', 'Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf'));
+    assert.equal(launch.modelPath, path.join(root, 'models', 'Qwen3-4B-Instruct-2507-Q4_K_M.gguf'));
     assert.equal(launch.loraPath, '');
     assert.equal(buildLlamaArgs(launch, 49152, 'test-key').includes('--lora'), false);
 });
 
 test('the model picked in settings downloads once, and switching back needs no download', async t => {
-    const gemmaData = bytes('gemma-weights');
-    files['https://example.test/gemma.gguf'] = gemmaData;
-    const gemma = { name: 'gemma.gguf', url: 'https://example.test/gemma.gguf', bytes: gemmaData.length, sha256: sha(gemmaData) };
-    const { setup, host, root, requests } = await makeSetup(t, { release: { ...release, models: { inkling: release.model, gemma } } });
-    let model = 'inkling';
-    setup.getSettings = () => ({ backend: 'auto', context: 8192, model });
+    const liteData = bytes('lite-weights');
+    files['https://example.test/lite.gguf'] = liteData;
+    const lite = { name: 'lite.gguf', url: 'https://example.test/lite.gguf', bytes: liteData.length, sha256: sha(liteData) };
+    const { setup, host, root, requests } = await makeSetup(t, { release: { ...release, models: { 'qwen3-4b': release.model, 'qwen3-1.7b-lite': lite } } });
+    let model = 'qwen3-4b';
+    setup.getSettings = () => ({ backend: 'auto', context: 4096, model });
     await setup.run();
-    model = 'gemma';
+    model = 'qwen3-1.7b-lite';
     assert.equal(setup.status().installed, false);
-    assert.equal(setup.status().downloadBytes, gemmaData.length);
+    assert.equal(setup.status().downloadBytes, liteData.length);
     await host.stop();
     await setup.run();
-    assert.equal(host.starts[1].modelPath, path.join(root, 'models', 'gemma.gguf'));
-    assert.deepEqual(requests.slice(2).map(request => request.url), ['https://example.test/gemma.gguf'], 'Only the new model downloads');
-    model = 'inkling';
+    assert.equal(host.starts[1].modelPath, path.join(root, 'models', 'lite.gguf'));
+    assert.deepEqual(requests.slice(2).map(request => request.url), ['https://example.test/lite.gguf'], 'Only the new model downloads');
+    model = 'qwen3-4b';
     await host.stop();
     await setup.run({ allowDownload: false });
     assert.equal(host.starts[2].modelPath, path.join(root, 'models', 'pena.gguf'));
     assert.equal(requests.length, 3);
     assert.throws(() => normalizeAISettings({ model: 'llama' }), /Unknown Pena model/);
-    assert.equal(normalizeAISettings({}).model, 'inkling');
+    assert.equal(normalizeAISettings({}).model, 'qwen3-4b-2507');
+    assert.equal(normalizeAISettings({ model: 'inkling' }).model, 'qwen3-4b-2507');
+    assert.equal(normalizeAISettings({ model: 'qwen3-1.7b-lite' }).model, 'qwen3-4b-2507');
 });
 
 test('an install recorded before model choice still counts as installed', async t => {
@@ -206,15 +208,30 @@ test('runtime choice covers NVIDIA drivers, AMD and other systems', () => {
     assert.equal(chooseRuntime({ platform: 'darwin', arch: 'arm64', nvidiaDriver: 0, preference: 'auto' }), 'darwin-arm64-metal');
 });
 
-test('the website tells a closed app server apart from Pena not being ready', () => {
-    assert.equal(setupView({ connected: false }).text, 'startLocalServer');
-    assert.equal(setupView({ connected: false }).action, 'reconnect');
-    assert.equal(setupView({ connected: true, state: 'offline' }).text, 'updateAppServer');
-    const fresh = setupView({ connected: true, state: 'offline', setup: { installed: false, downloadBytes: 8.7e9 } });
-    assert.deepEqual([fresh.action, fresh.actionLabel, fresh.values.size], ['setup', 'downloadPena', '8.7 GB']);
-    const downloading = setupView({ connected: true, state: 'offline',
-        setup: { busy: true, phase: 'downloading', progress: 0.5, received: 1e9, total: 2e9 } });
-    assert.deepEqual([downloading.values.percent, downloading.action, downloading.progress], [50, 'cancelSetup', 0.5]);
-    assert.equal(setupView({ connected: true, state: 'offline', setup: { installed: true, error: 'boom' } }).actionLabel, 'tryAgain');
-    assert.equal(setupView({ connected: true, state: 'ready', setup: { installed: true } }).state, 'ready');
+test('dynamic hardware picker selects optimal non-thinking model tier by VRAM & LoRA availability', () => {
+    assert.equal(chooseRecommendedDesktopModel({ totalVramMiB: 0, hasGpu: false }), 'pena-director-instant');
+    assert.equal(chooseRecommendedDesktopModel({ totalVramMiB: 2048, hasGpu: true }), 'pena-director-instant');
+    assert.equal(chooseRecommendedDesktopModel({ totalVramMiB: 6144, hasGpu: true }), 'qwen3-4b-2507');
+    assert.equal(chooseRecommendedDesktopModel({ totalVramMiB: 8192, hasGpu: true }), 'qwen3-8b');
+    assert.equal(chooseRecommendedDesktopModel({ totalVramMiB: 16384, hasGpu: true }), 'qwen3-14b');
+    assert.equal(chooseRecommendedDesktopModel({ totalVramMiB: 16384, hasGpu: true, hasLoraFor: id => id === 'qwen3-8b' }), 'qwen3-8b');
+    assert.equal(normalizeAISettings({ model: 'qwen3-4b-instruct-2507' }).model, 'qwen3-4b-2507');
+    assert.equal(normalizeAISettings({ model: 'qwen3-8b' }).model, 'qwen3-8b');
+    assert.equal(normalizeAISettings({ model: 'qwen3-14b' }).model, 'qwen3-14b');
+});
+
+test('open-ended question classifier and verified mentor anchors', () => {
+    assert.equal(isOpenEndedConversationQuestion('Be honest — is playing 1-minute bullet every night ruining my real chess?'), true);
+    assert.equal(isOpenEndedConversationQuestion("Who's a fun classic world champion to study if I love creative attacking chess?"), true);
+    assert.equal(isOpenEndedConversationQuestion('I keep mixing up pins and skewers. What is the simplest difference between them?'), true);
+    assert.equal(isOpenEndedConversationQuestion('Should I play Nf6 or O-O here?'), false);
+    assert.equal(isOpenEndedConversationQuestion('Why is Bc4 bad?'), false);
+
+    const pinMsgs = buildOpenEndedMentorPrompt('What is the difference between a pin and a skewer?', { eloBand: '600-1000', elo: 750 });
+    assert.equal(pinMsgs[0].role, 'system');
+    assert.match(pinMsgs[0].content, /LESS valuable piece stands in front/i);
+    assert.match(pinMsgs[0].content, /MORE valuable piece stands in FRONT/i);
+
+    const tiltMsgs = buildOpenEndedMentorPrompt('I just lost 6 games in a row, should I keep playing?', { eloBand: '600-1000', elo: 950 });
+    assert.match(tiltMsgs[0].content, /STOPPING for tonight/i);
 });

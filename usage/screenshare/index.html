@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Screenshare &amp; Board Reading / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Use A.C.A.S without a userscript by sharing a tab, window, or monitor, or let the local server read and draw over your screen.">
+    <meta property="og:title" content="Screenshare &amp; Board Reading / A.C.A.S">
+    <meta property="og:description" content="Use A.C.A.S without a userscript by sharing a tab, window, or monitor, or let the local server read and draw over your screen.">
+    <meta property="og:url" content="https://acaschess.com/usage/screenshare/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/usage/usage-screenshare.jpg">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1903">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Screenshare &amp; Board Reading / A.C.A.S">
+    <meta name="twitter:description" content="Use A.C.A.S without a userscript by sharing a tab, window, or monitor, or let the local server read and draw over your screen.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/usage/usage-screenshare.jpg">
+    <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/usage/screenshare/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Screenshare & Board Reading | A.C.A.S Usage Guide","description":"Use A.C.A.S without installing a userscript by sharing your screen or letting the local server read and draw over any visible chessboard.","mainEntityOfPage":"https://acaschess.com/usage/screenshare/","image":"https://acaschess.com/assets/images/main.png","author":{"@type":"Person","name":"Haka"},"about":{"@type":"SoftwareApplication","name":"A.C.A.S","applicationCategory":"GameApplication","operatingSystem":"Web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Usage Guide","item":"https://acaschess.com/usage/"},{"@type":"ListItem","position":3,"name":"Screenshare","item":"https://acaschess.com/usage/screenshare/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/" aria-current="page"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content">
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Usage Guide</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Screenshare</span>
+                    </nav>
+                    <h1 id="screenshare">Screenshare &amp; Board Reading</h1>
+                    <nav class="usage-subnav" aria-label="Usage sections">
+                        <a href="../">Overview</a>
+                        <a href="../screenshare/" aria-current="page">Screenshare</a>
+                        <a href="../calculation-server/">Local Server</a>
+                        <a href="../engines/">Engines & Books</a>
+                        <a href="../settings/">Settings & Timing</a>
+                        <a href="../learning-and-pena/">Learning & Pena</a>
+                        <a href="../visuals-and-privacy/">Visuals & Privacy</a>
+                    </nav>
+                    <div class="guide-glance">
+                        <div class="guide-glance-item"><span class="guide-glance-label">Install needed</span><span class="guide-glance-value">None (browser only), or optional Calculation Server for desktop overlays</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Works with</span><span class="guide-glance-value">Any visible checkered chessboard on desktop or supported mobile browsers</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Privacy</span><span class="guide-glance-value">Processed 100% in memory on your device, zero screenshots uploaded</span></div>
+                    </div>
+                </section>
+                <section id="usage-finder" class="usage-finder" data-search-index="../../assets/data/site-search-index.json" data-site-root="../../" data-current-page="usage/screenshare/">
+                    <button type="button" class="usage-finder-toggle" aria-expanded="false" aria-controls="usage-finder-panel"><i class="bi bi-search"></i><span>Find on this page</span><i class="bi bi-chevron-up usage-finder-chevron"></i></button>
+                    <div class="usage-finder-panel" id="usage-finder-panel">
+                        <input id="usage-finder-input" type="search" placeholder="Search this guide..." autocomplete="off" spellcheck="false" aria-label="Search this guide">
+                        <div class="usage-finder-list"></div>
+                        <p class="usage-finder-empty" hidden>Nothing here matches that. Try the <a href="../">Usage Guide overview</a> or <a href="../../troubleshoot/">Help</a>.</p>
+                    </div>
+                </section>
+                <section>
+                    <h2 id="no-userscript">No userscript? No problem</h2>
+                    <p>If your browser can share its screen, the <a target="_blank" href="../../app">GUI</a> works without the userscript. Phones work too, as long as the browser supports screen sharing.</p>
+                    <p>It's the lighter version of A.C.A.S though. Nothing gets drawn on the chess site, and stuff like auto move needs the site connection, so those settings are greyed out. Moves On Demand works once the local server draws on screen. Want drawings on your board? Grab the <a href="https://greasyfork.org/en/scripts/459137" target="_blank" rel="noopener noreferrer">userscript</a> or the <a href="../calculation-server/#external">local server</a>.</p>
+                    <p>Your settings are saved in the browser, and import and export work like usual. Install the userscript later and they move over by themselves. Changes you make with the userscript get copied back too, so removing it later won't lose anything. Clearing site data wipes them, so export a backup if you care about your config.</p>
+
+                    <h2 id="sharing-a-board">Sharing a board</h2>
+                    <ol>
+                        <li>Open the <a target="_blank" href="../../app">GUI</a> and accept the terms if you haven't already.</li>
+                        <li>Click <strong>Screenshare</strong> on the waiting screen and choose a screen, window or browser tab.</li>
+                        <li>Keep a checkered chessboard visible. A.C.A.S will try to read it, even without a supported site's board integration.</li>
+                    </ol>
+                    <p>If you're using A.C.A.S without the userscript, the app tries to open the share picker by itself on later visits. Some browsers still need a click on <strong>Screenshare</strong>. Use <strong>Stop</strong> to end the capture.</p>
+
+                    <h2 id="screen-reading">Reading the board</h2>
+                    <p>You can jump in mid-game as long as the board is clear and sitting still. Until A.C.A.S sees a move happen, it makes its best guess on whose turn it is. Blurry squares or unusual piece sets can make it wait for a cleaner frame.</p>
+                    <p><strong>Show PGN</strong> starts from the first board position A.C.A.S recognized. If it misses a few moves along the way and loses track, it starts fresh from the latest position instead of guessing what happened in between.</p>
+                    <p>Once it locks onto the board, A.C.A.S mostly just watches that area and checks the full screen again if the board moves. Everything runs locally on your machine, nothing gets uploaded or saved. Sharing the full screen avoids the browser's small share banner shifting the tab viewport size.</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Capture method</th>
+                                    <th>Setup</th>
+                                    <th>Where arrows draw</th>
+                                    <th>Best suited for</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Browser Screenshare</strong></td>
+                                    <td>Click Screenshare in GUI</td>
+                                    <td>A.C.A.S GUI tab / Floating Panel</td>
+                                    <td>Quick zero-install sessions or desktop chess apps</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Server Screen Reading</strong></td>
+                                    <td>Local Calculation Server + Ghost Script</td>
+                                    <td>GUI tab or direct desktop screen overlay</td>
+                                    <td>Automatic board locking with no browser share picker</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Userscript (DOM)</strong></td>
+                                    <td>Tampermonkey + A.C.A.S script</td>
+                                    <td>Directly on supported chess sites</td>
+                                    <td>Lowest latency (~2 ms) plus variants and auto-start</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="server-screen-reading">Reading with the local server</h2>
+                    <p>Already running the <a href="../calculation-server/#external">local Calculation Server</a>? You can turn on <a href="../../app/?shl=ghostScreenCapture"><strong>Read screen with server</strong> in the Ghost Script settings</a> instead. Keep Ghost Script, the GUI, and the server open, and the server will find and read the biggest visible chessboard automatically without popping up a browser share picker.</p>
+                    <p>Only the board position and coordinates get sent to the GUI, never screenshots. Uncheck it or close the board instance to stop. On macOS, you'll need to allow Screen Recording for the server. <strong>Draw on screen</strong> is a separate toggle.</p>
+
+                    <h2 id="screenshare-drawings">Drawing over the board</h2>
+                    <p>If you want arrows drawn right on top of a shared board, run the <a href="../calculation-server/#external">local Calculation Server</a> and turn on <a href="../../app/?shl=ghostScreenOverlay"><strong>Draw on screen</strong> in Ghost Script settings</a>. The server locates the board on your screen locally in memory so it doesn't matter where the GUI window sits.</p>
+                    <ul>
+                        <li>Keep the whole board visible on one monitor. Drawings pause if the board gets covered, minimized, or shows up identically on multiple monitors.</li>
+                        <li>On macOS, allow Screen Recording for the server. Pixel offsets still work if the arrows sit slightly off.</li>
+                        <li>Only On Hover and Moves On Demand both work here too (with or without the userscript), as long as your server is up to date.</li>
+                        <li>Native Linux Wayland isn't supported for screen drawing.</li>
+                    </ul>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Guide navigation">
+                    <a href="../" class="pager-prev"><span class="pager-label">Back to</span><span class="pager-title">Usage Guide Overview</span></a>
+                    <a href="../calculation-server/" class="pager-next"><span class="pager-label">Next guide</span><span class="pager-title">Calculation Server & Independence Mode</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="knight" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script defer="" src="../../assets/js/site-additional-content.js"></script>
+    <script defer="" src="../../assets/js/usage-finder.js"></script>
+</body>
+</html>

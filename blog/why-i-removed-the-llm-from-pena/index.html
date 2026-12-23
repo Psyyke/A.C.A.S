@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Why I Removed the LLM From Pena (Zero-LLM Chess Coaching)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Why I dropped the LLM from Pena, how the current coach works in the browser using a 15.40 MB data pack, and how repeated Why? clicks work.">
+    <meta property="og:title" content="Why I Removed the LLM From Pena (Zero-LLM Chess Coaching)">
+    <meta property="og:description" content="Why I dropped the LLM from Pena, how the current coach works in the browser using a 15.40 MB data pack, and how repeated Why? clicks work.">
+    <meta property="og:url" content="https://acaschess.com/blog/why-i-removed-the-llm-from-pena/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-no-llm-pena-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of a chessboard beside an unplugged speech-bubble cord, with dotted geometry lines connecting a bishop and rook to a small stack of chess books">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why I Removed the LLM From Pena (Zero-LLM Chess Coaching)">
+    <meta name="twitter:description" content="Why I dropped the LLM from Pena, how the current coach works in the browser using a 15.40 MB data pack, and how repeated Why? clicks work.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-no-llm-pena-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of a chessboard beside an unplugged speech-bubble cord, with dotted geometry lines connecting a bishop and rook to a small stack of chess books">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/why-i-removed-the-llm-from-pena/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Why I Removed the LLM From Pena (Zero-LLM Chess Coaching)","description":"Why I dropped the LLM from Pena, how the current coach works in the browser using a 15.40 MB data pack, and how repeated Why? clicks work.","datePublished":"2026-12-21","dateModified":"2026-12-22","url":"https://acaschess.com/blog/why-i-removed-the-llm-from-pena/","image":"https://acaschess.com/assets/images/blog/blog-no-llm-pena-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/why-i-removed-the-llm-from-pena/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Why I Removed the LLM From Pena","item":"https://acaschess.com/blog/why-i-removed-the-llm-from-pena/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-no-llm-pena-hero.jpg" alt="Hand-drawn ink sketch of a chessboard beside an unplugged speech-bubble cord, with dotted geometry lines connecting a bishop and rook to a small stack of chess books">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Why I Removed the LLM From Pena</span>
+                    </nav>
+                    <h1>Why I Removed the LLM From Pena (Zero-LLM Chess Coaching)</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>11 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>In my earlier two devlogs (<a href="../why-ai-chatbots-fail-at-chess/">why AI chatbots fail at chess</a> and <a href="../building-pena-local-chess-coach/">the Pena devlog</a>), the spreadsheet scores looked great. The local language model inside Pena passed 90% of its single-turn test boards and answered in half a second. Then I sat down, played a training game, and talked to it for five minutes. Within three turns it started arguing about basic geometry like a stubborn friend refusing to look at the board.</p>
+                    <p>That afternoon I pulled the language model out of Pena and rebuilt Pena using plain board rules, Stockfish 18 Lite, four small binary decision forests, two small neural nets, and an offline data pack. The offline data pack is <code>15.40 MB</code> (plus <code>2.07 MB</code> of JavaScript across <code>46</code> live files), runs on CPU in under <code>5 ms</code>, and works the same way in both the <a href="../../app/">A.C.A.S app</a> and <a href="../../coach/">PenaCoach</a> on a phone.</p>
+
+                    <h2>Why the 90% benchmark broke in five minutes</h2>
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-pena-f6-hallucination.svg" alt="Position after 17. Bb5 where White's bishop attacks Black's knight on c6 in green, while the red dashed arrow on f7 to f6 shows the kingside pawn move Qwen3 insisted blocked the bishop diagonal">
+                        <div>
+                            <p>Halfway through a quiet position, Pena suggested moving my bishop to <code>b5</code> to attack Black's knight on <code>c6</code>. Good move. Then it added that Black would push <code>f6</code> <em>"to block the bishop's path and prevent you from capturing it directly."</em></p>
+                            <p>The square <code>f6</code> sits on the opposite side of the board. When I asked how a pawn over there blocks a bishop on <code>b5</code>, the model doubled down: <em>"F6 blocks the bishop because it occupies the square directly in front of Bb5's diagonal."</em> Two moves later it warned me that Black's knight on <code>e5</code> was attacking Black's own pawn on <code>f6</code>. Pieces cannot capture their own side, and knights cannot jump from <code>e5</code> to <code>f6</code>.</p>
+                        </div>
+                    </div>
+                    <p>The funniest part was the green badge underneath that still read <code>1 checked</code>. The safety checker verified the first move (<code>Bb5</code> attacked a knight), then handed the microphone back to the chatbot to improvise the rest of the reply.</p>
+                    <p>A language model predicts plausible chess sentences from word statistics instead of holding an 8x8 board in memory. On a single prompt stuffed with pre-computed facts, it sounds sharp. The moment a player asks a follow-up ("wait, why?", "how does that block?"), the model starts inventing board geometry from text patterns. Once I locked the prompt down so tightly that the model was forbidden from thinking and could only rephrase code-generated facts, a <code>2.5 GB</code> download was only acting as a slow thesaurus.</p>
+
+                    <h2>How Pena works now</h2>
+                    <p>Pena runs through a few plain steps before showing a reply, so it cannot invent a square, piece owner, or threat that is not on the board.</p>
+
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 620 1384" role="img" aria-label="Vertical diagram of how Pena works without an LLM: live inputs split into Board Rules and the 15.40 MB Data Pack, merge into the Reply Builder showing 1,183 buckets with 9,887 paragraphs, 33 situations and 18 pairs with 1,122 guides, and 45 phrase banks with 1,002 clauses, then feed Board Slides, Lessons and Terms, and Synced Voice">
+                            <rect x="0" y="0" width="620" height="1384" fill="#ffffff"/>
+                            <text x="310" text-anchor="middle" y="26" font-family="KaTeX_Main, Georgia, serif" font-size="18" font-weight="800" fill="#213a43">How Pena Works (Zero-LLM Flow)</text>
+                            <text x="310" text-anchor="middle" y="46" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">Runs locally in your browser in under 5 ms after Stockfish. No LLM, no API calls.</text>
+
+                            <!-- STAGE 1: LIVE INPUTS -->
+                            <line x1="44" y1="68" x2="576" y2="68" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="310" text-anchor="middle" y="88" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#4f6873">1. LIVE INPUTS</text>
+
+                            <!-- Input 1 -->
+                            <rect x="34" y="103" width="170" height="48" rx="8" fill="#c8d7dc"/>
+                            <rect x="34" y="100" width="170" height="48" rx="8" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <text x="119" text-anchor="middle" y="121" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">Board FEN</text>
+                            <text x="119" text-anchor="middle" y="136" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">Current 8x8 position</text>
+
+                            <!-- Input 2 -->
+                            <rect x="222" y="103" width="176" height="48" rx="8" fill="#213a43"/>
+                            <rect x="222" y="100" width="176" height="48" rx="8" fill="#eef4f6" stroke="#213a43" stroke-width="1.6"/>
+                            <text x="310" text-anchor="middle" y="121" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">Stockfish 18 Lite</text>
+                            <text x="310" text-anchor="middle" y="136" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">6.96 MB WASM, MultiPV</text>
+
+                            <!-- Input 3 -->
+                            <rect x="416" y="103" width="170" height="48" rx="8" fill="#c8d7dc"/>
+                            <rect x="416" y="100" width="170" height="48" rx="8" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <text x="501" text-anchor="middle" y="121" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">History &amp; Elo</text>
+                            <text x="501" text-anchor="middle" y="136" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">PGN + live accuracy</text>
+
+                            <!-- Converge into splitter hub (310, 186) -->
+                            <path d="M119 151 C119 173 310 162 310 180" fill="none" stroke="#cfdbe0" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="310" y1="151" x2="310" y2="180" stroke="#213a43" stroke-width="2"/>
+                            <path d="M501 151 C501 173 310 162 310 180" fill="none" stroke="#cfdbe0" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="310" cy="188.5" r="6" fill="#213a43"/>
+                            <circle cx="310" cy="186" r="6" fill="#eef4f6" stroke="#213a43" stroke-width="1.8"/>
+
+                            <!-- Fan-out to Left Rail (162) and Right Rail (458) -->
+                            <path d="M304 186 C206 186 162 198 162 226" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M316 186 C414 186 458 198 458 226" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M156 220 L162 228 L168 220" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M452 220 L458 228 L464 220" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <line x1="310" y1="234" x2="310" y2="634" stroke="#e6eef0" stroke-width="1" stroke-dasharray="4 4"/>
+
+                            <!-- STAGE 2A LEFT: BOARD RULES -->
+                            <text x="162" text-anchor="middle" y="248" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">2A. BOARD RULES</text>
+                            <text x="162" text-anchor="middle" y="264" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">Checks the board every turn</text>
+
+                            <line x1="56" y1="302" x2="56" y2="606" stroke="#cfdbe0" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Rule 1: Hidden-board check (2x2 mini grid) -->
+                            <circle cx="56" cy="304.5" r="14" fill="#c8d7dc"/>
+                            <circle cx="56" cy="302" r="14" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <rect x="50" y="296" width="5" height="5" fill="#213a43" fill-opacity="0.28"/>
+                            <rect x="57" y="296" width="5" height="5" fill="#213a43"/>
+                            <rect x="50" y="303" width="5" height="5" fill="#213a43"/>
+                            <rect x="57" y="303" width="5" height="5" fill="#213a43" fill-opacity="0.28"/>
+                            <text x="82" y="300" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Hidden-board check</text>
+                            <text x="82" y="316" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">Captures, recaptures, SEE</text>
+
+                            <!-- Rule 2: Tactical patterns (2-branch fork) -->
+                            <circle cx="56" cy="380.5" r="14" fill="#c8d7dc"/>
+                            <circle cx="56" cy="378" r="14" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <path d="M56 385 L56 378 L50 372 M56 378 L62 372" fill="none" stroke="#213a43" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="50" cy="372" r="1.8" fill="#213a43"/>
+                            <circle cx="62" cy="372" r="1.8" fill="#213a43"/>
+                            <text x="82" y="376" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Tactical patterns</text>
+                            <text x="82" y="392" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">Pins, forks, skewers, overloads</text>
+
+                            <!-- Rule 3: Mate & back-rank (rank bar + dot) -->
+                            <circle cx="56" cy="456.5" r="14" fill="#c8d7dc"/>
+                            <circle cx="56" cy="454" r="14" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <path d="M49 459 L63 459 M51 456 L51 450 L56 453 L61 450 L61 456 Z" fill="none" stroke="#213a43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="82" y="452" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Mate &amp; back-rank</text>
+                            <text x="82" y="468" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">Forced mates, trapped kings</text>
+
+                            <!-- Rule 4: King & piece audit (shield) -->
+                            <circle cx="56" cy="532.5" r="14" fill="#c8d7dc"/>
+                            <circle cx="56" cy="530" r="14" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <path d="M56 523 L62 526 L62 531 C62 534.5 59 536.5 56 538 C53 536.5 50 534.5 50 531 L50 526 Z" fill="none" stroke="#213a43" stroke-width="1.6" stroke-linejoin="round"/>
+                            <text x="82" y="528" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">King &amp; piece audit</text>
+                            <text x="82" y="544" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">Shelter, open files, worst piece</text>
+
+                            <!-- Rule 5: Structure & endgames (diagonal pawn chain) -->
+                            <circle cx="56" cy="608.5" r="14" fill="#c8d7dc"/>
+                            <circle cx="56" cy="606" r="14" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <line x1="51" y1="611" x2="61" y2="601" stroke="#213a43" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="51" cy="611" r="2.2" fill="#213a43"/>
+                            <circle cx="56" cy="606" r="2.2" fill="#213a43"/>
+                            <circle cx="61" cy="601" r="2.2" fill="#213a43"/>
+                            <text x="82" y="604" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Structure &amp; endgames</text>
+                            <text x="82" y="620" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">Breaks, outposts, opposition</text>
+
+                            <!-- STAGE 2B RIGHT: 15.40 MB DATA PACK -->
+                            <text x="458" text-anchor="middle" y="248" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">2B. 15.40 MB DATA PACK</text>
+                            <text x="458" text-anchor="middle" y="264" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">Runs on CPU in under 1 ms</text>
+
+                            <!-- Card 1: Opening atlas (Zobrist hash bar) -->
+                            <rect x="332" y="287" width="254" height="74" rx="7" fill="#c8d7dc"/>
+                            <rect x="332" y="284" width="254" height="74" rx="7" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <text x="346" y="303" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Opening atlas</text>
+                            <text x="572" text-anchor="end" y="303" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#4f6873">10.08 MB</text>
+                            <text x="346" y="318" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">440k positions, 3,810 plans</text>
+                            <rect x="346" y="330" width="14" height="14" rx="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="363" y="330" width="14" height="14" rx="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="380" y="330" width="14" height="14" rx="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="397" y="330" width="14" height="14" rx="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="414" y="330" width="14" height="14" rx="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="431" y="330" width="14" height="14" rx="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="448" y="330" width="14" height="14" rx="3" fill="#2c7a5b"/>
+                            <rect x="465" y="330" width="14" height="14" rx="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="482" y="330" width="14" height="14" rx="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="499" y="330" width="14" height="14" rx="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <text x="572" text-anchor="end" y="341" font-family="Rubik, sans-serif" font-size="10" font-weight="700" fill="#5b747e">&lt;0.05 ms</text>
+
+                            <!-- Card 2: 4 decision forests (mini binary tree) -->
+                            <rect x="332" y="379" width="254" height="74" rx="7" fill="#c8d7dc"/>
+                            <rect x="332" y="376" width="254" height="74" rx="7" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <text x="346" y="395" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">4 decision forests</text>
+                            <text x="572" text-anchor="end" y="395" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#4f6873">1.04 MB</text>
+                            <text x="346" y="410" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">208 trees, 37,776 nodes</text>
+                            <line x1="430" y1="420" x2="476" y2="431" stroke="#cfdbe0" stroke-width="1.4"/>
+                            <line x1="384" y1="431" x2="362" y2="442" stroke="#cfdbe0" stroke-width="1.4"/>
+                            <line x1="476" y1="431" x2="454" y2="442" stroke="#cfdbe0" stroke-width="1.4"/>
+                            <line x1="476" y1="431" x2="498" y2="442" stroke="#cfdbe0" stroke-width="1.4"/>
+                            <line x1="430" y1="420" x2="384" y2="431" stroke="#d49526" stroke-width="1.8"/>
+                            <line x1="384" y1="431" x2="406" y2="442" stroke="#d49526" stroke-width="1.8"/>
+                            <circle cx="430" cy="420" r="3.4" fill="#d49526"/>
+                            <circle cx="384" cy="431" r="3" fill="#d49526"/>
+                            <circle cx="476" cy="431" r="2.8" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1.2"/>
+                            <circle cx="362" cy="442" r="2.6" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1.2"/>
+                            <circle cx="406" cy="442" r="3" fill="#d49526"/>
+                            <circle cx="454" cy="442" r="2.6" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1.2"/>
+                            <circle cx="498" cy="442" r="2.6" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1.2"/>
+                            <text x="572" text-anchor="end" y="437" font-family="Rubik, sans-serif" font-size="10" font-weight="700" fill="#5b747e">&lt;1 ms</text>
+
+                            <!-- Card 3: 2 small neural nets (3-4-2 feedforward graph) -->
+                            <rect x="332" y="471" width="254" height="74" rx="7" fill="#c8d7dc"/>
+                            <rect x="332" y="468" width="254" height="74" rx="7" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <text x="346" y="487" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">2 small neural nets</text>
+                            <text x="572" text-anchor="end" y="487" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#4f6873">85 KB</text>
+                            <text x="346" y="502" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">Human traps and signal rank</text>
+                            <line x1="366" y1="513" x2="424" y2="509" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="366" y1="513" x2="424" y2="519" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="366" y1="513" x2="424" y2="529" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="366" y1="523" x2="424" y2="509" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="366" y1="523" x2="424" y2="519" stroke="#4d7785" stroke-width="1.3"/>
+                            <line x1="366" y1="523" x2="424" y2="539" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="366" y1="533" x2="424" y2="519" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="366" y1="533" x2="424" y2="529" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="366" y1="533" x2="424" y2="539" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="424" y1="509" x2="482" y2="517" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="424" y1="519" x2="482" y2="517" stroke="#4d7785" stroke-width="1.5"/>
+                            <line x1="424" y1="529" x2="482" y2="517" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="424" y1="529" x2="482" y2="529" stroke="#cfdbe0" stroke-width="1"/>
+                            <line x1="424" y1="539" x2="482" y2="529" stroke="#cfdbe0" stroke-width="1"/>
+                            <circle cx="366" cy="513" r="3" fill="#e6eef0" stroke="#5b747e" stroke-width="1.2"/>
+                            <circle cx="366" cy="523" r="3" fill="#e6eef0" stroke="#5b747e" stroke-width="1.2"/>
+                            <circle cx="366" cy="533" r="3" fill="#e6eef0" stroke="#5b747e" stroke-width="1.2"/>
+                            <circle cx="424" cy="509" r="2.8" fill="#e6eef0" stroke="#5b747e" stroke-width="1.2"/>
+                            <circle cx="424" cy="519" r="2.8" fill="#4d7785"/>
+                            <circle cx="424" cy="529" r="2.8" fill="#e6eef0" stroke="#5b747e" stroke-width="1.2"/>
+                            <circle cx="424" cy="539" r="2.8" fill="#e6eef0" stroke="#5b747e" stroke-width="1.2"/>
+                            <circle cx="482" cy="517" r="3.4" fill="#4d7785"/>
+                            <circle cx="482" cy="529" r="3" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1.2"/>
+                            <text x="572" text-anchor="end" y="527" font-family="Rubik, sans-serif" font-size="10" font-weight="700" fill="#5b747e">float16</text>
+
+                            <!-- Card 4: Book vault & rules (16-bar 32-byte fingerprint strip) -->
+                            <rect x="332" y="563" width="254" height="74" rx="7" fill="#c8d7dc"/>
+                            <rect x="332" y="560" width="254" height="74" rx="7" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <text x="346" y="579" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Book vault &amp; rules</text>
+                            <text x="572" text-anchor="end" y="579" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#4f6873">0.60 MB</text>
+                            <text x="346" y="594" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">6,084 books, 234 rules</text>
+                            <rect x="346" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.9"/>
+                            <rect x="356" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.22"/>
+                            <rect x="366" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.58"/>
+                            <rect x="376" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.16"/>
+                            <rect x="386" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.82"/>
+                            <rect x="396" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.34"/>
+                            <rect x="406" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="1"/>
+                            <rect x="416" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.25"/>
+                            <rect x="426" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.65"/>
+                            <rect x="436" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.45"/>
+                            <rect x="446" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.18"/>
+                            <rect x="456" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.88"/>
+                            <rect x="466" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.32"/>
+                            <rect x="476" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.72"/>
+                            <rect x="486" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.22"/>
+                            <rect x="496" y="605" width="7" height="16" rx="1.5" fill="#213a43" fill-opacity="0.52"/>
+                            <text x="572" text-anchor="end" y="617" font-family="Rubik, sans-serif" font-size="10" font-weight="700" fill="#5b747e">32-byte</text>
+
+                            <!-- Converge into Reply Builder -->
+                            <path d="M162 636 C162 666 250 668 304 674" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M458 637 C458 666 370 668 316 674" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="310" cy="676.5" r="6" fill="#213a43"/>
+                            <circle cx="310" cy="674" r="6" fill="#eef4f6" stroke="#213a43" stroke-width="1.8"/>
+                            <line x1="310" y1="680" x2="310" y2="706" stroke="#213a43" stroke-width="2"/>
+                            <path d="M304 700 L310 708 L316 700" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- STAGE 3: REPLY BUILDER -->
+                            <text x="310" text-anchor="middle" y="728" font-family="Mona Sans, sans-serif" font-size="13.5" font-weight="800" fill="#213a43">3. REPLY BUILDER</text>
+                            <text x="310" text-anchor="middle" y="745" font-family="Rubik, sans-serif" font-size="11.5" font-weight="600" fill="#5b747e">Matches checked board facts to templates, situation guides, and varied clauses</text>
+
+                            <!-- Content-bank Card 1: Coaching Templates (1,183 buckets / 9,887 paragraphs) -->
+                            <rect x="34" y="761.5" width="172" height="184" rx="8" fill="#213a43"/>
+                            <rect x="34" y="758" width="172" height="184" rx="8" fill="#fbfdfd" stroke="#213a43" stroke-width="1.6"/>
+                            <text x="120" text-anchor="middle" y="780" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Coaching Templates</text>
+                            <text x="120" text-anchor="middle" y="796" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#4f6873">1,183 buckets</text>
+                            <!-- 6x3 bucket matrix -->
+                            <rect x="56" y="810" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="78" y="810" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="100" y="810" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="122" y="810" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="144" y="810" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="166" y="810" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="56" y="825" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="78" y="825" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="100" y="825" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="122" y="825" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="144" y="825" width="18" height="11" rx="2" fill="#4d7785"/>
+                            <rect x="166" y="825" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="56" y="840" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="78" y="840" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="100" y="840" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="122" y="840" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="144" y="840" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <rect x="166" y="840" width="18" height="11" rx="2" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1"/>
+                            <!-- Tiny arrow down to stacked rotated paragraphs -->
+                            <line x1="120" y1="854" x2="120" y2="864" stroke="#5b747e" stroke-width="1.4"/>
+                            <path d="M116.5 861 L120 865 L123.5 861" fill="none" stroke="#5b747e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="62" y="870" width="116" height="6" rx="2" fill="#4d7785"/>
+                            <rect x="62" y="879" width="98" height="6" rx="2" fill="#4d7785" fill-opacity="0.52"/>
+                            <rect x="62" y="888" width="76" height="6" rx="2" fill="#4d7785" fill-opacity="0.24"/>
+                            <line x1="50" y1="904" x2="190" y2="904" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="120" text-anchor="middle" y="920" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">9,887 paragraphs</text>
+                            <text x="120" text-anchor="middle" y="934" font-family="Rubik, sans-serif" font-size="10" font-weight="600" fill="#5b747e">Rotated per bucket</text>
+
+                            <!-- Content-bank Card 2: Situation Guides (33 states + 18 pairs / 1,122 guides) -->
+                            <rect x="224" y="761.5" width="172" height="184" rx="8" fill="#213a43"/>
+                            <rect x="224" y="758" width="172" height="184" rx="8" fill="#fbfdfd" stroke="#213a43" stroke-width="1.6"/>
+                            <text x="310" text-anchor="middle" y="780" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Situation Guides</text>
+                            <text x="310" text-anchor="middle" y="796" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#4f6873">33 states + 18 pairs</text>
+                            <!-- 3 rating-band bars -->
+                            <text x="242" y="821" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#5b747e">Club</text>
+                            <rect x="276" y="812" width="62" height="11" rx="2" fill="#9bb2ba"/>
+                            <text x="242" y="839" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#5b747e">Mid</text>
+                            <rect x="276" y="830" width="82" height="11" rx="2" fill="#4d7785"/>
+                            <text x="242" y="857" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#196b47">Adv</text>
+                            <rect x="276" y="848" width="102" height="11" rx="2" fill="#2c7a5b"/>
+                            <!-- Paired-state schematic -->
+                            <rect x="254" y="871" width="42" height="20" rx="4" fill="#e6eef0" stroke="#cfdbe0" stroke-width="1.2"/>
+                            <text x="275" text-anchor="middle" y="885" font-family="Mona Sans, sans-serif" font-size="10.5" font-weight="800" fill="#355059">A</text>
+                            <line x1="296" y1="881" x2="324" y2="881" stroke="#213a43" stroke-width="1.5"/>
+                            <circle cx="310" cy="881" r="2.2" fill="#213a43"/>
+                            <rect x="324" y="871" width="42" height="20" rx="4" fill="#eef4f6" stroke="#213a43" stroke-width="1.2"/>
+                            <text x="345" text-anchor="middle" y="885" font-family="Mona Sans, sans-serif" font-size="10.5" font-weight="800" fill="#213a43">B</text>
+                            <line x1="240" y1="904" x2="380" y2="904" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="310" text-anchor="middle" y="920" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">1,122 guides</text>
+                            <text x="310" text-anchor="middle" y="934" font-family="Rubik, sans-serif" font-size="10" font-weight="600" fill="#5b747e">Tuned to player Elo</text>
+
+                            <!-- Content-bank Card 3: Phrase Banks (45 banks / 1,002 clauses) -->
+                            <rect x="414" y="761.5" width="172" height="184" rx="8" fill="#213a43"/>
+                            <rect x="414" y="758" width="172" height="184" rx="8" fill="#fbfdfd" stroke="#213a43" stroke-width="1.6"/>
+                            <text x="500" text-anchor="middle" y="780" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Phrase Banks</text>
+                            <text x="500" text-anchor="middle" y="796" font-family="Rubik, sans-serif" font-size="10.5" font-weight="700" fill="#4f6873">45 clause banks</text>
+                            <!-- 3 stacked modular clause-slot chips with stepped ghost edges -->
+                            <rect x="437" y="814" width="132" height="20" rx="4" fill="#cfdbe0"/>
+                            <rect x="434" y="811" width="132" height="20" rx="4" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.2"/>
+                            <text x="500" text-anchor="middle" y="824.5" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#213a43">Opener slot</text>
+                            <line x1="500" y1="834" x2="500" y2="841" stroke="#5b747e" stroke-width="1.2"/>
+                            <rect x="437" y="844" width="132" height="20" rx="4" fill="#cfdbe0"/>
+                            <rect x="434" y="841" width="132" height="20" rx="4" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.2"/>
+                            <text x="500" text-anchor="middle" y="854.5" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#213a43">Cause &amp; square</text>
+                            <line x1="500" y1="864" x2="500" y2="871" stroke="#5b747e" stroke-width="1.2"/>
+                            <rect x="437" y="874" width="132" height="20" rx="4" fill="#cfdbe0"/>
+                            <rect x="434" y="871" width="132" height="20" rx="4" fill="#eef4f6" stroke="#c8d7dc" stroke-width="1.2"/>
+                            <text x="500" text-anchor="middle" y="884.5" font-family="Rubik, sans-serif" font-size="9.5" font-weight="700" fill="#213a43">Next idea slot</text>
+                            <line x1="430" y1="904" x2="570" y2="904" stroke="#e6eef0" stroke-width="1"/>
+                            <text x="500" text-anchor="middle" y="920" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">1,002 clauses</text>
+                            <text x="500" text-anchor="middle" y="934" font-family="Rubik, sans-serif" font-size="10" font-weight="600" fill="#5b747e">Avoids robotic repeats</text>
+
+                            <!-- 3 downward arrows into Assembly Strip -->
+                            <line x1="120" y1="946" x2="120" y2="973" stroke="#213a43" stroke-width="1.8"/>
+                            <path d="M114.5 967 L120 975 L125.5 967" fill="none" stroke="#213a43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="310" y1="946" x2="310" y2="973" stroke="#213a43" stroke-width="1.8"/>
+                            <path d="M304.5 967 L310 975 L315.5 967" fill="none" stroke="#213a43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="500" y1="946" x2="500" y2="973" stroke="#213a43" stroke-width="1.8"/>
+                            <path d="M494.5 967 L500 975 L505.5 967" fill="none" stroke="#213a43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- Assembly & Memory Strip -->
+                            <rect x="34" y="981.5" width="552" height="86" rx="8" fill="#213a43"/>
+                            <rect x="34" y="978" width="552" height="86" rx="8" fill="#eef4f6" stroke="#213a43" stroke-width="1.6"/>
+                            <text x="310" text-anchor="middle" y="998" font-family="Mona Sans, sans-serif" font-size="11" font-weight="800" fill="#355059">ASSEMBLE, CHECK &amp; REMEMBER</text>
+
+                            <rect x="50" y="1012.5" width="158" height="42" rx="6" fill="#c8d7dc"/>
+                            <rect x="50" y="1010" width="158" height="42" rx="6" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.4"/>
+                            <text x="129" text-anchor="middle" y="1028" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">Fill board facts</text>
+                            <text x="129" text-anchor="middle" y="1042" font-family="Rubik, sans-serif" font-size="9.5" font-weight="600" fill="#5b747e">Verified squares only</text>
+
+                            <path d="M216.5 1026.5 L221.5 1031 L216.5 1035.5" fill="none" stroke="#4f6873" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <rect x="231" y="1012.5" width="158" height="42" rx="6" fill="#c8d7dc"/>
+                            <rect x="231" y="1010" width="158" height="42" rx="6" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.4"/>
+                            <text x="310" text-anchor="middle" y="1028" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">Match Elo band</text>
+                            <text x="310" text-anchor="middle" y="1042" font-family="Rubik, sans-serif" font-size="9.5" font-weight="600" fill="#5b747e">Club / Mid / Adv</text>
+
+                            <path d="M397.5 1026.5 L402.5 1031 L397.5 1035.5" fill="none" stroke="#4f6873" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <rect x="412" y="1012.5" width="158" height="42" rx="6" fill="#c8d7dc"/>
+                            <rect x="412" y="1010" width="158" height="42" rx="6" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.4"/>
+                            <text x="491" text-anchor="middle" y="1028" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#213a43">Pin topic memory</text>
+                            <text x="491" text-anchor="middle" y="1042" font-family="Rubik, sans-serif" font-size="9.5" font-weight="600" fill="#5b747e">Drives 6-step Why?</text>
+
+                            <!-- STAGE 4: TWO USAGE MODES -->
+                            <path d="M250 1068 C250 1096 172 1088 172 1118" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M370 1068 C370 1096 448 1088 448 1118" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M166 1112 L172 1120 L178 1112" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M442 1112 L448 1120 L454 1112" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <rect x="54" y="1125" width="236" height="54" rx="8" fill="#c8d7dc"/>
+                            <rect x="54" y="1122" width="236" height="54" rx="8" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <text x="172" text-anchor="middle" y="1145" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Buttons</text>
+                            <text x="172" text-anchor="middle" y="1162" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">"Hint", "What if...", "Best move", "Why?"</text>
+
+                            <rect x="330" y="1125" width="236" height="54" rx="8" fill="#c8d7dc"/>
+                            <rect x="330" y="1122" width="236" height="54" rx="8" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.5"/>
+                            <text x="448" text-anchor="middle" y="1145" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#213a43">Live Match Mode</text>
+                            <text x="448" text-anchor="middle" y="1162" font-family="Rubik, sans-serif" font-size="10.5" font-weight="600" fill="#5b747e">Hands-free alerts + game recap</text>
+
+                            <!-- STAGE 5: SYNCED OUTPUTS -->
+                            <path d="M172 1179 C172 1204 310 1196 310 1212" fill="none" stroke="#cfdbe0" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M448 1179 C448 1204 310 1196 310 1212" fill="none" stroke="#cfdbe0" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M310 1212 C204 1212 114 1226 114 1252" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="310" y1="1212" x2="310" y2="1252" stroke="#213a43" stroke-width="2"/>
+                            <path d="M310 1212 C416 1212 506 1226 506 1252" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M108 1246 L114 1254 L120 1246" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M304 1246 L310 1254 L316 1246" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M500 1246 L506 1254 L512 1246" fill="none" stroke="#213a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- Output 1: Board Slides -->
+                            <circle cx="114" cy="1289" r="22" fill="#213a43"/>
+                            <circle cx="114" cy="1286" r="22" fill="#eef4f6" stroke="#213a43" stroke-width="1.7"/>
+                            <path d="M106 1294 L122 1278 M115 1278 L122 1278 L122 1285" fill="none" stroke="#213a43" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="114" text-anchor="middle" y="1330" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">Board Slides</text>
+                            <text x="114" text-anchor="middle" y="1346" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">Arrows and move previews</text>
+
+                            <!-- Output 2: Lessons & Terms -->
+                            <circle cx="310" cy="1289" r="22" fill="#213a43"/>
+                            <circle cx="310" cy="1286" r="22" fill="#eef4f6" stroke="#213a43" stroke-width="1.7"/>
+                            <rect x="301" y="1278" width="18" height="16" rx="2" fill="none" stroke="#213a43" stroke-width="1.8"/>
+                            <line x1="305" y1="1283" x2="315" y2="1283" stroke="#213a43" stroke-width="1.6" stroke-linecap="round"/>
+                            <line x1="305" y1="1288" x2="313" y2="1288" stroke="#213a43" stroke-width="1.6" stroke-linecap="round"/>
+                            <text x="310" text-anchor="middle" y="1330" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">Lessons &amp; Terms</text>
+                            <text x="310" text-anchor="middle" y="1346" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">67 demos, 52 terms</text>
+
+                            <!-- Output 3: Synced Voice -->
+                            <circle cx="506" cy="1289" r="22" fill="#213a43"/>
+                            <circle cx="506" cy="1286" r="22" fill="#eef4f6" stroke="#213a43" stroke-width="1.7"/>
+                            <line x1="500" y1="1282" x2="500" y2="1290" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="506" y1="1277" x2="506" y2="1295" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="512" y1="1282" x2="512" y2="1290" stroke="#213a43" stroke-width="2" stroke-linecap="round"/>
+                            <text x="506" text-anchor="middle" y="1330" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">Synced Voice</text>
+                            <text x="506" text-anchor="middle" y="1346" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#5b747e">Browser or ZONOS3</text>
+                        </svg>
+                        <figcaption>Two checks run in parallel before any sentence appears: board rules on the left and the 15.40 MB data pack on the right. Every arrow, square, and sentence comes from those checks.</figcaption>
+                    </figure>
+
+                    <p>When you click a button like "Main plan", "Best move", or "What if...", Pena walks through those steps in under <code>5 ms</code> after Stockfish finishes searching:</p>
+                    <ol>
+                        <li><strong>Inputs.</strong> Pena reads the current FEN, your PGN game history, MultiPV lines from Stockfish 18 Lite, and a live Elo estimate from your move accuracy (switching wording between Club, Intermediate, and Advanced).</li>
+                        <li><strong>Board rules.</strong> A hidden-board simulator plays out candidate moves, captures, and recaptures. It checks Static Exchange Evaluation (SEE), pins, forks, skewers, overloaded defenders, back-rank mates, king safety, pawn breaks, outposts, and common endgames.</li>
+                        <li><strong>Data pack lookup.</strong> Those board measurements go into four lookups inside the <code>15.40 MB</code> data pack: a Zobrist opening atlas, four binary decision forests, two small float16 neural nets for spotting human traps, and <code>6,084</code> book position fingerprints.</li>
+                        <li><strong>Building the reply.</strong> Pena picks a matching paragraph from <code>1,183</code> grouped templates (or <code>1,122</code> situation guides), fills in the checked squares and moves, and remembers the topic so follow-up "Why?" clicks stay on track.</li>
+                        <li><strong>Board slides and voice.</strong> Each reply splits into sentence-linked slides with arrows, highlighted squares, and preview boards. Underlined terms link to <code>52</code> glossary entries and <code>67</code> animated lessons. Browser Speech or local WebGPU <strong>ZONOS3</strong> reads each slide out loud in sync with the board. When ZONOS3 is selected, Pena waits for it to finish loading before speaking or moving the board.</li>
+                    </ol>
+
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-pena-rd1-trap.svg" alt="Position where 1. Rd1 in amber leaves c1 unguarded, letting Black play 1...Qxd3 in red because 2. Rxd3 walks into 2...Rc1+ back-rank mate">
+                        <div>
+                            <p>Here is how the hidden-board check works on a trap. If you click "What if Rd1?" (amber), your bishop on <code>d3</code> looks defended by the rook.</p>
+                            <p>A chatbot often guesses that <code>Rd1</code> holds everything together. Pena plays out Black's <code>Qxd3</code> (red) on its hidden board, tests your recapture <code>Rxd3</code>, finds that leaving the first rank opens <code>c1</code> for a back-rank checkmate (dashed red), and explains that chain before printing a word.</p>
+                        </div>
+                    </div>
+
+                    <h2>Where the 15.40 MB data pack goes</h2>
+                    <p>Instead of one large model trying to do everything, Pena stores smaller, focused files. About two thirds of the download is opening coverage; the decision forests and small neural nets combined take just over a megabyte.</p>
+
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 368" role="img" aria-label="Chart showing the 15.40 MB breakdown of Pena's data pack on top and the download size and reply time compared with Qwen3-8B and Qwen3-4B on the bottom">
+                            <rect x="0" y="0" width="760" height="368" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="KaTeX_Main, Georgia, serif" font-size="17" font-weight="800" fill="#213a43">15.40 MB Data Pack vs. Earlier Local LLMs</text>
+                            <text x="380" text-anchor="middle" y="42" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#5b747e">Measured file sizes compared against earlier local Qwen3 runs.</text>
+
+                            <!-- Panel 1: Stacked Bar of 15.40 MB -->
+                            <text x="24" y="72" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">15.40 MB data pack breakdown</text>
+                            <rect x="22" y="84.5" width="716" height="28" rx="4" fill="#c8d7dc"/>
+                            <rect x="22" y="82" width="716" height="28" rx="4" fill="#fbfdfd" stroke="#c8d7dc" stroke-width="1.4"/>
+                            <rect x="25" y="85" width="458" height="22" rx="2" fill="#2c7a5b"/>
+                            <rect x="485" y="85" width="83" height="22" rx="2" fill="#4d7785"/>
+                            <rect x="570" y="85" width="53" height="22" rx="2" fill="#6e919d"/>
+                            <rect x="625" y="85" width="48" height="22" rx="2" fill="#d49526"/>
+                            <rect x="675" y="85" width="60" height="22" rx="2" fill="#9bb2ba"/>
+
+                            <!-- Legend row -->
+                            <rect x="24" y="119" width="12" height="12" rx="2" fill="#2c7a5b"/>
+                            <text x="41" y="129" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#355059">Opening Atlas 10.08 MB (65%)</text>
+
+                            <rect x="228" y="119" width="12" height="12" rx="2" fill="#4d7785"/>
+                            <text x="245" y="129" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#355059">Templates 1.82 MB</text>
+
+                            <rect x="376" y="119" width="12" height="12" rx="2" fill="#6e919d"/>
+                            <text x="393" y="129" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#355059">Phrases 1.17 MB</text>
+
+                            <rect x="506" y="119" width="12" height="12" rx="2" fill="#d49526"/>
+                            <text x="523" y="129" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#355059">Forests 1.04 MB</text>
+
+                            <rect x="634" y="119" width="12" height="12" rx="2" fill="#9bb2ba"/>
+                            <text x="651" y="129" font-family="Rubik, sans-serif" font-size="11" font-weight="600" fill="#355059">Other 1.29 MB</text>
+
+                            <line x1="24" y1="150" x2="736" y2="150" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Panel 2: Download Size -->
+                            <text x="24" y="176" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">Extra download beyond Stockfish 18 Lite (MB, smaller is better)</text>
+                            <line x1="220" y1="186" x2="220" y2="258" stroke="#cfdbe0" stroke-width="1.5"/>
+
+                            <text x="210" y="203" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Qwen3-8B + LoRA v5</text>
+                            <rect x="220" y="189" width="420" height="18" rx="2" fill="#9bb2ba"/>
+                            <text x="648" y="202" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#5b747e">~5,000 MB</text>
+
+                            <text x="210" y="228" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Qwen3-4B Think-Inject</text>
+                            <rect x="220" y="214" width="210" height="18" rx="2" fill="#557b88"/>
+                            <text x="438" y="227" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#5b747e">~2,500 MB</text>
+
+                            <text x="210" y="253" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#196b47">Zero-LLM Pena (data + JS)</text>
+                            <rect x="220" y="239" width="4" height="18" rx="2" fill="#2c7a5b"/>
+                            <text x="232" y="252" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">17.47 MB total (no GPU)</text>
+
+                            <line x1="24" y1="272" x2="736" y2="272" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Panel 3: Latency -->
+                            <text x="24" y="294" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">Reply time after Stockfish (ms, lower is better)</text>
+                            <line x1="220" y1="304" x2="220" y2="358" stroke="#cfdbe0" stroke-width="1.5"/>
+
+                            <text x="210" y="319" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Qwen3-8B + LoRA v5 (GPU)</text>
+                            <rect x="220" y="306" width="420" height="15" rx="2" fill="#9bb2ba"/>
+                            <text x="648" y="318" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#5b747e">~1,150 ms</text>
+
+                            <text x="210" y="338" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Qwen3-4B Think-Inject (GPU)</text>
+                            <rect x="220" y="325" width="205" height="15" rx="2" fill="#557b88"/>
+                            <text x="433" y="337" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#5b747e">560 ms</text>
+
+                            <text x="210" y="357" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="700" fill="#196b47">Zero-LLM Pena (CPU JS)</text>
+                            <rect x="220" y="344" width="4" height="15" rx="2" fill="#2c7a5b"/>
+                            <text x="232" y="356" font-family="Mona Sans, sans-serif" font-size="11.5" font-weight="800" fill="#196b47">&lt; 5 ms (CPU only)</text>
+                        </svg>
+                        <figcaption>Sizes measured from disk. Stockfish 18 Lite (6.96 MB WASM) and optional local ZONOS3 voice weights load separately.</figcaption>
+                    </figure>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Part</th>
+                                    <th>Size</th>
+                                    <th>What it holds</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Opening Trap Atlas</strong></td>
+                                    <td><code>10.08 MB</code></td>
+                                    <td><code>440,000</code> Zobrist-indexed opening positions with Stockfish-verified evals and trap checks (<code>&lt; 0.05 ms</code> lookup)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Coaching Templates</strong></td>
+                                    <td><code>1.82 MB</code></td>
+                                    <td><code>1,183</code> grouped templates holding <code>9,887</code> unique paragraphs across moves, plans, trades, and evals</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Phrase Variations</strong></td>
+                                    <td><code>1.17 MB</code></td>
+                                    <td><code>45</code> clause banks with <code>1,002</code> varied phrasings so repeated positions do not sound copied and pasted</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Four Decision Forests</strong></td>
+                                    <td><code>1.04 MB</code></td>
+                                    <td><code>208</code> binary trees (<code>37,776</code> nodes) scoring situations, trades, misconceptions, and quiet moves in <code>&lt; 1 ms</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Book Position Vault</strong></td>
+                                    <td><code>0.37 MB</code></td>
+                                    <td><code>6,084</code> 32-byte fingerprints for matching against classic chess book positions</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Opening Plans</strong></td>
+                                    <td><code>0.35 MB</code></td>
+                                    <td><code>3,810</code> named opening plans built from <code>104</code> blueprints with target pawn breaks</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Situation Guides</strong></td>
+                                    <td><code>0.25 MB</code></td>
+                                    <td><code>33</code> chess situations and <code>18</code> pairs (<code>1,122</code> paragraphs written for different rating levels)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Book Rules</strong></td>
+                                    <td><code>0.23 MB</code></td>
+                                    <td><code>234</code> chess book rules across <code>81</code> topics plus <code>16</code> common mistakes</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Trap Nets</strong></td>
+                                    <td><code>0.08 MB</code></td>
+                                    <td><code>2</code> small float16 neural nets for spotting tempting human blunders and ranking board signals</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>Those four decision forests handle the positional reads that usually push people toward a large model. Each position becomes a list of <code>128</code> to <code>192</code> numbers covering pawn chains, bishop colors, king shelter, file control, piece activity, and player Elo. Walking <code>208</code> binary trees on CPU takes under a millisecond and flags common structures like isolated queen's pawns, opposite-colored bishops, minority attacks, or quiet defensive moves.</p>
+
+                    <h2>Why buttons beat a chatbox (and how repeated "Why?" works)</h2>
+                    <p>Free-text chat looks flexible until you see what players type during a game. Most questions fall into the same short list: <em>Give me a hint. What is the plan? Who is better? What if I play this move? Should I trade? Why?</em> Turning those into buttons that adapt to the board means Pena only answers things it can check.</p>
+                    <p>Clicking "Why?" repeatedly is the most useful part. Because Pena remembers the move or topic from the last reply, each click goes one step deeper instead of looping or jumping to something unrelated:</p>
+
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 620 436" role="img" aria-label="Vertical timeline showing the six steps when clicking Why repeatedly: Direct cause, Alternative, Board geometry, Chess rule, Counts and math, and Forcing moves">
+                            <rect x="0" y="0" width="620" height="436" fill="#ffffff"/>
+                            <text x="310" text-anchor="middle" y="26" font-family="KaTeX_Main, Georgia, serif" font-size="18" font-weight="800" fill="#213a43">How Repeated "Why?" Clicks Work</text>
+                            <text x="310" text-anchor="middle" y="47" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">Each click stays on the same move or topic and steps one level deeper.</text>
+
+                            <line x1="60" y1="88" x2="60" y2="388" stroke="#cfdbe0" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Step 1 -->
+                            <circle cx="60" cy="91" r="16" fill="#213a43"/>
+                            <circle cx="60" cy="88" r="16" fill="#eef4f6" stroke="#213a43" stroke-width="1.8"/>
+                            <text x="60" text-anchor="middle" y="93" font-family="Mona Sans, sans-serif" font-size="13.5" font-weight="800" fill="#213a43">1</text>
+                            <text x="94" y="83" font-family="Mona Sans, sans-serif" font-size="14" font-weight="800" fill="#213a43">Direct cause</text>
+                            <text x="94" y="101" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Exact reply or threat: "Qxd3 wins the bishop because Rxd3 walks into Rc1+."</text>
+                            <line x1="94" y1="118" x2="584" y2="118" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Step 2 -->
+                            <circle cx="60" cy="151" r="16" fill="#213a43"/>
+                            <circle cx="60" cy="148" r="16" fill="#eef4f6" stroke="#213a43" stroke-width="1.8"/>
+                            <text x="60" text-anchor="middle" y="153" font-family="Mona Sans, sans-serif" font-size="13.5" font-weight="800" fill="#213a43">2</text>
+                            <text x="94" y="143" font-family="Mona Sans, sans-serif" font-size="14" font-weight="800" fill="#213a43">Alternative</text>
+                            <text x="94" y="161" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">What changes if you ignore it, skip the break, or play the safer move.</text>
+                            <line x1="94" y1="178" x2="584" y2="178" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Step 3 -->
+                            <circle cx="60" cy="211" r="16" fill="#213a43"/>
+                            <circle cx="60" cy="208" r="16" fill="#eef4f6" stroke="#213a43" stroke-width="1.8"/>
+                            <text x="60" text-anchor="middle" y="213" font-family="Mona Sans, sans-serif" font-size="13.5" font-weight="800" fill="#213a43">3</text>
+                            <text x="94" y="203" font-family="Mona Sans, sans-serif" font-size="14" font-weight="800" fill="#213a43">Board geometry</text>
+                            <text x="94" y="221" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Files, diagonals, blocked escape squares (f2, g2, h2), and open lanes.</text>
+                            <line x1="94" y1="238" x2="584" y2="238" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Step 4 -->
+                            <circle cx="60" cy="271" r="16" fill="#213a43"/>
+                            <circle cx="60" cy="268" r="16" fill="#eef4f6" stroke="#213a43" stroke-width="1.8"/>
+                            <text x="60" text-anchor="middle" y="273" font-family="Mona Sans, sans-serif" font-size="13.5" font-weight="800" fill="#213a43">4</text>
+                            <text x="94" y="263" font-family="Mona Sans, sans-serif" font-size="14" font-weight="800" fill="#213a43">Chess rule</text>
+                            <text x="94" y="281" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Matching rule from 234 book entries (overloaded defenders, back-rank air).</text>
+                            <line x1="94" y1="298" x2="584" y2="298" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Step 5 -->
+                            <circle cx="60" cy="331" r="16" fill="#213a43"/>
+                            <circle cx="60" cy="328" r="16" fill="#eef4f6" stroke="#213a43" stroke-width="1.8"/>
+                            <text x="60" text-anchor="middle" y="333" font-family="Mona Sans, sans-serif" font-size="13.5" font-weight="800" fill="#213a43">5</text>
+                            <text x="94" y="323" font-family="Mona Sans, sans-serif" font-size="14" font-weight="800" fill="#213a43">Counts and math</text>
+                            <text x="94" y="341" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Material totals, attackers vs. defenders, legal-move count, pawn islands.</text>
+                            <line x1="94" y1="358" x2="584" y2="358" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Step 6 -->
+                            <circle cx="60" cy="391" r="16" fill="#213a43"/>
+                            <circle cx="60" cy="388" r="16" fill="#eef4f6" stroke="#213a43" stroke-width="1.8"/>
+                            <text x="60" text-anchor="middle" y="393" font-family="Mona Sans, sans-serif" font-size="13.5" font-weight="800" fill="#213a43">6</text>
+                            <text x="94" y="383" font-family="Mona Sans, sans-serif" font-size="14" font-weight="800" fill="#213a43">Forcing moves</text>
+                            <text x="94" y="401" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">Checks and captures out of all legal moves, then a clean stop (no loops).</text>
+                        </svg>
+                        <figcaption>Follow-up steps across the coaching buttons. Topics like "Who is better?", "Trades", "King safety", and "Targets" use the same six steps.</figcaption>
+                    </figure>
+
+                    <p>Remembering the topic keeps follow-up questions on track. If you ask "Who is better?" on a position where Black has an extra pawn yet White is winning through king activity, "Why?" explains why king position outweighs the raw pawn count instead of praising Black's pawn lead. If you ask "Trades" in an attacking opposite-colored bishop position, "Why?" sticks with keeping queens on instead of contradicting itself with generic trade advice.</p>
+
+                    <h2>How to get the most out of Pena</h2>
+                    <p>Every button maps to a specific question you can ask during a live game or while reviewing a position:</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>What you want</th>
+                                    <th>What to use</th>
+                                    <th>How it helps</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Nudge without spoilers</strong></td>
+                                    <td>"Hint", "Deeper clue"</td>
+                                    <td>Points at the piece or idea without revealing the destination square. Switch to "Best move", "2nd option", or "Show line" when you want the full answer.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Check your own idea</strong></td>
+                                    <td>"What if..."</td>
+                                    <td>Pick any legal move and Pena plays out the strongest reply on its hidden board, showing whether your idea works, drifts, or blunders.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Read the position directly</strong></td>
+                                    <td>"Who is better?", "Main plan", "King safety", "Trades", "Worst piece", "Pawn breaks"</td>
+                                    <td>Every question leads with a direct answer in sentence one (who stands ahead, which piece is stuck, whether to trade) followed by concrete board facts and "Why?" follow-ups.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Learn unfamiliar terms</strong></td>
+                                    <td>Clickable terms, "Concept lessons"</td>
+                                    <td>Click any highlighted term in chat (<code>52</code> glossary entries like flank pawn grabs or forcing tactics) or open <code>67</code> minimal-piece animated mini-boards that step through the pattern directly on the board.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Follow complex lines easily</strong></td>
+                                    <td>Live Board Teaching &amp; Voice</td>
+                                    <td>Hover or click any sentence in chat to jump the board to that exact slide, arrows, and preview position. Supports Browser Speech or local WebGPU <strong>ZONOS3</strong> voice, waiting until ZONOS3 finishes loading before speaking or moving the board.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Stay focused while playing</strong></td>
+                                    <td>Auto-coaching &amp; "Game recap"</td>
+                                    <td>Live Elo calibration tunes phrasing to your level automatically. Selective auto-coaching stays quiet during calm moves and explains blunders, pins, and upcoming threats hands-free. When the game ends, "Game recap" builds a slide-by-slide review of the turning points.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="tip">Want to test it without installing anything? Open <a href="../../coach/">PenaCoach</a> in your browser. It runs the exact same zero-LLM engine as the <a href="../../app/">A.C.A.S app</a>, works on phones and older laptops without a GPU, and includes 13 built-in example positions (from the Opera Game to opposite-castling attacks and king-and-pawn endgames) to explore every button and "Why?" chain.</p>
+
+                    <h2>How testing changed once the chatbot came out</h2>
+                    <p>Trusting a 58-board single-question benchmark was like grading a driver solely on pulling out of a parking spot. Checking one reply never showed what broke on turn three after two "Why?" clicks, or when a blunder accidentally blocked checkmate. Because the new system is deterministic and fast, I can simulate thousands of messy multi-turn conversations automatically:</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Test Suite</th>
+                                    <th>Scale</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Physics &amp; symmetry sweep</strong></td>
+                                    <td><code>2,000</code> boards, <code>41,479</code> actions</td>
+                                    <td><code>0</code> illegal moves, <code>0</code> false ray/blocker claims, <code>186 / 186</code> White/Black color-mirror symmetry</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sealed 11-book holdout recall</strong></td>
+                                    <td><code>774</code> tactical and strategic positions</td>
+                                    <td><code>774 / 774</code> motif and best-plan recall</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Multi-turn button-flow simulator</strong></td>
+                                    <td><code>175</code> boards, <code>9,281</code> multi-turn sequences</td>
+                                    <td><code>0</code> reply-switch bugs on "What if..." to "Why?", <code>0</code> defensive praise on hanging moves, <code>0</code> spoilers in "Hint" mode</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Deep "Why?" streak stress test</strong></td>
+                                    <td><code>779</code> boards, <code>8,569</code> chained replies (up to 6 deep)</td>
+                                    <td><code>0</code> repeated sentences, <code>0</code> template leaks</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>Every bug those sweeps find gets fixed once in the logic for every matching board, instead of tweaking a prompt and hoping another opening does not regress.</p>
+
+                    <h2>Trade-offs</h2>
+                    <p>Dropping the LLM is not all upside. You cannot type casual banter, slang, or open-ended questions into a text box anymore. You click buttons and test moves instead.</p>
+                    <p>In very quiet middlegames where nothing tactical happens for five moves, a structured coach still sounds more methodical than a person sitting across from you. Adding the <code>33</code> chess situations, <code>18</code> pairs, and live Elo checks helped a lot, and quiet positional explanations can still get better over time. Still, I would rather have a <code>15.40 MB</code> coach that sticks to the board than a <code>2.5 GB</code> model that invents pawns blocking the wrong side of it :) Try it on <a href="../../coach/">PenaCoach</a> or inside the <a href="../../app/">A.C.A.S app</a>.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../why-acas-hides-its-own-hints/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Why A.C.A.S Hides Its Own Hints (Chess Anxiety &amp; Learning)</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="knight" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

@@ -2,10 +2,10 @@
 .book-workbench[hidden] { display: none; }
 .book-page select:enabled { cursor: pointer; }
 .book-page select:not([multiple]):not([size]) { text-overflow: ellipsis; }
-.maia-page .doppelmaia-title .personality-title-prefix { flex: 0 0 0.565em; min-width: 0; align-self: center; transform: translateY(-3px); font-family: "PBookSmith Whisper", cursive; font-size: 60px; line-height: 0.5; font-weight: 700; -webkit-text-stroke: 0.5px currentcolor; }
+.maia-page .doppelmaia-title .personality-title-prefix { flex: 0 0 0.565em; min-width: 0; align-self: center; transform: translateY(-3px); font-family: "PBookSmith Whisper", cursive; font-size: 50px; line-height: 0.5; font-weight: 700; -webkit-text-stroke: 0.5px currentcolor; }
 .book-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(440px, calc(100% - 24px)); margin: 0 auto 20px; padding: 0; }
 .book-mode.book-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(440px, calc(100% - 24px)); padding: 0; }
-.book-tabs a { display: flex; min-width: 0; min-height: 44px; align-items: center; justify-content: center; padding: 0 12px; color: #213a43; font-family: "Mona Sans"; font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), inset 0 -3px 5px rgb(33 58 67 / 12%); transition: background-color 0.1s, color 0.1s; }
+.book-tabs a { display: flex; min-width: 0; min-height: 44px; align-items: center; justify-content: center; padding: 0 12px; color: #213a43; font-family: "Mona Sans"; font-size: 15px; font-weight: 700; text-align: center; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), inset 0 -3px 5px rgb(33 58 67 / 12%); transition: background-color 0.1s, color 0.1s; }
 .book-tabs a + a { border-left: 1px solid rgb(33 58 67 / 25%); }
 .book-tabs a:hover:not([aria-current="page"]) { background: rgb(33 58 67 / 6%); }
 .book-tabs a[aria-current="page"] { color: white; background: #213a43; box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), inset 0 -3px 5px rgb(0 0 0 / 18%); }
@@ -114,7 +114,7 @@
 .book-page #personality-panel .maia-field-help > button::before { transform: translateY(-1px); }
 .personality-introduction { display: grid; gap: 7px; text-align: center; }
 .book-page #personality-panel .personality-intro-title { color: #213a43; font: 700 clamp(26px, 12vw, 48px)/0.85 "PBookSmith Whisper", cursive; transform: translateY(0.1em); white-space: nowrap; -webkit-text-stroke: 0.5px currentcolor; }
-.personality-intro { margin: 0 !important; color: #4f6881; text-align: center; font-size: 15px; font-weight: 500; }
+.personality-intro { margin: 0 !important; color: #4f6881; text-align: center; font-size: 15px; font-weight: 600; }
 .personality-intro a { color: #213a43; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .personality-intro a:hover { color: #527783; }
 .personality-intro a:focus-visible { outline: 2px solid #527783; outline-offset: 2px; }
@@ -143,10 +143,10 @@
         repeating-linear-gradient(to bottom, #dce5e6 0 6px, transparent 6px 61px) 0 83px / 48% calc(100% - 83px) no-repeat,
         repeating-linear-gradient(to bottom, #dce5e6 0 6px, transparent 6px 61px) 100% 83px / 48% calc(100% - 83px) no-repeat; }
 }
-.book-studio.personality-container { display: block; padding: 12px 8px 24px; border: 2px solid #8da7ad; border-bottom-width: 5px; }
+.book-studio.personality-container { display: block; padding: 12px 8px 24px; border: 2px solid #8da7ad; border-bottom-width: 5px; border-radius: 7px; }
 .personality-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0; min-width: 0; margin: -12px -8px 8px; }
 .book-page #personality-panel :is(.personality-toolbar, .personality-export-toolbar) :is(input, select, button) { font-family: "Mona Sans", sans-serif; font-stretch: expanded; }
-.book-page #personality-panel .personality-toolbar #personality-preset { border-color: #8da7ad; border-width: 0 0 2px; border-radius: 5px 0 0 0; font-size: 14px; font-weight: 800; }
+.book-page #personality-panel .personality-toolbar #personality-preset { background-color: white; border-color: #8da7ad; border-width: 0 0 2px; border-radius: 5px 0 0 0; font-size: 14px; font-weight: 800; }
 .book-page #personality-panel #personality-preset:focus-visible { outline: none; }
 .book-page #personality-panel :is(#personality-preset, #personality-title):hover:not(:disabled),
 .book-page #personality-panel :is(#personality-add, #personality-export):hover:not(:disabled) { background-color: #f0f5f6; }
@@ -165,10 +165,10 @@
 .personality-export-toolbar #personality-learned { flex: none; text-align: right; white-space: nowrap; }
 .personality-export-toolbar #personality-title { grid-column: 1; grid-row: 2; }
 .personality-export-toolbar #personality-export { grid-column: 2; grid-row: 2; }
-.book-page #personality-panel .personality-export-toolbar #personality-title { color: #213a43; border: solid #8da7ad; border-width: 2px 0 0; border-radius: 0 0 0 5px; font-size: 14px; font-weight: 800; }
+.book-page #personality-panel .personality-export-toolbar #personality-title { color: #213a43; background-color: white; border: solid #8da7ad; border-width: 2px 0 0; border-radius: 0 0 0 5px / 0 0 0 2px; font-size: 14px; font-weight: 800; }
 .book-page #personality-panel #personality-title:disabled { background-color: white; }
 .book-page #personality-panel #personality-title:focus-visible { outline: none; background-color: #f0f5f6; }
-.book-page #personality-panel .personality-export-toolbar #personality-export { border-width: 2px 0 0 2px; border-radius: 0 0 5px 0; font-size: 14px; font-weight: 800; }
+.book-page #personality-panel .personality-export-toolbar #personality-export { border-width: 2px 0 0 2px; border-radius: 0 0 5px 0 / 0 0 2px 0; font-size: 14px; font-weight: 800; }
 .book-page #personality-panel .personality-export-toolbar #personality-export:active:not(:disabled) { min-height: 44px; height: 44px; margin-bottom: 0; border-color: #8da7ad; background: #e4edef; transform: none; }
 .book-page #personality-panel :is(.personality-toolbar, .personality-export) :is(input, select, button, .tool-button, .tool-field, .personality-control) { font-size: 14px; }
 .personality-export #personality-main-controls { min-width: 0; padding: 0 8px; }
@@ -278,7 +278,7 @@
 .book-page #personality-panel :is(.personality-test-card, .autofit-card) .tool-button:not(.install-button):active:not(:disabled),
 .book-page #personality-panel .autofit-card .tool-file-control input:not(:disabled):active + .tool-button { border-color: #8da7ad; }
 .book-page #personality-panel .autofit-card :is(.tool-button, .tool-file-control) { min-height: 40px; height: 40px; }
-.book-page #personality-panel .autofit-card :is(button.tool-button:active:not(:disabled), .tool-file-control input:not(:disabled):active + .tool-button) { min-height: 37px; height: 37px; }
+.book-page #personality-panel .autofit-card :is(.tool-button:active:not(:disabled), .tool-file-control input:not(:disabled):active + .tool-button) { min-height: 37px; height: 37px; }
 .book-page #personality-panel select:not([multiple]):not([size]) { padding-right: 36px; }
 .autofit-card #autofit-filename { overflow-wrap: anywhere; font-weight: 600; }
 .personality-batch-fields .personality-job-slot { grid-template-columns: minmax(0, 1fr); min-width: 0; width: 100%; }
@@ -308,7 +308,7 @@
 .personality-editor .personality-rule-rail:first-child .personality-rule-group:first-child { border-top: 0; }
 .personality-studio > .book-board-column { position: relative; grid-column: 1; grid-row: 1; width: calc(100% + 16px); margin: -8px -8px 0; }
 .personality-studio > .book-side { grid-column: 1; grid-row: 4; margin-top: -22px; }
-#personality-analysis-status { display: flex; align-items: center; justify-content: center; min-height: 24px; margin-bottom: 8px; padding-bottom: 3px; border-bottom: 1px solid #ebebeb; color: #4f6881; font-size: 14px; font-weight: 500; text-align: center; }
+#personality-analysis-status { display: flex; align-items: center; justify-content: center; min-height: 24px; margin-bottom: 8px; padding-bottom: 3px; border-bottom: 1px solid #ebebeb; color: #4f6881; font-size: 14px; font-weight: 600; text-align: center; }
 .personality-studio .book-moves-region { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr); grid-template-rows: 24px minmax(0, 1fr); column-gap: 10px; flex: none; height: 259px; padding: 0; overflow: hidden; }
 #personality-panel[aria-busy="true"] .personality-studio :is(#personality-analysis-status, .book-moves-region) { filter: grayscale(1); opacity: 0.45; }
 #personality-panel[aria-busy="true"]:has(#autofit-stop:not([hidden])) #personality-board { filter: grayscale(1); opacity: 0.45; }
@@ -330,7 +330,7 @@
 #personality-board:focus { outline: none; }
 #personality-board:focus-visible { outline: 2px solid #527783; outline-offset: -2px; }
 .personality-position { position: relative; z-index: 2; display: grid; grid-column: 1; grid-row: 2; width: 100%; min-width: 0; margin: -18px 0 0; padding: 0; }
-.book-page #personality-panel #personality-fen { font-size: 14px; border: 0; border-radius: 0; text-overflow: ellipsis; }
+.book-page #personality-panel #personality-fen { font-size: 14px; background-color: white; border: 0; border-radius: 0; text-overflow: ellipsis; }
 .book-page #personality-panel #personality-fen:focus { text-overflow: clip; }
 .book-page #personality-panel #personality-fen:focus-visible { outline: none; }
 .book-page #personality-panel #personality-fen:focus-visible:not([aria-invalid="true"]) { background-color: #f0f5f6; }
@@ -420,7 +420,7 @@
 .book-checkbox-option, .book-checkbox-option > label { display: flex; align-items: center; gap: 6px; }
 .book-checkbox-option { margin-top: 8px; font-size: 12px; }
 .book-checkbox-option > label { min-width: 0; cursor: pointer; }
-.book-checkbox-option .checkbox-container { --checkbox-face-inset: -2px -2px -4px; --settings-input-main-bg-color: white; --settings-input-border-color: #8da7ad; box-sizing: border-box; flex: none; width: 24px; height: 24px; border: 2px solid transparent; border-bottom-width: 4px; border-radius: 5px; }
+.book-checkbox-option .checkbox-container { --checkbox-face-inset: -2px -2px -4px; --settings-input-main-bg-color: white; --settings-input-border-style: solid; --settings-input-border-width: 2px 2px 4px; --settings-input-border-color: #8da7ad; box-sizing: border-box; flex: none; width: 24px; height: 24px; border: 2px solid transparent; border-bottom-width: 4px; border-radius: 5px; }
 .book-page #personality-panel .book-checkbox-option input[type="checkbox"] { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; }
 .book-checkbox-option .checkbox-fill { width: 100%; height: 100%; color: #213a43; background: transparent; }
 .book-checkbox-option .checkbox-fill::after { content: ''; width: 14px; height: 14px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23213a43' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5'/%3E%3C/svg%3E"); }
@@ -428,20 +428,24 @@
 .book-checkbox-option .checkbox-container:has(input:focus-visible) { outline: 2px solid #527783; outline-offset: 2px; }
 .book-page #personality-panel #personality-fen[aria-invalid="true"] { background-color: #fff1f1; }
 @media (max-width: 959px) {
+    .book-page .elo-heading-main,
+    .book-page .doppelmaia-title { justify-content: center; text-align: center; }
+    .maia-page .doppelmaia-title .personality-title-prefix { font-size: 40px; }
     .book-studio.personality-container { border: 0; border-radius: 0; }
     .book-studio.personality-container { padding: 0 0 16px; }
-    .book-page #personality-panel .personality-toolbar { box-sizing: border-box; margin: 0 0 12px; border: 2px solid #8da7ad; border-bottom-width: 4px; border-radius: 5px; overflow: hidden; }
+    .personality-intro { padding: 0 12px; }
+    .book-page #personality-panel .personality-toolbar { box-sizing: border-box; margin: 0 12px 12px; border: 2px solid #8da7ad; border-bottom-width: 4px; border-radius: 5px; overflow: hidden; }
     .book-page #personality-panel .personality-toolbar #personality-preset { border-width: 0; border-radius: 0; }
     .book-page #personality-panel .personality-toolbar #personality-add { border-width: 0 0 0 2px; border-radius: 0; }
     .book-page #personality-panel .personality-toolbar #personality-add:active:not(:disabled) { border-bottom-width: 0; }
-    .personality-export-toolbar { margin: 0 0 -16px; }
+    .personality-export-toolbar { box-sizing: border-box; padding: 0 12px; margin: 0 0 -16px; }
     .book-page #personality-panel .personality-export-toolbar #personality-title { border-width: 2px 0 4px 2px; border-radius: 5px 0 0 5px; }
     .book-page #personality-panel .personality-export-toolbar #personality-export { border-width: 2px 2px 4px; border-radius: 0 5px 5px 0; }
     .personality-studio > .book-board-column, .personality-position { width: 100%; }
     .personality-studio > .book-board-column { margin: 0; }
     .book-page #personality-panel .personality-studio .book-nav .book-icon-button,
     .book-page #personality-panel .personality-studio .book-nav .book-icon-button:active:not(:disabled) { min-height: 44px; }
-    .personality-fen-form { width: 100%; margin: -28px 0 0; }
+    .personality-fen-form { width: 100%; margin: 0; }
     .personality-editor { padding: 0 12px; }
     .personality-export #personality-main-controls { padding: 0 20px; }
 }
@@ -565,7 +569,7 @@
     min-height: 1.5em;
     overflow: hidden;
     font-size: 13px;
-    font-weight: 400;
+    font-weight: 600;
     opacity: 0.6;
     text-align: right;
     white-space: nowrap;
@@ -576,17 +580,17 @@
     .book-page #saved-status { text-align: center; }
 }
 
-.book-studio {
-    min-width: 0;
-    padding: 28px 24px 0;
-    background: white;
-    border: 3px solid #dce5e6;
-    border-bottom-width: 5px;
-    border-radius: 5px;
+.book-page .maia-workbench:has(#books-panel:not([hidden])) {
+    margin: 0 12px 28px !important;
 }
 .book-studio {
+    min-width: 0;
+    padding: 8px 0 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
     align-items: start;
     gap: 28px;
 }
@@ -662,7 +666,7 @@
 .book-page .book-nav :is(#nav-flip, #personality-flip) i::before { -webkit-text-stroke: 0.8px currentColor; }
 .book-path { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; align-items: baseline; gap: 2px 2px; height: 50px; flex-shrink: 0; overflow-y: auto; font-family: "Rubik", sans-serif; font-size: 16px; line-height: 1.5; scrollbar-width: thin; }
 .book-path li { display: inline-flex; align-items: baseline; }
-.book-path .book-path-intro { color: #4f6881; font-size: 15px; font-weight: 500; text-align: center; }
+.book-path .book-path-intro { color: #4f6881; font-size: 15px; font-weight: 600; text-align: center; }
 .book-path-number { padding-left: 4px; color: #4f6881; font-size: 13px; }
 .book-path button { padding: 0 5px; color: #213a43; background: none; border: 0; border-radius: 4px; font: inherit; cursor: pointer; }
 .book-path button:hover { background: #eef3f4; }
@@ -696,7 +700,7 @@
 #opening-results li[aria-selected="true"],
 #opening-results li:hover { background: #eef3f4; }
 #opening-results strong { font-size: 15px; font-weight: 600; line-height: 1.35; }
-#opening-results small { color: #4f6881; font-family: "Rubik", sans-serif; font-size: 13px; font-weight: 400; line-height: 1.4; }
+#opening-results small { color: #4f6881; font-family: "Rubik", sans-serif; font-size: 13px; font-weight: 600; line-height: 1.4; }
 .book-page .book-small-button { min-height: 40px; padding: 6px 12px; }
 .book-studio > .book-side { align-self: stretch; }
 .book-moves-region { display: flex; flex: 1 1 0; flex-direction: column; box-sizing: border-box; min-height: 0; padding-bottom: 24px; overflow: hidden; scrollbar-width: thin; }
@@ -754,7 +758,7 @@
 .book-priority-note button:focus-visible { outline: 3px solid #5f8895; outline-offset: 2px; }
 .book-empty { display: grid; flex: 1 1 0; place-items: center; min-height: 0; margin: 0; color: rgb(33 58 67 / 40%); font-size: 15px; text-align: center; }
 .book-empty[hidden] { display: none; }
-.book-page .elo-guide details > summary { font-weight: 700; }
+.book-page .elo-guide details > summary { font-weight: 800; }
 .book-status { min-height: 21px; margin: 0; color: #4f6881; font-size: 13px; font-weight: 600; text-align: center; }
 .book-stack-box > .book-status { margin-top: 12px; }
 
@@ -820,7 +824,7 @@
 .book-layer-name:hover { background: rgb(0 0 0 / 4%); }
 .book-layer-name:focus { background: white; outline: 2px solid #5f8895; }
 .book-layer-meta { display: flex; align-items: center; align-self: stretch; gap: 4px; color: #4f6881; font-family: "Rubik", sans-serif; font-size: 13px; }
-.book-layer-size { color: #4f6881; font-family: "Rubik", sans-serif; font-size: 13px; font-weight: 500; }
+.book-layer-size { color: #4f6881; font-family: "Rubik", sans-serif; font-size: 13px; font-weight: 600; }
 .book-layer-track { flex: 1 1 auto; min-width: 0; height: 10px; overflow: hidden; background: #e8edef; border-radius: 3px; }
 .book-layer-priority .book-layer-track { background: color-mix(in srgb, var(--tone) 24%, #e8edef); }
 .book-layer-meter { display: block; height: 100%; background: var(--tone); box-shadow: inset 0 1px 1px rgb(255 255 255 / 28%), inset 0 -3px 4px rgb(0 0 0 / 20%); transition: width 0.2s; }
@@ -838,6 +842,7 @@
 .book-presets .tool-button { min-width: 76px; justify-content: center; }
 .book-page .book-presets select,
 .book-page .book-presets .tool-button { box-sizing: border-box; height: 44px; min-height: 44px; }
+.markdown-section.book-page .book-presets .tool-button:active:not(:disabled) { height: 41px; min-height: 41px; }
 .book-games { display: grid; gap: 14px; margin-top: 16px; padding: 14px 16px; background: #f8f8f8; border: 2px solid #213a43; border-bottom-width: 4px; border-radius: 5px; }
 .book-games[hidden] { display: none; }
 .book-games-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-family: "Mona Sans"; font-size: 16px; }
@@ -866,12 +871,55 @@
     .book-workspace-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 340px); }
     .book-workspace-actions .tool-button { width: 100%; min-width: 0; padding: 6px 8px; gap: 6px; }
     .book-mode.book-tabs { width: min(440px, calc(100% - 24px)); }
-    .book-page .maia-workbench { margin: 0 12px 28px !important; }
-    .book-studio { padding: 28px 14px 0; }
-    .book-studio.personality-container { padding: 0 0 16px; }
-    .personality-toolbar { margin: 0; }
-    .personality-fen-form { width: 100%; margin: -28px 0 0; }
-    .personality-export-toolbar { margin: 0 0 -16px; }
+    .book-page .maia-workbench,
+    .book-page .maia-workbench:has(#books-panel:not([hidden])) { margin: 0 0 24px !important; }
+    .book-studio {
+        padding: 12px 0 0;
+        border: 0;
+        border-radius: 0;
+        gap: 18px;
+    }
+    .book-studio:not(.personality-container) > .book-position-heading,
+    .book-studio:not(.personality-container) > .book-side,
+    .book-studio:not(.personality-container) > .book-stack-box,
+    .book-studio:not(.personality-container) > .book-export {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+    .book-studio > .book-board-column {
+        width: 100%;
+        gap: 0;
+    }
+    .book-studio .book-board-surface {
+        border-radius: 0;
+    }
+    .book-studio .book-nav {
+        box-sizing: border-box;
+        gap: 0;
+        margin-top: 0;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .book-page .book-studio .book-nav .book-icon-button,
+    .book-page #personality-panel .personality-studio .book-nav .book-icon-button {
+        min-height: 44px;
+        border: 0 !important;
+        border-top: 2px solid #cbd5d9 !important;
+        border-bottom: 3px solid #cbd5d9 !important;
+        border-radius: 0 !important;
+    }
+    .book-page .book-studio .book-nav .book-icon-button + .book-icon-button,
+    .book-page #personality-panel .personality-studio .book-nav .book-icon-button + .book-icon-button {
+        border-left: 1px solid #cbd5d9 !important;
+    }
+    html[data-site-theme="dark"] .book-page .book-studio .book-nav .book-icon-button,
+    html[data-site-theme="dark"] .book-page #personality-panel .personality-studio .book-nav .book-icon-button {
+        border-color: #3a3a3a !important;
+    }
+    .book-studio.personality-container { padding: 0 0 16px; border-left: 0; border-right: 0; border-radius: 0; }
+    .personality-toolbar { margin: 0 12px 12px; }
+    .personality-fen-form { width: 100%; margin: 0; }
+    .personality-export-toolbar { box-sizing: border-box; padding: 0 12px; margin: 0 0 -16px; }
     .personality-export #personality-main-controls { padding: 0 20px; }
     .personality-container > :is(#personality-error, #personality-restore-warning) { margin: 12px 12px 20px; }
     .personality-studio > .book-board-column, .personality-position { width: 100%; }
@@ -1017,4 +1065,593 @@
     .personality-rule-group-phases { padding-bottom: 0; }
     .book-page .personality-rule-group-phases h3 { margin-bottom: 4px; padding-top: 5px; padding-bottom: 5px; }
     .personality-rule-group-phases .personality-control { padding: 2px 0; }
+}
+
+/* ==========================================================================
+   Dark Mode: BookSmith & PBookSmith Workbenches — Deep Neutral Charcoal
+   ========================================================================== */
+html[data-site-theme="dark"] .book-mode {
+    background: #161616;
+    border-color: #414141;
+}
+
+html[data-site-theme="dark"] .book-tabs a,
+html[data-site-theme="dark"] .book-mode label > span {
+    color: var(--site-ink, #f3f3f3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -3px 5px rgba(0, 0, 0, 0.28);
+}
+
+html[data-site-theme="dark"] .book-tabs a + a,
+html[data-site-theme="dark"] .book-mode label + label {
+    border-left-color: #333333;
+}
+
+html[data-site-theme="dark"] .book-tabs a:hover:not([aria-current="page"]),
+html[data-site-theme="dark"] .book-mode label > span:hover {
+    background: #252525;
+}
+
+html[data-site-theme="dark"] .book-tabs a[aria-current="page"],
+html[data-site-theme="dark"] .book-mode input:checked + span {
+    color: #ffffff;
+    background: #303030;
+}
+
+html[data-site-theme="dark"] .book-page .tool-button:disabled {
+    background-color: #161616;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-intro-title,
+html[data-site-theme="dark"] .personality-report-grid strong,
+html[data-site-theme="dark"] .autofit-card #autofit-results > strong {
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .personality-intro,
+html[data-site-theme="dark"] .personality-engine-reminder,
+html[data-site-theme="dark"] .personality-control output,
+html[data-site-theme="dark"] .personality-candidate small,
+html[data-site-theme="dark"] .personality-report-grid > span,
+html[data-site-theme="dark"] .personality-studio .book-games-note,
+html[data-site-theme="dark"] .personality-summary,
+html[data-site-theme="dark"] .autofit-card p,
+html[data-site-theme="dark"] .autofit-card #autofit-results:not([hidden]),
+html[data-site-theme="dark"] .personality-bench-head > :not(h2),
+html[data-site-theme="dark"] .book-page #personality-panel :is(.personality-batch-fields, .autofit-card) .tool-field,
+html[data-site-theme="dark"] #personality-progress,
+html[data-site-theme="dark"] #personality-analysis-status,
+html[data-site-theme="dark"] .personality-move-header,
+html[data-site-theme="dark"] .book-page #personality-panel .personality-bench .personality-report-table th,
+html[data-site-theme="dark"] .book-path .book-path-intro,
+html[data-site-theme="dark"] .book-path-number,
+html[data-site-theme="dark"] #opening-results small,
+html[data-site-theme="dark"] .book-move-share,
+html[data-site-theme="dark"] .book-priority-note,
+html[data-site-theme="dark"] .book-status,
+html[data-site-theme="dark"] .book-mode-descriptions,
+html[data-site-theme="dark"] .book-layer-meta,
+html[data-site-theme="dark"] .book-layer-size,
+html[data-site-theme="dark"] .book-games-head span {
+    color: var(--site-ink-muted, #9f9f9f);
+}
+
+html[data-site-theme="dark"] .personality-intro a,
+html[data-site-theme="dark"] .elo-page .personality-engine-reminder details > summary,
+html[data-site-theme="dark"] .personality-engine-reminder a,
+html[data-site-theme="dark"] .book-page #personality-panel .maia-field-tip-with-link a {
+    color: var(--site-link, #ffffff);
+}
+
+html[data-site-theme="dark"] .book-page .tool-button:disabled {
+    background-color: #161616;
+}
+
+html[data-site-theme="dark"] .book-page :is(.tool-button, .book-small-button).install-button,
+html[data-site-theme="dark"] .book-page :is(.tool-button, .book-small-button).install-button:hover,
+html[data-site-theme="dark"] .book-page :is(.tool-button, .book-small-button).install-button:active {
+    border-color: transparent;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .tool-button:not(.install-button),
+html[data-site-theme="dark"] .book-page #personality-panel :is(.personality-test-card, .autofit-card) .tool-button:not(.install-button),
+html[data-site-theme="dark"] .book-page #personality-panel .personality-studio .book-nav .book-icon-button {
+    border-color: #3c3c3c;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .tool-button:not(.install-button):hover:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel :is(.personality-test-card, .autofit-card) .tool-button:not(.install-button):hover:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel .autofit-card .tool-file-control:has(input:not(:disabled)):hover .tool-button:not(.install-button),
+html[data-site-theme="dark"] .book-page #personality-panel .personality-studio .book-nav .book-icon-button:hover:not(:disabled) {
+    border-color: #555555;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel :is(.personality-test-card, .autofit-card) .tool-button:not(.install-button):active:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel .autofit-card .tool-file-control input:not(:disabled):active + .tool-button:not(.install-button),
+html[data-site-theme="dark"] .book-page #personality-panel .personality-studio .book-nav .book-icon-button:active:not(:disabled) {
+    border-color: #666666;
+}
+
+html[data-site-theme="dark"] .book-tabs a:focus-visible,
+html[data-site-theme="dark"] .book-page #personality-panel :is(input, select, button):focus-visible,
+html[data-site-theme="dark"] .book-page #personality-panel .maia-field-tip-with-link a:focus-visible,
+html[data-site-theme="dark"] .personality-intro a:focus-visible,
+html[data-site-theme="dark"] .personality-engine-reminder a:focus-visible,
+html[data-site-theme="dark"] #personality-board:focus-visible,
+html[data-site-theme="dark"] .book-checkbox-option .checkbox-container:has(input:focus-visible),
+html[data-site-theme="dark"] .book-layer:focus-visible,
+html[data-site-theme="dark"] .book-layer-button:focus-visible,
+html[data-site-theme="dark"] .book-layer-name:focus,
+html[data-site-theme="dark"] .book-presets select:focus-visible,
+html[data-site-theme="dark"] .personality-rule-wing:focus-visible {
+    outline-color: #8a8a8a;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-control input[type="range"]:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-control input[type="range"]:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+html[data-site-theme="dark"] .personality-engine-reminder details p {
+    border-color: #333333;
+    background: #161616;
+}
+
+html[data-site-theme="dark"] .book-studio.personality-container {
+    border-color: #3a3a3a;
+    background: #161616;
+}
+
+@media (max-width: 959px) {
+    html[data-site-theme="dark"] .book-studio.personality-container {
+        background: transparent;
+    }
+    html[data-site-theme="dark"] .book-page #personality-panel .personality-toolbar {
+        border-color: #343434;
+    }
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-toolbar #personality-preset,
+html[data-site-theme="dark"] .book-page #personality-panel .personality-toolbar #personality-add,
+html[data-site-theme="dark"] .book-page #personality-panel .personality-toolbar #personality-add:hover:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel .personality-toolbar #personality-add:active:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-title,
+html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-export,
+html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-export:hover:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-export:active:not(:disabled) {
+    border-color: #292929;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-toolbar #personality-preset,
+html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-title,
+html[data-site-theme="dark"] .book-page #personality-panel #personality-fen {
+    background-color: #161616;
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-toolbar #personality-add,
+html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-export {
+    background-color: #1b1b1b;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel :is(#personality-preset, #personality-title):hover:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel :is(#personality-add, #personality-export):hover:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel #personality-title:focus-visible,
+html[data-site-theme="dark"] .book-page #personality-panel #personality-fen:focus-visible:not([aria-invalid="true"]),
+html[data-site-theme="dark"] .personality-test-toggle:focus-visible,
+html[data-site-theme="dark"] .autofit-toggle:focus-visible {
+    background-color: #252525;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel #personality-preset:open,
+html[data-site-theme="dark"] .book-page #personality-panel #personality-preset option,
+html[data-site-theme="dark"] .book-page #personality-panel #personality-title:disabled {
+    background-color: #161616;
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-title {
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-toolbar #personality-add:active:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-export:active:not(:disabled),
+html[data-site-theme="dark"] .book-page #personality-panel .personality-studio .book-nav .book-icon-button:active:not(:disabled) {
+    background: #2b2b2b;
+}
+
+@media (max-width: 959px) {
+    html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-title,
+    html[data-site-theme="dark"] .book-page #personality-panel .personality-export-toolbar #personality-export {
+        border-color: #343434;
+    }
+}
+
+html[data-site-theme="dark"] .personality-editor details,
+html[data-site-theme="dark"] .personality-candidate,
+html[data-site-theme="dark"] #personality-analysis-status,
+html[data-site-theme="dark"] .book-move {
+    border-bottom-color: #272727 !important;
+}
+
+html[data-site-theme="dark"] .personality-candidate {
+    box-shadow: none;
+}
+
+html[data-site-theme="dark"] .personality-candidate[aria-current="true"] {
+    background: #232323;
+}
+
+html[data-site-theme="dark"] .personality-candidate[aria-current="true"] .book-move-san:hover {
+    background: #2e2e2e;
+}
+
+html[data-site-theme="dark"] .book-page :is(.personality-rule-group h3, .personality-main-heading) {
+    background: #161616;
+    border-bottom-color: #2d2d2d;
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .personality-slider-track,
+html[data-site-theme="dark"] .book-move-weight {
+    --book-track-empty: #313131;
+}
+
+html[data-site-theme="dark"] .personality-control .book-move-weight::-webkit-slider-thumb,
+html[data-site-theme="dark"] .book-move-weight::-webkit-slider-thumb {
+    background: #ececec;
+    border-color: #0f0f0f;
+}
+
+html[data-site-theme="dark"] .personality-control .book-move-weight::-moz-range-thumb,
+html[data-site-theme="dark"] .book-move-weight::-moz-range-thumb {
+    background: #ececec;
+    border-color: #0f0f0f;
+}
+
+html[data-site-theme="dark"] .book-page .personality-bench,
+html[data-site-theme="dark"] .book-page .personality-autofit {
+    background: #161616;
+    border-color: #414141;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62);
+}
+
+html[data-site-theme="dark"] .personality-bench .personality-test-toggle > i,
+html[data-site-theme="dark"] .personality-autofit .autofit-toggle > i {
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel :is(.personality-batch-fields, .autofit-card) :is(input:not([type="file"], [type="checkbox"]), select) {
+    background-color: #0f0f0f;
+    border-color: #3d3d3d;
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .autofit-card #autofit-results:not([hidden]) {
+    border-color: #333333;
+    background: #0f0f0f;
+}
+
+html[data-site-theme="dark"] .personality-bench :is(#personality-report, #personality-batch-placeholder) .personality-report-grid {
+    border-color: #313131;
+    border-bottom-color: #454545;
+    background: #0f0f0f;
+}
+
+html[data-site-theme="dark"] .personality-bench :is(#personality-report, #personality-batch-placeholder) .personality-report-grid > span + span {
+    border-left-color: #292929;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-report-table :is(th, td) {
+    border-bottom-color: #282828;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-report-table tbody tr:nth-child(even) {
+    background: #1e1e1e;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-bench .personality-report-table tbody tr:nth-child(even) {
+    background: transparent;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-bench .personality-report-table .personality-feature-group-heading th,
+html[data-site-theme="dark"] .book-page #personality-panel .personality-report-table thead th {
+    background: #212121;
+    color: #d8d8d8;
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel .personality-bench .personality-report-table tbody:not(:first-of-type) .personality-feature-group-heading th {
+    border-top-color: #363636;
+}
+
+html[data-site-theme="dark"] .personality-batch-table-scroll {
+    scrollbar-color: #3c3c3c transparent;
+}
+
+html[data-site-theme="dark"] .personality-batch-table-scroll::-webkit-scrollbar-thumb {
+    background: #3c3c3c;
+}
+
+html[data-site-theme="dark"] .personality-feature-higher .personality-feature-value::before {
+    color: #67d9a8;
+}
+
+html[data-site-theme="dark"] .personality-feature-lower .personality-feature-value::before {
+    color: #f58e8e;
+}
+
+html[data-site-theme="dark"] .book-checkbox-option .checkbox-container {
+    --settings-input-main-bg-color: #0f0f0f;
+    --settings-input-border-color: #414141;
+}
+
+html[data-site-theme="dark"] .book-checkbox-option .checkbox-fill::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e4e4e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5'/%3E%3C/svg%3E");
+}
+
+html[data-site-theme="dark"] .book-page #personality-panel #personality-fen[aria-invalid="true"] {
+    background-color: #33191d;
+}
+
+@media (max-width: 480px) {
+    html[data-site-theme="dark"] .book-page .personality-docks {
+        border-top-color: #3a3a3a;
+        background: #161616;
+    }
+    html[data-site-theme="dark"] .book-page .personality-docks .personality-bench {
+        border-left-color: #2c2c2c;
+    }
+}
+
+html[data-site-theme="dark"] .book-notice,
+html[data-site-theme="dark"] .autofit-card .book-notice,
+html[data-site-theme="dark"] .book-add-error,
+html[data-site-theme="dark"] .book-games-note {
+    color: #f58e8e;
+    border-color: #c25555;
+}
+
+html[data-site-theme="dark"] .book-stack-box,
+html[data-site-theme="dark"] .book-export {
+    border-top-color: var(--site-divider, #272727);
+}
+
+html[data-site-theme="dark"] .book-board-surface:has(> .board-session > .cg-wrap:empty)::before,
+html[data-site-theme="dark"] #books-panel[inert] .book-board-surface::before {
+    background: repeating-conic-gradient(#1d1d1d 0% 25%, #262626 0% 50%) 0 0 / 25% 25%;
+}
+
+html[data-site-theme="dark"] .book-page .book-nav .book-icon-button {
+    border-color: #414141;
+}
+
+html[data-site-theme="dark"] .book-path button,
+html[data-site-theme="dark"] .book-move-san,
+html[data-site-theme="dark"] .book-priority-note button,
+html[data-site-theme="dark"] .book-layer-name,
+html[data-site-theme="dark"] .book-layer-share,
+html[data-site-theme="dark"] .book-layer-button,
+html[data-site-theme="dark"] .book-presets label,
+html[data-site-theme="dark"] .book-add-close {
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .book-path button:hover,
+html[data-site-theme="dark"] .book-move-san:hover,
+html[data-site-theme="dark"] #opening-results li[aria-selected="true"],
+html[data-site-theme="dark"] #opening-results li:hover,
+html[data-site-theme="dark"] .book-add-lines:hover:not(:disabled),
+html[data-site-theme="dark"] .book-add-lines:focus-visible,
+html[data-site-theme="dark"] .book-add-layer:hover,
+html[data-site-theme="dark"] .book-add-layer:focus-visible {
+    background: #262626;
+    color: var(--site-ink, #f3f3f3);
+}
+
+html[data-site-theme="dark"] .book-path button[aria-current] {
+    color: #ffffff;
+    background: #303030;
+}
+
+html[data-site-theme="dark"] .book-search::before {
+    border-left-color: #343434;
+    border-bottom-color: #343434;
+}
+
+html[data-site-theme="dark"] .book-search input {
+    border-color: #3a3a3a;
+}
+
+html[data-site-theme="dark"] #opening-results {
+    background: #161616;
+    border-color: #414141;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62);
+}
+
+html[data-site-theme="dark"] .book-side:has(> .book-moves-more-below)::before {
+    background: linear-gradient(to bottom, rgba(15, 15, 15, 0), var(--site-canvas, #0f0f0f));
+}
+
+html[data-site-theme="dark"] .book-side:has(> .book-moves-more-below)::after {
+    border-right-color: rgba(204, 204, 204, 0.5);
+    border-bottom-color: rgba(204, 204, 204, 0.5);
+}
+
+html[data-site-theme="dark"] .book-add-lines,
+html[data-site-theme="dark"] .book-add-layer {
+    color: rgba(204, 204, 204, 0.62);
+}
+
+html[data-site-theme="dark"] .book-move-bar,
+html[data-site-theme="dark"] .book-layer-track {
+    background: #272727;
+}
+
+html[data-site-theme="dark"] .book-layer-priority .book-layer-track {
+    background: color-mix(in srgb, var(--tone) 24%, #272727);
+}
+
+html[data-site-theme="dark"] .book-promotion-piece {
+    background-color: #242424;
+}
+
+html[data-site-theme="dark"] .book-promotion-piece:hover,
+html[data-site-theme="dark"] .book-promotion-piece:focus-visible {
+    background-color: #333333;
+}
+
+html[data-site-theme="dark"] .personality-test-resize::after {
+    background: #646464;
+}
+
+html[data-site-theme="dark"] .personality-studio .book-moves-region.analysis-loading:has(#personality-moves:empty)::before,
+html[data-site-theme="dark"] #books-panel[inert] #moves-scroll::before {
+    background: repeating-linear-gradient(to bottom, #212121 0 16px, transparent 16px 47px);
+}
+
+html[data-site-theme="dark"] #books-panel[inert] .book-position-heading::before {
+    background:
+        linear-gradient(#242424, #242424) center 3px / 150px 18px no-repeat,
+        linear-gradient(#1e1e1e, #1e1e1e) center 35px / min(75%, 360px) 13px no-repeat;
+}
+
+html[data-site-theme="dark"] #books-panel[inert] .book-stack-head::before {
+    background:
+        linear-gradient(#242424, #242424) center top / min(100%, 400px) 40px no-repeat,
+        linear-gradient(#1e1e1e, #1e1e1e) center 53px / min(85%, 450px) 13px no-repeat;
+}
+
+html[data-site-theme="dark"] #personality-panel[inert] #personality-main-controls:empty::before {
+    background:
+        repeating-linear-gradient(to bottom, #232323 0 10px, transparent 10px 67px) 0 10px / 48% 258px no-repeat,
+        repeating-linear-gradient(to bottom, #1e1e1e 0 6px, transparent 6px 67px) 0 37px / 100% 231px no-repeat;
+}
+
+html[data-site-theme="dark"] .personality-rule-ghost::before {
+    background:
+        linear-gradient(#242424, #242424) 12px 14px / 45% 12px no-repeat,
+        repeating-linear-gradient(to bottom, #222222 0 10px, transparent 10px 61px) 12px 57px / 55% calc(100% - 57px) no-repeat,
+        repeating-linear-gradient(to bottom, #1d1d1d 0 6px, transparent 6px 61px) 12px 83px / calc(100% - 24px) calc(100% - 83px) no-repeat;
+}
+
+html[data-site-theme="dark"] .personality-rule-ghost-mobile > div {
+    background:
+        linear-gradient(#242424, #242424) 0 14px / 36% 12px no-repeat,
+        repeating-linear-gradient(to bottom, #222222 0 10px, transparent 10px 61px) 0 57px / 48% calc(100% - 57px) no-repeat,
+        repeating-linear-gradient(to bottom, #1d1d1d 0 6px, transparent 6px 61px) 0 83px / 100% calc(100% - 83px) no-repeat;
+}
+
+@container (min-width: 544px) {
+    html[data-site-theme="dark"] .personality-rule-ghost-mobile > div {
+        background:
+            linear-gradient(#242424, #242424) 0 14px / 36% 12px no-repeat,
+            repeating-linear-gradient(to bottom, #222222 0 10px, transparent 10px 61px) 0 57px / 24% calc(100% - 57px) no-repeat,
+            repeating-linear-gradient(to bottom, #222222 0 10px, transparent 10px 61px) 52% 57px / 24% calc(100% - 57px) no-repeat,
+            repeating-linear-gradient(to bottom, #1d1d1d 0 6px, transparent 6px 61px) 0 83px / 48% calc(100% - 83px) no-repeat,
+            repeating-linear-gradient(to bottom, #1d1d1d 0 6px, transparent 6px 61px) 100% 83px / 48% calc(100% - 83px) no-repeat;
+    }
+}
+
+html[data-site-theme="dark"] .personality-studio .book-moves-region.analysis-loading:has(#personality-moves:empty)::after,
+html[data-site-theme="dark"] #personality-batch-placeholder.is-loading::after,
+html[data-site-theme="dark"] #books-panel[inert] :is(.book-position-heading, .book-stack-head, #moves-scroll, .book-stack-ghost)::after,
+html[data-site-theme="dark"] .book-board-surface:has(> .board-session > .cg-wrap:empty)::after,
+html[data-site-theme="dark"] #books-panel[inert] .book-board-surface::after,
+html[data-site-theme="dark"] .personality-rule-ghost::after,
+html[data-site-theme="dark"] .personality-rule-ghost-mobile::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045), transparent);
+}
+
+html[data-site-theme="dark"] .book-stack-ghost .book-layer,
+html[data-site-theme="dark"] .book-stack-ghost .book-search input {
+    background: #1f1f1f;
+    border-color: #1f1f1f !important;
+}
+
+html[data-site-theme="dark"] #personality-batch-placeholder strong,
+html[data-site-theme="dark"] #personality-batch-placeholder td:not(:first-child) {
+    background-image: linear-gradient(#2c2c2c, #2c2c2c);
+}
+
+html[data-site-theme="dark"] .book-move-remove {
+    color: rgba(204, 204, 204, 0.42);
+}
+
+html[data-site-theme="dark"] .book-move-remove:is(:hover, :active, :focus-visible) {
+    color: #f58e8e;
+    background: rgba(245, 142, 142, 0.14);
+}
+
+html[data-site-theme="dark"] .book-priority-note {
+    background: #161616;
+}
+
+html[data-site-theme="dark"] .book-empty {
+    color: rgba(204, 204, 204, 0.45);
+}
+
+html[data-site-theme="dark"] .book-add-dialog {
+    color: var(--site-ink, #f3f3f3);
+    background: #161616;
+    border-color: #414141;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.68);
+}
+
+html[data-site-theme="dark"] .book-add-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+html[data-site-theme="dark"] .book-add-close:hover,
+html[data-site-theme="dark"] .book-layer-button:hover,
+html[data-site-theme="dark"] .book-layer-name:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-site-theme="dark"] .book-layer {
+    background: #161616;
+    border-color: #2d2d2d !important;
+}
+
+html[data-site-theme="dark"] .book-layer:not(.book-layer-active):hover {
+    border-color: #444444 !important;
+}
+
+html[data-site-theme="dark"] .book-layer-active {
+    background: #212121;
+    border-color: #636363 !important;
+}
+
+html[data-site-theme="dark"] .book-layer-name:focus {
+    background: #0f0f0f;
+}
+
+html[data-site-theme="dark"] .book-presets select {
+    color: var(--site-ink, #f3f3f3);
+    background-color: #161616;
+    border-color: #414141;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23e4e4e4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+html[data-site-theme="dark"] .book-games {
+    background: #161616;
+    border-color: #414141;
+}
+
+@media (min-width: 960px) and (min-height: 400px) {
+    html[data-site-theme="dark"] #personality-panel[inert] .personality-rule-ghost,
+    html[data-site-theme="dark"] .personality-rule-frame {
+        border-color: #313131;
+        background: #161616;
+    }
+    html[data-site-theme="dark"] .personality-rule-frame.has-more::after {
+        background: linear-gradient(transparent, #161616 85%);
+    }
+    html[data-site-theme="dark"] .personality-rule-wing {
+        scrollbar-color: #3c3c3c transparent;
+    }
+    html[data-site-theme="dark"] .personality-rule-wing-basic .personality-rule-group h3::before {
+        background: linear-gradient(to bottom, #2c2c2c 0 1px, #161616 1px);
+    }
 }

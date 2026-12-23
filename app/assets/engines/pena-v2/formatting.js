@@ -122,14 +122,156 @@ export function spokenAppName(text) {
         (_, possessive) => `A-CAS${possessive ? "'s" : ''}`);
 }
 
+export function spokenFileNames(text) {
+    // Only hyphenated "a-pawn"/"a-file" or "[b-h] pawn" / "[a-h] file" are chess file names; never turn English "a pawn" into "A pawn"!
+    return text.replace(/\b(?:([a-h])[-\u2010\u2011](pawns?|files?)|([b-h]) (pawns?|files?)|([a-h]) (files?))\b/gi,
+        (_, f1, n1, f2, n2, f3, n3) => `${(f1 || f2 || f3).toUpperCase()} ${n1 || n2 || n3}`);
+}
+
+const REDUNDANT_MATE_AFTER_RX = new RegExp(
+    String.raw`^\s*(?:[,;:\-\u2013\u2014(]\s*)?(?:`
+    + String.raw`(?:(?:which|that)\s+)?(?:(?:is|was|becomes?|gives?|delivers?|lands?|forces?|starts?|sets?\s+up|threatens?)\s+|to\s+(?:give|deliver|force|start|set\s+up|threaten)\s+)(?:(?:a|an|the)\s+)?(?:[a-z0-9]+(?:-[a-z0-9]+)?\s+){0,2}(?:check)?mate(?:s|d)?\b`
+    + String.raw`|(?:with|for|as)\s+(?:(?:a|an|the)\s+)?(?:[a-z0-9]+(?:-[a-z0-9]+)?\s+){0,2}(?:check)?mate(?:s|d)?\b`
+    + String.raw`|(?:a|an|the)\s+(?:[a-z0-9]+(?:-[a-z0-9]+)?\s+){0,2}(?:check)?mate(?:s|d)?\b`
+    + String.raw`|(?:(?:immediate|instant|forcing|forced|deadly|direct|back[- ]rank|smothered|clean|winning|\d+-move)\s+){0,2}(?:check)?mate(?:s|d)?\b`
+    + String.raw`|mating\b`
+    + String.raw`)`,
+    'i'
+);
+const REDUNDANT_MATE_BEFORE_RX = /(?:(?:(?:check)?mate(?:s|d)?|mating)(?:\s+(?:on\s+[a-h][1-8]|in\s+\d+))?\s+(?:with|via|by|using|like|such\s+as|is|was)\s*|(?:(?:check)?mate|mating)\s+threat(?:\s*[:,\-\u2013\u2014]|\s+)?$|(?:check)?mate\s*[,:\-\u2013\u2014]\s*)$/i;
+const REDUNDANT_CHECK_AFTER_RX = new RegExp(
+    String.raw`^\s*(?:[,;:\-\u2013\u2014(]\s*)?(?:`
+    + String.raw`(?:(?:which|that)\s+)?(?:(?:is|was|becomes?|gives?|delivers?|lands?|starts?|begins?|comes?\s+with)\s+|to\s+(?:give|deliver|land)\s+)(?:(?:a|an|the)\s+)?(?:[a-z0-9]+(?:-[a-z0-9]+)?\s+){0,2}check\b`
+    + String.raw`|(?:with|for|as)\s+(?:(?:a|an|the)\s+)?(?:[a-z0-9]+(?:-[a-z0-9]+)?\s+){0,2}check\b`
+    + String.raw`|(?:a|an|the)\s+(?:[a-z0-9]+(?:-[a-z0-9]+)?\s+){0,2}check\b`
+    + String.raw`|(?:(?:immediate|instant|forcing|forced|discovered|double|back[- ]rank|tempo|tempo-gaining|in-between|intermezzo|quiet|useful|annoying|sharp|winning|saving|perpetual|spite|rear|side|rook|queen|bishop|knight|pawn)\s+){0,2}check(?![\w-])(?!\s+(?:the|your|their|my|if|whether|what|which|who|how|out|for|first|before|after)\b)`
+    + String.raw`|checks\b`
+    + String.raw`|checking\b`
+    + String.raw`)`,
+    'i'
+);
+const REDUNDANT_CHECK_BEFORE_RX = /(?:check(?:s|ing)?(?:\s+(?:on\s+[a-h][1-8]|from\s+\w+|along\s+the\s+\w+\s+(?:file|rank|diagonal)))?\s+(?:with|via|by|using|like|such\s+as|is|was)\s*|check(?:ing)?\s+(?:threat|move|attack)\s*[:,\-\u2013\u2014]?\s*|(?:\b(?:a|the|with|gives?|delivers?|forcing|discovered|double|back[- ]rank|intermezzo|in-between|spite|perpetual)\s+)check\s*[,:\-\u2013\u2014]\s*)$/i;
+
+const SAME_CLAUSE_CHECK_RX = /(?:,\s*(?:check|checking)(?![\w-])(?!\s+(?:the|your|their|my|if|whether|what|which|who|how|out|for|first|before|after)\b)|\b(?:which|that|it|because\s+it|first\s*\()\s*checks?\b|\bwith\s+check\b|\bchecks?\s+(?:your|their|white['’]s|black['’]s|the)\s+king\b|\bchecking\s+(?:your|their|white['’]s|black['’]s|the)\s+king\b)/i;
+const SAME_CLAUSE_MATE_RX = /\b(?:checkmate[sd]?|delivers?\s+(?:immediate\s+)?(?:check)?mate|forces?\s+(?:a\s+)?(?:check)?mate|\bwith\s+(?:check)?mate\b|\bback[- ]rank\s+(?:check)?mate\b)/i;
+const REDUNDANT_PROMO_AFTER_RX = /\b(?:promot(?:es?|ing|ed)|crowns?|crowning|(?:turns?|turning)[^.!?;]{0,30}into\s+a\s+(?:new\s+)?(?:queen|rook|bishop|knight)|becomes?\s+a\s+(?:new\s+)?(?:queen|rook|bishop|knight))\b/i;
+const REDUNDANT_PROMO_BEFORE_RX = /\bpromot(?:e|es|ing|ed)(?:\s+(?:with|via|by|to))?\s*[:,\-]?\s*$/i;
+
+/** Returns true when surrounding prose in the same sentence already announces check or checkmate. */
+export function hasRedundantCheckOrMateContext(before, after, kind) {
+    const beforeClause = String(before || '').split(/[.!?]/).at(-1) || '';
+    const afterClause = String(after || '').split(/[.!?;]/)[0] || '';
+    if(kind === 'checkmate') {
+        return REDUNDANT_MATE_AFTER_RX.test(afterClause)
+            || REDUNDANT_MATE_BEFORE_RX.test(beforeClause)
+            || SAME_CLAUSE_MATE_RX.test(afterClause);
+    }
+    return REDUNDANT_CHECK_AFTER_RX.test(afterClause)
+        || REDUNDANT_CHECK_BEFORE_RX.test(beforeClause)
+        || REDUNDANT_MATE_AFTER_RX.test(afterClause)
+        || REDUNDANT_MATE_BEFORE_RX.test(beforeClause)
+        || SAME_CLAUSE_CHECK_RX.test(afterClause)
+        || SAME_CLAUSE_MATE_RX.test(afterClause);
+}
+
+/** Returns true when surrounding prose in the same clause already announces pawn promotion. */
+export function hasRedundantPromotionContext(before, after) {
+    const beforeClause = String(before || '').split(/[.!?;]/).at(-1) || '';
+    const afterClause = String(after || '').split(/[.!?;]/)[0] || '';
+    return REDUNDANT_PROMO_AFTER_RX.test(afterClause) || REDUNDANT_PROMO_BEFORE_RX.test(beforeClause);
+}
+
+const CASTLE_FINITE_VERB_RX = /^\s+(?:tucks?|puts?|gets?|keeps?|brings?|is|was|looks?|gives?|leaves?|allows?|sets?|lets?|connects?|safeguards?|moves?|activates?|saves?|helps?|leads?|trails?|sits?|falls?|works?|matters?|pushes?|opens?|secures?|defends?|attacks?|protects?|guards?|threatens?|checks?|wins?|loses?|costs?|drops?|hangs?|stays?|remains?|forces?|avoids?|solves?|answers?|handles?|clears?|creates?|improves?|shifts?|changes?|fixes?|stands?)\b/i;
+const CASTLE_GERUND_BEFORE_RX = /\b(?:lining\s+up|setting\s+up|sets?\s+up|preparing(?:\s+for)?|ready\s+for|toward|towards|before|after|past|against|over|versus|vs\.?|than|between|stops?|stopping|blocks?|blocking|prevents?|preventing|delays?|delaying|allows?|allowing|about|for|with|without|like|into|until|replies?|answers?|plays?|playing|chooses?|tries|avoids?|skips?)\s+$/i;
+const CASTLE_ADJ_BEFORE_RX = /\b(?:nice|clean|smart|solid|great|good|quick|fast|calm|that|this|your|their|a|the)\s+$/i;
+
+/** Inflects "Castle kingside/queenside" to natural English based on surrounding context. */
+export function contextualCastleSpeech(spoken, before, after) {
+    const castleMatch = String(spoken || '').match(/^Castle\s+(kingside|queenside)(,\s*check(?:mate)?)?$/i);
+    if(!castleMatch) return spoken;
+    const side = castleMatch[1].toLowerCase();
+    const suffix = castleMatch[2] || '';
+    const beforeStr = String(before || '');
+    const afterStr = String(after || '');
+    if(CASTLE_FINITE_VERB_RX.test(afterStr)) {
+        const atSentenceStart = !beforeStr.trim() || /[.!?:]\s*$/.test(beforeStr);
+        return `${atSentenceStart ? 'Castling' : 'castling'} ${side}${suffix}`;
+    }
+    if(CASTLE_GERUND_BEFORE_RX.test(beforeStr)) {
+        return `castling ${side}${suffix}`;
+    }
+    if(CASTLE_ADJ_BEFORE_RX.test(beforeStr)) {
+        return `${side} castle${suffix}`;
+    }
+    return spoken;
+}
+
+/**
+ * Formats already-normalized chess speech for native browser SpeechSynthesis (SAPI/Web Speech API),
+ * which otherwise misreads "A 5" / "A file" as the English indefinite article "uh".
+ */
+export function formatForBrowserTts(text) {
+    return String(text || '')
+        // Disambiguate chess file "A" so native browser TTS pronounces "ay" instead of schwa "uh".
+        .replace(/\bfrom\s+A(?=\s+to\b)/g, 'from the Ay file')
+        .replace(/\bA[\s-]+([1-8])\b/g, 'Ay $1')
+        .replace(/\ba([1-8])\b/g, 'Ay $1')
+        .replace(/\bA[\s-]+(files?|pawns?)\b/g, 'Ay $1')
+        // Ensure any remaining raw coordinate squares (b1..h8) are read as letter + number.
+        .replace(/\b([b-h])([1-8])\b/g, (_, file, rank) => `${file.toUpperCase()} ${rank}`)
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+}
+
+/**
+ * Splits a sentence into natural breath-paced clauses for native browser SpeechSynthesis,
+ * adding explicit silence pauses after em-dashes, semicolons, and colons so speech never rushes.
+ */
+export function splitBrowserTtsClauses(text) {
+    const raw = formatForBrowserTts(text);
+    if(!raw) return [];
+    const clauses = [];
+    const rx = /\s*(?:(\u2014|\u2013|--)|([;:])(?=\s|$))\s*/g;
+    let last = 0;
+    let match;
+    while((match = rx.exec(raw)) !== null) {
+        const chunk = raw.slice(last, match.index).trim();
+        if(chunk) {
+            clauses.push({
+                text: chunk,
+                pauseAfterMs: match[1] ? 480 : 400
+            });
+        }
+        last = rx.lastIndex;
+    }
+    const tail = raw.slice(last).trim();
+    if(tail) {
+        clauses.push({ text: tail, pauseAfterMs: 0 });
+    }
+    return clauses.length ? clauses : [{ text: raw, pauseAfterMs: 0 }];
+}
+
 /** What the voice should say: no Markdown symbols, moves read as words and numbers read naturally. */
 export function spokenText(text) {
     const lines = parseMarkdown(text).flatMap(block => (block.lines || block.items).map(joinSpans));
-    return spokenAppName(lines.map(line => line.trim()).filter(Boolean)
+    return spokenFileNames(spokenAppName(lines.map(line => line.trim()).filter(Boolean)
         // Separate lines need a pause, so a line without its own ending gets one.
-        .map(line => /[.!?:;,]$/.test(line) ? line : `${line}.`).join(' '))
+        .map(line => /[.!?:;,]$/.test(line) ? line : `${line}.`).join(' ')))
         .replace(/(?<![\w.])\d+\.(?:\.\.)?\s*(?=(?:\.\.\.)?\s*(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x?[a-h]?[1-8]|O-O))/g, '')
-        .replace(sanToken, (_, san) => speakSan(san.replace(/0/g, 'O')))
+        .replace(sanToken, (fullMatch, san, offset, source) => {
+            let normalizedSan = san.replace(/0/g, 'O');
+            const before = source.slice(Math.max(0, offset - 60), offset);
+            const after = source.slice(offset + fullMatch.length, offset + fullMatch.length + 80);
+            if(normalizedSan.endsWith('#') && hasRedundantCheckOrMateContext(before, after, 'checkmate')) {
+                normalizedSan = normalizedSan.slice(0, -1);
+            } else if(normalizedSan.endsWith('+') && hasRedundantCheckOrMateContext(before, after, 'check')) {
+                normalizedSan = normalizedSan.slice(0, -1);
+            }
+            if(/=[QRBN]/i.test(normalizedSan) && hasRedundantPromotionContext(before, after)) {
+                normalizedSan = normalizedSan.replace(/=[QRBN]/i, '');
+            }
+            return contextualCastleSpeech(speakSan(normalizedSan), before, after);
+        })
         .replace(/(?<![\w.])([+-\u2212])M(\d+)\b/g, (_, sign, moves) => `${sign === '+' ? 'white' : 'black'} mates in ${moves}`)
         .replace(/(?<![\w.#])#(\d+)\b/g, 'mate in $1')
         .replace(/(?<![\w.])\+(\d+(?:\.\d+)?)(?!\w|\.\d)/g, 'plus $1')
@@ -239,9 +381,11 @@ export function dropAnnouncedLabels(text, options = {}) {
         removed.push(all);
         return `${verb}${space}${outer || ''}${inner || ''}${description}${inner || ''}${outer || ''}`;
     });
-    const direct = recommended.replace(progressiveWrapper, (all, verb, label, relativeVerb) => {
+    const direct = recommended.replace(progressiveWrapper, (all, verb, label, relativeVerb, offset, source) => {
         const tense = /['\u2019]s/i.test(verb) ? 'is' : /['\u2019]re/i.test(verb) ? 'are' : verb.toLowerCase();
         if(relativeVerb && relativeVerb.toLowerCase() !== tense) return all;
+        // Negative-polarity items ("anything", "anyone", "ever") need "the one/only piece" intact to stay grammatical!
+        if(/^\s*\w+\s+(?:anything|anyone|ever)\b/i.test(source.slice(offset + all.length))) return all;
         removed.push(label.trim());
         return `${verb} `;
     }).replace(/\b(idea|plan|threat)\s+(is|was)\s+the real thing(?=\s*[:.!?,]|\s*$)/gi,
@@ -294,4 +438,22 @@ export function dropAnnouncedLabels(text, options = {}) {
     });
     const introduced = introduceDescriptions(result, options);
     return { text: removed.length || introduced.changed.length ? introduced.text : text, removed };
+}
+
+export function explanationBody(text) {
+    return String(text || '').split(/\n(?:BEST_MOVE|CRITICAL_LINE|PROMISING_MOVES|EVALUATION):/)[0]
+        .replace(/^ANALYSIS:\s*/, '').trim();
+}
+
+export function sourceSentences(text, final = true) {
+    const body = explanationBody(text);
+    const masked = body
+        .replace(/\b(?:e\.g|i\.e|vs|mr|mrs|ms|dr|prof|st|etc|approx|no|fig|vol|ch|p|pp)\./gi, value => value.replaceAll('.', 'x'))
+        .replace(/\b\d+\.(?:\.\.)?|\.\.\./g, value => value.replaceAll('.', 'x'))
+        .replace(/([.!?]\s+)(?:([a-h](?=(?:x[a-h])?[1-8](?:=[QRBN])?[+#]?\b))|(x)(?=xx(?:O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8])))/g,
+            (_, sep, file, ell) => sep + (file ? file.toUpperCase() : ell.toUpperCase()));
+    return [...new Intl.Segmenter('en', { granularity: 'sentence' }).segment(masked)]
+        .filter(({ segment, index }) => final || index + segment.length < body.length || /[.!?]\s+$|\n$/.test(segment))
+        .map(({ segment, index }) => ({ text: body.slice(index, index + segment.length).trim(), index }))
+        .filter(sentence => sentence.text);
 }

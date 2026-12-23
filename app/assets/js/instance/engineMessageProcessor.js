@@ -429,9 +429,9 @@ export default async function engineMessageProcessor(msg, profile) {
 
             if(terminal) {
                 const fen = this.currentFen;
-                const evaluation = evaluationForPlayer(terminal.score, terminal.mate,
-                    oldestUnfinishedCalcRequestObj.analyzedColor ?? oldestUnfinishedCalcRequestObj.fen?.split(' ')[1],
-                    await this.getPlayerColor(profile));
+                const analyzedColor = oldestUnfinishedCalcRequestObj.analyzedColor ?? oldestUnfinishedCalcRequestObj.fen?.split(' ')[1];
+                const evaluation = evaluationForPlayer(terminal.score, terminal.mate, analyzedColor, await this.getPlayerColor(profile));
+                const humanEvaluation = evaluationForPlayer(terminal.score, terminal.mate, analyzedColor, this.getHumanPlayerColor());
 
                 if(evaluation && this.currentFen === fen && this.pV[profile] === profileObj) {
                     if(!this.isLearningProfile(profile)
@@ -440,7 +440,9 @@ export default async function engineMessageProcessor(msg, profile) {
                             terminalOutcome: evaluation.playerEvaluation > 0 ? 'winning'
                                 : evaluation.playerEvaluation < 0 ? 'losing' : 'draw' });
                     }
-                    annotateEvaluation.call(this, evaluation.playerEvaluation, fen, profile).catch(console.error);
+                    if(humanEvaluation) {
+                        annotateEvaluation.call(this, humanEvaluation.playerEvaluation, fen, profile).catch(console.error);
+                    }
                 }
             }
 
@@ -464,7 +466,7 @@ export default async function engineMessageProcessor(msg, profile) {
         const evaluation = completedEvaluation?.playerEvaluation;
         const annotationScore = oldestUnfinishedCalcRequestObj.annotationScore;
         const annotation = annotationScore && evaluationForPlayer(annotationScore.score, annotationScore.mate,
-            oldestUnfinishedCalcRequestObj.analyzedColor, playerColor);
+            oldestUnfinishedCalcRequestObj.analyzedColor, this.getHumanPlayerColor());
 
         if(isMessageForCurrentFen && annotation) {
             annotateEvaluation.call(this, annotation.playerEvaluation, fen, profile).catch(error => console.warn('[Audio] Evaluation annotation failed:', error));

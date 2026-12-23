@@ -272,11 +272,10 @@ export async function formatMoveNotationAsync(move, useSan = false, forSpeech = 
     return formatMoveNotation(move, useSan, forSpeech, speech);
 }
 
-function speakSquare(square, speech) {
-    const isEnglish = speech.lang.toLowerCase().startsWith('en');
+function speakSquare(square) {
     // Separate the file from the rank without spelling multi-digit ranks digit by digit.
     const parts = String(square).toUpperCase().match(/\d+|./g) || [];
-    return parts.map(part => isEnglish && part === 'A' ? 'AA' : part).join(' ');
+    return parts.join(' ');
 }
 
 function speechSourcePiece(move) {

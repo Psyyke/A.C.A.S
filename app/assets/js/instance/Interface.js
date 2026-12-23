@@ -1,8 +1,9 @@
 import { updatePipData, resetPipHints, updatePipFeedback, updatePipOpening, updatePipEvaluation } from '../gui/pip.js';
 import { setDynamicSettingsContext } from '../gui/dynamicSettings.js';
+import { recordUniquePosition } from '../gui/stats.js';
 import { logActivity } from '../misc/activityLog.js';
 import { evaluationForPlayer, lineEvaluation } from '../misc/evaluation.js';
-import { prepareFeedbackPosition, renderLearningFeedback } from './renderFeedback.js';
+import { prepareFeedbackPosition, renderLearningFeedback, syncFeedbackContainerState } from './renderFeedback.js';
 import { annotateOpponentMove } from './annotate.js';
 import { getHintSettings, filterHintMoves } from '../misc/learningHints.js';
 import { getVariantPgn } from '../misc/moveNotation.js';
@@ -558,6 +559,7 @@ export default class Interface {
         instance.learningReviewProfile = reviewProfile?.profile;
         instance.learningMode = enabled;
         instance.instanceElem?.classList.toggle('learning-mode', enabled);
+        syncFeedbackContainerState(instance);
         instance.instanceElem?.querySelectorAll('.instance-feedback').forEach(row => {
             row.classList.toggle('hidden', enabled && !instance.isLearningProfile(row.dataset.profileId));
         });
@@ -572,8 +574,12 @@ export default class Interface {
         instance.learningReviewFen = reviewFen;
         instance.learningReviewPostFen = index > 0 ? history[index].fen.full : null;
         instance.displayFen = reviewFen || fen;
-        instance.chessground?.set({ fen: instance.displayFen });
-        instance.chessground?.redrawAll();
+        const isLocalPlayLive = Boolean(instance.instanceElem?.classList?.contains('acas-local-play')) && !enabled && !wasEnabled;
+        const targetPlacement = String(instance.displayFen || '').split(' ')[0];
+        if(!isLocalPlayLive || instance.chessground?.getFen?.() !== targetPlacement) {
+            instance.chessground?.set({ fen: instance.displayFen });
+            instance.chessground?.redrawAll();
+        }
         
         // Keep the last valid evaluation while the next review is being scored.
         // Resetting to equal here makes every played move flash through 0.00.
@@ -608,8 +614,8 @@ export default class Interface {
                     if(!isCurrent()) return;
                     await instance.getAndDisplayBookMoves(fen, profile);
                 }
-                if(enabled || wasEnabled) instance.renderMetric(instance.displayFen, profile).catch(console.error);
             }
+            if(enabled || wasEnabled) instance.renderMetric(instance.displayFen).catch(console.error);
         }
         if(!isCurrent()) return;
         updatePipFeedback(instance);
@@ -639,6 +645,7 @@ export default class Interface {
         if(incomplete && !screenshare) {
             element.innerText = 'PGN unavailable: moves were missed and the game history is incomplete.';
             opening.innerText = '';
+            opening.title = '';
             updatePipOpening(instance);
             return;
         }
@@ -648,6 +655,7 @@ export default class Interface {
         if(instance.screenTurnUnknown) {
             element.innerText = `${variantTag}[SetUp "1"]\n[FEN "${instance.boardState.fen}"]\n[ACASTurn "unknown"]\n\n*`;
             opening.innerText = '';
+            opening.title = '';
             updatePipOpening(instance);
             return;
         }
@@ -658,11 +666,13 @@ export default class Interface {
             element.innerText = pgn === null ? 'PGN unavailable: the recorded moves could not be replayed.'
                 : turnTag + (pgn || '1. (...)');
             opening.innerText = book ? `${book.name} (${book.eco})` : '';
+            opening.title = opening.innerText;
             updatePipOpening(instance);
             return;
         }
 
         opening.innerText = '';
+        opening.title = '';
         updatePipOpening(instance);
         if(element.classList.contains('hidden')) {
             element.innerText = 'Open PGN to generate variant move notation.';
@@ -758,6 +768,7 @@ export default class Interface {
                 });
             }
             this.AcasInstance.currentFen = fen;
+            recordUniquePosition(fen);
             if(typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('acas-board-position', {
                 detail: { instance: this.AcasInstance }
             }));
@@ -795,9 +806,11 @@ export default class Interface {
 
             if(!this.AcasInstance.isLearningProfile(profileName)) {
                 this.AcasInstance.getAndDisplayBookMoves(fen, profileName);
-                this.AcasInstance.renderMetric(this.AcasInstance.displayFen, profileName);
             }
         });
+        if(!this.AcasInstance.learningMode) {
+            this.AcasInstance.renderMetric(this.AcasInstance.displayFen).catch(console.error);
+        }
 
         if(basicFen) this.lastAcceptedBasicFen = basicFen;
         annotateOpponentMove.call(this.AcasInstance, currentStateObj, previousFen).catch(error => console.warn('[Audio] Move annotation failed:', error));
@@ -846,7 +859,13 @@ export default class Interface {
         this.AcasInstance.chessground.set({ 'orientation': orientationWord });
 
         this.AcasInstance.BoardDrawer.setOrientation(orientation);
+        if(this.AcasInstance.currentFen) {
+            this.AcasInstance.renderMetric(this.AcasInstance.learningMode ? this.AcasInstance.displayFen : this.AcasInstance.currentFen).catch(console.error);
+        }
         updatePipEvaluation(this.AcasInstance);
+        if(typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('acas-board-position', {
+            detail: { instance: this.AcasInstance }
+        }));
     }
 
     updateMoveProgress(text, status, profile) {
@@ -950,7 +969,10 @@ export default class Interface {
         const instanceElem = this?.AcasInstance?.instanceElem;
         const instanceOpeningElem = instanceElem?.querySelector('.instance-opening-container span');
 
-        if(instanceOpeningElem) instanceOpeningElem.innerText = '';
+        if(instanceOpeningElem) {
+            instanceOpeningElem.innerText = '';
+            instanceOpeningElem.title = '';
+        }
         updatePipOpening(this.AcasInstance);
     }
 

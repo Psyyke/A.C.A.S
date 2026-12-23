@@ -98,7 +98,7 @@ body:has(dialog:modal)::before {
     opacity: 1;
 }
 .hint-piece-filters .checkbox-container {
-    flex: 0 0 40px;
+    flex: 0 0 44px;
 }
 .hint-piece-filters .custom-input piece {
     position: static;
@@ -688,6 +688,7 @@ cg-container {
     min-width: 0;
     overflow: auto hidden;
     font-size: 13px;
+    font-weight: 500;
     white-space: nowrap;
     scrollbar-width: thin;
     scrollbar-color: rgb(255 255 255 / 25%) transparent;
@@ -704,13 +705,23 @@ cg-container {
 .future-line-actions .future-line-pick {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 5px;
     width: auto;
     padding: 0 8px;
+    line-height: 1;
 }
-.future-line-pick small { font-size: 11px; opacity: 0.6; }
+.future-line-pick small {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.6;
+}
 .future-line-pick::before {
     content: '';
+    display: block;
     flex: none;
     width: 8px;
     height: 8px;
@@ -720,25 +731,33 @@ cg-container {
 .future-line-caption { margin-inline: auto; overflow: hidden; text-overflow: ellipsis; }
 .assistance-concealment-active :is(.future-line-actions, .future-line-board) { display: none; }
 .instance-opening-container {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     flex-direction: column;
     /* Reserve two lines so short and long opening names give equal heights; spare row height goes here too. */
     flex: 1 0 auto;
     min-height: calc(2 * 1.25em + 14px);
+    padding: 7px;
     justify-content: center;
-    font-size: 13px;
-    font-weight: 400;
+    font-size: 14px;
+    font-weight: 500;
     color: rgb(255 255 255 / 70%);
     border-bottom: 4px;
-    background-color: rgb(0 0 0 / 22%);
+    background-color: rgb(0 0 0 / 26%);
 }
 .instance-opening-container span {
-    padding: 7px;
+    padding: 0;
     text-align: center;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
-.instance-opening-container:has(+ .instance-feedback-container:empty) {
+.acas-instance:not(.learning-mode):not(.has-feedback) .instance-opening-container:has(+ .instance-feedback-container:empty) {
     border-radius: 0 0 6px 6px;
 }
 #polyglot-book-input, #personality-setting {
@@ -771,6 +790,7 @@ cg-container {
 	bottom: 0;
 	left: 0;
 	width: 100%;
+	height: 50%;
 	background-color: #ffffff;
 	transition: height 0.5s ease;
 	border-radius: 3px;
@@ -808,12 +828,19 @@ cg-container {
 }
 .instance-information * {
     font-size: 12px;
-    font-weight: 400;
+    font-weight: 500;
     color: rgb(255 255 255 / 50%);
     word-break: break-word;
 }
 .instance-feedback-container:empty {
     display: none;
+}
+.acas-instance:is(.learning-mode, .has-feedback) .instance-feedback-container:empty {
+    display: flex;
+}
+.acas-instance:is(.learning-mode, .has-feedback) .instance-feedback-container {
+    height: var(--feedback-reserved-height, 68px);
+    min-height: var(--feedback-reserved-height, 68px);
 }
 .instance-feedback-container {
     box-sizing: border-box;
@@ -826,33 +853,42 @@ cg-container {
     overflow-y: auto;
     justify-content: safe center;
     font-size: 13px;
-    font-weight: 400;
+    font-weight: 500;
     color: rgb(255 255 255 / 70%);
     border-bottom: 4px;
     border-radius: 0 0 6px 6px;
-    background-color: rgb(0 0 0 / 22%);
+    background-color: rgb(0 0 0 / 26%);
 }
 .instance-feedback {
     flex-shrink: 0;
     width: 100%;
     font-size: inherit;
-    line-height: 1.5;
+    font-weight: 500;
+    line-height: 22px;
     white-space: pre-line;
     color: rgb(255 255 255 / 85%);
     overflow-wrap: anywhere;
     text-align: center;
 }
 .instance-feedback-message {
-    min-height: 3em;
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.instance-feedback-line {
+    min-height: 22px;
+    line-height: 22px;
 }
 .instance-feedback-line.has-score,
 .instance-feedback-count-line.has-label {
     display: grid;
+    align-items: center;
     column-gap: 16px;
     text-align: left;
 }
 .instance-feedback-line.has-score {
-    grid-template-columns: minmax(0, 1fr) 88px;
+    grid-template-columns: minmax(0, 1fr) auto;
 }
 .instance-feedback-totals {
     padding: 5px 0;
@@ -865,7 +901,8 @@ cg-container {
     border-bottom: 0;
 }
 .instance-feedback-count-line {
-    min-height: 1.5em;
+    min-height: 22px;
+    line-height: 22px;
 }
 .instance-feedback-count-line.has-label {
     grid-template-columns: auto minmax(0, 1fr);
@@ -909,7 +946,6 @@ cg-container {
 }
 .instance-buttons .acas-fancy-button {
 	font-size: 12px;
-    font-weight: 100;
     color: rgb(255 255 255 / 50%);
     word-break: break-word;
     background-color: rgb(255 255 255 / 5%);
@@ -939,8 +975,12 @@ cg-container {
 	color: rgb(255 255 255 / 70%);
 }
 .instance-settings-btn {
-	width: 40px;
-	height: 40px;
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	width: 44px;
+	min-width: 44px;
+	height: 47px;
+	padding: 0;
 	border-radius: 5px;
 	background-color: rgb(255 255 255 / 10%);
 	font-size: 26px;
@@ -948,7 +988,12 @@ cg-container {
 	align-content: center;
 	justify-content: center;
 	align-items: center;
+	color: rgba(255, 255, 255, 0.9);
 	border: 2px solid rgb(255 255 255 / 15%);
+}
+.control-panel-btn i.bi {
+	font-size: 20px;
+	line-height: 1;
 }
 .instance-settings-btn:hover {
 	transform: scale(1.1);
@@ -962,8 +1007,11 @@ cg-container {
 	font-size: 13.5px;
 	margin-top: 5px;
 	color: rgb(255 255 255 / 50%);
-	font-weight: 400;
+	font-weight: 500;
 	text-align: center;
+	min-height: 1.25em;
+	line-height: 1.25;
+	white-space: nowrap;
 }
 @media (max-width: 700px), (pointer: coarse) and (max-width: 1100px) {
     #acas-settings-container,
@@ -1018,10 +1066,54 @@ cg-container {
         margin-top: 0;
     }
     .instance-buttons {
-        flex-wrap: wrap;
+        flex: 1 1 0;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        padding: 2px;
+        margin: -2px;
+        --buttons-fade-left: 0px;
+        --buttons-fade-right: 0px;
+    }
+    .instance-buttons.has-scroll-left {
+        --buttons-fade-left: 18px;
+    }
+    .instance-buttons.has-scroll-right {
+        --buttons-fade-right: 26px;
+    }
+    .instance-buttons:is(.has-scroll-left, .has-scroll-right) {
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 0,
+            #000 var(--buttons-fade-left),
+            #000 calc(100% - var(--buttons-fade-right)),
+            transparent 100%
+        );
+        mask-image: linear-gradient(
+            to right,
+            transparent 0,
+            #000 var(--buttons-fade-left),
+            #000 calc(100% - var(--buttons-fade-right)),
+            transparent 100%
+        );
+    }
+    .instance-buttons::-webkit-scrollbar {
+        display: none;
+    }
+    .instance-buttons .acas-fancy-button {
+        flex-shrink: 0;
+        white-space: nowrap;
     }
     .instance-info-text {
+        flex: 0 0 auto;
         margin-left: auto;
+        max-width: 45%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: right;
     }
     .instance-information {
         order: 1;
@@ -1555,14 +1647,18 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	flex-direction: column;
 	align-items: flex-start;
 	flex-grow: 1;
-	z-index: 10;
+}
+#acas-settings-container > * {
+	position: relative;
+	z-index: 12;
 }
 #acas-settings-container::before {
     /* Blur a background sibling, not an ancestor that cuts off dropdown backdrops. */
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 10;
+    box-sizing: border-box;
     pointer-events: none;
     border-radius: inherit;
     background-color: rgb(0 0 0 / 50%);
@@ -1627,18 +1723,30 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 #settings-control-panel>*:not(:last-child) {
 	margin-right: 5px;
 }
+#settings-control-panel .open-floaty-btn {
+	flex: 0 0 44px;
+	width: 44px;
+	min-width: 44px;
+	height: 47px;
+}
 @media (max-width: 360px) {
 	#settings-control-panel .control-panel-btn {
-		width: 34px;
-		height: 34px;
+		box-sizing: border-box;
+		flex: 0 0 36px;
+		width: 36px;
+		min-width: 36px;
+		height: 39px;
+		padding: 0;
 		font-size: 22px;
 	}
 	#settings-control-panel .open-floaty-btn {
-		box-sizing: content-box;
+		box-sizing: border-box;
+		flex: 0 0 36px;
 		padding: 0;
 		margin: 0;
-		width: 34px;
-		height: 34px;
+		width: 36px;
+		min-width: 36px;
+		height: 39px;
 		font-size: 22px;
 		line-height: 1;
 	}
@@ -1650,8 +1758,12 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
     display: contents;
 }
 .control-panel-btn {
-	width: 40px;
-	height: 40px;
+	box-sizing: border-box;
+	flex: 0 0 44px;
+	width: 44px;
+	min-width: 44px;
+	height: 47px;
+	padding: 0;
 	border-radius: 5px;
 	background-color: rgb(255 255 255 / 10%);
 	font-size: 26px;
@@ -1659,7 +1771,12 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	align-content: center;
 	justify-content: center;
 	align-items: center;
+	color: rgba(255, 255, 255, 0.9);
 	border: 2px solid rgb(255 255 255 / 15%);
+}
+.control-panel-btn i.bi {
+	font-size: 20px;
+	line-height: 1;
 }
 .control-panel-btn:hover {
 	transform: scale(1.1);
@@ -1707,9 +1824,76 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	border-bottom-width: 5px !important;
 }
 .setting-panel-title {
+	display: flex;
+	align-items: center;
+	gap: 7px;
 	font-size: 18px;
 	font-weight: 600;
 	color: rgb(255, 255, 255, 0.75);
+}
+.setting-panel-title i.bi {
+	font-size: 16px;
+	line-height: 1;
+	opacity: 0.85;
+}
+.app-emoji-icon {
+	display: inline-block;
+	width: 1.2em;
+	height: 1.2em;
+	object-fit: contain;
+	vertical-align: -0.18em;
+	pointer-events: none;
+	user-select: none;
+	flex: 0 0 auto;
+	filter: grayscale(1) brightness(1.08) drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.28));
+}
+#settings-control-panel .app-emoji-icon {
+	filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.28));
+}
+.control-panel-btn .app-emoji-icon,
+#settings-control-panel .open-floaty-btn .app-emoji-icon {
+	width: 28px;
+	height: 28px;
+	vertical-align: middle;
+}
+.open-floaty-btn:has(> .app-emoji-icon),
+.floaty-close-btn:has(> .app-emoji-icon) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.open-floaty-btn .app-emoji-icon,
+.floaty-close-btn .app-emoji-icon,
+.instance-settings-btn .app-emoji-icon {
+	width: 26px;
+	height: 26px;
+	display: block;
+}
+.setting-panel-title .app-emoji-icon {
+	width: 22px;
+	height: 22px;
+	transform: translateY(-1px);
+}
+.dynamic-setting-button .app-emoji-icon {
+	width: 24px;
+	height: 24px;
+}
+.profile-removal-button .app-emoji-icon {
+	width: 18px;
+	height: 18px;
+}
+.acas-toast-icon .app-emoji-icon {
+	width: 28px;
+	height: 28px;
+	display: block;
+	filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.18));
+}
+@media (max-width: 768px) {
+	#settings-control-panel .control-panel-btn .app-emoji-icon,
+	#settings-control-panel .open-floaty-btn .app-emoji-icon {
+		width: 23px;
+		height: 23px;
+	}
 }
 .setting-panel {
 	background-color: rgb(0 0 0 / 20%);
@@ -1861,11 +2045,12 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
+	align-items: flex-start;
 	gap: 10px;
 	margin-bottom: 30px;
 	max-width: 100%;
 }
-#see-supported-sites-btn, #screen-board-btn {
+#see-supported-sites-btn, #screen-board-btn, #local-play-btn {
 	width: fit-content;
 	height: fit-content;
 	padding: 10px;
@@ -1885,26 +2070,31 @@ body:has(#install-notification:not(.hidden)) #acas-settings-container {
 #screen-board-btn.hidden {
 	display: none;
 }
-#screen-board-btn {
+#screen-board-btn, #local-play-btn {
 	font-family: inherit;
 }
 #screen-board-btn.busy {
 	opacity: 0.6;
 	cursor: progress;
 }
-#screen-board-btn:disabled {
+#screen-board-btn:disabled, #local-play-btn:disabled, #local-play-btn[aria-disabled="true"] {
 	opacity: 0.5;
 	cursor: not-allowed;
 }
 @media (max-width: 280px) {
-	#see-supported-sites-btn, #screen-board-btn {
+	#see-supported-sites-btn, #screen-board-btn, #local-play-btn {
 		font-size: 13px;
 		padding: 8px;
 	}
 }
-#see-supported-sites-btn:hover, #screen-board-btn:hover:not(:disabled) {
+#see-supported-sites-btn:hover, #screen-board-btn:hover:not(:disabled), #local-play-btn:hover:not(:disabled):not([aria-disabled="true"]) {
 	background-color: rgb(255 255 255 / 20%);
 	color: white;
+}
+#see-supported-sites-btn:active, #screen-board-btn:active:not(:disabled), #local-play-btn:active:not(:disabled):not([aria-disabled="true"]) {
+	border-bottom-width: 2px !important;
+	margin-bottom: 3px;
+	transform: translateY(3px) !important;
 }
 #screen-board-status {
 	position: fixed;
@@ -2204,6 +2394,11 @@ button.footer-link {
     margin-left: 10px;
     border-left: 2px solid rgba(255, 255, 255, 0.05);
 }
+.textfield-input input[data-key="moveDisplayDelay"] {
+    box-sizing: border-box;
+    width: 66px !important;
+    padding-inline: 8px;
+}
 #hide-assist-keybind-dropdown input {
     width: calc(7ch - 30px);
 }
@@ -2241,7 +2436,12 @@ button.footer-link {
 	align-content: center;
 	justify-content: center;
 	align-items: center;
+	color: rgba(255, 255, 255, 0.9);
 	border: 2px solid rgb(255 255 255 / 15%);
+}
+.control-panel-btn i.bi {
+	font-size: 20px;
+	line-height: 1;
 }
 #main-setting-panel {
 	background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0)) no-repeat;
@@ -2293,6 +2493,7 @@ button.footer-link {
 }
 .instance-additional-info {
 	font-size: 14px;
+    font-weight: 500;
     opacity: 0.6;
 }
 #add-new-profile-button {
@@ -2374,6 +2575,7 @@ button.footer-link {
 	font-weight: 500;
 }
 .profile-removal-button {
+    box-sizing: border-box;
     position: absolute;
     top: -2px;
     right: -10px;
@@ -2381,6 +2583,8 @@ button.footer-link {
     border-radius: 4px;
     width: 30px;
     height: 30px;
+    aspect-ratio: 1 / 1;
+    padding: 0;
     display: none;
     color: rgba(255, 255, 255, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.4);
@@ -2872,6 +3076,12 @@ input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
+#pena-floaty .textfield-input input[data-key="penaSpeechRate"],
+input[data-key="penaSpeechRate"] {
+    min-width: 5.5ch !important;
+    width: 5.5ch !important;
+    box-sizing: content-box !important;
+}
 #main-setting-panel #suggestion-mix-mode-setting .dropdown-input-container > input {
     box-sizing: content-box;
     width: 7ch;
@@ -2958,7 +3168,13 @@ input[type="number"]::-webkit-outer-spin-button {
 	font-size: 13px !important;
 }
 .dynamic-setting-button {
-	padding: 4px;
+	box-sizing: border-box;
+	flex: 0 0 42px;
+	width: 42px;
+	min-width: 42px;
+	height: 42px;
+	aspect-ratio: 1 / 1;
+	padding: 0;
     border-radius: 5px;
     font-size: 23px;
     display: flex;
@@ -2990,12 +3206,14 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 #log-floaty .floaty-close-btn {
     box-sizing: border-box;
+    flex: 0 0 36px;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 36px;
     min-width: 36px;
     height: 36px;
+    aspect-ratio: 1 / 1;
     padding: 0;
     border: 2px solid rgb(255 255 255 / 20%) !important;
     border-bottom-width: 5px !important;
@@ -3676,17 +3894,20 @@ video {
 
 #footer {
     position: relative;
+    z-index: 11;
     isolation: isolate;
     flex: 0 0 auto;
     width: 100%;
     min-height: 0;
     flex-direction: column;
     align-items: stretch;
-    /* Underlap the glass edge to cover fractional-pixel gaps at browser zoom.
-       Compensate with padding so the footer content and page height stay put. */
-    margin-top: -2px;
-    padding: 14px 16px 12px;
+    /* Paint above #acas-settings-container::before and overlap by 1px so neither
+       Chromium's backdrop-filter edge nor subpixel rounding can leak the bare body
+       background through at any zoom ratio or DPI scale. */
+    margin-top: -1px;
+    padding: 13px 16px 12px;
     box-sizing: border-box;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
     overflow: hidden;
     background: #000000a3;
     background-image:
@@ -3694,17 +3915,6 @@ video {
         linear-gradient(to bottom right, rgb(0 0 0 / 4%), rgb(0 0 0 / 30%) 48%, rgb(0 0 0 / 76%));
     background-size: 160px 160px, 100% 100%;
     background-repeat: repeat, no-repeat;
-}
-#footer::before {
-    /* Keep the intentional divider at the original boundary, below the glass. */
-    content: "";
-    position: absolute;
-    top: 2px;
-    left: 0;
-    right: 0;
-    z-index: 2;
-    border-top: 1px solid rgb(255 255 255 / 8%);
-    pointer-events: none;
 }
 .footer-content {
     display: flex;
@@ -3831,6 +4041,39 @@ dialog > .floaty-container::before,
         padding: 13px 20px;
         align-items: center;
         gap: 5px;
+        transition: height 180ms ease, padding 180ms ease;
+    }
+    body.mobile-header-compact #acas-header {
+        height: 48px;
+        padding: 5px 16px;
+    }
+    body.mobile-header-compact #acas-is-free-reminder .language-dropdown-input,
+    body.mobile-header-compact #acas-is-free-reminder .greasyfork-button {
+        display: none;
+    }
+    body.mobile-header-compact #acas-is-free-reminder .header-social-button {
+        height: 16px;
+        padding: 4px 8px;
+        font-size: 14px;
+        border-bottom-width: 3px;
+    }
+    body.mobile-header-compact #acas-logo {
+        transform: scale(0.72);
+        transform-origin: left center;
+    }
+    body.mobile-header-compact #acas-logo-img {
+        max-height: 90px;
+        margin-top: -19px;
+    }
+    body.mobile-header-compact #acas-logo-main {
+        font-weight: 900;
+    }
+    body.mobile-header-compact #acas-version-tag {
+        font-weight: 600;
+    }
+    body.mobile-header-compact #acas-logo-secondary.has-whisper-font {
+        -webkit-text-stroke: 0.5px currentColor;
+        margin-top: -9px;
     }
     #acas-is-free-reminder {
         grid-gap: 0;
@@ -3892,8 +4135,62 @@ dialog > .floaty-container::before,
 	}
 	.acas-instance .instance-header,
 	.acas-instance .instance-feedback-container,
-	.acas-instance .instance-opening-container:has(+ .instance-feedback-container:empty) {
+	.acas-instance .instance-opening-container {
+		border-radius: 0 !important;
+	}
+	.acas-instance .chessboard-components {
+		padding: 8px 0 20px 0;
+		overflow: hidden;
+	}
+	.acas-instance .chessboard-components > .chessground-x {
+		width: 100% !important;
+		max-width: 100% !important;
+		border-radius: 0 !important;
+	}
+	.acas-instance .chessboard-components cg-container,
+	.acas-instance .chessboard-components cg-board {
+		border-radius: 0 !important;
+	}
+	.acas-instance .eval-bar {
+		top: 0;
+		left: 100%;
+		bottom: auto;
+		width: 8px;
+		height: 100vw;
+		background-color: rgb(0 0 0 / 55%);
 		border-radius: 0;
+		box-shadow: inset 1px 0 2px rgb(0 0 0 / 45%), inset -1px 0 1px rgb(255 255 255 / 12%), 1px 0 3px rgb(0 0 0 / 35%);
+		transform-origin: 0 0;
+		transform: rotate(90deg);
+	}
+	.acas-instance .eval-bar.reversed {
+		top: 8px;
+		left: 0;
+		box-shadow: inset -1px 0 2px rgb(0 0 0 / 45%), inset 1px 0 1px rgb(255 255 255 / 12%), -1px 0 3px rgb(0 0 0 / 35%);
+		transform-origin: 0 0;
+		transform: rotate(-90deg);
+	}
+	.acas-instance .eval-fill {
+		border-radius: 0;
+		box-shadow: inset 1px 0 1px rgb(255 255 255 / 65%), inset -1px 0 2px rgb(0 0 0 / 28%);
+	}
+	.acas-instance .eval-bar.reversed .eval-fill {
+		box-shadow: inset -1px 0 1px rgb(255 255 255 / 65%), inset 1px 0 2px rgb(0 0 0 / 28%);
+	}
+	.acas-instance cg-container coords.ranks {
+		right: 3px !important;
+		left: auto !important;
+		top: 2px !important;
+		width: auto !important;
+		font-size: 10px !important;
+		font-weight: 700 !important;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 75%);
+		pointer-events: none;
+	}
+	.acas-instance cg-container coords.ranks coord {
+		transform: none !important;
+		align-items: flex-end;
+		justify-content: flex-start;
 	}
 }
 
@@ -3916,4 +4213,53 @@ dialog > .floaty-container::before,
     #acas-instance-container > .acas-instance + .acas-instance {
         border-top: 3px solid rgb(0 0 0 / 40%);
     }
+}
+
+.acas-instance.acas-local-play .chessboard-components > .chessground-x {
+    transition: filter 250ms ease;
+}
+
+.acas-instance.acas-local-play.local-play-over .chessboard-components > .chessground-x {
+    filter: grayscale(1);
+}
+
+.acas-instance.acas-local-play .chessground-x,
+.acas-instance.acas-local-play cg-container,
+.acas-instance.acas-local-play cg-board {
+    touch-action: none !important;
+    -webkit-touch-callout: none;
+}
+
+.acas-instance.acas-local-play .instance-header {
+    gap: 8px;
+}
+
+.acas-instance.acas-local-play .instance-basic-info {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.acas-instance.acas-local-play .instance-misc {
+    flex-shrink: 0;
+    min-width: 135px;
+}
+
+.acas-instance.acas-local-play .instance-buttons {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1100px) {
+    .acas-instance.acas-local-play .instance-buttons {
+        flex-wrap: nowrap;
+    }
+}
+
+.instance-buttons .local-play-btn {
+    font-family: inherit;
+    line-height: normal;
+}
+
+.instance-buttons .local-play-btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
 }

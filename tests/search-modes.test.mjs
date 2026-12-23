@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Chess } from '../app/assets/engines/libraries/chessjs/chess.js';
-import { enginePosition } from '../app/assets/js/instance/enginePosition.js';
+import { enginePosition, legalRootMoves } from '../app/assets/js/instance/enginePosition.js';
 import { searchCommand } from '../app/assets/js/instance/searchCommand.js';
 import { isLc0Engine } from '../app/assets/js/instance/lc0Engines.js';
 import { parseClientMessage, validateUciCommand } from '../appServer/backend/uciCommand.js';
@@ -40,7 +40,7 @@ test('Calculation Server accepts bounded history without relaxing other command 
 
 const source = readFileSync(new URL('../app/assets/js/instance/calculateBestMoves.js', import.meta.url), 'utf8');
 const calculate = new Function('Chess', 'enginePosition', 'searchCommand', 'isLc0Engine',
-    'setProfileBubbleStatus', 'updatePipData', 'updatePipHints', 'incrementUserUsageStat', 'setDynamicSettingsContext',
+    'setProfileBubbleStatus', 'updatePipData', 'updatePipHints', 'incrementUserUsageStat', 'setDynamicSettingsContext', 'legalRootMoves',
     `${source.replace(/^import .*;\r?\n/gm, '').replace('export default async function calculateBestMoves', 'async function calculateBestMoves')}
     return calculateBestMoves;`);
 
@@ -51,7 +51,7 @@ function fixture(settings = {}) {
     history.push({ fen: { full: chess.fen() }, boardChanges: { from: move.from, to: move.to } });
     const commands = [], statuses = [], pip = [];
     const calculateBestMoves = calculate(Chess, enginePosition, searchCommand, isLc0Engine,
-        (...args) => statuses.push(args), data => pip.push(data), () => {}, () => {}, () => {});
+        (...args) => statuses.push(args), data => pip.push(data), () => {}, () => {}, () => {}, legalRootMoves);
     const config = { engineEnabled: true, reverseSide: false, onlyCalculateOwnTurn: false, alwaysMyTurn: false,
         maxMovetime: 0, advancedSearchMode: 'movetime', advancedSearchMovetime: 5000, ...settings };
     const vars = { chessVariants: ['chess'], chessVariant: 'chess', useChess960: false,
@@ -82,6 +82,39 @@ test('external calculation sends recorded history and engine time without depth 
     assert.equal(vars.pendingCalculations[0].engineMovetime, 5000);
     assert.equal(pip.at(-1).movetime, 5000);
     assert.equal(vars.currentMovetimeTimeout, undefined);
+});
+
+test('Screenshare own-turn filtering survives startup and settings refreshes', async () => {
+    const board = new Chess();
+    const history = [{ fen: { full: board.fen() } }];
+    for(const san of [null, 'e4', 'e5', 'Nf3', 'Nc6']) {
+        if(san) {
+            const move = board.move(san);
+            history.push({ fen: { full: board.fen() }, boardChanges: { from: move.from, to: move.to } });
+        }
+        for(const forced of [false, true]) {
+            const { instance, commands } = fixture({ onlyCalculateOwnTurn: true });
+            instance.domain = 'Screenshare';
+            instance.getPlayerColor = async () => 'b';
+            instance.currentFen = board.fen();
+            instance.gameStateHistory = history;
+            await instance.calculateBestMoves(board.fen(), { skipValidityChecks: forced });
+            assert.equal(commands.some(command => command.startsWith('go ')), board.turn() === 'b',
+                `${san || 'start position'}, forced refresh: ${forced}`);
+        }
+    }
+    const { instance, commands } = fixture({ onlyCalculateOwnTurn: false });
+    instance.domain = 'Screenshare';
+    instance.getPlayerColor = async () => 'b';
+    instance.currentFen = new Chess().fen();
+    instance.gameStateHistory = [{ fen: { full: instance.currentFen } }];
+    await instance.calculateBestMoves(instance.currentFen, { skipValidityChecks: true });
+    assert.ok(commands.some(command => command.startsWith('go ')), 'Disabling the setting still analyzes either side');
+    const demand = fixture({ onlyCalculateOwnTurn: true, movesOnDemand: true });
+    demand.instance.domain = 'Screenshare';
+    await demand.instance.calculateBestMoves(demand.instance.currentFen, { specificMovesObj: { moves: ['e7e5'] } });
+    assert.ok(demand.commands.some(command => command.endsWith('searchmoves e7e5')),
+        'An explicit piece request still works on the opponent turn');
 });
 
 test('personality depth applies to ordinary chess depth searches without overriding other modes', async () => {

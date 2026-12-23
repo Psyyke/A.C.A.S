@@ -9,9 +9,9 @@ const values = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 const toIndex = square => (8 - Number(square[1])) * 8 + square.charCodeAt(0) - 97;
 const toSquare = index => 'abcdefgh'[index % 8] + (8 - Math.floor(index / 8));
 const other = color => color === 'w' ? 'b' : 'w';
-const owner = '(white(?:\'s)?|black(?:\'s)?|(?:the )?player\'s|your|own|(?:the )?opponent\'s|enemy|opposing)';
+const owner = '(white(?:\'s)?|black(?:\'s)?|(?:the )?player\'s|your|own|their|his|her|(?:the )?opponent\'s|enemy|opposing)';
 const red = '#ff6b6b', green = '#69db7c', blue = '#74c0fc';
-export const negatedConcept = prefix => /\b(?:not|never|without|no|isn't|aren't|wasn't|weren't|wouldn't|won't|doesn't|don't|didn't|can't|cannot|couldn't|avoid|avoids|avoiding|rather than|instead of)\s+(?:\w+\s+){0,3}$/i.test(prefix);
+export const negatedConcept = prefix => /\b(?:not|never|without|no|isn't|aren't|wasn't|weren't|wouldn't|won't|doesn't|don't|didn't|can't|cannot|couldn't|avoid|avoids|avoiding|rather than|instead of)\s+(?:(?!\b(?:but|so|while|whereas|though|yet)\b)\w+\s+){0,6}$/i.test(prefix.split(/[.!?;,]/).at(-1) || '');
 
 export function ownerColor(word, root) {
     if(!word) return null;
@@ -23,9 +23,9 @@ export function ownerColor(word, root) {
 // "your king is safely castled" or "while Black has not castled": the nearest side named in the same clause.
 export function clauseSide(text, index, root) {
     const clause = text.slice(0, index).split(/[.!?;]|\b(?:while|whereas|but)\b/i).at(-1);
-    const word = [...clause.matchAll(/\b(white|black|your|you|their|they|opponent's|opponent)\b/gi)].at(-1)?.[1].toLowerCase();
+    const word = [...clause.matchAll(/\b(white|black|your|you|their|they|them|opponent's|opponent)\b/gi)].at(-1)?.[1].toLowerCase();
     return !word || !root && !/^(?:white|black)$/.test(word) ? null
-        : ownerColor(word === 'you' ? 'your' : word === 'they' || word === 'opponent' ? 'their' : word, root);
+        : ownerColor(word === 'you' ? 'your' : (word === 'they' || word === 'them' || word === 'opponent') ? 'their' : word, root);
 }
 
 function arrow(from, to, color) {
@@ -159,19 +159,24 @@ function region(label, squares, color) {
     return { label, squares, anchor: squares[0], color };
 }
 
-const properties = 'undefended|unprotected|hanging|loose|isolated|doubled|backward|passed|pinned|advanced|central|active|remaining|dangerous';
+const properties = 'undefended|unprotected|undeveloped|uncastled|castled|exposed|hanging|loose|isolated|doubled|backward|passed|pinned|advanced|central|active|dangerous|overloaded|overworked|trapped';
 const piecePattern = new RegExp(`\\b(?:(?<determiner>both|two|all|the|that|this|its|his|her|their|an?)\\s+)?`
-    + `(?:(?<property>${properties})\\s+)?(?:(?<owner>${owner.slice(1, -1)})\\s+)?(?:(?<other>other)\\s+)?`
+    + `(?:(?<property>${properties})\\s+)?(?:(?<owner>${owner.slice(1, -1)})\\s+)?(?:(?<other>other|second|remaining)\\s+)?`
     + `(?:(?<propertyAfter>${properties})\\s+)?(?:(?<shade>light|dark)[- ]squared?\\s+)?`
     + `(?:(?<group>minor|major|active)\\s+pieces?|(?<pair>bishop pair|pair of bishops)|(?<name>king|queen|rook|bishop|knight|pawn|piece)(?<plural>s)?)`
     + `(?:\\s+(?:on|at|from)\\s+(?<square>[a-h][1-8])\\b)?(?!-)\\b`, 'gi');
 
+const PAWN_COMPOUND_NOUN_AFTER_RX = /^\s+(?:breaks?|levers?|structures?|chains?|storms?|majorit(?:y|ies)|islands?|endgames?|races?|covers?|shields?|shelters?|walls?|tensions?|trades?|exchanges?|push(?:es)?|advances?|mass(?:es)?|duos?|skeletons?|formations?|cent(?:er|re)s?|weakness(?:es)?|play)\b/i;
+
 export function pieceMentions(text) {
     const mentions = [];
+    // Require a hyphen for the a-pawn so English "a pawn" / "a pawn break" is never read as file a.
     const filePawn = new RegExp(`\\b(?:(?<owner>${owner.slice(1, -1)})\\s+)?`
-        + `(?:(?<property>${properties})\\s+)?(?<file>[a-h])[- ]pawn(?<plural>s)?\\b`, 'gi');
-    for(const match of text.matchAll(filePawn))
-        mentions.push({ ...match.groups, name: 'pawn', index: match.index, end: match.index + match[0].length });
+        + `(?:(?<property>${properties})\\s+)?(?:(?<fileA>a)-|(?<fileBH>[b-h])[- ])pawn(?<plural>s)?\\b`, 'gi');
+    for(const match of text.matchAll(filePawn)) {
+        const { owner: o, property, fileA, fileBH, plural } = match.groups;
+        mentions.push({ owner: o, property, file: (fileA || fileBH).toLowerCase(), plural, name: 'pawn', index: match.index, end: match.index + match[0].length });
+    }
     const squareFirst = new RegExp(`\\b(?:${owner}\\s+)?([a-h][1-8])[- ](king|queen|rook|bishop|knight|pawn)(?:'s)?\\b`, 'gi');
     for(const match of text.matchAll(squareFirst))
         mentions.push({ index: match.index, end: match.index + match[0].length, owner: match[1], square: match[2], name: match[3].toLowerCase() });
@@ -179,6 +184,7 @@ export function pieceMentions(text) {
         const end = match.index + match[0].length;
         if(mentions.some(item => item.index < end && item.end > match.index)) continue;
         const spec = match.groups;
+        if(spec.name?.toLowerCase() === 'pawn' && !spec.square && !spec.plural && PAWN_COMPOUND_NOUN_AFTER_RX.test(text.slice(end))) continue;
         const home = /^\s+(?:(?:is|are|remain|remains)\s+)?(?:still\s+)?(?:at home|undeveloped)\b/i.test(text.slice(end));
         mentions.push({ ...spec, name: spec.name?.toLowerCase(), index: match.index, end,
             property: spec.property || spec.propertyAfter || (home ? 'undeveloped' : undefined) });
@@ -235,6 +241,7 @@ function boundPieces(text, match, position, color) {
 export function pieceCues(text, at) {
     const cues = [];
     for(const mention of pieceMentions(text)) {
+        if(!mention.square && mention.property && negatedConcept(text.slice(0, mention.index))) continue;
         const resolved = at(mention.index).resolve(mention);
         if(resolved.status !== 'resolved') continue;
         const squares = resolved.entities.map(entity => entity.square);
@@ -242,22 +249,26 @@ export function pieceCues(text, at) {
         if(mention.pair && squares.length === 2) references.regions = [region('Bishop pair', squares, blue)];
         cues.push({ index: mention.index, end: mention.end, resolution: resolved, references });
     }
+    for(const cue of at(0)?.indirectCues?.(text) || []) {
+        if(cues.some(existing => existing.index <= cue.index && existing.end >= cue.end)) continue;
+        cues.push(cue);
+    }
     return cues;
 }
 
-const conceptPattern = new RegExp(`\\b(?:${owner}\\s+)?(?:(passed(?:[- ]pawns?)?|pawns? with no enemy pawns? ahead)|(isolated(?:[- ](?:pawns?|queen'?s? pawn))?)|(doubled(?:[- ]pawns?)?)|(weak[- ]pawns?|backward(?:[- ]pawns?)?)|(promot\\w*|queening square)|(hanging|undefended|unprotected|loose(?: (?:pieces?|pawns?))?)|(threat\\w*)|(fork\\w*|double attack)|(pin|pins|pinned|pinning|skewer\\w*)|(battery)|((?:half[- ]|semi[- ])?open files?)|(seventh|second|first|eighth) rank|(uncastled|exposed king|king(?:'s)? (?:position|cover|safety))|(castl\\w*)|((?:(?:king|queen)[- ]?side )?pawn[- ](?:majority|chain|structure|islands?|storm)|(?:connected|linked|supporting)[- ]pawns?|pawns?\\s+(?:(?:that|are)\\s+)?(?:protect\\w*|defend\\w*|support\\w*)\\s+(?:each other|one another)(?:\\s+diagonally)?)|(advanced(?:[- ]pawns?)?)|((?:weak|key|critical|strong)[- ](?:squares?|points?)|outposts?)|(discover\\w* (?:attacks?|checks?))|(mating net|back[- ]rank mate))\\b`, 'gi');
+const conceptPattern = new RegExp(`\\b(?:${owner}\\s+)?(?:(passed(?:[- ]pawns?)?|passers?|pawns? with no enemy pawns? ahead)|(isolated(?:[- ](?:pawns?|queen'?s? pawn))?)|(doubled(?:[- ]pawns?)?)|(weak[- ]pawns?|backward(?:[- ]pawns?)?)|(promot\\w*|queening square)|(hanging|undefended|unprotected|loose(?: (?:pieces?|pawns?))?)|(threat\\w*)|(fork\\w*|double[- ]attacks?)|(pin|pins|pinned|pinning|skewer\\w*)|(battery)|((?:half[- ]|semi[- ])?open files?)|(seventh|second|first|eighth) rank|(uncastled|exposed king|king(?:'s)? (?:position|cover|safety))|(castl\\w*)|((?:(?:king|queen)[- ]?side )?pawn[- ](?:majority|chain|structure|islands?|storm)|(?:connected|linked|supporting)[- ]pawns?|pawns?\\s+(?:(?:that|are)\\s+)?(?:protect\\w*|defend\\w*|support\\w*)\\s+(?:each other|one another)(?:\\s+diagonally)?)|(advanced(?:[- ]pawns?)?)|((?:weak|key|critical|strong)[- ](?:squares?|points?)|outposts?)|(discover\\w* (?:attacks?|checks?))|(mating net|back[- ]rank mate)|(pawn[- ]breaks?)|(poisoned[- ]pawns?))\\b`, 'gi');
 
 export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
     const cues = [];
     for(const match of text.matchAll(conceptPattern)) {
         // "never castled" still shows the uncastled king.
         if(negatedConcept(text.slice(0, match.index)) && !/castl/i.test(match[0])) continue;
-        const [, ownerWord, passed, isolated, doubled, weak, promotion, hanging, threat, fork, pin, battery, openFile, rank, king, castle, structure, advanced, weakSquare, discovered, mating] = match;
+        const [, ownerWord, passed, isolated, doubled, weak, promotion, hanging, threat, fork, pin, battery, openFile, rank, king, castle, structure, advanced, weakSquare, discovered, mating, pawnBreak, poisoned] = match;
         const position = at(match.index);
         const color = ownerColor(ownerWord, position.root);
         // A passed-pawn threat describes a feature, not one particular pawn.
         const collective = passed && /^\s+threat\b/i.test(text.slice(match.index + match[0].length));
-        const binding = !collective && (passed || isolated || doubled || weak || hanging || advanced || pin)
+        const binding = !collective && (passed || isolated || doubled || weak || hanging || advanced || pin || poisoned)
             ? boundPieces(text, match, position, color) : null;
         // "it's isolated" bound to a queen cannot be right, so a pawn concept goes to the one pawn that fits.
         // Other concepts keep the identified piece even when another piece would match better.
@@ -272,7 +283,7 @@ export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
         }
         // "grabs the loose bishop" or "the hanging rook with Bxa7": the capture named next to the word shows what hangs.
         const wordEnd = match.index + match[0].length;
-        const grab = hanging && moves.filter(item => item.captured && (item.index >= wordEnd && item.index - wordEnd <= 40
+        const grab = hanging && moves.filter(item => item.captured && !item.historical && (item.index >= wordEnd && item.index - wordEnd <= 40
             && !/[.!?;]/.test(text.slice(wordEnd, item.index)) || item.end <= match.index && match.index - item.end <= 30
             && !/[.!?;]/.test(text.slice(item.end, match.index)))).sort((a, b) => Math.abs(a.index - wordEnd) - Math.abs(b.index - wordEnd))[0];
         if((passed || isolated || doubled || weak || hanging || advanced) && !binding && !collective && !grab) continue;
@@ -322,7 +333,7 @@ export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
             if(loose.length) references.regions.push(region(label, loose.map(item => item.piece.square), red));
             else if(isHanging && pieces.length === 1 && !facts.attackers(pieces[0].square, pieces[0].color).length)
                 references.regions.push(region(`Undefended${binding.name !== 'piece' ? ` ${binding.name}` : ''}`, [pieces[0].square], red));
-            else if(grab) {
+            else if(grab && facts.board.get(grab.from)) {
                 const square = grab.capturedSquare || grab.to;
                 const name = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' }[grab.captured];
                 references.relations.push(arrow(grab.from, grab.to, red));
@@ -330,16 +341,35 @@ export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
             }
         } else if(threat || fork) {
             const end = match.index + match[0].length;
+            // "kills the threat" / "and the threat is gone" talks about a resolved threat, not a live one to draw.
+            if(threat && (/\b(?:kills?|stops?|ends?|removes?|neutralizes?|parr(?:y|ies)|eliminates?|avoids?|solves?|deals?\s+with|answers?|meets?|handles?)\s+(?:the\s+|that\s+|this\s+|their\s+)?$/i.test(text.slice(0, match.index))
+                || /^\s+(?:(?:is|are|'s|was|will\s+be)\s+)?(?:gone|over|stopped|dead|neutralized|dealt\s+with|handled|no\s+longer|stops?\s+working|disappears?)\b/i.test(text.slice(end)))) continue;
             const near = item => item.index >= end && item.index - end <= 30 && !/[.!?;]/.test(text.slice(end, item.index));
             const linked = moves.find(near)
-                || moves.filter(item => item.end <= match.index && match.index - item.end <= 20 && !/[.!?;,]/.test(text.slice(item.end, match.index))).at(-1)
+                || moves.filter(item => item.end <= match.index && match.index - item.end <= (fork ? 45 : 20)
+                    && !(fork ? /[.!?;]/ : /[.!?;,]/).test(text.slice(item.end, match.index))).at(-1)
                 || (threat && /\b(?:that|this|the)\s+(?:\w+\s+)?$/i.test(text.slice(0, match.index))
                     ? moves.filter(item => item.end <= match.index && item.threat).at(-1) : null);
+            const forkLabel = 'Fork';
+            const rankVictims = (list, boardFacts) => {
+                const clause = text.slice(end).split(/[.!?;]/)[0];
+                const namedSquares = new Set(clause.match(/\b[a-h][1-8]\b/g) || []);
+                const namedTypes = new Set([...clause.matchAll(/\b(king|queen|rook|bishop|knight|pawn)\b/gi)].map(m => types[m[1].toLowerCase()]));
+                return [...list].sort((a, b) => {
+                    const aNamed = (namedSquares.has(a.square) ? 4 : 0) + (namedTypes.has(a.type) ? 2 : 0);
+                    const bNamed = (namedSquares.has(b.square) ? 4 : 0) + (namedTypes.has(b.type) ? 2 : 0);
+                    if(bNamed !== aNamed) return bNamed - aNamed;
+                    const aUndef = !boardFacts.attackers(a.square, a.color).length ? 1 : 0;
+                    const bUndef = !boardFacts.attackers(b.square, b.color).length ? 1 : 0;
+                    return (values[b.type] - values[a.type]) || (bUndef - aUndef);
+                });
+            };
             const victim = threat && !linked && text.slice(end).match(new RegExp(`^\\s+(?:to|against|on)\\s+${description}`, 'i'));
             const target = victim && position.resolve({ name: (victim.groups.type || victim.groups.firstType).toLowerCase(),
                 owner: victim.groups.owner, square: victim.groups.square || victim.groups.squareFirst,
                 plural: victim.groups.plural, index: end, end: end + victim[0].length });
             if(linked && threat) {
+                if(/(?:stops?\s+working|(?:is|are|'s)\s+(?:gone|over|stopped|dead|neutralized))/i.test(text.slice(end, end + 40))) continue;
                 position.fen = linked.beforeFen;
                 references.relations.push(arrow(linked.from, linked.to, red));
                 references.regions.push(region('Threat', [linked.capturedSquare || linked.to], red));
@@ -347,12 +377,12 @@ export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
                 position.fen = linked.fen;
                 const after = new Facts(linked.fen);
                 const piece = after.board.get(linked.to);
-                const victims = piece ? after.find(null, other(piece.color))
-                    .filter(item => after.attackers(item.square, piece.color).includes(linked.to)) : [];
+                const victims = piece ? rankVictims(after.find(null, other(piece.color))
+                    .filter(item => after.attackers(item.square, piece.color).includes(linked.to)), after) : [];
                 if(victims.length >= 2) {
-                    references.relations.push(arrow(linked.from, linked.to, red));
+                    references.squares.push(linked.to);
                     victims.slice(0, 3).forEach(item => references.relations.push(arrow(linked.to, item.square, red)));
-                    references.regions.push(region('Fork', victims.slice(0, 3).map(item => item.square), red));
+                    references.regions.push(region(forkLabel, victims.slice(0, 3).map(item => item.square), red));
                 }
             } else if(target?.status === 'resolved' && target.entities.length === 1) {
                 const piece = target.entities[0];
@@ -360,18 +390,24 @@ export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
                 attackers.forEach(source => references.relations.push(arrow(source, piece.square, red)));
                 if(attackers.length) references.regions.push(region('Threat', [piece.square], red));
             } else {
-            const targets = source => fork ? facts.find(null, other(source.color))
-                .filter(target => facts.attackers(target.square, source.color).includes(source.square)) : facts.targets(source.square);
+            const targets = source => fork ? rankVictims(facts.find(null, other(source.color))
+                .filter(target => facts.attackers(target.square, source.color).includes(source.square)), facts) : facts.targets(source.square);
             let source = focus || null;
-            if(fork && !source) {
-                const candidates = facts.find(null, color || position.subject || position.color)
-                    .filter(piece => targets(piece).length >= 2);
-                if(candidates.length === 1) source = candidates[0];
+            const passiveFork = fork && (/forked/i.test(fork) || (source && targets(source).length < 2));
+            if(fork && (!source || passiveFork)) {
+                const victimSq = passiveFork && focus ? focus.square : null;
+                const side = victimSq ? other(focus.color) : (color || position.subject || position.color);
+                const candidates = facts.find(null, side).filter(piece => {
+                    const hit = targets(piece);
+                    return hit.length >= 2 && (!victimSq || hit.some(t => t.square === victimSq));
+                });
+                source = candidates.length === 1 ? candidates[0] : null;
             }
             const victims = source ? targets(source) : [];
             if(source && (!fork || victims.length >= 2)) {
+                if(fork) references.squares.push(source.square);
                 victims.slice(0, 3).forEach(target => references.relations.push(arrow(source.square, target.square, red)));
-                if(victims.length) references.regions.push(region(fork ? 'Fork' : 'Threat', victims.slice(0, 3).map(target => target.square), red));
+                if(victims.length) references.regions.push(region(fork ? forkLabel : 'Threat', victims.slice(0, 3).map(target => target.square), red));
             }
             }
         } else if(pin) {
@@ -438,8 +474,23 @@ export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
             const side = color || clauseSide(text, match.index, position.root) || (/exposed/i.test(king) ? null : position.color);
             const kings = facts.find(['k'], side);
             const square = kings.length === 1 ? kings[0].square : null;
-            if(square) references.regions.push(region('King shelter', SQUARES.filter(target =>
-                Math.abs(target.charCodeAt(0) - square.charCodeAt(0)) <= 1 && Math.abs(Number(target[1]) - Number(square[1])) <= 1), blue));
+            if(square) {
+                if(/uncastled/i.test(king)) {
+                    const r = Number(square[1]);
+                    const inHomeRanks = kings[0].color === 'w' ? (r <= 2) : (r >= 7);
+                    if(inHomeRanks && 'cdef'.includes(square[0])) {
+                        references.regions.push(region('King in center', ['c', 'd', 'e', 'f'].map(f => f + r), '#ffa94d'));
+                    } else {
+                        references.squares.push(square);
+                    }
+                } else if(/exposed/i.test(king)) {
+                    references.regions.push(region('Exposed king', SQUARES.filter(target =>
+                        Math.abs(target.charCodeAt(0) - square.charCodeAt(0)) <= 1 && Math.abs(Number(target[1]) - Number(square[1])) <= 1), red));
+                } else {
+                    references.regions.push(region('King shelter', SQUARES.filter(target =>
+                        Math.abs(target.charCodeAt(0) - square.charCodeAt(0)) <= 1 && Math.abs(Number(target[1]) - Number(square[1])) <= 1), blue));
+                }
+            }
         } else if(structure) {
             const side = color || position.subject || position.color;
             const own = facts.find('p', side);
@@ -486,27 +537,105 @@ export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
             if(list.length && list.length <= 4)
                 references.regions.push(region('Advanced pawn', list.map(pawn => pawn.square), green));
         } else if(weakSquare) {
-            const named = text.slice(match.index + match[0].length).match(/^\s+(?:(?:on|at|is|are|include)\s+)?([a-h][1-8](?:\s*(?:,|and|or)\s*[a-h][1-8])*)\b/i)?.[1];
+            const isOutpost = /outpost/i.test(weakSquare);
+            const clauseBefore = text.slice(0, match.index).split(/[.!?;,]/).at(-1) || '';
+            const afterNamed = text.slice(match.index + match[0].length).match(/^\s+(?:(?:on|at|is|are|include)\s+)?([a-h][1-8](?:\s*(?:,|and|or)\s*[a-h][1-8])*)\b/i)?.[1];
+            const beforeNamed = !afterNamed
+                ? clauseBefore.match(/\b([a-h][1-8])\s+(?:(?:is|are|stays?|remains?|sits?|stands?(?:\s+out)?|qualifies|acts?|serves?)\s+(?:(?:open|available|ready|free|strong)\s+)?(?:as\s+)?)(?:(?:a|an|the|your|their|one)\s+)?(?:(?:permanent|lasting|strong|clean|real|pawn[- ]backed|pawn[- ]protected|great|nice|ideal|natural|central|key)\s+)*$/i)?.[1]
+                : null;
+            const named = afterNamed || beforeNamed;
+            const movingToward = /\b(?:step|head|heading|move|moving|aim|aiming|reach|reaching|closer|toward|towards|into|onto|find|create|creating|open|opening|anchor|anchoring|leave|leaving|build|building|fight|contest)\b/i.test(clauseBefore);
             const side = color || position.subject || position.color;
             const targets = named?.match(/[a-h][1-8]/g)
-                || (focus?.color === side && ['n', 'b'].includes(focus.type) && (position.subject || /outpost/i.test(weakSquare)) ? [focus.square] : []);
-            const valid = targets.filter(target => !/outpost/i.test(weakSquare)
+                || (isOutpost && !movingToward && focus?.color === side && ['n', 'b'].includes(focus.type) ? [focus.square] : []);
+            const valid = targets.filter(target => !isOutpost
                 || !facts.attackers(target, other(side)).some(square => facts.board.get(square)?.type === 'p'));
-            if(valid.length) references.regions.push(region(/outpost/i.test(weakSquare) ? 'Outpost' : 'Key square', valid, blue));
-        } else if(discovered && position.beforeFen && focus) {
-            const before = new Facts(position.beforeFen);
-            const side = focus.color;
-            for(const target of facts.find(null, other(side))) {
-                if(/check/i.test(discovered) && target.type !== 'k') continue;
-                for(const source of facts.attackers(target.square, side)) {
-                    if(source === focus.square || !['b', 'r', 'q'].includes(facts.board.get(source)?.type)
-                        || before.attackers(target.square, side).includes(source)) continue;
-                    references.relations.push(arrow(source, target.square, red));
-                    references.squares.push(target.square);
+            if(valid.length) references.regions.push(region(isOutpost ? 'Outpost' : 'Key square', valid, blue));
+        } else if(discovered) {
+            const isCheck = /check/i.test(discovered);
+            const discLabel = isCheck ? 'Discovered check' : 'Discovered attack';
+            const end = match.index + match[0].length;
+            const linked = moves.find(item => item.index >= end && item.index - end <= 30 && !/[.!?;]/.test(text.slice(end, item.index)))
+                || moves.filter(item => item.end <= match.index && match.index - item.end <= 45 && !/[.!?;]/.test(text.slice(item.end, match.index))).at(-1);
+            const checkPostMove = (beforeFen, afterFen, moverSq) => {
+                const before = new Facts(beforeFen), after = new Facts(afterFen);
+                const mover = moverSq && after.board.get(moverSq);
+                if(!mover) return false;
+                const side = mover.color;
+                for(const target of after.find(null, other(side))) {
+                    if(isCheck && target.type !== 'k') continue;
+                    for(const source of after.attackers(target.square, side)) {
+                        if(source === moverSq || !['b', 'r', 'q'].includes(after.board.get(source)?.type)
+                            || before.attackers(target.square, side).includes(source)) continue;
+                        references.relations.push(arrow(source, target.square, red));
+                        references.squares.push(moverSq, target.square);
+                    }
+                }
+                if(references.relations.length) {
+                    position.fen = afterFen;
+                    references.regions.push(region(discLabel, [...new Set(references.relations.map(([, to]) => to))], red));
+                    return true;
+                }
+                return false;
+            };
+            const foundPost = (position.beforeFen && focus && checkPostMove(position.beforeFen, position.fen, focus.square))
+                || (linked && checkPostMove(linked.beforeFen, linked.fen, linked.to));
+            if(!foundPost) {
+                // Live-board discovered attack setup: friendly slider -> friendly blocker -> enemy target.
+                const side = color || position.subject || position.color;
+                let setups = facts.rays().filter(({ slider, front, back }) =>
+                    slider.color === front.color && back.color !== slider.color
+                    && (!side || slider.color === side)
+                    && (isCheck ? back.type === 'k' : (back.type !== 'p' || !facts.attackers(back.square, back.color).length)));
+                if(focus) {
+                    const touching = setups.filter(r => r.slider.square === focus.square || r.front.square === focus.square || r.back.square === focus.square);
+                    if(touching.length) setups = touching;
+                }
+                if(setups.length === 1) {
+                    const { slider, front, back } = setups[0];
+                    references.squares.push(front.square, back.square);
+                    references.relations.push(arrow(slider.square, back.square, red));
+                    references.regions.push(region(discLabel, [front.square, back.square], red));
                 }
             }
-            if(references.squares.length)
-                references.regions.push(region('Discovered attack', [...new Set(references.squares)], red));
+        } else if(pawnBreak) {
+            const end = match.index + match[0].length;
+            const linked = moves.find(item => item.piece === 'p' && item.index >= end && item.index - end <= 30 && !/[.!?;]/.test(text.slice(end, item.index)))
+                || moves.filter(item => item.piece === 'p' && item.end <= match.index && match.index - item.end <= 30 && !/[.!?;]/.test(text.slice(item.end, match.index))).at(-1);
+            if(linked && !hideMoves) {
+                const after = new Facts(linked.fen);
+                const targets = after.find('p', other(linked.color)).filter(p => after.attackers(p.square, linked.color).includes(linked.to));
+                position.fen = linked.fen;
+                references.squares.push(linked.to);
+                targets.slice(0, 2).forEach(t => references.relations.push(arrow(linked.to, t.square, green)));
+                references.regions.push(region('Pawn break', [linked.to, ...targets.slice(0, 2).map(t => t.square)], green));
+            } else if(!hideMoves) {
+                const side = color || position.subject || position.color;
+                const clause = text.slice(Math.max(0, match.index - 24), Math.min(text.length, end + 24));
+                const namedSq = clause.match(/\b([a-h][3-6])\b/)?.[1];
+                if(namedSq && side) {
+                    const step = side === 'w' ? -1 : 1;
+                    const candidates = [1, 2].map(d => namedSq[0] + (Number(namedSq[1]) + d * step))
+                        .filter(sq => /^[a-h][2-7]$/.test(sq) && facts.board.get(sq)?.type === 'p' && facts.board.get(sq)?.color === side);
+                    if(candidates.length === 1) {
+                        const from = candidates[0];
+                        const enemyPawns = facts.find('p', other(side)).filter(p =>
+                            Math.abs(p.square.charCodeAt(0) - namedSq.charCodeAt(0)) === 1
+                            && Number(p.square[1]) - Number(namedSq[1]) === (side === 'w' ? 1 : -1));
+                        if(enemyPawns.length) {
+                            references.relations.push(arrow(from, namedSq, green));
+                            references.regions.push(region('Pawn break', [from, ...enemyPawns.map(p => p.square)], green));
+                        }
+                    }
+                }
+            }
+        } else if(poisoned) {
+            const pawn = binding?.pieces.find(p => p.type === 'p') || (focus?.type === 'p' ? focus : null);
+            if(pawn) {
+                const attackers = facts.attackers(pawn.square, other(pawn.color)).slice(0, 2);
+                attackers.forEach(src => references.relations.push(arrow(src, pawn.square, orange)));
+                references.regions.push(region('Poisoned pawn', [pawn.square], orange));
+            }
         } else if(mating) {
             const side = color || position.subject || position.color;
             const king = facts.find('k', other(side))[0];
@@ -521,10 +650,14 @@ export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
                     references.relations.push(arrow(source, king.square, red));
             }
         } else if(castle) {
-            const both = /\bboth sides\b/i.test(text.slice(match.index).split(/[.!?;]/)[0]);
+            const clausePrefix = text.slice(0, match.index).split(/[.!?;]/).at(-1) || '';
+            const clauseTail = text.slice(match.index).split(/[.!?;]/)[0] || '';
+            const both = /\bboth sides\b/i.test(clauseTail);
             const rights = facts.board.fen().split(' ')[2];
             const named = color || clauseSide(text, match.index, position.root) || position.subject || position.color;
-            const done = hideMoves || /castled/i.test(castle) || /\b(?:no longer|cannot|can't|lost|without|never|gave up)\b[^.!?;]*$/i.test(text.slice(0, match.index));
+            const prevented = /\b(?:prevent\w*|stop\w*|block\w*|den(?:y|ies|ied|ying)|ruin\w*|forfeit\w*|lose\w*|avoid\w*|don't|do\s+not|cannot|can't|never|no\s+longer|lost|without|gave\s+up)\b/i.test(clausePrefix)
+                || /\bcastl\w*\s+rights\b/i.test(clauseTail);
+            const done = hideMoves || /castled/i.test(castle) || prevented;
             for(const side of done ? [] : both ? ['w', 'b'] : [named]) {
                 const rank = side === 'w' ? '1' : '8';
                 const has = flag => rights.includes(side === 'w' ? flag.toUpperCase() : flag);
@@ -536,12 +669,18 @@ export function conceptCues(text, at, moves = [], { hideMoves = false } = {}) {
                     references.regions.push(region(long ? 'Castle queenside' : 'Castle kingside', [(long ? 'c' : 'g') + rank], purple));
                 }
             }
-            // Castling already happened or is gone, so the king's shelter is what matters.
-            const bothKings = done && /\bboth (?:kings|sides)\b/i.test(text.slice(text.slice(0, match.index).search(/[^.!?;]*$/)).split(/[.!?;]/)[0]);
-            const kings = references.relations.length || both && !bothKings ? []
-                : bothKings ? facts.find(['k']) : facts.find(['k'], named).slice(0, 1);
-            for(const king of kings) references.regions.push(region('King shelter', SQUARES.filter(target =>
-                Math.abs(target.charCodeAt(0) - king.square.charCodeAt(0)) <= 1 && Math.abs(Number(target[1]) - Number(king.square[1])) <= 1), blue));
+            // If castling is prevented/denied/never happened, never paint "King shelter" around an uncastled king.
+            if(prevented) {
+                const targetKing = facts.find(['k'], named)[0];
+                if(targetKing) references.squares.push(targetKing.square);
+            } else {
+                // Castling already happened, so the king's shelter is what matters.
+                const bothKings = done && /\bboth (?:kings|sides)\b/i.test(clausePrefix + clauseTail);
+                const kings = references.relations.length || both && !bothKings ? []
+                    : bothKings ? facts.find(['k']) : facts.find(['k'], named).slice(0, 1);
+                for(const king of kings) references.regions.push(region('King shelter', SQUARES.filter(target =>
+                    Math.abs(target.charCodeAt(0) - king.square.charCodeAt(0)) <= 1 && Math.abs(Number(target[1]) - Number(king.square[1])) <= 1), blue));
+            }
         }
         if(!references.regions.length && !references.relations.length && !references.squares.length) continue;
         for(const item of references.regions) item.anchor = item.squares[0];
@@ -560,6 +699,9 @@ export function mechanismCues(text, at, moves = []) {
         const facts = new Facts(position.fen);
         const references = { squares: [], regions: [], relations: [] };
         if(mention.term === 'material') {
+            const windowText = text.slice(Math.max(0, mention.index - 20), Math.min(text.length, mention.end + 30));
+            const explicitComparison = /\b(?:material\s+(?:is\s+)?(?:equal|even|balanced|count|tally|score|advantage|edge|deficit|imbalance|balance)|count(?:ing)?\s+material|material\s+points?|extra\s+(?:pawn|piece|rook|queen|knight|bishop)|(?:up|down)\s+(?:a|an|two|three)\s+(?:pawn|piece|rook|queen|knight|bishop)s?)\b/i.test(windowText);
+            if(!explicitComparison) continue;
             const named = text.slice(mention.index, mention.end).match(/\b(pawn|knight|bishop|rook|queen)\b/i)?.[1]?.toLowerCase();
             for(const side of ['w', 'b']) {
                 const pieces = facts.find(named ? types[named] : ['p', 'n', 'b', 'r', 'q'], side);
@@ -688,6 +830,16 @@ export function tradeCues(text, at, moves = []) {
         }
         const target = explicit || capture?.to;
         if(target) {
+            if(!explicit && capture && capture.end <= start) {
+                const afterFacts = new Facts(capture.fen);
+                const recapturers = afterFacts.attackers(target, afterFacts.board.turn()).slice(0, 3);
+                if(recapturers.length) {
+                    recapturers.forEach(source => references.relations.push(arrow(source, target, blue)));
+                    references.regions.push(region(`Trade on ${target}`, [target], orange));
+                    cues.push({ index: start, end, references, positionFen: capture.fen });
+                    continue;
+                }
+            }
             const facts = new Facts(explicit ? at(start).fen : capture.beforeFen);
             positionFen = facts.board.fen();
             const mover = facts.board.turn();

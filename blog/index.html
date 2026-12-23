@@ -5,22 +5,21 @@
     <title>Blog / A.C.A.S</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-    <meta name="description" content="Read the A.C.A.S blog">
-    <meta name="keywords" content="chess blog, chess improvement, engine insights, lichess tips, chess.com tips, acas updates, open source chess tools">
+    <meta name="description" content="Dev notes, tests, and write-ups from building A.C.A.S: Pena chess coaching, Maia 3 fine-tuning, eval math, Polyglot books, and browser AI.">
     <meta property="og:title" content="Blog / A.C.A.S">
-    <meta property="og:description" content="Read the A.C.A.S blog">
+    <meta property="og:description" content="Dev notes, tests, and write-ups from building A.C.A.S: Pena chess coaching, Maia 3 fine-tuning, eval math, Polyglot books, and browser AI.">
     <meta property="og:url" content="https://acaschess.com/blog/">
     <meta property="og:site_name" content="A.C.A.S">
-    <meta property="og:image" content="https://acaschess.com/assets/images/main.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1903">
-    <meta property="og:image:height" content="907">
-    <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-pena-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of a goofy dog in a tilted hat proudly gesturing at a chess knight placed off the board while the white king stares in disbelief">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Blog / A.C.A.S">
-    <meta name="twitter:description" content="Read the A.C.A.S blog">
-    <meta name="twitter:image" content="https://acaschess.com/assets/images/main.png">
-    <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="twitter:description" content="Dev notes, tests, and write-ups from building A.C.A.S: Pena chess coaching, Maia 3 fine-tuning, eval math, Polyglot books, and browser AI.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-pena-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of a goofy dog in a tilted hat proudly gesturing at a chess knight placed off the board while the white king stares in disbelief">
     <meta name="robots" content="max-image-preview:large">
     <link rel="preload" href="../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
     <link rel="preload" href="../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
@@ -28,39 +27,25 @@
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://pagead2.googlesyndication.com">
     <link rel="stylesheet" type="text/css" href="../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/editorial.css">
     <link rel="stylesheet" href="../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
-    <link rel="stylesheet" href="../assets/libraries/highlight/styles/github-dark-dimmed.min.css">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="canonical" href="https://acaschess.com/blog/">
     <meta property="og:type" content="website">
-    <script type="text/javascript"src="../assets/js/tag-manager.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Blog","name":"Blog / A.C.A.S","url":"https://acaschess.com/blog/","description":"Dev notes, tests, and write-ups from building A.C.A.S: Pena chess coaching, Maia 3 fine-tuning, eval math, Polyglot books, and browser AI.","publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"}]}]}</script>
+    <script>
+        (function () {
+            if (!location.hash) return;
+            var h = location.hash.slice(1);
+            if (h === 'basics') location.replace('./history-of-acas/');
+            else if (h === 'how-it-works' || h === 'reading-the-board' || h === 'cross-window-communication') location.replace('./how-acas-works/#' + h);
+        })();
+    </script>
+    <script type="text/javascript" src="../assets/js/tag-manager.js"></script>
     <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
-    <script async="" type="text/javascript" src="../index.js"></script>
     <script defer="" type="text/javascript" src="../assets/libraries/klaro/config.js"></script>
     <script defer="" type="text/javascript" src="../assets/libraries/klaro/klaro.js"></script>
-    <script defer="" type="text/javascript" src="../assets/libraries/highlight/highlight.min.js"></script>
     <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
-    <style>
-    article section img {
-        border: 2px solid black;
-        border-bottom-width: 5px;
-    }
-    pre code {
-        font-size: 15px;
-        border-radius: 5px;
-    }
-    pre {
-        border-radius: 5px;
-    }
-    .markdown-section blockquote, .markdown-section code {
-        color: #b7d3ee !important;
-    }
-    </style>
-    <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        hljs.highlightAll();
-    });
-    </script>
 </head>
 <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -76,6 +61,7 @@
                 <a href="../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
                 <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
             </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
         </header>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
@@ -89,265 +75,294 @@
             <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
         </div></div></nav>
         <div class="content">
-            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/wN.svg">
-            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/bK.svg">
-            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../assets/images/pieces/staunty/wQ.svg">
-            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/bK.svg">
-            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../assets/images/pieces/staunty/bR.svg">
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../assets/images/pieces/staunty/bR.svg" alt="">
             <!-- PAGE CONTENT -->
             <article class="markdown-section-sub markdown-section" id="main">
                 <section>
-                    <h1 id="faq" class="page-heading"><span>Blog</span><span class="page-heading-icon" aria-hidden="true">&#x1F4DD;</span></h1>
+                    <h1 id="blog">Blog</h1>
+                    <p>Dev notes, experiments, and things I figured out while building A.C.A.S, Pena, and the browser chess tools.</p>
                 </section>
                 <section>
-                    <h2 id="basics">History of A.C.A.S</h2>
+                    <div class="blog-feed">
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="why-i-removed-the-llm-from-pena/">
+                                <img loading="lazy" src="../assets/images/blog/blog-no-llm-pena-hero.jpg" alt="Hand-drawn ink sketch of a chessboard beside an unplugged speech-bubble cord, with dotted geometry lines connecting a bishop and rook to a small stack of chess books">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="why-i-removed-the-llm-from-pena/">Why I Removed the LLM From Pena (Zero-LLM Chess Coaching)</a></h2>
+                                <p>Why I dropped the LLM from Pena, how it works in the browser using a 15.40 MB data pack, and how repeated Why? clicks work.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 11 min read</span> <a href="why-i-removed-the-llm-from-pena/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <p>I (<a href="https://github.com/Hakorr">Haka</a>) made <a href="https://greasyfork.org/en/scripts/459137-1-chess-assistant-a-c-a-s-advanced-chess-assistance-system?version=1143684" target="_blank">A.C.A.S v1.0</a> on Jan 30, 2023. It was the first of its kind userscript on GreasyFork. There had always been extensions and external programs that did the same thing, but nothing was as easy to use as A.C.A.S. The goal was to be very easy to use with clean UI. Here's a screenshot of the v1.0,</p>
-                    <img src="../assets/images/oldacas.png" height="300" alt="A.C.A.S v1.0"></img>
-                    <p>I had already developed userscripts for two years at that point, but hadn't played chess. Had to learn a lot and there were times when people asked for features I didn't even know were a thing in chess. <i>En passant? Uhh, can you speak English?</i></p>
-                    
-                    <p>The first version of A.C.A.S took a lot of Googling even though it was made in a weekend. It felt like there wasn't much easy to understand information about communicating with chess engines, so the engine was a black box to me. Credit where it's due, I relied heavily on <a href="https://op12no2.github.io/lozza-ui/" target="_blank">Lozza.js</a>, because it had a web GUI with the engine already running. It was written in JS, so I could see how it works behind the scenes. I learned a lot from it, and imitated a lot of what it was doing at the start. I'm lucky to have open source projects from smart people to learn from!
-                    
-                    <p>Once I got Lozza running on the userscript, I used a previous project I made called <a href="https://github.com/AugmentedWeb/UserGUI" target="_blank">UserGUI</a> as the GUI library.
-                    A.C.A.S v1 had basic settings for setting the engine ELO, and for enabling external move highlighting. It didn't have the move arrows yet since highlighting the square was easier to implement. Also, only chess.com was supported. The project gained installs organically without me having to advertise anything, and quickly gained more installs that I had ever gotten on any of my userscripts.</p>
-                    
-                    <p>Everything was working fine, but it didn't take long to realize that JS based chess engines aren't that fast to calculate deep depths. Problem was that many of the powerful engines at the time were blocked by chess.com's CORS policies.
-                    I had to find a way to calculate the moves externally. I never considered fetching the moves from a server an option since it would cost a lot, not be privacy friendly or it might've had a large latency. I considered making A.C.A.S into a browser extension, but installing an extension manually is much more difficult than just installing a userscript, so I decided not to go that route. And I just like userscripts more.</p>
-                    
-                    <p>I figured the only way to bypass the CORS policies was to run the engine on a completely different tab, on a different domain.
-                    As far as I knew, that kind of cross-tab communication had never been implemented on userscripts before, so I took it as a challenge and wrote my own library for it called <a href="https://github.com/AugmentedWeb/CommLink" target="_blank">CommLink</a>, which uses the userscript storage as a middle-man between the two tabs.
-                    Once I had made sure it was stable enough, I made a ton of changes to the userscript, and created an entirely new GUI. See a picture of the first v2 GUI below,</p>
-                
-                    <img src="../assets/images/oldgui.png" alt="A.C.A.S v2.0 GUI"></img>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="why-acas-hides-its-own-hints/">
+                                <img loading="lazy" src="../assets/images/blog/blog-hide-hints-hero.jpg" alt="Hand-drawn ink illustration of an anxious young chess player hovering a hand over a knight as a subtle dashed hint arrow fades behind a crossed-out eye">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="why-acas-hides-its-own-hints/">Why A.C.A.S Hides Its Own Hints (Chess Anxiety &amp; Learning)</a></h2>
+                                <p>Why A.C.A.S ships over a dozen controls to hide, delay, or trim engine hints, how board anxiety freezes learners, and why Maia 3 at 1500 Elo sits inside normal human rating variance.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="why-acas-hides-its-own-hints/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <p>A.C.A.S v2 focused on making A.C.A.S functional for any site or any chess variant so that it's future proof. With the update, I also added more features, such as move arrows via another library I created at the time, called <a href="https://github.com/Hakorr/UniversalBoardDrawer" target="_blank">UniversalBoardDrawer</a>. The time between the first release of A.C.A.S, and A.C.A.S v2 was 5 months. Most of the work was done during a summer break, at least 8 hours a day, for a couple weeks during the first weeks of summer.</p>
-                    
-                    <p>A lot has changed since then. As of writing this blog, A.C.A.S v2 came out 975 days ago, that's a lot. I've had times when I've worked hard on the project, and times when I didn't touch it for at least 6 months. Nowadays it's so much more stable with the addition of the floating panel. It has more features, but also some features are broken for a long time due to me not being the best programmer, combined with having to prioritize other things. I'm fine with not having perfect code as this is my first project of this scale, and I don't aspire to be a perfect programmer.</p>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="how-to-make-an-engine-play-like-you/">
+                                <img loading="lazy" src="../assets/images/blog/blog-play-like-you-hero.jpg" alt="Hand-drawn ink illustration of a thoughtful chess player sitting at a desk studying a chessboard">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="how-to-make-an-engine-play-like-you/">How to Make a Chess Engine Play Like You (All 5 Methods Tested)</a></h2>
+                                <p>Why copying a human chess player is harder than it looks, how five different cloning methods compare, and how to build a bot that plays like you.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 8 min read</span> <a href="how-to-make-an-engine-play-like-you/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <img src="../assets/images/installchart.png" alt="A.C.A.S installs plotted to time"></img>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="how-engine-elo-limiting-works/">
+                                <img loading="lazy" src="../assets/images/blog/blog-elo-limiting-hero.jpg" alt="Hand-drawn pencil sketch showing a knight fork attacking a king and rook on a mini board alongside a white queen diving into a trash can">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="how-engine-elo-limiting-works/">Why "1200 Elo" Stockfish Plays Nothing Like a 1200 Human</a></h2>
+                                <p>Why a 1200 Stockfish bot plays like a master and then randomly hangs a knight, how depth and node limits compare, and why Maia 3 works best without looking ahead.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="how-engine-elo-limiting-works/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <p>50 000 installs in 3 years means 45 people installed A.C.A.S every day during its existence. While some might've installed it multiple times, that's still a lot of people. I created a Discord server a while back and it got to 1000 members quite quickly. I decided to delete it though.  All in all I really like the project, and I'm proud of it. Hopefully people will use it for good.</p>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="building-pena-local-chess-coach/">
+                                <img loading="lazy" src="../assets/images/blog/blog-pena-devlog-hero.jpg" alt="Hand-drawn ink sketch of a chessboard bishop pinning a white knight to its king beneath a subtle voice waveform speech bubble">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="building-pena-local-chess-coach/">Pena Devlog: Pinned Defenders, &lt;think&gt; Injection, and a Finnish English Voice</a></h2>
+                                <p>Stories from Pena's local-chatbot era: fixing a sneaky pin trap, putting facts into the model's own scratchpad, testing messy slang, and picking a Finnish English voice.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 8 min read</span> <a href="building-pena-local-chess-coach/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <p>In all honesty I'm not a huuuge chess nerd, I just really enjoy making the GUI for A.C.A.S so I keep developing it. I really don't have any credentials to teach people how to play chess, so that's why those features are also lacking!</p>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="multipv-movetime-depth-benchmark/">
+                                <img loading="lazy" src="../assets/images/blog/blog-multipv-hero.jpg" alt="Hand-drawn pencil sketch of a dizzy white chess rook throwing its hands up under five swirling move arrows beside a tipping hourglass">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="multipv-movetime-depth-benchmark/">The Hidden Cost of Showing 5 Arrows: MultiPV Benchmarked</a></h2>
+                                <p>Why asking Stockfish for 5 move arrows instead of 1 quietly weakens its #1 suggestion on a short timer, and why Maia 3 gets extra arrows for free.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 7 min read</span> <a href="multipv-movetime-depth-benchmark/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <h2 id="how-it-works">How does A.C.A.S work?</h2>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="dynamic-chess-settings-and-profiles/">
+                                <img loading="lazy" src="../assets/images/blog/blog-dynamic-curves-hero.jpg" alt="Hand-drawn ink illustration of a smooth rising curve connecting miniature chess pieces across game phases above a flat broken baseline">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="dynamic-chess-settings-and-profiles/">Why Static Engine Configs Break After Move 20 (Dynamic Curves &amp; Profiles)</a></h2>
+                                <p>Why a middlegame and an endgame are basically two different games, and how setting curves and dual profiles let A.C.A.S shift gears as the board empties.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 7 min read</span> <a href="dynamic-chess-settings-and-profiles/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <p>
-                    Many userscripts use the site's own functions, so the site can add detection there.
-                    They also append their GUI directly to the page, which the site can spot with a single DOM query.
-                    Not good...
-                    </p>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="when-stockfish-disagrees-with-chess-books/">
+                                <img loading="lazy" src="../assets/images/blog/blog-books-vs-stockfish-hero.jpg" alt="Hand-drawn ink sketch of an open chess textbook with a bookmark ribbon and a curved engine move arrow floating above the page">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="when-stockfish-disagrees-with-chess-books/">When Stockfish Disagrees With Your Chess Book (120 Lessons Audited)</a></h2>
+                                <p>Running Stockfish depth 14 across 120 lessons from 8 chess books: 95.8% held up, while 4.2% traded 36 to 80 cp for clearer, repeatable human plans.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="when-stockfish-disagrees-with-chess-books/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <p>
-                    Instead of trying to integrate with the chess site, A.C.A.S simply observes what is happening on the board via <b>MutationObserver</b>. To get the board FEN, all it uses is <b>querySelector</b>. Its usage should be invisible to the chess page's code, so in theory it cannot detect A.C.A.S. The site cannot just "monkeypatch" the function since the userscript lives in another context within the browser, and should run before any of the site's own JS.
-                    </p>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="why-chess-ratings-dont-match/">
+                                <img loading="lazy" src="../assets/images/blog/blog-ratings-hero.jpg" alt="Hand-drawn ink illustration of three chess kings standing on different height pedestals wearing a cap, beanie, and top hat">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="why-chess-ratings-dont-match/">Why Chess.com, Lichess, and FIDE Ratings Don't Match</a></h2>
+                                <p>Simulating 1,600 identical players across two Glicko-2 pools to show why starting anchors create a 440 to 585 point gap and why new accounts swing 128 points per win.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 7 min read</span> <a href="why-chess-ratings-dont-match/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <p class="tip">
-                    The <a target="_about" href="../app?shl=displayMovesOnExternalSite">Moves On
-                    External Site</a> setting is one of the only features that actually inserts something
-                    into the page. While it doesn't yell <b>"A.C.A.S CREATED ME!"</b> (<i>since it's minimal and fairly neutral</i>), it does
-                    modify the document, which means a site could detect it if it actively
-                    looked for such changes. Enabling <a target="_about" href="../app?shl=isUserscriptGhost">Ghost Mode</a> attempts to disable all detectable external features.
-                    </p>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="where-club-players-blunder-in-chess/">
+                                <img loading="lazy" src="../assets/images/blog/blog-blunders-hero.jpg" alt="Hand-drawn pencil sketch of a smug white chess queen strutting onto a square watched by a sneaky black pawn and black knight">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="where-club-players-blunder-in-chess/">Where Club Players Actually Blunder in Chess</a></h2>
+                                <p>Why club games rarely turn on move-12 opening theory, how automatic recaptures and backward-move blind spots leak Elo, and how to audit your own PGN habits.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 7 min read</span> <a href="where-club-players-blunder-in-chess/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <h3 id="reading-the-board">Reading the board</h3>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="why-chess-piece-values-lie/">
+                                <img loading="lazy" src="../assets/images/blog/blog-piece-values-hero.jpg" alt="Hand-drawn ink sketch of a balance scale where a single glowing passed pawn outweighs a chess rook and two pawns">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="why-chess-piece-values-lie/">Why the 1-3-3-5-9 Piece Value Rule Lies</a></h2>
+                                <p>Deleting pieces one by one with Stockfish 18: two rooks on the same board worth +10.74 vs +0.72 pawns, a 6th-rank pawn worth +6.75, negative-value blockers, and SEE traps.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 7 min read</span> <a href="why-chess-piece-values-lie/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <p>
-                    Everything begins by locating the chessboard element on the page. Each chess site builds its board differently and because of this, A.C.A.S includes
-                    small adapters for each supported site. An adapter simply describes how the board and pieces
-                    are structured so the userscript knows where to read from. Here's an example,
-                    </p>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="classical-stockfish-vs-nnue-benchmark/">
+                                <img loading="lazy" src="../assets/images/blog/blog-nnue-hero.jpg" alt="Hand-drawn ink illustration of a clockwork mechanical fish dissolving into neural network constellation dots toward a retro CRT monitor">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="classical-stockfish-vs-nnue-benchmark/">Classical Stockfish vs. Modern NNUE: 10 Years Tested</a></h2>
+                                <p>Head-to-head browser benchmarks across Stockfish 8, 11 (HCE), 17 Lite, 18 Lite (7 MB), and 18 Full (108 MB): nodes/sec, depth at 250 ms, and when the big net is worth it.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 7 min read</span> <a href="classical-stockfish-vs-nnue-benchmark/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-                    <pre><code class="language-js">
-addSupportedChessSite('lichess.org', {
-    'boardElem': obj => {
-        return document.querySelector('cg-board');
-    },
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="how-deep-to-study-chess-openings/">
+                                <img loading="lazy" src="../assets/images/blog/blog-repertoire-hero.jpg" alt="Hand-drawn ink sketch of a tired chess player resting her chin on a stack of opening books beside a mug and a board with one pawn">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="how-deep-to-study-chess-openings/">How Deep Should You Study Chess Openings?</a></h2>
+                                <p>Measuring how 3,810 ECO opening lines branch to 708 variations by move 5, why 3 out of 4 club games leave mainline theory by move 6, and building a repertoire from your PGNs.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="how-deep-to-study-chess-openings/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-    'pieceElem': obj => {
-        return obj.boardQuerySelector('piece:not(.ghost)');
-    },
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="can-chess-engines-have-playing-styles/">
+                                <img loading="lazy" src="../assets/images/blog/blog-personalities-hero.jpg" alt="Hand-drawn chalk sketch of a white chess knight beneath three playing style hats: a plumed helmet, graduation cap with glasses, and castle crown">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="can-chess-engines-have-playing-styles/">Can Chess Engines Have Real Playing Styles?</a></h2>
+                                <p>Testing three personality architectures side by side: Rodent V hybrid weights, Fusion's Maia + Stockfish style reranker, and PBookSmith PBIN habits learned from your games.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="can-chess-engines-have-playing-styles/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-    'chessVariant': obj => {
-        const variantLinkElem = document.querySelector('.variant-link');
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="leela-chess-zero-vs-stockfish-nnue/">
+                                <img loading="lazy" src="../assets/images/blog/blog-lc0-vs-stockfish-hero.jpg" alt="Hand-drawn ink sketch of a cool cat wearing round sunglasses beside a delicate bonsai tree and a small wind-up mechanical fish">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="leela-chess-zero-vs-stockfish-nnue/">Leela Chess Zero vs. Stockfish NNUE: MCTS vs. Alpha-Beta</a></h2>
+                                <p>Both engines use neural networks now. Here is why depth-1 Stockfish walked straight into mate in 1 at 17 nodes while 1-node policy networks like Maia play coherent chess.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="leela-chess-zero-vs-stockfish-nnue/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-        if(variantLinkElem) {
-            const variant = variantLinkElem
-                ?.innerText
-                ?.toLowerCase()
-                ?.replaceAll(' ', '-');
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="reading-chessboards-from-screen-pixels/">
+                                <img loading="lazy" src="../assets/images/blog/blog-screen-vision-hero.jpg" alt="Hand-drawn ink illustration of a young woman inspecting a pixelated chess knight on a computer monitor through a magnifying glass">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="reading-chessboards-from-screen-pixels/">Reading a Chessboard From Screen Pixels in 2 ms</a></h2>
+                                <p>Inside A.C.A.S Screenshare: X-corner lattice locking, a 932-byte WebAssembly SIMD CNN running 9.5x faster than JS (0.30 ms per move), live glyph memory, and 3-ply gap recovery.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 7 min read</span> <a href="reading-chessboards-from-screen-pixels/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-            const replacementTable = {
-                'correspondence': 'chess',
-                'koth': 'kingofthehill',
-                'three-check': '3check'
-            };
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="why-ai-chatbots-fail-at-chess/">
+                                <img loading="lazy" src="../assets/images/blog/blog-pena-hero.jpg" alt="Hand-drawn ink sketch of a goofy dog in a tilted hat proudly gesturing at a chess knight placed off the board while the white king stares in disbelief">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="why-ai-chatbots-fail-at-chess/">Why AI Chatbots Are Terrible at Chess (And How Pena Fixes It)</a></h2>
+                                <p>Pasting a FEN into an LLM fails 68% of the time, and adding Stockfish lines to the prompt barely helps. Here's what broke while building Pena, with side-by-side outputs against Raw Qwen3 and ChessCoach.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 8 min read</span> <a href="why-ai-chatbots-fail-at-chess/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-            return replacementTable[variant] || variant;
-        }
-    },
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="can-a-chess-engine-play-like-you/">
+                                <img loading="lazy" src="../assets/images/blog/blog-doppelmaia-hero.jpg" alt="Hand-drawn ink illustration of a chess player moving a piece in front of a tabletop mirror reflecting her neural constellation twin">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="can-a-chess-engine-play-like-you/">Can a Chess Engine Play Like You? What I Learned Training Maia 3</a></h2>
+                                <p>What happened when I trained all 22.4 million parameters of Maia 3 on 6 human players in the browser: 84% match in familiar openings, 61% in middlegames, accidental bot accounts in my first run, and how rarely humans agree with themselves.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 7 min read</span> <a href="can-a-chess-engine-play-like-you/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-    'boardOrientation': obj => {
-        const filesElem = document.querySelector('coords.files');
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="how-chess-eval-and-blunders-work/">
+                                <img loading="lazy" src="../assets/images/blog/blog-eval-hero.jpg" alt="Hand-drawn ink sketch of a tall chess eval bar with a white king balancing on top while a small pawn flips a lever at the base">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="how-chess-eval-and-blunders-work/">How Chess Eval Bars and Blunder Ratings Work</a></h2>
+                                <p>Why losing 1.5 pawns at 0.00 wrecks your game while losing the same 1.5 pawns at +8.00 barely moves the bar, with the grading code from A.C.A.S and two winning positions that feel nothing alike.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="how-chess-eval-and-blunders-work/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-        return filesElem?.classList?.contains('black') ? 'b' : 'w';
-    },
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="stockfish-vs-maia-for-learning-chess/">
+                                <img loading="lazy" src="../assets/images/blog/blog-sf-maia-hero.jpg" alt="Hand-drawn ink illustration of a calm white chess knight beside a steaming teacup as a clockwork rook tips another rook off the board edge">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="stockfish-vs-maia-for-learning-chess/">Stockfish vs Maia: Why Low-Elo Engines Feel Weird (And What to Use Instead)</a></h2>
+                                <p>Stockfish at 1000 Elo plays like a grandmaster for 8 moves and then randomly hangs a rook. Why that happens, how Maia 3 and Fusion differ, and practice setups that help you improve.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="stockfish-vs-maia-for-learning-chess/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-    'pieceElemFen': obj => {
-        const pieceElem = obj.pieceElem;
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="how-polyglot-opening-books-work/">
+                                <img loading="lazy" src="../assets/images/blog/blog-polyglot-hero.jpg" alt="Hand-drawn ink sketch of an open vintage hardcover book sprouting a branching tree with miniature chess pieces drifting from its limbs">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="how-polyglot-opening-books-work/">How Polyglot Opening Books Work (And Why Engines Still Use Them)</a></h2>
+                                <p>Inside the 16-byte binary format behind BookSmith and A.C.A.S: 64-bit Zobrist hashing, 16-bit move bit-packing, the en passant hashing trap, and weighted opening variety.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="how-polyglot-opening-books-work/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-        const pieceColor = pieceElem?.classList?.contains('white') ? 'w' : 'b';
-        const elemPieceName = [...pieceElem?.classList]
-            ?.find(className => Object.keys(pieceNameToFen).includes(className));
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="how-chess-elo-estimation-works/">
+                                <img loading="lazy" src="../assets/images/blog/blog-eloeye-hero.jpg" alt="Hand-drawn ink sketch of a giant floating eyeball in a deerstalker hat squinting through binoculars at a nervous chess pawn tightrope-walking a bell curve">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="how-chess-elo-estimation-works/">How Chess Elo Estimation Works From Real Games (Inside EloEye)</a></h2>
+                                <p>Why a single-game Elo banner has a &plusmn;680 error margin, how EloEye picks the highest-information Maia 3 opponent after every game, and why move style isn't playing strength.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="how-chess-elo-estimation-works/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-        if(pieceColor && elemPieceName) {
-            const pieceName = pieceNameToFen[elemPieceName];
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="running-chess-ai-in-a-browser-tab/">
+                                <img loading="lazy" src="../assets/images/blog/blog-browser-ai-hero.jpg" alt="Hand-drawn ink sketch of a slightly bulging steaming browser tab holding a small fish, white chess knight, and speech bubble side by side">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="running-chess-ai-in-a-browser-tab/">Running Stockfish, Maia 3, and Qwen3 Inside a Browser Tab</a></h2>
+                                <p>Exact binary sizes shipped in A.C.A.S (0.62 MB to 107.8 MB), why single-threaded WASM beats SharedArrayBuffer on static hosts, and when to switch to the native Calculation Server.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="running-chess-ai-in-a-browser-tab/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-            return pieceColor == 'w' ? pieceName.toUpperCase() : pieceName.toLowerCase();
-        }
-    },
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="how-acas-works/">
+                                <img loading="lazy" src="../assets/images/blog/blog-how-it-works-hero.jpg" alt="Rough anime-perspective ink sketch of the muscular A.C.A.S chess-pawn mascot with a 4-pointed star gleam lunging forward with speed lines and a sweeping green move arrow">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="how-acas-works/">How Does A.C.A.S Work?</a></h2>
+                                <p>Reading chessboards with MutationObserver, passing FENs across browser tabs in 2 ms through CommLink to bypass CORS, and drawing arrows with UniversalBoardDrawer.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 6 min read</span> <a href="how-acas-works/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
 
-    'pieceElemCoords': obj => {
-        const pieceElem = obj.pieceElem;
-
-        const key = pieceElem?.cgKey;
-
-        if(key) {
-            return chessCoordinatesToIndex(key);
-        }
-    },
-
-    'boardDimensions': obj => {
-        return [8, 8];
-    },
-
-    'getMutationTurn': obj => {
-        const mutationArr = obj.mutationArr;
-
-        let blacks = 0;
-        let whites = 0;
-
-        mutationArr.forEach(mutation => {
-            const classList = mutation.target?.classList;
-
-            if(classList?.contains('black')) blacks += 1;
-            if(classList?.contains('white')) whites += 1;
-        });
-
-        const turn = blacks > whites ? 'w' : 'b';
-
-        return turn || null;
-    },
-
-    'isMutationNewMove': obj => {
-        const mutationArr = obj.mutationArr;
-
-        const isNewMove = mutationArr.length >= 3;
-
-        if(isNewMove) return [isNewMove, getMutationTurn(mutationArr)];
-        return [isNewMove, null];
-    }
-});
-                    </code></pre>
-
-                    <p>
-                    Once the board element is found, A.C.A.S scans it for piece elements. Different platforms encode
-                    piece information in different ways. On some sites the piece type appears in the class name,
-                    on others it is stored in attributes or dataset values. A.C.A.S reads that information and
-                    converts it into standard chess notation, using uppercase letters for white pieces and
-                    lowercase letters for black pieces.
-                    </p>
-
-                    <p>
-                    Board coordinates are resolved for each piece. Some platforms expose
-                    the square directly as attributes like <b>e4</b> or <b>a7</b>. Others position pieces
-                    using CSS transforms or pixel offsets. In those cases A.C.A.S reads values such as
-                    <b>transform: translate(3, 4)</b> and converts the horizontal and vertical offsets into
-                    board coordinates.
-                    </p>
-
-                    <p>
-                    Once every piece has a type and a square, the full board state can be reconstructed.
-                    From this state A.C.A.S generates a FEN string describing the position.
-                    </p>
-
-                    <p>
-                    The board is monitored continuously while the game is running. A.C.A.S observes the board using <b>MutationObserver</b>, which reports DOM changes whenever
-                    the site updates the board after a move. A small interval scan runs in parallel as a fallback.
-                    </p>
-
-                    <p>
-                    When a mutation or scan indicates that the board changed, A.C.A.S rebuilds the position and
-                    generates a new FEN. If the FEN differs from the previous one, the position is treated as a
-                    new move and passed to the analysis pipeline.
-                    </p>
-
-
-
-                    <h3 id="cross-window-communication">Cross-window communication</h3>
-
-                    <h4 id="first-tab-acas-gui">First tab (A.C.A.S GUI)</h4>
-
-                    <p>
-                    <img src="../assets/images/example.png" alt="A.C.A.S Tab">
-                    </p>
-
-                    <p>
-                    The chess engine runs in a completely separate browser tab! This is important to know since your browser freezes tabs it thinks are "inactive". The floating panel makes sure your browser doesn't think the tab is inactive.
-                    </p>
-
-                    <p>
-                    This engine tab acts as a control center. It receives positions, analyzes
-                    them, and sends moves back when the calculation finishes. To exchange information between the chess page and the engine tab, A.C.A.S
-                    uses <a href="https://github.com/AugmentedWeb/CommLink" target="_blank" rel="noopener">CommLink</a>, which is made by the same developer as A.C.A.S.
-                    </p>
-
-                    <p>
-                    CommLink uses the userscript manager's shared storage as a communication
-                    bridge. The chess tab writes messages into that storage, and the engine tab
-                    reads them from the other side. So when A.C.A.S detects a new position, the FEN quietly travels across that
-                    bridge to the engine tab.
-                    </p>
-
-                    <p>
-                    The engine calculates the best move for that position and sends the result
-                    back through the same channel.
-                    </p>
-
-                    <h4 id="second-tab-chess-site">Second tab (Chess site)</h4>
-
-                    <p>
-                    <img src="../assets/images/example2.png" alt="External Tab">
-                    </p>
-
-                    <p>
-                    When the move arrives back on the chess page, the userscript can display it
-                    directly on the board.
-                    A.C.A.S draws the suggested move using
-                    <a href="https://github.com/Hakorr/UniversalBoardDrawer" target="_blank"
-                    rel="noopener">UniversalBoardDrawer</a>, which overlays arrows or highlights
-                    on top of the board without interfering with the game itself.
-                    </p>
-
-                    <p>
-                    At that point the loop continues. The userscript keeps watching the board,
-                    waiting for the next move to appear. The whole process can take as little as <b>2 ms</b> (0.002 seconds). The basic flow looks like this,
-                    </p>
-                    <ol>
-                        <li>Board change</li>
-                        <li>A.C.A.S reads pieces</li>
-                        <li>Generates FEN</li>
-                        <li>Sends FEN</li>
-                        <li>A.C.A.S GUI</li>
-                        <li>Calculates best move</li>
-                        <li>Sends move</li>
-                        <li>A.C.A.S userscript</li>
-                        <li>Displays move on board</li>
-                        <li>Wait for board change (Restart loop)</li>
-                    </ol>
-
-                    <hr>
-                    <p><em>The <a href="../troubleshoot/#faq">common questions on the Help page</a> might have more answers if this wasn't enough for you.</em></p>
+                        <article class="blog-row">
+                            <a class="blog-row-thumb" href="history-of-acas/">
+                                <img loading="lazy" src="../assets/images/blog/blog-history-hero.jpg" alt="Hand-drawn ink doodle of a paper airplane evolving into a browser tab and a crowned desktop monitor with a smiling pawn">
+                            </a>
+                            <div class="blog-row-body">
+                                <h2><a href="history-of-acas/">History of A.C.A.S</a></h2>
+                                <p>How A.C.A.S started as a weekend userscript in 2023 when I barely knew what en passant was, ran head-first into CORS policies, and grew past 50,000 installs.</p>
+                                <div class="blog-row-foot"><span>By <a class="author-link" href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a>, 4 min read</span> <a href="history-of-acas/"><span>Read post</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></a></div>
+                            </div>
+                        </article>
+                    </div>
                 </section>
             </article>
             <!-- PAGE CONTENT ENDS -->
@@ -363,6 +378,7 @@ addSupportedChessSite('lichess.org', {
                     <div>
                         <h2>Explore</h2>
                         <a href="../">Home</a>
+                        <a href="../coach/">AI Chess Coach</a>
                         <a href="../install/">Installation</a>
                         <a href="../usage/">Usage Guide</a>
                         <a href="../troubleshoot/">Help</a>
@@ -392,6 +408,5 @@ addSupportedChessSite('lichess.org', {
         </footer>
     </main>
     <script async="" src="../assets/js/site-additional-content.js"></script>
-    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
 </body>
 </html>

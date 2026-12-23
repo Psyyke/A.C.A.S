@@ -452,4 +452,193 @@ export function binPropPerspective(fen, side) {
     return parts.join(' ');
 }
 
+const PIECE_VAL = [0, 1, 3, 3, 5, 9, 100];
+
+/**
+ * Finds all absolute (to king) and relative (to a higher-value piece) pins against `color` ('w' or 'b').
+ * Catches crucial tactical motifs like Re8 pinning White's e3 pawn to White's queen on e2.
+ */
+export function relativePins(fen, color) {
+    const state = stateFor(fen);
+    const defenderSign = color === 'w' ? 1 : -1;
+    const attackerSign = -defenderSign;
+    const cells = state.cells;
+    const pins = [];
+    for(let pinner = 0; pinner < 64; pinner++) {
+        const pCode = cells[pinner];
+        if(!pCode || Math.sign(pCode) !== attackerSign) continue;
+        const pType = Math.abs(pCode);
+        if(pType !== 3 && pType !== 4 && pType !== 5) continue;
+        const pVal = PIECE_VAL[pType];
+        const geo = geometry[pinner];
+        for(let d = 0; d < 8; d++) {
+            const diag = directions[d][0] && directions[d][1];
+            if(pType === 3 && !diag || pType === 4 && diag) continue;
+            let first = -1, second = -1;
+            const ray = [pinner];
+            for(const sqIdx of geo.rays[d]) {
+                const c = cells[sqIdx];
+                if(first < 0) ray.push(sqIdx);
+                else if(second < 0) ray.push(sqIdx);
+                if(!c) continue;
+                if(first < 0) {
+                    if(Math.sign(c) !== defenderSign) break;
+                    first = sqIdx;
+                } else {
+                    if(Math.sign(c) === defenderSign) second = sqIdx;
+                    break;
+                }
+            }
+            if(first < 0 || second < 0) continue;
+            const firstType = Math.abs(cells[first]);
+            const behindType = Math.abs(cells[second]);
+            const behindVal = PIECE_VAL[behindType];
+            const isAbsolute = behindType === 6;
+            // Relative pin: behind piece is worth strictly more than both the pinner AND the pinned piece,
+            // OR behind piece is worth >= pinner and undefended!
+            const behindDefended = squareAttackers(state, color === 'w', second).some(s => s !== first);
+            const valuableBehind = isAbsolute
+                || (behindVal > pVal && behindVal > PIECE_VAL[firstType])
+                || (!behindDefended && behindVal >= pVal && behindVal > PIECE_VAL[firstType]);
+            if(!valuableBehind) continue;
+            pins.push({
+                pinned: toSquare(first),
+                pinner: toSquare(pinner),
+                behind: toSquare(second),
+                pinnedType: types[firstType],
+                pinnerType: types[pType],
+                behindType: types[behindType],
+                isAbsolute,
+                raySquares: ray.map(toSquare)
+            });
+        }
+    }
+    return pins;
+}
+
+/**
+ * Splits `defenderColor`'s geometric defenders of `targetSq` into real defenders vs fake/pinned-out defenders
+ * (defenders pinned to a king or more valuable piece along a line that does not include `targetSq`).
+ */
+export function effectiveDefenders(fen, targetSq, defenderColor) {
+    const state = stateFor(fen);
+    const targetIdx = fromSquare(targetSq);
+    const raw = squareAttackers(state, defenderColor === 'w', targetIdx).map(toSquare);
+    const pins = relativePins(fen, defenderColor);
+    const pinBySq = new Map(pins.map(p => [p.pinned, p]));
+    const real = [], pinnedOut = [];
+    for(const defSq of raw) {
+        const pin = pinBySq.get(defSq);
+        if(pin && !pin.raySquares.includes(targetSq)) {
+            pinnedOut.push({ defender: defSq, defenderType: types[Math.abs(state.cells[fromSquare(defSq)])], ...pin });
+        } else {
+            real.push(defSq);
+        }
+    }
+    return { real, pinnedOut };
+}
+
+// Helper for pin-aware SEE: checks if moving `sqIdx` off its square exposes a friendly king or higher-value piece along a slider ray.
+function isPinnedOffTarget(cells, sqIdx, targetIdx, sideSign) {
+    const pieceType = Math.abs(cells[sqIdx]);
+    const pieceVal = PIECE_VAL[pieceType];
+    if(pieceType === 6) return false;
+    const f = sqIdx % 8, r = sqIdx >> 3;
+    const tf = targetIdx % 8, tr = targetIdx >> 3;
+    for(let d = 0; d < 4; d++) {
+        const [dx, dy] = directions[d]; // pairs: (-1,-1),(-1,0),(-1,1),(0,-1) with opposite (-dx,-dy)
+        // Skip if target lies on this exact line through sqIdx (moving along the pin line stays pinned/takes the pinner).
+        const tdx = tf - f, tdy = tr - r;
+        if(tdx * dy === tdy * dx) continue;
+        const diag = dx !== 0 && dy !== 0;
+        let sideA = null, sideB = null;
+        for(let x = f + dx, y = r + dy; x >= 0 && x < 8 && y >= 0 && y < 8; x += dx, y += dy) {
+            const c = cells[y * 8 + x];
+            if(c) { sideA = c; break; }
+        }
+        for(let x = f - dx, y = r - dy; x >= 0 && x < 8 && y >= 0 && y < 8; x -= dx, y -= dy) {
+            const c = cells[y * 8 + x];
+            if(c) { sideB = c; break; }
+        }
+        if(!sideA || !sideB || Math.sign(sideA) === Math.sign(sideB)) continue;
+        const enemy = Math.sign(sideA) === -sideSign ? Math.abs(sideA) : Math.abs(sideB);
+        const friendly = Math.sign(sideA) === sideSign ? Math.abs(sideA) : Math.abs(sideB);
+        const enemySlides = enemy === 5 || (diag ? enemy === 3 : enemy === 4);
+        if(!enemySlides) continue;
+        if(friendly === 6) return true;
+        // Relative pin: moving piece exposes a queen/rook worth strictly more than the enemy slider (e.g. e3 pawn exposing Qe2 to Re8).
+        if(PIECE_VAL[friendly] > PIECE_VAL[enemy] && PIECE_VAL[friendly] > pieceVal) return true;
+    }
+    return false;
+}
+
+function cheapestPinAwareAttacker(cells, targetIdx, sideSign) {
+    const geo = geometry[targetIdx];
+    const candidates = [];
+    for(const s of geo.pawns[Number(sideSign < 0)]) if(cells[s] === sideSign) candidates.push(s);
+    for(const s of geo.knights) if(cells[s] === sideSign * 2) candidates.push(s);
+    for(let d = 0; d < 8; d++) for(const s of geo.rays[d]) {
+        const c = cells[s];
+        if(!c) continue;
+        if(c === sideSign * 5 || c === sideSign * (directions[d][0] && directions[d][1] ? 3 : 4)) candidates.push(s);
+        break;
+    }
+    for(const s of geo.kings) if(cells[s] === sideSign * 6) candidates.push(s);
+    let bestSq = -1, bestVal = 999;
+    for(const s of candidates) {
+        if(isPinnedOffTarget(cells, s, targetIdx, sideSign)) continue;
+        const val = PIECE_VAL[Math.abs(cells[s])];
+        if(val < bestVal) { bestVal = val; bestSq = s; }
+    }
+    return bestSq;
+}
+
+/**
+ * Pin-aware Static Exchange Evaluation (SEE) in pawns from the mover's perspective for moving `fromSq` -> `toSq`.
+ * Properly respects BOTH absolute king pins and relative pins (e.g. e3 pinned to Qe2 by Re8), so:
+ *   - ...Nxd4! evaluates to +1 (wins a free pawn because e3 is pinned!)
+ *   - ...Qxe3?? evaluates to -8 (loses the queen to f2/Bd2!)
+ */
+export function pinAwareSee(fen, fromSq, toSq) {
+    const state = stateFor(fen);
+    const fromIdx = fromSquare(fromSq), toIdx = fromSquare(toSq);
+    const moverCode = state.cells[fromIdx];
+    if(!moverCode) return 0;
+    const cells = state.cells.slice();
+    const moverSign = Math.sign(moverCode);
+    const moverType = Math.abs(moverCode);
+    let capturedVal = PIECE_VAL[Math.abs(cells[toIdx])];
+    // Handle en passant capture value.
+    if(moverType === 1 && capturedVal === 0 && (fromIdx % 8) !== (toIdx % 8) && toIdx === state.ep) {
+        capturedVal = 1;
+        cells[toIdx + (moverSign > 0 ? -8 : 8)] = 0;
+    }
+    cells[fromIdx] = 0;
+    cells[toIdx] = moverCode;
+
+    const gains = [capturedVal];
+    let currentTargetVal = PIECE_VAL[moverType];
+    let side = -moverSign;
+    for(let ply = 0; ply < 16; ply++) {
+        const atk = cheapestPinAwareAttacker(cells, toIdx, side);
+        if(atk < 0) break;
+        const atkCode = cells[atk];
+        const atkType = Math.abs(atkCode);
+        // King cannot recapture if target is still defended by opponent!
+        if(atkType === 6) {
+            const oppBack = cheapestPinAwareAttacker(cells, toIdx, -side);
+            if(oppBack >= 0) break;
+        }
+        gains.push(currentTargetVal - gains[gains.length - 1]);
+        currentTargetVal = PIECE_VAL[atkType];
+        cells[atk] = 0;
+        cells[toIdx] = atkCode;
+        side = -side;
+    }
+    for(let i = gains.length - 1; i > 0; i--) {
+        gains[i - 1] = -Math.max(-gains[i - 1], gains[i]);
+    }
+    return gains[0];
+}
+
 export { chess, py };

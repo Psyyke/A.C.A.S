@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>How Chess Eval Bars and Blunder Ratings Work / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="What centipawns actually mean, why losing 1.5 pawns at 0.00 hurts way more than at +8.00, and the exact move-grading math in A.C.A.S.">
+    <meta property="og:title" content="How Chess Eval Bars and Blunder Ratings Work / A.C.A.S">
+    <meta property="og:description" content="What centipawns actually mean, why losing 1.5 pawns at 0.00 hurts way more than at +8.00, and the exact move-grading math in A.C.A.S.">
+    <meta property="og:url" content="https://acaschess.com/blog/how-chess-eval-and-blunders-work/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-eval-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of a tall chess eval bar with a white king balancing on top while a small pawn flips a lever at the base">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Chess Eval Bars and Blunder Ratings Work / A.C.A.S">
+    <meta name="twitter:description" content="What centipawns actually mean, why losing 1.5 pawns at 0.00 hurts way more than at +8.00, and the exact move-grading math in A.C.A.S.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-eval-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of a tall chess eval bar with a white king balancing on top while a small pawn flips a lever at the base">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" href="../../assets/libraries/highlight/styles/github-dark-dimmed.min.css">
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/how-chess-eval-and-blunders-work/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How Chess Eval Bars and Blunder Ratings Work","description":"What centipawns mean, why losing 1.5 pawns at 0.00 wrecks your game while losing 1.5 pawns at +8.00 barely matters, and the move-grading code inside A.C.A.S.","url":"https://acaschess.com/blog/how-chess-eval-and-blunders-work/","image":"https://acaschess.com/assets/images/blog/blog-eval-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"datePublished":"2026-12-05","mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/how-chess-eval-and-blunders-work/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"How Chess Eval Bars and Blunder Ratings Work","item":"https://acaschess.com/blog/how-chess-eval-and-blunders-work/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/highlight/highlight.min.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+    <style>
+    pre code { font-size: 14.5px; border-radius: 5px; }
+    pre { border-radius: 5px; }
+    </style>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.hljs) hljs.highlightAll();
+    });
+    </script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-eval-hero.jpg" alt="Hand-drawn ink sketch of a tall chess eval bar with a white king balancing on top while a small pawn flips a lever at the base">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>How Chess Eval Bars &amp; Blunders Work</span>
+                    </nav>
+                    <h1>How Chess Eval Bars and Blunder Ratings Work</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>6 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>In a game review, dropping 1.5 pawns on one move gets flagged as a Mistake, while dropping 1.5 pawns five moves later barely registers. The eval bar shows advantage in pawns (<code>+1.50</code>), but move graders first convert that score through an S-curve into a <strong>0% to 100% winning chance</strong>. Losing 1.50 pawns from <code>0.00</code> costs 13.5% win chance (a Mistake), while losing 1.50 pawns from <code>+8.00</code> only costs 3.4% because you are already winning.</p>
+
+                    <h2>Centipawns vs. winning chances</h2>
+                    <p>Engines score positions in centipawns (cp), where <code>100 cp</code> (shown as <code>+1.0</code>) is roughly a one-pawn edge for White. That number includes king safety, piece activity, and passed pawns, not just material.</p>
+                    <p>Grading moves by raw centipawns breaks fast. If the game is dead equal at <code>0.00</code> and you drop <code>150 cp</code>, you just threw away the game. If you are up a queen at <code>+8.00</code> and trade down safely to <code>+6.50</code>, you are still cruising. Nobody wants a review yelling "BLUNDER!" for simplifying a won game.</p>
+                    <p>So Lichess and A.C.A.S run every engine score through a logistic S-curve to turn centipawns into a 0% to 100% winning chance:</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="W(\mathrm{cp}) = \frac{100}{1 + e^{-k \cdot \mathrm{cp}}}, \qquad k = 0.00368208" data-fallback="W(cp) = 100 / (1 + exp(-0.00368208 * cp))" role="math" aria-label="W of cp equals 100 divided by 1 plus e to the power of negative k times cp, where k equals 0.00368208"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="W(\mathrm{cp}) \in (0, 100)"><i>W</i>(cp)</span> is the estimated winning percentage, <span class="acas-math-inline" data-latex="\mathrm{cp} \in [-4000, 4000]">cp &isin; [&minus;4000, 4000]</span> is the clamped centipawn evaluation, and <span class="acas-math-inline" data-latex="k = 0.00368208"><i>k</i> = 0.00368208</span> is the steepness constant fitted by Lichess against millions of finished games. A move's win-chance drop is then <span class="acas-math-inline" data-latex="\Delta W = W(\mathrm{cp}_{\mathrm{best}}) - W(\mathrm{cp}_{\mathrm{played}})">&Delta;<i>W</i> = <i>W</i>(cp<sub>best</sub>) &minus; <i>W</i>(cp<sub>played</sub>)</span>.</p>
+                    </div>
+
+                    <p>This is the exact function A.C.A.S uses:</p>
+
+                    <pre><code class="language-js">winningChances(score) {
+    if (score.mate !== null) return score.mate > 0 ? 100 : 0;
+
+    const cp = Math.max(-4000, Math.min(4000, score.cp));
+    return 100 / (1 + Math.exp(-0.00368208 * cp));
+}</code></pre>
+
+                    <p>Plot <span class="acas-math-inline" data-latex="W(\mathrm{cp})"><i>W</i>(cp)</span> from <span class="acas-math-inline" data-latex="-8.0">&minus;8.0</span> to <span class="acas-math-inline" data-latex="+8.0">+8.0</span> pawns and you can see how the bar behaves:</p>
+
+                    <!-- Editable SVG Chart 1: Exact Centipawn to Win Probability S-Curve -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 250" role="img" aria-label="S-curve plotting chess evaluation from -8 to +8 pawns against winning probability from 0% to 100%">
+                            <rect x="0" y="0" width="760" height="250" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17.5" font-weight="800" fill="#213a43">Eval Score vs. Winning Chance in A.C.A.S</text>
+                            <text x="380" text-anchor="middle" y="42" font-family="Rubik, sans-serif" font-size="13" fill="#5b747e">Every pawn matters hugely between -2 and +2; past +6 the curve almost goes flat.</text>
+
+                            <rect x="316.3" y="55" width="157.5" height="160" fill="#eef6f3"/>
+                            <text x="395" y="70" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13" font-weight="700" fill="#196b47">Steepest zone (-2 to +2)</text>
+
+                            <line x1="80" y1="55" x2="710" y2="55" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="80" y1="95" x2="710" y2="95" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="80" y1="135" x2="710" y2="135" stroke="#cfdbe0" stroke-width="1.2" stroke-dasharray="4 4"/>
+                            <line x1="80" y1="175" x2="710" y2="175" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="80" y1="215" x2="710" y2="215" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="395" y1="55" x2="395" y2="215" stroke="#cfdbe0" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+                            <text x="70" y="59" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#355059">100%</text>
+                            <text x="70" y="99" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#355059">75%</text>
+                            <text x="70" y="139" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#355059">50%</text>
+                            <text x="70" y="179" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#355059">25%</text>
+                            <text x="70" y="219" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#355059">0%</text>
+
+                            <polyline points="80.0,207.0 99.7,205.5 119.4,203.7 139.1,201.6 158.8,199.2 178.4,196.3 198.1,193.1 217.8,189.4 237.5,185.2 257.2,180.4 276.9,175.2 296.6,169.4 316.3,163.2 335.9,156.5 355.6,149.6 375.3,142.3 395.0,135.0 414.7,127.7 434.4,120.4 454.1,113.5 473.8,106.8 493.4,100.6 513.1,94.8 532.8,89.6 552.5,84.8 572.2,80.6 591.9,76.9 611.6,73.7 631.3,70.8 650.9,68.4 670.6,66.3 690.3,64.5 710.0,63.0" fill="none" stroke="#213a43" stroke-width="3.5" stroke-linejoin="round"/>
+
+                            <circle cx="395" cy="135" r="5" fill="#2c7a5b" stroke="#ffffff" stroke-width="2"/>
+                            <circle cx="473.8" cy="106.8" r="5" fill="#2c7a5b" stroke="#ffffff" stroke-width="2"/>
+                            <text x="485" y="124" font-family="Mona Sans, sans-serif" font-size="13" font-weight="700" fill="#213a43">+2.0 = 67.6%</text>
+                            <circle cx="631.3" cy="70.8" r="5" fill="#4d7785" stroke="#ffffff" stroke-width="2"/>
+                            <text x="640" y="84" font-family="Mona Sans, sans-serif" font-size="13" font-weight="700" fill="#4d7785">+6.0 = 90.1%</text>
+
+                            <text x="80" y="234" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">-8.0</text>
+                            <text x="158.8" y="234" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">-6.0</text>
+                            <text x="237.5" y="234" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">-4.0</text>
+                            <text x="316.3" y="234" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">-2.0</text>
+                            <text x="395" y="234" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13" font-weight="700" fill="#213a43">0.0</text>
+                            <text x="473.8" y="234" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">+2.0</text>
+                            <text x="552.5" y="234" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">+4.0</text>
+                            <text x="631.3" y="234" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">+6.0</text>
+                            <text x="710" y="234" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">+8.0</text>
+                        </svg>
+                        <figcaption>Going from 0.0 to +2.0 adds 17.6% win chance. Going from +6.0 to +8.0 only adds 4.9%.</figcaption>
+                    </figure>
+
+                    <p>Because the curve flattens out at the ends, the exact same -1.50 pawn drop hurts way more in an equal game than in a blowout:</p>
+
+                    <!-- Editable SVG Chart 2: Same -150cp drop at 4 positions -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 220" role="img" aria-label="Bar chart comparing win chance lost from a 1.50 pawn drop at 0.00, +2.50, +5.00, and +8.00">
+                            <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17.5" font-weight="800" fill="#213a43">Win Chance Lost from the Exact Same -1.50 Pawn Drop</text>
+                            <text x="380" text-anchor="middle" y="42" font-family="Rubik, sans-serif" font-size="13" fill="#5b747e">Same 150 centipawn slip, four totally different consequences.</text>
+
+                            <line x1="220" y1="56" x2="220" y2="188" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="360" y1="56" x2="360" y2="188" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="500" y1="56" x2="500" y2="188" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="640" y1="56" x2="640" y2="188" stroke="#e6eef0" stroke-width="1"/>
+
+                            <text x="210" y="80" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#213a43">0.00 to -1.50</text>
+                            <rect x="220" y="64" width="378" height="22" rx="4" fill="#c95b5b"/>
+                            <text x="606" y="80" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#a62b2b">-13.5% (Mistake)</text>
+
+                            <text x="210" y="112" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">+2.50 to +1.00</text>
+                            <rect x="220" y="96" width="347" height="22" rx="4" fill="#d9921e"/>
+                            <text x="575" y="112" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#9a640d">-12.4% (Mistake)</text>
+
+                            <text x="210" y="144" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">+5.00 to +3.50</text>
+                            <rect x="220" y="128" width="221" height="22" rx="4" fill="#4d7785"/>
+                            <text x="449" y="144" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">-7.9% (Inaccuracy)</text>
+
+                            <text x="210" y="176" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">+8.00 to +6.50</text>
+                            <rect x="220" y="160" width="95" height="22" rx="4" fill="#2c7a5b"/>
+                            <text x="323" y="176" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#196b47">-3.4% (Weak / fine)</text>
+
+                            <text x="220" y="206" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">0%</text>
+                            <text x="360" y="206" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">5%</text>
+                            <text x="500" y="206" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">10%</text>
+                            <text x="640" y="206" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#355059">15%</text>
+                        </svg>
+                        <figcaption>And from +10.00 to +8.50, that exact same -150 cp drop only loses 1.7% win chance, which still grades as a Good Move.</figcaption>
+                    </figure>
+
+                    <h2>How A.C.A.S labels each move</h2>
+                    <p>With <a href="../../usage/learning-and-pena/#⚙️-feedback">Move Ratings</a> or <a href="../../usage/learning-and-pena/#⚙️-learning-mode">Learning Mode</a> on, A.C.A.S compares your move to the engine's best move and puts the win-chance drop into one of these buckets:</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Label</th>
+                                    <th>Win Chance Lost</th>
+                                    <th>Plain-English meaning</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Best / Excellent</strong></td>
+                                    <td>Under 0.75% (and &lt;= 10 cp)</td>
+                                    <td>Top engine choice or practically tied with it.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Good</strong></td>
+                                    <td>Under 1.75% (and &lt;= 25 cp)</td>
+                                    <td>Clean move, nothing to fix here.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Neutral / Weak</strong></td>
+                                    <td>1.75% to 5%</td>
+                                    <td>Playable, gave back a little edge.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Inaccuracy</strong></td>
+                                    <td>5% to 10%</td>
+                                    <td>Noticeable slip, worth a quick look later.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mistake</strong></td>
+                                    <td>10% to 20%</td>
+                                    <td>Clear miss that changes the fight.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Blunder</strong></td>
+                                    <td>20% to 35%</td>
+                                    <td>Big swing, usually hanging material or missing a tactic.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Catastrophic</strong></td>
+                                    <td>35%+ (or walks into mate)</td>
+                                    <td>Turns a winning or level game into a lost one on the spot.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>What the eval bar misses</h2>
+                    <p>Engine scores assume both sides play like 3500-Elo computers from that point on. Two positions can both look winning on the bar and feel totally different to a human:</p>
+
+                    <div class="board-compare-grid">
+                        <div class="board-compare-row">
+                            <img loading="lazy" src="../../assets/images/blog/eval-clean-endgame.svg" alt="Clean pawn endgame where White is up two connected passed pawns in the center">
+                            <div class="board-compare-text">
+                                <h3 class="board-compare-title">Easy win: two connected passed pawns</h3>
+                                <p>White has two connected central passers and Black has no counterplay. Even if you play a couple of slow moves, you just push the pawns and win. A 900-rated player converts this most of the time.</p>
+                            </div>
+                        </div>
+                        <div class="board-compare-row">
+                            <img loading="lazy" src="../../assets/images/blog/eval-sharp-mess.svg" alt="Sharp opposite-side castling middlegame with White attacking on g5 and Black pushing b5">
+                            <div class="board-compare-text">
+                                <h3 class="board-compare-title">Scary win: opposite-side king race</h3>
+                                <p>White pushes <code>g4-g5</code> while Black opens the queenside with <code>b7-b5</code>. The engine likes White's attack, but one slip walks into mate on the c-file. Humans lose "winning" positions like this in blitz constantly.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>When you review a game, skip the minor inaccuracies and just look at the Mistakes and Blunders where your win chance tanked.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../can-a-chess-engine-play-like-you/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">Can a Chess Engine Play Like You?</span></a>
+                        <a href="../stockfish-vs-maia-for-learning-chess/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Stockfish vs Maia for Learning Chess</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

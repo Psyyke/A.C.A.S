@@ -5,6 +5,7 @@ import { getHintSettings, filterHintMoves, presentHintMove } from '../misc/learn
 import { formatMoveNotationAsync, formatPvNotationAsync, getMoveSan, replayPvAsync, resolveVariantMove } from '../misc/moveNotation.js';
 import { parseVariantMove, variantConfig } from '../misc/variantPosition.js';
 import { removeMetricShapes } from './metricShapes.js';
+import { LOCAL_PLAY_DOMAIN } from '../gui/localPlayTranslations.js';
 
 const recordedEvaluator = new MoveEvaluator(false);
 
@@ -173,7 +174,13 @@ export async function renderLearningFeedback(specificProfile) {
         const valueOnly = String(analysis?.name).toLowerCase().includes('maia');
         const candidate = analysis?.moves.find(item => item.playerUci === move
             && (!valueOnly || item.candidateScore) && (item.mate != null || item.cp != null));
-        if(!bestMove || !best || (!next && !candidate) || !move) continue;
+        if(!bestMove || !best || (!next && !candidate) || !move) {
+            if(!variables.lastFeedbackResult) {
+                setFeedbackMessage.call(this, profile, text('learningWaiting', 'Play a move to see feedback'),
+                    '', { waitingForMove: true });
+            }
+            continue;
+        }
 
         const toScore = (item, negate = false, uci = item.playerUci) => ({
             cp: item.cp == null ? null : item.cp * (negate ? -1 : 1),
@@ -228,7 +235,52 @@ export async function renderLearningFeedback(specificProfile) {
     }
 }
 
+export function syncFeedbackContainerState(instance) {
+    const elem = instance?.instanceElem;
+    if(!elem || instance.instanceClosed) return;
+    const profiles = Object.values(instance.pV || {});
+    let rows = 0;
+    let contentHeight = 0;
+
+    for(const v of profiles) {
+        if(!v) continue;
+        if(instance.learningMode) {
+            if(!v.learningMode) continue;
+            // 1 count/stat line (39px) + 2-line feedback message (44px)
+            contentHeight += 83;
+            rows++;
+        } else {
+            const hasRatings = Boolean(v.enableMoveRatings || v.enableEnemyFeedback);
+            const hasBothSides = Boolean((v.enableMoveRatings && v.enableEnemyFeedback)
+                || (hasRatings && v.feedbackEloEstimate));
+            if(hasBothSides) {
+                // 2 count/stat lines (61px) + 2-line feedback message (44px)
+                contentHeight += 105;
+                rows++;
+            } else if(hasRatings) {
+                // 1 count/stat line (39px) + 2-line feedback message (44px)
+                contentHeight += 83;
+                rows++;
+            } else if(v.feedbackEloEstimate) {
+                // 2 Elo/accuracy lines without message (56px)
+                contentHeight += 56;
+                rows++;
+            }
+        }
+    }
+
+    const active = rows > 0 || Boolean(instance.learningMode);
+    const reservedHeight = rows > 0
+        ? Math.max(68, 12 + contentHeight + Math.max(0, rows - 1) * 5)
+        : (instance.learningMode ? 95 : 0);
+
+    elem.classList.toggle('has-feedback', active);
+    if(reservedHeight > 0) elem.style.setProperty('--feedback-reserved-height', `${reservedHeight}px`);
+    else elem.style.removeProperty('--feedback-reserved-height');
+}
+
 function setFeedbackMessage(profileID, message, description = '', { waitingForMove = false } = {}) {
+    syncFeedbackContainerState(this);
     message ??= '';
     description ??= '';
     const container = this.instanceElem?.querySelector('.instance-feedback-container');
@@ -323,7 +375,7 @@ function setFeedbackMessage(profileID, message, description = '', { waitingForMo
         }
         feedback.appendChild(lineElem);
     });
-    if(message) row.appendChild(feedback);
+    if(message || learning) row.appendChild(feedback);
     row.title = description || message || '';
     row.classList.toggle('hidden', this.learningMode && !this.isLearningProfile(profileID));
     updatePipFeedback(this);
@@ -363,7 +415,12 @@ export function clearFeedback(profileID, clearExternal = true, keepMessage = fal
     if(!keepMessage) {
         variables.lastFeedbackFen = null;
         variables.lastFeedbackResult = null;
-        setFeedbackMessage.call(this, profileID, null);
+        if(this.isLearningProfile(profileID)) {
+            setFeedbackMessage.call(this, profileID, text('learningWaiting', 'Play a move to see feedback'),
+                '', { waitingForMove: true });
+        } else {
+            setFeedbackMessage.call(this, profileID, null);
+        }
     } else if(variables.lastFeedbackResult) {
         const { summary, description } = feedbackDisplay(variables.lastFeedbackResult);
         setFeedbackMessage.call(this, profileID, summary, description);
@@ -389,8 +446,6 @@ export function prepareFeedbackPosition(currentFen) {
         const variables = this.pV[profileID];
         const sameGame = Boolean(currentFen) && this.gameStateHistory.some(state => state.fen?.full === variables.lastFeedbackFen);
         clearFeedback.call(this, profileID, true, sameGame);
-        removeMetricShapes(this.BoardDrawer, this.pV[profileID].activePieceEvalDisplays);
-        this.pV[profileID].activePieceEvalDisplays = [];
     });
 }
 
@@ -400,6 +455,11 @@ const maxBackfillTries = 2;
 function refreshFeedbackRow(profileID) {
     if(this.instanceClosed || !this.pV?.[profileID]) return;
     const last = this.pV[profileID]?.lastFeedbackResult;
+    if(!last && this.isLearningProfile(profileID)) {
+        setFeedbackMessage.call(this, profileID, text('learningWaiting', 'Play a move to see feedback'),
+            '', { waitingForMove: true });
+        return;
+    }
     const { summary, description } = last ? feedbackDisplay(last) : {};
     setFeedbackMessage.call(this, profileID, summary || '', description);
 }
@@ -420,7 +480,7 @@ async function backfillFeedback(profileID) {
                 this.getConfigValue(this.configKeys.enableMoveRatings, profileID),
                 this.getConfigValue(this.configKeys.enableEnemyFeedback, profileID),
                 this.getConfigValue(this.configKeys.feedbackEngineDepth, profileID),
-                this.getPlayerColor(profileID),
+                this.domain === LOCAL_PLAY_DOMAIN ? this.getHumanPlayerColor() : this.getPlayerColor(profileID),
                 this.getConfigValue(this.configKeys.useChess960, profileID),
                 this.getConfigValue(this.configKeys.feedbackEloEstimate, profileID)
             ]);
@@ -520,7 +580,7 @@ export default async function renderFeedback(gameStateObj, specificProfileName) 
                 this.getConfigValue(this.configKeys.enableMoveRatings, profileID),
                 this.getConfigValue(this.configKeys.enableEnemyFeedback, profileID),
                 this.getConfigValue(this.configKeys.feedbackEngineDepth, profileID),
-                this.getPlayerColor(profileID),
+                this.domain === LOCAL_PLAY_DOMAIN ? this.getHumanPlayerColor() : this.getPlayerColor(profileID),
                 this.getConfigValue(this.configKeys.useChess960, profileID),
                 this.getConfigValue(this.configKeys.feedbackEloEstimate, profileID)
             ]);
@@ -533,6 +593,7 @@ export default async function renderFeedback(gameStateObj, specificProfileName) 
                 feedbackEngineDepth: feedbackEngineDepth || 15,
                 feedbackPlayerColor: playerColor
             });
+            syncFeedbackContainerState(this);
 
             // turn is the NEXT player, not the piece that just moved. Never
             // rewrite the opponent's turn: the pre-move FEN already has it right.
@@ -583,7 +644,7 @@ export default async function renderFeedback(gameStateObj, specificProfileName) 
                 this.getConfigValue(this.configKeys.enableMoveRatings, profileID),
                 this.getConfigValue(this.configKeys.enableEnemyFeedback, profileID),
                 this.getConfigValue(this.configKeys.feedbackOnExternalSite, profileID),
-                this.getPlayerColor(profileID)
+                this.domain === LOCAL_PLAY_DOMAIN ? this.getHumanPlayerColor() : this.getPlayerColor(profileID)
             ]);
             if(!isCurrentRequest()) return;
             const latestRated = movedColor === latestPlayerColor ? playerEnabled : enemyEnabled;

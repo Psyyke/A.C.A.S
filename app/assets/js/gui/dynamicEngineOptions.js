@@ -225,7 +225,7 @@ export async function fillDynamicEngineOptionContainer(uciMsg, profileName, inst
                 btn.classList.add('acas-fancy-button');
                 btn.classList.add('dynamic-setting-button');
                 btn.title = name;
-                btn.innerText = '⚡';
+                btn.innerHTML = '<img class="app-emoji-icon" src="assets/images/icons/bolt.svg" alt="" aria-hidden="true">';
                 btn.dataset.key = dbKey;
 
                 const buttonPressChannel = new BroadcastChannel(DYNAMIC_BUTTONPRESS_BROADCAST_NAME);

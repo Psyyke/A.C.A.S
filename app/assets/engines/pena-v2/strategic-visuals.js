@@ -15,7 +15,7 @@ export const strategicVisualFamilies = Object.freeze([
     { codes: ['AC', 'COMPLEX', 'POINT'], recipe: 'squares', pattern: /\b(?:permanent holes?|holes? in (?:the|your|their|white's|black's) (?:position|camp)|weak (?:color|colour|square) complex(?:es)?|(?:light|dark)[- ]square weaknesses|pressure points?|control of (?:the )?(?:light|dark) squares)\b/gi },
     { codes: ['PS', 'PASS', 'WEDGE', 'OVER'], recipe: 'pawns', pattern: /\b(?:pawn (?:health|skeleton|wedge)|(?:central|protected|connected) passers?|passed[- ]pawn (?:edge|strength)|(?:overextended|over-extended|vulnerable|healthy|healthier) pawns?|pawn[- ]structure (?:advantage|edge)|superior pawn structure)\b/gi },
     { codes: ['KZ', 'SHEL'], recipe: 'king', pattern: /\b(?:king[- ]zone (?:pressure|attack)|(?:pressure|attack|attacking) (?:around|against|on|near) (?:the|your|their|white's|black's) king|(?:missing|absent|damaged) (?:pawn )?(?:shield|shelter)|pawn (?:shield|cover)|king (?:exposure|vulnerability)|(?:stranded|unsheltered|unsafe|vulnerable) king)\b/gi },
-    { codes: ['DD'], recipe: 'duties', pattern: /\b(?:defensive duties|defensive jobs|defending duties|tied (?:down|up)(?: to defend)?|overload(?:ed|ing)?|overworked)\b/gi },
+    { codes: ['DD'], recipe: 'duties', pattern: /\b(?:defensive duties|defensive jobs|defending duties|tied (?:down|up)(?: to defend)?|overload(?:ed|ing)?|overworked|deflect(?:ed|ing|ion|s)?|decoy(?:ed|ing)?)\b/gi },
     { codes: ['MAT', 'IMB', 'HIDDEN'], recipe: 'material', pattern: /\b(?:(?:material|piece) (?:advantage|edge|deficit|imbalance|balance)|hidden material|extra (?:pawn|piece|rook|queen)|(?:up|down) (?:a|an|two|three|\w+ points? of) (?:pawn|piece|rook|queen|material))\b/gi },
     { codes: ['POS', 'CAMP'], recipe: 'control', pattern: /\b(?:positional (?:advantage|edge|dominance)|space (?:advantage|edge)|central control|control (?:of|over) (?:the )?cent(?:er|re)|(?:low|little|no) (?:enemy|opponent) pressure|safe camp|room to man(?:eu|oe)vre)\b/gi },
     { codes: ['INF'], recipe: 'infiltration', pattern: /\b(?:infiltrat(?:e[sd]?|ion|ing)|penetrat(?:e[sd]?|ion|ing)|(?:rook|rooks|pieces?) (?:in|inside) (?:the )?(?:enemy|opponent's) camp)\b/gi },
@@ -41,7 +41,15 @@ export function strategicCues(text, at, moves = [], existing = [], { hideMoves =
         if(negatedConcept(text.slice(0, index)) || existing.some(cue => cue.index <= index && cue.end >= end
             && (cue.references.regions.length || cue.references.relations.length))) continue;
         const position = at(index);
-        const subject = position.bind(index, end);
+        let subject = position.bind(index, end);
+        if(!subject && family.recipe === 'duties') {
+            const after = text.slice(end).match(/^\s+(?:(?:the|your|their|white's|black's|opponent's)\s+)?(?:(king|queen|rook|bishop|knight|pawn)\b(?:\s+(?:on|at)\s+([a-h][1-8])\b)?)/i);
+            if(after) {
+                const startAfter = end + after[0].search(/\S/);
+                const res = position.bind(startAfter, end + after[0].length);
+                if(res?.status === 'resolved') subject = res;
+            }
+        }
         const binding = ['duties', 'mobility', 'trap', 'queen', 'infiltration', 'xray', 'attacks'].includes(family.recipe)
             || family.recipe === 'pawns' && (subject?.square || subject?.file) ? subject : null;
         if(binding && binding.status !== 'resolved') continue;
@@ -73,7 +81,7 @@ export function strategicCues(text, at, moves = [], existing = [], { hideMoves =
         if(family.recipe === 'material') {
             for(const color of ['w', 'b']) {
                 const pieces = facts.find(['p', 'n', 'b', 'r', 'q'], color);
-                add(`${color === 'w' ? 'White' : 'Black'}: ${pieces.reduce((sum, piece) => sum + value[piece.type], 0)} material points`, pieces,
+                if(pieces.length < 16) add(`${color === 'w' ? 'White' : 'Black'}: ${pieces.reduce((sum, piece) => sum + value[piece.type], 0)} material points`, pieces,
                     color === 'w' ? blue : red);
             }
         } else if(family.recipe === 'control' || family.recipe === 'squares') {
@@ -129,14 +137,15 @@ export function strategicCues(text, at, moves = [], existing = [], { hideMoves =
                 const destinations = SQUARES.filter(square => facts.board.get(square)?.color !== side
                     && facts.attackers(square, side).includes(piece.square));
                 const safe = destinations.filter(square => !facts.attackers(square, other(side)).length);
-                if(family.recipe === 'trap' && (safe.length || !facts.attackers(piece.square, other(side)).length)) continue;
+                const attacked = facts.attackers(piece.square, other(side)).length > 0;
+                if(family.recipe === 'trap' && (safe.length || (!selected?.length && !attacked))) continue;
                 if(family.recipe === 'mobility' && !selected?.length && destinations.length > 4) continue;
-                add(family.recipe === 'trap' ? 'Attacked, no unattacked destinations' : 'Piece mobility', [piece], orange);
+                add(family.recipe === 'trap' ? (attacked ? 'Attacked, no unattacked destinations' : 'Trapped piece') : 'Piece mobility', [piece], orange);
                 add('Unattacked destinations (geometric)', safe, green);
                 add('Contested destinations', destinations.filter(square => !safe.includes(square)), red);
             }
         } else if(family.recipe === 'duties') {
-            for(const piece of facts.find(null, side).filter(focused).filter(piece => piece.type !== 'k')) {
+            for(const piece of facts.find(null, side).filter(focused).filter(piece => piece.type !== 'k' || selected?.includes(piece.square))) {
                 const defended = targets(piece, false).filter(target => facts.attackers(target.square, other(side)).length
                     && facts.attackers(target.square, side).length === 1);
                 if(!defended.length || /overload|overwork/i.test(match[0]) && defended.length < 2) continue;

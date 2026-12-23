@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Megjelenített bábuk szűrése",
         "[data-translation-hint-own-pieces]": "Saját bábuk",
         "[data-translation-hint-enemy-pieces]": "Ellenfél bábui",
-        "[data-translation-hint-full]": "Teljes lépés", "[data-translation-hint-piece]": "Csak a bábu", "[data-translation-hint-destination]": "Csak a célmező",
+        "[data-translation-hint-full]": "Teljes lépés",
+        "[data-translation-hint-piece]": "Csak a bábu",
+        "[data-translation-hint-destination]": "Csak a célmező",
         "[data-translation-warning-moves]": "Figyelmeztető lépések",
         "[data-translation-warning-moves-hint]": "Válaszd ki, mely rossz lépések legyenek megjelölve",
         "[data-translation-hint-filter]": "Javaslatok szűrése a lépő bábu szerint",
@@ -64,7 +66,8 @@
         "#tos-title": "Üdvözöllek, barátom!",
         ".tos-description": "Örülünk, hogy itt vagy! A felhasználói szkript telepítve van, az A.C.A.S pedig készen áll.\n\nNézz körül, és próbáld ki a funkciókat a saját tempódban. Akár sakkban szeretnél segítséget, akár csak egy kis kikapcsolódásra vágysz, vágjunk bele!",
         "#tos-continue-button": "Indítsd el az A.C.A.S-t",
-        "#tos-agreement-label": "Elfogadom a [[terms|Felhasználási feltételeket]] és az [[privacy|Adatvédelmi tájékoztatót]].", ".tos-link": "Elolvastam és elfogadom a felhasználási feltételeket.",
+        "#tos-agreement-label": "Elfogadom a [[terms|Felhasználási feltételeket]] és az [[privacy|Adatvédelmi tájékoztatót]].",
+        ".tos-link": "Elolvastam és elfogadom a felhasználási feltételeket.",
         ".tos-footer-small": "Az A.C.A.S használatával megerősíted, hogy elolvastad, megértetted és egyetértesz a TOS betartásával.",
         "#thanks-for-using-footer-text": "Köszönjük, hogy használod az A.C.A.S-t, egy kézműves projektet, amelyet egyetlen fejlesztő készített.",
         ".no-updates-disclaimer-text": "Ne kérj frissítéseket ezekre",
@@ -128,6 +131,7 @@
         "*[data-translation-external-engine-2]": "Telepítsd az A.C.A.S szervert",
         "*[data-translation-external-engine-3]": "külső motorok használatához",
         "*[data-translation-stat-ec]": "Motorszámítások",
+        "*[data-translation-stat-up]": "Egyedi állások",
         "*[data-translation-stat-ci]": "Létrehozott példányok",
         "*[data-translation-stat-am]": "Aktív percek",
         ".stable-engine-tag": "Stabil",
@@ -157,117 +161,474 @@
         "[data-translation-suggestion-mix-profile-hint]": "Válassza ki, mit válogat össze ez a profil"
     },
     "configTranslations": {
-        "showFutureMoves": ["Jövőbeli lépések","A motor által várt lépések"],
-        "futureMoveCount": ["Jövőbeli lépések száma"],
-        "futureMovesOnHover": ["Csak ráhúzáskor","Mutasd, ha a bábura húzod az egeret"],
-        "concealAssistanceActive": ["Segítség elrejtése", "Elrejti a tippeket és szünetelteti a beszédet az elemzés leállítása nélkül"],
-        "mediaKeepAlive": ["Háttérhang", "Megpróbálja aktívan tartani az alkalmazást ha a lebegő panel zárva van"],
-        "ghostScreenCapture": ["Képernyő olvasása a szerverrel", "Engedélyezze, hogy a helyi szerver megkeresse és beolvassa a táblát a böngésző képernyőmegosztása nélkül"],
-        "advancedSearchMode": ["Keresési mód","Válasszon keresési korlátot"],
-        "advancedSearchMovetime": ["Motor lépésideje (ms)","Lépésenkénti idő"],
-        "pipSharedBoard": ["Tábla megosztása", "Egy tábla közös használata más profilokkal"],
-        "pipEval": ["Értékelés megjelenítése", "Az értékelési sáv és pontszám megjelenítése a lebegő panel minden módjában"],
-        "feedbackMoveCounts": ["Lépésszámláló a lebegő panelen", "Lépésértékelések számának megjelenítése a tanuló módon kívül"],
-        "learningPvAnimation": ["Legjobb folytatás animálása", "A legjobb folytatás animálása a lebegő panelen"],
-        "learningPvAnimationStopOnEnemyMove": ["Leállítás az ellenfél lépése után", "Az animáció leállítása, amikor az ellenfél lép"],
-        "learningMode": ["Tanulási mód", "Tekintse át az utolsó lépését a profil motorjával"],
-        "feedbackInPip": ["Visszajelzés a lebegő panelen", "Rövid visszajelzés megjelenítése a lebegő panelen"],
-        "feedbackEloEstimate": ["Becsült Elo és pontosság", "Közelítő értékszám és pontosság megjelenítése"],
-        "feedbackEmojis": ["Értékelési emojik", "Értékelési emojik megjelenítése a lépések mellett"],
-        "renderSquareAsDots": ["Középre helyezett pontok használata", "A mezők színe kis pontként jelenjen meg középen a teljes mező színezése helyett"],
-        "hintDetail": ["Lépés részletessége", "Válaszd ki, mi jelenjen meg"],
-        "suggestEnemyPawn": ["Gyalog"], "suggestEnemyKnight": ["Huszár"], "suggestEnemyBishop": ["Futó"], "suggestEnemyRook": ["Bástya"], "suggestEnemyQueen": ["Vezér"], "suggestEnemyKing": ["Király"], "suggestEnemyOtherPieces": ["Más bábuk"],
-        "suggestPawn": ["Gyalog"], "suggestKnight": ["Huszár"], "suggestBishop": ["Futó"], "suggestRook": ["Bástya"], "suggestQueen": ["Vezér"], "suggestKing": ["Király"], "suggestOtherPieces": ["Más bábuk"],
-        "pipSan": ["SAN-lépésjelölés", "SAN használata a lebegő panelben és a beszédben"],
-        "ttsAnnounceEnemyMoves": ["Ellenfél lépéseinek felolvasása", "Halld az ellenfél legutóbbi lépését"],
-        "ttsAnnounceEvaluation": ["Előnyváltozások felolvasása", "Halld, amikor előnyt szerzel vagy veszítesz"],
-        "ttsTranslateAudio": ["Hang fordítása", "Lépések felolvasása a kiválasztott nyelven"],
-        "engineEnabled": ["Engedélyezve", "Engedélyezve van a motor?"],
-        "chessEngine": ["Sakkmotor", "Tudd meg itt"],
-        "chessVariant": ["Sakkvariáns", "Tudd meg itt"],
-        "useChess960": ["Véletlenszerű sakk (Chess960)", "Tedd lehetővé a motor számára, hogy a Chess960 sakkvariánst használja"],
-        "engineElo": ["Motor ELO", "Magasabb szám, erősebb motor"],
-        "moveSuggestionAmount": ["Lépésjavaslatok", "Hány nyíl fog megjelenni"],
-        "maxMovetime": ["Maximális lépési idő (ms)", "1000ms = 1 másodperc"],
-        "arrowOpacity": ["Lépésnyíl opacitás (1 - 100%)", "Változtasd meg a megjelenített lépésnyilak opacitását"],
-        "autoMove": ["Automatikus lépés", "A Chess.com-hoz. Csak botok ellen használd"],
-        "autoMoveAfterUser": ["Felhasználó után", "Indítsd el az automatikus lépést a felhasználói lépés után"],
-        "autoMoveLegit": ["Emberi játékstílus", "Az automatikus lépések próbálják utánozni az emberi játékot"],
-        "autoMoveRandom": ["Véletlenszerű mód", "Játssz más lépéseket, mint a legjobb"],
-        "displayMovesOnExternalSite": ["Lépések külső oldalon", "Mutasd a lépésnyilakat a sakkoldal tábláján (pl. chess.com tábláján)"],
-        "engineNodes": ["Keresési csomópontok", "Több csomópont több gondolkodást jelent a motor által a lépésről"],
-        "lc0Weight": ["Lc0 súlyok", "Tudd meg itt"],
-        "legitModeType": ["Játékstílus", "Válaszd ki, milyen játékost utánozzanak az automatikus lépések"],
-        "openingBookName": ["Megnyitáskönyv", "Polyglot megnyitáskönyv (.bin) vagy (.epd) betöltése"],
-        "bookMoveOpacity": ["Könyv lépésének átlátszatlansága (1 - 100%)", "Módosítsa a megnyitási könyv nyilai átlátszatlanságát"],
-        "bookMoveColorHex": ["Könyv lépésének színe", "A megnyitási könyv nyilai színe"],
-        "alwaysMyTurn": ["Mindig az én köröm", "Kényszerítse, hogy a kör mindig az Ön köre legyen"],
-        "moveDisplayDelay": ["Lépés késleltetés (ms)", "Mutasd a lépésnyilakat ezen idő után"],
-        "onlyCalculateOwnTurn": ["Csak saját lépés", "Csak a saját lépésedben kapj lépésjavaslatokat"],
-        "onlyShowTopMoves": ["Csak a legjobb lépések", "Csak a motor által talált legjobb lépést mutasd"],
-        "moveAsFilledSquares": ["Színes négyzetek használata", "Változtasd a lépésnyilakat színes négyzetekké"],
-        "opponentArrowColorHex": ["Ellenfél lépésnyíl színe", "Ellenfél lépésnyilak színe"],
-        "primaryArrowColorHex": ["Elsődleges lépésnyíl színe", "A legjobb lépés nyílának színe"],
-        "reverseSide": ["Fordított oldal", "Kiszámolja az ellenfél legjobb lépéseit"],
-        "mistakeArrowColorHex": ["Hiba színe", "Rosszabb lépés színe"],
-        "blunderArrowColorHex": ["Súlyos hiba színe", "Nagyon rossz lépés színe"],
-        "missArrowColorHex": ["Kihagyott lehetőség színe", "Mattot elszalasztó lépés színe"],
-        "onlyShowWarningMoves": ["Csak figyelmeztető lépések", "Az összes többi lépés elrejtése"],
-        "markMistakeMoves": ["Hibák", "Hibák jelölése"],
-        "markBlunderMoves": ["Súlyos hibák", "Súlyos hibák jelölése"],
-        "markMissMoves": ["Kihagyott lehetőségek", "Elszalasztott mattok jelölése"],
-        "secondaryArrowColorHex": ["Másodlagos lépésnyíl színe", "Más lépések nyilainak színe"],
-        "ttsVoiceEnabled": ["TTS hang aktiválása", "Hallgasd a legjobb lépéseket"],
-        "ttsVoiceSpeed": ["TTS hang sebessége (1 - 100)", "Magasabb szám, gyorsabb sebesség"],
-        "themeColorHex": ["Téma színe"],
-        "boardColorHex": ["Tábla színe"],
-
-        "boardColorHex2": ["Tábla színe 2"],
-        "chessFont": ["Sakk betűtípus"],
-        "backgroundTextureClass": ["Háttér textúra"],
-        "enableAdvancedElo": ["Engedélyezés", "Engedélyezd a fejlett Elo beállításokat"],
-        "advancedElo": ["Elo (1320 - 3190)", "A motor ezen a szinten próbál játszani"],
-        "advancedEloDepth": ["Keresési mélység (1 - 500)", "Milyen mélyen fog a motor lépéseket keresni"],
-        "advancedEloSkill": ["Szint (0 - 40)", "Beállítja a motor szintjét"],
-        "advancedEloThreads": ["Szálak (1 - 32)", "Beállítja, hogy hány szálat használ egy többszálú motor"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "A motor hashtáblájának memóriakorlátja"],
-        "advancedEloMaxError": ["Maximális hiba (0 - 1000)", "(Egyik motor sem tűnik támogatni ezt)"],
-        "advancedEloProbability": ["Valószínűség (0 - 1000)", "(Egyik motor sem tűnik támogatni ezt)"],
-        "renderOnExternalSite": ["Megjelenítés külső oldalon", "Megjelenítés a sakkoldal tábláján (pl. chess.com tábláján)"],
-        "renderSquarePlayer": ["Saját bábúk ellenőrzése", "Jelöli zölddel a négyzeteket, amelyeket a bábúid ellenőriznek"],
-        "renderSquareEnemy": ["Ellenfél bábúk ellenőrzése", "Jelöli pirossal a négyzeteket, amelyeket az ellenfél bábúi ellenőriznek"],
-        "renderSquareContested": ["Vitatott négyzetek", "Jelöli narancssárgával a négyzeteket, amelyeket mindkét játékos ellenőriz"],
-        "renderSquareSafe": ["Ellenőrizetlen mezők", "Ciánkékkel jelöli azokat a mezőket, amelyeket egyik fél bábui sem ellenőriznek"],
-        "renderPiecePlayerCapture": ["Saját bábú elfogási veszélye", "Jelöli 💧-vel a bábúkat, amelyek elfogás veszélyében vannak"],
-        "renderPieceEnemyCapture": ["Ellenfél bábú elfogási veszélye", "Jelöli 🩸-vel a bábúkat, amelyeket támadnod kell"],
-        "renderPieceLongRange": ["Átlós látás","Messzire ható átlók megjelenítése"],
-        "renderPieceLongRangeStraight": ["Oszlop- és sorlátás","Messzire ható oszlopok és sorok megjelenítése"],
-        "renderKnightVision": ["Huszárlátás","A huszárok által látott mezők megjelenítése"],
-        "renderVisionSide": ["Látás oldala","Kinek a bábuit jelenítse meg"],
-        "enableEveryPieceEvals": ["Minden bábu hozzájárulásának megjelenítése", "Lásd, mennyit járul hozzá minden bábu a pozícióhoz"],
-        "feedbackEngineDepth": ["Keresési mélység", "Milyen mélyen fog keresni a visszajelzési motor"],
-        "enableEnemyFeedback": ["Ellenfél értékelése", "Adj visszajelzést az ellenfélről is"],
-        "enableMoveRatings": ["Lépés értékelések", "Mutasd a motor gondolatait a lépésekről"],
-        "feedbackOnExternalSite": ["Visszajelzés külső oldalon", "Mutasd a lépések visszajelzését a sakkoldal tábláján (pl. chess.com tábláján)"],
-        "webhookEnabled": ["Engedélyezve", "Engedélyezd, hogy ez a profil webhook üzeneteket küldjön"],
-        "webhookUrl": ["Discord Webhook URL", "Tartsd titokban ezt az URL-t"],
-        "webhookMessageTemplate": ["Üzenet sablon", "Használd a {variables} elemet a sakkadatok beszúrásához"],
-        "webhookIncludeBoard": ["Tábla fényképének mellékelése", "A jelenlegi sakktábla képének csatolása"],
-        "webhookIncludeRawUci": ["Nyers motor UCI", "Nyers motor UCI sorok küldése"],
-        "pip": ["Lebegő panel", "Fontos! Segít megelőzni az A.C.A.S lefagyását!"],
-        "pipBoard": ["Tábla megjelenítése", "Ahelyett, hogy csak szöveg jelenne meg, jelenítse meg az egész táblát"],
-        "pipQuality": ["Lebegő panel minősége","Az alacsonyabb felbontás gyorsabb lehet. Alapértelmezett: 50%."],
-        "movesOnDemand": ["Lépések kérésre", "A kiválasztott bábukhoz számít lépéseket"],
-        "onlySuggestPieces": ["Csak bábukat javasol", "Megmutatja, melyik bábuval lépj, konkrét lépés nélkül"],
-        "isUserscriptGhost": ["Szellem script","Az A.C.A.S rajzai maradjanak a sakkoldalon kívül"],
-        "ghostScreenOverlay": ["Rajzolás a képernyőre","Használd a helyi szervert a sakkoldalon kívüli rajzoláshoz"],
-        "ghostScreenOffsetX": ["X: Eltolás (px)",""],
-        "ghostScreenOffsetY": ["Y: Eltolás (px)",""],
-        "useExternalChessEngine": ["Engedélyezve", "Külső sakkmotor bekapcsolása"],
-        "instanceRestartTriggerCode": ["Újraindítás gomb", "Újraindítja az összes példányt, hasznos ha összeomolnak"],
-        "concealAssistanceTriggerCode": ["Rejtés gomb", "Segítségfunkciók megjelenítése/elrejtése (pl. mozdulat nyilak)"],
-        "engineEnemyElo": ["Ellenfél Elo-értéke", "Segít a motornak emberibb módon játszani"],
-        "concealAssistanceAutoDelayMs": ["Automatikus elrejtés (ms)", "Rejtse el automatikusan a segítségfunkciókat ezen idő után"]
+        "showFutureMoves": [
+            "Jövőbeli lépések",
+            "A motor által várt lépések"
+        ],
+        "futureMoveCount": [
+            "Jövőbeli lépések száma"
+        ],
+        "futureMovesOnHover": [
+            "Csak ráhúzáskor",
+            "Mutasd, ha a bábura húzod az egeret"
+        ],
+        "concealAssistanceActive": [
+            "Segítség elrejtése",
+            "Elrejti a tippeket és szünetelteti a beszédet az elemzés leállítása nélkül"
+        ],
+        "mediaKeepAlive": [
+            "Háttérhang",
+            "Megpróbálja aktívan tartani az alkalmazást ha a lebegő panel zárva van"
+        ],
+        "ghostScreenCapture": [
+            "Képernyő olvasása a szerverrel",
+            "Engedélyezze, hogy a helyi szerver megkeresse és beolvassa a táblát a böngésző képernyőmegosztása nélkül"
+        ],
+        "advancedSearchMode": [
+            "Keresési mód",
+            "Válasszon keresési korlátot"
+        ],
+        "advancedSearchMovetime": [
+            "Motor lépésideje (ms)",
+            "Lépésenkénti idő"
+        ],
+        "pipSharedBoard": [
+            "Tábla megosztása",
+            "Egy tábla közös használata más profilokkal"
+        ],
+        "pipEval": [
+            "Értékelés megjelenítése",
+            "Az értékelési sáv és pontszám megjelenítése a lebegő panel minden módjában"
+        ],
+        "feedbackMoveCounts": [
+            "Lépésszámláló a lebegő panelen",
+            "Lépésértékelések számának megjelenítése a tanuló módon kívül"
+        ],
+        "learningPvAnimation": [
+            "Legjobb folytatás animálása",
+            "A legjobb folytatás animálása a lebegő panelen"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Leállítás az ellenfél lépése után",
+            "Az animáció leállítása, amikor az ellenfél lép"
+        ],
+        "learningMode": [
+            "Tanulási mód",
+            "Tekintse át az utolsó lépését a profil motorjával"
+        ],
+        "feedbackInPip": [
+            "Visszajelzés a lebegő panelen",
+            "Rövid visszajelzés megjelenítése a lebegő panelen"
+        ],
+        "feedbackEloEstimate": [
+            "Becsült Elo és pontosság",
+            "Közelítő értékszám és pontosság megjelenítése"
+        ],
+        "feedbackEmojis": [
+            "Értékelési emojik",
+            "Értékelési emojik megjelenítése a lépések mellett"
+        ],
+        "renderSquareAsDots": [
+            "Középre helyezett pontok használata",
+            "A mezők színe kis pontként jelenjen meg középen a teljes mező színezése helyett"
+        ],
+        "hintDetail": [
+            "Lépés részletessége",
+            "Válaszd ki, mi jelenjen meg"
+        ],
+        "suggestEnemyPawn": [
+            "Gyalog"
+        ],
+        "suggestEnemyKnight": [
+            "Huszár"
+        ],
+        "suggestEnemyBishop": [
+            "Futó"
+        ],
+        "suggestEnemyRook": [
+            "Bástya"
+        ],
+        "suggestEnemyQueen": [
+            "Vezér"
+        ],
+        "suggestEnemyKing": [
+            "Király"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Más bábuk"
+        ],
+        "suggestPawn": [
+            "Gyalog"
+        ],
+        "suggestKnight": [
+            "Huszár"
+        ],
+        "suggestBishop": [
+            "Futó"
+        ],
+        "suggestRook": [
+            "Bástya"
+        ],
+        "suggestQueen": [
+            "Vezér"
+        ],
+        "suggestKing": [
+            "Király"
+        ],
+        "suggestOtherPieces": [
+            "Más bábuk"
+        ],
+        "pipSan": [
+            "SAN-lépésjelölés",
+            "SAN használata a lebegő panelben és a beszédben"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Ellenfél lépéseinek felolvasása",
+            "Halld az ellenfél legutóbbi lépését"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Előnyváltozások felolvasása",
+            "Halld, amikor előnyt szerzel vagy veszítesz"
+        ],
+        "ttsTranslateAudio": [
+            "Hang fordítása",
+            "Lépések felolvasása a kiválasztott nyelven"
+        ],
+        "engineEnabled": [
+            "Engedélyezve",
+            "Engedélyezve van a motor?"
+        ],
+        "chessEngine": [
+            "Sakkmotor",
+            "Tudd meg itt"
+        ],
+        "chessVariant": [
+            "Sakkvariáns",
+            "Tudd meg itt"
+        ],
+        "useChess960": [
+            "Véletlenszerű sakk (Chess960)",
+            "Tedd lehetővé a motor számára, hogy a Chess960 sakkvariánst használja"
+        ],
+        "engineElo": [
+            "Motor ELO",
+            "Magasabb szám, erősebb motor"
+        ],
+        "moveSuggestionAmount": [
+            "Lépésjavaslatok",
+            "Hány nyíl fog megjelenni"
+        ],
+        "maxMovetime": [
+            "Maximális lépési idő (ms)",
+            "1000ms = 1 másodperc"
+        ],
+        "arrowOpacity": [
+            "Lépésnyíl opacitás (1 - 100%)",
+            "Változtasd meg a megjelenített lépésnyilak opacitását"
+        ],
+        "autoMove": [
+            "Automatikus lépés",
+            "A Chess.com-hoz. Csak botok ellen használd"
+        ],
+        "autoMoveAfterUser": [
+            "Felhasználó után",
+            "Indítsd el az automatikus lépést a felhasználói lépés után"
+        ],
+        "autoMoveLegit": [
+            "Emberi játékstílus",
+            "Az automatikus lépések próbálják utánozni az emberi játékot"
+        ],
+        "autoMoveRandom": [
+            "Véletlenszerű mód",
+            "Játssz más lépéseket, mint a legjobb"
+        ],
+        "displayMovesOnExternalSite": [
+            "Lépések külső oldalon",
+            "Mutasd a lépésnyilakat a sakkoldal tábláján (pl. chess.com tábláján)"
+        ],
+        "engineNodes": [
+            "Keresési csomópontok",
+            "Több csomópont több gondolkodást jelent a motor által a lépésről"
+        ],
+        "lc0Weight": [
+            "Lc0 súlyok",
+            "Tudd meg itt"
+        ],
+        "legitModeType": [
+            "Játékstílus",
+            "Válaszd ki, milyen játékost utánozzanak az automatikus lépések"
+        ],
+        "openingBookName": [
+            "Megnyitáskönyv",
+            "Polyglot megnyitáskönyv (.bin) vagy (.epd) betöltése"
+        ],
+        "bookMoveOpacity": [
+            "Könyv lépésének átlátszatlansága (1 - 100%)",
+            "Módosítsa a megnyitási könyv nyilai átlátszatlanságát"
+        ],
+        "bookMoveColorHex": [
+            "Könyv lépésének színe",
+            "A megnyitási könyv nyilai színe"
+        ],
+        "alwaysMyTurn": [
+            "Mindig az én köröm",
+            "Kényszerítse, hogy a kör mindig az Ön köre legyen"
+        ],
+        "moveDisplayDelay": [
+            "Lépés késleltetés (ms)",
+            "Mutasd a lépésnyilakat ezen idő után"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Csak saját lépés",
+            "Csak a saját lépésedben kapj lépésjavaslatokat"
+        ],
+        "onlyShowTopMoves": [
+            "Csak a legjobb lépések",
+            "Csak a motor által talált legjobb lépést mutasd"
+        ],
+        "moveAsFilledSquares": [
+            "Színes négyzetek használata",
+            "Változtasd a lépésnyilakat színes négyzetekké"
+        ],
+        "opponentArrowColorHex": [
+            "Ellenfél lépésnyíl színe",
+            "Ellenfél lépésnyilak színe"
+        ],
+        "primaryArrowColorHex": [
+            "Elsődleges lépésnyíl színe",
+            "A legjobb lépés nyílának színe"
+        ],
+        "reverseSide": [
+            "Fordított oldal",
+            "Kiszámolja az ellenfél legjobb lépéseit"
+        ],
+        "mistakeArrowColorHex": [
+            "Hiba színe",
+            "Rosszabb lépés színe"
+        ],
+        "blunderArrowColorHex": [
+            "Súlyos hiba színe",
+            "Nagyon rossz lépés színe"
+        ],
+        "missArrowColorHex": [
+            "Kihagyott lehetőség színe",
+            "Mattot elszalasztó lépés színe"
+        ],
+        "onlyShowWarningMoves": [
+            "Csak figyelmeztető lépések",
+            "Az összes többi lépés elrejtése"
+        ],
+        "markMistakeMoves": [
+            "Hibák",
+            "Hibák jelölése"
+        ],
+        "markBlunderMoves": [
+            "Súlyos hibák",
+            "Súlyos hibák jelölése"
+        ],
+        "markMissMoves": [
+            "Kihagyott lehetőségek",
+            "Elszalasztott mattok jelölése"
+        ],
+        "secondaryArrowColorHex": [
+            "Másodlagos lépésnyíl színe",
+            "Más lépések nyilainak színe"
+        ],
+        "ttsVoiceEnabled": [
+            "TTS hang aktiválása",
+            "Hallgasd a legjobb lépéseket"
+        ],
+        "ttsVoiceSpeed": [
+            "TTS hang sebessége (1 - 100)",
+            "Magasabb szám, gyorsabb sebesség"
+        ],
+        "themeColorHex": [
+            "Téma színe"
+        ],
+        "boardColorHex": [
+            "Tábla színe"
+        ],
+        "boardColorHex2": [
+            "Tábla színe 2"
+        ],
+        "chessFont": [
+            "Sakk betűtípus"
+        ],
+        "backgroundTextureClass": [
+            "Háttér textúra"
+        ],
+        "enableAdvancedElo": [
+            "Engedélyezés",
+            "Engedélyezd a fejlett Elo beállításokat"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "A motor ezen a szinten próbál játszani"
+        ],
+        "advancedEloDepth": [
+            "Keresési mélység (1 - 500)",
+            "Milyen mélyen fog a motor lépéseket keresni"
+        ],
+        "advancedEloSkill": [
+            "Szint (0 - 40)",
+            "Beállítja a motor szintjét"
+        ],
+        "advancedEloThreads": [
+            "Szálak (1 - 32)",
+            "Beállítja, hogy hány szálat használ egy többszálú motor"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "A motor hashtáblájának memóriakorlátja"
+        ],
+        "advancedEloMaxError": [
+            "Maximális hiba (0 - 1000)",
+            "(Egyik motor sem tűnik támogatni ezt)"
+        ],
+        "advancedEloProbability": [
+            "Valószínűség (0 - 1000)",
+            "(Egyik motor sem tűnik támogatni ezt)"
+        ],
+        "renderOnExternalSite": [
+            "Megjelenítés külső oldalon",
+            "Megjelenítés a sakkoldal tábláján (pl. chess.com tábláján)"
+        ],
+        "renderSquarePlayer": [
+            "Saját bábúk ellenőrzése",
+            "Jelöli zölddel a négyzeteket, amelyeket a bábúid ellenőriznek"
+        ],
+        "renderSquareEnemy": [
+            "Ellenfél bábúk ellenőrzése",
+            "Jelöli pirossal a négyzeteket, amelyeket az ellenfél bábúi ellenőriznek"
+        ],
+        "renderSquareContested": [
+            "Vitatott négyzetek",
+            "Jelöli narancssárgával a négyzeteket, amelyeket mindkét játékos ellenőriz"
+        ],
+        "renderSquareSafe": [
+            "Ellenőrizetlen mezők",
+            "Ciánkékkel jelöli azokat a mezőket, amelyeket egyik fél bábui sem ellenőriznek"
+        ],
+        "renderPiecePlayerCapture": [
+            "Saját bábú elfogási veszélye",
+            "Jelöli 💧-vel a bábúkat, amelyek elfogás veszélyében vannak"
+        ],
+        "renderPieceEnemyCapture": [
+            "Ellenfél bábú elfogási veszélye",
+            "Jelöli 🩸-vel a bábúkat, amelyeket támadnod kell"
+        ],
+        "renderPieceLongRange": [
+            "Átlós látás",
+            "Messzire ható átlók megjelenítése"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Oszlop- és sorlátás",
+            "Messzire ható oszlopok és sorok megjelenítése"
+        ],
+        "renderKnightVision": [
+            "Huszárlátás",
+            "A huszárok által látott mezők megjelenítése"
+        ],
+        "renderVisionSide": [
+            "Látás oldala",
+            "Kinek a bábuit jelenítse meg"
+        ],
+        "enableEveryPieceEvals": [
+            "Minden bábu hozzájárulásának megjelenítése",
+            "Lásd, mennyit járul hozzá minden bábu a pozícióhoz"
+        ],
+        "feedbackEngineDepth": [
+            "Keresési mélység",
+            "Milyen mélyen fog keresni a visszajelzési motor"
+        ],
+        "enableEnemyFeedback": [
+            "Ellenfél értékelése",
+            "Adj visszajelzést az ellenfélről is"
+        ],
+        "enableMoveRatings": [
+            "Lépés értékelések",
+            "Mutasd a motor gondolatait a lépésekről"
+        ],
+        "feedbackOnExternalSite": [
+            "Visszajelzés külső oldalon",
+            "Mutasd a lépések visszajelzését a sakkoldal tábláján (pl. chess.com tábláján)"
+        ],
+        "webhookEnabled": [
+            "Engedélyezve",
+            "Engedélyezd, hogy ez a profil webhook üzeneteket küldjön"
+        ],
+        "webhookUrl": [
+            "Discord Webhook URL",
+            "Tartsd titokban ezt az URL-t"
+        ],
+        "webhookMessageTemplate": [
+            "Üzenet sablon",
+            "Használd a {variables} elemet a sakkadatok beszúrásához"
+        ],
+        "webhookIncludeBoard": [
+            "Tábla fényképének mellékelése",
+            "A jelenlegi sakktábla képének csatolása"
+        ],
+        "webhookIncludeRawUci": [
+            "Nyers motor UCI",
+            "Nyers motor UCI sorok küldése"
+        ],
+        "pip": [
+            "Lebegő panel",
+            "Fontos! Segít megelőzni az A.C.A.S lefagyását!"
+        ],
+        "pipBoard": [
+            "Tábla megjelenítése",
+            "Ahelyett, hogy csak szöveg jelenne meg, jelenítse meg az egész táblát"
+        ],
+        "pipQuality": [
+            "Lebegő panel minősége",
+            "Az alacsonyabb felbontás gyorsabb lehet. Alapértelmezett: 50%."
+        ],
+        "movesOnDemand": [
+            "Lépések kérésre",
+            "A kiválasztott bábukhoz számít lépéseket"
+        ],
+        "onlySuggestPieces": [
+            "Csak bábukat javasol",
+            "Megmutatja, melyik bábuval lépj, konkrét lépés nélkül"
+        ],
+        "isUserscriptGhost": [
+            "Szellem script",
+            "Az A.C.A.S rajzai maradjanak a sakkoldalon kívül"
+        ],
+        "ghostScreenOverlay": [
+            "Rajzolás a képernyőre",
+            "Használd a helyi szervert a sakkoldalon kívüli rajzoláshoz"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Eltolás (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Eltolás (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Engedélyezve",
+            "Külső sakkmotor bekapcsolása"
+        ],
+        "instanceRestartTriggerCode": [
+            "Újraindítás gomb",
+            "Újraindítja az összes példányt, hasznos ha összeomolnak"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Rejtés gomb",
+            "Segítségfunkciók megjelenítése/elrejtése (pl. mozdulat nyilak)"
+        ],
+        "engineEnemyElo": [
+            "Ellenfél Elo-értéke",
+            "Segít a motornak emberibb módon játszani"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Automatikus elrejtés (ms)",
+            "Rejtse el automatikusan a segítségfunkciókat ezen idő után"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -309,6 +670,26 @@
             "screenPermission": "Engedélyezd a képernyőfelvételt a számítási szervernek a macOS beállításaiban.",
             "noDisplays": "Nem érhetők el képernyőképek. Ellenőrizd a képernyőfelvétel engedélyeit."
         },
+        "localPlay": {
+            "button": "Játék",
+            "name": "Játék A.C.A.S ellen",
+            "title": "Játssz helyi sakkpartit a saját A.C.A.S beállításaid ellen",
+            "undo": "Vissza",
+            "undoTitle": "Utolsó lépés visszavonása",
+            "flip": "Fordítás",
+            "flipTitle": "Oldalcsere",
+            "newGame": "Új",
+            "newGameTitle": "Új játszma indítása",
+            "close": "Bezárás",
+            "closeTitle": "Játszma bezárása",
+            "startFailed": "A helyi játék elindítása sikertelen.",
+            "checkmateWin": "Sakk-matt! Nyertél.",
+            "checkmateLoss": "Sakk-matt! Az A.C.A.S nyert.",
+            "stalemate": "Döntetlen (Patt)",
+            "repetition": "Döntetlen (Ismétlés)",
+            "insufficientMaterial": "Döntetlen (Elégtelen anyag)",
+            "draw": "Döntetlen"
+        },
         "serverUpdate": {
             "title": "A szervert frissíteni kell",
             "message": "Frissítsd a helyi A.C.A.S szervert a(z) {version} vagy újabb verzióra, majd indítsd újra. A régebbi verziók nem biztos, hogy megfelelően működnek ezzel az alkalmazással.",
@@ -325,7 +706,16 @@
             "dismiss": "Értem",
             "saveError": "Ezt a tippet nem sikerült menteni. Legközelebb újra megjelenhet."
         },
-        "ghostScreen": {"invalidOffset": "Adj meg egész pixelértékeket -1000 és 1000 között.", "tagline":"Állítsd be a szellem módot","inactive":"Kapcsold be a szellem scriptet és a helyi szervert.","connecting":"Csatlakozás a helyi szerverhez...","available":"A képernyőfedvény elérhető.","unavailable":"A képernyőfedvény nem érhető el.","update":"Frissítsd a helyi szervert, majd csatlakozz újra.","paused":"A fedvény szünetel. Túl sok rajz van, vagy a szerver foglalt."},
+        "ghostScreen": {
+            "invalidOffset": "Adj meg egész pixelértékeket -1000 és 1000 között.",
+            "tagline": "Állítsd be a szellem módot",
+            "inactive": "Kapcsold be a szellem scriptet és a helyi szervert.",
+            "connecting": "Csatlakozás a helyi szerverhez...",
+            "available": "A képernyőfedvény elérhető.",
+            "unavailable": "A képernyőfedvény nem érhető el.",
+            "update": "Frissítsd a helyi szervert, majd csatlakozz újra.",
+            "paused": "A fedvény szünetel. Túl sok rajz van, vagy a szerver foglalt."
+        },
         "pena": {
             "chattiness": "Automatikus megjegyzések",
             "chattinessHint": "Milyen gyakran szólal meg Pena a lépések után",
@@ -356,8 +746,8 @@
             "connectingLocalServer": "Csatlakozás a helyi szerverhez...",
             "downloadPena": "Pena letöltése",
             "effortNone": "Nincs",
-            "coach": "Sakkedző, aki elmagyarázza az állást",
-            "settingsSubtitle": "Személyes oktató és neurális tanácsadó",
+            "coach": "A sakktanárod",
+            "settingsSubtitle": "Meglehetősen tévedő neurális tanácsadó",
             "closeSettings": "Pena beállításainak bezárása",
             "model": "Modell",
             "savedModel": "Mentett modell",
@@ -384,8 +774,6 @@
             "brief": "Rövid",
             "fullAdvice": "Teljes tanács",
             "explanationHint": "A dinamikus részletesebb, a rövid tömörebb magyarázatot ad",
-            "hideMoves": "Ne áruld el a lépéseket",
-            "hideMovesHint": "Pena ötleteket oszt meg, és csak kérésre árul el lépéseket",
             "onlyAsked": "Csak kérdésre beszéljen",
             "onlyAskedHint": "Pena csendben marad, amíg nem írsz vagy beszélsz hozzá",
             "liveTeaching": "Élő tanítás a táblán",
@@ -585,13 +973,13 @@
             "temperatureHint": "A 0 kiszámítható, a magasabb érték változatosabb válaszokat ad",
             "chessLora": "Sakk-LoRA",
             "loraPena": "Pena-LoRA",
-            "loraOff": "Ki, alap Inkling",
+            "loraOff": "Ki, alap Qwen",
             "loraCustom": "Saját LoRA",
-            "loraUnpublished": "Még nincs közzétéve, ezért egyelőre az alap Inkling fut",
+            "loraUnpublished": "Még nincs közzétéve, ezért egyelőre az alap Qwen fut",
             "loraScale": "LoRA erőssége",
             "loraScaleHint": "Az 1 a normál érték, a 0 kikapcsolja",
             "ownLora": "Saját LoRA",
-            "ownLoraHint": "GGUF LoRA-adapter az Inkling 2 Minihez",
+            "ownLoraHint": "GGUF LoRA-adapter az Qwen3hez",
             "uploadLora": "LoRA feltöltése",
             "uploadLoraLabel": "Saját LoRA-adapter feltöltése",
             "removeLora": "Mentett LoRA eltávolítása",
@@ -599,7 +987,71 @@
             "prompt": "Prompt",
             "systemPrompt": "Rendszerprompt",
             "systemPromptHint": "Ki Pena, és hogyan beszél",
-            "resetPrompts": "Prompt visszaállítása"
+            "resetPrompts": "Prompt visszaállítása",
+            "minimalMode": "Minimális verzió fut",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Pena mód",
+            "penaModeAuto": "Automatikus (Qwen3 4B / Minimális tartalék)",
+            "penaModeDesktop": "Teljes edző (Helyi szerver, Qwen3 4B)",
+            "penaModeLite": "Böngésző WebGPU (Qwen3 4B)",
+            "penaModeInstant": "Minimális (Azonnali, letöltés nélkül)",
+            "penaModeHint": "Az Automatikus a helyi szerverhez csatlakozik, vagy Minimális módra vált",
+            "penaModeHintMobile": "Automatikusan böngésző WebGPU vagy Minimális módban fut",
+            "conceptDemoBadge": "Koncepciós példa (Az élő játszma változatlan)",
+            "conceptDemoExit": "Vissza a játszmához",
+            "conceptDemoSlide": "Dia {current}/{total}",
+            "conceptDemoStep": "{title}, dia {current}/{total}",
+            "conceptDemoPrev": "Előző dia",
+            "conceptDemoNext": "Következő dia",
+            "conceptDemoSlidesLabel": "{title} diák",
+            "quickPromptsLabel": "Gyors edzői kérdések",
+            "quickGroupMoves": "Lépések és taktika",
+            "quickGroupStrategy": "Stratégia és állás",
+            "quickGroupGame": "Értékelés és áttekintés",
+            "quickBestMove": "Legjobb lépés",
+            "quickHint": "Tipp",
+            "quickWhy": "Miért?",
+            "quickThreats": "Fenyegetések",
+            "quickMyLastMove": "Utolsó lépésem",
+            "quickTheirLastMove": "Ellenfél utolsó lépése",
+            "quickMainPlan": "Fő terv",
+            "quickTargets": "Célpontok",
+            "quickWorstPiece": "Legpasszívabb bábu",
+            "quickPawnBreak": "Gyalogáttörés",
+            "quickTrades": "Cserék",
+            "quickKingSafety": "Királybiztonság",
+            "quickWhoBetter": "Ki áll jobban?",
+            "quickEndgame": "Végjáték terv",
+            "quickExplainSimply": "Egyszerűen",
+            "quickGameRecap": "Játszma összefoglaló",
+            "quickMore": "Több",
+            "quickDeeperClue": "Pontosabb tipp",
+            "quickShowMove": "Lépés mutatása",
+            "quickShowLine": "Változat mutatása",
+            "quickSecondOption": "2. opció",
+            "quickWhatIf": "Mi van, ha...",
+            "quickConceptDemos": "Fogalomleckék",
+            "whatIfTitle": "Bármely szabályos lépés tesztelése",
+            "whatIfClose": "Bezárás",
+            "whatIfEmpty": "Nincs szabályos lépés ehhez a bábuszűrőhöz.",
+            "filterAll": "Mind",
+            "filterPawn": "Gyalog",
+            "conceptPickerTitle": "Interaktív fogalom mini-táblák",
+            "voiceCommandsLabel": "Folyamatosan figyelő hangparancsok",
+            "voiceCommandsTitle": "Hangparancsok (mondd ki a gombok nevét)",
+            "voiceCommandsUnsupported": "A hangparancsok nem támogatottak ebben a böngészőben.",
+            "voiceLoadingLocal": "Helyi hangmodell betöltése...",
+            "voiceLoadingLocalProgress": "Helyi hangmodell betöltése... {percent}%",
+            "voiceMicBlocked": "A mikrofonengedély le lett tiltva.",
+            "voiceMicMissing": "Nem található mikrofon a hangparancsokhoz.",
+            "voiceNetworkError": "Nem sikerült csatlakozni a böngésző beszédszolgáltatásához (ellenőrizd a kapcsolatot).",
+            "voiceLocalError": "Nem sikerült elindítani a helyi hangmodellt.",
+            "filterMovesLabel": "Lépések szűrése bábu szerint"
         },
         "weightsRuntime": "Futtatási mód",
         "weightsTrain": "Tanítás a DoppelMaiával",
@@ -632,8 +1084,40 @@
         "suggestionMixPercentage": "Válassz egy számot 0 és 100 között",
         "variantSpeech": {
             "shoot": "majd lőj egy nyilat a {square} mezőre",
-            "names": { "pawn": "Gyalog", "lance": "Lándzsa", "silver": "Ezüst tábornok", "gold": "Arany tábornok", "cannon": "Ágyú", "horse": "Ló", "elephant": "Elefánt", "advisor": "Tanácsadó", "general": "Tábornok", "chariot": "Harci szekér", "soldier": "Katona", "dragonHorse": "Sárkányló", "dragonKing": "Sárkánykirály", "archbishop": "Érsek", "chancellor": "Kancellár", "amazon": "Amazon", "hawk": "Sólyom", "ferz": "Ferz", "wazir": "Vezír", "centaur": "Kentaur", "commoner": "Közember", "banner": "Zászló", "drunkElephant": "Részeg elefánt", "crownPrince": "Trónörökös", "dragon": "Sárkány", "met": "Met", "khon": "Khon", "aiwok": "Ajvok" },
-            "drop": "Letétel: {piece}, mező: {square}", "promoted": "Előléptetett {piece}", "promotionOnly": "előléptetés", "unknownPiece": "Bábu {symbol}"
+            "names": {
+                "pawn": "Gyalog",
+                "lance": "Lándzsa",
+                "silver": "Ezüst tábornok",
+                "gold": "Arany tábornok",
+                "cannon": "Ágyú",
+                "horse": "Ló",
+                "elephant": "Elefánt",
+                "advisor": "Tanácsadó",
+                "general": "Tábornok",
+                "chariot": "Harci szekér",
+                "soldier": "Katona",
+                "dragonHorse": "Sárkányló",
+                "dragonKing": "Sárkánykirály",
+                "archbishop": "Érsek",
+                "chancellor": "Kancellár",
+                "amazon": "Amazon",
+                "hawk": "Sólyom",
+                "ferz": "Ferz",
+                "wazir": "Vezír",
+                "centaur": "Kentaur",
+                "commoner": "Közember",
+                "banner": "Zászló",
+                "drunkElephant": "Részeg elefánt",
+                "crownPrince": "Trónörökös",
+                "dragon": "Sárkány",
+                "met": "Met",
+                "khon": "Khon",
+                "aiwok": "Ajvok"
+            },
+            "drop": "Letétel: {piece}, mező: {square}",
+            "promoted": "Előléptetett {piece}",
+            "promotionOnly": "előléptetés",
+            "unknownPiece": "Bábu {symbol}"
         },
         "personality": {
             "legacyNotice": "A régi beállításokat közelítőleg alakítottuk át. A régi képleteket, valamint az órára, színre és megnyitásra vonatkozó felülírásokat nem állítjuk helyre.",
@@ -649,51 +1133,181 @@
             "colors": "Színek",
             "colorsHint": "Téma és tábla",
             "closeColors": "Színbeállítások bezárása",
-            "customImage": "Egyéni háttérkép", "blur": "Kép elmosása", "dim": "Kép sötétítése",
+            "customImage": "Egyéni háttérkép",
+            "blur": "Kép elmosása",
+            "dim": "Kép sötétítése",
             "imageHint": "PNG, JPEG, WebP, GIF vagy AVIF, legfeljebb 10 MB. Csak ebben a böngészőben tárolódik, az exportált beállításokban nem.",
-            "noImage": "Nincs kiválasztott kép", "chooseImage": "Háttérkép kiválasztása", "removeImage": "Kép eltávolítása",
-            "noBook": "Nincs betöltött könyv", "chooseBook": "Megnyitási könyv kiválasztása", "removeBook": "Megnyitási könyv eltávolítása",
-            "loadingImage": "Mentett kép betöltése…", "imageUnavailable": "A mentett kép nem érhető el. Válasszon újra képet.",
-            "invalidImage": "A kép nem olvasható.", "imageType": "Válasszon PNG, JPEG, WebP, GIF vagy AVIF képet.", "imageSize": "A kép mérete legfeljebb 10 MB lehet.",
-            "imageSaveFailed": "A háttérkép nem menthető. A tárhely nem elérhető vagy megtelt.", "imageRemoveFailed": "A mentett háttérkép nem távolítható el.",
-            "bookRemoveFailed": "A megnyitási könyv nem távolítható el.", "blurValue": "{value} képpont", "dimValue": "{value} százalék",
+            "noImage": "Nincs kiválasztott kép",
+            "chooseImage": "Háttérkép kiválasztása",
+            "removeImage": "Kép eltávolítása",
+            "noBook": "Nincs betöltött könyv",
+            "chooseBook": "Megnyitási könyv kiválasztása",
+            "removeBook": "Megnyitási könyv eltávolítása",
+            "loadingImage": "Mentett kép betöltése…",
+            "imageUnavailable": "A mentett kép nem érhető el. Válasszon újra képet.",
+            "invalidImage": "A kép nem olvasható.",
+            "imageType": "Válasszon PNG, JPEG, WebP, GIF vagy AVIF képet.",
+            "imageSize": "A kép mérete legfeljebb 10 MB lehet.",
+            "imageSaveFailed": "A háttérkép nem menthető. A tárhely nem elérhető vagy megtelt.",
+            "imageRemoveFailed": "A mentett háttérkép nem távolítható el.",
+            "bookRemoveFailed": "A megnyitási könyv nem távolítható el.",
+            "blurValue": "{value} képpont",
+            "dimValue": "{value} százalék",
             "textures": {
-                "eclipse": "Napfogyatkozás", "pulsar": "Pulzár", "supernova": "Szupernóva",
+                "eclipse": "Napfogyatkozás",
+                "pulsar": "Pulzár",
+                "supernova": "Szupernóva",
                 "black-hole": "Fekete lyuk",
-                "none": "Nincs", "chess": "Sakktábla", "paper": "Papír", "tartan": "Skót kockás", "boxes": "Rács", "dotted": "Pöttyök", "striped": "Csíkok", "circles": "Körök",
-                "isometric": "Izometrikus", "abstract": "Absztrakt", "watercolor": "Akvarell", "pastel-watercolor": "Pasztell akvarell", "frosted-glass": "Tejüveg", "liquid-glass": "Folyékony üveg", "theme-glass": "Témaszínű üveg",
-                "rainbow": "Szivárvány", "linen": "Len", "woven": "Szövött", "chevron": "Cikkcakk", "diamonds": "Rombuszok", "blueprint": "Műszaki rajz", "waves": "Hullámok", "aurora": "Sarki fény", "topographic": "Szintvonalak", "starfield": "Csillagmező",
-                "nebula": "Csillagköd", "deep-space": "Mélyűr", "hologram": "Hologram", "orbital": "Pályák", "synthwave": "Synthwave", "cyberpunk": "Cyberpunk", "custom-image": "Egyéni kép"
+                "none": "Nincs",
+                "chess": "Sakktábla",
+                "paper": "Papír",
+                "tartan": "Skót kockás",
+                "boxes": "Rács",
+                "dotted": "Pöttyök",
+                "striped": "Csíkok",
+                "circles": "Körök",
+                "isometric": "Izometrikus",
+                "abstract": "Absztrakt",
+                "watercolor": "Akvarell",
+                "pastel-watercolor": "Pasztell akvarell",
+                "frosted-glass": "Tejüveg",
+                "liquid-glass": "Folyékony üveg",
+                "theme-glass": "Témaszínű üveg",
+                "rainbow": "Szivárvány",
+                "linen": "Len",
+                "woven": "Szövött",
+                "chevron": "Cikkcakk",
+                "diamonds": "Rombuszok",
+                "blueprint": "Műszaki rajz",
+                "waves": "Hullámok",
+                "aurora": "Sarki fény",
+                "topographic": "Szintvonalak",
+                "starfield": "Csillagmező",
+                "nebula": "Csillagköd",
+                "deep-space": "Mélyűr",
+                "hologram": "Hologram",
+                "orbital": "Pályák",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Cyberpunk",
+                "custom-image": "Egyéni kép"
             }
         },
         "settingsNavbarGlobalSubtitle": "A beállítások minden példányra érvényesek",
         "settingsNavbarInstanceSubtitle": "A beállítások csak a(z) \"{instanceID}\" példányra érvényesek",
         "moveFeedback": {
             "maiaWarning": "A Maia 2/3 értékelései hozzávetőlegesek. Megbízható elemzéshez használj Stockfisht.",
-            "winningMessages": ["Ez túl sima volt", "Tesó, néha veszíts is", "Komolyan, le a kalappal.", "Te vagy Magnus?", "Tesó, kicsit lazíts.", "Az én érdemem… mármint a tiéd.", "Igyál egy kis vizet", "EZAAAAAZ!!!!!"],
-            "losingMessages": ["Nekünk annyi?", "Ööö...", "Ennél többet tudsz.", "Jöhet a következő, gyerünk.", "Miiiiiii??", "Pedig tök jól játszottál", "Semmi gáz", "Még Magnus is hibázik"],
+            "winningMessages": [
+                "Ez túl sima volt",
+                "Tesó, néha veszíts is",
+                "Komolyan, le a kalappal.",
+                "Te vagy Magnus?",
+                "Tesó, kicsit lazíts.",
+                "Az én érdemem… mármint a tiéd.",
+                "Igyál egy kis vizet",
+                "EZAAAAAZ!!!!!"
+            ],
+            "losingMessages": [
+                "Nekünk annyi?",
+                "Ööö...",
+                "Ennél többet tudsz.",
+                "Jöhet a következő, gyerünk.",
+                "Miiiiiii??",
+                "Pedig tök jól játszottál",
+                "Semmi gáz",
+                "Még Magnus is hibázik"
+            ],
             "drawMessage": "Döntetlen, jó parti volt",
-            "bookSummary": "könyv szerinti volt", "bookSpeech": "Könyv szerinti",
-            "summaryLabels": ["semleges volt", "pontatlanság volt", "hiba volt", "súlyos hiba volt", "katasztrofális volt", "jó volt", "kiváló volt", "a legjobb volt", "gyenge volt"],
-            "speechLabels": ["Semleges", "Pontatlanság", "Hiba", "Súlyos hiba", "Katasztrofális", "Jó", "Kiváló", "Legjobb", "Gyenge"], "forcedSpeech": "Kényszer",
-            "forcedSummary": "kényszerlépés volt", "beatsEngine": "jobb volt a motornál", "learningWaiting": "Lépjen egyet az értékelés megtekintéséhez",
-            "learningUnavailable": "{move}: várakozás az értékelésekre", "recorded": "A rögzített értékelések keresési mélysége eltérhet.",
-            "eloEstimate": "Becsült Elo", "accuracy": "Pontosság",
-            "yours": "Saját", "opponent": "Ellenfél", "played": "Megjátszott",
-            "labels": ["Semleges", "Pontatlanság", "Hiba", "Súlyos hiba", "Katasztrofális", "Jó lépés", "Kiváló", "Legjobb lépés", "Gyenge lépés"],
-            "forced": "Kényszerlépés", "provisional": "előzetes", "eval": "Értékelés", "best": "Legjobb", "loss": "Értékelésveszteség",
-            "depth": "Mélység", "engine": "Motor", "bestLine": "Legjobb folytatás", "playedLine": "Játszott folytatás", "critical": "Kritikus lépés.",
-            "waiting": "Várakozás egy rögzített lépésre.", "mismatch": "A lépéselőzmény nem egyezik vagy a változat nem támogatott.",
-            "analyzing": "Elemzés: {move}…", "unavailable": "Az értékelés nem érhető el."
+            "bookSummary": "könyv szerinti volt",
+            "bookSpeech": "Könyv szerinti",
+            "summaryLabels": [
+                "semleges volt",
+                "pontatlanság volt",
+                "hiba volt",
+                "súlyos hiba volt",
+                "katasztrofális volt",
+                "jó volt",
+                "kiváló volt",
+                "a legjobb volt",
+                "gyenge volt"
+            ],
+            "speechLabels": [
+                "Semleges",
+                "Pontatlanság",
+                "Hiba",
+                "Súlyos hiba",
+                "Katasztrofális",
+                "Jó",
+                "Kiváló",
+                "Legjobb",
+                "Gyenge"
+            ],
+            "forcedSpeech": "Kényszer",
+            "forcedSummary": "kényszerlépés volt",
+            "beatsEngine": "jobb volt a motornál",
+            "learningWaiting": "Lépjen egyet az értékelés megtekintéséhez",
+            "learningUnavailable": "{move}: várakozás az értékelésekre",
+            "recorded": "A rögzített értékelések keresési mélysége eltérhet.",
+            "eloEstimate": "Becsült Elo",
+            "accuracy": "Pontosság",
+            "yours": "Saját",
+            "opponent": "Ellenfél",
+            "played": "Megjátszott",
+            "labels": [
+                "Semleges",
+                "Pontatlanság",
+                "Hiba",
+                "Súlyos hiba",
+                "Katasztrofális",
+                "Jó lépés",
+                "Kiváló",
+                "Legjobb lépés",
+                "Gyenge lépés"
+            ],
+            "forced": "Kényszerlépés",
+            "provisional": "előzetes",
+            "eval": "Értékelés",
+            "best": "Legjobb",
+            "loss": "Értékelésveszteség",
+            "depth": "Mélység",
+            "engine": "Motor",
+            "bestLine": "Legjobb folytatás",
+            "playedLine": "Játszott folytatás",
+            "critical": "Kritikus lépés.",
+            "waiting": "Várakozás egy rögzített lépésre.",
+            "mismatch": "A lépéselőzmény nem egyezik vagy a változat nem támogatott.",
+            "analyzing": "Elemzés: {move}…",
+            "unavailable": "Az értékelés nem érhető el."
         },
         "moveSpeech": {
-            "hintPiece": "Lépj a {square} mezőn álló bábuval", "hintDestination": "Lépj a {square} mezőre", "hintsFiltered": "Javaslatok kiszűrve",
+            "hintPiece": "Lépj a {square} mezőn álló bábuval",
+            "hintDestination": "Lépj a {square} mezőre",
+            "hintsFiltered": "Javaslatok kiszűrve",
             "opponent": "Ellenfél: {move}",
-            "advantage": ["Jelentős hátrányban vagy", "Vesztésre állsz", "Kis hátrányban vagy", "Az állás egyenlő", "Kis előnyben vagy", "Nyerésre állsz", "Jelentős előnyben vagy"],
-            "lang": "hu-HU", "pieces": { "K": "Király", "Q": "Vezér", "R": "Bástya", "B": "Futó", "N": "Huszár" },
-            "move": "{piece} ide: {square}", "capture": "{piece} üt itt: {square}", "origin": "{piece} innen: {square}",
-            "promotion": "átváltozás: {piece}", "castleKingside": "Rövid sáncolás", "castleQueenside": "Hosszú sáncolás",
-            "check": "sakk", "checkmate": "matt"
+            "advantage": [
+                "Jelentős hátrányban vagy",
+                "Vesztésre állsz",
+                "Kis hátrányban vagy",
+                "Az állás egyenlő",
+                "Kis előnyben vagy",
+                "Nyerésre állsz",
+                "Jelentős előnyben vagy"
+            ],
+            "lang": "hu-HU",
+            "pieces": {
+                "K": "Király",
+                "Q": "Vezér",
+                "R": "Bástya",
+                "B": "Futó",
+                "N": "Huszár"
+            },
+            "move": "{piece} ide: {square}",
+            "capture": "{piece} üt itt: {square}",
+            "origin": "{piece} innen: {square}",
+            "promotion": "átváltozás: {piece}",
+            "castleKingside": "Rövid sáncolás",
+            "castleQueenside": "Hosszú sáncolás",
+            "check": "sakk",
+            "checkmate": "matt"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Ellenfél lépésideje (ms)",
@@ -709,8 +1323,66 @@
             "addValuePointHint": "Pont hozzáadása a kijelölt vonalhoz",
             "textStepHint": "A szöveg minden pontnál változik. Válasszon mentett értéket, vagy írjon be egyéni szöveget, és válassza a Szöveg használata lehetőséget; a feliratok nem interpolálódnak.",
             "invalidEngineText": "Ez a motorbeállítás nem tartalmazhat csúcsos zárójeleket vagy vezérlőkaraktereket, és nem lehet a fenntartott \"value\" szó.",
-            "title": "Dinamikus beállítások", "subtitle": "A játékhoz igazodó beállítások", "addLine": "＋ Vonal", "removeLine": "Vonal eltávolítása", "addPoint": "＋ Pont", "deletePoint": "Pont törlése", "curve": "Görbe", "selectLine": "Vonal kiválasztása", "step": "Lépcsős", "linear": "Lineáris", "smooth": "Sima", "pieceCount": "Bábuk száma", "moveNumber": "Lépésszám", "evaluation": "Értékelés (saját előny, cp)", "close": "Szerkesztő bezárása", "variable": "Grafikonváltozó", "chooseSetting": "Szerkesztendő beállítás", "zoomIn": "Nagyítás", "zoomOut": "Kicsinyítés", "fit": "Grafikon illesztése", "coordinates": "Pont koordinátái", "pointX": "Pont X értéke", "pointY": "Pont Y értéke",
-            "evaluationHint": "Negatív: hátrány, nulla: egyenlő, pozitív: előny. A legutóbbi befejezett főértékelés.", "fitHint": "Mindkét tengely illesztése térközzel a vonal körül", "graphHint": "Húzza a pontokat és az üres területet. Görgetéssel vagy csippentéssel nagyíthat. Nyilak mozgatják a pontot, Shift tíz lépéssel, Delete törli.", "exitFullscreen": "Kilépés a teljes képernyőből", "fullscreen": "Teljes képernyős grafikon", "instance": "Példány", "equal": "Egyenlő (0 cp)", "visibility": "Görbe megjelenítése és alkalmazása vagy elrejtése és kikapcsolása", "enableLine": "{setting} bekapcsolása és megjelenítése: {profile}", "selectedLine": "Kiválasztva: {setting}, {profile}", "chooseLine": "Kiválasztás: {setting}, {profile}", "currentValue": "{setting} aktuális értéke", "otherVariable": "Nincs vonal ehhez: {variable}. A meglévő görbék változója: ", "noLines": "Nincs vonal. Válasszon beállítást, majd ＋ Vonal.", "existingCurve": "Beállításonként és profilonként egy görbe elkerüli az ütközéseket. Változó: {variable}. Váltáshoz szerkessze vagy törölje a görbét.", "addForProfile": "{setting} hozzáadása: {profile}", "enableFirst": "Először kapcsolja be a vonalat a jelmagyarázatban", "addPointHint": "Egész értékű pont hozzáadása", "stepLocked": "Ehhez a beállításhoz lépcsős görbe kötelező.", "editing": "Szerkesztés: {setting}, {profile}.", "removeFromProfile": "{setting} eltávolítása: {profile}", "point": "{number}. pont", "selectPoint": "Válasszon pontot a koordináták szerkesztéséhez.", "profileLines": "{setting} profilvonalai", "saveError": "A grafikon mentése sikertelen. Ellenőrizze a userscript-kapcsolatot.", "variableLink": "{variable} görbéinek megnyitása", "removeConfirm": "Eltávolítja a(z) {setting} vonalat a(z) \"{profile}\" profilból?\n\nMinden pont törlődik és visszaáll a mentett alapérték.", "none": "Nincs", "savedDefault": "Mentett alapérték", "unavailable": "{value} (nem elérhető)", "override": "Dinamikus felülírás aktív: {value} ({variable}: {position}).", "waiting": "Görbe bekapcsolva · várakozás: {variable}.", "defaultActive": "Görbe bekapcsolva · mentett alapérték használata.", "disabled": "Dinamikus görbe kikapcsolva.", "noCurve": "Nincs bekapcsolt dinamikus görbe.", "description": "Mentett érték: {value}. A mező megőrzi a görbe nélkül használt szerkeszthető értéket. A görbe a dinamikus beállításokban szerkeszthető.", "openSetting": "{setting} dinamikus beállításainak megnyitása"
+            "title": "Dinamikus beállítások",
+            "subtitle": "A játékhoz igazodó beállítások",
+            "addLine": "＋ Vonal",
+            "removeLine": "Vonal eltávolítása",
+            "addPoint": "＋ Pont",
+            "deletePoint": "Pont törlése",
+            "curve": "Görbe",
+            "selectLine": "Vonal kiválasztása",
+            "step": "Lépcsős",
+            "linear": "Lineáris",
+            "smooth": "Sima",
+            "pieceCount": "Bábuk száma",
+            "moveNumber": "Lépésszám",
+            "evaluation": "Értékelés (saját előny, cp)",
+            "close": "Szerkesztő bezárása",
+            "variable": "Grafikonváltozó",
+            "chooseSetting": "Szerkesztendő beállítás",
+            "zoomIn": "Nagyítás",
+            "zoomOut": "Kicsinyítés",
+            "fit": "Grafikon illesztése",
+            "coordinates": "Pont koordinátái",
+            "pointX": "Pont X értéke",
+            "pointY": "Pont Y értéke",
+            "evaluationHint": "Negatív: hátrány, nulla: egyenlő, pozitív: előny. A legutóbbi befejezett főértékelés.",
+            "fitHint": "Mindkét tengely illesztése térközzel a vonal körül",
+            "graphHint": "Húzza a pontokat és az üres területet. Görgetéssel vagy csippentéssel nagyíthat. Nyilak mozgatják a pontot, Shift tíz lépéssel, Delete törli.",
+            "exitFullscreen": "Kilépés a teljes képernyőből",
+            "fullscreen": "Teljes képernyős grafikon",
+            "instance": "Példány",
+            "equal": "Egyenlő (0 cp)",
+            "visibility": "Görbe megjelenítése és alkalmazása vagy elrejtése és kikapcsolása",
+            "enableLine": "{setting} bekapcsolása és megjelenítése: {profile}",
+            "selectedLine": "Kiválasztva: {setting}, {profile}",
+            "chooseLine": "Kiválasztás: {setting}, {profile}",
+            "currentValue": "{setting} aktuális értéke",
+            "otherVariable": "Nincs vonal ehhez: {variable}. A meglévő görbék változója: ",
+            "noLines": "Nincs vonal. Válasszon beállítást, majd ＋ Vonal.",
+            "existingCurve": "Beállításonként és profilonként egy görbe elkerüli az ütközéseket. Változó: {variable}. Váltáshoz szerkessze vagy törölje a görbét.",
+            "addForProfile": "{setting} hozzáadása: {profile}",
+            "enableFirst": "Először kapcsolja be a vonalat a jelmagyarázatban",
+            "addPointHint": "Egész értékű pont hozzáadása",
+            "stepLocked": "Ehhez a beállításhoz lépcsős görbe kötelező.",
+            "editing": "Szerkesztés: {setting}, {profile}.",
+            "removeFromProfile": "{setting} eltávolítása: {profile}",
+            "point": "{number}. pont",
+            "selectPoint": "Válasszon pontot a koordináták szerkesztéséhez.",
+            "profileLines": "{setting} profilvonalai",
+            "saveError": "A grafikon mentése sikertelen. Ellenőrizze a userscript-kapcsolatot.",
+            "variableLink": "{variable} görbéinek megnyitása",
+            "removeConfirm": "Eltávolítja a(z) {setting} vonalat a(z) \"{profile}\" profilból?\n\nMinden pont törlődik és visszaáll a mentett alapérték.",
+            "none": "Nincs",
+            "savedDefault": "Mentett alapérték",
+            "unavailable": "{value} (nem elérhető)",
+            "override": "Dinamikus felülírás aktív: {value} ({variable}: {position}).",
+            "waiting": "Görbe bekapcsolva · várakozás: {variable}.",
+            "defaultActive": "Görbe bekapcsolva · mentett alapérték használata.",
+            "disabled": "Dinamikus görbe kikapcsolva.",
+            "noCurve": "Nincs bekapcsolt dinamikus görbe.",
+            "description": "Mentett érték: {value}. A mező megőrzi a görbe nélkül használt szerkeszthető értéket. A görbe a dinamikus beállításokban szerkeszthető.",
+            "openSetting": "{setting} dinamikus beállításainak megnyitása"
         },
         "activityLog": {
             "showMilliseconds": "Csak másodpercek és ezredmásodpercek megjelenítése",
@@ -721,10 +1393,36 @@
             "copyFailed": "A másolás sikertelen: {error}",
             "enableLogging": "A tevékenységnaplózás KI van kapcsolva - kattints a bekapcsoláshoz",
             "disableLogging": "A tevékenységnaplózás be van kapcsolva - kattints a kikapcsoláshoz",
-            "profile": "Profil", "engine": "Motor", "site": "Webhely", "externalEngine": "Külső motor",
-            "search": "Keresés", "searchPlaceholder": "Keresés a naplóban…", "discordMessagePlaceholder": "Ide írd a Discord-üzenetedet…",
-            "title": "Tevékenységnapló", "subtitle": "Motorüzenetek, dinamikus változások, figyelmeztetések és hibák", "show": "Megjelenítés", "clear": "Napló törlése", "filter": "Szűrés típus szerint", "all": "Minden tevékenység", "close": "Napló bezárása", "instance": "Példány", "empty": "Még nincs naplóbejegyzés.", "status": "{shown} látható · összesen {total}",
-            "types": { "engine-input": "Motor bemenet", "engine-output": "Motor kimenet", "dynamic-change": "Dinamikus változások", "setting-change": "Beállításváltozások", "engine": "Motor életciklusa", "instance": "Példány életciklusa", "game": "Játékesemények", "site": "Webhelyüzenetek", "warning": "Figyelmeztetések", "error": "Hibák", "app": "Alkalmazásesemények" }
+            "profile": "Profil",
+            "engine": "Motor",
+            "site": "Webhely",
+            "externalEngine": "Külső motor",
+            "search": "Keresés",
+            "searchPlaceholder": "Keresés a naplóban…",
+            "discordMessagePlaceholder": "Ide írd a Discord-üzenetedet…",
+            "title": "Tevékenységnapló",
+            "subtitle": "Motorüzenetek, dinamikus változások, figyelmeztetések és hibák",
+            "show": "Megjelenítés",
+            "clear": "Napló törlése",
+            "filter": "Szűrés típus szerint",
+            "all": "Minden tevékenység",
+            "close": "Napló bezárása",
+            "instance": "Példány",
+            "empty": "Még nincs naplóbejegyzés.",
+            "status": "{shown} látható · összesen {total}",
+            "types": {
+                "engine-input": "Motor bemenet",
+                "engine-output": "Motor kimenet",
+                "dynamic-change": "Dinamikus változások",
+                "setting-change": "Beállításváltozások",
+                "engine": "Motor életciklusa",
+                "instance": "Példány életciklusa",
+                "game": "Játékesemények",
+                "site": "Webhelyüzenetek",
+                "warning": "Figyelmeztetések",
+                "error": "Hibák",
+                "app": "Alkalmazásesemények"
+            }
         },
         "profileRemovalWarning": "Biztosan el akarod távolítani ezt a profilt?\n\nEz a művelet nem vonható vissza.",
         "settingsResetWarning": "Biztosan vissza akarod állítani a beállításokat?\n\nVESZÉLY: Ez a művelet visszafordíthatatlan, és visszaállítja az egész konfigurációdat!",
@@ -780,5 +1478,7 @@
         "desInputSubtitle": "Dinamikusan hozzáadott beállítás",
         "engineTextFileHint": "A fájl tartalmát illeszd be, ne az elérési útját. Hagyd üresen az alapértelmezett értékekhez. A módosítások újraindítják a motort."
     },
-    "contributors": ["Mesterséges intelligencia"]
+    "contributors": [
+        "Mesterséges intelligencia"
+    ]
 }

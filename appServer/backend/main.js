@@ -172,10 +172,8 @@ function createAndTrackWindow() {
 
 		if(initialLoad) {
 			initialLoad = false;
-			// Bring Pena back if it was running last time, but never start a download on launch.
-			setupReady.then(() => {
-				if(store.get('localAIAutoStart', false) && !independenceEnabled()) void localAISetup.run({ allowDownload: false });
-			});
+			// Server-side Pena LLM is retired; clear any legacy auto-start flag so it never launches or downloads.
+			if(store.get('localAIAutoStart', false)) store.set('localAIAutoStart', false);
 		}
 	}
 	win.on('terms-accepted', startServices);

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>When Stockfish Disagrees With Your Chess Book / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Auditing 120 chess book lessons with Stockfish depth 14: why 95.8% hold up and when losing 36 to 80 centipawns for a clear human plan is the right trade.">
+    <meta property="og:title" content="When Stockfish Disagrees With Your Chess Book / A.C.A.S">
+    <meta property="og:description" content="Auditing 120 chess book lessons with Stockfish depth 14: why 95.8% hold up and when losing 36 to 80 centipawns for a clear human plan is the right trade.">
+    <meta property="og:url" content="https://acaschess.com/blog/when-stockfish-disagrees-with-chess-books/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-books-vs-stockfish-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of an open chess textbook with a bookmark ribbon and a curved engine move arrow floating above the page">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="When Stockfish Disagrees With Your Chess Book / A.C.A.S">
+    <meta name="twitter:description" content="Auditing 120 chess book lessons with Stockfish depth 14: why 95.8% hold up and when losing 36 to 80 centipawns for a clear human plan is the right trade.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-books-vs-stockfish-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of an open chess textbook with a bookmark ribbon and a curved engine move arrow floating above the page">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/when-stockfish-disagrees-with-chess-books/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"When Stockfish Disagrees With Your Chess Book: Auditing 120 Classic Lessons","description":"Auditing 120 chess book lessons with Stockfish depth 14: why 95.8% hold up and when losing 36 to 80 centipawns for a clear human plan is the right trade.","datePublished":"2026-12-12","url":"https://acaschess.com/blog/when-stockfish-disagrees-with-chess-books/","image":"https://acaschess.com/assets/images/blog/blog-books-vs-stockfish-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/when-stockfish-disagrees-with-chess-books/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"When Stockfish Disagrees With Chess Books","item":"https://acaschess.com/blog/when-stockfish-disagrees-with-chess-books/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-books-vs-stockfish-hero.jpg" alt="Hand-drawn ink sketch of an open chess textbook with a bookmark ribbon and a curved engine move arrow floating above the page">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>When Stockfish Disagrees With Chess Books</span>
+                    </nav>
+                    <h1>When Stockfish Disagrees With Your Chess Book (120 Lessons Audited)</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>6 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>While building Pena's book-grounded eval suite, I ran Stockfish at depth 14 across <strong>120 teaching positions</strong> from eight chess textbooks and trainer manuals (covering <code>0-600</code> up to <code>1300-1600</code> Elo). I wanted to see how often classic book moves actually hold up against a modern engine.</p>
+                    <p>Stockfish agreed with the book in <strong>95.8%</strong> of positions. In the other <strong>4.2%</strong>, the book gave up <strong>36 to 80 centipawns</strong> for a simpler human plan. Unless the eval drops by 150+ centipawns or walks into a concrete tactic, the book move is still the one you want to learn.</p>
+
+                    <!-- SVG Chart 1: 120-Lesson Stockfish Audit Breakdown -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 192" role="img" aria-label="Horizontal bar chart showing 120 audited chess book lessons splitting into 95.8% Stockfish agreement and 4.2% sound human-plan trade-offs costing 36 to 80 centipawns">
+                            <rect x="0" y="0" width="760" height="192" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Stockfish Depth-14 Check Across 120 Chess Book Lessons</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">Sampled across 8 chess books and 4 Elo bands (0-600, 600-1000, 1000-1300, 1300-1600).</text>
+
+                            <!-- Gridlines x=245 (0%) to x=665 (100%) -> 4.2px per % -->
+                            <line x1="245" y1="62" x2="245" y2="152" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="350" y1="62" x2="350" y2="152" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="455" y1="62" x2="455" y2="152" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="560" y1="62" x2="560" y2="152" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="665" y1="62" x2="665" y2="152" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Row 1: Engine agrees (115 / 120 = 95.8%) -->
+                            <text x="235" y="90" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">Engine agrees (115 / 120)</text>
+                            <rect x="245" y="74" width="402.4" height="22" rx="4" fill="#2c7a5b"/>
+                            <text x="655" y="90" font-family="Mona Sans, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">95.8%</text>
+
+                            <!-- Row 2: Sound human-plan trade-off (5 / 120 = 4.2%, -36 to -80 cp) -->
+                            <text x="235" y="132" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Human plan trade-off (5 / 120)</text>
+                            <rect x="245" y="116" width="18" height="22" rx="3" fill="#3b82f6"/>
+                            <text x="271" y="132" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">4.2% (-36 to -80 cp, all sound &amp; playable)</text>
+
+                            <text x="245" y="172" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0%</text>
+                            <text x="350" y="172" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">25%</text>
+                            <text x="455" y="172" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">50%</text>
+                            <text x="560" y="172" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">75%</text>
+                            <text x="665" y="172" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">100%</text>
+                        </svg>
+                    </figure>
+
+                    <h2>Losing 47 centipawns for a clearer plan</h2>
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-book-silman-nd5.svg" alt="Strategy book position comparing human outpost move Nd5 in blue (+0.13) against Stockfish pawn break f5 in green (+0.60)">
+                        <div>
+                            <p>Take this <code>1000-1300</code> lesson: <code>r1qr2k1/p3ppbp/2bp1np1/1p6/3BPP2/1BN2Q1P/PPP3P1/3R1RK1 w - b6 0 15</code>. The book teaches <strong><code>15.Nd5</code></strong> (blue arrow). After <code>...Bxd5 exd5</code>, White fixes a backward pawn on <code>e7</code> and gets a clean half-open file for the rooks.</p>
+                            <p>Stockfish wants <strong><code>15.f5!</code></strong> right away (green arrow, <code>+0.60</code> vs <code>+0.13</code> for <code>Nd5</code>, a <code>47 cp</code> gap). After <code>15.f5 a5 16.fxg6 hxg6</code>, both wings blow open at once. Easy for a 3500 engine, messy for a 1200 human. Trading 47 centipawns for a simple plan with no counterplay is a good deal.</p>
+                        </div>
+                    </div>
+
+                    <h2>Showing the plan one move early</h2>
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-book-rook-lift-rf3.svg" alt="Same-side castling French structure comparing thematic rook lift Rf3 in blue (+0.32) against Stockfish knight move Nf3 in green (+0.75)">
+                        <div>
+                            <p>Same thing in this <code>1300-1600</code> position: <code>r1bq1rk1/pp2bppp/2n1p3/2ppP3/3P1P2/2PB4/PP1N2PP/R1BQ1RK1 w - - 0 12</code>. Both kings are castled kingside and White has the usual French pawn chain on <code>e5</code> and <code>f4</code>.</p>
+                            <p>The book plays <strong><code>12.Rf3</code></strong> (blue arrow, <code>+0.32</code>) to demonstrate the third-rank rook lift to <code>h3</code> without pushing pawns in front of White's own king. Stockfish prefers <strong><code>12.Nf3</code></strong> first (green arrow, <code>+0.75</code>, a <code>43 cp</code> gap) to finish development before lifting the rook. White is better either way; the author just shows the rook lift first so the idea sticks.</p>
+                        </div>
+                    </div>
+
+                    <h2>All 5 disagreements</h2>
+                    <p>All five disagreements across the 120 positions were small <code>36</code> to <code>80 cp</code> gaps where the book move stayed completely playable:</p>
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Lesson Theme</th>
+                                    <th>Book Move</th>
+                                    <th>Stockfish #1</th>
+                                    <th>Eval Gap</th>
+                                    <th>Why the Human Author Chose It</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Space without locking play</strong></td>
+                                    <td><code>Rab1 / b5</code> (<code>-1.10</code>)</td>
+                                    <td><code>Bc1</code> (<code>-0.74</code>)</td>
+                                    <td><code>-36 cp</code></td>
+                                    <td>Teaches active queenside mobilization over a hard-to-spot backward bishop reroute</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Same-side castling rook lift</strong></td>
+                                    <td><code>Rf3</code> (<code>+0.32</code>)</td>
+                                    <td><code>Nf3</code> (<code>+0.75</code>)</td>
+                                    <td><code>-43 cp</code></td>
+                                    <td>Demonstrates the <code>Rf3-h3</code> attack motif without weakening king shelter pawns</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Central outpost &amp; half-open file</strong></td>
+                                    <td><code>Nd5</code> (<code>+0.13</code>)</td>
+                                    <td><code>f5</code> (<code>+0.60</code>)</td>
+                                    <td><code>-47 cp</code></td>
+                                    <td>Clear fixed target on <code>e7</code> instead of double-edged mutual wing attacks</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Early king safety</strong></td>
+                                    <td><code>O-O</code> (<code>+2.22</code>)</td>
+                                    <td><code>Bb5</code> (<code>+3.01</code>)</td>
+                                    <td><code>-79 cp</code></td>
+                                    <td>Reinforces castling habit in an already winning beginner position</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lucena 4th-rank rook bridge</strong></td>
+                                    <td><code>Rf4</code> (<code>+3.96</code>)</td>
+                                    <td><code>Rd1</code> (<code>+4.76</code>)</td>
+                                    <td><code>-80 cp</code></td>
+                                    <td>Both win easily; <code>Rf4</code> teaches the universal bridge pattern students remember</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>The last two rows look scariest on an eval bar, but <code>-79 cp</code> or <code>-80 cp</code> barely matters when you're already winning (see <a href="../how-chess-eval-and-blunders-work/">how chess eval bars work</a>). Dropping from <code>+4.76</code> to <code>+3.96</code> in a Lucena endgame changes White's win probability by less than 1%, and <code>Rf4</code> teaches the 4th-rank bridge you actually need in real games.</p>
+
+                    <h2>Studying books and videos with A.C.A.S</h2>
+                    <p>Good rule of thumb: <strong>ignore 30 to 80 centipawn disagreements</strong> if the book's plan makes sense, and <strong>only stop to check when the eval swings by 150+ centipawns</strong> or flags a tactic you missed.</p>
+                    <p>If you're reading chess PDFs or watching YouTube lectures on PC, you don't need to type in FENs by hand:</p>
+                    <ol>
+                        <li>Turn on <a target="_blank" href="../../app/?shl=ghostScreenCapture">Screenshare</a> in the A.C.A.S GUI and pick your PDF reader or browser window. The <a href="../reading-chessboards-from-screen-pixels/">2 ms pixel reader</a> locks onto diagram boards automatically.</li>
+                        <li>Enable <a target="_blank" href="../../app/?shl=learningMode">Learning Mode</a> and <a target="_blank" href="../../app/?shl=enableMoveRatings">Move Ratings</a> so arrows don't spoil the move before you try your own idea.</li>
+                        <li>Pop out the <a target="_blank" href="../../app/?shl=pip">Floating Panel</a> next to your book and turn on <a target="_blank" href="../../app/?shl=penaEnabled">Pena AI Coach</a> (or paste diagrams into <a href="../../coach/">/coach/</a>) if you want to ask why Stockfish prefers <code>f5</code> over <code>Nd5</code>.</li>
+                    </ol>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../dynamic-chess-settings-and-profiles/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">Why Static Engine Configs Break After Move 20</span></a>
+                        <a href="../why-chess-ratings-dont-match/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Why Chess.com, Lichess, and FIDE Ratings Don't Match</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="rook" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

@@ -48,13 +48,15 @@
     top: 50%;
     right: 0;
     transform: translateY(-50%);
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: var(--dynamic-setting-shortcut-size);
     height: var(--dynamic-setting-shortcut-size);
     padding: 0;
-    border: 1px solid transparent;
+    border: 2px solid transparent;
+    border-bottom-width: 4px;
     border-radius: 5px;
     background: transparent;
     color: rgb(255 255 255 / 65%);
@@ -64,7 +66,7 @@
     opacity: 0;
     pointer-events: none;
     cursor: pointer;
-    transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+    transition: opacity 120ms ease, background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 .custom-input:is(:hover, :focus-within) > .dynamic-setting-copy > .dynamic-setting-title-row > .dynamic-setting-shortcut,
 .custom-input:is(:hover, :focus-within) > .dynamic-setting-title-row > .dynamic-setting-shortcut,
@@ -77,8 +79,17 @@
 .dynamic-setting-shortcut:focus-visible {
     color: white;
     background: rgb(255 255 255 / 10%);
-    outline: 2px solid rgb(255 255 255 / 30%);
-    outline-offset: 1px;
+    border-color: rgb(255 255 255 / 28%);
+    border-bottom-width: 4px;
+}
+.dynamic-setting-shortcut:focus-visible {
+    outline: 2px solid rgb(255 255 255 / 45%);
+    outline-offset: 2px;
+}
+.dynamic-setting-shortcut:active {
+    height: calc(var(--dynamic-setting-shortcut-size) - 2px);
+    border-bottom-width: 2px;
+    transform: translateY(calc(-50% + 1px));
 }
 .dynamic-setting-shortcut.is-dynamic {
     color: rgb(255 255 255 / 85%);

@@ -9,16 +9,36 @@ const download = document.querySelector('#download');
 const status = document.querySelector('#status');
 const log = document.querySelector('#log');
 const diagnostics = document.querySelector('#diagnostics');
+const diagnosticsSummary = diagnostics.querySelector('summary');
 let worker;
 let workerErrorTimer;
 let outputUrl;
 let ready = false;
 let generation = 0;
 
+function syncDiagnostics() {
+    const empty = !log.textContent.trim();
+    diagnostics.dataset.empty = String(empty);
+    if(empty) {
+        diagnostics.open = false;
+        diagnostics.setAttribute('aria-disabled', 'true');
+        diagnosticsSummary?.setAttribute('tabindex', '-1');
+    } else {
+        diagnostics.removeAttribute('aria-disabled');
+        diagnosticsSummary?.removeAttribute('tabindex');
+    }
+}
+
+diagnosticsSummary?.addEventListener('click', event => {
+    if(diagnostics.dataset.empty === 'true') event.preventDefault();
+});
+syncDiagnostics();
+
 function setStatus(message, error = false) {
     status.textContent = message;
     status.dataset.error = String(error);
-    if(error) diagnostics.open = true;
+    syncDiagnostics();
+    if(error && diagnostics.dataset.empty !== 'true') diagnostics.open = true;
 }
 
 function finish() {
@@ -98,7 +118,7 @@ form.addEventListener('submit', async event => {
     const run = ++generation;
     clearDownload();
     log.textContent = '';
-    diagnostics.open = false;
+    syncDiagnostics();
     convert.disabled = true;
     weights.disabled = true;
     chooseWeights.disabled = true;
@@ -113,6 +133,7 @@ form.addEventListener('submit', async event => {
             if(run !== generation) return;
             const message = event.message || 'Could not load or run the worker.';
             log.textContent += `Worker error: ${message}\n`;
+            syncDiagnostics();
             clearTimeout(workerErrorTimer);
             workerErrorTimer = setTimeout(() => {
                 if(run !== generation) return;
@@ -129,6 +150,7 @@ form.addEventListener('submit', async event => {
             if(run !== generation) return;
             if(data.type === 'log') {
                 log.textContent += `${data.line}\n`;
+                syncDiagnostics();
             } else if(data.type === 'error') {
                 setStatus(`Conversion failed: ${data.message}`, true);
                 finish();

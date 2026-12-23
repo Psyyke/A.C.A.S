@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Chess } from '../../libraries/chessjs/chess.js';
-import { factSheet, citations } from '../factsheet.js';
+import { factSheet, citations } from '../legacy/factsheet.js';
 
 const closedFile = '4r1k1/pp3ppp/2p5/3p4/3Pn3/2PBB3/P4PPP/3R2K1 w - - 0 22';
 const promptCount = sheet => (sheet.sheet.match(/^\[[^\]]+\]/gm) || []).length;

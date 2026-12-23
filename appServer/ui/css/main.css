@@ -498,7 +498,7 @@ body.panels-collapsed #panelResizer { display: none; }
     border-top: var(--server-divider);
 }
 #console-toolbar button { padding: 0.4em 0.6em; font-size: var(--server-body-text); font-weight: 500; }
-#open-local-ai { padding-inline: 0.8em; font-size: var(--server-body-text); font-weight: 600; white-space: nowrap; }
+#open-local-ai { display: none !important; padding-inline: 0.8em; font-size: var(--server-body-text); font-weight: 600; white-space: nowrap; }
 #open-local-ai .bi-stars { display: inline-block; transition: color 0.25s ease, filter 0.25s ease; }
 @media (prefers-reduced-motion: reduce) {
     #open-local-ai .bi-stars { transition: none; }

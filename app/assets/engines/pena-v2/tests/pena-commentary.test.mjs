@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Chess } from '../../libraries/chessjs/chess.js';
-import { CommentaryStream, sourceSentences } from '../commentary.js';
-import { CoachingChecks, moveRationale } from '../coaching.js';
-import { moveIntent, questionLead, QuestionAnswer } from '../questions.js';
-import { decodeExplanation } from '../position.js';
+import { CommentaryStream, sourceSentences } from '../legacy/commentary.js';
+import { CoachingChecks, moveRationale } from '../legacy/coaching.js';
+import { moveIntent, questionLead, QuestionAnswer } from '../legacy/questions.js';
+import { decodeExplanation } from '../legacy/position.js';
 
 const start = new Chess().fen();
 const review = (fen, move, { best = move, pv = [move], bestPv = [best], loss = 0, provisional = false } = {}) => ({
@@ -47,7 +47,7 @@ test('Pena preserves a concrete own-move reason and the useful checked reply, wi
         assert.ok(result.text.startsWith(previous));
         previous = result.text;
     } });
-    assert.match(result.text, /^Nf3, bringing the knight into reach of d4 and e5/);
+    assert.match(result.text, /^Nf3, covering d4 and e5/);
     assert.match(result.text, /After Nf3, Black could reply with d5, challenging the center/);
     assert.doesNotMatch(result.text, /Your Nf3|moves the knight from|Nice|good move/);
     assert.equal(result.presentation.emptyReason, null);

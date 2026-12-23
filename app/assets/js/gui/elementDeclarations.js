@@ -35,6 +35,7 @@ export const noInstancesSitesElem = document.querySelector('#no-instances-sites'
 export const seeSupportedSitesBtn = document.querySelector('#see-supported-sites-btn');
 export const screenBoardBtn = document.querySelector('#screen-board-btn');
 export const screenBoardStatusElem = document.querySelector('#screen-board-status');
+export const localPlayBtn = document.querySelector('#local-play-btn');
 
 export const ttsNameDropdownElem = document.querySelector('#tts-name-dropdown');
 export const ttsSpeedRangeElem = document.querySelector('#tts-speed-range');

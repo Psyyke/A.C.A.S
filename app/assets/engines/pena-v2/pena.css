@@ -64,7 +64,7 @@
     gap: 4px;
     box-sizing: border-box;
     min-width: 0;
-    padding: 8px;
+    padding: 8px 8px 4px;
     font-size: 11px;
     text-align: center;
     opacity: 0.85;
@@ -256,6 +256,10 @@
     outline: none;
 }
 
+.pena-slide-sentence .pena-reference:hover {
+    background: transparent;
+}
+
 .pena-reference {
     cursor: pointer;
 }
@@ -408,7 +412,7 @@
     display: none;
 }
 
-.pena-window :is(.pena-setup, .pena-server-download) {
+.pena-window :is(.pena-setup, .pena-server-download, .pena-browser-download, .pena-use-minimal) {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -426,9 +430,15 @@
     cursor: pointer;
 }
 
-.pena-window :is(.pena-setup, .pena-server-download):hover:not(:disabled) { background: rgb(255 255 255 / 10%); }
-.pena-window :is(.pena-setup, .pena-server-download):focus-visible { outline: 2px solid #bfe1ff; outline-offset: 3px; }
-.pena-window :is(.pena-setup, .pena-server-download)[hidden] { display: none; }
+.pena-window .pena-use-minimal {
+    background: transparent;
+    color: rgb(255 255 255 / 65%);
+    border-color: rgb(255 255 255 / 8%);
+}
+
+.pena-window :is(.pena-setup, .pena-server-download, .pena-browser-download, .pena-use-minimal):hover:not(:disabled) { background: rgb(255 255 255 / 10%); }
+.pena-window :is(.pena-setup, .pena-server-download, .pena-browser-download, .pena-use-minimal):focus-visible { outline: 2px solid #bfe1ff; outline-offset: 3px; }
+.pena-window :is(.pena-setup, .pena-server-download, .pena-browser-download, .pena-use-minimal)[hidden] { display: none; }
 
 .pena-notice {
     margin: 0;
@@ -456,10 +466,13 @@
 
 .pena-variation {
     position: absolute;
-    inset: 0;
     z-index: 3;
-    width: 100%;
-    height: 100%;
+    opacity: 0;
+    transition: opacity 220ms ease;
+}
+
+.pena-variation.is-visible {
+    opacity: 1;
 }
 
 .pena-variation .pena-variation-board.cg-wrap {
@@ -478,7 +491,7 @@
     max-width: 420px;
     margin-inline: auto;
     display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 6px;
     padding: 6px 8px;
@@ -488,6 +501,22 @@
     border-radius: 10px;
     box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
     backdrop-filter: blur(12px);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.pena-variation-actions.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pena-variation,
+    .pena-variation-actions {
+        transition: none;
+        transform: none;
+    }
 }
 
 .pena-variation-actions button {
@@ -531,8 +560,7 @@
     cursor: default;
 }
 
-/* Keep the translucent background and its single blur on the movable window,
-   rather than on a separate negative-z-index layer inside it. */
+/* Put the outer window blur on ::before so nested overlay drawers can apply their own backdrop-filter. */
 .pena-window {
     box-sizing: border-box;
     position: fixed;
@@ -546,25 +574,28 @@
     max-height: calc(100vh - 16px);
     max-height: calc(100dvh - 16px);
     color: white;
-    border: 2px solid rgb(255 255 255 / 30%);
-    border-bottom-width: 10px;
+    border: 0;
     border-radius: 5px;
     box-shadow: 0 18px 60px rgb(0 0 0 / 35%);
-    background-color: rgb(255 255 255 / 4%);
-    -webkit-backdrop-filter: blur(15px);
-    backdrop-filter: blur(15px);
-    background-image:
-        var(--header-background-grain-image, var(--background-grain-image, none)),
-        linear-gradient(to bottom right, rgb(0 0 0 / 2%), rgb(0 0 0 / 14%) 48%, rgb(0 0 0 / 42%));
-    background-size: 160px 160px, 100% 100%;
-    background-repeat: repeat, no-repeat;
-    background-clip: padding-box;
-    --scrollbar-track-background: rgb(255 255 255 / 3%);
+    background: transparent;
+    --scrollbar-track-background: rgb(255 255 255 / 8%);
     scrollbar-color: var(--scrollbar-thumb-background) var(--scrollbar-track-background);
     overflow: clip;
 }
 
+.pena-window::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+}
+
 .pena-window > .pena-container {
+    box-sizing: border-box;
     position: relative;
     z-index: 0;
     display: flex;
@@ -574,7 +605,16 @@
     min-width: 0;
     overflow: clip;
     padding: 0;
-    background-color: rgb(0 0 0 / 6%);
+    border: 2px solid rgb(255 255 255 / 30%);
+    border-bottom-width: 10px;
+    border-radius: inherit;
+    background-color: rgb(0 0 0 / 10%);
+    background-image:
+        var(--header-background-grain-image, var(--background-grain-image, none)),
+        linear-gradient(to bottom right, rgb(0 0 0 / 2%), rgb(0 0 0 / 14%) 48%, rgb(0 0 0 / 42%));
+    background-size: 160px 160px, 100% 100%;
+    background-repeat: repeat, no-repeat;
+    background-clip: padding-box;
 }
 
 .pena-window[hidden],
@@ -656,12 +696,60 @@
 }
 
 .pena-window .pena-window-body {
+    position: relative;
     flex: 1;
-    gap: 4px;
+    gap: 0;
     min-height: 0;
     padding: 0;
     border-radius: 0;
     overflow: clip;
+}
+
+.pena-window .pena-chat-wrap {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: clip;
+    --chat-top-fade: 0;
+    --chat-bottom-fade: 0;
+}
+
+.pena-window .pena-chat-wrap::before,
+.pena-window .pena-chat-wrap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 19px;
+    pointer-events: none;
+    z-index: 3;
+    transition: opacity 0.18s ease;
+}
+
+.pena-window .pena-chat-wrap::before {
+    top: 0;
+    background: linear-gradient(
+        to bottom,
+        rgb(0 0 0 / 21%) 0%,
+        rgb(0 0 0 / 7.5%) 50%,
+        rgb(0 0 0 / 0%) 100%
+    );
+    box-shadow: inset 0 1px 0 rgb(0 0 0 / 12%);
+    opacity: var(--chat-top-fade, 0);
+}
+
+.pena-window .pena-chat-wrap::after {
+    bottom: 0;
+    background: linear-gradient(
+        to top,
+        rgb(0 0 0 / 21%) 0%,
+        rgb(0 0 0 / 7.5%) 50%,
+        rgb(0 0 0 / 0%) 100%
+    );
+    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 12%);
+    opacity: var(--chat-bottom-fade, 0);
 }
 
 .pena-window .pena-chat-log {
@@ -720,11 +808,13 @@
 
 .pena-message-user {
     align-self: flex-end;
+    font-size: 15px;
     background: rgb(255 255 255 / 14%);
 }
 
 .pena-message-assistant {
     align-self: flex-start;
+    font-size: 15px;
 }
 
 .pena-evidence-warning {
@@ -749,13 +839,23 @@
 
 .pena-window-body p {
     margin: 0;
+    padding: 4px 8px;
 }
 
-.pena-language-note {
+.pena-language-note,
+.pena-minimal-note {
     flex: none;
     font-size: 11px;
     line-height: 1.35;
     color: rgb(255 255 255 / 55%);
+}
+
+.pena-minimal-note {
+    cursor: pointer;
+}
+
+.pena-minimal-note:hover {
+    color: rgb(255 255 255 / 80%);
 }
 
 .pena-answer.pena-answer-quiet {
@@ -774,7 +874,7 @@
 #pena-floaty,
 #pena-floaty * {
     scrollbar-width: thin;
-    scrollbar-color: var(--scrollbar-thumb-background) transparent;
+    scrollbar-color: var(--scrollbar-thumb-background) var(--scrollbar-track-background);
 }
 
 @supports selector(::-webkit-scrollbar) {
@@ -786,6 +886,11 @@
         scrollbar-color: auto;
     }
 
+    .pena-window .pena-chat-log::-webkit-scrollbar-track {
+        background: var(--scrollbar-track-background);
+        border-radius: 0;
+    }
+
     .pena-window ::-webkit-scrollbar-button,
     #pena-floaty ::-webkit-scrollbar-button {
         display: none;
@@ -793,9 +898,30 @@
 }
 
 .pena-checks summary {
-    display: flex;
+    display: inline-flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 6px 10px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px 6px 4px 2px;
+    border-radius: 4px;
+    color: rgb(255 255 255 / 68%);
+    font-weight: 600;
+    line-height: 1;
+    opacity: 1;
+    outline: none;
+    transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.pena-checks summary:hover {
+    color: rgb(255 255 255 / 94%);
+    background: rgb(255 255 255 / 7%);
+}
+
+.pena-checks summary:focus-visible {
+    outline: 1.5px solid rgb(255 255 255 / 42%);
+    outline-offset: 2px;
 }
 
 .pena-answer-meta {
@@ -823,8 +949,8 @@
 .pena-check-count {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 2px 0;
+    gap: 6px;
+    padding: 0;
 }
 
 .pena-check-count svg {
@@ -833,9 +959,41 @@
     height: 14px;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.75;
+    stroke-width: 1.9;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+.pena-check-count .pena-check-box {
+    fill: currentColor;
+    fill-opacity: 0.14;
+    stroke-width: 1.5;
+}
+
+.pena-check-caret {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: -2px;
+}
+
+.pena-check-chevron {
+    display: block;
+    flex: none;
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.55;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.pena-checks[open] > summary .pena-check-chevron {
+    transform: rotate(90deg);
+    opacity: 0.85;
 }
 
 .pena-window .pena-answer {
@@ -847,6 +1005,15 @@
     border-radius: 5px;
     font-size: 15px;
     overflow: visible;
+}
+
+.pena-window .pena-welcome {
+    margin: 8px 8px 0;
+    padding: 10px;
+    background-color: rgb(0 0 0 / 10%);
+    border-radius: 5px;
+    font-size: 15px;
+    line-height: 1.6;
 }
 
 .pena-window :is(.pena-answer, .pena-original, .pena-original summary):focus {
@@ -912,7 +1079,8 @@
     }
 
     .pena-window > .pena-container {
-        border-top: 2px solid rgb(255 255 255 / 30%);
+        border-width: 2px 0 0;
+        border-radius: 0;
     }
 
     .pena-window .pena-window-header {
@@ -972,6 +1140,13 @@
     .pena-resize-handle {
         display: none;
     }
+
+    .pena-demo-pill,
+    .pena-quick-chip,
+    .pena-whatif-filter {
+        min-height: 30px;
+        padding-inline: 10px;
+    }
 }
 .pena-loading {
     display: grid;
@@ -979,6 +1154,14 @@
     font-size: 11px;
     text-align: center;
     opacity: 0.85;
+}
+
+.pena-loading p {
+    margin: 0;
+}
+
+.pena-window .pena-voice-progress:not([hidden]) ~ .pena-chat-wrap .pena-loading {
+    padding-top: 2px;
 }
 
 :is(#pena-floaty, .pena-window .pena-voice-progress) progress,
@@ -1055,16 +1238,28 @@
 .pena-checks ul {
     display: grid;
     gap: 4px;
-    margin: 6px 0 0;
-    padding: 0;
+    margin: 6px 0 2px 6px;
+    padding: 0 0 0 10px;
+    border-left: 1.5px solid rgb(255 255 255 / 14%);
     list-style: none;
     font-size: 12px;
+    font-weight: 500;
     line-height: 1.4;
+    color: rgb(255 255 255 / 80%);
+}
+
+.pena-checks li {
+    position: relative;
+    padding-left: 14px;
 }
 
 .pena-checks li::before {
-    content: '\2713  ';
-    color: rgb(255 255 255 / 75%);
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: rgb(255 255 255 / 62%);
+    font-weight: 700;
 }
 
 .pena-checks li[data-state="skipped"] {
@@ -1213,3 +1408,593 @@
 .pena-answer .pena-md-heading { font-weight: 650; color: #fff; }
 .pena-answer.pena-answer-error { color: #f3b4a8; font-style: italic; }
 [data-pena-mobile-hidden="true"] { display: none !important; }
+
+/* Live Board Teaching 2.0 — PowerPoint Storyboard Sentences & Concept Demo Studio */
+.pena-slide-sentence {
+    border-radius: 4px;
+    padding: 3.5px 2px;
+    margin: -3.5px -2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    cursor: pointer;
+    transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pena-slide-sentence:not(.is-active-slide):hover {
+    background: rgb(255 255 255 / 9%);
+    color: #fff;
+}
+
+.pena-slide-sentence.is-active-slide {
+    background: rgb(255 255 255 / 16%);
+    box-shadow: inset 0 -2px 0 rgb(255 255 255 / 62%);
+    color: #fff;
+}
+
+.pena-demo-prose {
+    white-space: normal;
+}
+
+.pena-concept-demo-controls {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.pena-demo-steps {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    padding: 2px 1px;
+    margin: -2px -1px;
+}
+
+.pena-demo-steps::-webkit-scrollbar {
+    display: none;
+}
+
+.pena-demo-pill {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: rgb(255 255 255 / 84%);
+    background: rgb(255 255 255 / 6%);
+    border: 1.5px solid rgb(255 255 255 / 18%);
+    border-bottom-width: 3.5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease, border-bottom-width 0.08s ease;
+}
+
+.pena-demo-pill:active:not(:disabled) {
+    border-bottom-width: 1.5px;
+    transform: translateY(2px);
+}
+
+.pena-demo-pill svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pena-demo-pill:not(.is-active-slide):hover:not(:disabled),
+.pena-demo-pill:not(.is-active-slide):focus-visible:not(:disabled) {
+    background: rgb(255 255 255 / 14%);
+    border-color: rgb(255 255 255 / 28%);
+    color: #fff;
+    outline: none;
+}
+
+.pena-demo-pill:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.pena-demo-pill.is-active-slide,
+.pena-demo-pill.is-active-slide:hover:not(:disabled),
+.pena-demo-pill.is-active-slide:focus-visible:not(:disabled) {
+    background: rgb(255 255 255 / 22%);
+    border-color: rgb(255 255 255 / 62%);
+    color: #fff;
+    outline: none;
+}
+
+.pena-demo-pill.pena-demo-nav {
+    width: 26px;
+    padding: 0;
+}
+
+.pena-demo-pill.pena-demo-back {
+    margin-left: auto;
+    width: 26px;
+    padding: 0;
+    color: rgb(255 255 255 / 88%);
+    background: rgb(255 255 255 / 8%);
+    border-color: rgb(255 255 255 / 18%);
+}
+
+.pena-demo-pill.pena-demo-back.is-confirmed {
+    color: #fff;
+    background: rgb(255 255 255 / 22%);
+    border-color: rgb(255 255 255 / 62%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pena-slide-sentence,
+    .pena-demo-pill,
+    .pena-quick-chip {
+        transition: none;
+    }
+}
+
+/* Curated quick-coaching prompts bar + categorized drawer */
+.pena-question-form[hidden],
+.pena-quick-prompts[hidden] {
+    display: none;
+}
+
+.pena-quick-prompts {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: none;
+    padding: 6px 10px;
+    border-top: 1px solid rgb(255 255 255 / 8%);
+    background: rgb(0 0 0 / 10%);
+}
+
+.pena-quick-prompts:not([hidden]) + .pena-question-form {
+    margin-top: -4px;
+}
+
+.pena-quick-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.pena-quick-row .pena-quick-chip {
+    flex: none;
+    white-space: nowrap;
+}
+
+.pena-quick-row .pena-quick-chip[hidden] {
+    display: none;
+}
+
+.pena-chat-suggestions {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+    margin-top: 4px;
+    padding: 4px 10px 8px;
+    overflow: hidden;
+}
+
+.pena-chat-suggestions[hidden] {
+    display: none;
+}
+
+.pena-chat-suggestion {
+    appearance: none;
+    box-sizing: border-box;
+    flex: none;
+    white-space: nowrap;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: rgb(255 255 255 / 68%);
+    background: rgb(255 255 255 / 5%);
+    border: 1.5px dashed rgb(255 255 255 / 20%);
+    border-bottom: 2.5px solid rgb(255 255 255 / 22%);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.pena-chat-suggestion[hidden] {
+    display: none;
+}
+
+.pena-chat-suggestion:active:not(:disabled) {
+    border-bottom-width: 1.5px;
+    margin-bottom: 1px;
+    transform: translateY(1px);
+}
+
+.pena-chat-suggestion:hover:not(:disabled),
+.pena-chat-suggestion:focus-visible:not(:disabled),
+.pena-chat-suggestion[aria-expanded="true"] {
+    color: #fff;
+    background: rgb(255 255 255 / 14%);
+    border-style: solid;
+    border-color: rgb(255 255 255 / 42%);
+    outline: none;
+}
+
+.pena-chat-suggestion:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.pena-quick-drawer {
+    box-sizing: border-box;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 210px;
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 10px 10px 8px;
+    background: rgb(0 0 0 / 26%);
+    border-top: 1px solid rgb(255 255 255 / 16%);
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 28%);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.pena-quick-drawer[hidden] {
+    display: none;
+}
+
+.pena-quick-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pena-quick-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    font-stretch: expanded;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 80%);
+    text-shadow: 0 1px 0 rgb(0 0 0 / 35%);
+    padding-inline: 2px;
+}
+
+.pena-quick-group-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.pena-quick-chip {
+    appearance: none;
+    box-sizing: border-box;
+    padding: 4px 9px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: rgb(255 255 255 / 86%);
+    background: rgb(255 255 255 / 6%);
+    border: 1.5px solid rgb(255 255 255 / 18%);
+    border-bottom-width: 4px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.pena-quick-chip:active:not(:disabled) {
+    border-bottom-width: 2px;
+    margin-bottom: 2px;
+    transform: translateY(2px);
+}
+
+.pena-quick-chip:not([aria-expanded="true"]):hover:not(:disabled),
+.pena-quick-chip:not([aria-expanded="true"]):focus-visible:not(:disabled) {
+    background: rgb(255 255 255 / 14%);
+    border-color: rgb(255 255 255 / 28%);
+    color: #fff;
+    outline: none;
+}
+
+.pena-quick-chip:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pena-quick-chip.pena-quick-more {
+    margin-inline-start: auto;
+    color: rgb(255 255 255 / 72%);
+    background: rgb(255 255 255 / 4%);
+}
+
+.pena-quick-chip.pena-quick-more[aria-expanded="true"],
+.pena-quick-chip[aria-expanded="true"],
+.pena-quick-chip[aria-expanded="true"]:hover:not(:disabled),
+.pena-quick-chip[aria-expanded="true"]:focus-visible:not(:disabled) {
+    background: rgb(255 255 255 / 22%);
+    border-color: rgb(255 255 255 / 60%);
+    color: #fff;
+    outline: none;
+}
+
+/* Interactive "What if..." Legal-Move Picker & Concept Mini-Board Picker */
+.pena-whatif-drawer,
+.pena-concepts-drawer {
+    box-sizing: border-box;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 210px;
+    max-height: 210px;
+    padding: 10px 10px 8px;
+    background: rgb(0 0 0 / 26%);
+    border-top: 1px solid rgb(255 255 255 / 16%);
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 28%);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.pena-whatif-drawer[hidden],
+.pena-concepts-drawer[hidden] {
+    display: none;
+}
+
+.pena-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-inline: 2px;
+}
+
+.pena-drawer-title {
+    font-size: 12px;
+    font-weight: 700;
+    font-stretch: expanded;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 80%);
+    text-shadow: 0 1px 0 rgb(0 0 0 / 35%);
+}
+
+.pena-drawer-close {
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    color: rgb(255 255 255 / 78%);
+    background: rgb(255 255 255 / 6%);
+    border: 1.5px solid rgb(255 255 255 / 18%);
+    border-bottom-width: 3.5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease, border-bottom-width 0.08s ease;
+}
+
+.pena-drawer-close:active:not(:disabled) {
+    border-bottom-width: 1.5px;
+    transform: translateY(2px);
+}
+
+.pena-drawer-close:hover,
+.pena-drawer-close:focus-visible {
+    color: #fff;
+    background: rgb(255 255 255 / 14%);
+    border-color: rgb(255 255 255 / 28%);
+    outline: none;
+}
+
+.pena-whatif-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.pena-whatif-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.pena-whatif-filter {
+    appearance: none;
+    box-sizing: border-box;
+    flex: none;
+    padding: 3px 8px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: rgb(255 255 255 / 74%);
+    background: rgb(255 255 255 / 5%);
+    border: 1.5px solid rgb(255 255 255 / 16%);
+    border-bottom-width: 3.5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease, border-bottom-width 0.08s ease;
+}
+
+.pena-whatif-filter:active:not(:disabled) {
+    border-bottom-width: 1.5px;
+    transform: translateY(2px);
+}
+
+.pena-whatif-filter:not([aria-pressed="true"]):hover,
+.pena-whatif-filter:not([aria-pressed="true"]):focus-visible {
+    color: #fff;
+    background: rgb(255 255 255 / 14%);
+    border-color: rgb(255 255 255 / 32%);
+    outline: none;
+}
+
+.pena-whatif-filter[aria-pressed="true"],
+.pena-whatif-filter[aria-pressed="true"]:hover,
+.pena-whatif-filter[aria-pressed="true"]:focus-visible {
+    color: #fff;
+    background: rgb(255 255 255 / 22%);
+    border-color: rgb(255 255 255 / 58%);
+    outline: none;
+}
+
+.pena-whatif-moves,
+.pena-concepts-list {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 5px;
+    overflow-y: auto;
+    padding: 2px 0;
+}
+
+.pena-quick-chip.is-top-tempting {
+    border-color: rgb(255 255 255 / 34%);
+    background: rgb(255 255 255 / 11%);
+}
+
+.pena-quick-chip.is-top-tempting:hover:not(:disabled) {
+    border-color: rgb(255 255 255 / 58%);
+    background: rgb(255 255 255 / 20%);
+}
+
+.pena-whatif-empty {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: rgb(255 255 255 / 60%);
+    padding: 4px 2px;
+}
+
+.pena-concept-term {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline dotted 1.5px rgb(255 255 255 / 52%);
+    text-underline-offset: 3px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background-color 0.12s ease, text-decoration-color 0.12s ease;
+}
+
+.pena-concept-term:hover,
+.pena-concept-term:focus-visible {
+    text-decoration-style: solid;
+    text-decoration-color: #ffffff;
+    color: #ffffff;
+    outline: none;
+}
+
+.pena-glossary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+/* Monochrome always-listening voice commands, read-aloud toggle & acoustic silk aura */
+.pena-window .pena-window-header .pena-icon-btn:is(.pena-mic, .pena-read-aloud)[aria-pressed="false"] {
+    color: rgb(255 255 255 / 55%);
+}
+
+.pena-window .pena-window-header .pena-icon-btn:is(.pena-mic, .pena-read-aloud)[aria-pressed="true"],
+.pena-window .pena-window-header .pena-icon-btn.pena-mic.is-listening {
+    color: #ffffff;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.pena-window .pena-window-header .pena-icon-btn:is(.pena-mic, .pena-read-aloud)[aria-pressed="true"]:hover,
+.pena-window .pena-window-header .pena-icon-btn.pena-mic.is-listening:hover {
+    background: rgb(255 255 255 / 8%);
+}
+
+.pena-window .pena-window-header .pena-icon-btn.pena-mic[aria-pressed="true"] .pena-mic-capsule,
+.pena-window .pena-window-header .pena-icon-btn.pena-mic.is-listening .pena-mic-capsule,
+.pena-window .pena-window-header .pena-icon-btn.pena-read-aloud[aria-pressed="true"] .pena-speaker-body {
+    fill: currentColor;
+}
+
+.pena-window .pena-window-header .pena-icon-btn:is(.pena-mic, .pena-read-aloud)[aria-pressed="true"] svg,
+.pena-window .pena-window-header .pena-icon-btn.pena-mic.is-listening svg {
+    filter: drop-shadow(0 0 5px rgb(255 255 255 / 45%));
+}
+
+.pena-window .pena-window-header .pena-icon-btn.pena-mic:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+@keyframes penaVoiceChipFlash {
+    0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 55%); background-color: rgb(255 255 255 / 26%); }
+    100% { box-shadow: 0 0 0 6px rgb(255 255 255 / 0%); }
+}
+
+.pena-quick-chip.is-voice-triggered {
+    animation: penaVoiceChipFlash 0.5s ease-out;
+}
+
+/* Keep clickable controls non-selectable while leaving chat prose, checked facts, and inputs selectable. */
+.pena-window :is(button:not(.pena-concept-term), summary, .pena-window-header, .pena-quick-prompts, .pena-chat-suggestions, .pena-drawer-header, .pena-quick-group-title, .pena-demo-controls, .pena-variation-bar, .pena-check-count) {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.pena-window :is(input, textarea) {
+    -webkit-user-select: text;
+    user-select: text;
+}

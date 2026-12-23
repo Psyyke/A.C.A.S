@@ -160,7 +160,7 @@ for(const mobile of [false, true]) {
         assert.equal(await welcome.locator('[data-screen-only-link="server"]').getAttribute('href'),
             'https://github.com/Psyyke/A.C.A.S/releases');
         assert.equal(await page.locator('#see-supported-sites-btn').isVisible(), false);
-        assert.equal(await page.title(), 'Chess Analysis with A.C.A.S');
+        assert.equal(await page.title(), 'Chess Analysis / A.C.A.S');
         assert.equal(await page.evaluate(() => captureRequests), 0, 'capture waits for the welcome dialog');
         await page.locator('[data-ghost-welcome-dismiss]').click();
         await page.waitForTimeout(500);

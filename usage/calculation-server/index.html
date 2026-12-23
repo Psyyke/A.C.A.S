@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Calculation Server &amp; Independence Mode / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Run native desktop chess engines locally with the A.C.A.S Calculation Server, skip the browser GUI in Independence Mode, and use pixel overlays.">
+    <meta property="og:title" content="Calculation Server &amp; Independence Mode / A.C.A.S">
+    <meta property="og:description" content="Run native desktop chess engines locally with the A.C.A.S Calculation Server, skip the browser GUI in Independence Mode, and use pixel overlays.">
+    <meta property="og:url" content="https://acaschess.com/usage/calculation-server/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/usage/usage-calc-server.jpg">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1903">
+    <meta property="og:image:height" content="907">
+    <meta property="og:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculation Server &amp; Independence Mode / A.C.A.S">
+    <meta name="twitter:description" content="Run native desktop chess engines locally with the A.C.A.S Calculation Server, skip the browser GUI in Independence Mode, and use pixel overlays.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/usage/usage-calc-server.jpg">
+    <meta name="twitter:image:alt" content="A.C.A.S showing three chessboards with engine move suggestions.">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/usage/calculation-server/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Calculation Server & Independence Mode | A.C.A.S Usage Guide","description":"Run desktop chess engines locally with the A.C.A.S Calculation Server, skip the browser GUI with Independence Mode, and use pixel tactical overlays.","mainEntityOfPage":"https://acaschess.com/usage/calculation-server/","image":"https://acaschess.com/assets/images/main.png","author":{"@type":"Person","name":"Haka"},"about":{"@type":"SoftwareApplication","name":"A.C.A.S","applicationCategory":"GameApplication","operatingSystem":"Web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Usage Guide","item":"https://acaschess.com/usage/"},{"@type":"ListItem","position":3,"name":"Local Server","item":"https://acaschess.com/usage/calculation-server/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/" aria-current="page"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content">
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Usage Guide</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Local Server</span>
+                    </nav>
+                    <h1 id="external">Calculation Server &amp; Independence Mode</h1>
+                    <nav class="usage-subnav" aria-label="Usage sections">
+                        <a href="../">Overview</a>
+                        <a href="../screenshare/">Screenshare</a>
+                        <a href="../calculation-server/" aria-current="page">Local Server</a>
+                        <a href="../engines/">Engines & Books</a>
+                        <a href="../settings/">Settings & Timing</a>
+                        <a href="../learning-and-pena/">Learning & Pena</a>
+                        <a href="../visuals-and-privacy/">Visuals & Privacy</a>
+                    </nav>
+                    <div class="guide-glance">
+                        <div class="guide-glance-item"><span class="guide-glance-label">What it unlocks</span><span class="guide-glance-value">Native Stockfish / Lc0 binaries, desktop screen overlays, and Independence Mode</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Connection</span><span class="guide-glance-value">Localhost WebSocket (default port 2800), stays on your PC</span></div>
+                        <div class="guide-glance-item"><span class="guide-glance-label">Platforms</span><span class="guide-glance-value">Windows, macOS, and Linux (X11 for screen overlays)</span></div>
+                    </div>
+                </section>
+                <section id="usage-finder" class="usage-finder" data-search-index="../../assets/data/site-search-index.json" data-site-root="../../" data-current-page="usage/calculation-server/">
+                    <button type="button" class="usage-finder-toggle" aria-expanded="false" aria-controls="usage-finder-panel"><i class="bi bi-search"></i><span>Find on this page</span><i class="bi bi-chevron-up usage-finder-chevron"></i></button>
+                    <div class="usage-finder-panel" id="usage-finder-panel">
+                        <input id="usage-finder-input" type="search" placeholder="Search this guide..." autocomplete="off" spellcheck="false" aria-label="Search this guide">
+                        <div class="usage-finder-list"></div>
+                        <p class="usage-finder-empty" hidden>Nothing here matches that. Try the <a href="../">Usage Guide overview</a> or <a href="../../troubleshoot/">Help</a>.</p>
+                    </div>
+                </section>
+                <section>
+                    <figure class="article-hero-figure">
+                        <img loading="lazy" alt="A.C.A.S Calculation Server desktop window showing connected Stockfish and Fairy engines with live UCI logs" src="../../assets/images/extgui.png">
+                        <figcaption>The Calculation Server running multiple native UCI engines locally with real-time UCI command logs.</figcaption>
+                    </figure>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Capability</th>
+                                    <th>Browser WASM only</th>
+                                    <th>With Calculation Server</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Engine formats</strong></td>
+                                    <td>Built-in WASM/ONNX engines only</td>
+                                    <td>Any native UCI engine binary (<code>.exe</code>, Linux, macOS)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Speed &amp; RAM</strong></td>
+                                    <td>Capped by browser tab memory and WASM speed</td>
+                                    <td>Full native AVX2/SIMD CPU threads and large hash tables</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Screen reading &amp; overlays</strong></td>
+                                    <td>Browser picker only, GUI tab arrows</td>
+                                    <td>Automatic board lock, click-through desktop overlays, Independence Mode</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pena AI Coach</strong></td>
+                                    <td>Full deterministic coaching in-browser (optional ZONOS3 WebGPU voice)</td>
+                                    <td>Pairs with connected native UCI engines inside the web GUI</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Getting started with the server</h2>
+                    <ol>
+                        <li><p class="tweaking" style="width: fit-content;"><a target="_blank" href="https://github.com/Psyyke/A.C.A.S/releases">Download Calculation Server</a></p><small>(Or compile it yourself, then open it)</small></li>
+                        <li><p>Click "Add Engine Binary" to add your chess engine.</p><small>(On Windows, look for a .exe)</small></li>
+                        <li><p>Enable <a target="_blank" href="../../app?shl=useExternalChessEngine">External Chess Engine</a> in the GUI.</p><small>(Otherwise A.C.A.S uses a built-in engine)</small></li>
+                        <li><p>Your engines appear as a list in the GUI. Click the one you want.</p><small>(Add engines in step 2 first)</small></li>
+                    </ol>
+
+                    <p>If the server is running but the GUI won't connect, check <strong>Server Port</strong> in Engine Settings. It must match the port shown in the Calculation Server. The GUI starts with 2800. The icon beside the server's port shows its status: spinning ring means it is waiting for the web GUI to connect, a checkmark in a circle means the web GUI is connected, and a warning triangle means an unauthorized connection was blocked. Hover over the port for details, or click it to change the port.</p>
+
+                    <h2 id="independent-mode">Independence mode</h2>
+                    <p>Turn on <strong>Independence mode</strong> in the Calculation Server's Settings to run engines without the web GUI. While it is on, the server stops hosting locally, reads the largest chessboard on your screen, and draws arrows directly over it. Click any engine card to start it, or use the middle button on the card to edit its settings. Keep the full board visible on one monitor (macOS needs Screen Recording permission; native Linux Wayland is not supported).</p>
+                    <p>You can run multiple engines at the same time, each with its own search limits, UCI options, move filters, opening or personality books, <a href="../settings/#⚙️-dynamic-settings">dynamic setting curves</a>, and Move TTS. Active engines reopen next time you switch Independence mode on, while stopped ones stay off. Engine setups can also be backed up or restored as JSON.</p>
+                    <p>Shared <strong>Board vision</strong> options live in Settings and run once for all active engines, using Jade for your side and Coral for the opponent's. Alongside square control, attack lines, knight reach, and piece values, it includes five tactical markers:</p>
+                    <ul class="tactical-legend">
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="clasp"></span></span>
+                            <div><strong>Pins and x-rays</strong><p>A lock-like clasp marks the piece in the middle of a broken thread. For a pin, an enemy piece is shielding a more valuable piece behind it. For an x-ray, the attacker's own piece is blocking the line.</p></div>
+                        </li>
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="forkMark"></span></span>
+                            <div><strong>Fork indicators</strong><p>The branching badge marks a piece already attacking at least two enemy minor pieces, rooks, queens or kings. Hollow pixel chevrons point at the targets.</p></div>
+                        </li>
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="chain"></span></span>
+                            <div><strong>Overloaded defenders</strong><p>A chain badge marks a defender holding together at least two attacked pieces. Removing it would leave both losing material in a static exchange check. Hover over the defender's square to see its connections. The overlay stays click-through.</p></div>
+                        </li>
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="step"></span><span data-overlay-icon="crown"></span></span>
+                            <div><strong>Passed-pawn runways</strong><p>Little stepping stones lead ahead of a passed pawn, stopping at the first occupied square. A crown appears on the promotion square only when the path reaches it. A passed pawn has no enemy pawn ahead on its file or either neighboring file.</p></div>
+                        </li>
+                        <li>
+                            <span class="tactical-legend-icons" aria-hidden="true"><span data-overlay-icon="gate"></span></span>
+                            <div><strong>King escape routes</strong><p>Small gates mark adjacent squares the king can safely step to, including safe captures. The check uses the board after the king moves, so opening a rook or bishop line matters too.</p></div>
+                        </li>
+                    </ul>
+
+                    <h3 id="pixel-tactic-examples">Try the pixel tactics</h3>
+                    <p>Paste one of these FENs into a board editor or analysis board, then keep it visible with Independence mode running. Enable the matching overlay and use <strong>Both</strong> for Vision overlay side. These are small diagrams to make the marks easy to spot.</p>
+                    <ol id="pixel-tactic-positions">
+                        <li><p><strong>Pin:</strong> e7's knight shields the king on e8 from the rook on e1. Look for the clasp on e7 and the broken e-file thread.<br><code>4k3/4n3/8/8/8/8/8/4R1K1 w - - 0 1</code></p></li>
+                        <li><p><strong>X-ray:</strong> the bishop on e4 sits between its rook on e1 and the enemy queen on e7.<br><code>7k/4q3/8/8/4B3/8/8/4R1K1 w - - 0 1</code></p></li>
+                        <li><p><strong>Fork:</strong> the knight on d4 attacks the rook on c6 and queen on e6.<br><code>7k/8/2r1q3/8/3N4/8/8/K7 w - - 0 1</code></p></li>
+                        <li><p><strong>Overloaded defender:</strong> the bishop on d5 protects both rooks on b3 and f3. The d3 pawn blocks the rooks from protecting each other. Hover over d5 for the connections.<br><code>1r3r1k/8/8/3B4/8/1R1P1R2/8/6K1 w - - 0 1</code></p></li>
+                        <li><p><strong>Passed pawn:</strong> the a4 pawn gets stones on a5, a6 and a7, then a crown on a8.<br><code>7k/8/8/8/P7/8/8/6K1 w - - 0 1</code></p></li>
+                        <li><p><strong>King escapes:</strong> White is in check along the e-file. Look for gates on d1, f1, d2 and f2.<br><code>4k3/8/8/8/4r3/8/8/4K3 w - - 0 1</code></p></li>
+                    </ol>
+
+                    <h2>Risks of hosting a server</h2>
+
+                    <p>External engines work through a WebSocket server on localhost. Running a server is never risk free, and this one might have vulnerabilities despite our best efforts. Never expose it to the public internet.</p>
+
+                    <p>Any website you visit might also try to connect to the server. The server cuts off connections from unknown domains and alerts you. Most modern browsers limit requests to localhost, so only allow it for the A.C.A.S GUI.</p>
+
+                    <h2>Having issues with the external server?</h2>
+
+                    <p>Keep the Calculation Server on the same computer as the GUI. If your browser asks to connect to apps on your device or local network, allow it for the GUI. Permission names vary by browser and version.</p>
+
+                    <ol>
+                        <li><strong>Google Chrome / Edge</strong>
+                            <ul>
+                                <li>Click the icon beside the address, then <strong>Site settings</strong>.</li>
+                                <li>Allow access to apps on this device or the local network if listed, then reload the GUI.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Mozilla Firefox</strong>
+                            <ul>
+                                <li>Open Firefox Settings and find <strong>Permissions</strong>.</li>
+                                <li>Check <strong>Device apps and services</strong> and <strong>Local network devices</strong> if listed. Allow the GUI's site, then reload it.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Guide navigation">
+                    <a href="../screenshare/" class="pager-prev"><span class="pager-label">Previous guide</span><span class="pager-title">Screenshare & Board Reading</span></a>
+                    <a href="../engines/" class="pager-next"><span class="pager-label">Next guide</span><span class="pager-title">Chess Engines, Elo, Fusion & Books</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="knight" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script defer="" src="../../assets/js/site-additional-content.js"></script>
+    <script defer="" src="../../assets/js/usage-finder.js"></script>
+    <script defer src="../../appServer/ui/screenOverlayArt.js"></script>
+    <script defer src="../../assets/js/overlay-legend.js"></script>
+</body>
+</html>

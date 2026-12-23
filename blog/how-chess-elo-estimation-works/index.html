@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>How Chess Elo Estimation Works (Inside EloEye) / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Why single-game Elo guesses swing wildly, how EloEye uses Fisher Information and Maia 3 to narrow a 95% confidence band, and style vs strength.">
+    <meta property="og:title" content="How Chess Elo Estimation Works (Inside EloEye) / A.C.A.S">
+    <meta property="og:description" content="Why single-game Elo guesses swing wildly, how EloEye uses Fisher Information and Maia 3 to narrow a 95% confidence band, and style vs strength.">
+    <meta property="og:url" content="https://acaschess.com/blog/how-chess-elo-estimation-works/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-eloeye-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of a giant floating eyeball in a deerstalker hat squinting through binoculars at a nervous chess pawn tightrope-walking a bell curve">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Chess Elo Estimation Works (Inside EloEye) / A.C.A.S">
+    <meta name="twitter:description" content="Why single-game Elo guesses swing wildly, how EloEye uses Fisher Information and Maia 3 to narrow a 95% confidence band, and style vs strength.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-eloeye-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of a giant floating eyeball in a deerstalker hat squinting through binoculars at a nervous chess pawn tightrope-walking a bell curve">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="stylesheet" href="../../assets/libraries/highlight/styles/github-dark-dimmed.min.css">
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/how-chess-elo-estimation-works/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How Chess Elo Estimation Works From Real Games (Inside EloEye)","description":"Why single-game Elo guesses are noisy, how EloEye uses Fisher Information and adaptive Maia 3 matchmaking to narrow a 95% confidence band, and why move style is not strength.","url":"https://acaschess.com/blog/how-chess-elo-estimation-works/","image":"https://acaschess.com/assets/images/blog/blog-eloeye-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"datePublished":"2026-12-03","mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/how-chess-elo-estimation-works/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"How Chess Elo Estimation Works","item":"https://acaschess.com/blog/how-chess-elo-estimation-works/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-eloeye-hero.jpg" alt="Hand-drawn ink sketch of a giant floating eyeball in a deerstalker hat squinting through binoculars at a nervous chess pawn tightrope-walking a bell curve">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>How Chess Elo Estimation Works</span>
+                    </nav>
+                    <h1>How Chess Elo Estimation Works From Real Games (Inside EloEye)</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>6 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>A one-game Elo estimate is mostly noise. If your opponent hangs their queen on move 9, a site might tell you that you played like a 2350, which tells you nothing about your actual strength.</p>
+
+                    <p><a href="../../tools/eloeye/">EloEye</a> estimates rating by playing you against calibrated Maia 3 opponents near your 50% win-rate band and updating a logistic curve from actual match results. It tracks a 95% <span class="acas-math-inline" data-latex="\pm\,\mathrm{Elo}">&plusmn;Elo</span> confidence margin using Fisher Information. In practice, that takes about 20 close games to narrow within <span class="acas-math-inline" data-latex="\pm 152">&plusmn;152</span> Elo, and 50 games to get under <span class="acas-math-inline" data-latex="\pm 100">&plusmn;100</span> Elo.</p>
+
+                    <h2>How many games it actually takes</h2>
+                    <p>In the logistic Elo model, your expected score against an opponent follows an S-curve based on the rating gap:</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="E(R, R_{\mathrm{opp}}) = \frac{1}{1 + 10^{(R_{\mathrm{opp}} - R)/400}}" data-fallback="E(R, R_opp) = 1 / (1 + 10^((R_opp - R) / 400))" role="math" aria-label="E of R and R_opp equals 1 divided by 1 plus 10 to the power of (R_opp minus R) over 400"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="E(R, R_{\mathrm{opp}}) \in (0, 1)"><i>E</i>(<i>R</i>, <i>R</i><sub>opp</sub>)</span> is the expected score against an opponent, <span class="acas-math-inline" data-latex="R"><i>R</i></span> is your estimated rating, <span class="acas-math-inline" data-latex="R_{\mathrm{opp}}"><i>R</i><sub>opp</sub></span> is the opponent's rating, and <span class="acas-math-inline" data-latex="400">400</span> is the logistic scale factor (a 400-point lead corresponds to roughly a 10:1 expected score).</p>
+                    </div>
+
+                    <p>Each finished game adds a bit of statistical information (Fisher Information). You get the most information when the match is close to 50/50. Across <span class="acas-math-inline" data-latex="n"><i>n</i></span> games, total Fisher Information and the 95% confidence margin look like this:</p>
+
+                    <div class="acas-equation">
+                        <div class="acas-math-block" data-latex="I(R) = \left(\frac{\ln 10}{400}\right)^{\!2} \sum_{i=1}^{n} p_i (1 - p_i), \qquad \Delta R_{95} = \pm \frac{1.96}{\sqrt{I(R)}}" data-fallback="I(R) = (ln(10) / 400)^2 * sum(p_i * (1 - p_i)),  Delta R_95 = ±1.96 / sqrt(I(R))" role="math" aria-label="I of R equals (ln 10 over 400) squared times the sum from i equals 1 to n of p_i times (1 minus p_i), and Delta R_95 equals plus or minus 1.96 divided by square root of I of R"></div>
+                        <p class="acas-math-vars">where <span class="acas-math-inline" data-latex="I(R)"><i>I</i>(<i>R</i>)</span> is the Fisher Information at rating <span class="acas-math-inline" data-latex="R"><i>R</i></span>, <span class="acas-math-inline" data-latex="p_i = E(R, R_{\mathrm{opp},i})"><i>p<sub>i</sub></i> = <i>E</i>(<i>R</i>, <i>R</i><sub>opp,<i>i</i></sub>)</span> is the expected score in game <span class="acas-math-inline" data-latex="i"><i>i</i></span>, and <span class="acas-math-inline" data-latex="\Delta R_{95}">&Delta;<i>R</i><sub>95</sub></span> is the 95% confidence margin around <span class="acas-math-inline" data-latex="R"><i>R</i></span>.</p>
+                    </div>
+
+                    <p>This is the exact function EloEye runs:</p>
+
+                    <pre><code class="language-js">export function fisherInformation(rating, games) {
+    let total = 0;
+    for (const game of games) {
+        const expected = expectedScore(rating, game.opponent);
+        total += expected * (1 - expected);
+    }
+    return total * (Math.LN10 / 400) ** 2;
+}
+// 95% confidence band: rating ± 1.96 / Math.sqrt(fisherInformation)</code></pre>
+
+                    <p>Even if every single game is an even match, the 95% error bar shrinks slowly:</p>
+
+                    <!-- Exact Fisher Information 95% Confidence Half-Width SVG Chart -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 242" role="img" aria-label="Curve showing 95 percent Elo confidence half-width dropping from plus-minus 681 Elo at 1 game down to plus-minus 68 Elo at 100 games">
+                            <rect x="0" y="0" width="760" height="242" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17.5" font-weight="800" fill="#213a43">95% Elo Confidence Margin (&plusmn;Elo) vs. Games Played</text>
+                            <text x="380" text-anchor="middle" y="42" font-family="Rubik, sans-serif" font-size="13" fill="#5b747e">Best-case evenly matched games (p = 0.50). Computed directly from Fisher information.</text>
+
+                            <line x1="76" y1="60" x2="710" y2="60" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="98" x2="710" y2="98" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="136" x2="710" y2="136" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="174" x2="710" y2="174" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="76" y1="202" x2="710" y2="202" stroke="#8da7ad" stroke-width="1.5"/>
+
+                            <text x="66" y="64" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#355059">&plusmn;700</text>
+                            <text x="66" y="102" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#355059">&plusmn;500</text>
+                            <text x="66" y="140" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#355059">&plusmn;300</text>
+                            <text x="66" y="178" text-anchor="end" font-family="Rubik, sans-serif" font-size="12" fill="#355059">&plusmn;100</text>
+
+                            <!-- Exact plotted coordinates: y = 202 - (margin/700)*142 -->
+                            <!-- 1g: 681 -> 63.8 | 4g: 340 -> 133.0 | 10g: 215 -> 158.4 | 20g: 152 -> 171.2 | 50g: 96 -> 182.5 | 100g: 68 -> 188.2 -->
+                            <polyline points="104,64 222,133 340,158 458,171 576,183 694,188" fill="none" stroke="#213a43" stroke-width="3.2" stroke-linejoin="round"/>
+
+                            <circle cx="104" cy="64" r="5" fill="#c95b5b" stroke="#ffffff" stroke-width="2"/>
+                            <text x="118" y="68" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#a62b2b">&plusmn;681</text>
+
+                            <circle cx="222" cy="133" r="5" fill="#d9921e" stroke="#ffffff" stroke-width="2"/>
+                            <text x="226" y="116" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#9a640d">&plusmn;340</text>
+
+                            <circle cx="340" cy="158" r="5" fill="#4d7785" stroke="#ffffff" stroke-width="2"/>
+                            <text x="340" y="146" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">&plusmn;215</text>
+
+                            <circle cx="458" cy="171" r="5" fill="#2c7a5b" stroke="#ffffff" stroke-width="2"/>
+                            <text x="458" y="159" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#213a43">&plusmn;152</text>
+
+                            <circle cx="576" cy="183" r="5" fill="#2c7a5b" stroke="#ffffff" stroke-width="2"/>
+                            <text x="576" y="171" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#196b47">&plusmn;96</text>
+
+                            <circle cx="694" cy="188" r="5" fill="#196b47" stroke="#ffffff" stroke-width="2"/>
+                            <text x="694" y="176" text-anchor="middle" font-family="Mona Sans, sans-serif" font-size="13" font-weight="800" fill="#196b47">&plusmn;68</text>
+
+                            <text x="104" y="222" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">1 game</text>
+                            <text x="222" y="222" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">4 games</text>
+                            <text x="340" y="222" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">10 games</text>
+                            <text x="458" y="222" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">20 games</text>
+                            <text x="576" y="222" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">50 games</text>
+                            <text x="694" y="222" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" fill="#213a43">100 games</text>
+                        </svg>
+                        <figcaption>To cut your error bar in half, you have to play 4&times; as many games. Twenty games gets you within roughly &plusmn;150 Elo; fifty games breaks under &plusmn;100.</figcaption>
+                    </figure>
+
+                    <h2>Picking the next opponent</h2>
+                    <p>If an 1800 engine keeps beating up a 1000-Elo opponent, it wins 99% of the time and you learn almost nothing. A 99% win adds only <span class="acas-math-inline" data-latex="\tfrac{99}{100} \times \tfrac{1}{100} = \tfrac{99}{10000}">99/100 &times; 1/100 = 99/10000</span> to Fisher Information, compared to <span class="acas-math-inline" data-latex="\tfrac{1}{2} \times \tfrac{1}{2} = \tfrac{1}{4}">1/2 &times; 1/2 = 1/4</span> for an even game. You would need 25 lopsided games to match one close one.</p>
+                    <p>Instead of a fixed ladder, EloEye sweeps Maia 3 ratings from 600 to 2600 in 10-point steps after every game and picks whichever opponent gives the most expected information gain.</p>
+
+                    <h2>Move style vs. actual strength</h2>
+                    <p>While games are running, EloEye also asks Maia 3 how likely each rating band (600 to 2600) would be to play up to 24 non-trivial moves from your game. That gives a quick early guess before many games finish.</p>
+                    <p>I only use that guess to pick early opponents, never to override real wins, draws, and losses. A depth-4 tactical engine can play weird computer moves that fool a human style model and still blunder mate in 3 ten moves later. Match results are the only thing that counts.</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>What it measures</th>
+                                    <th>Main strength</th>
+                                    <th>Main blind spot</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Single-game ACPL / accuracy</strong></td>
+                                    <td>Average centipawn loss vs Stockfish</td>
+                                    <td>Instant feedback after one game</td>
+                                    <td>Huge swing from opponent blunders or quiet openings</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Maia 3 move likelihood</strong></td>
+                                    <td>Which human rating band most likely picks your moves</td>
+                                    <td>Works in 6+ moves without finishing a match</td>
+                                    <td>Measures human move resemblance, not tactical results</td>
+                                </tr>
+                                <tr class="row-highlight">
+                                    <td><strong>EloEye adaptive match</strong></td>
+                                    <td>Wins, draws, and losses vs calibrated Maia 3 bands</td>
+                                    <td>Real strength with honest 95% confidence bounds</td>
+                                    <td>Needs 10 to 30+ games to tighten the range</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>You can test any A.C.A.S profile, Fusion personality, or <a href="../../tools/doppelmaia/">DoppelMaia</a> model in your browser with <a href="../../tools/eloeye/">EloEye</a>.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../how-polyglot-opening-books-work/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">How Polyglot Opening Books Work</span></a>
+                        <a href="../running-chess-ai-in-a-browser-tab/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">Running Chess AI in a Browser Tab</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="bishop" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+    <script src="../../assets/libraries/highlight/highlight.min.js"></script>
+    <script>if (window.hljs) hljs.highlightAll();</script>
+</body>
+</html>

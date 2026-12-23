@@ -33,7 +33,9 @@
         "[data-translation-learning-hints]": "Lọc quân cờ hiển thị",
         "[data-translation-hint-own-pieces]": "Quân của bạn",
         "[data-translation-hint-enemy-pieces]": "Quân đối thủ",
-        "[data-translation-hint-full]": "Nước đi đầy đủ", "[data-translation-hint-piece]": "Chỉ quân cờ", "[data-translation-hint-destination]": "Chỉ ô đích",
+        "[data-translation-hint-full]": "Nước đi đầy đủ",
+        "[data-translation-hint-piece]": "Chỉ quân cờ",
+        "[data-translation-hint-destination]": "Chỉ ô đích",
         "[data-translation-warning-moves]": "Nước đi cảnh báo",
         "[data-translation-warning-moves-hint]": "Chọn nước đi xấu nào được đánh dấu",
         "[data-translation-hint-filter]": "Lọc gợi ý theo quân di chuyển",
@@ -64,7 +66,8 @@
         "#tos-title": "Chào mừng bạn!",
         ".tos-description": "Rất vui được gặp bạn! Userscript đã cài xong và A.C.A.S đã sẵn sàng.\n\nCứ thoải mái khám phá và thử các tính năng nhé. Muốn có người giúp chọn nước cờ hay chỉ muốn chơi cho vui? Mình cùng bắt đầu thôi!",
         "#tos-continue-button": "Khởi động A.C.A.S",
-        "#tos-agreement-label": "Tôi đồng ý với [[terms|Điều khoản dịch vụ]] và [[privacy|Chính sách quyền riêng tư]].", ".tos-link": "Tôi đã đọc và đồng ý với Điều khoản dịch vụ.",
+        "#tos-agreement-label": "Tôi đồng ý với [[terms|Điều khoản dịch vụ]] và [[privacy|Chính sách quyền riêng tư]].",
+        ".tos-link": "Tôi đã đọc và đồng ý với Điều khoản dịch vụ.",
         ".tos-footer-small": "Bằng việc sử dụng A.C.A.S, bạn xác nhận đã đọc, hiểu và đồng ý tuân thủ Điều khoản dịch vụ.",
         "#thanks-for-using-footer-text": "Cảm ơn bạn đã dùng A.C.A.S - dự án được một nhà phát triển tự tay xây dựng và chăm chút.",
         ".no-updates-disclaimer-text": "Đừng yêu cầu cập nhật cho những mục này",
@@ -154,120 +157,478 @@
         "[data-translation-mix-books-note]": "Chọn một nước đi trong sách dựa trên trọng số riêng của sách. Gợi ý từ engine vẫn tách biệt.",
         "[data-translation-mix-source-note]": "Nước đi trong sách giữ nguyên trọng số riêng. Các tỷ lệ này chỉ trộn nước đi của engine.",
         "[data-translation-mix-fallback-note]": "Dùng các tỷ lệ này khi không có nước nào trong sách khả dụng.",
-        "[data-translation-suggestion-mix-profile-hint]": "Chọn gợi ý hồ sơ này đưa vào phễu"
+        "[data-translation-suggestion-mix-profile-hint]": "Chọn gợi ý hồ sơ này đưa vào phễu",
+        "*[data-translation-stat-up]": "Thế cờ duy nhất"
     },
     "configTranslations": {
-        "showFutureMoves": ["Nước đi tương lai","Các nước engine dự đoán"],
-        "futureMoveCount": ["Số nước đi tương lai"],
-        "futureMovesOnHover": ["Chỉ khi rê chuột","Hiện khi rê chuột lên quân cờ"],
-        "concealAssistanceActive": ["Ẩn trợ giúp", "Ẩn gợi ý và tạm dừng giọng nói mà không dừng phân tích"],
-        "mediaKeepAlive": ["Âm thanh nền", "Cố gắng giữ ứng dụng hoạt động khi bảng nổi đóng"],
-        "ghostScreenCapture": ["Đọc màn hình bằng máy chủ", "Đọc bàn cờ cục bộ, không cần chia sẻ màn hình qua trình duyệt"],
-        "advancedSearchMode": ["Chế độ tìm kiếm","Chọn giới hạn tìm kiếm"],
-        "advancedSearchMovetime": ["Thời gian engine (ms)", "Thời gian mỗi nước đi"],
-        "pipSharedBoard": ["Chia sẻ bàn cờ", "Dùng chung một bàn cờ với các hồ sơ khác"],
-        "pipEval": ["Hiện đánh giá", "Hiển thị thanh và điểm đánh giá trong mọi chế độ của bảng nổi"],
-        "feedbackMoveCounts": ["Đếm nước đi trong bảng nổi", "Hiển thị số lượng xếp loại nước đi ngoài chế độ học tập"],
-        "learningPvAnimation": ["Diễn hoạt chuỗi nước tốt nhất", "Diễn hoạt chuỗi nước đi tốt nhất trong bảng nổi"],
-        "learningPvAnimationStopOnEnemyMove": ["Dừng sau nước đi của đối thủ", "Dừng diễn hoạt khi đối thủ đi"],
-        "learningMode": ["Chế độ học tập", "Xem lại nước đi vừa chơi bằng engine của hồ sơ này"],
-        "feedbackInPip": ["Phản hồi trong bảng nổi", "Hiển thị phản hồi ngắn gọn trong bảng nổi"],
-        "feedbackEloEstimate": ["Elo ước tính & độ chính xác", "Hiển thị xếp hạng ước tính và độ chính xác"],
-        "feedbackEmojis": ["Emoji đánh giá", "Hiển thị emoji đánh giá bên cạnh nước đi của bạn"],
-        "renderSquareAsDots": ["Dùng chấm ở giữa", "Hiện màu ô bằng các chấm nhỏ ở giữa thay vì tô cả ô"],
-        "hintDetail": ["Chi tiết nước đi", "Chọn thông tin cần hiện"],
-        "suggestEnemyPawn": ["Tốt"], "suggestEnemyKnight": ["Mã"], "suggestEnemyBishop": ["Tượng"], "suggestEnemyRook": ["Xe"], "suggestEnemyQueen": ["Hậu"], "suggestEnemyKing": ["Vua"], "suggestEnemyOtherPieces": ["Quân khác"],
-        "suggestPawn": ["Tốt"], "suggestKnight": ["Mã"], "suggestBishop": ["Tượng"], "suggestRook": ["Xe"], "suggestQueen": ["Hậu"], "suggestKing": ["Vua"], "suggestOtherPieces": ["Quân khác"],
-        "pipSan": ["Ký hiệu nước đi SAN", "Dùng SAN trong Bảng nổi và Đọc nước đi (TTS)"],
-        "ttsAnnounceEnemyMoves": ["Đọc nước đi của đối thủ", "Nghe nước đi vừa chơi của đối thủ"],
-        "ttsAnnounceEvaluation": ["Đọc thay đổi lợi thế", "Nghe khi bạn giành hoặc mất lợi thế"],
-        "ttsTranslateAudio": ["Dịch âm thanh", "Nghe nước đi bằng ngôn ngữ đã chọn"],
-        "engineEnabled": ["Bật", "Bật hoặc tắt engine này"],
-        "chessEngine": ["Engine Cờ Vua", "Đọc thêm tại đây"],
-        "chessVariant": ["Biến thể Cờ Vua", "Đọc thêm tại đây"],
-        "useChess960": ["Cờ Vua Ngẫu Nhiên (Chess960)", "Sử dụng biến thể Chess960"],
-        "engineElo": ["ELO của Engine", "ELO càng cao, engine càng mạnh"],
-        "webhookEnabled": ["Bật", "Cho phép hồ sơ này gửi tin nhắn webhook"],
-        "webhookUrl": ["URL Webhook Discord", "Giữ URL này riêng tư"],
-        "webhookMessageTemplate": ["Mẫu tin nhắn", "Sử dụng {variables} để chèn dữ liệu cờ vua"],
-        "webhookIncludeBoard": ["Bao gồm hình ảnh bàn cờ", "Đính kèm hình ảnh của bàn cờ hiện tại"],
-        "webhookIncludeRawUci": ["UCI nguyên bản của engine", "Gửi nguyên văn các dòng UCI của engine mà không chỉnh sửa"],
-        "moveSuggestionAmount": ["Số gợi ý nước đi", "Số nước đi sẽ được hiển thị"],
-        "maxMovetime": ["Thời gian tối đa mỗi nước (ms)", "1000ms = 1 giây"],
-        "arrowOpacity": ["Độ mờ nước đi (1 - 100%)", "Thay đổi độ mờ của các nước đi hiển thị"],
-        "autoMove": ["Tự động đi", "Dành cho Chess.com. Chỉ dùng khi đấu với bot"],
-        "autoMoveAfterUser": ["Sau khi bạn đi", "Bắt đầu tự động đi sau khi bạn thực hiện nước đi"],
-        "autoMoveLegit": ["Chơi giống người", "Cố gắng làm các nước tự động đi giống người chơi hơn"],
-        "autoMoveRandom": ["Chế độ ngẫu nhiên", "Đi các nước khác ngoài nước tốt nhất"],
-        "displayMovesOnExternalSite": ["Hiển thị trên trang bên ngoài", "Hiển thị mũi tên gợi ý ngay trên bàn cờ của trang (ví dụ: bàn cờ chess.com)"],
-        "engineNodes": ["Số nút tìm kiếm", "Càng nhiều nút, engine càng phân tích được nhiều thế cờ hơn"],
-        "lc0Weight": ["Trọng số Lc0", "Đọc thêm tại đây"],
-        "legitModeType": ["Phong cách chơi", "Chọn phong cách chơi cho tính năng Tự động đi"],
-        "openingBookName": ["Sách khai cuộc", "Tải sách khai cuộc Polyglot (.bin) hoặc (.epd)"],
-        "bookMoveOpacity": ["Độ mờ nước khai cuộc (1 - 100%)", "Thay đổi độ mờ của mũi tên sách khai cuộc"],
-        "bookMoveColorHex": ["Màu nước khai cuộc", "Màu mũi tên sách khai cuộc"],
-        "alwaysMyTurn": ["Luôn là lượt của tôi", "Buộc lượt đi luôn là lượt của bạn"],
-        "moveDisplayDelay": ["Độ trễ hiển thị (ms)", "Hiển thị nước đi gợi ý sau khoảng thời gian này"],
-        "onlyCalculateOwnTurn": ["Chỉ trong lượt của bạn", "Chỉ nhận gợi ý nước đi khi đến lượt bạn"],
-        "onlyShowTopMoves": ["Chỉ nước đi tốt nhất", "Chỉ hiển thị nước đi tốt nhất mà engine tìm được"],
-        "moveAsFilledSquares": ["Dùng ô màu", "Đổi mũi tên gợi ý thành ô tô màu"],
-        "opponentArrowColorHex": ["Màu nước đi của đối thủ", "Màu mũi tên nước đi của đối thủ"],
-        "primaryArrowColorHex": ["Màu nước đi chính", "Màu của nước đi tốt nhất"],
-        "reverseSide": ["Đảo bên", "Tính các nước đi tốt nhất cho đối thủ"],
-        "mistakeArrowColorHex": ["Màu sai lầm", "Màu nước đi tệ hơn"],
-        "blunderArrowColorHex": ["Màu sai lầm nghiêm trọng", "Màu nước đi rất tệ"],
-        "missArrowColorHex": ["Màu bỏ lỡ", "Màu nước đi bỏ lỡ chiếu hết"],
-        "onlyShowWarningMoves": ["Chỉ nước đi cảnh báo", "Ẩn tất cả nước đi khác"],
-        "markMistakeMoves": ["Sai lầm", "Đánh dấu sai lầm"],
-        "markBlunderMoves": ["Sai lầm nghiêm trọng", "Đánh dấu sai lầm nghiêm trọng"],
-        "markMissMoves": ["Bỏ lỡ", "Đánh dấu chiếu hết bị bỏ lỡ"],
-        "secondaryArrowColorHex": ["Màu nước đi phụ", "Màu cho các nước đi gợi ý còn lại"],
-        "ttsVoiceEnabled": ["Đọc nước đi (TTS)", "Nghe các nước đi tốt nhất"],
-        "ttsVoiceSpeed": ["Tốc độ TTS (1 - 100)", "Số càng cao, đọc càng nhanh"],
-        "themeColorHex": ["Màu giao diện"],
-        "boardColorHex": ["Màu bàn cờ"],
-
-        "boardColorHex2": ["Màu bàn cờ 2"],
-        "chessFont": ["Phông chữ Cờ"],
-        "backgroundTextureClass": ["Họa tiết nền"],
-        "enableAdvancedElo": ["Bật", "Bật cài đặt Elo nâng cao"],
-        "advancedElo": ["Elo (1320 - 3190)", "Engine sẽ cố gắng chơi ở mức này"],
-        "advancedEloDepth": ["Độ sâu (1 - 500)", "Độ sâu mà engine sẽ tính toán"],
-        "advancedEloSkill": ["Mức kỹ năng (0 - 40)", "Đặt mức kỹ năng của engine"],
-        "advancedEloThreads": ["Luồng (1 - 32)", "Số luồng mà engine đa luồng sẽ sử dụng"],
-        "advancedEloHash": ["Hash (1 - 33554432MB)", "Giới hạn bộ nhớ của bảng băm"],
-        "advancedEloMaxError": ["Sai số tối đa (0 - 1000)", "(Có vẻ không engine nào hỗ trợ tùy chọn này)"],
-        "advancedEloProbability": ["Xác suất (0 - 1000)", "(Có vẻ không engine nào hỗ trợ tùy chọn này)"],
-        "renderOnExternalSite": ["Vẽ trên trang bên ngoài", "Vẽ trực tiếp trên bàn cờ của trang (ví dụ: bàn cờ chess.com)"],
-        "renderSquarePlayer": ["Tầm kiểm soát của bạn", "Tô xanh lá các ô mà quân của bạn kiểm soát"],
-        "renderSquareEnemy": ["Tầm kiểm soát của đối thủ", "Tô đỏ các ô mà quân đối thủ kiểm soát"],
-        "renderSquareContested": ["Ô tranh chấp", "Tô cam các ô đang bị tranh chấp"],
-        "renderSquareSafe": ["Ô vô chủ", "Tô màu lục lam các ô mà quân của cả hai bên đều không kiểm soát"],
-        "renderPiecePlayerCapture": ["Quân đang bị đe dọa", "Hiển thị 💧 lên các quân của bạn đang có nguy cơ bị bắt"],
-        "renderPieceEnemyCapture": ["Quân đối thủ có thể bắt", "Hiển thị 🩸 lên các quân đối thủ mà bạn nên tấn công"],
-        "renderPieceLongRange": ["Tầm nhìn đường chéo","Hiện các đường chéo tầm xa"],
-        "renderPieceLongRangeStraight": ["Tầm nhìn cột và hàng","Hiện các cột và hàng tầm xa"],
-        "renderKnightVision": ["Tầm nhìn của Mã", "Hiện các ô mà quân Mã kiểm soát"],
-        "renderVisionSide": ["Bên hiển thị","Hiển thị quân của bên nào"],
-        "enableEveryPieceEvals": ["Hiển thị đóng góp của từng quân cờ", "Xem từng quân cờ đang đóng góp bao nhiêu cho thế cờ"],
-        "feedbackEngineDepth": ["Độ sâu tìm kiếm", "Độ sâu mục tiêu của Fairy Stockfish 14"],
-        "enableEnemyFeedback": ["Đánh giá đối thủ", "Xếp loại các nước đi của đối thủ"],
-        "enableMoveRatings": ["Xếp loại nước đi", "So sánh nước đi của bạn với nước tốt nhất của engine"],
-        "feedbackOnExternalSite": ["Phản hồi trên trang bên ngoài", "Hiển thị xếp loại nước đi trên bàn cờ bên ngoài"],
-        "pip": ["Bảng nổi", "Quan trọng! Giúp A.C.A.S không bị treo!"],
-        "pipBoard": ["Hiển thị bàn cờ", "Hiển thị toàn bộ bàn cờ thay vì chỉ hiển thị chữ"],
-        "pipQuality": ["Chất lượng bảng nổi","Độ phân giải thấp hơn có thể nhanh hơn. Mặc định: 50%."],
-        "movesOnDemand": ["Gợi ý theo yêu cầu", "Chỉ tính nước đi cho các quân mà bạn tương tác"],
-        "onlySuggestPieces": ["Chỉ gợi ý quân cờ", "Chỉ gợi ý quân nên đi, không hiển thị nước cụ thể"],
-        "isUserscriptGhost": ["Ghost Script", "Ẩn các hình vẽ trên trang cờ vua"],
-        "ghostScreenOverlay": ["Vẽ trên màn hình","Dùng máy chủ cục bộ để vẽ ngoài trang cờ"],
-        "ghostScreenOffsetX": ["X: Độ lệch (px)",""],
-        "ghostScreenOffsetY": ["Y: Độ lệch (px)",""],
-        "useExternalChessEngine": ["Bật", "Bật hoặc tắt engine bên ngoài"],
-        "instanceRestartTriggerCode": ["Phím khởi động lại", "Khởi động lại tất cả các phiên, hữu ích khi bị lỗi"],
-        "concealAssistanceTriggerCode": ["Phím ẩn trợ giúp", "Ẩn/hiện các tính năng trợ giúp (ví dụ: mũi tên nước đi)"],
-        "engineEnemyElo": ["ELO của đối thủ", "Giúp engine chơi giống người hơn"],
-        "concealAssistanceAutoDelayMs": ["Tự động ẩn (ms)", "Tự động ẩn các tính năng trợ giúp sau khoảng thời gian này"]
+        "showFutureMoves": [
+            "Nước đi tương lai",
+            "Các nước engine dự đoán"
+        ],
+        "futureMoveCount": [
+            "Số nước đi tương lai"
+        ],
+        "futureMovesOnHover": [
+            "Chỉ khi rê chuột",
+            "Hiện khi rê chuột lên quân cờ"
+        ],
+        "concealAssistanceActive": [
+            "Ẩn trợ giúp",
+            "Ẩn gợi ý và tạm dừng giọng nói mà không dừng phân tích"
+        ],
+        "mediaKeepAlive": [
+            "Âm thanh nền",
+            "Cố gắng giữ ứng dụng hoạt động khi bảng nổi đóng"
+        ],
+        "ghostScreenCapture": [
+            "Đọc màn hình bằng máy chủ",
+            "Đọc bàn cờ cục bộ, không cần chia sẻ màn hình qua trình duyệt"
+        ],
+        "advancedSearchMode": [
+            "Chế độ tìm kiếm",
+            "Chọn giới hạn tìm kiếm"
+        ],
+        "advancedSearchMovetime": [
+            "Thời gian engine (ms)",
+            "Thời gian mỗi nước đi"
+        ],
+        "pipSharedBoard": [
+            "Chia sẻ bàn cờ",
+            "Dùng chung một bàn cờ với các hồ sơ khác"
+        ],
+        "pipEval": [
+            "Hiện đánh giá",
+            "Hiển thị thanh và điểm đánh giá trong mọi chế độ của bảng nổi"
+        ],
+        "feedbackMoveCounts": [
+            "Đếm nước đi trong bảng nổi",
+            "Hiển thị số lượng xếp loại nước đi ngoài chế độ học tập"
+        ],
+        "learningPvAnimation": [
+            "Diễn hoạt chuỗi nước tốt nhất",
+            "Diễn hoạt chuỗi nước đi tốt nhất trong bảng nổi"
+        ],
+        "learningPvAnimationStopOnEnemyMove": [
+            "Dừng sau nước đi của đối thủ",
+            "Dừng diễn hoạt khi đối thủ đi"
+        ],
+        "learningMode": [
+            "Chế độ học tập",
+            "Xem lại nước đi vừa chơi bằng engine của hồ sơ này"
+        ],
+        "feedbackInPip": [
+            "Phản hồi trong bảng nổi",
+            "Hiển thị phản hồi ngắn gọn trong bảng nổi"
+        ],
+        "feedbackEloEstimate": [
+            "Elo ước tính & độ chính xác",
+            "Hiển thị xếp hạng ước tính và độ chính xác"
+        ],
+        "feedbackEmojis": [
+            "Emoji đánh giá",
+            "Hiển thị emoji đánh giá bên cạnh nước đi của bạn"
+        ],
+        "renderSquareAsDots": [
+            "Dùng chấm ở giữa",
+            "Hiện màu ô bằng các chấm nhỏ ở giữa thay vì tô cả ô"
+        ],
+        "hintDetail": [
+            "Chi tiết nước đi",
+            "Chọn thông tin cần hiện"
+        ],
+        "suggestEnemyPawn": [
+            "Tốt"
+        ],
+        "suggestEnemyKnight": [
+            "Mã"
+        ],
+        "suggestEnemyBishop": [
+            "Tượng"
+        ],
+        "suggestEnemyRook": [
+            "Xe"
+        ],
+        "suggestEnemyQueen": [
+            "Hậu"
+        ],
+        "suggestEnemyKing": [
+            "Vua"
+        ],
+        "suggestEnemyOtherPieces": [
+            "Quân khác"
+        ],
+        "suggestPawn": [
+            "Tốt"
+        ],
+        "suggestKnight": [
+            "Mã"
+        ],
+        "suggestBishop": [
+            "Tượng"
+        ],
+        "suggestRook": [
+            "Xe"
+        ],
+        "suggestQueen": [
+            "Hậu"
+        ],
+        "suggestKing": [
+            "Vua"
+        ],
+        "suggestOtherPieces": [
+            "Quân khác"
+        ],
+        "pipSan": [
+            "Ký hiệu nước đi SAN",
+            "Dùng SAN trong Bảng nổi và Đọc nước đi (TTS)"
+        ],
+        "ttsAnnounceEnemyMoves": [
+            "Đọc nước đi của đối thủ",
+            "Nghe nước đi vừa chơi của đối thủ"
+        ],
+        "ttsAnnounceEvaluation": [
+            "Đọc thay đổi lợi thế",
+            "Nghe khi bạn giành hoặc mất lợi thế"
+        ],
+        "ttsTranslateAudio": [
+            "Dịch âm thanh",
+            "Nghe nước đi bằng ngôn ngữ đã chọn"
+        ],
+        "engineEnabled": [
+            "Bật",
+            "Bật hoặc tắt engine này"
+        ],
+        "chessEngine": [
+            "Engine Cờ Vua",
+            "Đọc thêm tại đây"
+        ],
+        "chessVariant": [
+            "Biến thể Cờ Vua",
+            "Đọc thêm tại đây"
+        ],
+        "useChess960": [
+            "Cờ Vua Ngẫu Nhiên (Chess960)",
+            "Sử dụng biến thể Chess960"
+        ],
+        "engineElo": [
+            "ELO của Engine",
+            "ELO càng cao, engine càng mạnh"
+        ],
+        "webhookEnabled": [
+            "Bật",
+            "Cho phép hồ sơ này gửi tin nhắn webhook"
+        ],
+        "webhookUrl": [
+            "URL Webhook Discord",
+            "Giữ URL này riêng tư"
+        ],
+        "webhookMessageTemplate": [
+            "Mẫu tin nhắn",
+            "Sử dụng {variables} để chèn dữ liệu cờ vua"
+        ],
+        "webhookIncludeBoard": [
+            "Bao gồm hình ảnh bàn cờ",
+            "Đính kèm hình ảnh của bàn cờ hiện tại"
+        ],
+        "webhookIncludeRawUci": [
+            "UCI nguyên bản của engine",
+            "Gửi nguyên văn các dòng UCI của engine mà không chỉnh sửa"
+        ],
+        "moveSuggestionAmount": [
+            "Số gợi ý nước đi",
+            "Số nước đi sẽ được hiển thị"
+        ],
+        "maxMovetime": [
+            "Thời gian tối đa mỗi nước (ms)",
+            "1000ms = 1 giây"
+        ],
+        "arrowOpacity": [
+            "Độ mờ nước đi (1 - 100%)",
+            "Thay đổi độ mờ của các nước đi hiển thị"
+        ],
+        "autoMove": [
+            "Tự động đi",
+            "Dành cho Chess.com. Chỉ dùng khi đấu với bot"
+        ],
+        "autoMoveAfterUser": [
+            "Sau khi bạn đi",
+            "Bắt đầu tự động đi sau khi bạn thực hiện nước đi"
+        ],
+        "autoMoveLegit": [
+            "Chơi giống người",
+            "Cố gắng làm các nước tự động đi giống người chơi hơn"
+        ],
+        "autoMoveRandom": [
+            "Chế độ ngẫu nhiên",
+            "Đi các nước khác ngoài nước tốt nhất"
+        ],
+        "displayMovesOnExternalSite": [
+            "Hiển thị trên trang bên ngoài",
+            "Hiển thị mũi tên gợi ý ngay trên bàn cờ của trang (ví dụ: bàn cờ chess.com)"
+        ],
+        "engineNodes": [
+            "Số nút tìm kiếm",
+            "Càng nhiều nút, engine càng phân tích được nhiều thế cờ hơn"
+        ],
+        "lc0Weight": [
+            "Trọng số Lc0",
+            "Đọc thêm tại đây"
+        ],
+        "legitModeType": [
+            "Phong cách chơi",
+            "Chọn phong cách chơi cho tính năng Tự động đi"
+        ],
+        "openingBookName": [
+            "Sách khai cuộc",
+            "Tải sách khai cuộc Polyglot (.bin) hoặc (.epd)"
+        ],
+        "bookMoveOpacity": [
+            "Độ mờ nước khai cuộc (1 - 100%)",
+            "Thay đổi độ mờ của mũi tên sách khai cuộc"
+        ],
+        "bookMoveColorHex": [
+            "Màu nước khai cuộc",
+            "Màu mũi tên sách khai cuộc"
+        ],
+        "alwaysMyTurn": [
+            "Luôn là lượt của tôi",
+            "Buộc lượt đi luôn là lượt của bạn"
+        ],
+        "moveDisplayDelay": [
+            "Độ trễ hiển thị (ms)",
+            "Hiển thị nước đi gợi ý sau khoảng thời gian này"
+        ],
+        "onlyCalculateOwnTurn": [
+            "Chỉ trong lượt của bạn",
+            "Chỉ nhận gợi ý nước đi khi đến lượt bạn"
+        ],
+        "onlyShowTopMoves": [
+            "Chỉ nước đi tốt nhất",
+            "Chỉ hiển thị nước đi tốt nhất mà engine tìm được"
+        ],
+        "moveAsFilledSquares": [
+            "Dùng ô màu",
+            "Đổi mũi tên gợi ý thành ô tô màu"
+        ],
+        "opponentArrowColorHex": [
+            "Màu nước đi của đối thủ",
+            "Màu mũi tên nước đi của đối thủ"
+        ],
+        "primaryArrowColorHex": [
+            "Màu nước đi chính",
+            "Màu của nước đi tốt nhất"
+        ],
+        "reverseSide": [
+            "Đảo bên",
+            "Tính các nước đi tốt nhất cho đối thủ"
+        ],
+        "mistakeArrowColorHex": [
+            "Màu sai lầm",
+            "Màu nước đi tệ hơn"
+        ],
+        "blunderArrowColorHex": [
+            "Màu sai lầm nghiêm trọng",
+            "Màu nước đi rất tệ"
+        ],
+        "missArrowColorHex": [
+            "Màu bỏ lỡ",
+            "Màu nước đi bỏ lỡ chiếu hết"
+        ],
+        "onlyShowWarningMoves": [
+            "Chỉ nước đi cảnh báo",
+            "Ẩn tất cả nước đi khác"
+        ],
+        "markMistakeMoves": [
+            "Sai lầm",
+            "Đánh dấu sai lầm"
+        ],
+        "markBlunderMoves": [
+            "Sai lầm nghiêm trọng",
+            "Đánh dấu sai lầm nghiêm trọng"
+        ],
+        "markMissMoves": [
+            "Bỏ lỡ",
+            "Đánh dấu chiếu hết bị bỏ lỡ"
+        ],
+        "secondaryArrowColorHex": [
+            "Màu nước đi phụ",
+            "Màu cho các nước đi gợi ý còn lại"
+        ],
+        "ttsVoiceEnabled": [
+            "Đọc nước đi (TTS)",
+            "Nghe các nước đi tốt nhất"
+        ],
+        "ttsVoiceSpeed": [
+            "Tốc độ TTS (1 - 100)",
+            "Số càng cao, đọc càng nhanh"
+        ],
+        "themeColorHex": [
+            "Màu giao diện"
+        ],
+        "boardColorHex": [
+            "Màu bàn cờ"
+        ],
+        "boardColorHex2": [
+            "Màu bàn cờ 2"
+        ],
+        "chessFont": [
+            "Phông chữ Cờ"
+        ],
+        "backgroundTextureClass": [
+            "Họa tiết nền"
+        ],
+        "enableAdvancedElo": [
+            "Bật",
+            "Bật cài đặt Elo nâng cao"
+        ],
+        "advancedElo": [
+            "Elo (1320 - 3190)",
+            "Engine sẽ cố gắng chơi ở mức này"
+        ],
+        "advancedEloDepth": [
+            "Độ sâu (1 - 500)",
+            "Độ sâu mà engine sẽ tính toán"
+        ],
+        "advancedEloSkill": [
+            "Mức kỹ năng (0 - 40)",
+            "Đặt mức kỹ năng của engine"
+        ],
+        "advancedEloThreads": [
+            "Luồng (1 - 32)",
+            "Số luồng mà engine đa luồng sẽ sử dụng"
+        ],
+        "advancedEloHash": [
+            "Hash (1 - 33554432MB)",
+            "Giới hạn bộ nhớ của bảng băm"
+        ],
+        "advancedEloMaxError": [
+            "Sai số tối đa (0 - 1000)",
+            "(Có vẻ không engine nào hỗ trợ tùy chọn này)"
+        ],
+        "advancedEloProbability": [
+            "Xác suất (0 - 1000)",
+            "(Có vẻ không engine nào hỗ trợ tùy chọn này)"
+        ],
+        "renderOnExternalSite": [
+            "Vẽ trên trang bên ngoài",
+            "Vẽ trực tiếp trên bàn cờ của trang (ví dụ: bàn cờ chess.com)"
+        ],
+        "renderSquarePlayer": [
+            "Tầm kiểm soát của bạn",
+            "Tô xanh lá các ô mà quân của bạn kiểm soát"
+        ],
+        "renderSquareEnemy": [
+            "Tầm kiểm soát của đối thủ",
+            "Tô đỏ các ô mà quân đối thủ kiểm soát"
+        ],
+        "renderSquareContested": [
+            "Ô tranh chấp",
+            "Tô cam các ô đang bị tranh chấp"
+        ],
+        "renderSquareSafe": [
+            "Ô vô chủ",
+            "Tô màu lục lam các ô mà quân của cả hai bên đều không kiểm soát"
+        ],
+        "renderPiecePlayerCapture": [
+            "Quân đang bị đe dọa",
+            "Hiển thị 💧 lên các quân của bạn đang có nguy cơ bị bắt"
+        ],
+        "renderPieceEnemyCapture": [
+            "Quân đối thủ có thể bắt",
+            "Hiển thị 🩸 lên các quân đối thủ mà bạn nên tấn công"
+        ],
+        "renderPieceLongRange": [
+            "Tầm nhìn đường chéo",
+            "Hiện các đường chéo tầm xa"
+        ],
+        "renderPieceLongRangeStraight": [
+            "Tầm nhìn cột và hàng",
+            "Hiện các cột và hàng tầm xa"
+        ],
+        "renderKnightVision": [
+            "Tầm nhìn của Mã",
+            "Hiện các ô mà quân Mã kiểm soát"
+        ],
+        "renderVisionSide": [
+            "Bên hiển thị",
+            "Hiển thị quân của bên nào"
+        ],
+        "enableEveryPieceEvals": [
+            "Hiển thị đóng góp của từng quân cờ",
+            "Xem từng quân cờ đang đóng góp bao nhiêu cho thế cờ"
+        ],
+        "feedbackEngineDepth": [
+            "Độ sâu tìm kiếm",
+            "Độ sâu mục tiêu của Fairy Stockfish 14"
+        ],
+        "enableEnemyFeedback": [
+            "Đánh giá đối thủ",
+            "Xếp loại các nước đi của đối thủ"
+        ],
+        "enableMoveRatings": [
+            "Xếp loại nước đi",
+            "So sánh nước đi của bạn với nước tốt nhất của engine"
+        ],
+        "feedbackOnExternalSite": [
+            "Phản hồi trên trang bên ngoài",
+            "Hiển thị xếp loại nước đi trên bàn cờ bên ngoài"
+        ],
+        "pip": [
+            "Bảng nổi",
+            "Quan trọng! Giúp A.C.A.S không bị treo!"
+        ],
+        "pipBoard": [
+            "Hiển thị bàn cờ",
+            "Hiển thị toàn bộ bàn cờ thay vì chỉ hiển thị chữ"
+        ],
+        "pipQuality": [
+            "Chất lượng bảng nổi",
+            "Độ phân giải thấp hơn có thể nhanh hơn. Mặc định: 50%."
+        ],
+        "movesOnDemand": [
+            "Gợi ý theo yêu cầu",
+            "Chỉ tính nước đi cho các quân mà bạn tương tác"
+        ],
+        "onlySuggestPieces": [
+            "Chỉ gợi ý quân cờ",
+            "Chỉ gợi ý quân nên đi, không hiển thị nước cụ thể"
+        ],
+        "isUserscriptGhost": [
+            "Ghost Script",
+            "Ẩn các hình vẽ trên trang cờ vua"
+        ],
+        "ghostScreenOverlay": [
+            "Vẽ trên màn hình",
+            "Dùng máy chủ cục bộ để vẽ ngoài trang cờ"
+        ],
+        "ghostScreenOffsetX": [
+            "X: Độ lệch (px)",
+            ""
+        ],
+        "ghostScreenOffsetY": [
+            "Y: Độ lệch (px)",
+            ""
+        ],
+        "useExternalChessEngine": [
+            "Bật",
+            "Bật hoặc tắt engine bên ngoài"
+        ],
+        "instanceRestartTriggerCode": [
+            "Phím khởi động lại",
+            "Khởi động lại tất cả các phiên, hữu ích khi bị lỗi"
+        ],
+        "concealAssistanceTriggerCode": [
+            "Phím ẩn trợ giúp",
+            "Ẩn/hiện các tính năng trợ giúp (ví dụ: mũi tên nước đi)"
+        ],
+        "engineEnemyElo": [
+            "ELO của đối thủ",
+            "Giúp engine chơi giống người hơn"
+        ],
+        "concealAssistanceAutoDelayMs": [
+            "Tự động ẩn (ms)",
+            "Tự động ẩn các tính năng trợ giúp sau khoảng thời gian này"
+        ]
     },
     "translations": {
         "screenOnly": {
@@ -325,7 +686,16 @@
             "dismiss": "Đã hiểu",
             "saveError": "Không thể lưu thông báo này. Lần sau thông báo có thể xuất hiện lại."
         },
-        "ghostScreen": {"invalidOffset": "Nhập độ lệch pixel nguyên từ -1000 đến 1000.", "tagline":"Tinh chỉnh trải nghiệm Ghost Script của bạn","inactive":"Bật Ghost Script và máy chủ cục bộ.","connecting":"Đang kết nối máy chủ cục bộ...","available":"Có thể dùng lớp phủ màn hình.","unavailable":"Không thể dùng lớp phủ màn hình.","update":"Cập nhật máy chủ cục bộ và kết nối lại.","paused":"Lớp phủ tạm dừng. Quá nhiều hình vẽ hoặc máy chủ đang bận."},
+        "ghostScreen": {
+            "invalidOffset": "Nhập độ lệch pixel nguyên từ -1000 đến 1000.",
+            "tagline": "Tinh chỉnh trải nghiệm Ghost Script của bạn",
+            "inactive": "Bật Ghost Script và máy chủ cục bộ.",
+            "connecting": "Đang kết nối máy chủ cục bộ...",
+            "available": "Có thể dùng lớp phủ màn hình.",
+            "unavailable": "Không thể dùng lớp phủ màn hình.",
+            "update": "Cập nhật máy chủ cục bộ và kết nối lại.",
+            "paused": "Lớp phủ tạm dừng. Quá nhiều hình vẽ hoặc máy chủ đang bận."
+        },
         "pena": {
             "chattiness": "Bình luận tự động",
             "chattinessHint": "Tần suất Pena nói sau các nước đi",
@@ -599,7 +969,71 @@
             "prompt": "Chỉ dẫn",
             "systemPrompt": "Chỉ dẫn hệ thống",
             "systemPromptHint": "Pena là ai và nói chuyện thế nào",
-            "resetPrompts": "Đặt lại chỉ dẫn"
+            "resetPrompts": "Đặt lại chỉ dẫn",
+            "minimalMode": "Đang chạy phiên bản tối giản",
+            "setupOfflineChoices": "Open the A.C.A.S app server, or download Qwen locally (~2.5 GB) to run in your browser.",
+            "downloadServer": "Download server",
+            "downloadLocalQwen": "Download Qwen locally",
+            "useMinimal": "Use minimal",
+            "browserDownloading": "Downloading Qwen locally, {received} of {total} ({percent}%)",
+            "browserLoadingGpu": "Loading Qwen into your browser GPU...",
+            "penaMode": "Chế độ Pena",
+            "penaModeAuto": "Tự động (Qwen3 4B / dự phòng Tối giản)",
+            "penaModeDesktop": "Huấn luyện viên đầy đủ (Máy chủ cục bộ, Qwen3 4B)",
+            "penaModeLite": "WebGPU trình duyệt (Qwen3 4B)",
+            "penaModeInstant": "Tối giản (Tức thì, không cần tải)",
+            "penaModeHint": "Tự động kết nối tới máy chủ cục bộ hoặc chuyển về chế độ Tối giản",
+            "penaModeHintMobile": "Tự động chạy ở chế độ WebGPU trình duyệt hoặc Tối giản",
+            "conceptDemoBadge": "Ví dụ khái niệm (Ván đấu hiện tại không đổi)",
+            "conceptDemoExit": "Quay lại ván đấu",
+            "conceptDemoSlide": "Trang {current}/{total}",
+            "conceptDemoStep": "{title}, Trang {current}/{total}",
+            "conceptDemoPrev": "Trang trước",
+            "conceptDemoNext": "Trang tiếp theo",
+            "conceptDemoSlidesLabel": "Các trang của {title}",
+            "quickPromptsLabel": "Câu hỏi nhanh cho huấn luyện viên",
+            "quickGroupMoves": "Nước đi & Chiến thuật",
+            "quickGroupStrategy": "Chiến lược & Thế cờ",
+            "quickGroupGame": "Đánh giá & Tổng kết",
+            "quickBestMove": "Nước hay nhất",
+            "quickHint": "Gợi ý",
+            "quickWhy": "Tại sao?",
+            "quickThreats": "Mối đe dọa",
+            "quickMyLastMove": "Nước vừa đi",
+            "quickTheirLastMove": "Nước đối thủ",
+            "quickMainPlan": "Kế hoạch chính",
+            "quickTargets": "Mục tiêu",
+            "quickWorstPiece": "Quân yếu nhất",
+            "quickPawnBreak": "Đột phá tốt",
+            "quickTrades": "Đổi quân",
+            "quickKingSafety": "An toàn vua",
+            "quickWhoBetter": "Ai ưu thế?",
+            "quickEndgame": "Kế hoạch tàn cuộc",
+            "quickExplainSimply": "Giải thích dễ hiểu",
+            "quickGameRecap": "Tóm tắt ván đấu",
+            "quickMore": "Thêm",
+            "quickDeeperClue": "Gợi ý sâu hơn",
+            "quickShowMove": "Hiện nước đi",
+            "quickShowLine": "Hiện biến thể",
+            "quickSecondOption": "Lựa chọn 2",
+            "quickWhatIf": "Nếu đi...",
+            "quickConceptDemos": "Bài học khái niệm",
+            "whatIfTitle": "Thử bất kỳ nước đi hợp lệ nào",
+            "whatIfClose": "Đóng",
+            "whatIfEmpty": "Không có nước đi hợp lệ cho bộ lọc quân này.",
+            "filterAll": "Tất cả",
+            "filterPawn": "Tốt",
+            "conceptPickerTitle": "Bàn cờ mini khái niệm tương tác",
+            "voiceCommandsLabel": "Lệnh giọng nói luôn lắng nghe",
+            "voiceCommandsTitle": "Lệnh giọng nói (đọc tên các nút)",
+            "voiceCommandsUnsupported": "Trình duyệt này không hỗ trợ lệnh giọng nói.",
+            "voiceLoadingLocal": "Đang tải mô hình giọng nói cục bộ...",
+            "voiceLoadingLocalProgress": "Đang tải mô hình giọng nói cục bộ... {percent}%",
+            "voiceMicBlocked": "Quyền truy cập micrô đã bị chặn.",
+            "voiceMicMissing": "Không tìm thấy micrô cho lệnh giọng nói.",
+            "voiceNetworkError": "Không thể kết nối với dịch vụ giọng nói của trình duyệt (kiểm tra kết nối của bạn).",
+            "voiceLocalError": "Không thể khởi chạy mô hình giọng nói cục bộ.",
+            "filterMovesLabel": "Lọc nước đi theo quân cờ"
         },
         "weightsRuntime": "Môi trường chạy",
         "weightsTrain": "Huấn luyện với DoppelMaia",
@@ -632,8 +1066,40 @@
         "suggestionMixPercentage": "Chọn một số từ 0 đến 100",
         "variantSpeech": {
             "shoot": "sau đó bắn tên đến {square}",
-            "names": { "pawn": "Tốt", "lance": "Hương xa", "silver": "Ngân tướng", "gold": "Kim tướng", "cannon": "Pháo", "horse": "Mã", "elephant": "Tượng", "advisor": "Sĩ", "general": "Tướng", "chariot": "Xe", "soldier": "Tốt", "dragonHorse": "Long mã", "dragonKing": "Long vương", "archbishop": "Tổng giám mục", "chancellor": "Tể tướng", "amazon": "Amazon", "hawk": "Diều hâu", "ferz": "Phéc", "wazir": "Vazir", "centaur": "Nhân mã", "commoner": "Thường dân", "banner": "Cờ", "drunkElephant": "Túy tượng", "crownPrince": "Thái tử", "dragon": "Rồng", "met": "Mét", "khon": "Khôn", "aiwok": "Ai uốc" },
-            "drop": "Thả {piece} vào {square}", "promoted": "{piece} đã phong cấp", "promotionOnly": "phong cấp", "unknownPiece": "Quân {symbol}"
+            "names": {
+                "pawn": "Tốt",
+                "lance": "Hương xa",
+                "silver": "Ngân tướng",
+                "gold": "Kim tướng",
+                "cannon": "Pháo",
+                "horse": "Mã",
+                "elephant": "Tượng",
+                "advisor": "Sĩ",
+                "general": "Tướng",
+                "chariot": "Xe",
+                "soldier": "Tốt",
+                "dragonHorse": "Long mã",
+                "dragonKing": "Long vương",
+                "archbishop": "Tổng giám mục",
+                "chancellor": "Tể tướng",
+                "amazon": "Amazon",
+                "hawk": "Diều hâu",
+                "ferz": "Phéc",
+                "wazir": "Vazir",
+                "centaur": "Nhân mã",
+                "commoner": "Thường dân",
+                "banner": "Cờ",
+                "drunkElephant": "Túy tượng",
+                "crownPrince": "Thái tử",
+                "dragon": "Rồng",
+                "met": "Mét",
+                "khon": "Khôn",
+                "aiwok": "Ai uốc"
+            },
+            "drop": "Thả {piece} vào {square}",
+            "promoted": "{piece} đã phong cấp",
+            "promotionOnly": "phong cấp",
+            "unknownPiece": "Quân {symbol}"
         },
         "personality": {
             "legacyNotice": "Các tùy chọn cũ đã được chuyển đổi gần đúng. Các công thức cũ và thiết lập ghi đè cho đồng hồ, màu quân và khai cuộc không được tái tạo.",
@@ -649,51 +1115,181 @@
             "colors": "Màu sắc",
             "colorsHint": "Giao diện và bàn cờ",
             "closeColors": "Đóng cài đặt màu",
-            "customImage": "Ảnh nền tùy chỉnh", "blur": "Độ mờ ảnh", "dim": "Độ tối ảnh",
+            "customImage": "Ảnh nền tùy chỉnh",
+            "blur": "Độ mờ ảnh",
+            "dim": "Độ tối ảnh",
             "imageHint": "PNG, JPEG, WebP, GIF hoặc AVIF, tối đa 10 MB. Chỉ lưu trong trình duyệt này, không có trong tệp cài đặt xuất ra.",
-            "noImage": "Chưa chọn ảnh", "chooseImage": "Chọn ảnh nền", "removeImage": "Xóa ảnh",
-            "noBook": "Chưa tải sách khai cuộc", "chooseBook": "Chọn sách khai cuộc", "removeBook": "Xóa sách khai cuộc",
-            "loadingImage": "Đang tải ảnh đã lưu…", "imageUnavailable": "Ảnh đã lưu không khả dụng. Hãy chọn lại ảnh để thử lại.",
-            "invalidImage": "Không thể đọc ảnh này.", "imageType": "Chọn ảnh PNG, JPEG, WebP, GIF hoặc AVIF.", "imageSize": "Ảnh phải có dung lượng không quá 10 MB.",
-            "imageSaveFailed": "Không thể lưu ảnh nền. Bộ nhớ có thể không khả dụng hoặc đã đầy.", "imageRemoveFailed": "Không thể xóa ảnh nền đã lưu.",
-            "bookRemoveFailed": "Không thể xóa sách khai cuộc.", "blurValue": "{value} pixel", "dimValue": "{value} phần trăm",
+            "noImage": "Chưa chọn ảnh",
+            "chooseImage": "Chọn ảnh nền",
+            "removeImage": "Xóa ảnh",
+            "noBook": "Chưa tải sách khai cuộc",
+            "chooseBook": "Chọn sách khai cuộc",
+            "removeBook": "Xóa sách khai cuộc",
+            "loadingImage": "Đang tải ảnh đã lưu…",
+            "imageUnavailable": "Ảnh đã lưu không khả dụng. Hãy chọn lại ảnh để thử lại.",
+            "invalidImage": "Không thể đọc ảnh này.",
+            "imageType": "Chọn ảnh PNG, JPEG, WebP, GIF hoặc AVIF.",
+            "imageSize": "Ảnh phải có dung lượng không quá 10 MB.",
+            "imageSaveFailed": "Không thể lưu ảnh nền. Bộ nhớ có thể không khả dụng hoặc đã đầy.",
+            "imageRemoveFailed": "Không thể xóa ảnh nền đã lưu.",
+            "bookRemoveFailed": "Không thể xóa sách khai cuộc.",
+            "blurValue": "{value} pixel",
+            "dimValue": "{value} phần trăm",
             "textures": {
-                "eclipse": "Nhật thực", "pulsar": "Sao xung", "supernova": "Siêu tân tinh",
+                "eclipse": "Nhật thực",
+                "pulsar": "Sao xung",
+                "supernova": "Siêu tân tinh",
                 "black-hole": "Hố đen",
-                "none": "Không", "chess": "Bàn cờ", "paper": "Giấy", "tartan": "Kẻ ca-rô", "boxes": "Ô vuông", "dotted": "Chấm", "striped": "Sọc", "circles": "Vòng tròn",
-                "isometric": "Đẳng cự", "abstract": "Trừu tượng", "watercolor": "Màu nước", "pastel-watercolor": "Màu nước pastel", "frosted-glass": "Kính mờ", "liquid-glass": "Kính lỏng", "theme-glass": "Kính theo màu chủ đề",
-                "rainbow": "Cầu vồng", "linen": "Vải lanh", "woven": "Dệt", "chevron": "Chữ V", "diamonds": "Hình thoi", "blueprint": "Bản vẽ kỹ thuật", "waves": "Sóng", "aurora": "Cực quang", "topographic": "Đường đồng mức", "starfield": "Bầu trời sao",
-                "nebula": "Tinh vân", "deep-space": "Không gian sâu", "hologram": "Hologram", "orbital": "Quỹ đạo", "synthwave": "Synthwave", "cyberpunk": "Cyberpunk", "custom-image": "Ảnh tùy chỉnh"
+                "none": "Không",
+                "chess": "Bàn cờ",
+                "paper": "Giấy",
+                "tartan": "Kẻ ca-rô",
+                "boxes": "Ô vuông",
+                "dotted": "Chấm",
+                "striped": "Sọc",
+                "circles": "Vòng tròn",
+                "isometric": "Đẳng cự",
+                "abstract": "Trừu tượng",
+                "watercolor": "Màu nước",
+                "pastel-watercolor": "Màu nước pastel",
+                "frosted-glass": "Kính mờ",
+                "liquid-glass": "Kính lỏng",
+                "theme-glass": "Kính theo màu chủ đề",
+                "rainbow": "Cầu vồng",
+                "linen": "Vải lanh",
+                "woven": "Dệt",
+                "chevron": "Chữ V",
+                "diamonds": "Hình thoi",
+                "blueprint": "Bản vẽ kỹ thuật",
+                "waves": "Sóng",
+                "aurora": "Cực quang",
+                "topographic": "Đường đồng mức",
+                "starfield": "Bầu trời sao",
+                "nebula": "Tinh vân",
+                "deep-space": "Không gian sâu",
+                "hologram": "Hologram",
+                "orbital": "Quỹ đạo",
+                "synthwave": "Synthwave",
+                "cyberpunk": "Cyberpunk",
+                "custom-image": "Ảnh tùy chỉnh"
             }
         },
         "settingsNavbarGlobalSubtitle": "Cài đặt áp dụng cho tất cả các phiên",
         "settingsNavbarInstanceSubtitle": "Cài đặt chỉ áp dụng cho phiên \"{instanceID}\"",
         "moveFeedback": {
             "maiaWarning": "Xếp loại Maia 2/3 chỉ mang tính gần đúng. Dùng Stockfish để phân tích đáng tin cậy.",
-            "winningMessages": ["Dễ quá rồi", "Bro, thua tí đi", "Nể thật sự luôn.", "Ông là Magnus à?", "Bro, tém lại đi.", "Nhờ tui… à, ông.", "Uống tí nước đi", "WOOOOOOO!!!!!"],
-            "losingMessages": ["Toang rồi hả?", "Ờm...", "Ông làm tốt hơn được.", "Ván sau, cố lên.", "Cáiiiiii??", "Nãy đánh ổn mà", "Không sao đâu", "Magnus cũng mắc lỗi mà"],
+            "winningMessages": [
+                "Dễ quá rồi",
+                "Bro, thua tí đi",
+                "Nể thật sự luôn.",
+                "Ông là Magnus à?",
+                "Bro, tém lại đi.",
+                "Nhờ tui… à, ông.",
+                "Uống tí nước đi",
+                "WOOOOOOO!!!!!"
+            ],
+            "losingMessages": [
+                "Toang rồi hả?",
+                "Ờm...",
+                "Ông làm tốt hơn được.",
+                "Ván sau, cố lên.",
+                "Cáiiiiii??",
+                "Nãy đánh ổn mà",
+                "Không sao đâu",
+                "Magnus cũng mắc lỗi mà"
+            ],
             "drawMessage": "Hòa rồi, ván hay đấy",
-            "bookSummary": "là nước đi trong sách", "bookSpeech": "Trong sách",
-            "summaryLabels": ["là nước đi trung lập", "là nước đi thiếu chính xác", "là sai lầm", "là sai lầm nghiêm trọng", "là nước đi thảm họa", "là nước đi tốt", "là nước đi xuất sắc", "là nước đi tốt nhất", "là nước đi yếu"],
-            "speechLabels": ["Trung lập", "Thiếu chính xác", "Sai lầm", "Sai lầm nghiêm trọng", "Thảm họa", "Tốt", "Xuất sắc", "Tốt nhất", "Yếu"], "forcedSpeech": "Bắt buộc",
-            "forcedSummary": "là nước đi bắt buộc", "beatsEngine": "tốt hơn engine", "learningWaiting": "Đi một nước để xem phản hồi",
-            "learningUnavailable": "{move}: đang chờ đánh giá", "recorded": "Các đánh giá đã lưu có thể có độ sâu tìm kiếm khác nhau.",
-            "eloEstimate": "Elo ước tính", "accuracy": "Độ chính xác",
-            "yours": "Của bạn", "opponent": "Đối thủ", "played": "Đã chơi",
-            "labels": ["Trung lập", "Thiếu chính xác", "Sai lầm", "Sai lầm nghiêm trọng", "Thảm họa", "Nước đi tốt", "Xuất sắc", "Nước đi tốt nhất", "Nước đi yếu"],
-            "forced": "Nước đi bắt buộc", "provisional": "tạm tính", "eval": "Đánh giá", "best": "Tốt nhất", "loss": "Mất điểm đánh giá",
-            "depth": "Độ sâu", "engine": "Engine", "bestLine": "Chuỗi nước đi tốt nhất", "playedLine": "Chuỗi nước đi đã chơi", "critical": "Nước đi then chốt.",
-            "waiting": "Đang chờ nước đi được ghi lại.", "mismatch": "Lịch sử nước đi không khớp hoặc biến thể không được hỗ trợ.",
-            "analyzing": "Đang phân tích {move}…", "unavailable": "Không có đánh giá."
+            "bookSummary": "là nước đi trong sách",
+            "bookSpeech": "Trong sách",
+            "summaryLabels": [
+                "là nước đi trung lập",
+                "là nước đi thiếu chính xác",
+                "là sai lầm",
+                "là sai lầm nghiêm trọng",
+                "là nước đi thảm họa",
+                "là nước đi tốt",
+                "là nước đi xuất sắc",
+                "là nước đi tốt nhất",
+                "là nước đi yếu"
+            ],
+            "speechLabels": [
+                "Trung lập",
+                "Thiếu chính xác",
+                "Sai lầm",
+                "Sai lầm nghiêm trọng",
+                "Thảm họa",
+                "Tốt",
+                "Xuất sắc",
+                "Tốt nhất",
+                "Yếu"
+            ],
+            "forcedSpeech": "Bắt buộc",
+            "forcedSummary": "là nước đi bắt buộc",
+            "beatsEngine": "tốt hơn engine",
+            "learningWaiting": "Đi một nước để xem phản hồi",
+            "learningUnavailable": "{move}: đang chờ đánh giá",
+            "recorded": "Các đánh giá đã lưu có thể có độ sâu tìm kiếm khác nhau.",
+            "eloEstimate": "Elo ước tính",
+            "accuracy": "Độ chính xác",
+            "yours": "Của bạn",
+            "opponent": "Đối thủ",
+            "played": "Đã chơi",
+            "labels": [
+                "Trung lập",
+                "Thiếu chính xác",
+                "Sai lầm",
+                "Sai lầm nghiêm trọng",
+                "Thảm họa",
+                "Nước đi tốt",
+                "Xuất sắc",
+                "Nước đi tốt nhất",
+                "Nước đi yếu"
+            ],
+            "forced": "Nước đi bắt buộc",
+            "provisional": "tạm tính",
+            "eval": "Đánh giá",
+            "best": "Tốt nhất",
+            "loss": "Mất điểm đánh giá",
+            "depth": "Độ sâu",
+            "engine": "Engine",
+            "bestLine": "Chuỗi nước đi tốt nhất",
+            "playedLine": "Chuỗi nước đi đã chơi",
+            "critical": "Nước đi then chốt.",
+            "waiting": "Đang chờ nước đi được ghi lại.",
+            "mismatch": "Lịch sử nước đi không khớp hoặc biến thể không được hỗ trợ.",
+            "analyzing": "Đang phân tích {move}…",
+            "unavailable": "Không có đánh giá."
         },
         "moveSpeech": {
-            "hintPiece": "Di chuyển quân ở {square}", "hintDestination": "Di chuyển đến {square}", "hintsFiltered": "Gợi ý đã lọc",
+            "hintPiece": "Di chuyển quân ở {square}",
+            "hintDestination": "Di chuyển đến {square}",
+            "hintsFiltered": "Gợi ý đã lọc",
             "opponent": "Đối thủ: {move}",
-            "advantage": ["Bạn đang thua rõ rệt", "Bạn đang thua", "Bạn hơi bất lợi", "Thế cờ cân bằng", "Bạn hơi có lợi", "Bạn đang thắng", "Bạn đang thắng rõ rệt"],
-            "lang": "vi-VN", "pieces": { "K": "Vua", "Q": "Hậu", "R": "Xe", "B": "Tượng", "N": "Mã" },
-            "move": "{piece} đến {square}", "capture": "{piece} ăn {square}", "origin": "{piece} từ {square}",
-            "promotion": "phong cấp thành {piece}", "castleKingside": "Nhập thành cánh vua", "castleQueenside": "Nhập thành cánh hậu",
-            "check": "chiếu", "checkmate": "chiếu hết"
+            "advantage": [
+                "Bạn đang thua rõ rệt",
+                "Bạn đang thua",
+                "Bạn hơi bất lợi",
+                "Thế cờ cân bằng",
+                "Bạn hơi có lợi",
+                "Bạn đang thắng",
+                "Bạn đang thắng rõ rệt"
+            ],
+            "lang": "vi-VN",
+            "pieces": {
+                "K": "Vua",
+                "Q": "Hậu",
+                "R": "Xe",
+                "B": "Tượng",
+                "N": "Mã"
+            },
+            "move": "{piece} đến {square}",
+            "capture": "{piece} ăn {square}",
+            "origin": "{piece} từ {square}",
+            "promotion": "phong cấp thành {piece}",
+            "castleKingside": "Nhập thành cánh vua",
+            "castleQueenside": "Nhập thành cánh hậu",
+            "check": "chiếu",
+            "checkmate": "chiếu hết"
         },
         "dynamicSettings": {
             "opponentMoveTime": "Thời gian nước đi của đối thủ (ms)",
@@ -709,8 +1305,66 @@
             "addValuePointHint": "Thêm điểm vào đường đã chọn",
             "textStepHint": "Văn bản thay đổi tại mỗi điểm. Chọn một tùy chọn đã lưu hoặc nhập văn bản tùy chỉnh rồi chọn Dùng văn bản; nhãn không được nội suy.",
             "invalidEngineText": "Tùy chọn engine này không được chứa dấu nhỏ hơn hoặc lớn hơn hay ký tự điều khiển, cũng không được là từ dành riêng \"value\".",
-            "title": "Cài đặt động", "subtitle": "Điều chỉnh cài đặt theo ván đấu", "addLine": "＋ Đường", "removeLine": "Xóa đường", "addPoint": "＋ Điểm", "deletePoint": "Xóa điểm", "curve": "Đường cong", "selectLine": "Chọn đường", "step": "Bậc thang", "linear": "Tuyến tính", "smooth": "Mượt", "pieceCount": "Số quân", "moveNumber": "Số lượt đi", "evaluation": "Đánh giá (lợi thế của bạn, cp)", "close": "Đóng trình sửa", "variable": "Biến đồ thị", "chooseSetting": "Cài đặt cần sửa", "zoomIn": "Phóng to", "zoomOut": "Thu nhỏ", "fit": "Vừa đồ thị", "coordinates": "Tọa độ điểm", "pointX": "Giá trị X của điểm", "pointY": "Giá trị Y của điểm",
-            "evaluationHint": "Âm là bất lợi, không là cân bằng, dương là lợi thế. Dùng đánh giá chính hoàn tất gần nhất.", "fitHint": "Điều chỉnh cả hai trục với khoảng trống quanh đường", "graphHint": "Kéo điểm và vùng trống để di chuyển. Chụm ngón hoặc cuộn để thu phóng. Phím mũi tên di chuyển điểm, Shift mười bước, Delete xóa điểm.", "exitFullscreen": "Thoát toàn màn hình", "fullscreen": "Đồ thị toàn màn hình", "instance": "Phiên", "equal": "Cân bằng (0 cp)", "visibility": "Hiện và áp dụng hoặc ẩn và tắt đường cong", "enableLine": "Bật và hiện {setting} của {profile}", "selectedLine": "Đã chọn: {setting}, {profile}", "chooseLine": "Chọn {setting}, {profile}", "currentValue": "Giá trị hiện tại của {setting}", "otherVariable": "Không có đường cho {variable}. Đường cong hiện có dùng ", "noLines": "Chưa có đường. Chọn cài đặt rồi ＋ Đường.", "existingCurve": "Một đường cong cho mỗi cài đặt và hồ sơ tránh xung đột. Biến: {variable}. Sửa hoặc xóa đường cong để đổi.", "addForProfile": "Thêm {setting} cho {profile}", "enableFirst": "Bật đường trong chú giải trước", "addPointHint": "Thêm điểm tọa độ nguyên", "stepLocked": "Cài đặt này chỉ dùng bậc thang.", "editing": "Đang sửa {setting} của {profile}.", "removeFromProfile": "Xóa {setting} khỏi {profile}", "point": "Điểm {number}", "selectPoint": "Chọn điểm để sửa tọa độ.", "profileLines": "Các đường hồ sơ của {setting}", "saveError": "Không thể lưu đồ thị. Kiểm tra kết nối userscript.", "variableLink": "Mở đường cong cho {variable}", "removeConfirm": "Xóa đường {setting} khỏi hồ sơ \"{profile}\"?\n\nTất cả điểm bị xóa và giá trị mặc định đã lưu được khôi phục.", "none": "Không có", "savedDefault": "Mặc định đã lưu", "unavailable": "{value} (không có sẵn)", "override": "Ghi đè động đang bật: {value} ({variable}: {position}).", "waiting": "Đường cong bật · chờ {variable}.", "defaultActive": "Đường cong bật · dùng mặc định đã lưu.", "disabled": "Đường cong động đã tắt.", "noCurve": "Chưa bật đường cong động.", "description": "Giá trị đã lưu: {value}. Ô giữ giá trị có thể sửa, dùng khi không áp dụng đường cong. Mở cài đặt động để sửa đường cong.", "openSetting": "Mở cài đặt động của {setting}"
+            "title": "Cài đặt động",
+            "subtitle": "Điều chỉnh cài đặt theo ván đấu",
+            "addLine": "＋ Đường",
+            "removeLine": "Xóa đường",
+            "addPoint": "＋ Điểm",
+            "deletePoint": "Xóa điểm",
+            "curve": "Đường cong",
+            "selectLine": "Chọn đường",
+            "step": "Bậc thang",
+            "linear": "Tuyến tính",
+            "smooth": "Mượt",
+            "pieceCount": "Số quân",
+            "moveNumber": "Số lượt đi",
+            "evaluation": "Đánh giá (lợi thế của bạn, cp)",
+            "close": "Đóng trình sửa",
+            "variable": "Biến đồ thị",
+            "chooseSetting": "Cài đặt cần sửa",
+            "zoomIn": "Phóng to",
+            "zoomOut": "Thu nhỏ",
+            "fit": "Vừa đồ thị",
+            "coordinates": "Tọa độ điểm",
+            "pointX": "Giá trị X của điểm",
+            "pointY": "Giá trị Y của điểm",
+            "evaluationHint": "Âm là bất lợi, không là cân bằng, dương là lợi thế. Dùng đánh giá chính hoàn tất gần nhất.",
+            "fitHint": "Điều chỉnh cả hai trục với khoảng trống quanh đường",
+            "graphHint": "Kéo điểm và vùng trống để di chuyển. Chụm ngón hoặc cuộn để thu phóng. Phím mũi tên di chuyển điểm, Shift mười bước, Delete xóa điểm.",
+            "exitFullscreen": "Thoát toàn màn hình",
+            "fullscreen": "Đồ thị toàn màn hình",
+            "instance": "Phiên",
+            "equal": "Cân bằng (0 cp)",
+            "visibility": "Hiện và áp dụng hoặc ẩn và tắt đường cong",
+            "enableLine": "Bật và hiện {setting} của {profile}",
+            "selectedLine": "Đã chọn: {setting}, {profile}",
+            "chooseLine": "Chọn {setting}, {profile}",
+            "currentValue": "Giá trị hiện tại của {setting}",
+            "otherVariable": "Không có đường cho {variable}. Đường cong hiện có dùng ",
+            "noLines": "Chưa có đường. Chọn cài đặt rồi ＋ Đường.",
+            "existingCurve": "Một đường cong cho mỗi cài đặt và hồ sơ tránh xung đột. Biến: {variable}. Sửa hoặc xóa đường cong để đổi.",
+            "addForProfile": "Thêm {setting} cho {profile}",
+            "enableFirst": "Bật đường trong chú giải trước",
+            "addPointHint": "Thêm điểm tọa độ nguyên",
+            "stepLocked": "Cài đặt này chỉ dùng bậc thang.",
+            "editing": "Đang sửa {setting} của {profile}.",
+            "removeFromProfile": "Xóa {setting} khỏi {profile}",
+            "point": "Điểm {number}",
+            "selectPoint": "Chọn điểm để sửa tọa độ.",
+            "profileLines": "Các đường hồ sơ của {setting}",
+            "saveError": "Không thể lưu đồ thị. Kiểm tra kết nối userscript.",
+            "variableLink": "Mở đường cong cho {variable}",
+            "removeConfirm": "Xóa đường {setting} khỏi hồ sơ \"{profile}\"?\n\nTất cả điểm bị xóa và giá trị mặc định đã lưu được khôi phục.",
+            "none": "Không có",
+            "savedDefault": "Mặc định đã lưu",
+            "unavailable": "{value} (không có sẵn)",
+            "override": "Ghi đè động đang bật: {value} ({variable}: {position}).",
+            "waiting": "Đường cong bật · chờ {variable}.",
+            "defaultActive": "Đường cong bật · dùng mặc định đã lưu.",
+            "disabled": "Đường cong động đã tắt.",
+            "noCurve": "Chưa bật đường cong động.",
+            "description": "Giá trị đã lưu: {value}. Ô giữ giá trị có thể sửa, dùng khi không áp dụng đường cong. Mở cài đặt động để sửa đường cong.",
+            "openSetting": "Mở cài đặt động của {setting}"
         },
         "activityLog": {
             "showMilliseconds": "Chỉ hiển thị giây và mili giây",
@@ -721,10 +1375,36 @@
             "copyFailed": "Sao chép thất bại: {error}",
             "enableLogging": "Ghi nhật ký hoạt động đang TẮT - nhấp để bật",
             "disableLogging": "Ghi nhật ký hoạt động đang bật - nhấp để tắt",
-            "profile": "Hồ sơ", "engine": "Engine", "site": "Trang web", "externalEngine": "Engine bên ngoài",
-            "search": "Tìm kiếm", "searchPlaceholder": "Tìm trong nhật ký…", "discordMessagePlaceholder": "Nhập tin nhắn Discord của bạn tại đây…",
-            "title": "Nhật ký hoạt động", "subtitle": "Thông báo engine, thay đổi động, cảnh báo và lỗi", "show": "Hiện", "clear": "Xóa nhật ký", "filter": "Lọc theo loại", "all": "Mọi hoạt động", "close": "Đóng nhật ký", "instance": "Phiên", "empty": "Chưa có mục nhật ký.", "status": "Hiện {shown} · tổng {total}",
-            "types": { "engine-input": "Đầu vào engine", "engine-output": "Đầu ra engine", "dynamic-change": "Thay đổi động", "setting-change": "Thay đổi cài đặt", "engine": "Vòng đời engine", "instance": "Vòng đời phiên", "game": "Sự kiện ván đấu", "site": "Thông báo trang", "warning": "Cảnh báo", "error": "Lỗi", "app": "Sự kiện ứng dụng" }
+            "profile": "Hồ sơ",
+            "engine": "Engine",
+            "site": "Trang web",
+            "externalEngine": "Engine bên ngoài",
+            "search": "Tìm kiếm",
+            "searchPlaceholder": "Tìm trong nhật ký…",
+            "discordMessagePlaceholder": "Nhập tin nhắn Discord của bạn tại đây…",
+            "title": "Nhật ký hoạt động",
+            "subtitle": "Thông báo engine, thay đổi động, cảnh báo và lỗi",
+            "show": "Hiện",
+            "clear": "Xóa nhật ký",
+            "filter": "Lọc theo loại",
+            "all": "Mọi hoạt động",
+            "close": "Đóng nhật ký",
+            "instance": "Phiên",
+            "empty": "Chưa có mục nhật ký.",
+            "status": "Hiện {shown} · tổng {total}",
+            "types": {
+                "engine-input": "Đầu vào engine",
+                "engine-output": "Đầu ra engine",
+                "dynamic-change": "Thay đổi động",
+                "setting-change": "Thay đổi cài đặt",
+                "engine": "Vòng đời engine",
+                "instance": "Vòng đời phiên",
+                "game": "Sự kiện ván đấu",
+                "site": "Thông báo trang",
+                "warning": "Cảnh báo",
+                "error": "Lỗi",
+                "app": "Sự kiện ứng dụng"
+            }
         },
         "profileRemovalWarning": "Bạn có chắc muốn xóa hồ sơ này không?\n\nHành động này không thể hoàn tác.",
         "settingsResetWarning": "Bạn có chắc muốn đặt lại cài đặt không?\n\nCẢNH BÁO: Hành động này không thể hoàn tác và sẽ đặt lại toàn bộ cấu hình của bạn!",
@@ -778,7 +1458,30 @@
         "openingBookSaveFailed": "Không thể lưu sách khai cuộc vào bộ nhớ.",
         "ttsVoiceNotFound": "Không tìm thấy giọng đọc TTS!",
         "webSpeechUnsupported": "Trình duyệt này không hỗ trợ Web Speech API!",
-        "engineTextFileHint": "Dán nội dung, không phải đường dẫn. Để trống để dùng mặc định. Thay đổi sẽ khởi động lại engine."
+        "engineTextFileHint": "Dán nội dung, không phải đường dẫn. Để trống để dùng mặc định. Thay đổi sẽ khởi động lại engine.",
+        "localPlay": {
+            "button": "Chơi",
+            "name": "Đấu với A.C.A.S",
+            "title": "Chơi ván cờ cục bộ với cấu hình A.C.A.S của bạn",
+            "undo": "Hoàn tác",
+            "undoTitle": "Đi lại nước vừa rồi",
+            "flip": "Lật bàn",
+            "flipTitle": "Đổi bên",
+            "newGame": "Ván mới",
+            "newGameTitle": "Bắt đầu ván mới",
+            "close": "Đóng",
+            "closeTitle": "Đóng ván cờ",
+            "startFailed": "Không thể bắt đầu ván cờ cục bộ.",
+            "checkmateWin": "Chiếu hết! Bạn thắng.",
+            "checkmateLoss": "Chiếu hết! A.C.A.S thắng.",
+            "stalemate": "Hòa (Hết nước đi)",
+            "repetition": "Hòa (Lặp lại thế cờ)",
+            "insufficientMaterial": "Hòa (Không đủ quân chiếu hết)",
+            "draw": "Hòa"
+        }
     },
-    "contributors": ["Nghị Phạm", "Trí tuệ nhân tạo"]
+    "contributors": [
+        "Nghị Phạm",
+        "Trí tuệ nhân tạo"
+    ]
 }

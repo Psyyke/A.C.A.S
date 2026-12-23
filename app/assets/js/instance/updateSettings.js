@@ -1,5 +1,5 @@
 import { updatePipData, updatePipFeedback, pipSettingKeys } from '../gui/pip.js';
-import { clearFeedback } from './renderFeedback.js';
+import { clearFeedback, syncFeedbackContainerState } from './renderFeedback.js';
 import { isBuiltInFairyEngine, isFairyVariantSetting } from './fairyVariant.js';
 import { suggestionMixKeys } from './suggestionMix.js';
 import { isLc0Engine, isUpstreamLc0 } from './lc0Engines.js';
@@ -14,6 +14,15 @@ export default async function updateSettings(updateObj) {
     const isDynamicUciSetting = settingKey.startsWith('DYNAMIC_');
 
     if(settingKey === 'concealAssistanceActive') return;
+
+    if(settingKey.startsWith('render') || settingKey === this.configKeys.enableEveryPieceEvals) {
+        if(settingKey === this.configKeys.enableEveryPieceEvals) {
+            if(this.metricState) this.metricState.pieceEvalRequest = (this.metricState.pieceEvalRequest || 0) + 1;
+            this.BoardPiecesEval?.cancelStaleRequests();
+        }
+        if(this.currentFen) this.renderMetric(this.learningMode ? this.displayFen : this.currentFen).catch(console.error);
+        return;
+    }
 
     if(futureMoveKeys.includes(settingKey)) {
         if(settingKey === 'showFutureMoves' && !settingValue) this.futureLine?.clear(profileName);
@@ -170,6 +179,7 @@ export default async function updateSettings(updateObj) {
     if(feedbackKeys.includes(settingKey) && this.pV[profileName]) {
         const variables = this.pV[profileName];
         if(['enableMoveRatings', 'enableEnemyFeedback', 'feedbackEloEstimate'].includes(settingKey)) variables[settingKey] = Boolean(settingValue);
+        syncFeedbackContainerState(this);
 
         // Invalidate callbacks immediately, even when the board hasn't moved.
         this.pV[profileName].feedbackRequest = (this.pV[profileName].feedbackRequest || 0) + 1;
@@ -183,15 +193,6 @@ export default async function updateSettings(updateObj) {
         else if(!didUpdateVariant && !didUpdate960Mode) refreshFeedback();
     }
 
-    if(settingKey === this.configKeys.enableEveryPieceEvals && this.pV[profileName]) {
-        this.pV[profileName].pieceEvalRequest = (this.pV[profileName].pieceEvalRequest || 0) + 1;
-        this.BoardPiecesEval?.cancelStaleRequests();
-    }
-    if((settingKey.startsWith('render') || settingKey === this.configKeys.enableEveryPieceEvals) && this.pV[profileName]) {
-        // Piece contributions can take time; do not block the settings queue.
-        if(this.currentFen) this.renderMetric(this.learningMode ? this.displayFen : this.currentFen, profileName).catch(console.error);
-        return;
-    }
     if(settingKey === this.configKeys.ttsAnnounceEvaluation && this.pV[profileName]) {
         delete this.pV[profileName].spokenAdvantage;
         delete this.pV[profileName].spokenEvaluationFen;
@@ -208,7 +209,7 @@ export default async function updateSettings(updateObj) {
                 profileName, Boolean(updateObj.data.isDynamicChange));
             if(this.pV[profileName] !== variables || this.instanceClosed) return false;
             refreshFeedback();
-            if(this.currentFen) this.renderMetric(this.currentFen, profileName).catch(console.error);
+            if(this.currentFen) this.renderMetric(this.currentFen).catch(console.error);
             return { appliedValue: didUpdateVariant ? this.pV[profileName].chessVariant : this.pV[profileName].useChess960 };
         }
 

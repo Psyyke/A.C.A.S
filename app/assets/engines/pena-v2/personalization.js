@@ -2,8 +2,8 @@ import { penaDefaults } from './preferences.js';
 import { initializeSettingInputElem, setInputValue } from '../../js/gui/domInputs.js';
 import { saveSetting } from '../../js/gui/settings.js';
 import { penaText, setPenaText, translatePenaUI, updatePenaChoices } from './i18n.js';
-import { defaultPenaPrompt, isDefaultPenaPrompt } from './prompt-overrides.js';
-import { DEFAULT_ZONOS_VOICE, ZONOS_VOICES, normalizeZonosVoice, customZonosVoices, saveZonosVoice, removeZonosVoice } from './zonos-voices.js';
+import { BROWSER_FALLBACK_SPEECH_RATE, DEFAULT_ZONOS_VOICE, ZONOS_VOICES, normalizeZonosVoice, customZonosVoices, saveZonosVoice, removeZonosVoice } from './zonos-voices.js';
+import { isMobileDevice } from './platform.js';
 
 function labelled(row, title, subtitle) {
     row.innerHTML = '<div><div class="input-title"></div><div class="input-subtitle"></div></div>';
@@ -63,18 +63,6 @@ function field(title, key, type, subtitle, min, max, step = 1) {
     return row;
 }
 
-function textarea(title, key, subtitle, rows) {
-    const row = labelled(document.createElement('div'), title, subtitle);
-    row.className = 'textfield-input custom-input pena-prompt-input';
-    const input = keyed(document.createElement('textarea'), key, title);
-    input.dataset.dynamicValueType = 'text';
-    Object.assign(input, { rows, spellcheck: false });
-    row.appendChild(input);
-    return row;
-}
-
-// Saves on the real input. A dropdown only keeps values it lists, so a freshly
-// imported choice gets a placeholder item until its list refreshes.
 async function store(pairs) {
     for(const [input, value] of pairs) {
         const list = input.getAttribute('additional-type') === 'dropdown' && input.parentElement.querySelector('.dropdown-list-container');
@@ -90,7 +78,7 @@ async function store(pairs) {
     }
 }
 
-export function initializePenaPersonalization(panel) {
+export function initializePenaPersonalization(panel, { mobile = typeof navigator !== 'undefined' && isMobileDevice(navigator) } = {}) {
     const root = panel.querySelector('.pena-personalization-root');
     const section = (title, children) => {
         const element = document.createElement('div');
@@ -107,16 +95,13 @@ export function initializePenaPersonalization(panel) {
         root.appendChild(element);
         return element;
     };
+
     section('conversation', [
-        field('chessCoaching', 'penaCoaching', 'checkbox', 'chessCoachingHint'),
-        field('hideMoves', 'penaHideMoves', 'checkbox', 'hideMovesHint'),
         field('onlyAsked', 'penaOnlyWhenAsked', 'checkbox', 'onlyAskedHint'),
-        dropdown('chattiness', 'penaChattiness', [['quiet', 'chattinessQuiet'], ['normal', 'chattinessNormal'], ['chatty', 'chattinessChatty']], 'chattinessHint'),
         field('liveTeaching', 'penaTeacher', 'checkbox', 'liveTeachingHint'),
-        field('futureMoves', 'penaFollowLine', 'checkbox', 'futureMovesHint'),
-        field('visualDuration', 'penaVisualDuration', 'number', 'visualDurationHint', 0.5, 30, 0.5),
-        field('voicePause', 'penaVoicePause', 'number', 'voicePauseHint', 0.8, 8, 0.1)
+        dropdown('chattiness', 'penaChattiness', [['quiet', 'chattinessQuiet'], ['normal', 'chattinessNormal'], ['chatty', 'chattinessChatty']], 'chattinessHint')
     ]);
+
     const zonosChoice = dropdown('chooseZonosVoice', 'penaZonosVoice', ZONOS_VOICES);
     const browserChoice = dropdown('chooseBrowserVoice', 'penaBrowserVoice', [['auto', 'browserVoiceAuto']], 'browserVoiceHint');
     zonosChoice.querySelector('input').addEventListener('acas-value-set', event => {
@@ -125,10 +110,17 @@ export function initializePenaPersonalization(panel) {
     });
     zonosChoice.querySelector('input').dataset.globalOnly = 'true';
     browserChoice.querySelector('input').dataset.globalOnly = 'true';
+    const speechChoice = dropdown('readWith', 'penaSpeech', [['off', 'off'], ['browser', 'browserVoice'], ['neural', 'zonosVoice']], 'zonosHint');
+    const speechRateField = field('speechSpeed', 'penaSpeechRate', 'number', 'speechSpeedHint', 0.5, 2, 0.1);
+    if(mobile) {
+        speechChoice.querySelector('input').dataset.defaultValue = 'browser';
+        speechRateField.querySelector('input').dataset.defaultValue = String(BROWSER_FALLBACK_SPEECH_RATE);
+    }
     const voice = section('voice', [
-        dropdown('readWith', 'penaSpeech', [['off', 'off'], ['browser', 'browserVoice'], ['neural', 'zonosVoice']], 'zonosHint'),
-        zonosChoice, browserChoice,
-        field('speechSpeed', 'penaSpeechRate', 'number', 'speechSpeedHint', 0.5, 2, 0.1)
+        speechChoice,
+        zonosChoice,
+        browserChoice,
+        speechRateField
     ]);
     voice.insertAdjacentHTML('beforeend', `<div class="custom-input pena-model-controls pena-custom-voice">
         <div class="input-subtitle" data-pena-text="customZonosHint"></div>
@@ -140,13 +132,7 @@ export function initializePenaPersonalization(panel) {
         <div class="pena-model-progress"><progress data-pena-label="voiceProgress" aria-label="Pena voice loading"></progress>
         <button type="button" class="pena-cancel-button" data-pena-label="cancelVoice" data-pena-title="cancelVoice" aria-label="Cancel Pena voice loading" title="Cancel Pena voice loading">&times;</button></div>
         <div role="status" aria-live="polite"></div></div>`);
-    const prompt = section(['thinking', 'prompt'], [
-        dropdown('effort', 'penaEffort', [['auto', 'effortAuto'], ['none', 'effortNone'], ['low', 'effortLow'], ['medium', 'effortMedium'], ['high', 'effortHigh']], 'effortHint'),
-        field('thinkingTokens', 'penaThinkingTokens', 'number', 'thinkingTokensHint', 64, 4096, 64),
-        field('temperature', 'penaTemperature', 'number', 'temperatureHint', 0, 1.5, 0.05),
-        textarea('systemPrompt', 'penaSystemPrompt', 'systemPromptHint', 6)
-    ]);
-    prompt.insertAdjacentHTML('beforeend', '<div class="pena-actions"><button type="button" class="acas-fancy-button" data-pena-text="resetPrompts" data-aux="reset-prompts"></button></div>');
+
     root.querySelectorAll('[data-key]').forEach(input => initializeSettingInputElem(input));
 
     const rowOf = key => root.querySelector(`[data-key="${key}"]`).closest('.custom-input');
@@ -239,45 +225,22 @@ export function initializePenaPersonalization(panel) {
         } catch(error) { showVoiceError(error); }
         finally { voiceBusy = false; updateRemove(); }
     });
-    // Settings that do nothing right now are blurred and locked, like elsewhere in the app.
+
     const available = (row, on) => {
         row.setAttribute('aria-disabled', String(!on));
         row.querySelectorAll('input, textarea, button').forEach(element => { element.disabled = !on; });
     };
     const follow = (key, update) => {
         const input = root.querySelector(`input[data-key="${key}"]`);
+        if(!input) return;
         for(const event of ['acas-value-set', 'change', 'input']) input.addEventListener(event, () => update(input));
         update(input);
     };
-    const checked = key => root.querySelector(`input[data-key="${key}"]`).checked;
-    // Plain Inkling never comments by itself, hides moves or draws on the board.
-    const coachingRows = () => {
-        const coaching = checked('penaCoaching');
-        for(const key of ['penaHideMoves', 'penaOnlyWhenAsked', 'penaChattiness', 'penaTeacher', 'penaFollowLine'])
-            available(rowOf(key), coaching);
-        available(rowOf('penaVisualDuration'), coaching && checked('penaTeacher'));
-    };
-    follow('penaCoaching', coachingRows);
-    follow('penaTeacher', coachingRows);
-    follow('penaEffort', input => available(rowOf('penaThinkingTokens'), input.value !== 'none'));
     follow('penaSpeech', input => {
         available(rowOf('penaSpeechRate'), input.value !== 'off');
         zonosChoice.hidden = customRow.hidden = input.value !== 'neural';
         browserChoice.hidden = input.value !== 'browser';
     });
 
-    // An empty saved prompt means the built-in one, shown in full so it is easy to edit.
-    const systemPrompt = prompt.querySelector('textarea');
-    const fillPrompt = () => {
-        if(isDefaultPenaPrompt(systemPrompt.value)) systemPrompt.value = defaultPenaPrompt;
-    };
-    systemPrompt.addEventListener('acas-value-set', fillPrompt);
-    systemPrompt.addEventListener('change', fillPrompt);
-    fillPrompt();
-    prompt.querySelector('[data-aux="reset-prompts"]').addEventListener('click', () =>
-        store([[systemPrompt, '']]).then(fillPrompt).catch(error => toast.error(`Pena: ${error.message}`, 10000)));
-
     translatePenaUI(panel);
 }
-
-

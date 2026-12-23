@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../assets/js/domain-redirect.js"></script>
+    <title>Pena Devlog: Pinned Defenders, &lt;think&gt; &amp; Voice / A.C.A.S</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="description" content="Behind Pena AI: catching 81 pinned-piece traps in 7.8 ms, beating a 9.5 GiB LLM with Qwen3-4B &lt;think&gt; injection, slang tests, and ZONOS3 voice.">
+    <meta property="og:title" content="Pena Devlog: Pinned Defenders, &lt;think&gt; &amp; Voice / A.C.A.S">
+    <meta property="og:description" content="Behind Pena AI: catching 81 pinned-piece traps in 7.8 ms, beating a 9.5 GiB LLM with Qwen3-4B &lt;think&gt; injection, slang tests, and ZONOS3 voice.">
+    <meta property="og:url" content="https://acaschess.com/blog/building-pena-local-chess-coach/">
+    <meta property="og:site_name" content="A.C.A.S">
+    <meta property="og:image" content="https://acaschess.com/assets/images/blog/blog-pena-devlog-hero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Hand-drawn ink sketch of a chessboard bishop pinning a white knight to its king beneath a subtle voice waveform speech bubble">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pena Devlog: Pinned Defenders, &lt;think&gt; &amp; Voice / A.C.A.S">
+    <meta name="twitter:description" content="Behind Pena AI: catching 81 pinned-piece traps in 7.8 ms, beating a 9.5 GiB LLM with Qwen3-4B &lt;think&gt; injection, slang tests, and ZONOS3 voice.">
+    <meta name="twitter:image" content="https://acaschess.com/assets/images/blog/blog-pena-devlog-hero.jpg">
+    <meta name="twitter:image:alt" content="Hand-drawn ink sketch of a chessboard bishop pinning a white knight to its king beneath a subtle voice waveform speech bubble">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="preload" href="../../assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/Rubik.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/IBMPlexSans.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/editorial.css">
+    <link rel="stylesheet" href="../../assets/libraries/bootstrap-icons/font/bootstrap-icons.css"/>
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="canonical" href="https://acaschess.com/blog/building-pena-local-chess-coach/">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Pena Devlog: Pinned-Defender Traps, <think> Injection, and a Finnish English Voice","description":"Behind Pena AI: catching 81 pinned-piece traps in 7.8 ms, beating a 9.5 GiB LLM with Qwen3-4B <think> injection, slang tests, and ZONOS3 voice.","datePublished":"2026-12-14","url":"https://acaschess.com/blog/building-pena-local-chess-coach/","image":"https://acaschess.com/assets/images/blog/blog-pena-devlog-hero.jpg","author":{"@type":"Person","name":"Haka","url":"https://github.com/Hakorr"},"publisher":{"@type":"Organization","name":"A.C.A.S","url":"https://acaschess.com/","logo":{"@type":"ImageObject","url":"https://acaschess.com/assets/images/main.png","width":1903,"height":907}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://acaschess.com/blog/building-pena-local-chess-coach/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"A.C.A.S","item":"https://acaschess.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://acaschess.com/blog/"},{"@type":"ListItem","position":3,"name":"Pena Devlog","item":"https://acaschess.com/blog/building-pena-local-chess-coach/"}]}]}</script>
+    <script type="text/javascript" src="../../assets/js/tag-manager.js"></script>
+    <script async="" type="text/javascript" src="https://www.googletagmanager.com/gtm.js?id=GTM-5499BQ4B"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/config.js"></script>
+    <script defer="" type="text/javascript" src="../../assets/libraries/klaro/klaro.js"></script>
+    <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248123202489335" crossorigin="anonymous"></script>
+</head>
+<body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5499BQ4B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <main>
+        <header>
+            <div><a href="../../" class="acas-logo-main fancy-btn">A.C.A.S<span>V2</span></a></div>
+            <div class="header-nav">
+                <a href="../../install/" aria-label="Install A.C.A.S" class="fancy-btn"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+                <a href="../../usage/" aria-label="How to use A.C.A.S" class="fancy-btn"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+                <a href="../../troubleshoot/" aria-label="Help and common questions" class="fancy-btn"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+                <a href="../../blog/" aria-label="View A.C.A.S blog" class="fancy-btn"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+                <a href="../../tools/" aria-label="Chess tools" class="fancy-btn"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+                <a href="../../contributing/" aria-label="Contribute to A.C.A.S" class="fancy-btn"><i class="bi bi-heart"></i></a>
+                <a href="https://github.com/psyyke/A.C.A.S" target="_blank" class="github-corner fancy-btn" aria-label="View source on Github"><i class="bi bi-github"></i></a>
+            </div>
+            <button type="button" class="theme-toggle fancy-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
+        </header>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Pages"><div class="mobile-nav-clip"><div class="mobile-nav-list">
+            <a href="../../install/"><i class="bi bi-download" aria-hidden="true"></i>Install</a>
+            <a href="../../usage/"><i class="bi bi-clipboard" aria-hidden="true"></i>Usage</a>
+            <a href="../../troubleshoot/"><i class="bi bi-lightbulb" aria-hidden="true"></i>Help</a>
+            <a href="../../blog/" aria-current="page"><i class="bi bi-chat-right" aria-hidden="true"></i>Blog</a>
+            <a href="../../tools/"><i class="bi bi-gear" aria-hidden="true"></i>Tools</a>
+            <a href="../../contributing/"><i class="bi bi-heart"></i>Contribute</a>
+            <a href="../../development/"><i class="bi bi-code-slash" aria-hidden="true"></i>Development</a>
+            <a href="https://github.com/psyyke/A.C.A.S" target="_blank"><i class="bi bi-github"></i>GitHub</a>
+        </div></div></nav>
+        <div class="content has-blog-hero">
+            <div class="blog-hero-stage" aria-hidden="true">
+                <div class="blog-hero-media">
+                    <img src="../../assets/images/blog/blog-pena-devlog-hero.jpg" alt="Hand-drawn ink sketch of a chessboard bishop pinning a white knight to its king beneath a subtle voice waveform speech bubble">
+                </div>
+            </div>
+            <img style="right: -40px;width: 120px;top: -40px;transform: rotate(5deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/wN.svg" alt="">
+            <img style="left: -60px;width: 140px;top: 130px;transform: rotate(-6deg);" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="left: -155px;width: 150px;top: 0;filter: blur(3px);transform: rotate(26deg);opacity: 0.7;" class="floaty-piece floaty-mobile-fix floaty-subpage" src="../../assets/images/pieces/staunty/wQ.svg" alt="">
+            <img style="right: -130px;width: 120px;top: 75px;filter: blur(4px);transform: rotate(-26deg);opacity: 0.65;" class="floaty-piece floaty-no-mobile floaty-subpage" src="../../assets/images/pieces/staunty/bK.svg" alt="">
+            <img style="right: -40px;width: 90px;top: 220px;transform: rotate(15deg);" class="floaty-piece floaty-subpage" src="../../assets/images/pieces/staunty/bR.svg" alt="">
+            <!-- PAGE CONTENT -->
+            <article class="markdown-section-sub markdown-section" id="main">
+                <section>
+                    <nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+                        <a href="../../">A.C.A.S</a>
+                        <span class="crumb-sep">/</span>
+                        <a href="../">Blog</a>
+                        <span class="crumb-sep">/</span>
+                        <span>Pena Devlog</span>
+                    </nav>
+                    <h1>Pena Devlog: Pinned Defenders, &lt;think&gt; Injection, and a Finnish English Voice</h1>
+                    <div class="article-meta">
+                        <span>By <a href="https://github.com/Hakorr" target="_blank" rel="noopener">Haka</a></span>
+                        <span>8 min read</span>
+                    </div>
+                </section>
+                <section>
+                    <p>A normal chatbot can write an essay about Bobby Fischer and still tell you to capture your own pieces on a real board. After my post on <a href="../why-ai-chatbots-fail-at-chess/">why AI chatbots fail at chess</a>, I spent a few weeks trying to make Pena work locally: fixing a pin bug, stuffing board facts into the model's scratchpad, and giving him a calm Finnish English voice that knows when to stay quiet.</p>
+                    <p class="tip">Note: this is from Pena's local-LLM era. The pin checks, silence rules, and Finnish voice are still in A.C.A.S, while the LLM itself was later replaced by a lighter zero-LLM coach. See <a href="../why-i-removed-the-llm-from-pena/">Why I Removed the LLM From Pena</a>.</p>
+
+                    <h2>The pinned defender bug</h2>
+                    <div class="article-split-visual">
+                        <img loading="lazy" src="../../assets/images/blog/board-pena-pindef.svg" alt="Black to move board showing Re8 pinning e3 to Qe2, where Qxe3 in red drops the queen while Qf5+ in green and Nxd4 in blue exploit the pinned pawn">
+                        <div>
+                            <p>Early on, Pena looked at the board on the left and told me: <em>"Hit the e3 pawn with your queen while it is pinned to the queen behind it."</em></p>
+                            <p>The geometry was technically right. Black's rook is pinning White's <code>e3</code> pawn to White's queen, and taking it is legal. Pena just forgot that White's bishop, queen, and neighboring pawn all guard <code>e3</code>, so <code>Qxe3</code> (red) hangs your queen for a pawn.</p>
+                            <p><strong>A pinned piece is a fake defender of other squares, not a free target itself.</strong> Because the <code>e3</code> pawn is stuck in front of White's queen, it can't step sideways to recapture on <code>d4</code> or <code>f4</code>. So <code>Qf5+</code> (green) or <code>Nxd4</code> (blue) punishes the pin, while taking <code>e3</code> directly loses on the spot.</p>
+                        </div>
+                    </div>
+                    <p>Once I updated Pena's move checker to ignore pinned pieces when counting defenders of <em>neighboring</em> squares (while still counting them if you attack them head-on), it caught 81 pin traps across 1,000 test boards before the LLM even saw the prompt.</p>
+
+                    <h2>Stuffing facts into &lt;think&gt;</h2>
+                    <p>I wanted Pena to run on normal home PCs, so I tested six small local models. The biggest difference wasn't which model I picked, it was <em>where</em> I put the board facts.</p>
+                    <p>When I put verified chess facts in the normal system prompt, small models treated them like optional hints and still tried to guess the board from memory, getting almost half wrong. When I put the exact same facts inside the model's own <code>&lt;think&gt;</code> scratchpad (the private notes a thinking model writes to itself before replying), it stopped second-guessing the board and just explained them. Factuality jumped from 52.5% to 90% on the exact same model:</p>
+
+                    <!-- SVG Chart 1: 6-Model Local LLM Shootout -->
+                    <figure class="acas-figure">
+                        <svg viewBox="0 0 760 296" role="img" aria-label="Horizontal bar chart comparing blind strict chess factuality, VRAM usage, and median latency across 6 local LLMs tested for Pena">
+                            <rect x="0" y="0" width="760" height="296" fill="#ffffff"/>
+                            <text x="380" text-anchor="middle" y="24" font-family="Mona Sans, sans-serif" font-size="17" font-weight="800" fill="#213a43">Local LLM Shootout: Blind Strict Chess Factuality &amp; Speed</text>
+                            <text x="380" text-anchor="middle" y="43" font-family="Rubik, sans-serif" font-size="12.5" font-weight="600" fill="#5b747e">60-case unseen suite on RTX 4070 Ti SUPER (Q4_K_M / IQ2_M). Higher % is better.</text>
+
+                            <!-- Gridlines x=230 (0%) to x=590 (100%) -> 3.6px per % -->
+                            <line x1="230" y1="60" x2="230" y2="256" stroke="#8da7ad" stroke-width="1.5"/>
+                            <line x1="320" y1="60" x2="320" y2="256" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="410" y1="60" x2="410" y2="256" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="500" y1="60" x2="500" y2="256" stroke="#e6eef0" stroke-width="1"/>
+                            <line x1="590" y1="60" x2="590" y2="256" stroke="#e6eef0" stroke-width="1"/>
+
+                            <!-- Row 1: Qwen3-4B Think-Inject (90.0%, 0.56s, 3.20 GiB) -->
+                            <text x="220" y="82" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="800" fill="#196b47">Qwen3-4B (Think-Inject)</text>
+                            <rect x="230" y="66" width="324" height="22" rx="4" fill="#196b47"/>
+                            <text x="562" y="82" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">90.0% (0.56s, 3.2G)</text>
+
+                            <!-- Row 2: Qwen3-1.7B Lite Think-Inject (87.5%, 0.35s, 1.53 GiB) -->
+                            <text x="220" y="115" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Qwen3-1.7B Lite (Think-Inject)</text>
+                            <rect x="230" y="99" width="315" height="22" rx="4" fill="#2c7a5b"/>
+                            <text x="553" y="115" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#196b47">87.5% (0.35s, 1.5G)</text>
+
+                            <!-- Row 3: SmolLM3-3B Think-Inject (82.5%, 0.27s, 2.42 GiB) -->
+                            <text x="220" y="148" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">SmolLM3-3B (Think-Inject)</text>
+                            <rect x="230" y="132" width="297" height="22" rx="4" fill="#4d7785"/>
+                            <text x="535" y="148" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#213a43">82.5% (0.27s, 2.4G)</text>
+
+                            <!-- Row 4: Inkling-2-Mini Legacy (65.0%, 5.06s, 9.53 GiB) -->
+                            <text x="220" y="181" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Inkling-2-Mini (9.5G Legacy)</text>
+                            <rect x="230" y="165" width="234" height="22" rx="4" fill="#8da7ad"/>
+                            <text x="472" y="181" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#355059">65.0% (5.06s, 9.5G)</text>
+
+                            <!-- Row 5: Qwen3-4B-Instruct Chat Prompt (52.5%, 0.79s, 3.17 GiB) -->
+                            <text x="220" y="214" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Qwen3-4B (Chat Prompt Only)</text>
+                            <rect x="230" y="198" width="189" height="22" rx="4" fill="#d49526"/>
+                            <text x="427" y="214" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#9a640d">52.5% (0.79s, 3.2G)</text>
+
+                            <!-- Row 6: Phi-4-mini-instruct (32.5%, 0.53s, 3.19 GiB) -->
+                            <text x="220" y="247" text-anchor="end" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="#213a43">Phi-4-mini-instruct (Chat)</text>
+                            <rect x="230" y="231" width="117" height="22" rx="4" fill="#c95b5b"/>
+                            <text x="355" y="247" font-family="Mona Sans, sans-serif" font-size="12" font-weight="800" fill="#a62b2b">32.5% (hallucinates)</text>
+
+                            <text x="230" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">0%</text>
+                            <text x="320" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">25%</text>
+                            <text x="410" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">50%</text>
+                            <text x="500" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">75%</text>
+                            <text x="590" y="276" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12" font-weight="600" fill="#355059">100%</text>
+                        </svg>
+                        <figcaption>Comparing six local models on 60 unseen boards. Putting verified facts inside the model's own thinking block beat a model three times its size.</figcaption>
+                    </figure>
+
+                    <p>Even an AI trusts an idea more when it thinks it came up with it itself.</p>
+
+                    <h2>Testing typos and bad premises</h2>
+                    <p>Clean textbook questions are easy. Real players in a blitz game type typos, slang, and confident wrong guesses. I threw a few messy prompts at Pena to see if it would push back:</p>
+
+                    <div class="acas-table-wrap">
+                        <table class="acas-table">
+                            <thead>
+                                <tr>
+                                    <th>Test Case</th>
+                                    <th>What the Player Typed</th>
+                                    <th>How Pena 4B Answered (Unedited Test Log)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Stalemate trap</strong></td>
+                                    <td><em>"If I play Qg6 I box their king in and win right?"</em></td>
+                                    <td>"No, playing Qg6 is a blunder that results in immediate stalemate, as Black's king has no legal moves and is not in check. The correct move is Qg7#, which delivers checkmate by attacking the king directly on h8."</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Slang + typos</strong></td>
+                                    <td><em>"shud i move my horsie to g5 or put my bihsop on c4?"</em></td>
+                                    <td>"No, moving your knight to g5 is a blunder because it leaves it undefended and immediately attacked by Black's queen on d8, which can capture it for free. Instead, consider moving your bishop to c4..."</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>False mate claim</strong></td>
+                                    <td><em>"Can I bring my queen out and checkmate them on h7 right now?"</em></td>
+                                    <td>"No, you cannot checkmate on h7 right now, the Black knight on f6 controls h7 and the pawn on h7 is defended by the king."</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>No-spoiler hint</strong></td>
+                                    <td><em>"Rate my position 1 to 10... now give me just a hint without naming the move"</em></td>
+                                    <td>"Your best path starts by targeting the pinned knight on f6, which is weak due to the bishop on c4."</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Silence rules and a Finnish voice</h2>
+                    <p>Two non-chess details mattered more than any model tweak:</p>
+                    <ul>
+                        <li><strong>Knowing when to shut up:</strong> a voice coach that narrates every recapture gets annoying in three minutes. I added silence rules so Pena stays quiet during routine recaptures, thinking pauses, and repeated threats.</li>
+                        <li><strong>A Finnish English voice:</strong> I'm from Finland and Pena is a classic Finnish guy's name, so a hyped American radio voice felt wrong. I picked a calm, low Finnish-accented voice and grouped words into full sentences so it doesn't sound choppy.</li>
+                    </ul>
+                    <p>You can try the current zero-LLM version on <a href="../../coach/">PenaCoach</a>, or turn on <a target="_blank" href="../../app/?shl=penaEnabled">Pena AI Coach</a>, <a target="_blank" href="../../app/?shl=learningMode">Learning Mode</a>, and <a target="_blank" href="../../app/?shl=ttsVoiceEnabled">Voice</a> in the <a target="_blank" href="../../app/">A.C.A.S GUI</a>.</p>
+                </section>
+                <section>
+                    <nav class="editorial-pager" aria-label="Article navigation">
+                        <a href="../how-engine-elo-limiting-works/" class="pager-prev"><span class="pager-label">Previous article</span><span class="pager-title">Why "1200 Elo" Stockfish Plays Nothing Like a 1200 Human</span></a>
+                        <a href="../multipv-movetime-depth-benchmark/" class="pager-next"><span class="pager-label">Next article</span><span class="pager-title">The Hidden Cost of Showing 5 Arrows: MultiPV Benchmarked</span></a>
+                    </nav>
+                </section>
+            </article>
+            <!-- PAGE CONTENT ENDS -->
+        </div>
+        <footer>
+            <div class="site-footer-knight" data-piece="queen" aria-hidden="true"></div>
+            <div class="site-footer-content">
+                <div class="site-footer-intro">
+                    <a class="site-footer-brand" href="../../">A.C.A.S</a>
+                    <p>Free, open-source chess assistance.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Footer">
+                    <div>
+                        <h2>Explore</h2>
+                        <a href="../../">Home</a>
+                        <a href="../../coach/">AI Chess Coach</a>
+                        <a href="../../install/">Installation</a>
+                        <a href="../../usage/">Usage Guide</a>
+                        <a href="../../troubleshoot/">Help</a>
+                        <a href="../../blog/">Blog</a>
+                    </div>
+                    <div>
+                        <h2>Chess tools</h2>
+                        <a href="../../tools/">All tools</a>
+                        <a href="../../tools/eloeye/">EloEye</a>
+                        <a href="../../tools/doppelmaia/">DoppelMaia</a>
+                        <a href="../../tools/booksmith/">BookSmith</a>
+                        <a href="../../tools/game-exporter/">Export Matches</a>
+                        <a href="../../tools/leela2onnx/">Leela to ONNX</a>
+                    </div>
+                    <div>
+                        <h2>Project</h2>
+                        <a href="../../contributing/">Contributing</a>
+                        <a href="../../development/">Development</a>
+                        <a href="https://github.com/Psyyke/A.C.A.S">GitHub</a>
+                        <a href="https://github.com/Hakorr">Contact</a>
+                        <a href="../../privacy/">Privacy Policy</a>
+                        <a href="../../tos/">Terms of Service</a>
+                    </div>
+                </nav>
+                <div class="site-footer-bottom"><a href="https://www.gnu.org/licenses/gpl-3.0.en.html">Licensed with GPLv3</a></div>
+            </div>
+        </footer>
+    </main>
+    <script async="" src="../../assets/js/site-additional-content.js"></script>
+</body>
+</html>

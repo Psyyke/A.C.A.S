@@ -45,6 +45,7 @@ export function initializeScreenBoard() {
     const sync = running => {
         screenBoardStatusElem.classList.toggle('hidden', !running);
         screenBoardBtn.disabled = running;
+        document.dispatchEvent(new CustomEvent('acas-screen-board-state', { detail: { running: Boolean(running) } }));
     };
 
     screenBoardBtn.classList.remove('hidden');
