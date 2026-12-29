@@ -710,26 +710,30 @@ function getChessgroundOrientation() {
 }
 
 function getChessgroundCoordsFromPiece(pieceElem) {
-    const key = pieceElem?.cgKey;
+    const key = pieceElem?.cgKey || pieceElem?.wrappedJSObject?.cgKey;
 
     if(key) return chessCoordinatesToIndex(key);
 
     if(!pieceElem || !chessBoardElem || !lastBoardOrientation) return;
 
     const [x, y] = extractElemTransformData(pieceElem) || [];
-    const squareWidth = chessBoardElem.clientWidth / (lastBoardRanks || 8);
-    const squareHeight = chessBoardElem.clientHeight / (lastBoardFiles || 8);
+    const rect = chessBoardElem.getBoundingClientRect?.();
+    const width = rect?.width || chessBoardElem.clientWidth;
+    const height = rect?.height || chessBoardElem.clientHeight;
+    const squareWidth = width / (lastBoardRanks || 8);
+    const squareHeight = height / (lastBoardFiles || 8);
 
     if(!Number.isFinite(x) || !Number.isFinite(y) || !squareWidth || !squareHeight) return;
 
     const file = Math.round(x / squareWidth);
     const rank = Math.round(y / squareHeight);
+    const tol = Math.max(2, Math.min(squareWidth, squareHeight) * 0.06);
 
     if(
         file < 0 || file >= (lastBoardRanks || 8) ||
         rank < 0 || rank >= (lastBoardFiles || 8) ||
-        Math.abs(x - file * squareWidth) > 1 ||
-        Math.abs(y - rank * squareHeight) > 1
+        Math.abs(x - file * squareWidth) > tol ||
+        Math.abs(y - rank * squareHeight) > tol
     ) return;
 
     return BoardCoordinates.fromDom([file, rank],
@@ -2317,9 +2321,14 @@ function getFen(onlyBasic, turn, basicFenToUse, state = gameState) {
     if(onlyBasic) return basicFen;
 
     const sideToMove = turn || getSiteData('turn') || state.turn || 'w'; // not the player's color
+    const rawEp = state.enPassantTarget || '-';
+    const epTarget = /^[a-h][36]$/.test(rawEp) && ((sideToMove === 'w' && rawEp[1] === '6') || (sideToMove === 'b' && rawEp[1] === '3'))
+        ? rawEp : '-';
+    const halfmove = Math.max(0, Number.isFinite(Number(state.halfmoveClock)) ? Number(state.halfmoveClock) : 0);
+    const fullmove = Math.max(1, Number.isFinite(Number(state.fullmoveNumber)) ? Number(state.fullmoveNumber) : 1);
 
     // FEN structure: [fen] [player color] [castling rights] [en passant targets] [halfmove clock] [fullmove clock]
-    return `${basicFen} ${sideToMove} ${state.castlingRights} ${state.enPassantTarget} ${state.halfmoveClock} ${state.fullmoveNumber}`;
+    return `${basicFen} ${sideToMove} ${state.castlingRights || '-'} ${epTarget} ${halfmove} ${fullmove}`;
 }
 
 function resetStoredMatchVariables() {
@@ -2427,8 +2436,16 @@ async function determineBoardPositionValidity() {
         premoveState.mismatchSince = 0;
     }
 
+    // Defer mid-animation or dragged Chessground frames until pieces snap to exact squares.
+    if(getSiteData('hasBoardTransition')) return;
+
     const history = gameStateHistory.get();
     const currentBasicFen = getFen(true);
+    const curVariant = getSiteData('chessVariant');
+    if(lastBoardRanks === 8 && lastBoardFiles === 8 && (!curVariant || curVariant === 'chess' || curVariant === 'chess960')) {
+        const placement = currentBasicFen.split('[')[0];
+        if(placement.match(/K/g)?.length !== 1 || placement.match(/k/g)?.length !== 1) return;
+    }
     // Rejected or still-settling positions return before processBoardPosition,
     // so drop any markings drawn for a different position right away.
     clearVisuals({ noMetricsRemoval: true, staleForFen: currentBasicFen });
@@ -3202,21 +3219,43 @@ addSupportedChessSite('lichess.org', {
         }
         if(activeMoves.length) return null;
 
-        // The starting position has no active move. Only explicit replay
-        // controls can identify its absolute ply, including custom starts.
+        // Fallback when Lichess rotates the active-move class or is at the start position:
+        // replay controls carry exact data-ply values [JumpFirst, JumpPrev (ply-1), JumpNext (ply+1), JumpLast].
         const buttons = [...round.querySelectorAll('button.repeatable[data-ply]')];
-        if(buttons.length !== 4 || buttons.some(button => button.parentElement !== buttons[0].parentElement)) return null;
-        // Lichess shows this start-of-game message only while game.turns is zero.
-        if(buttons.every(button => button.disabled && button.getAttribute('data-ply') === '-') &&
-            buttons[0].parentElement.parentElement?.querySelector(':scope > .message')) return 0;
-        if(!buttons[0].disabled || !buttons[1].disabled || buttons[2].disabled) return null;
-        const next = buttons[2].getAttribute('data-ply');
-        if(!/^[1-9]\d*$/.test(next || '')) return null;
-        const ply = Number(next) - 1;
-        return Number.isSafeInteger(ply) ? ply : null;
+        if(buttons.length === 4 && buttons.every(button => button.parentElement === buttons[0].parentElement)) {
+            // Lichess shows this start-of-game message only while game.turns is zero.
+            if(buttons.every(button => button.disabled && button.getAttribute('data-ply') === '-') &&
+                buttons[0].parentElement.parentElement?.querySelector(':scope > .message')) return 0;
+            if(!buttons[1].disabled) {
+                const prev = buttons[1].getAttribute('data-ply');
+                if(!/^\d+$/.test(prev || '')) return null;
+                const ply = Number(prev) + 1;
+                if(!buttons[2].disabled) {
+                    const next = buttons[2].getAttribute('data-ply');
+                    if(!/^[1-9]\d*$/.test(next || '') || Number(next) - 1 !== ply) return null;
+                }
+                return Number.isSafeInteger(ply) ? ply : null;
+            }
+            if(buttons[0].disabled && buttons[1].disabled && !buttons[2].disabled) {
+                const next = buttons[2].getAttribute('data-ply');
+                if(/^[1-9]\d*$/.test(next || '')) {
+                    const ply = Number(next) - 1;
+                    if(Number.isSafeInteger(ply)) return ply;
+                }
+            }
+        }
+
+        const analysisHref = round.querySelector('a.fbt.analysis[href*="#"]')?.getAttribute('href');
+        const hashPly = analysisHref?.match(/#(\d+)$/)?.[1];
+        if(hashPly !== undefined) {
+            const ply = Number(hashPly);
+            if(Number.isSafeInteger(ply)) return ply;
+        }
+        return null;
     },
     'lastMoveSquares': obj => {
         const squares = [...(getBoardElem()?.querySelectorAll('square.last-move') || [])]
+            .filter(el => el.style?.visibility !== 'hidden')
             .map(element => getChessgroundCoordsFromPiece(element))
             .map(coords => BoardCoordinates.isIndex(coords, [8, 8]) ? BoardCoordinates.toChess(coords) : null);
         return squares.length === 2 && squares.every(Boolean) && squares[0] !== squares[1] ? squares : null;
@@ -3228,10 +3267,48 @@ addSupportedChessSite('lichess.org', {
     },
 
     'pieceElem': obj => {
-        return obj.boardQuerySelector('piece:not(.ghost)');
+        const board = getBoardElem();
+        if(!board) return obj.getAll ? [] : null;
+        const pieces = [...board.querySelectorAll('piece:not(.ghost):not(.fading)')]
+            .filter(el => el.style?.visibility !== 'hidden');
+        return obj.getAll ? pieces : pieces[0] || null;
+    },
+
+    'hasBoardTransition': obj => {
+        const board = getBoardElem();
+        if(!board) return false;
+        const pieces = [...board.querySelectorAll('piece:not(.ghost):not(.fading)')]
+            .filter(el => el.style?.visibility !== 'hidden');
+        if(!pieces.length) return false;
+        // If page-world cgKey is accessible, Chessground already reflects exact destination squares.
+        if(pieces.every(el => el.cgKey || el.wrappedJSObject?.cgKey)) return false;
+        return pieces.some(el =>
+            el.classList.contains('anim')
+            || el.classList.contains('dragging')
+            || !getChessgroundCoordsFromPiece(el)
+        );
     },
 
     'chessVariant': obj => {
+        const round = getBoardElem()?.closest('.round__app');
+        const variantClass = round ? [...round.classList].find(c => c.startsWith('variant-')) : null;
+        if(variantClass) {
+            const key = variantClass.slice(8).toLowerCase();
+            const map = {
+                'standard': 'chess',
+                'fromposition': 'chess',
+                'chess960': 'chess960',
+                'kingofthehill': 'kingofthehill',
+                'threecheck': '3check',
+                'antichess': 'antichess',
+                'atomic': 'atomic',
+                'horde': 'horde',
+                'racingkings': 'racingkings',
+                'crazyhouse': 'crazyhouse'
+            };
+            if(map[key]) return map[key];
+        }
+
         const variantLinkElem = document.querySelector('.variant-link');
 
         if(variantLinkElem) {
@@ -3301,7 +3378,7 @@ addSupportedChessSite('lichess.org', {
             const pieceName = pieceNameToFen[elemPieceName];
 
             const letter = pieceColor == 'w' ? pieceName.toUpperCase() : pieceName.toLowerCase();
-            return letter + (pieceElem.classList.contains('promoted') ? '~' : '');
+            return letter + (pieceElem.classList.contains('promoted') && getSiteData('chessVariant') === 'crazyhouse' ? '~' : '');
         }
     },
 
@@ -3317,10 +3394,25 @@ addSupportedChessSite('lichess.org', {
 
     'isMutationNewMove': obj => {
         const mutationArr = obj.mutationArr;
+        if(!Array.isArray(mutationArr)) return false;
 
-        const isNewMove = mutationArr.length >= 3;
+        const hasBoardMutation = mutationArr.some(m => {
+            const t = m?.target;
+            if(t?.tagName === 'PIECE' && !t.classList?.contains('ghost')) return true;
+            if(t?.tagName === 'SQUARE' && t.classList?.contains('last-move')) return true;
+            for(const list of [m?.addedNodes, m?.removedNodes]) {
+                if(!list) continue;
+                for(const node of list) {
+                    if(node?.nodeType === 1 && (
+                        (node.tagName === 'PIECE' && !node.classList?.contains('ghost'))
+                        || (node.tagName === 'SQUARE' && node.classList?.contains('last-move'))
+                    )) return true;
+                }
+            }
+            return false;
+        });
 
-        return isNewMove;
+        return hasBoardMutation || mutationArr.length >= 3;
     }
 });
 

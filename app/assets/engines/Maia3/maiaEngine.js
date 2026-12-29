@@ -14,6 +14,7 @@ class MaiaEngine {
 
 		this.currentFen = 'startpos';
 		this.currentHistory = [new Chess().fen()];
+		this.invalidPosition = false;
 		this.listen = options.onMessage || ((msg) => console.log(msg));
 
 		this.maia = new Maia({
@@ -61,6 +62,7 @@ class MaiaEngine {
 			case 'ucinewgame':
 				this.currentFen = 'startpos';
 				this.currentHistory = [new Chess().fen()];
+				this.invalidPosition = false;
 				break;
 
 			case 'setoption':
@@ -86,14 +88,25 @@ class MaiaEngine {
 				break;
 
 			case 'position': {
-				const position = parsePosition(line);
-				this.currentFen = position.fen;
-				this.currentHistory = position.history;
+				try {
+					const position = parsePosition(line);
+					this.currentFen = position.fen;
+					this.currentHistory = position.history;
+					this.invalidPosition = false;
+				} catch(err) {
+					// Transient DOM frames must not wedge the worker
+					console.warn('[Maia 3] Skipping transient invalid position:', err?.message || err);
+					this.invalidPosition = true;
+				}
 				break;
 			}
 
 			case 'go': {
 				if(!this.ready) await this.init();
+				if(this.invalidPosition) {
+					this.listen('bestmove (none)');
+					break;
+				}
 
 				const { nodes, history, searchMoves } = parseGo(line);
 
@@ -104,7 +117,17 @@ class MaiaEngine {
                 const options = { ...this.options };
                 const positionHistory = [...this.currentHistory];
                 const isPlayerBlack = fen.split(' ')[1] === 'b';
-				const result = await this.evaluate(fen, options.eloSelf, options.eloOppo, positionHistory);
+				let result;
+				try {
+					result = await this.evaluate(fen, options.eloSelf, options.eloOppo, positionHistory);
+				} catch(err) {
+					if(err?.message?.includes('Invalid Maia 3 FEN') || err?.message?.includes('Maia 3 history')) {
+						console.warn('[Maia 3] Skipping invalid FEN during go:', err.message);
+						this.listen('bestmove (none)');
+						break;
+					}
+					throw err;
+				}
 
 				let moves = Object.keys(result.policy);
 
