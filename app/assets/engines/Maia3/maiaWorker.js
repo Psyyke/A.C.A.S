@@ -99,9 +99,21 @@ async function initSession(buffer, bundled = true) {
 	ort.env.wasm.numThreads = 1;
 	// Preserve the bundled weights, but avoid half-precision GPU accumulation.
 	if(provider === 'webgpu' && bundled) buffer = float32Maia3(new Uint8Array(buffer));
-	session = await ort.InferenceSession.create(buffer, {
-		executionProviders: [provider]
-	});
+	try {
+		session = await ort.InferenceSession.create(buffer, {
+			executionProviders: [provider]
+		});
+	} catch(err) {
+		// Some FP16 ops lack WASM FP16 kernels; retry after upcasting the ONNX graph to FP32.
+		if(provider !== 'webgpu') {
+			buffer = float32Maia3(new Uint8Array(buffer));
+			session = await ort.InferenceSession.create(buffer, {
+				executionProviders: [provider]
+			});
+		} else {
+			throw err;
+		}
+	}
 	const input = session.inputMetadata.find(item => item.name === 'tokens');
 	tokenChannels = input?.shape?.[2];
 	if(!input?.isTensor || input.type !== 'float32' || input.shape.length !== 3 || input.shape[1] !== 64
