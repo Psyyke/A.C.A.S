@@ -30,6 +30,8 @@ function createChessComAdapter({ board = null, whiteClock = false, blackClock = 
                 return null;
             }
         };
+        ${declaration('getChessComGame')}
+        ${declaration('parseFenToVirtualPieces')}
         ${source.slice(chessComStart, chessComEnd)}
         return supportedSites['chess.com'];
     `);

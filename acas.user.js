@@ -1718,7 +1718,12 @@ function fenCoordArrToDomCoord(fenCoordArr) {
     const boardClientRect = chessBoardElem?.getBoundingClientRect?.();
 
     const pieceElem = getPieceElem();
-    const pieceDimensions = getElementSize(pieceElem);
+    let pieceDimensions = getElementSize(pieceElem);
+    if((!pieceDimensions?.width || !pieceDimensions?.height) && boardClientRect?.width > 0 && boardClientRect?.height > 0) {
+        const [ranks, files] = getBoardDimensions() || [8, 8];
+        if(ranks > 0 && files > 0)
+            pieceDimensions = { width: boardClientRect.width / ranks, height: boardClientRect.height / files };
+    }
     const pieceWidth = pieceDimensions?.width;
     const pieceHeight = pieceDimensions?.height;
 
@@ -2895,12 +2900,20 @@ function observeNewMoves() {
         }
     });
 
+    const isChessComWebGL = domain === 'chess.com'
+        && (chessBoardElem?.classList?.contains('board-webgl-2d') || chessBoardElem?.classList?.contains('board-webgl-3d'));
     dumbBoardObservingInterval = setInterval(() => {
-        if(isUserMouseDown) return;
+        if(isUserMouseDown && !isChessComWebGL) return;
 
         checkPosition();
         checkOrientation();
-    }, 250);
+    }, isChessComWebGL ? 25 : 250);
+
+    // WebGL boards emit board-level class mutations every animation frame; rely on passive polling.
+    if(isChessComWebGL) {
+        boardObserver = null;
+        return;
+    }
 
     boardObserver = new MutationObserver(mutationArr => {
         try {
@@ -2955,6 +2968,52 @@ async function checkBoardOrientationChange(forceUpdate = false) {
 Code below this point handles chess site specific things. (e.g. which element is the board or the pieces)
 */
 
+function getChessComGame() {
+    try {
+        const fastElem = (typeof chessBoardElem !== 'undefined' && chessBoardElem?.isConnected)
+            ? chessBoardElem
+            : (typeof getBoardElem === 'function' ? getBoardElem() : null);
+        const fast = fastElem?.game || fastElem?.wrappedJSObject?.game;
+        if(fast && typeof fast.getFEN === 'function') return fast;
+
+        const doc = (typeof unsafeWindow !== 'undefined' && unsafeWindow.document) || document;
+        for(const root of doc === document ? [document] : [doc, document]) {
+            const boards = root?.querySelectorAll?.('wc-chess-board, #board-layout-chessboard > .board');
+            if(!boards) continue;
+            for(const raw of boards) {
+                const g = raw?.game || raw?.wrappedJSObject?.game;
+                if(g && typeof g.getFEN === 'function') return g;
+            }
+        }
+        return null;
+    } catch {
+        return null;
+    }
+}
+
+function parseFenToVirtualPieces(fen) {
+    if(typeof fen !== 'string') return null;
+    const rows = fen.trim().split(/\s+/)[0]?.split('/');
+    if(!rows || rows.length !== 8) return null;
+    const pieces = [];
+    for(let r = 0; r < 8; r++) {
+        const rank = 7 - r;
+        let file = 0;
+        for(const ch of rows[r]) {
+            if(ch >= '1' && ch <= '8') {
+                file += Number(ch);
+            } else if(/^[prnbqkPRNBQK]$/.test(ch)) {
+                if(file < 8) pieces.push({ __acasVirtual: true, fen: ch, coords: [file, rank] });
+                file++;
+            } else {
+                return null;
+            }
+        }
+        if(file !== 8) return null;
+    }
+    return pieces.length ? pieces : null;
+}
+
 addSupportedChessSite('chess.com', {
     'boardElem': obj => {
         const pathname = obj.pathname;
@@ -2963,7 +3022,7 @@ addSupportedChessSite('chess.com', {
             return document.querySelector('.TheBoard-layers');
         }
 
-        return document.querySelector('#board-layout-chessboard > .board');
+        return document.querySelector('#board-layout-chessboard > .board, wc-chess-board');
     },
 
     'pieceElem': obj => {
@@ -2983,7 +3042,14 @@ addSupportedChessSite('chess.com', {
             return getAll ? filteredPieceElems : filteredPieceElems[0];
         }
 
-        return obj.boardQuerySelector('.piece');
+        const domPieces = obj.boardQuerySelector('.piece');
+        if(domPieces && (!Array.isArray(domPieces) || domPieces.length > 0)) {
+            return domPieces;
+        }
+        // WebGL boards render on <canvas> without DOM .piece nodes.
+        const fen = getChessComGame()?.getFEN?.();
+        const vPieces = parseFenToVirtualPieces(fen);
+        return vPieces ? (getAll ? vPieces : vPieces[0]) : null;
     },
 
     'squareElems': obj => {
@@ -3024,14 +3090,33 @@ addSupportedChessSite('chess.com', {
             return playerNumberStr === '0' ? 'w' : 'b';
         }
 
+        const optFlipped = getChessComGame()?.getOptions?.()?.flipped;
+        if(typeof optFlipped === 'boolean') return optFlipped ? 'b' : 'w';
+
         const boardElem = getBoardElem();
 
         return boardElem?.classList.contains('flipped') ? 'b' : 'w';
     },
 
+    'playerColor': obj => {
+        if(obj.pathname?.includes('/variants')) return null;
+        const side = getChessComGame()?.getPlayingAs?.();
+        if(side === 1) return 'w';
+        if(side === 2) return 'b';
+        return null;
+    },
+
+    'ply': obj => {
+        if(obj.pathname?.includes('/variants')) return null;
+        const ply = getChessComGame()?.getLastMove?.()?.ply;
+        return Number.isInteger(ply) ? ply : null;
+    },
+
     'pieceElemFen': obj => {
         const pathname = obj.pathname;
         const pieceElem = obj.pieceElem;
+
+        if(pieceElem?.__acasVirtual) return pieceElem.fen;
 
         let pieceColor = null;
         let pieceName = null;
@@ -3051,6 +3136,7 @@ addSupportedChessSite('chess.com', {
             }
         } else {
             const pieceStr = [...pieceElem.classList].find(x => x.match(/^(b|w)[prnbqk]{1}$/));
+            if(!pieceStr) return null;
 
             [pieceColor, pieceName] = pieceStr.split('');
         }
@@ -3061,6 +3147,8 @@ addSupportedChessSite('chess.com', {
     'pieceElemCoords': obj => {
         const pathname = obj.pathname;
         const pieceElem = obj.pieceElem;
+
+        if(pieceElem?.__acasVirtual) return pieceElem.coords;
 
         if(pathname?.includes('/variants')) {
             const coords = getElemCoordinatesFromTransform(pieceElem);
@@ -3117,11 +3205,16 @@ addSupportedChessSite('chess.com', {
             .filter(Boolean)
             .map(m => `${String.fromCharCode(96 + Number(m[1]))}${m[2]}`);
         const unique = [...new Set(squares)];
-        return unique.length === 2 ? unique : null;
+        if(unique.length === 2) return unique;
+        const lm = getChessComGame()?.getLastMove?.();
+        return lm?.from && lm?.to ? [lm.from, lm.to] : null;
     },
 
     'turn': obj => {
         if(obj.pathname?.includes('/variants')) return null;
+        const gTurn = getChessComGame()?.getTurn?.();
+        if(gTurn === 1) return 'w';
+        if(gTurn === 2) return 'b';
         const whiteActive = document.querySelector('.clock-white.clock-player-turn, [class*="clock-white"][class*="clock-player-turn"]');
         const blackActive = document.querySelector('.clock-black.clock-player-turn, [class*="clock-black"][class*="clock-player-turn"]');
         if(whiteActive && !blackActive) return 'w';
@@ -3147,6 +3240,11 @@ addSupportedChessSite('chess.com', {
         if(pathname?.includes('/variants')) {
             if(isUserMouseDown) return false;
             return true; // allow everything
+        }
+
+        const boardElem = getBoardElem();
+        if(boardElem?.classList?.contains('board-webgl-2d') || boardElem?.classList?.contains('board-webgl-3d')) {
+            return false;
         }
 
         // Trigger immediately on any piece change or highlight clear, even if a premove highlight clears in the same batch.
@@ -4213,10 +4311,9 @@ function initializeIfSiteReady() {
     const firstPieceElem = getPieceElem();
 
     const bothElemsExist = boardElem && firstPieceElem;
-    const isChessComImageBoard = domain === 'chess.com' && boardElem?.className.includes('webgl-2d');
     const boardElemChanged = chessBoardElem != boardElem;
 
-    if((bothElemsExist || isChessComImageBoard) && boardElemChanged) {
+    if(bothElemsExist && boardElemChanged) {
         boardObserver?.disconnect();
         if(dumbBoardObservingInterval) clearInterval(dumbBoardObservingInterval);
         keepAliveLoop?.stop();
