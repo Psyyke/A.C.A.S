@@ -102,11 +102,11 @@ class MaiaEngine {
 			}
 
 			case 'go': {
-				if(!this.ready) await this.init();
 				if(this.invalidPosition) {
 					this.listen('bestmove (none)');
 					break;
 				}
+				if(!this.ready) await this.init();
 
 				const { nodes, history, searchMoves } = parseGo(line);
 
