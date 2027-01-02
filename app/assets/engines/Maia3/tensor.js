@@ -35,23 +35,15 @@ function swapColorsInRank(rank) {
 }
 
 function swapCastlingRights(castling) {
-	if(castling === '-') return '-';
+	if(!castling || castling === '-') return '-';
 
-	const rights = new Set(castling.split(''));
-	const swapped = new Set();
-
-	if(rights.has('K')) swapped.add('k');
-	if(rights.has('Q')) swapped.add('q');
-	if(rights.has('k')) swapped.add('K');
-	if(rights.has('q')) swapped.add('Q');
-
-	let output = '';
-	if(swapped.has('K')) output += 'K';
-	if(swapped.has('Q')) output += 'Q';
-	if(swapped.has('k')) output += 'k';
-	if(swapped.has('q')) output += 'q';
-
-	return output === '' ? '-' : output;
+	let upper = '';
+	let lower = '';
+	for(const ch of castling) {
+		if(ch >= 'a' && ch <= 'z') upper += ch.toUpperCase();
+		else if(ch >= 'A' && ch <= 'Z') lower += ch.toLowerCase();
+	}
+	return (upper + lower) || '-';
 }
 
 function mirrorFEN(fen) {
