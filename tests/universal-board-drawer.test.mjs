@@ -201,6 +201,11 @@ test('scroll-only repositioning updates SVG top/left without rebuilding coordina
     assert.equal(coordBuilds, 0);
     assert.equal(shapeUpdates, 0);
 
+    // Externally removed shapes are still pruned when updateDimensions() runs on an unchanged layout.
+    arrow.remove();
+    env.drawer.updateDimensions();
+    assert.equal(env.drawer.addedShapes.length, 0);
+
     // Resize changes width/height -> rebuilds coordinates and redraws arrow.
     env.setRect({ width: 560, height: 560 });
     env.tickInterval();
@@ -261,4 +266,22 @@ test('O(1) square coordinate map matches coordinateToFen across orientations, pl
     };
     env.DrawerClass.prototype.handleMouseEvent.call(fakeScreenDrawer, {});
     assert.deepEqual(hits, ['enter']);
+
+    // Direct prototype handleMouseEvent calls still track lastInputPosition even with no listeners (used by ScreenBoardDrawer).
+    const listenerlessScreenDrawer = {
+        isInputDown: false,
+        boardDimensions: { width: 8, height: 8 },
+        orientation: 'w',
+        customActivityListeners: [],
+        lastInputPositionStr: null,
+        lastInputPosition: null,
+        getCoordinatesFromInputPosition: () => [1, 1],
+        coordinateToFen(coords) { return env.DrawerClass.prototype.coordinateToFen.call(this, coords); }
+    };
+    env.DrawerClass.prototype.handleMouseEvent.call(listenerlessScreenDrawer, {});
+    assert.deepEqual(listenerlessScreenDrawer.lastInputPosition, [1, 1]);
+
+    // No console logging or page-realm escape hatches.
+    assert.doesNotMatch(source, /\bconsole\.(?:log|debug|info|warn|error)\s*\(/);
+    assert.doesNotMatch(source, /\b(?:wrappedJSObject|unsafeWindow)\b/);
 });
