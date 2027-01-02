@@ -82,7 +82,7 @@
 // @license     GPL-3.0
 // @require     https://update.greasyfork.org/scripts/534637/LegacyGMjs.js?acasv=2
 // @require     https://update.greasyfork.org/scripts/470418/CommLinkjs.js?acasv=7
-// @require     https://update.greasyfork.org/scripts/470417/UniversalBoardDrawerjs.js?acasv=10
+// @require     https://update.greasyfork.org/scripts/470417/UniversalBoardDrawerjs.js?acasv=11
 // @require     https://update.greasyfork.org/scripts/591079/1919285/AutomaticMove.js
 // @require     https://update.greasyfork.org/scripts/604137/1988721/DynamicSettingsjs.js
 // @require     https://update.greasyfork.org/scripts/604162/1988934/BoardChangeParserjs.js
