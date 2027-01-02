@@ -1,5 +1,5 @@
 /* UniversalBoardDrawer.js
- - Version: 1.3.8
+ - Version: 1.3.9
  - Author: Haka
  - Description: A userscript library for seamlessly adding chess move arrows to game boards on popular platforms like Chess.com and Lichess.org
  - GitHub: https://github.com/Hakorr/UniversalBoardDrawer
@@ -20,7 +20,7 @@ class UniversalBoardDrawer {
 
         this.adjustSizeByDimensions = config?.adjustSizeByDimensions || false;
         this.adjustSizeConfig = config?.adjustSizeConfig;
-        this.orientation = config?.orientation || 'w';
+        this.orientation = config?.orientation || config?.playerColor || 'w';
         this.zIndex = config?.zIndex || 1000; // container z-index
         this.usePrepend = config?.prepend || false;
         this.debugMode = config?.debugMode || false;
@@ -32,11 +32,15 @@ class UniversalBoardDrawer {
         this.singleSquareSize = null;
         this.lastInputPositionStr = null;
         this.lastInputPosition = null;
+        this.lastLayoutKey = null;
 
         this.addedShapes = [];
         this.squareSvgCoordinates = [];
+        this.squareCoordsByFen = new Map();
         this.observers = [];
         this.customActivityListeners = [];
+        this.documentListeners = [];
+        this.updateIntervalId = null;
 
         this.defaultFillColor = 'mediumseagreen';
         this.defaultOpacity = 0.8;
@@ -67,43 +71,26 @@ class UniversalBoardDrawer {
 
         this.createOverlaySVG();
 
-        const handleMouseMove = e => {
-            if (this.terminated) {
-                this.document.removeEventListener('mousemove', handleMouseMove);
-                return;
-            }
-            this.handleMouseEvent.bind(this)(e);
+        const handleInputMove = e => {
+            if(this.terminated || !this.customActivityListeners?.length) return;
+            this.handleMouseEvent(e);
         };
-
-        const handleTouchStart = e => {
-            if (this.terminated) {
-                this.document.removeEventListener('touchstart', handleTouchStart);
-                return;
-            }
-            this.handleMouseEvent.bind(this)(e);
-        };
-
         const handleMouseDown = () => {
-            if (this.terminated) {
-                this.document.removeEventListener('mousedown', handleMouseDown);
-                return;
-            }
-            this.isInputDown = true;
+            if(!this.terminated) this.isInputDown = true;
         };
-
         const handleMouseUp = () => {
-            if (this.terminated) {
-                this.document.removeEventListener('mouseup', handleMouseUp);
-                return;
-            }
-
-            this.isInputDown = false;
+            if(!this.terminated) this.isInputDown = false;
         };
 
-        this.document.addEventListener('mousemove', handleMouseMove);
-        this.document.addEventListener('touchstart', handleTouchStart);
-        this.document.addEventListener('mousedown', handleMouseDown);
-        this.document.addEventListener('mouseup', handleMouseUp);
+        this.documentListeners = [
+            ['mousemove', handleInputMove],
+            ['touchstart', handleInputMove],
+            ['mousedown', handleMouseDown],
+            ['mouseup', handleMouseUp]
+        ];
+        for(const [type, handler] of this.documentListeners) {
+            this.document.addEventListener(type, handler);
+        }
     }
 
     setOrientation(orientation) {
@@ -132,9 +119,14 @@ class UniversalBoardDrawer {
         this.updateDimensions();
     }
 
+    getSquareCoordinate(square) {
+        return this.squareCoordsByFen?.get(square)
+            ?? this.squareSvgCoordinates.find(x => this.coordinateToFen(x.coordinates) == square);
+    }
+
     createArrowBetweenPositions(from, to, config) {
-        const fromCoordinateObj = this.squareSvgCoordinates.find(x => this.coordinateToFen(x.coordinates) == from);
-        const toCoordinateObj = this.squareSvgCoordinates.find(x => this.coordinateToFen(x.coordinates) == to);
+        const fromCoordinateObj = this.getSquareCoordinate(from);
+        const toCoordinateObj = this.getSquareCoordinate(to);
 
         if(!fromCoordinateObj || !toCoordinateObj) {
             this.reportError('Board drawer arrow coordinates are unavailable.');
@@ -186,7 +178,7 @@ class UniversalBoardDrawer {
     }
 
     createTextOnSquare(square, config) {
-        const squareCoordinateObj = this.squareSvgCoordinates.find(x => this.coordinateToFen(x.coordinates) == square);
+        const squareCoordinateObj = this.getSquareCoordinate(square);
 
         if(!squareCoordinateObj) {
             this.reportError('Board drawer text coordinate is unavailable.');
@@ -216,9 +208,7 @@ class UniversalBoardDrawer {
     }
 
     createRectOnSquare(square, config) {
-        const squareCoordinateObj = this.squareSvgCoordinates.find(
-            x => this.coordinateToFen(x.coordinates) == square
-        );
+        const squareCoordinateObj = this.getSquareCoordinate(square);
 
         if (!squareCoordinateObj) {
             this.reportError('Board drawer rectangle coordinate is unavailable.');
@@ -278,7 +268,7 @@ class UniversalBoardDrawer {
     }
 
     setTextPosition(square, originalElement, config, newElement = originalElement) {
-        const squareCoordinateObj = this.squareSvgCoordinates.find(x => this.coordinateToFen(x.coordinates) == square);
+        const squareCoordinateObj = this.getSquareCoordinate(square);
         if(!squareCoordinateObj || !originalElement || !newElement)
             return this.reportError('Board drawer cannot position unavailable text.');
         let textBounds;
@@ -433,15 +423,18 @@ class UniversalBoardDrawer {
 
     updateCoords() {
         this.squareSvgCoordinates = []; // reset coordinate array
+        this.squareCoordsByFen.clear();
 
         // calculate every square center point coordinates relative to the svg
         for(let y = 0; this.boardDimensions.height > y; y++) {
             for(let x = 0; this.boardDimensions.width > x; x++) {
-                this.squareSvgCoordinates.push({
+                const entry = {
                     coordinates: [x + 1, y + 1],
                     positions: [this.squareWidth / 2 + (this.squareWidth * x),
                                 this.squareHeight / 2 + (this.squareHeight * y)]
-                });
+                };
+                this.squareSvgCoordinates.push(entry);
+                this.squareCoordsByFen.set(this.coordinateToFen(entry.coordinates), entry);
             }
         }
     }
@@ -501,6 +494,13 @@ class UniversalBoardDrawer {
         this.boardContainerElem.style.left = boardPositionLeft + 'px';
         this.boardContainerElem.style.top = boardPositionTop + 'px';
 
+        this.addedShapes = this.addedShapes.filter(shape => shape.element?.parentNode === this.boardContainerElem);
+
+        // SVG shapes use local 0..width/height coordinates; pure scroll/reposition needs no rebuild.
+        const layoutKey = `${boardWidth}|${boardHeight}|${this.boardDimensions.width}|${this.boardDimensions.height}|${this.orientation}|${this.adjustSizeByDimensions}`;
+        if(layoutKey === this.lastLayoutKey) return;
+        this.lastLayoutKey = layoutKey;
+
         const squareWidth = boardWidth / this.boardDimensions.width;
         const squareHeight = boardHeight / this.boardDimensions.height;
 
@@ -532,19 +532,28 @@ class UniversalBoardDrawer {
             this.observers.push(rObs);
         }
 
-        let oldBoardRect = JSON.stringify(this.boardElem.getBoundingClientRect());
+        const readRect = () => {
+            try {
+                const r = this.boardElem?.getBoundingClientRect?.();
+                return r ? [r.top, r.left, r.width, r.height] : null;
+            } catch(error) {
+                return null;
+            }
+        };
+        let oldRect = readRect();
 
-        const additionalCheckLoop = setInterval(() => {
+        this.updateIntervalId = setInterval(() => {
             if(this.terminated) {
-                clearInterval(additionalCheckLoop);
+                clearInterval(this.updateIntervalId);
+                this.updateIntervalId = null;
 
                 return;
             }
 
-            const boardRect = JSON.stringify(this.boardElem.getBoundingClientRect());
-
-            if(boardRect !== oldBoardRect) {
-                oldBoardRect = boardRect;
+            const rect = readRect();
+            if(!rect) return;
+            if(!oldRect || rect[0] !== oldRect[0] || rect[1] !== oldRect[1] || rect[2] !== oldRect[2] || rect[3] !== oldRect[3]) {
+                oldRect = rect;
 
                 this.updateDimensions();
             }
@@ -552,17 +561,30 @@ class UniversalBoardDrawer {
     }
 
     getCoordinatesFromInputPosition(e) {
-        const boardRect = this.boardElem.getBoundingClientRect();
+        const point = e?.touches ? e.touches[0] : e;
+        if(!point || !this.squareWidth || !this.squareHeight) return [null, null];
 
-        const { clientX, clientY } = e.touches ? e.touches[0] : e;
-        const isOutOfBounds = clientX < boardRect.left || clientX > boardRect.right || clientY < boardRect.top || clientY > boardRect.bottom;
+        let boardRect;
+        try {
+            boardRect = this.boardElem?.getBoundingClientRect?.();
+        } catch(error) {
+            return [null, null];
+        }
+        if(!boardRect) return [null, null];
+
+        const { clientX, clientY } = point;
+        if(!Number.isFinite(clientX) || !Number.isFinite(clientY)) return [null, null];
+
+        const isOutOfBounds = clientX < boardRect.left || clientX >= boardRect.right || clientY < boardRect.top || clientY >= boardRect.bottom;
+
+        if(isOutOfBounds) return [null, null];
 
         const relativeX = clientX - boardRect.left;
         const relativeY = clientY - boardRect.top;
+        const x = Math.min(this.boardDimensions.width, Math.max(1, Math.floor(relativeX / this.squareWidth) + 1));
+        const y = Math.min(this.boardDimensions.height, Math.max(1, Math.floor(relativeY / this.squareHeight) + 1));
 
-        return isOutOfBounds
-            ? [null, null]
-            : [Math.floor(relativeX / this.squareWidth) + 1, Math.floor(relativeY / this.squareHeight) + 1];
+        return [x, y];
     }
 
     handleMouseEvent(e) {
@@ -572,14 +594,20 @@ class UniversalBoardDrawer {
                 positionStr = position?.toString();
 
         if(positionStr != this.lastInputPositionStr) {
-            const enteredSquareListeners = this.customActivityListeners.filter(obj => obj.square == this.coordinateToFen(position));
+            if(this.customActivityListeners?.length) {
+                if(position && position[0] != null && position[1] != null) {
+                    const enteredFen = this.coordinateToFen(position);
+                    const enteredSquareListeners = this.customActivityListeners.filter(obj => obj.square == enteredFen);
 
-            enteredSquareListeners.forEach(obj => obj.cb('enter'));
+                    enteredSquareListeners.forEach(obj => obj.cb('enter'));
+                }
 
-            if(this.lastInputPosition && this.lastInputPosition[0] != null) {
-                const leftSquareListeners = this.customActivityListeners.filter(obj => obj.square == this.coordinateToFen(this.lastInputPosition));
+                if(this.lastInputPosition && this.lastInputPosition[0] != null && this.lastInputPosition[1] != null) {
+                    const leftFen = this.coordinateToFen(this.lastInputPosition);
+                    const leftSquareListeners = this.customActivityListeners.filter(obj => obj.square == leftFen);
 
-                leftSquareListeners.forEach(obj => obj.cb('leave'));
+                    leftSquareListeners.forEach(obj => obj.cb('leave'));
+                }
             }
 
             this.lastInputPositionStr = positionStr;
@@ -588,20 +616,34 @@ class UniversalBoardDrawer {
     }
 
     addSquareListener(square, cb) {
-        this.customActivityListeners.push({ square, cb });
+        const listener = { square, cb };
+        this.customActivityListeners.push(listener);
 
         return { remove: () => {
-            this.customActivityListeners = this.customActivityListeners.filter(obj => obj.square != square && obj.cb != cb);
+            this.customActivityListeners = this.customActivityListeners.filter(obj => obj !== listener);
         }};
     }
 
     terminate() {
         this.terminated = true;
 
+        if(this.updateIntervalId !== null) {
+            clearInterval(this.updateIntervalId);
+            this.updateIntervalId = null;
+        }
+
+        for(const [type, handler] of this.documentListeners) {
+            this.document?.removeEventListener?.(type, handler);
+        }
+        this.documentListeners = [];
+
         this.observers.forEach(observer => observer.disconnect());
+        this.observers = [];
 
         this.boardContainerElem?.remove();
         this.addedShapes = [];
+        this.customActivityListeners = [];
+        this.squareCoordsByFen.clear();
     }
 
     async demo() {
