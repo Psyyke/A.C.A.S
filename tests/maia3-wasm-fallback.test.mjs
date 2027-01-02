@@ -112,6 +112,19 @@ test('initSession rethrows on webgpu failures and when WASM FP32 fallback also f
         upcastImpl: bytes => bytes
     });
     await assert.rejects(() => brokenWasm.initSession(raw, false), /Corrupt ONNX protobuf/);
+
+    // If float32Maia3 itself rejects a corrupt buffer, preserve the original ORT error without retrying create.
+    let corruptCreateCalls = 0;
+    const corruptUpcast = createInitSessionHarness({
+        provider: 'wasm',
+        createImpl: async () => {
+            corruptCreateCalls++;
+            throw new Error('Corrupt ONNX protobuf');
+        },
+        upcastImpl: () => { throw new Error('Maia 3 model has no ONNX graph.'); }
+    });
+    await assert.rejects(() => corruptUpcast.initSession(raw, false), /Corrupt ONNX protobuf/);
+    assert.equal(corruptCreateCalls, 1);
 });
 
 test('swapCastlingRights, mirrorFEN, and canonicalBoard preserve standard, asymmetric, Shredder-FEN, and empty castling rights', () => {

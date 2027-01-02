@@ -106,8 +106,13 @@ async function initSession(buffer, bundled = true) {
 	} catch(err) {
 		// Some FP16 ops lack WASM FP16 kernels; retry after upcasting the ONNX graph to FP32.
 		if(provider !== 'webgpu') {
-			buffer = float32Maia3(new Uint8Array(buffer));
-			session = await ort.InferenceSession.create(buffer, {
+			let upcasted;
+			try {
+				upcasted = float32Maia3(buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer));
+			} catch {
+				throw err;
+			}
+			session = await ort.InferenceSession.create(upcasted, {
 				executionProviders: [provider]
 			});
 		} else {
